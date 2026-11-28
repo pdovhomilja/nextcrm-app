@@ -1,3 +1,4 @@
+import { emptyRows, syncCustomers, zeroCustomers, type CustomerRun } from "../customers";
 import { sendOrder } from "../orders-out";
 import { confirmProposal, rejectProposal } from "../proposals";
 import { K, type Proposal } from "../store";
@@ -55,6 +56,14 @@ describe("a proposal closes once its customer is linked by any path", () => {
     const t = await setup({ deletedAt: now });
     await t.ctx.store.set(K.proposal(900), proposal);
     await expect(act(t.ctx, pair, now)).rejects.toThrow("proposals.gone");
-    expect(await t.ctx.store.get<Proposal>(K.proposal(900))).toEqual(proposal);
+  });
+
+  it("the next sync clears a proposal whose account was deleted; the customer gets its own account", async () => {
+    const t = await setup({ deletedAt: now });
+    await t.ctx.store.set(K.proposal(900), proposal);
+    const r: CustomerRun = { ctx: t.ctx, dry: false, now, counts: zeroCustomers(), rows: emptyRows(), claimed: new Map(), refsDecided: new Set(), proposed: 0 };
+    await syncCustomers(r, t.client);
+    expect(await t.ctx.store.get(K.proposal(900))).toBeNull();
+    expect(await t.ctx.store.get(K.customer(900))).toEqual({ accountId: t.data.accounts[1].id });
   });
 });
