@@ -1,10 +1,9 @@
 jest.mock("@/lib/authz", () => ({
   requireAuthenticated: jest.fn(),
-  assertCanWriteAccount: jest.fn(),
-  isManagerOrAdmin: (u: { role: string }) => u.role === "manager" || u.role === "admin",
   AuthenticationError: class AuthenticationError extends Error {},
-  AuthorizationError: class AuthorizationError extends Error {},
 }));
+// The checks run in lib/crm/accounts/service.ts, which imports the leaf modules.
+jest.mock("@/lib/authz/scopes/crm", () => ({ PARTNER_EDIT: { partnerEdit: true }, assertCanWriteAccount: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: { crm_Accounts: { update: jest.fn().mockResolvedValue({ id: "acc-1" }), findUnique: jest.fn().mockResolvedValue({ id: "acc-1", pricelist_id: "L" }), create: jest.fn().mockResolvedValue({ id: "acc-1" }) }, crm_PriceLists: { findUnique: jest.fn(async ({ where }: { where: { id: string } }) => ({ L: { id: "L", isActive: true }, M: { id: "M", isActive: true }, OLD: { id: "OLD", isActive: false } } as Record<string, unknown>)[where.id] ?? null) } },
 }));
