@@ -29,6 +29,7 @@ const db = prismadb as unknown as Record<string, Record<string, jest.Mock>>;
 const USER = { id: "u1", role: "user" as const };
 const PARTNER = { id: "p1", role: "partner" as const };
 const ADMIN = { id: "a1", role: "admin" as const };
+const MANAGER = { id: "m1", role: "manager" as const };
 const STORED = { id: "A", name: "Acme", assigned_to: "rep", partnerUserId: null, deletedAt: null };
 const code = (p: Promise<unknown>) => p.then(() => "ok", (e) => (e instanceof AccountError ? e.code : e));
 const created = () => db.crm_Accounts.create.mock.calls[0][0].data;
@@ -40,7 +41,7 @@ beforeEach(() => {
   db.crm_Accounts.create.mockImplementation(async ({ data }) => ({ id: "A", ...data }));
   db.crm_Accounts.update.mockImplementation(async ({ data }) => ({ ...STORED, ...data }));
   db.crm_Accounts.findUnique.mockResolvedValue(STORED);
-  db.crm_PriceLists.findUnique.mockResolvedValue({ id: "L" });
+  db.crm_PriceLists.findUnique.mockResolvedValue({ id: "L", isActive: true });
 });
 
 describe("createAccount", () => {
@@ -74,10 +75,21 @@ describe("createAccount", () => {
 
   it("maps an unknown price list to notFound and writes nothing", async () => {
     db.crm_PriceLists.findUnique.mockResolvedValueOnce(null);
-    const err = await svc.createAccount(USER, { name: "X", pricelist_id: "gone" }).catch((e) => e);
+    const err = await svc.createAccount(MANAGER, { name: "X", pricelist_id: "gone" }).catch((e) => e);
     expect(err).toBeInstanceOf(AccountError);
     expect(accountErrorMessage(err)).toBe("Price list not found");
     expect(db.crm_Accounts.create).not.toHaveBeenCalled();
+  });
+
+  it("only an admin/manager chooses a price list, and only an active one", async () => {
+    expect(await code(svc.createAccount(USER, { name: "X", pricelist_id: "L" }))).toBe("forbidden");
+    expect(await code(svc.createAccount(PARTNER, { name: "X", pricelist_id: "L" }))).toBe("forbidden");
+    expect(db.crm_Accounts.create).not.toHaveBeenCalled();
+    db.crm_PriceLists.findUnique.mockResolvedValueOnce({ id: "OLD", isActive: false });
+    expect(await code(svc.createAccount(ADMIN, { name: "X", pricelist_id: "OLD" }))).toBe("notFound");
+    expect(db.crm_Accounts.create).not.toHaveBeenCalled();
+    expect(await code(svc.createAccount(MANAGER, { name: "X", pricelist_id: "L" }))).toBe("ok");
+    expect(created().pricelist_id).toBe("L");
   });
 
   it("writes only account form columns", async () => {
@@ -133,12 +145,27 @@ describe("updateAccount", () => {
 
   it("maps an unknown price list to notFound; null clears it without a lookup", async () => {
     db.crm_PriceLists.findUnique.mockResolvedValueOnce(null);
-    expect(await code(svc.updateAccount(USER, "A", { pricelist_id: "gone" }))).toBe("notFound");
+    expect(await code(svc.updateAccount(MANAGER, "A", { pricelist_id: "gone" }))).toBe("notFound");
     expect(db.crm_Accounts.update).not.toHaveBeenCalled();
     db.crm_PriceLists.findUnique.mockClear();
     await svc.updateAccount(USER, "A", { pricelist_id: null });
     expect(db.crm_PriceLists.findUnique).not.toHaveBeenCalled();
     expect(updated().pricelist_id).toBeNull();
+  });
+
+  it("only an admin/manager changes the price list; resending the stored one is not a change", async () => {
+    db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, pricelist_id: "L" });
+    for (const who of [USER, PARTNER]) {
+      expect(await code(svc.updateAccount(who, "A", { pricelist_id: "M" }))).toBe("forbidden");
+      expect(await code(svc.updateAccount(who, "A", { pricelist_id: null }))).toBe("forbidden");
+    }
+    expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+    expect(await code(svc.updateAccount(USER, "A", { name: "B", pricelist_id: "L" }))).toBe("ok");
+    db.crm_PriceLists.findUnique.mockResolvedValueOnce({ id: "OLD", isActive: false });
+    expect(await code(svc.updateAccount(ADMIN, "A", { pricelist_id: "OLD" }))).toBe("notFound");
+    expect(await code(svc.updateAccount(MANAGER, "A", { pricelist_id: "M" }))).toBe("ok");
+    expect(db.crm_Accounts.update).toHaveBeenCalledTimes(2);
+    expect(db.crm_Accounts.update.mock.calls[1][0].data.pricelist_id).toBe("M");
   });
 
   it("writes only account form columns", async () => {

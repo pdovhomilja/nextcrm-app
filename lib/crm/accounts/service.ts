@@ -3,6 +3,7 @@ import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
 import { assertCanWriteAccount, PARTNER_EDIT } from "@/lib/authz/scopes/crm";
 import { assertAssignableUser } from "@/lib/authz/assignable-user";
+import { isManagerOrAdmin } from "@/lib/authz/roles";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import { ACCOUNT_FIELDS, AccountError, type AccountCreateInput, type AccountInput } from "./types";
@@ -29,10 +30,15 @@ function fields(input: AccountInput): AccountInput {
   return out as AccountInput;
 }
 
-// A wrong price list id is notFound, not an FK error.
-async function assertPriceList(pricelistId: string | null | undefined) {
-  if (pricelistId && !(await prismadb.crm_PriceLists.findUnique({ where: { id: pricelistId }, select: { id: true } })))
-    throw new AccountError("notFound", "Price list");
+// An account's price list sets its prices: only an admin/manager picks or changes it, and only an active
+// list. A wrong or inactive id is notFound, not an FK error. The form resends the stored list on every save,
+// so only a change from `current` (the stored list; none on create) is checked; null clears it.
+async function assertPriceListChoice(user: AuthzUser, pricelistId: string | null | undefined, current: string | null = null) {
+  if (pricelistId === undefined || (pricelistId || null) === current) return;
+  if (!isManagerOrAdmin(user)) throw new AccountError("forbidden");
+  if (!pricelistId) return;
+  const list = await prismadb.crm_PriceLists.findUnique({ where: { id: pricelistId }, select: { isActive: true } });
+  if (!list?.isActive) throw new AccountError("notFound", "Price list");
 }
 
 // assertCanWriteAccount ignores deletedAt for internal roles, so writes check it here. A soft-deleted account
@@ -56,7 +62,7 @@ export async function createAccount(user: AuthzUser, input: AccountCreateInput) 
   const data = fields(input) as AccountCreateInput;
   const assignee = partner ? null : data.assigned_to || user.id;
   if (assignee && assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
-  await assertPriceList(data.pricelist_id);
+  await assertPriceListChoice(user, data.pricelist_id);
   const account = await prismadb.crm_Accounts.create({
     data: {
       ...data,
@@ -87,7 +93,7 @@ export async function updateAccount(user: AuthzUser, id: string, input: AccountI
   const { assigned_to } = data;
   if (assigned_to && assigned_to !== before.assigned_to && assigned_to !== user.id)
     await guard(() => assertAssignableUser(user, assigned_to));
-  await assertPriceList(data.pricelist_id);
+  await assertPriceListChoice(user, data.pricelist_id, before.pricelist_id);
   const account = await prismadb.crm_Accounts.update({ where: { id }, data: { ...data, v: 0, updatedBy: user.id } });
   const changes = diffObjects(before as Record<string, unknown>, account as Record<string, unknown>);
   await writeAuditLog({ entityType: "account", entityId: id, action: "updated", changes, userId: user.id });

@@ -4,6 +4,9 @@ export const K = {
   customer: (id: number) => `customer:${id}`,              // → { accountId }
   account: (id: string) => `account:${id}`,                 // → AccountLink
   conflict: (id: number) => `conflict:${id}`,               // → Conflict (holds the customer; re-tried every run)
+  proposal: (id: number) => `proposal:${id}`,               // → Proposal: a first link waiting for a manager (holds the customer; re-tried every run)
+  confirmed: (id: number, accountId: string) => `confirmed:${id}:${accountId}`, // → { at } the next sync links this pair
+  rejected: (id: number, accountId: string) => `rejected:${id}:${accountId}`,   // → { at } never proposed again
   retry: (id: number) => `retry:${id}`,                     // → { customer } a customer whose last write failed
   product: (crmId: string) => `product:${crmId}`,           // → ProductLink
   retryProduct: (id: number) => `retryProduct:${id}`,       // → { product } a product whose last write failed
@@ -32,6 +35,8 @@ export const keepLock = (ctx: { store: { set(key: string, value: unknown): Promi
 export interface AccountLink { customerId: number; syncedAt: string; priceListId: number | null; addresses: OxoAddress[]; inactive?: boolean }
 export type MatchReason = "number" | "vat" | "name" | "linked";
 export interface Conflict { customerId: number; name: string; reason: MatchReason; candidates: string[]; foundAt: string; customer: OxoCustomer }
+/** `decided` is set by Confirm / Reject; the next sync handles the pair from the stored customer and deletes the proposal. */
+export interface Proposal { customerId: number; name: string; accountId: string; reason: "number" | "vat" | "name"; foundAt: string; customer: OxoCustomer; decided?: "confirmed" | "rejected" }
 export interface ProductLink { oxoId: number; ref: string; templateId: number | null; categoryRef: string | null }
 export interface PriceListLink { priceListId: string; ref: string; name: string; currency: string; hash: string; syncedAt: string; isActive: boolean }
 export interface OrderLink {
@@ -43,7 +48,7 @@ export interface OrderLink {
 export interface SendState { lastError: string; waitingSince: string; stuckNotified?: boolean }
 export interface FailedState { reason: string; at: string }
 
-export interface CustomerCounts { linked: number; number: number; vat: number; name: number; created: number; updated: number; conflicts: number; skipped: number; failed: number }
+export interface CustomerCounts { linked: number; number: number; vat: number; name: number; created: number; updated: number; conflicts: number; skipped: number; failed: number; externalRefsFilled: number }
 export interface CatalogCounts {
   categoriesMatched: number; categoriesCreated: number; productsUpdated: number; productsCreated: number; productsFailed: number;
   listsReplaced: number; listsMissing: number[]; accountLists: number;
