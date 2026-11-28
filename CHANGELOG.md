@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.44.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.44.0...v0.44.1) (2026-11-28)
+
+
+### Fixed
+
+* **erp-connectors:** link proposal gaps after [#543](https://github.com/pdovhomilja/nextcrm-app/issues/543) (rejects at order send, stale proposals, archived confirms) ([#547](https://github.com/pdovhomilja/nextcrm-app/issues/547)) ([0736aba](https://github.com/pdovhomilja/nextcrm-app/commit/0736aba12f9c45ebc016a8b56c5890e0913a41a2))
+
 ## [0.44.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.43.0...v0.44.0) (2026-11-28)
 
 
