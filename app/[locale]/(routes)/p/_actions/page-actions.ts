@@ -30,7 +30,7 @@ export async function runPluginPageActionAction(pluginId: string, actionId: stri
   const ctx = await createPluginContext({ plugin, actor: { type: "user", userId: user.id, role: user.role }, locale: (await getLocale()) as Locale });
   try {
     const message = await action.handler(ctx, { ...input });
-    revalidatePath(`/p/${pluginId}`, "layout");
+    revalidatePath("/[locale]/(routes)/p/[pluginId]", "layout");
     return { ok: true, ...(message ? { message } : {}) };
   } catch (e) {
     writePluginLog(pluginId, "error", `Page action ${actionId} failed: ${String(e)}`);
