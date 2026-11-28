@@ -53,12 +53,20 @@ export async function orderBody(ctx: Ctx, order: RecordData): Promise<Record<str
 /** The answer tells us the OXO ERP customer (new or matched) and a new delivery address: the account keeps both. */
 async function linkCustomer(ctx: Ctx, accountId: string, o: OxoOrder, body: Record<string, unknown>, now: Date): Promise<void> {
   const prev = await ctx.store.get<AccountLink>(K.account(accountId));
+  // OXO ERP matches an inline customer itself; a pair a manager rejected is still never linked in the CRM.
+  if (!prev && (await ctx.store.get(K.rejected(o.customerId, accountId)))) {
+    ctx.log.warn(`Account ${accountId} not linked to OXO ERP customer ${o.customerId}: a manager rejected this pair`, { accountId, customerId: o.customerId });
+    return;
+  }
   const link: AccountLink = prev ?? { customerId: o.customerId, syncedAt: now.toISOString(), priceListId: o.priceListId, addresses: [] };
   const sent = body.deliveryAddress as { name: string; street?: string; city?: string; zip?: string; country?: string } | undefined;
   if (sent && o.deliveryAddressId != null && !link.addresses.some((a) => a.id === o.deliveryAddressId)) {
     link.addresses = [...link.addresses, { id: o.deliveryAddressId, odooId: null, name: sent.name, street: sent.street ?? null, city: sent.city ?? null, zip: sent.zip ?? null, country: sent.country ?? null, active: true } satisfies OxoAddress];
   }
-  if (!prev && !(await ctx.store.get(K.customer(o.customerId)))) await ctx.store.set(K.customer(o.customerId), { accountId });
+  if (!prev && !(await ctx.store.get(K.customer(o.customerId)))) {
+    await ctx.store.set(K.customer(o.customerId), { accountId });
+    await ctx.store.delete(K.proposal(o.customerId));   // a linked customer has nothing left to confirm
+  }
   if (!prev || link.addresses !== prev.addresses) await ctx.store.set(K.account(accountId), link);
 }
 

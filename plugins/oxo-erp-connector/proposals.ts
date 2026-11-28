@@ -2,11 +2,15 @@ import type { Ctx } from "./settings";
 import { K, type AccountLink, type Proposal } from "./store";
 import { queueJob } from "./jobs";
 
-/** The open proposal for this exact pair; a stale, decided or forged pair is refused. */
+/** The open proposal for this exact pair; a stale, decided, forged or already linked pair is refused. */
 async function open(ctx: Ctx, input: Record<string, string>): Promise<{ id: number; p: Proposal }> {
   const id = Number(input.customerId);
   const p = Number.isInteger(id) ? await ctx.store.get<Proposal>(K.proposal(id)) : null;
   if (!p || p.decided || p.accountId !== input.accountId) throw new Error(ctx.t("proposals.gone"));
+  // Linked meanwhile (an order send links on its own) or the account deleted: deciding would change nothing.
+  if (await ctx.store.get(K.customer(id))) throw new Error(ctx.t("proposals.linked"));
+  const account = await ctx.data.accounts.get(p.accountId);
+  if (!account || account.deletedAt != null) throw new Error(ctx.t("proposals.gone"));
   return { id, p };
 }
 
