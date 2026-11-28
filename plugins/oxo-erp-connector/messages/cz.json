@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Účet objednávky nemá název",
     "notOxoProduct": "Produkt {product} nepochází z OXO ERP",
+    "rejectedCustomer": "Neodesláno: manažer zamítl propojení tohoto účtu se zákazníkem OXO ERP {customer} a OXO ERP by objednávku přiřadilo právě jemu (stejné IČO nebo stejný název a PSČ). Opravte zákazníka v OXO ERP, nebo IČO, název či PSČ účtu v CRM.",
     "linesMissing": "{count} řádků nezobrazeno: produkty nejsou v CRM"
   },
   "mail": {

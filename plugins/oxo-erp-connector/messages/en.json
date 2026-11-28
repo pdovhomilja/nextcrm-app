@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "The order's account has no name",
     "notOxoProduct": "Product {product} does not come from OXO ERP",
+    "rejectedCustomer": "Not sent: a manager rejected linking this account to OXO ERP customer {customer}, and OXO ERP would put the order on that customer (same IČO, or same name and zip). Fix the customer in OXO ERP or the account's IČO, name or zip in the CRM.",
     "linesMissing": "{count} lines not shown: products not in the CRM"
   },
   "mail": {

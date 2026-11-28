@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Das Konto des Auftrags hat keinen Namen",
     "notOxoProduct": "Produkt {product} stammt nicht aus OXO ERP",
+    "rejectedCustomer": "Nicht gesendet: Ein Manager hat die Verknüpfung dieses Kontos mit dem OXO-ERP-Kunden {customer} abgelehnt, und OXO ERP würde den Auftrag diesem Kunden zuordnen (gleiche IČO oder gleicher Name und PLZ). Korrigieren Sie den Kunden in OXO ERP oder IČO, Name oder PLZ des Kontos im CRM.",
     "linesMissing": "{count} Positionen nicht angezeigt: Produkte nicht im CRM"
   },
   "mail": {

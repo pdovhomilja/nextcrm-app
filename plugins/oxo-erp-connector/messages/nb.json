@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Kunden på ordren har ikke navn",
     "notOxoProduct": "Produktet {product} kommer ikke fra OXO ERP",
+    "rejectedCustomer": "Ikke sendt: en leder avviste koblingen av denne kontoen til OXO ERP-kunden {customer}, og OXO ERP ville lagt ordren på den kunden (samme IČO, eller samme navn og postnummer). Rett kunden i OXO ERP eller kontoens IČO, navn eller postnummer i CRM.",
     "linesMissing": "{count} linjer vises ikke: produktene finnes ikke i CRM"
   },
   "mail": {
