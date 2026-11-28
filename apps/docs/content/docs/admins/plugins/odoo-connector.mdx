@@ -56,7 +56,7 @@ Customers already linked keep syncing as before. Confirm is refused if another O
 
 When two or more accounts match in step 2 or 3, or the matching account is already linked to another Odoo customer, the plugin links nothing and lists the customer under **Customers matching more than one account** on the plugin's admin page. Fix it in the CRM (correct or remove the duplicate) and the next sync proposes the link, even if nothing changed in Odoo.
 
-Sending an order still links an account to the Odoo customer it finds without a proposal (see [Orders](#orders)), and that closes the customer's open proposal. A customer rejected for the account is not used: the order creates a new Odoo customer instead.
+Sending an order still links an account to the Odoo customer it finds without a proposal (see [Orders](#orders)), and that closes the customer's open proposal. A customer rejected for the account is skipped: order send takes the next Odoo customer with the same number, then falls through to the VAT match, and creates a new Odoo customer only when neither finds one. The sync does not fall through: a customer rejected for an account always gets its own account.
 
 **Upgrading to 0.5.0:** existing links stay as they are. Customers that are not linked yet and match an account now wait under **Link proposals** instead of being linked on the next sync. After the upgrade, check that page, especially on a first import with many existing accounts.
 
