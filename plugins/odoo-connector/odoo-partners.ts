@@ -31,6 +31,7 @@ export async function salesperson(ctx: Ctx, client: OdooClient, ownerId: string 
 async function link(ctx: Ctx, accountId: string, partnerId: number, list: M2O | undefined, now: Date) {
   await ctx.store.set(K.partner(partnerId), { accountId });
   await ctx.store.set(K.account(accountId), { partnerId, syncedAt: now.toISOString(), salesperson: null, odooPriceList: list || null } satisfies AccountLink);
+  await ctx.store.delete(K.proposal(partnerId));   // a linked customer has nothing left to confirm
 }
 
 const CLAIM_MS = 30 * 60_000;
@@ -63,7 +64,11 @@ export async function findOrCreateCustomer(ctx: Ctx, client: OdooClient, account
     if (!number && !vat) tries.push({ domain: [...base, ["name", "=", account.name], ["country_id", "=", country]], keep: () => true });
     for (const t of tries) {
       const rows = await client.call<Found[]>("res.partner", "search_read", { domain: t.domain, fields: ["id", "property_product_pricelist", "company_registry", "vat"], order: "id asc" });
-      const p = rows.find(t.keep);
+      // The first match a manager has not rejected for this account; none → next try, then a new Odoo customer.
+      let p: Found | undefined;
+      for (const row of rows) {
+        if (t.keep(row) && !(await ctx.store.get(K.rejected(row.id, accountId)))) { p = row; break; }
+      }
       if (p) {
         const owner = await ctx.store.get<{ accountId: string }>(K.partner(p.id));
         if (owner && owner.accountId !== accountId) throw new FinalError(ctx.t("orders.partnerLinked", { partner: String(p.id) }));

@@ -13,7 +13,7 @@
     "never": "not yet",
     "nextRun": "Next run",
     "failed": "Failed: {error}",
-    "customerCounts": "Customers: {linked} already linked, {number} matched by IČO, {vat} by DIČ, {name} by name and zip, {created} new, {updated} updated, {conflicts} conflicts, {skipped} inactive, {failed} failed",
+    "customerCounts": "Customers: {linked} already linked, {number} matched by IČO, {vat} by DIČ, {name} by name and zip, {created} new, {updated} updated, {conflicts} conflicts, {skipped} inactive, {failed} failed, {externalRefsFilled} external_ref filled",
     "catalogCounts": "Catalog: categories {categoriesMatched} matched, {categoriesCreated} new · products {productsUpdated} updated, {productsCreated} new, {productsFailed} failed · price lists replaced {listsReplaced} · account price lists set {accountLists}",
     "orderCounts": "Orders: {checked} checked, {moved} moved, {imported} imported, {updated} updated, {pending} waiting for their customer",
     "listsMissing": "Price lists not found in OXO ERP: {ids}",
@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "The order's account has no name",
     "notOxoProduct": "Product {product} does not come from OXO ERP",
+    "rejectedCustomer": "Not sent: a manager rejected linking this account to OXO ERP customer {customer}, and OXO ERP would put the order on that customer (same IČO, or same name and zip). Fix the customer in OXO ERP or the account's IČO, name or zip in the CRM.",
     "linesMissing": "{count} lines not shown: products not in the CRM"
   },
   "mail": {
@@ -87,10 +88,14 @@
     "pausedText": "Sending orders to OXO ERP is paused: {error}. When OXO ERP accepts orders again, click Test connection.",
     "orderFailedSubject": "Order {number} was not sent to OXO ERP",
     "orderFailedText": "Order {number} could not be sent to OXO ERP: {error}. Fix the cause, then click Retry on the order.",
+    "rejectedLinkSubject": "Order {number} went to an OXO ERP customer rejected for its account",
+    "rejectedLinkText": "Order {number} was created in OXO ERP on customer {customer}, which a manager rejected for this account. The CRM did not link the two. Check the order and the customer in OXO ERP.",
     "stuckSubject": "Order {number} has been waiting for OXO ERP for a day",
     "stuckText": "Order {number} has been waiting to be sent to OXO ERP since {since}. Last error: {error}. The connector keeps trying; check OXO ERP.",
     "missingSubject": "Order {number}: not found in OXO ERP",
-    "missingText": "The connector can no longer find CRM order {number} in OXO ERP. The CRM order keeps its status; cancel it by hand if the order was removed."
+    "missingText": "The connector can no longer find CRM order {number} in OXO ERP. The CRM order keeps its status; cancel it by hand if the order was removed.",
+    "proposalsSubject": "{count} customer(s) from OXO ERP wait for a link",
+    "proposalsText": "The sync found {count} new customer(s) from OXO ERP that match a CRM account. A manager confirms or rejects each link under Link proposals."
   },
   "tab": {
     "title": "OXO ERP",
@@ -103,5 +108,22 @@
     "total": "Total",
     "status": "Status",
     "delivery": "Delivery"
+  },
+  "proposals": {
+    "title": "Link proposals",
+    "nav": "Link proposals",
+    "empty": "No customer is waiting for a link.",
+    "help": "A customer from OXO ERP matches one CRM account. Confirm to link them (the next sync updates the account); reject to give the customer its own account. A rejected pair is never proposed again.",
+    "customer": "OXO ERP customer",
+    "account": "CRM account",
+    "reason": "Match",
+    "found": "Found",
+    "confirm": "Confirm",
+    "reject": "Reject",
+    "confirmedDone": "Confirmed. The next sync links the account.",
+    "rejectedDone": "Rejected. The next sync creates an account for the customer.",
+    "gone": "This proposal is no longer open. Reload the page.",
+    "taken": "This account is already linked to another customer.",
+    "linked": "This customer is already linked to an account. Reload the page."
   }
 }

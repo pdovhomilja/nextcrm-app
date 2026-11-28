@@ -1,6 +1,6 @@
 import type { AfterInput, RecordData } from "@nextcrm/plugin-sdk";
 import { countryName, sameAddress } from "./map";
-import { OxoError, oxoClient, type OxoAddress, type OxoClient, type OxoOrder } from "./oxo";
+import { OxoError, oxoClient, type OxoAddress, type OxoClient, type OxoCustomer, type OxoOrder } from "./oxo";
 import { findAll, localTime, msg, tell, type Ctx } from "./settings";
 import { K, type AccountLink, type FailedState, type OrderLink, type PriceListLink, type ProductLink, type SendState } from "./store";
 
@@ -51,20 +51,46 @@ export async function orderBody(ctx: Ctx, order: RecordData): Promise<Record<str
 }
 
 /** The answer tells us the OXO ERP customer (new or matched) and a new delivery address: the account keeps both. */
-async function linkCustomer(ctx: Ctx, accountId: string, o: OxoOrder, body: Record<string, unknown>, now: Date): Promise<void> {
+async function linkCustomer(ctx: Ctx, accountId: string, o: OxoOrder, body: Record<string, unknown>, now: Date, number: string): Promise<void> {
   const prev = await ctx.store.get<AccountLink>(K.account(accountId));
+  // Backstop to refuseRejected (a customer created meanwhile, or a matching difference): a rejected pair is never linked.
+  if (!prev && (await ctx.store.get(K.rejected(o.customerId, accountId)))) {
+    ctx.log.warn(`Order ${number} went to OXO ERP customer ${o.customerId}, rejected for account ${accountId}: not linked`, { accountId, customerId: o.customerId });
+    await tell(ctx, { roles: ["admin"], subject: ctx.t("mail.rejectedLinkSubject", { number }), text: ctx.t("mail.rejectedLinkText", { number, customer: String(o.customerId) }) });
+    return;
+  }
   const link: AccountLink = prev ?? { customerId: o.customerId, syncedAt: now.toISOString(), priceListId: o.priceListId, addresses: [] };
   const sent = body.deliveryAddress as { name: string; street?: string; city?: string; zip?: string; country?: string } | undefined;
   if (sent && o.deliveryAddressId != null && !link.addresses.some((a) => a.id === o.deliveryAddressId)) {
     link.addresses = [...link.addresses, { id: o.deliveryAddressId, odooId: null, name: sent.name, street: sent.street ?? null, city: sent.city ?? null, zip: sent.zip ?? null, country: sent.country ?? null, active: true } satisfies OxoAddress];
   }
-  if (!prev && !(await ctx.store.get(K.customer(o.customerId)))) await ctx.store.set(K.customer(o.customerId), { accountId });
+  if (!prev && !(await ctx.store.get(K.customer(o.customerId)))) {
+    await ctx.store.set(K.customer(o.customerId), { accountId });
+    await ctx.store.delete(K.proposal(o.customerId));   // a linked customer has nothing left to confirm
+  }
   if (!prev || link.addresses !== prev.addresses) await ctx.store.set(K.account(accountId), link);
+}
+
+/**
+ * OXO ERP matches an inline customer itself (its order API spec § 3: an active company by IČO, else by name, case-insensitive
+ * and trimmed, with zip; the lowest id wins). The same rule runs here first, so an order never lands on a customer a manager
+ * rejected for this account. The customer list is read only when the account has a rejected pair.
+ */
+async function refuseRejected(ctx: Ctx, client: OxoClient, accountId: string, body: Record<string, unknown>): Promise<void> {
+  const c = body.customer as { name: string; ico?: string; zip?: string } | undefined;
+  if (!c) return;
+  const rejected = new Set((await ctx.store.list("rejected:")).filter((e) => e.key.endsWith(`:${accountId}`)).map((e) => Number(e.key.split(":")[1])));
+  if (!rejected.size) return;
+  const active = (await client.all<OxoCustomer>("/customers")).filter((x) => x.active).sort((a, b) => a.id - b.id);
+  const fold = (v: string | null | undefined) => (v ?? "").trim().toLowerCase();
+  const hit = (c.ico ? active.find((x) => x.ico === c.ico) : undefined) ?? active.find((x) => fold(x.name) === fold(c.name) && (x.zip ?? null) === (c.zip ?? null));
+  if (hit && rejected.has(hit.id)) throw new FinalError(ctx.t("orders.rejectedCustomer", { customer: hit.name }));
 }
 
 async function send(ctx: Ctx, client: OxoClient, order: RecordData, now: Date): Promise<void> {
   const id = order.id as string;
   const body = await orderBody(ctx, order);
+  await refuseRejected(ctx, client, order.accountId as string, body);
   const { body: o } = await client.post<OxoOrder>("/orders", body);
   await ctx.data.orders.update(id, { status: "SENT", externalRef: `oxo:${o.id}` });
   const lines = byPosition(order);
@@ -72,7 +98,7 @@ async function send(ctx: Ctx, client: OxoClient, order: RecordData, now: Date): 
   await ctx.store.set(K.order(id), {
     oxoId: o.id, number: o.number, state: o.state, delivery: o.delivery, deliveries: o.deliveries, belowList, sentAt: now.toISOString(), checkedAt: now.toISOString(),
   } satisfies OrderLink);
-  await linkCustomer(ctx, order.accountId as string, o, body, now);
+  await linkCustomer(ctx, order.accountId as string, o, body, now, String(order.number));
   await ctx.store.delete(K.send(id));
   ctx.log.info(`Order ${String(order.number)} sent to OXO ERP as ${o.number}`, { orderId: id, oxoId: o.id });
 }

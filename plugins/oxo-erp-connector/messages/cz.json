@@ -13,7 +13,7 @@
     "never": "zatím ne",
     "nextRun": "Další běh",
     "failed": "Selhalo: {error}",
-    "customerCounts": "Zákazníci: {linked} už propojeno, {number} podle IČO, {vat} podle DIČ, {name} podle názvu a PSČ, {created} nových, {updated} upraveno, {conflicts} konfliktů, {skipped} neaktivních, {failed} chyb",
+    "customerCounts": "Zákazníci: {linked} už propojeno, {number} podle IČO, {vat} podle DIČ, {name} podle názvu a PSČ, {created} nových, {updated} upraveno, {conflicts} konfliktů, {skipped} neaktivních, {failed} chyb, {externalRefsFilled} doplněných external_ref",
     "catalogCounts": "Katalog: kategorie {categoriesMatched} spárováno, {categoriesCreated} nových · produkty {productsUpdated} upraveno, {productsCreated} nových, {productsFailed} chyb · ceníky nahrazeno {listsReplaced} · ceníky účtů nastaveno {accountLists}",
     "orderCounts": "Objednávky: {checked} zkontrolováno, {moved} posunuto, {imported} importováno, {updated} upraveno, {pending} čeká na zákazníka",
     "listsMissing": "Ceníky, které OXO ERP nemá: {ids}",
@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Účet objednávky nemá název",
     "notOxoProduct": "Produkt {product} nepochází z OXO ERP",
+    "rejectedCustomer": "Neodesláno: manažer zamítl propojení tohoto účtu se zákazníkem OXO ERP {customer} a OXO ERP by objednávku přiřadilo právě jemu (stejné IČO nebo stejný název a PSČ). Opravte zákazníka v OXO ERP, nebo IČO, název či PSČ účtu v CRM.",
     "linesMissing": "{count} řádků nezobrazeno: produkty nejsou v CRM"
   },
   "mail": {
@@ -87,10 +88,14 @@
     "pausedText": "Odesílání objednávek do OXO ERP je pozastavené: {error}. Až OXO ERP objednávky znovu přijímá, klikněte na Otestovat spojení.",
     "orderFailedSubject": "Objednávka {number} nebyla odeslána do OXO ERP",
     "orderFailedText": "Objednávku {number} se nepodařilo odeslat do OXO ERP: {error}. Odstraňte příčinu a na objednávce klikněte na Zkusit znovu.",
+    "rejectedLinkSubject": "Objednávka {number} šla na zákazníka OXO ERP zamítnutého pro její účet",
+    "rejectedLinkText": "Objednávka {number} vznikla v OXO ERP u zákazníka {customer}, kterého manažer pro tento účet zamítl. CRM je nepropojilo. Zkontrolujte objednávku a zákazníka v OXO ERP.",
     "stuckSubject": "Objednávka {number} čeká na OXO ERP už den",
     "stuckText": "Objednávka {number} čeká na odeslání do OXO ERP od {since}. Poslední chyba: {error}. Konektor to zkouší dál; zkontrolujte OXO ERP.",
     "missingSubject": "Objednávka {number}: v OXO ERP nenalezena",
-    "missingText": "Konektor už v OXO ERP nenachází objednávku CRM {number}. Objednávka v CRM si nechává svůj stav; pokud byla odstraněna, zrušte ji ručně."
+    "missingText": "Konektor už v OXO ERP nenachází objednávku CRM {number}. Objednávka v CRM si nechává svůj stav; pokud byla odstraněna, zrušte ji ručně.",
+    "proposalsSubject": "{count} zákazník(ů) z OXO ERP čeká na propojení",
+    "proposalsText": "Synchronizace našla {count} nových zákazníků z OXO ERP, kteří odpovídají účtu v CRM. Manažer každé propojení potvrdí nebo odmítne v Návrzích propojení."
   },
   "tab": {
     "title": "OXO ERP",
@@ -103,5 +108,22 @@
     "total": "Celkem",
     "status": "Stav",
     "delivery": "Dodání"
+  },
+  "proposals": {
+    "title": "Návrhy propojení",
+    "nav": "Návrhy propojení",
+    "empty": "Žádný zákazník nečeká na propojení.",
+    "help": "Zákazník z OXO ERP odpovídá jednomu účtu v CRM. Potvrzením je propojíte (další synchronizace účet aktualizuje), odmítnutím dostane zákazník vlastní účet. Odmítnutá dvojice se už znovu nenavrhne.",
+    "customer": "Zákazník z OXO ERP",
+    "account": "Účet v CRM",
+    "reason": "Shoda",
+    "found": "Nalezeno",
+    "confirm": "Potvrdit",
+    "reject": "Odmítnout",
+    "confirmedDone": "Potvrzeno. Další synchronizace účet propojí.",
+    "rejectedDone": "Odmítnuto. Další synchronizace zákazníkovi založí účet.",
+    "gone": "Tento návrh už není otevřený. Načtěte stránku znovu.",
+    "taken": "Tento účet je už propojený s jiným zákazníkem.",
+    "linked": "Tento zákazník je už propojený s účtem. Obnovte stránku."
   }
 }

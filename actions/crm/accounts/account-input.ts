@@ -30,3 +30,4 @@ export const accountFieldsSchema = z.strictObject({
   industry: z.string().optional(),
   pricelist_id: text,
 });
+// Who may choose the price list, and which lists: lib/crm/accounts/service.ts (assertPriceListChoice).
