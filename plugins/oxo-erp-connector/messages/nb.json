@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Kunden på ordren har ikke navn",
     "notOxoProduct": "Produktet {product} kommer ikke fra OXO ERP",
+    "rejectedCustomer": "Ikke sendt: en leder avviste koblingen av denne kontoen til OXO ERP-kunden {customer}, og OXO ERP ville lagt ordren på den kunden (samme IČO, eller samme navn og postnummer). Rett kunden i OXO ERP eller kontoens IČO, navn eller postnummer i CRM.",
     "linesMissing": "{count} linjer vises ikke: produktene finnes ikke i CRM"
   },
   "mail": {
@@ -87,6 +88,8 @@
     "pausedText": "Sending av ordrer til OXO ERP er satt på pause: {error}. Når OXO ERP tar imot ordrer igjen, klikker du Test tilkoblingen.",
     "orderFailedSubject": "Ordre {number} ble ikke sendt til OXO ERP",
     "orderFailedText": "Ordre {number} kunne ikke sendes til OXO ERP: {error}. Rett årsaken, og klikk deretter Prøv igjen på ordren.",
+    "rejectedLinkSubject": "Ordre {number} gikk til en OXO ERP-kunde som er avvist for kontoen",
+    "rejectedLinkText": "Ordre {number} ble opprettet i OXO ERP på kunden {customer}, som en leder avviste for denne kontoen. CRM koblet dem ikke. Sjekk ordren og kunden i OXO ERP.",
     "stuckSubject": "Ordre {number} har ventet på OXO ERP i et døgn",
     "stuckText": "Ordre {number} har ventet på å bli sendt til OXO ERP siden {since}. Siste feil: {error}. Koblingen fortsetter å prøve; sjekk OXO ERP.",
     "missingSubject": "Ordre {number}: finnes ikke i OXO ERP",
@@ -120,6 +123,7 @@
     "confirmedDone": "Bekreftet. Neste synkronisering kobler kontoen.",
     "rejectedDone": "Avvist. Neste synkronisering oppretter en konto for kunden.",
     "gone": "Dette forslaget er ikke lenger åpent. Last inn siden på nytt.",
-    "taken": "Denne kontoen er allerede koblet til en annen kunde."
+    "taken": "Denne kontoen er allerede koblet til en annen kunde.",
+    "linked": "Denne kunden er allerede koblet til en konto. Last inn siden på nytt."
   }
 }

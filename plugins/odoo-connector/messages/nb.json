@@ -148,6 +148,7 @@
     "confirmedDone": "Bekreftet. Neste synkronisering kobler kontoen.",
     "rejectedDone": "Avvist. Neste synkronisering oppretter en konto for kunden.",
     "gone": "Dette forslaget er ikke lenger åpent. Last inn siden på nytt.",
-    "taken": "Denne kontoen er allerede koblet til en annen kunde."
+    "taken": "Denne kontoen er allerede koblet til en annen kunde.",
+    "linked": "Denne kunden er allerede koblet til en konto. Last inn siden på nytt."
   }
 }

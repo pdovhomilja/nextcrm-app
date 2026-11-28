@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "The order's account has no name",
     "notOxoProduct": "Product {product} does not come from OXO ERP",
+    "rejectedCustomer": "Not sent: a manager rejected linking this account to OXO ERP customer {customer}, and OXO ERP would put the order on that customer (same IČO, or same name and zip). Fix the customer in OXO ERP or the account's IČO, name or zip in the CRM.",
     "linesMissing": "{count} lines not shown: products not in the CRM"
   },
   "mail": {
@@ -87,6 +88,8 @@
     "pausedText": "Sending orders to OXO ERP is paused: {error}. When OXO ERP accepts orders again, click Test connection.",
     "orderFailedSubject": "Order {number} was not sent to OXO ERP",
     "orderFailedText": "Order {number} could not be sent to OXO ERP: {error}. Fix the cause, then click Retry on the order.",
+    "rejectedLinkSubject": "Order {number} went to an OXO ERP customer rejected for its account",
+    "rejectedLinkText": "Order {number} was created in OXO ERP on customer {customer}, which a manager rejected for this account. The CRM did not link the two. Check the order and the customer in OXO ERP.",
     "stuckSubject": "Order {number} has been waiting for OXO ERP for a day",
     "stuckText": "Order {number} has been waiting to be sent to OXO ERP since {since}. Last error: {error}. The connector keeps trying; check OXO ERP.",
     "missingSubject": "Order {number}: not found in OXO ERP",
@@ -120,6 +123,7 @@
     "confirmedDone": "Confirmed. The next sync links the account.",
     "rejectedDone": "Rejected. The next sync creates an account for the customer.",
     "gone": "This proposal is no longer open. Reload the page.",
-    "taken": "This account is already linked to another customer."
+    "taken": "This account is already linked to another customer.",
+    "linked": "This customer is already linked to an account. Reload the page."
   }
 }

@@ -148,6 +148,7 @@
     "confirmedDone": "Bestätigt. Der nächste Sync verknüpft das Konto.",
     "rejectedDone": "Abgelehnt. Der nächste Sync legt ein Konto für den Kunden an.",
     "gone": "Dieser Vorschlag ist nicht mehr offen. Laden Sie die Seite neu.",
-    "taken": "Dieses Konto ist bereits mit einem anderen Kunden verknüpft."
+    "taken": "Dieses Konto ist bereits mit einem anderen Kunden verknüpft.",
+    "linked": "Dieser Kunde ist bereits mit einem Konto verknüpft. Laden Sie die Seite neu."
   }
 }

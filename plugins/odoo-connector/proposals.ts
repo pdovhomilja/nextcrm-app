@@ -2,11 +2,15 @@ import type { Ctx } from "./settings";
 import { K, type Proposal } from "./store";
 import { queueJob } from "./jobs";
 
-/** The stored proposal for this exact pair; a stale or forged pair is refused. */
+/** The stored proposal for this exact pair; a stale, forged or already linked pair is refused. */
 async function stored(ctx: Ctx, input: Record<string, string>): Promise<{ id: number; p: Proposal }> {
   const id = Number(input.partnerId);
   const p = Number.isInteger(id) ? await ctx.store.get<Proposal>(K.proposal(id)) : null;
   if (!p || p.accountId !== input.accountId) throw new Error(ctx.t("proposals.gone"));
+  // Linked meanwhile (an order send links on its own) or the account deleted: deciding would change nothing.
+  if (await ctx.store.get(K.partner(id))) throw new Error(ctx.t("proposals.linked"));
+  const account = await ctx.data.accounts.get(p.accountId);
+  if (!account || account.deletedAt != null) throw new Error(ctx.t("proposals.gone"));
   return { id, p };
 }
 

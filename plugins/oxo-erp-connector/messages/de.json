@@ -78,6 +78,7 @@
   "orders": {
     "noAccount": "Das Konto des Auftrags hat keinen Namen",
     "notOxoProduct": "Produkt {product} stammt nicht aus OXO ERP",
+    "rejectedCustomer": "Nicht gesendet: Ein Manager hat die Verknüpfung dieses Kontos mit dem OXO-ERP-Kunden {customer} abgelehnt, und OXO ERP würde den Auftrag diesem Kunden zuordnen (gleiche IČO oder gleicher Name und PLZ). Korrigieren Sie den Kunden in OXO ERP oder IČO, Name oder PLZ des Kontos im CRM.",
     "linesMissing": "{count} Positionen nicht angezeigt: Produkte nicht im CRM"
   },
   "mail": {
@@ -87,6 +88,8 @@
     "pausedText": "Das Senden von Aufträgen an OXO ERP ist pausiert: {error}. Wenn OXO ERP wieder Aufträge annimmt, klicken Sie auf Verbindung testen.",
     "orderFailedSubject": "Auftrag {number} wurde nicht an OXO ERP gesendet",
     "orderFailedText": "Auftrag {number} konnte nicht an OXO ERP gesendet werden: {error}. Beheben Sie die Ursache und klicken Sie im Auftrag auf Erneut versuchen.",
+    "rejectedLinkSubject": "Auftrag {number} ging an einen für sein Konto abgelehnten OXO-ERP-Kunden",
+    "rejectedLinkText": "Auftrag {number} wurde in OXO ERP beim Kunden {customer} angelegt, den ein Manager für dieses Konto abgelehnt hat. Das CRM hat die beiden nicht verknüpft. Prüfen Sie Auftrag und Kunden in OXO ERP.",
     "stuckSubject": "Auftrag {number} wartet seit einem Tag auf OXO ERP",
     "stuckText": "Auftrag {number} wartet seit {since} auf den Versand an OXO ERP. Letzter Fehler: {error}. Der Connector versucht es weiter; prüfen Sie OXO ERP.",
     "missingSubject": "Auftrag {number}: in OXO ERP nicht gefunden",
@@ -120,6 +123,7 @@
     "confirmedDone": "Bestätigt. Der nächste Sync verknüpft das Konto.",
     "rejectedDone": "Abgelehnt. Der nächste Sync legt ein Konto für den Kunden an.",
     "gone": "Dieser Vorschlag ist nicht mehr offen. Laden Sie die Seite neu.",
-    "taken": "Dieses Konto ist bereits mit einem anderen Kunden verknüpft."
+    "taken": "Dieses Konto ist bereits mit einem anderen Kunden verknüpft.",
+    "linked": "Dieser Kunde ist bereits mit einem Konto verknüpft. Laden Sie die Seite neu."
   }
 }

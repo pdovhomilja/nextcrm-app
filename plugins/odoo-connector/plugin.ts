@@ -16,7 +16,7 @@ import { AccountTab } from "./ui/AccountTab";
 export default definePlugin({
   id: "odoo-connector",
   name: "Odoo connector",
-  version: "0.5.0",
+  version: "0.5.1",
   sdk: "^0.2.7",
   description: "Imports customers, their people and the product catalog with price lists from an Odoo ERP and keeps them current; sends READY orders to Odoo as draft sale orders and brings their status back; imports confirmed Odoo orders and shows the customer's orders, open invoices and totals on the account.",
   permissions: ["http", "accounts:read", "accounts:write", "contacts:read", "contacts:write", "users:read", "notify", "products:read", "products:write", "priceLists:read", "priceLists:write", "orders:read", "orders:write"],
