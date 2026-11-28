@@ -65,8 +65,8 @@ export async function findOrCreateCustomer(ctx: Ctx, client: OdooClient, account
     for (const t of tries) {
       const rows = await client.call<Found[]>("res.partner", "search_read", { domain: t.domain, fields: ["id", "property_product_pricelist", "company_registry", "vat"], order: "id asc" });
       // A pair a manager rejected is no match, as in the sync: the account gets its own Odoo customer.
-      const p = rows.find(t.keep);
-      if (p && (await ctx.store.get(K.rejected(p.id, accountId)))) continue;
+      let p: Found | undefined;
+      for (const row of rows) if (!p && t.keep(row) && !(await ctx.store.get(K.rejected(row.id, accountId)))) p = row;
       if (p) {
         const owner = await ctx.store.get<{ accountId: string }>(K.partner(p.id));
         if (owner && owner.accountId !== accountId) throw new FinalError(ctx.t("orders.partnerLinked", { partner: String(p.id) }));

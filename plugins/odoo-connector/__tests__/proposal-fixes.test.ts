@@ -20,6 +20,15 @@ describe("order send honours a manager's reject", () => {
   });
 });
 
+describe("order send honours a manager's reject (several matches)", () => {
+  it("a rejected first match does not hide a second partner with the same number", async () => {
+    const { ctx, client, sales } = mkOrders({ sales: { partners: [odooCustomer(), odooCustomer({ id: 51 })] } });
+    await ctx.store.set(K.rejected(50, "a1"), { at: now.toISOString() });
+    expect(await findOrCreateCustomer(ctx, client, account(), 9, now)).toEqual({ partnerId: 51, created: false });
+    expect(sales.partners).toHaveLength(2);
+  });
+});
+
 describe("a proposal closes once its customer is linked by any path", () => {
   const proposal: Proposal = { partnerId: 50, name: "Bubble s.r.o.", accountId: "a1", reason: "number", foundAt: now.toISOString() };
   const pair = { partnerId: "50", accountId: "a1" };
@@ -50,6 +59,17 @@ describe("a proposal closes once its customer is linked by any path", () => {
     await expect(act(ctx, pair, now)).rejects.toThrow("proposals.gone");
     expect(await ctx.store.get(K.job("sync"))).toBeNull();
   });
+
+  it("the next sync clears a proposal whose account was deleted; the customer gets its own account", async () => {
+    const accounts = [{ id: "a1", name: "Old name", company_id: "27082440", billing_country: "CZ", deletedAt: null as Date | null }];
+    const { ctx, client } = mk([company(1, { company_registry: "27082440" })], accounts);
+    await runSync(ctx, client, now);
+    expect(await ctx.store.get(K.proposal(1))).toMatchObject({ accountId: "a1" });
+    accounts[0].deletedAt = now;
+    await runSync(ctx, client, new Date(now.getTime() + 60_000));
+    expect(await ctx.store.get(K.proposal(1))).toBeNull();
+    expect(await ctx.store.get(K.partner(1))).toEqual({ accountId: accounts[1].id });
+  });
 });
 
 describe("a confirmed pair is linked even when Odoo archived the customer", () => {
@@ -76,5 +96,22 @@ describe("a confirmed pair is linked even when Odoo archived the customer", () =
     await runSync(ctx, client, new Date(now.getTime() + 60_000));
     expect(await ctx.store.get(K.partner(1))).toBeNull();
     expect(await ctx.store.get(K.account("a1"))).toMatchObject({ partnerId: 2 });
+  });
+
+  it("a confirmed key is removed once the pair is linked, or once its account is deleted", async () => {
+    const accounts = [
+      { id: "a1", name: "Old name", company_id: "27082440", billing_country: "CZ", deletedAt: null as Date | null },
+      { id: "a2", name: "Gone", company_id: "27082441", billing_country: "CZ", deletedAt: now as Date | null },
+    ];
+    const { ctx, client } = mk([company(1, { company_registry: "27082440" }), company(2, { company_registry: "27082441", active: false })], accounts);
+    await runSync(ctx, client, now);
+    await confirmProposal(ctx, { partnerId: "1", accountId: "a1" }, now);
+    await ctx.store.set(K.confirmed(2, "a2"), { at: now.toISOString() });
+    await runSync(ctx, client, new Date(now.getTime() + 60_000));
+    await runSync(ctx, client, new Date(now.getTime() + 120_000));
+    expect(await ctx.store.get(K.partner(1))).toEqual({ accountId: "a1" });
+    expect(await ctx.store.get(K.confirmed(1, "a1"))).toBeNull();
+    expect(await ctx.store.get(K.confirmed(2, "a2"))).toBeNull();
+    expect(await ctx.store.get(K.partner(2))).toBeNull();
   });
 });

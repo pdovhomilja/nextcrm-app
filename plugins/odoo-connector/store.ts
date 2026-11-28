@@ -34,6 +34,13 @@ export const K = {
   indexed: "meta:indexed",                            // → { at } the 0.4.0 order index was built from order: links
 };
 
+/** Ids back out of the keys above (account ids are uuids, so ":" only separates). */
+export const partnerIdOf = (key: string) => Number(key.slice("partner:".length));
+export const confirmedPair = (key: string) => {
+  const [, partnerId, accountId] = key.split(":");
+  return { partnerId: Number(partnerId), accountId };
+};
+
 export interface AccountLink {
   partnerId: number;
   syncedAt: string;
