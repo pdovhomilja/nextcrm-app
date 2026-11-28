@@ -6,7 +6,7 @@ import { tell, type Ctx } from "./settings";
 import { syncCatalog } from "./catalog";
 import { syncOrderStatuses } from "./orders-status";
 import { syncOrdersIn } from "./orders-in";
-import { K, type AccountLink, type CatalogCounts, type Conflict, type Proposal, type RunSummary } from "./store";
+import { K, confirmedPair, partnerIdOf, type AccountLink, type CatalogCounts, type Conflict, type Proposal, type RunSummary } from "./store";
 
 const PAGE = 100;
 const OVERLAP_MS = 2 * 60_000;
@@ -50,14 +50,36 @@ async function ownerFor(r: Run, user: M2O | undefined): Promise<string | null> {
   return r.owners.get(user[0]) ?? null;
 }
 
+/** A confirmed pair can still be linked: the account is live and no other partner holds it (an account is never shared). */
+async function linkable(ctx: Ctx, partnerId: number, accountId: string): Promise<boolean> {
+  const acc = await ctx.data.accounts.get(accountId);
+  const held = await ctx.store.get<{ partnerId: number }>(K.account(accountId));
+  return !!acc && acc.deletedAt == null && (!held || held.partnerId === partnerId);
+}
+
+/** The account a manager confirmed for this partner, if it can still be linked. */
+async function confirmedAccount(ctx: Ctx, partnerId: number): Promise<string | null> {
+  for (const e of await ctx.store.list(K.confirmed(partnerId, ""))) {
+    const { accountId } = confirmedPair(e.key);
+    if (await linkable(ctx, partnerId, accountId)) return accountId;
+  }
+  return null;
+}
+
 async function syncCustomer(r: Run, p: OdooPartner): Promise<void> {
   const { ctx, dry } = r;
   const link = await ctx.store.get<{ accountId: string }>(K.partner(p.id));
   if (p.active === false || !p.customer_rank) {
     if (!dry) await ctx.store.delete(K.conflict(p.id));
-    if (link && !dry) {
-      const prev = await ctx.store.get<AccountLink>(K.account(link.accountId));
-      await ctx.store.set(K.account(link.accountId), { partnerId: p.id, salesperson: prev?.salesperson ?? null, syncedAt: r.now.toISOString(), archived: p.active === false, notCustomer: !p.customer_rank, odooPriceList: prev?.odooPriceList ?? null } satisfies AccountLink);
+    // A pair a manager confirmed is linked even when Odoo archived the customer (or dropped its rank) meanwhile.
+    const accountId = link?.accountId ?? (dry ? null : await confirmedAccount(ctx, p.id));
+    if (accountId && !dry) {
+      if (!link) {
+        await ctx.store.set(K.partner(p.id), { accountId });
+        await ctx.store.delete(K.proposal(p.id));
+      }
+      const prev = await ctx.store.get<AccountLink>(K.account(accountId));
+      await ctx.store.set(K.account(accountId), { partnerId: p.id, salesperson: prev?.salesperson ?? null, syncedAt: r.now.toISOString(), archived: p.active === false, notCustomer: !p.customer_rank, odooPriceList: prev?.odooPriceList ?? null } satisfies AccountLink);
     }
     r.counts.skipped++;
     return;
@@ -174,7 +196,7 @@ async function pages(r: Run, domain: unknown[], order: string, fn: (r: Run, p: O
   }
 }
 
-const linkedIds = async (ctx: Ctx) => (await ctx.store.list("partner:")).map((e) => Number(e.key.slice(8)));
+const linkedIds = async (ctx: Ctx) => (await ctx.store.list("partner:")).map((e) => partnerIdOf(e.key));
 const newest = (rows: OdooPartner[], prev: string | null) => rows.reduce<string | null>((m, p) => (!m || p.write_date > m ? p.write_date : m), prev);
 
 async function firstImport(r: Run): Promise<string | null> {
@@ -199,6 +221,15 @@ async function incremental(r: Run, cursor: string): Promise<string | null> {
   const linked = await linkedIds(r.ctx);
   await pages(r, [["write_date", ">", since], ["parent_id", "=", false], "|", ["customer_rank", ">", 0], ["id", "in", linked]], "write_date asc, id asc", syncCustomer, { archived: true, onPage: track });
   await pages(r, [...CUSTOMER, ["active", "=", true], ["id", "not in", linked]], "id asc", syncCustomer);
+  // Confirmed pairs Odoo did not change: the sweep above skips archived customers. A key is done once its
+  // partner is linked or the pair can no longer be linked, so it is not re-read every run.
+  const confirmed: number[] = [];
+  for (const e of await r.ctx.store.list("confirmed:")) {
+    const { partnerId, accountId } = confirmedPair(e.key);
+    if (linked.includes(partnerId) || !(await linkable(r.ctx, partnerId, accountId))) { if (!r.dry) await r.ctx.store.delete(e.key); }
+    else confirmed.push(partnerId);
+  }
+  if (confirmed.length) await pages(r, [["id", "in", confirmed]], "id asc", syncCustomer, { archived: true });
   const retry = (await r.ctx.store.list("retry:")).map((e) => Number(e.key.slice(6)));
   if (retry.length) await pages(r, [["id", "in", retry]], "id asc", dispatch, { archived: true });
   const parents = await linkedIds(r.ctx);

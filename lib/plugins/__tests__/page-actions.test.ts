@@ -13,6 +13,7 @@ import { getPluginState } from "@/lib/plugins/state";
 import { findPlugin } from "@/lib/plugins/registry";
 import { createPluginContext } from "@/lib/plugins/context";
 import { writePluginLog } from "@/lib/plugins/log";
+import { revalidatePath } from "next/cache";
 import { runPluginPageActionAction } from "@/app/[locale]/(routes)/p/_actions/page-actions";
 
 const as = (role: string) => {
@@ -31,6 +32,8 @@ it.each(["manager", "admin"])("runs a page action for a %s with the given input,
   await expect(runPluginPageActionAction("p", "confirm", { id: "7" })).resolves.toEqual({ ok: true, message: "Linked" });
   expect(handler).toHaveBeenCalledWith({ id: "ctx" }, { id: "7" });
   expect(createPluginContext).toHaveBeenCalledWith(expect.objectContaining({ actor: { type: "user", userId: "u1", role } }));
+  // The route pattern, [locale] segment and group included: a bare "/p/<id>" matches no page of this app.
+  expect(revalidatePath).toHaveBeenCalledWith("/[locale]/(routes)/p/[pluginId]", "layout");
 });
 
 it("refuses a role the action does not list, a disabled plugin and an unknown action", async () => {

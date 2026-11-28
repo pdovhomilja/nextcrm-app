@@ -148,6 +148,7 @@
     "confirmedDone": "Potvrzeno. Další synchronizace účet propojí.",
     "rejectedDone": "Odmítnuto. Další synchronizace zákazníkovi založí účet.",
     "gone": "Tento návrh už není otevřený. Načtěte stránku znovu.",
-    "taken": "Tento účet je už propojený s jiným zákazníkem."
+    "taken": "Tento účet je už propojený s jiným zákazníkem.",
+    "linked": "Tento zákazník je už propojený s účtem. Obnovte stránku."
   }
 }
