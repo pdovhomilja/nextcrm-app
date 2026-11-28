@@ -51,8 +51,14 @@ export async function orderBody(ctx: Ctx, order: RecordData): Promise<Record<str
 }
 
 /** The answer tells us the OXO ERP customer (new or matched) and a new delivery address: the account keeps both. */
-async function linkCustomer(ctx: Ctx, accountId: string, o: OxoOrder, body: Record<string, unknown>, now: Date): Promise<void> {
+async function linkCustomer(ctx: Ctx, accountId: string, o: OxoOrder, body: Record<string, unknown>, now: Date, number: string): Promise<void> {
   const prev = await ctx.store.get<AccountLink>(K.account(accountId));
+  // Backstop to refuseRejected (a customer created meanwhile, or a matching difference): a rejected pair is never linked.
+  if (!prev && (await ctx.store.get(K.rejected(o.customerId, accountId)))) {
+    ctx.log.warn(`Order ${number} went to OXO ERP customer ${o.customerId}, rejected for account ${accountId}: not linked`, { accountId, customerId: o.customerId });
+    await tell(ctx, { roles: ["admin"], subject: ctx.t("mail.rejectedLinkSubject", { number }), text: ctx.t("mail.rejectedLinkText", { number, customer: String(o.customerId) }) });
+    return;
+  }
   const link: AccountLink = prev ?? { customerId: o.customerId, syncedAt: now.toISOString(), priceListId: o.priceListId, addresses: [] };
   const sent = body.deliveryAddress as { name: string; street?: string; city?: string; zip?: string; country?: string } | undefined;
   if (sent && o.deliveryAddressId != null && !link.addresses.some((a) => a.id === o.deliveryAddressId)) {
@@ -92,7 +98,7 @@ async function send(ctx: Ctx, client: OxoClient, order: RecordData, now: Date): 
   await ctx.store.set(K.order(id), {
     oxoId: o.id, number: o.number, state: o.state, delivery: o.delivery, deliveries: o.deliveries, belowList, sentAt: now.toISOString(), checkedAt: now.toISOString(),
   } satisfies OrderLink);
-  await linkCustomer(ctx, order.accountId as string, o, body, now);
+  await linkCustomer(ctx, order.accountId as string, o, body, now, String(order.number));
   await ctx.store.delete(K.send(id));
   ctx.log.info(`Order ${String(order.number)} sent to OXO ERP as ${o.number}`, { orderId: id, oxoId: o.id });
 }

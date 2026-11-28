@@ -88,6 +88,8 @@
     "pausedText": "Sending orders to OXO ERP is paused: {error}. When OXO ERP accepts orders again, click Test connection.",
     "orderFailedSubject": "Order {number} was not sent to OXO ERP",
     "orderFailedText": "Order {number} could not be sent to OXO ERP: {error}. Fix the cause, then click Retry on the order.",
+    "rejectedLinkSubject": "Order {number} went to an OXO ERP customer rejected for its account",
+    "rejectedLinkText": "Order {number} was created in OXO ERP on customer {customer}, which a manager rejected for this account. The CRM did not link the two. Check the order and the customer in OXO ERP.",
     "stuckSubject": "Order {number} has been waiting for OXO ERP for a day",
     "stuckText": "Order {number} has been waiting to be sent to OXO ERP since {since}. Last error: {error}. The connector keeps trying; check OXO ERP.",
     "missingSubject": "Order {number}: not found in OXO ERP",

@@ -88,6 +88,8 @@
     "pausedText": "Надсилання замовлень до OXO ERP призупинено: {error}. Коли OXO ERP знову прийматиме замовлення, натисніть Перевірити з'єднання.",
     "orderFailedSubject": "Замовлення {number} не надіслано до OXO ERP",
     "orderFailedText": "Замовлення {number} не вдалося надіслати до OXO ERP: {error}. Усуньте причину, потім натисніть Повторити на замовленні.",
+    "rejectedLinkSubject": "Замовлення {number} потрапило до клієнта OXO ERP, відхиленого для цього запису",
+    "rejectedLinkText": "Замовлення {number} створено в OXO ERP у клієнта {customer}, якого менеджер відхилив для цього запису. CRM їх не пов'язала. Перевірте замовлення й клієнта в OXO ERP.",
     "stuckSubject": "Замовлення {number} чекає на OXO ERP вже добу",
     "stuckText": "Замовлення {number} чекає на надсилання до OXO ERP з {since}. Остання помилка: {error}. Конектор пробує далі; перевірте OXO ERP.",
     "missingSubject": "Замовлення {number}: не знайдено в OXO ERP",

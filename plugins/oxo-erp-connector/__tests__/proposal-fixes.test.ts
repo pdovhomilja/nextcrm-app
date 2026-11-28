@@ -55,6 +55,17 @@ describe("order send holds an order that OXO ERP would put on a rejected custome
     expect(await sendOrder(t.ctx, t.client, "o1", now)).toBe("sent");
   });
 
+  it("backstop: when OXO ERP still answers with a rejected customer, the order stays sent but the CRM links nothing and tells admins", async () => {
+    const t = await setup();
+    t.oxo.customers = [customer(800, { ico: "19737955" })];   // the check sees a customer that is not rejected
+    await rejected(t);
+    expect(await sendOrder(t.ctx, t.client, "o1", now)).toBe("sent");   // answer() puts the order on customer 900
+    expect(await t.ctx.store.get(K.account("a1"))).toBeNull();
+    expect(await t.ctx.store.get(K.customer(900))).toBeNull();
+    expect(t.ctx.logs).toEqual(expect.arrayContaining([expect.objectContaining({ level: "warn" })]));
+    expect(t.ctx.notifications).toEqual([expect.objectContaining({ roles: ["admin"], subject: "mail.rejectedLinkSubject" })]);
+  });
+
   it("an account without a rejected pair, or a linked account, is sent without reading the customer list", async () => {
     const t = await setup();
     expect(await sendOrder(t.ctx, t.client, "o1", now)).toBe("sent");
