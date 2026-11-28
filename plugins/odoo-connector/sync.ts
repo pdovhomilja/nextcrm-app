@@ -50,14 +50,32 @@ async function ownerFor(r: Run, user: M2O | undefined): Promise<string | null> {
   return r.owners.get(user[0]) ?? null;
 }
 
+/** The live account a manager confirmed for this partner, unless another partner holds it (an account is never shared). */
+async function confirmedAccount(ctx: Ctx, partnerId: number): Promise<string | null> {
+  const prefix = K.confirmed(partnerId, "");
+  for (const e of await ctx.store.list(prefix)) {
+    const accountId = e.key.slice(prefix.length);
+    const acc = await ctx.data.accounts.get(accountId);
+    const held = await ctx.store.get<{ partnerId: number }>(K.account(accountId));
+    if (acc && acc.deletedAt == null && (!held || held.partnerId === partnerId)) return accountId;
+  }
+  return null;
+}
+
 async function syncCustomer(r: Run, p: OdooPartner): Promise<void> {
   const { ctx, dry } = r;
   const link = await ctx.store.get<{ accountId: string }>(K.partner(p.id));
   if (p.active === false || !p.customer_rank) {
     if (!dry) await ctx.store.delete(K.conflict(p.id));
-    if (link && !dry) {
-      const prev = await ctx.store.get<AccountLink>(K.account(link.accountId));
-      await ctx.store.set(K.account(link.accountId), { partnerId: p.id, salesperson: prev?.salesperson ?? null, syncedAt: r.now.toISOString(), archived: p.active === false, notCustomer: !p.customer_rank, odooPriceList: prev?.odooPriceList ?? null } satisfies AccountLink);
+    // A pair a manager confirmed is linked even when Odoo archived the customer (or dropped its rank) meanwhile.
+    const accountId = link?.accountId ?? (dry ? null : await confirmedAccount(ctx, p.id));
+    if (accountId && !dry) {
+      if (!link) {
+        await ctx.store.set(K.partner(p.id), { accountId });
+        await ctx.store.delete(K.proposal(p.id));
+      }
+      const prev = await ctx.store.get<AccountLink>(K.account(accountId));
+      await ctx.store.set(K.account(accountId), { partnerId: p.id, salesperson: prev?.salesperson ?? null, syncedAt: r.now.toISOString(), archived: p.active === false, notCustomer: !p.customer_rank, odooPriceList: prev?.odooPriceList ?? null } satisfies AccountLink);
     }
     r.counts.skipped++;
     return;
@@ -199,6 +217,9 @@ async function incremental(r: Run, cursor: string): Promise<string | null> {
   const linked = await linkedIds(r.ctx);
   await pages(r, [["write_date", ">", since], ["parent_id", "=", false], "|", ["customer_rank", ">", 0], ["id", "in", linked]], "write_date asc, id asc", syncCustomer, { archived: true, onPage: track });
   await pages(r, [...CUSTOMER, ["active", "=", true], ["id", "not in", linked]], "id asc", syncCustomer);
+  // Confirmed pairs Odoo did not change: the sweep above skips archived customers.
+  const confirmed = (await r.ctx.store.list("confirmed:")).map((e) => Number(e.key.split(":")[1])).filter((id) => !linked.includes(id));
+  if (confirmed.length) await pages(r, [["id", "in", confirmed]], "id asc", syncCustomer, { archived: true });
   const retry = (await r.ctx.store.list("retry:")).map((e) => Number(e.key.slice(6)));
   if (retry.length) await pages(r, [["id", "in", retry]], "id asc", dispatch, { archived: true });
   const parents = await linkedIds(r.ctx);

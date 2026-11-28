@@ -148,6 +148,7 @@
     "confirmedDone": "Confirmed. The next sync links the account.",
     "rejectedDone": "Rejected. The next sync creates an account for the customer.",
     "gone": "This proposal is no longer open. Reload the page.",
-    "taken": "This account is already linked to another customer."
+    "taken": "This account is already linked to another customer.",
+    "linked": "This customer is already linked to an account. Reload the page."
   }
 }
