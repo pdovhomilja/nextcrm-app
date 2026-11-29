@@ -77,7 +77,7 @@ A stage move over MCP behaves like one in the web app: it restarts the stage tim
 
 ### Targets (6 tools)
 
-- **crm_list_targets** — List CRM targets created by the authenticated user
+- **crm_list_targets** — List CRM targets the caller is allowed to see
 - **crm_get_target** — Get a single CRM target by ID
 - **crm_search_targets** — Search targets by name, email, or company (substring match)
 - **crm_create_target** — Create a new CRM target

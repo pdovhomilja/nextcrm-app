@@ -1,0 +1,78 @@
+import { prismadb } from "@/lib/prisma";
+import type { AuthzUser } from "@/lib/authz/session";
+import { SCOPED_ROLES } from "@/lib/authz/roles";
+import { AuthorizationError } from "@/lib/authz/errors";
+import { assertCanWriteTarget } from "@/lib/authz/scopes/crm";
+import { assertTargetEditable } from "@/lib/campaigns/approval-lock";
+import { writeAuditLog, diffObjects } from "@/lib/audit-log";
+import { inngest } from "@/inngest/client";
+import { TARGET_FIELDS, TargetError, type TargetInput } from "./types";
+
+// Target writes for every caller: server actions and MCP tools. The scope
+// check, the campaign approval lock, the audit log and crm/target.saved live
+// here; revalidatePath stays in the actions. Targets have no partner rule: a
+// partner is refused on every write. A locked campaign throws
+// CampaignLockedError, which each caller maps to its own response.
+
+async function guard(check: () => Promise<void>) {
+  try { await check(); } catch (e) { if (e instanceof AuthorizationError) throw new TargetError("forbidden"); throw e; }
+}
+
+// assertCanWriteTarget ignores deletedAt, so writes check it here. A soft-deleted target is refused like an
+// out-of-scope one, so the answer does not tell a deleted row from a foreign one.
+async function liveTarget(id: string) {
+  const row = await prismadb.crm_Targets.findUnique({ where: { id, deletedAt: null } });
+  if (!row) throw new TargetError("forbidden");
+  return row;
+}
+
+// Only the columns in TargetInput, whatever else the caller sent.
+function fields(input: TargetInput): TargetInput {
+  const out: Record<string, unknown> = {};
+  for (const key of TARGET_FIELDS) if (key in input) out[key] = input[key];
+  return out as TargetInput;
+}
+
+function emitSaved(targetId: string) {
+  void inngest.send({ name: "crm/target.saved", data: { record_id: targetId } });
+}
+
+/** The caller becomes the creator. A target without a last name stores "" (the form allows a company only). */
+export async function createTarget(user: AuthzUser, input: TargetInput) {
+  if (!SCOPED_ROLES.has(user.role)) throw new TargetError("forbidden");
+  const { last_name, ...rest } = fields(input);
+  const target = await prismadb.crm_Targets.create({ data: { last_name: last_name ?? "", ...rest, created_by: user.id } });
+  await writeAuditLog({ entityType: "target", entityId: target.id, action: "created", changes: null, userId: user.id });
+  emitSaved(target.id);
+  return target;
+}
+
+/** Scope first, so the lock message never reveals a target the caller can't write. */
+export async function updateTarget(user: AuthzUser, id: string, input: TargetInput) {
+  await guard(() => assertCanWriteTarget(user, id));
+  const before = await liveTarget(id);
+  const data = fields(input);
+  await assertTargetEditable(user, id, data as Record<string, unknown>);
+  const target = await prismadb.crm_Targets.update({ where: { id }, data: { ...data, updatedBy: user.id } });
+  const changes = diffObjects(before as Record<string, unknown>, target as Record<string, unknown>);
+  await writeAuditLog({ entityType: "target", entityId: id, action: "updated", changes, userId: user.id });
+  emitSaved(id);
+  return target;
+}
+
+/** Soft delete. No event: reads filter deletedAt. */
+export async function deleteTarget(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteTarget(user, id));
+  await liveTarget(id);
+  const target = await prismadb.crm_Targets.update({ where: { id }, data: { deletedAt: new Date(), deletedBy: user.id } });
+  await writeAuditLog({ entityType: "target", entityId: id, action: "deleted", changes: null, userId: user.id });
+  return target;
+}
+
+/** Admin only. */
+export async function restoreTarget(user: AuthzUser, id: string) {
+  if (user.role !== "admin") throw new TargetError("forbidden");
+  const target = await prismadb.crm_Targets.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
+  await writeAuditLog({ entityType: "target", entityId: id, action: "restored", changes: null, userId: user.id });
+  return target;
+}

@@ -16,7 +16,8 @@ export type AuditEntityType =
   | "price_list_rule"
   | "product_category"
   | "order"
-  | "user";
+  | "user"
+  | "target";
 
 export type AuditAction =
   | "created"
