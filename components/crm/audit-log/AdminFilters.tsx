@@ -56,6 +56,8 @@ export function AdminFilters({
           <SelectItem value="lead">Lead</SelectItem>
           <SelectItem value="opportunity">Opportunity</SelectItem>
           <SelectItem value="contract">Contract</SelectItem>
+          <SelectItem value="target">Target</SelectItem>
+          <SelectItem value="target_list">Target list</SelectItem>
         </SelectContent>
       </Select>
 
