@@ -12,7 +12,7 @@ jest.mock("@/lib/campaigns/approval-lock", () => {
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_TargetLists: { create: jest.fn(), update: jest.fn(), findUnique: jest.fn() },
-    targetsToTargetLists: { findMany: jest.fn(), createMany: jest.fn(), deleteMany: jest.fn() },
+    targetsToTargetLists: { findMany: jest.fn(), createManyAndReturn: jest.fn(), deleteMany: jest.fn() },
   },
 }));
 
@@ -40,7 +40,7 @@ const SAVED = [{ name: "crm/target-list.saved", data: { record_id: "L" } }];
 const nothingWritten = () => {
   expect(db.crm_TargetLists.create).not.toHaveBeenCalled();
   expect(db.crm_TargetLists.update).not.toHaveBeenCalled();
-  expect(db.targetsToTargetLists.createMany).not.toHaveBeenCalled();
+  expect(db.targetsToTargetLists.createManyAndReturn).not.toHaveBeenCalled();
   expect(db.targetsToTargetLists.deleteMany).not.toHaveBeenCalled();
   expect(writeAuditLog).not.toHaveBeenCalled();
   expect(inngest.send).not.toHaveBeenCalled();
@@ -53,7 +53,7 @@ beforeEach(() => {
   db.crm_TargetLists.update.mockImplementation(async ({ data }) => ({ ...STORED, ...data }));
   db.crm_TargetLists.findUnique.mockResolvedValue(STORED);
   db.targetsToTargetLists.findMany.mockResolvedValue([]);
-  db.targetsToTargetLists.createMany.mockImplementation(async ({ data }) => ({ count: data.length }));
+  db.targetsToTargetLists.createManyAndReturn.mockImplementation(async ({ data }) => data.map(({ target_id }: { target_id: string }) => ({ target_id })));
   db.targetsToTargetLists.deleteMany.mockResolvedValue({ count: 1 });
   (filterAuthorizedTargetIds as jest.Mock).mockImplementation(async (_u, ids) => ids);
 });
@@ -123,12 +123,14 @@ describe("deleteTargetList", () => {
 });
 
 describe("addTargetsToList", () => {
-  it("links only reachable targets not yet in the list, audits them and sends crm/target-list.saved", async () => {
+  it("links only reachable targets, audits the rows it inserted and sends crm/target-list.saved", async () => {
     (filterAuthorizedTargetIds as jest.Mock).mockResolvedValueOnce(["t1", "t2"]);
-    db.targetsToTargetLists.findMany.mockResolvedValueOnce([{ target_id: "t1" }]);
+    // t1 is already a member, so skipDuplicates inserts only t2.
+    db.targetsToTargetLists.createManyAndReturn.mockResolvedValueOnce([{ target_id: "t2" }]);
     const res = await svc.addTargetsToList(USER, "L", ["t1", "t2", "t3"]);
-    expect(db.targetsToTargetLists.createMany.mock.calls[0][0]).toEqual({
-      data: [{ target_id: "t2", target_list_id: "L" }], skipDuplicates: true,
+    expect(db.targetsToTargetLists.createManyAndReturn.mock.calls[0][0]).toEqual({
+      data: [{ target_id: "t1", target_list_id: "L" }, { target_id: "t2", target_list_id: "L" }],
+      skipDuplicates: true, select: { target_id: true },
     });
     expect(res).toEqual({ count: 1, targetIds: ["t1", "t2"] });
     expect(audits()).toEqual([{
@@ -138,8 +140,16 @@ describe("addTargetsToList", () => {
     expect(events()).toEqual(SAVED);
   });
 
+  it("audits only what this call inserted when another add got there first", async () => {
+    // A concurrent add inserted t1 after any pre-read could have run; this call inserts t2 only.
+    db.targetsToTargetLists.findMany.mockResolvedValue([]);
+    db.targetsToTargetLists.createManyAndReturn.mockResolvedValueOnce([{ target_id: "t2" }]);
+    await svc.addTargetsToList(USER, "L", ["t1", "t2"]);
+    expect(audits()[0].changes).toEqual([{ field: "targets", old: null, new: ["t2"] }]);
+  });
+
   it("writes no audit row and no event when nothing was added", async () => {
-    db.targetsToTargetLists.findMany.mockResolvedValueOnce([{ target_id: "t1" }]);
+    db.targetsToTargetLists.createManyAndReturn.mockResolvedValueOnce([]);
     expect(await svc.addTargetsToList(USER, "L", ["t1"])).toEqual({ count: 0, targetIds: ["t1"] });
     expect(writeAuditLog).not.toHaveBeenCalled();
     expect(inngest.send).not.toHaveBeenCalled();

@@ -8,7 +8,7 @@ export const addTargetsToList = async (targetListId: string, targetIds: string[]
   }
 
   // Targets the caller cannot access are dropped by the service.
-  return runTargetListAction({ failure: "Failed to add targets to list" }, async (user) => {
+  return runTargetListAction({ verb: "add" }, async (user) => {
     const { count } = await svc.addTargetsToList(user, targetListId, targetIds);
     return { added: count };
   });

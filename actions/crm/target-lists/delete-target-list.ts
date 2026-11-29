@@ -5,7 +5,7 @@ import { runTargetListAction } from "./run";
 export const deleteTargetList = async (targetListId: string) => {
   if (!targetListId) return { error: "targetListId is required" };
 
-  return runTargetListAction({ failure: "Failed to delete target list" }, async (user) => {
+  return runTargetListAction({ verb: "delete" }, async (user) => {
     await svc.deleteTargetList(user, targetListId);
     return { success: true };
   });

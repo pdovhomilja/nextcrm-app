@@ -6,7 +6,7 @@ export const restoreTargetList = async (targetListId: string) => {
   if (!targetListId) return { error: "targetListId is required" };
 
   return runTargetListAction(
-    { failure: "Failed to restore target list", alsoRevalidate: "/[locale]/(routes)/admin/audit-log" },
+    { verb: "restore", alsoRevalidate: "/[locale]/(routes)/admin/audit-log" },
     async (user) => {
       await svc.restoreTargetList(user, targetListId);
       return { success: true };

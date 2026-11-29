@@ -6,13 +6,23 @@ import type { AuthzUser } from "@/lib/authz";
 import { CampaignLockedError } from "@/lib/campaigns/approval-lock";
 import { TargetListError } from "@/lib/crm/target-lists/types";
 
-type Options = { failure: string; alsoRevalidate?: string };
+// The messages the actions returned before the service; add and remove name the members.
+const FAILED = {
+  create: "Failed to create target list",
+  update: "Failed to update target list",
+  delete: "Failed to delete target list",
+  restore: "Failed to restore target list",
+  add: "Failed to add targets to list",
+  remove: "Failed to remove target from list",
+};
+
+type Options = { verb: keyof typeof FAILED; alsoRevalidate?: string };
 
 // `error?: undefined` keeps `res.error` readable on success, as callers use it.
 type Result<T> = (T & { error?: undefined }) | { error: string };
 
 export async function runTargetListAction<T>(
-  { failure, alsoRevalidate }: Options,
+  { verb, alsoRevalidate }: Options,
   fn: (user: AuthzUser) => Promise<T>,
 ): Promise<Result<T>> {
   let user: AuthzUser;
@@ -25,6 +35,7 @@ export async function runTargetListAction<T>(
   } catch (error) {
     if (error instanceof TargetListError) return { error: "Forbidden" };
     if (error instanceof CampaignLockedError) return { error: error.message };
-    return { error: failure };
+    console.log(`[${verb.toUpperCase()}_TARGET_LIST]`, error);
+    return { error: FAILED[verb] };
   }
 }

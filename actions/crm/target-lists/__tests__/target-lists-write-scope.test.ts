@@ -34,7 +34,7 @@ jest.mock("@/lib/prisma", () => ({
     },
     targetsToTargetLists: {
       findMany: jest.fn().mockResolvedValue([]),
-      createMany: jest.fn().mockResolvedValue({ count: 1 }),
+      createManyAndReturn: jest.fn().mockResolvedValue([{ target_id: "t1" }]),
       deleteMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
   },
@@ -57,7 +57,7 @@ const authed = requireAuthenticated as jest.Mock;
 const assertList = assertCanWriteTargetList as jest.Mock;
 const filterTargets = filterAuthorizedTargetIds as jest.Mock;
 const tlUpdate = prismadb.crm_TargetLists.update as jest.Mock;
-const linkCreateMany = prismadb.targetsToTargetLists.createMany as jest.Mock;
+const linkCreateMany = prismadb.targetsToTargetLists.createManyAndReturn as jest.Mock;
 const linkDelete = prismadb.targetsToTargetLists.deleteMany as jest.Mock;
 const linkFind = prismadb.targetsToTargetLists.findMany as jest.Mock;
 
@@ -131,5 +131,11 @@ describe("removeTargetFromList", () => {
     await removeTargetFromList("tl-1", "t1");
     expect(assertList).toHaveBeenCalledWith(OWNER, "tl-1");
     expect(linkDelete).toHaveBeenCalled();
+  });
+
+  it("returns the remove error for a target that is not in the list", async () => {
+    linkFind.mockResolvedValueOnce([]);
+    await expect(removeTargetFromList("tl-1", "t1")).resolves.toEqual({ error: "Failed to remove target from list" });
+    expect(linkDelete).not.toHaveBeenCalled();
   });
 });

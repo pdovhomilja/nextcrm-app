@@ -16,7 +16,7 @@ jest.mock("@/lib/prisma", () => ({
     crm_campaigns: { count: jest.fn() },
     crm_Targets: { findMany: jest.fn() },
     crm_TargetLists: { create: jest.fn(), update: jest.fn(), findUnique: jest.fn(), findFirst: jest.fn() },
-    targetsToTargetLists: { findMany: jest.fn(), createMany: jest.fn(), deleteMany: jest.fn() },
+    targetsToTargetLists: { findMany: jest.fn(), createManyAndReturn: jest.fn(), deleteMany: jest.fn() },
   },
 }));
 
@@ -72,7 +72,7 @@ function sideEffects() {
   };
 }
 const writes = () =>
-  [db.crm_TargetLists.create, db.crm_TargetLists.update, db.targetsToTargetLists.createMany, db.targetsToTargetLists.deleteMany]
+  [db.crm_TargetLists.create, db.crm_TargetLists.update, db.targetsToTargetLists.createManyAndReturn, db.targetsToTargetLists.deleteMany]
     .flatMap((m) => m.mock.calls.map(([a]) => a.data ?? a.where));
 
 beforeEach(() => {
@@ -87,7 +87,7 @@ beforeEach(() => {
   db.crm_TargetLists.create.mockImplementation(async ({ data }) => ({ ...STORED, ...defined(data), id: LIST }));
   db.crm_TargetLists.update.mockImplementation(async ({ data }) => ({ ...stored, ...defined(data) }));
   db.targetsToTargetLists.findMany.mockImplementation(async () => memberIds.map((target_id) => ({ target_id })));
-  db.targetsToTargetLists.createMany.mockImplementation(async ({ data }) => ({ count: data.length }));
+  db.targetsToTargetLists.createManyAndReturn.mockImplementation(async ({ data }) => data.map(({ target_id }: { target_id: string }) => ({ target_id })));
   db.targetsToTargetLists.deleteMany.mockImplementation(async () => ({ count: memberIds.length }));
 });
 
@@ -221,16 +221,15 @@ it("a locked campaign refuses a user's member change on both paths", async () =>
   expect(sideEffects()).toEqual({ audit: [], events: [] });
 });
 
-it("a column outside the allow-list is never written on either path", async () => {
+it("a column outside the allow-list is never written: the form refuses it, MCP drops it", async () => {
   const extra = { created_by: STRANGER.id, deletedAt: null };
-  await createTargetList({ name: "List", ...extra } as never);
-  await updateTargetList({ id: LIST, name: "New", ...extra } as never);
-  const fromAction = writes();
-  jest.clearAllMocks();
+  await expect(createTargetList({ name: "List", ...extra } as never)).resolves.toEqual({ error: "Invalid input" });
+  await expect(updateTargetList({ id: LIST, name: "New", ...extra } as never)).resolves.toEqual({ error: "Invalid input" });
+  expect(writes()).toEqual([]);
+
   await mcp("crm_create_target_list", { name: "List", ...extra });
   await mcp("crm_update_target_list", { id: LIST, name: "New", ...extra });
-  expect(writes()).toEqual(fromAction);
-  expect(fromAction).toEqual([
+  expect(writes()).toEqual([
     { name: "List", created_by: OWNER.id, targets: { create: [] } },
     { name: "New" },
   ]);

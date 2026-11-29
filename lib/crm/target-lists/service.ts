@@ -88,12 +88,14 @@ export async function addTargetsToList(user: AuthzUser, listId: string, targetId
   await guard(() => assertCanWriteTargetList(user, listId));
   await assertTargetListEditable(user, listId);
   const authorized = await filterAuthorizedTargetIds(user, targetIds);
-  const existing = new Set(await members(listId, authorized));
-  const fresh = authorized.filter((id) => !existing.has(id));
-  const { count } = await prismadb.targetsToTargetLists.createMany({
-    data: fresh.map((id) => ({ target_id: id, target_list_id: listId })),
+  // Returns only the rows this call inserted, so a concurrent add of the same id is not audited twice.
+  const inserted = await prismadb.targetsToTargetLists.createManyAndReturn({
+    data: authorized.map((id) => ({ target_id: id, target_list_id: listId })),
     skipDuplicates: true,
+    select: { target_id: true },
   });
+  const fresh = inserted.map((r) => r.target_id);
+  const count = fresh.length;
   if (count > 0) {
     await writeAuditLog({
       entityType: "target_list", entityId: listId, action: "relation_added", userId: user.id,

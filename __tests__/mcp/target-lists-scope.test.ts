@@ -11,7 +11,7 @@ jest.mock("@/lib/prisma", () => ({
       findUnique: jest.fn(),
       update: jest.fn(),
     },
-    targetsToTargetLists: { findMany: jest.fn(), createMany: jest.fn(), deleteMany: jest.fn() },
+    targetsToTargetLists: { findMany: jest.fn(), createManyAndReturn: jest.fn(), deleteMany: jest.fn() },
     crm_Targets: { findMany: jest.fn() },
   },
 }));
@@ -64,7 +64,7 @@ describe("crm_get_target_list scope", () => {
 describe.each([
   ["crm_update_target_list", { id: LIST_ID, name: "x" }, "update"],
   ["crm_delete_target_list", { id: LIST_ID }, "update"],
-  ["crm_add_to_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "createMany"],
+  ["crm_add_to_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "createManyAndReturn"],
   ["crm_remove_from_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "deleteMany"],
 ] as const)("%s scope", (name, args, op) => {
   const writeMock = () =>
@@ -86,7 +86,7 @@ describe.each([
     (prismadb.crm_TargetLists.findUnique as jest.Mock).mockResolvedValue({ id: LIST_ID, deletedAt: null });
     (prismadb.crm_Targets.findMany as jest.Mock).mockResolvedValue([{ id: LIST_ID }]);
     (prismadb.targetsToTargetLists.findMany as jest.Mock).mockResolvedValue(op === "deleteMany" ? [{ target_id: LIST_ID }] : []);
-    (prismadb.targetsToTargetLists.createMany as jest.Mock).mockResolvedValue({ count: 1 });
+    (prismadb.targetsToTargetLists.createManyAndReturn as jest.Mock).mockResolvedValue([{ target_id: LIST_ID }]);
     (prismadb.targetsToTargetLists.deleteMany as jest.Mock).mockResolvedValue({ count: 1 });
     await run(name, args, MANAGER);
     const where = (prismadb.crm_TargetLists.findFirst as jest.Mock).mock.calls[0][0].where;
