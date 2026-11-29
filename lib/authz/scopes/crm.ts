@@ -32,9 +32,6 @@ async function partnerCanWrite(
 type ContactWhere = NonNullable<
   Parameters<typeof prismadb.crm_Contacts.updateMany>[0]
 >["where"];
-type TargetWhere = NonNullable<
-  Parameters<typeof prismadb.crm_Targets.updateMany>[0]
->["where"];
 
 function contactScopedWhere(user: AuthzUser, contactId: string): ContactWhere {
   if (isManagerOrAdmin(user)) {
@@ -50,13 +47,6 @@ function contactScopedWhere(user: AuthzUser, contactId: string): ContactWhere {
   };
 }
 
-function targetScopedWhere(user: AuthzUser, targetId: string): TargetWhere {
-  if (isManagerOrAdmin(user)) {
-    return { id: targetId };
-  }
-  return { id: targetId, created_by: user.id };
-}
-
 export async function tryScopedUpdateContact(
   user: AuthzUser,
   contactId: string,
@@ -65,19 +55,6 @@ export async function tryScopedUpdateContact(
   if (isUnhandledRole(user) || !isIdString(contactId)) return false;
   const result = await prismadb.crm_Contacts.updateMany({
     where: contactScopedWhere(user, contactId),
-    data: { ...data, updatedBy: user.id },
-  });
-  return result.count > 0;
-}
-
-export async function tryScopedUpdateTarget(
-  user: AuthzUser,
-  targetId: string,
-  data: Record<string, string>,
-): Promise<boolean> {
-  if (isUnhandledRole(user) || !isIdString(targetId)) return false;
-  const result = await prismadb.crm_Targets.updateMany({
-    where: targetScopedWhere(user, targetId),
     data: { ...data, updatedBy: user.id },
   });
   return result.count > 0;
