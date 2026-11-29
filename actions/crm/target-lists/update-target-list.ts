@@ -1,12 +1,6 @@
 "use server";
-import { prismadb } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
-import {
-  requireAuthenticated,
-  assertCanWriteTargetList,
-  AuthenticationError,
-  AuthorizationError,
-} from "@/lib/authz";
+import * as svc from "@/lib/crm/target-lists/service";
+import { runTargetListAction } from "./run";
 
 export const updateTargetList = async (data: {
   id: string;
@@ -17,30 +11,7 @@ export const updateTargetList = async (data: {
   const { id, name, description, status } = data;
   if (!id) return { error: "id is required" };
 
-  let user;
-  try {
-    user = await requireAuthenticated();
-  } catch (e) {
-    if (e instanceof AuthenticationError) return { error: "Unauthorized" };
-    throw e;
-  }
-  try {
-    await assertCanWriteTargetList(user, id);
-  } catch (e) {
-    if (e instanceof AuthorizationError) return { error: "Forbidden" };
-    throw e;
-  }
-
-  try {
-    const existing = await prismadb.crm_TargetLists.findFirst({ where: { id, deletedAt: null } });
-    if (!existing) return { error: "Target list not found" };
-    const list = await prismadb.crm_TargetLists.update({
-      where: { id },
-      data: { name, description, status },
-    });
-    revalidatePath("/[locale]/(routes)/campaigns/target-lists", "page");
-    return { data: list };
-  } catch (error) {
-    return { error: "Failed to update target list" };
-  }
+  return runTargetListAction({ failure: "Failed to update target list" }, async (user) => ({
+    data: await svc.updateTargetList(user, id, { name, description, status }),
+  }));
 };
