@@ -21,6 +21,7 @@ import { inngest } from "@/inngest/client";
 import { crmContractTools } from "@/lib/mcp/tools/crm-contracts";
 import { crmEnrichmentTools } from "@/lib/mcp/tools/crm-enrichment";
 import { crmTargetListTools } from "@/lib/mcp/tools/crm-target-lists";
+import { crmTargetTools } from "@/lib/mcp/tools/crm-targets";
 import { campaignTools } from "@/lib/mcp/tools/campaigns";
 import { crmActivityTools } from "@/lib/mcp/tools/crm-activities";
 import { crmOpportunityTools } from "@/lib/mcp/tools/crm-opportunities";
@@ -34,7 +35,8 @@ const CONTRACT = { rep: randomUUID(), other: randomUUID() };
 const CONTACT = { rep: randomUUID(), other: randomUUID() };
 const LEAD = { rep: randomUUID(), other: randomUUID() };
 const OPP = { rep: randomUUID(), other: randomUUID() };
-const TARGET = { rep: randomUUID(), other: randomUUID() };
+// `gone`: rep's, soft-deleted in the fixture; `doomed`: other's, deleted by boss in a test.
+const TARGET = { rep: randomUUID(), other: randomUUID(), gone: randomUUID(), doomed: randomUUID() };
 const LIST = { rep: randomUUID(), other: randomUUID() };
 const TPL = { rep: randomUUID(), other: randomUUID() };
 const CAMP = { rep: randomUUID(), other: randomUUID() };
@@ -82,6 +84,12 @@ beforeAll(async () => {
       data: { id: STEP[k], campaign_id: CAMP[k], order: 1, template_id: TPL[k], subject: "s" },
     });
   }
+  await prismadb.crm_Targets.createMany({
+    data: [
+      { id: TARGET.gone, last_name: `gone-${tag}`, created_by: U.rep, deletedAt: new Date(), deletedBy: U.rep },
+      { id: TARGET.doomed, last_name: `doomed-${tag}`, created_by: U.other },
+    ],
+  });
 });
 
 afterAll(async () => {
@@ -102,6 +110,7 @@ afterAll(async () => {
   await prismadb.crm_Leads.deleteMany({ where: { id: { in: Object.values(LEAD) } } });
   await prismadb.crm_Opportunities.deleteMany({ where: { id: { in: Object.values(OPP) } } });
   await prismadb.crm_Contacts.deleteMany({ where: { id: { in: Object.values(CONTACT) } } });
+  await prismadb.crm_AuditLog.deleteMany({ where: { entityId: { in: Object.values(TARGET) } } });
   await prismadb.crm_Targets.deleteMany({ where: { id: { in: Object.values(TARGET) } } });
   await prismadb.crm_Contracts.deleteMany({ where: { OR: [{ id: { in: Object.values(CONTRACT) } }, { title: { startsWith: `new-${tag}` } }] } });
   await prismadb.crm_Accounts.deleteMany({ where: { id: { in: Object.values(ACC) } } });
@@ -350,5 +359,50 @@ describe("crm_update_opportunity: sales stage", () => {
         { id: STAGE.qualified, name: `qualified-${tag}`, order: 9002, probability: null, stage_kind: "qualified" },
       ]),
     );
+  });
+});
+
+describe("crm-targets", () => {
+  const T = crmTargetTools;
+  const ids = (r: { data: { id: string }[] }) => r.data.map((t) => t.id).sort();
+  const emailOf = async (id: string) =>
+    (await prismadb.crm_Targets.findUnique({ where: { id }, select: { email: true } }))!.email;
+  const search = (user: AuthzUser) => call(T, "crm_search_targets", { query: tag, limit: 50, offset: 0 }, user);
+
+  it("list, search and get: a user sees only the targets he created", async () => {
+    expect(ids(await call(T, "crm_list_targets", { limit: 50, offset: 0 }, rep))).toEqual([TARGET.rep]);
+    expect(ids(await search(rep))).toEqual([TARGET.rep]);
+    await expect(call(T, "crm_get_target", { id: TARGET.rep }, rep)).resolves.toMatchObject({ data: { id: TARGET.rep } });
+    await expect(call(T, "crm_get_target", { id: TARGET.other }, rep)).rejects.toThrow("NOT_FOUND");
+  });
+
+  it("update and delete: a user cannot touch another user's target", async () => {
+    await expect(call(T, "crm_update_target", { id: TARGET.other, email: "hijack@mcp-scope.test" }, rep)).rejects.toThrow("NOT_FOUND");
+    await expect(call(T, "crm_delete_target", { id: TARGET.other }, rep)).rejects.toThrow("NOT_FOUND");
+    expect(await emailOf(TARGET.other)).toBe(`t-other-${tag}@mcp-scope.test`);
+    expect((await prismadb.crm_Targets.findUnique({ where: { id: TARGET.other } }))!.deletedAt).toBeNull();
+    await call(T, "crm_update_target", { id: TARGET.rep, email: `t2-rep-${tag}@mcp-scope.test` }, rep);
+    expect(await emailOf(TARGET.rep)).toBe(`t2-rep-${tag}@mcp-scope.test`);
+  });
+
+  it("a manager reads, updates and deletes any user's target", async () => {
+    expect(ids(await search(boss))).toEqual([TARGET.rep, TARGET.other, TARGET.doomed].sort());
+    await expect(call(T, "crm_get_target", { id: TARGET.other }, boss)).resolves.toMatchObject({ data: { id: TARGET.other } });
+    await call(T, "crm_update_target", { id: TARGET.other, email: `t2-other-${tag}@mcp-scope.test` }, boss);
+    expect(await emailOf(TARGET.other)).toBe(`t2-other-${tag}@mcp-scope.test`);
+    await call(T, "crm_delete_target", { id: TARGET.doomed }, boss);
+    expect((await prismadb.crm_Targets.findUnique({ where: { id: TARGET.doomed } }))!.deletedAt).not.toBeNull();
+  });
+
+  it("a soft-deleted target is NOT_FOUND for its creator and for a manager, and is not listed", async () => {
+    for (const id of [TARGET.gone, TARGET.doomed]) {
+      for (const user of [rep, boss]) {
+        await expect(call(T, "crm_get_target", { id }, user)).rejects.toThrow("NOT_FOUND");
+        await expect(call(T, "crm_update_target", { id, email: "x@mcp-scope.test" }, user)).rejects.toThrow("NOT_FOUND");
+        await expect(call(T, "crm_delete_target", { id }, user)).rejects.toThrow("NOT_FOUND");
+      }
+    }
+    expect(await emailOf(TARGET.gone)).toBeNull();
+    expect(ids(await search(boss))).toEqual([TARGET.rep, TARGET.other].sort());
   });
 });

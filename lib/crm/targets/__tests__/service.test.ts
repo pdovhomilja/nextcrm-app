@@ -120,10 +120,18 @@ describe("deleteTarget", () => {
 });
 
 describe("restoreTarget", () => {
-  it("lets an admin restore, with one audit row", async () => {
+  it("lets an admin restore a deleted target, with one audit row", async () => {
+    db.crm_Targets.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
     await svc.restoreTarget(ADMIN, "T");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "target", entityId: "T", action: "restored", changes: null, userId: "a1" });
+  });
+
+  it("refuses a missing id and a target that is not deleted, with no audit row", async () => {
+    expect(await code(svc.restoreTarget(ADMIN, "T"))).toBe("forbidden");
+    db.crm_Targets.findUnique.mockResolvedValue(null);
+    expect(await code(svc.restoreTarget(ADMIN, "missing"))).toBe("forbidden");
+    nothingWritten();
   });
 
   it("refuses everyone else", async () => {

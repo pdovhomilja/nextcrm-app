@@ -177,3 +177,17 @@ it("a locked campaign refuses a user's change to a sent field on both paths", as
   expect(writes()).toEqual([]);
   expect(sideEffects()).toEqual({ audit: [], events: [] });
 });
+
+it("a column outside the allow-list is never written: the form refuses it, MCP drops it", async () => {
+  const extra = { do_not_email: true, created_by: STRANGER.id };
+  await expect(createTarget({ last_name: "Doe", ...extra } as never)).resolves.toEqual({ error: "Invalid input" });
+  await expect(updateTarget({ id: TGT, email: "new@x.test", ...extra } as never)).resolves.toEqual({ error: "Invalid input" });
+  expect(writes()).toEqual([]);
+
+  await mcp("crm_create_target", { last_name: "Doe", ...extra });
+  await mcp("crm_update_target", { id: TGT, email: "new@x.test", ...extra });
+  expect(writes()).toEqual([
+    { last_name: "Doe", created_by: OWNER.id },
+    { email: "new@x.test", updatedBy: OWNER.id },
+  ]);
+});

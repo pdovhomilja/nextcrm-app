@@ -69,9 +69,11 @@ export async function deleteTarget(user: AuthzUser, id: string) {
   return target;
 }
 
-/** Admin only. */
+/** Admin only, and only a deleted target: a missing id or a live target is refused and writes no audit row. */
 export async function restoreTarget(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new TargetError("forbidden");
+  const row = await prismadb.crm_Targets.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new TargetError("forbidden");
   const target = await prismadb.crm_Targets.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
   await writeAuditLog({ entityType: "target", entityId: id, action: "restored", changes: null, userId: user.id });
   return target;
