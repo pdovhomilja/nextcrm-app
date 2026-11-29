@@ -85,7 +85,7 @@ describe("createContact", () => {
 
   it("a linked account needs write access with the partner opt-in; a denied one writes nothing", async () => {
     await svc.createContact(USER, { last_name: "X", accountsIDs: "acc" });
-    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "acc", { partnerEdit: true });
+    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "acc", { partnerEdit: true }, prismadb);
     expect(created().accountsIDs).toBe("acc");
 
     jest.clearAllMocks();
@@ -168,7 +168,7 @@ describe("updateContact", () => {
 
     (assertCanWriteAccount as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
     expect(await code(svc.updateContact(USER, "C", { accountsIDs: "foreign" }))).toBe("forbidden");
-    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "foreign", { partnerEdit: true });
+    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "foreign", { partnerEdit: true }, prismadb);
     expect(db.crm_Contacts.update).toHaveBeenCalledTimes(2);
   });
 
@@ -263,5 +263,32 @@ describe("restoreContact", () => {
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
     expect(inngest.send).not.toHaveBeenCalled();
+  });
+});
+
+describe("createContact in a transaction", () => {
+  it("checks the account link and writes through the transaction's client; mail, audit row and event wait for the commit", async () => {
+    const txCreate = jest.fn(async ({ data }) => ({ id: "T", first_name: null, ...data }));
+    const txFind = jest.fn(async () => ({ id: "new-acc" }));
+    const txDb = { crm_Contacts: { create: txCreate }, crm_Accounts: { findFirst: txFind } };
+    const tx = { db: txDb, after: [] as (() => Promise<void>)[] };
+    db.users.findFirst.mockResolvedValue({ email: "rep@x.test", userLanguage: "en" });
+    await svc.createContact(USER, { last_name: "X", accountsIDs: "new-acc", assigned_to: "rep", tags: ["t"] } as never, tx as never);
+
+    expect(db.crm_Accounts.findFirst).not.toHaveBeenCalled();
+    expect(txFind).toHaveBeenCalled();
+    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "new-acc", expect.anything(), txDb);
+    expect(db.crm_Contacts.create).not.toHaveBeenCalled();
+    const data = txCreate.mock.calls[0][0].data;
+    expect(data).toMatchObject({ last_name: "X", accountsIDs: "new-acc", assigned_to: "rep", createdBy: "u1" });
+    expect(data).not.toHaveProperty("tags");
+    expect(sendEmail).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+
+    for (const run of tx.after) await run();
+    expect(sendEmail).toHaveBeenCalledTimes(1);
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "created", entityId: "T", userId: "u1" }));
+    expect(events()).toEqual(["crm/contact.saved"]);
   });
 });

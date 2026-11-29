@@ -90,7 +90,7 @@ describe("updateContact", () => {
     assertAccount.mockRejectedValue(new AuthorizationError());
     const res = await updateContact({ id: "c-1", assigned_account: "foreign-acc" } as any);
     expect(res).toEqual({ error: "Forbidden" });
-    expect(assertAccount).toHaveBeenCalledWith(OWNER, "foreign-acc", { partnerEdit: true });
+    expect(assertAccount).toHaveBeenCalledWith(OWNER, "foreign-acc", { partnerEdit: true }, prismadb);
     expect(cUpdate).not.toHaveBeenCalled();
   });
 });
@@ -138,7 +138,7 @@ describe("createContact", () => {
     assertAccount.mockRejectedValue(new AuthorizationError());
     const res = await createContact({ last_name: "X", assigned_account: "foreign-acc" } as any);
     expect(res).toEqual({ error: "Forbidden" });
-    expect(assertAccount).toHaveBeenCalledWith(OWNER, "foreign-acc", { partnerEdit: true });
+    expect(assertAccount).toHaveBeenCalledWith(OWNER, "foreign-acc", { partnerEdit: true }, prismadb);
     expect(cCreate).not.toHaveBeenCalled();
   });
 

@@ -6,6 +6,7 @@ import { isManagerOrAdmin } from "../roles";
 import { NO_ROWS, assertHandledRole, isUnhandledRole } from "./unhandled-role";
 import { partnerAccountWhere, partnerVisibleAccountWhere } from "./partner";
 import { CAMPAIGN_NOT_DELETED } from "./campaign-not-deleted";
+import type { AccountsReader } from "@/lib/crm/transaction";
 
 // Partner writes (spec § Writes). A partner may create and edit contacts,
 // leads, opportunities, CRM tasks and activities on his partner accounts and
@@ -316,15 +317,17 @@ export async function assertCanReadAccount(
   if (!row) throw new AuthorizationError();
 }
 
+// `db` is a transaction's client when the account was created in a transaction that has not committed yet.
 export async function assertCanWriteAccount(
   user: AuthzUser,
   accountId: string,
   opts?: WriteOptions,
+  db: AccountsReader = prismadb,
 ): Promise<void> {
   assertIdString(accountId);
   if (user.role === "partner") {
     return partnerCanWrite(user, opts, (account) =>
-      prismadb.crm_Accounts.findFirst({ where: { id: accountId, ...account }, select: { id: true } }),
+      db.crm_Accounts.findFirst({ where: { id: accountId, ...account }, select: { id: true } }),
     );
   }
   assertHandledRole(user);
@@ -335,7 +338,7 @@ export async function assertCanWriteAccount(
           id: accountId,
           OR: accountUserScopeOR(user.id),
         };
-  const row = await prismadb.crm_Accounts.findFirst({
+  const row = await db.crm_Accounts.findFirst({
     where,
     select: { id: true },
   });

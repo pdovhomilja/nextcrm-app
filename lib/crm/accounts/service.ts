@@ -6,6 +6,7 @@ import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { isManagerOrAdmin } from "@/lib/authz/roles";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
+import { afterCommit, dbOf, type CrmTx } from "@/lib/crm/transaction";
 import { ACCOUNT_FIELDS, AccountError, type AccountCreateInput, type AccountInput } from "./types";
 
 // Account writes for every caller: server actions and MCP tools. Permission
@@ -55,15 +56,16 @@ function emit(name: "crm/account.saved" | "crm/account.deleted", accountId: stri
 
 /**
  * Unassigned input goes to the caller; another assignee must be an active user. A partner's new account
- * names that partner as its partner and has no internal owner yet, whatever assigned_to says.
+ * names that partner as its partner and has no internal owner yet, whatever assigned_to says. With `tx` the
+ * row is written in that transaction and the audit row and crm/account.saved wait for its commit.
  */
-export async function createAccount(user: AuthzUser, input: AccountCreateInput) {
+export async function createAccount(user: AuthzUser, input: AccountCreateInput, tx?: CrmTx) {
   const partner = user.role === "partner";
   const data = fields(input) as AccountCreateInput;
   const assignee = partner ? null : data.assigned_to || user.id;
   if (assignee && assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
   await assertPriceListChoice(user, data.pricelist_id);
-  const account = await prismadb.crm_Accounts.create({
+  const account = await dbOf(tx).crm_Accounts.create({
     data: {
       ...data,
       v: 0,
@@ -75,8 +77,10 @@ export async function createAccount(user: AuthzUser, input: AccountCreateInput) 
       status: "Active",
     },
   });
-  await writeAuditLog({ entityType: "account", entityId: account.id, action: "created", changes: null, userId: user.id });
-  emit("crm/account.saved", account.id);
+  await afterCommit(tx, async () => {
+    await writeAuditLog({ entityType: "account", entityId: account.id, action: "created", changes: null, userId: user.id });
+    emit("crm/account.saved", account.id);
+  });
   return account;
 }
 

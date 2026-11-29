@@ -204,3 +204,23 @@ describe("restoreAccount", () => {
     expect(inngest.send).not.toHaveBeenCalled();
   });
 });
+
+describe("createAccount in a transaction", () => {
+  it("writes allow-listed columns through the transaction's client; audit row and event wait for the commit", async () => {
+    const txCreate = jest.fn(async ({ data }) => ({ id: "T", ...data }));
+    const tx = { db: { crm_Accounts: { create: txCreate } }, after: [] as (() => Promise<void>)[] };
+    await svc.createAccount(USER, { name: "X", employees: "42", partnerUserId: "p1", deletedAt: new Date() } as never, tx as never);
+
+    expect(db.crm_Accounts.create).not.toHaveBeenCalled();
+    const data = txCreate.mock.calls[0][0].data;
+    expect(data).toMatchObject({ name: "X", employees: "42", assigned_to: "u1", createdBy: "u1" });
+    expect(data.partnerUserId).toBeUndefined();
+    expect(data).not.toHaveProperty("deletedAt");
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+
+    for (const run of tx.after) await run();
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "created", entityId: "T", userId: "u1" }));
+    expect(events()).toEqual(["crm/account.saved"]);
+  });
+});
