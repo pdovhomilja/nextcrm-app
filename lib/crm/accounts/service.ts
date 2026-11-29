@@ -6,7 +6,7 @@ import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { isManagerOrAdmin } from "@/lib/authz/roles";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
-import { afterCommit, type CrmTx } from "@/lib/crm/transaction";
+import { afterCommit, dbOf, type CrmTx } from "@/lib/crm/transaction";
 import { ACCOUNT_FIELDS, AccountError, type AccountCreateInput, type AccountInput } from "./types";
 
 // Account writes for every caller: server actions and MCP tools. Permission
@@ -65,7 +65,7 @@ export async function createAccount(user: AuthzUser, input: AccountCreateInput, 
   const assignee = partner ? null : data.assigned_to || user.id;
   if (assignee && assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
   await assertPriceListChoice(user, data.pricelist_id);
-  const account = await (tx?.db ?? prismadb).crm_Accounts.create({
+  const account = await dbOf(tx).crm_Accounts.create({
     data: {
       ...data,
       v: 0,

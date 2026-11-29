@@ -28,7 +28,7 @@ export interface AccountInput {
   pricelist_id?: string | null;
   /** Id of this account's record in another system. */
   external_ref?: string | null;
-  /** Head count as text; only target conversion fills it. */
+  /** Head count as text. The form and MCP schemas do not accept it, so only target conversion sets it today. */
   employees?: string | null;
 }
 

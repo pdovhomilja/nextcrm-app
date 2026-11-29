@@ -11,7 +11,7 @@ import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import sendEmail from "@/lib/sendmail";
-import { afterCommit, type CrmTx } from "@/lib/crm/transaction";
+import { afterCommit, dbOf, type AccountsReader, type CrmTx } from "@/lib/crm/transaction";
 import {
   CONTACT_ENRICHMENT_FIELDS,
   CONTACT_FIELDS,
@@ -52,7 +52,7 @@ async function liveContact(id: string) {
 
 // Linking to an account is a write on that account. A soft-deleted account is refused like a foreign one.
 // `db` lets a transaction link the account it has just created.
-async function assertLinkableAccount(user: AuthzUser, accountId: string, db: Pick<typeof prismadb, "crm_Accounts"> = prismadb) {
+async function assertLinkableAccount(user: AuthzUser, accountId: string, db: AccountsReader = prismadb) {
   const row = await db.crm_Accounts.findFirst({ where: { id: accountId, deletedAt: null }, select: { id: true } });
   if (!row) throw new ContactError("forbidden");
   await guard(() => assertCanWriteAccount(user, accountId, PARTNER_EDIT, db));
@@ -96,7 +96,7 @@ export async function createContact(user: AuthzUser, input: ContactCreateInput, 
   if (data.accountsIDs) await assertLinkableAccount(user, data.accountsIDs, tx?.db);
   const assignee = partner ? user.id : data.assigned_to || user.id;
   if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
-  const contact = await (tx?.db ?? prismadb).crm_Contacts.create({
+  const contact = await dbOf(tx).crm_Contacts.create({
     data: { ...data, v: 0, assigned_to: assignee, createdBy: user.id, updatedBy: user.id },
   });
   await afterCommit(tx, async () => {

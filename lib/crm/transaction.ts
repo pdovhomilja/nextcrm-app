@@ -8,10 +8,28 @@ type TxClient = Parameters<Parameters<typeof prismadb.$transaction>[0]>[0];
  */
 export type CrmTx = { db: TxClient; after: (() => Promise<void>)[] };
 
+/** A client that can read accounts: `prismadb`, or a transaction's client that also sees its uncommitted rows. */
+export type AccountsReader = Pick<typeof prismadb, "crm_Accounts">;
+
+/** The client a service writes through: the transaction's, or `prismadb` outside one. */
+export function dbOf(tx: CrmTx | undefined) {
+  return tx?.db ?? prismadb;
+}
+
+/**
+ * The writes are committed once `$transaction` returns, so a failing queued step is logged and the
+ * others still run; the caller gets its result either way.
+ */
 export async function crmTransaction<T>(fn: (tx: CrmTx) => Promise<T>): Promise<T> {
   const after: CrmTx["after"] = [];
   const result = await prismadb.$transaction((db) => fn({ db, after }));
-  for (const run of after) await run();
+  for (const run of after) {
+    try {
+      await run();
+    } catch (error) {
+      console.error("[crmTransaction] after-commit step failed:", error);
+    }
+  }
   return result;
 }
 

@@ -23,7 +23,7 @@ import { convertTarget } from "@/actions/crm/targets/convert-target";
 
 const tag = randomUUID().slice(0, 8);
 const U = { owner: randomUUID(), rep: randomUUID() };
-const T = { plain: randomUUID(), failing: randomUUID(), denied: randomUUID(), deleted: randomUUID() };
+const T = { plain: randomUUID(), afterFail: randomUUID(), failing: randomUUID(), denied: randomUUID(), deleted: randomUUID() };
 const as = (who: keyof typeof U) => (getSession as jest.Mock).mockResolvedValue({ user: { id: U[who] } });
 const send = inngest.send as unknown as jest.Mock;
 const created: { accounts: string[]; contacts: string[] } = { accounts: [], contacts: [] };
@@ -98,6 +98,30 @@ describe("convertTarget", () => {
       ]),
     );
     expect(events()).toEqual([`crm/account.saved ${res.accountId}`, `crm/contact.saved ${res.contactId}`]);
+  });
+
+  it("a failing step after the commit does not stop the later ones, and the committed conversion succeeds", async () => {
+    as("owner");
+    send.mockImplementationOnce(() => {
+      throw new Error("event bus down");
+    });
+    const logged = jest.spyOn(console, "error").mockImplementation(() => undefined);
+    const res = await convertTarget(T.afterFail);
+    if ("error" in res) throw new Error(res.error);
+    created.accounts.push(res.accountId);
+    created.contacts.push(res.contactId);
+
+    const target = await prismadb.crm_Targets.findUniqueOrThrow({ where: { id: T.afterFail } });
+    expect(target).toMatchObject({ converted_account_id: res.accountId, converted_contact_id: res.contactId });
+    expect(await audits([res.accountId, res.contactId])).toEqual(
+      expect.arrayContaining([
+        { entityType: "account", entityId: res.accountId, action: "created", userId: U.owner },
+        { entityType: "contact", entityId: res.contactId, action: "created", userId: U.owner },
+      ]),
+    );
+    expect(events()).toEqual([`crm/account.saved ${res.accountId}`, `crm/contact.saved ${res.contactId}`]);
+    expect(logged).toHaveBeenCalledWith("[crmTransaction] after-commit step failed:", expect.any(Error));
+    logged.mockRestore();
   });
 
   it("rolls everything back when the contact fails after both rows were written: no rows, no audit, no events", async () => {

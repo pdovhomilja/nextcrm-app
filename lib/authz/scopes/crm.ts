@@ -6,6 +6,7 @@ import { isManagerOrAdmin } from "../roles";
 import { NO_ROWS, assertHandledRole, isUnhandledRole } from "./unhandled-role";
 import { partnerAccountWhere, partnerVisibleAccountWhere } from "./partner";
 import { CAMPAIGN_NOT_DELETED } from "./campaign-not-deleted";
+import type { AccountsReader } from "@/lib/crm/transaction";
 
 // Partner writes (spec § Writes). A partner may create and edit contacts,
 // leads, opportunities, CRM tasks and activities on his partner accounts and
@@ -321,7 +322,7 @@ export async function assertCanWriteAccount(
   user: AuthzUser,
   accountId: string,
   opts?: WriteOptions,
-  db: Pick<typeof prismadb, "crm_Accounts"> = prismadb,
+  db: AccountsReader = prismadb,
 ): Promise<void> {
   assertIdString(accountId);
   if (user.role === "partner") {

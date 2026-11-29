@@ -96,7 +96,7 @@ Actions return `{ error: "..." }` instead of throwing for expected failures. If 
 
 `actions/crm/contacts/update-contact.ts` is a good reference implementation.
 
-Orders, leads, opportunities, accounts and contacts keep steps 2 to 5 in a service function instead (`lib/orders/service.ts`, `lib/crm/leads/service.ts`, `lib/crm/opportunities/service.ts`, `lib/crm/accounts/service.ts`, `lib/crm/contacts/service.ts`). It takes the `AuthzUser`, checks permissions itself and throws a typed error (`OrderError`, `LeadError`, `OpportunityError`, `AccountError`, `ContactError`). The server action and the MCP tool both call it and map the error to their own response; the action still calls `revalidatePath()`. That way both paths leave the same side effects.
+Orders, leads, opportunities, accounts and contacts keep steps 2 to 5 in a service function instead (`lib/orders/service.ts`, `lib/crm/leads/service.ts`, `lib/crm/opportunities/service.ts`, `lib/crm/accounts/service.ts`, `lib/crm/contacts/service.ts`). It takes the `AuthzUser`, checks permissions itself and throws a typed error (`OrderError`, `LeadError`, `OpportunityError`, `AccountError`, `ContactError`). The server action and the MCP tool both call it and map the error to their own response; the action still calls `revalidatePath()`. That way both paths leave the same side effects. A create can also join a caller's `crmTransaction()` (`lib/crm/transaction.ts`): its rows are written in that transaction and its audit, event and mail steps run after the commit. Target conversion (`actions/crm/targets/convert-target.ts`) creates its account and contact this way.
 
 ### API routes
 
