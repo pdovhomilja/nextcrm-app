@@ -1,14 +1,7 @@
 "use server";
-import { prismadb } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
-import {
-  requireAuthenticated,
-  assertCanWriteTarget,
-  AuthenticationError,
-  AuthorizationError,
-} from "@/lib/authz";
+import * as svc from "@/lib/crm/targets/service";
 import { targetFieldsSchema } from "./target-input";
-import { assertTargetEditable, CampaignLockedError } from "@/lib/campaigns/approval-lock";
+import { runTargetAction } from "./run";
 
 export const updateTarget = async (data: {
   id: string;
@@ -40,30 +33,5 @@ export const updateTarget = async (data: {
   const parsed = targetFieldsSchema.partial().safeParse(fields);
   if (!parsed.success) return { error: "Invalid input" };
 
-  let user;
-  try {
-    user = await requireAuthenticated();
-  } catch (e) {
-    if (e instanceof AuthenticationError) return { error: "Unauthorized" };
-    throw e;
-  }
-  try {
-    await assertCanWriteTarget(user, id);
-    await assertTargetEditable(user, id, parsed.data);
-  } catch (e) {
-    if (e instanceof AuthorizationError) return { error: "Forbidden" };
-    if (e instanceof CampaignLockedError) return { error: e.message };
-    throw e;
-  }
-
-  try {
-    const target = await prismadb.crm_Targets.update({
-      where: { id },
-      data: { ...parsed.data, updatedBy: user.id },
-    });
-    revalidatePath("/[locale]/(routes)/campaigns/targets", "page");
-    return { data: target };
-  } catch (error) {
-    return { error: "Failed to update target" };
-  }
+  return runTargetAction({ verb: "update" }, async (user) => ({ data: await svc.updateTarget(user, id, parsed.data) }));
 };

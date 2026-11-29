@@ -1,7 +1,6 @@
 "use server";
-import { prismadb } from "@/lib/prisma";
-import { revalidatePath } from "next/cache";
-import { requireAuthenticated, AuthenticationError } from "@/lib/authz";
+import * as svc from "@/lib/crm/targets/service";
+import { runTargetAction } from "./run";
 import { targetFieldsSchema } from "./target-input";
 
 export const createTarget = async (data: {
@@ -20,26 +19,9 @@ export const createTarget = async (data: {
   social_facebook?: string;
   status?: boolean;
 }) => {
-  let user;
-  try {
-    user = await requireAuthenticated();
-  } catch (e) {
-    if (e instanceof AuthenticationError) return { error: "Unauthorized" };
-    throw e;
-  }
-
   const parsed = targetFieldsSchema.safeParse(data);
   if (!parsed.success) return { error: "Invalid input" };
-  const { last_name, email, mobile_phone, ...rest } = parsed.data;
-  if (!last_name && !rest.company) return { error: "last_name or company is required" };
+  if (!parsed.data.last_name && !parsed.data.company) return { error: "last_name or company is required" };
 
-  try {
-    const target = await prismadb.crm_Targets.create({
-      data: { last_name: last_name ?? "", email, mobile_phone, ...rest, created_by: user.id },
-    });
-    revalidatePath("/[locale]/(routes)/campaigns/targets", "page");
-    return { data: target };
-  } catch (error) {
-    return { error: "Failed to create target" };
-  }
+  return runTargetAction({ verb: "create" }, async (user) => ({ data: await svc.createTarget(user, parsed.data) }));
 };

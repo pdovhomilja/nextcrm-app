@@ -138,10 +138,6 @@ const ENTRIES: [string, Run][] = [
   ["MCP campaigns_remove_target_list", (who, s) => mcp(campaignTools, "campaigns_remove_target_list", { campaign_id: C[s], target_list_id: LIST[s] }, who)],
 ];
 
-// MCP target tools are owner-only (created_by = caller) for every role, so a
-// manager cannot reach rep's target there at all.
-const OWNER_ONLY = new Set(["MCP crm_update_target email"]);
-
 describe.each(ENTRIES)("%s", (name, run) => {
   it("refuses a plain user on a scheduled campaign and changes nothing", async () => {
     const before = await snapshot("lock");
@@ -151,7 +147,7 @@ describe.each(ENTRIES)("%s", (name, run) => {
     expect(await snapshot("lock")).toBe(before);
   });
 
-  (OWNER_ONLY.has(name) ? it.skip : it)("lets a manager change a scheduled campaign", async () => {
+  it("lets a manager change a scheduled campaign", async () => {
     const before = await snapshot("lock");
     const r = await run("boss", "lock");
     expect(r).toMatchObject({ refused: false });

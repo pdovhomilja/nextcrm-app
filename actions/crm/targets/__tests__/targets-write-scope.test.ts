@@ -10,7 +10,11 @@ jest.mock("@/lib/authz", () => ({
   requireAuthenticated: jest.fn(),
   assertCanWriteTarget: jest.fn(),
   AuthenticationError: class AuthenticationError extends Error {},
-  AuthorizationError: class AuthorizationError extends Error {},
+  AuthorizationError: jest.requireActual("@/lib/authz/errors").AuthorizationError,
+}));
+// The target service imports the scope check directly; route it to the mock above.
+jest.mock("@/lib/authz/scopes/crm", () => ({
+  assertCanWriteTarget: (...args: unknown[]) => jest.requireMock("@/lib/authz").assertCanWriteTarget(...args),
 }));
 jest.mock("@/lib/auth-server", () => ({
   getSession: jest.fn().mockResolvedValue({ user: { id: "owner" } }),
@@ -19,6 +23,7 @@ jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Targets: {
       update: jest.fn().mockResolvedValue({ id: "t-1" }),
+      findUnique: jest.fn().mockResolvedValue({ id: "t-1", deletedAt: null }),
       findFirst: jest.fn().mockResolvedValue({ id: "t-1", company: "Co", last_name: "X" }),
     },
     crm_Opportunities: {

@@ -8,6 +8,7 @@ import { restoreContact } from "@/actions/crm/contacts/restore-contact";
 import { restoreLead } from "@/actions/crm/leads/restore-lead";
 import { restoreOpportunity } from "@/actions/crm/opportunities/restore-opportunity";
 import { restoreContract } from "@/actions/crm/contracts/restore-contract";
+import { restoreTarget } from "@/actions/crm/targets/restore-target";
 
 // Pass the same props as AuditAdminTable (minus onRestore which we provide internally)
 type Props = Omit<React.ComponentProps<typeof AuditAdminTable>, "onRestore">;
@@ -34,6 +35,9 @@ export function AdminAuditLogClient(props: Props) {
           break;
         case "contract":
           result = await restoreContract(entityId);
+          break;
+        case "target":
+          result = await restoreTarget(entityId);
           break;
         default:
           result = { error: "Unknown entity type" };
