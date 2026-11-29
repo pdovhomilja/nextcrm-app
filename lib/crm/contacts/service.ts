@@ -11,6 +11,7 @@ import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import sendEmail from "@/lib/sendmail";
+import { afterCommit, type CrmTx } from "@/lib/crm/transaction";
 import {
   CONTACT_ENRICHMENT_FIELDS,
   CONTACT_FIELDS,
@@ -27,9 +28,8 @@ import {
 // actions. There is no crm/contact.deleted: no listener needs it (reads filter
 // deletedAt, and the embedding row is kept so a restore needs no re-embed).
 //
-// Two writers stay outside: actions/crm/targets/convert-target.ts creates the
-// contact inside its own transaction, and inngest/functions/enrich-contact.ts is a
-// system job with no user that fills only empty columns.
+// One writer stays outside: inngest/functions/enrich-contact.ts is a system job
+// with no user that fills only empty columns.
 
 async function guard(check: () => Promise<void>) {
   try { await check(); } catch (e) { if (e instanceof AuthorizationError) throw new ContactError("forbidden"); throw e; }
@@ -51,10 +51,11 @@ async function liveContact(id: string) {
 }
 
 // Linking to an account is a write on that account. A soft-deleted account is refused like a foreign one.
-async function assertLinkableAccount(user: AuthzUser, accountId: string) {
-  const row = await prismadb.crm_Accounts.findFirst({ where: { id: accountId, deletedAt: null }, select: { id: true } });
+// `db` lets a transaction link the account it has just created.
+async function assertLinkableAccount(user: AuthzUser, accountId: string, db: Pick<typeof prismadb, "crm_Accounts"> = prismadb) {
+  const row = await db.crm_Accounts.findFirst({ where: { id: accountId, deletedAt: null }, select: { id: true } });
   if (!row) throw new ContactError("forbidden");
-  await guard(() => assertCanWriteAccount(user, accountId, PARTNER_EDIT));
+  await guard(() => assertCanWriteAccount(user, accountId, PARTNER_EDIT, db));
 }
 
 async function notifyAssignee(
@@ -84,21 +85,25 @@ function emitSaved(contactId: string) {
 
 /**
  * Unassigned input goes to the caller; another assignee must be an active user and is mailed. A partner
- * always assigns to himself and must link one of his partner accounts.
+ * always assigns to himself and must link one of his partner accounts. With `tx` the row is written in that
+ * transaction (it may link an account created there) and the mail, the audit row and crm/contact.saved wait
+ * for its commit.
  */
-export async function createContact(user: AuthzUser, input: ContactCreateInput) {
+export async function createContact(user: AuthzUser, input: ContactCreateInput, tx?: CrmTx) {
   const partner = user.role === "partner";
   const data = fields(input) as ContactCreateInput;
   if (partner && !data.accountsIDs) throw new ContactError("forbidden");
-  if (data.accountsIDs) await assertLinkableAccount(user, data.accountsIDs);
+  if (data.accountsIDs) await assertLinkableAccount(user, data.accountsIDs, tx?.db);
   const assignee = partner ? user.id : data.assigned_to || user.id;
   if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
-  const contact = await prismadb.crm_Contacts.create({
+  const contact = await (tx?.db ?? prismadb).crm_Contacts.create({
     data: { ...data, v: 0, assigned_to: assignee, createdBy: user.id, updatedBy: user.id },
   });
-  if (assignee !== user.id) await notifyAssignee(contact, assignee);
-  await writeAuditLog({ entityType: "contact", entityId: contact.id, action: "created", changes: null, userId: user.id });
-  emitSaved(contact.id);
+  await afterCommit(tx, async () => {
+    if (assignee !== user.id) await notifyAssignee(contact, assignee);
+    await writeAuditLog({ entityType: "contact", entityId: contact.id, action: "created", changes: null, userId: user.id });
+    emitSaved(contact.id);
+  });
   return contact;
 }
 

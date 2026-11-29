@@ -28,6 +28,8 @@ export interface AccountInput {
   pricelist_id?: string | null;
   /** Id of this account's record in another system. */
   external_ref?: string | null;
+  /** Head count as text; only target conversion fills it. */
+  employees?: string | null;
 }
 
 export type AccountCreateInput = AccountInput & { name: string };
@@ -42,7 +44,7 @@ const FIELDS: Record<keyof AccountInput, true> = {
   billing_street: true, billing_postal_code: true, billing_city: true, billing_state: true, billing_country: true,
   shipping_street: true, shipping_postal_code: true, shipping_city: true, shipping_state: true, shipping_country: true,
   description: true, assigned_to: true, status: true, annual_revenue: true, member_of: true, industry: true,
-  pricelist_id: true, external_ref: true,
+  pricelist_id: true, external_ref: true, employees: true,
 };
 export const ACCOUNT_FIELDS = Object.keys(FIELDS) as (keyof AccountInput)[];
 

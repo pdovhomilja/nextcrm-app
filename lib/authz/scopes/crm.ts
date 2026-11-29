@@ -316,15 +316,17 @@ export async function assertCanReadAccount(
   if (!row) throw new AuthorizationError();
 }
 
+// `db` is a transaction's client when the account was created in a transaction that has not committed yet.
 export async function assertCanWriteAccount(
   user: AuthzUser,
   accountId: string,
   opts?: WriteOptions,
+  db: Pick<typeof prismadb, "crm_Accounts"> = prismadb,
 ): Promise<void> {
   assertIdString(accountId);
   if (user.role === "partner") {
     return partnerCanWrite(user, opts, (account) =>
-      prismadb.crm_Accounts.findFirst({ where: { id: accountId, ...account }, select: { id: true } }),
+      db.crm_Accounts.findFirst({ where: { id: accountId, ...account }, select: { id: true } }),
     );
   }
   assertHandledRole(user);
@@ -335,7 +337,7 @@ export async function assertCanWriteAccount(
           id: accountId,
           OR: accountUserScopeOR(user.id),
         };
-  const row = await prismadb.crm_Accounts.findFirst({
+  const row = await db.crm_Accounts.findFirst({
     where,
     select: { id: true },
   });
