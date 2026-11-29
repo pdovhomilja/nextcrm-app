@@ -226,6 +226,12 @@ describe("crm-target-lists", () => {
     expect(await members(LIST.rep)).toContain(TARGET.rep);
   });
 
+  it("crm_add_to_target_list: a soft-deleted target is not attached, even the caller's own", async () => {
+    const res = await call(crmTargetListTools, "crm_add_to_target_list", { target_list_id: LIST.rep, target_ids: [TARGET.gone] }, rep);
+    expect(res.data.added).toBe(0);
+    expect(await members(LIST.rep)).not.toContain(TARGET.gone);
+  });
+
   it("crm_add_to_target_list: manager can add any target", async () => {
     await call(crmTargetListTools, "crm_add_to_target_list", { target_list_id: LIST.other, target_ids: [TARGET.other] }, boss);
     expect(await members(LIST.other)).toEqual([TARGET.other]);

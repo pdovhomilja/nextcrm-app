@@ -245,8 +245,8 @@ export async function filterAuthorizedTargetIds(
   if (targetIds.length === 0 || isUnhandledRole(user)) return [];
   const baseWhere =
     isManagerOrAdmin(user)
-      ? { id: { in: targetIds } }
-      : { id: { in: targetIds }, created_by: user.id };
+      ? { id: { in: targetIds }, deletedAt: null }
+      : { id: { in: targetIds }, deletedAt: null, created_by: user.id };
   const rows = await prismadb.crm_Targets.findMany({
     where: baseWhere,
     select: { id: true },
