@@ -19,7 +19,7 @@ The table is paginated. With "All entities" selected you also see entries writte
 
 ## Deleted records and restore
 
-CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides the record from normal views, but the row stays in the database. Entries with the action Deleted have a restore button in the admin audit log. Restoring brings the record back and writes a Restored entry.
+CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides the record from normal views, but the row stays in the database. Entries with the action Deleted have a restore button in the admin audit log while the record is still archived. Restoring brings the record back and writes a Restored entry. Once the record is back, its Deleted entry shows "Restored" (with the time and the user from the Restored entry) in place of the button.
 
 Adding targets to a target list or removing them writes a Relation added or Relation removed entry on the list, with the target ids in the change `targets`. This is the same from the web app and from MCP.
 
