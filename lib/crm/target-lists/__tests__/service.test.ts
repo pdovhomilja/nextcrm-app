@@ -1,6 +1,6 @@
 // Rules the target list service enforces for every caller: the role-based
 // scope, soft-deleted lists, the column allow-list, the campaign approval lock
-// on members, the audit row and crm/target-list.saved, and admin-only restore.
+// on members, delete and deactivation, the audit row and crm/target-list.saved, and admin-only restore.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
@@ -49,6 +49,7 @@ const denyScope = () => (assertCanWriteTargetList as jest.Mock).mockRejectedValu
 
 beforeEach(() => {
   jest.clearAllMocks();
+  (assertTargetListEditable as jest.Mock).mockReset(); // drops an unused mockRejectedValueOnce
   db.crm_TargetLists.create.mockImplementation(async ({ data }) => ({ id: "L", ...data }));
   db.crm_TargetLists.update.mockImplementation(async ({ data }) => ({ ...STORED, ...data }));
   db.crm_TargetLists.findUnique.mockResolvedValue(STORED);
@@ -105,6 +106,28 @@ describe("updateTargetList", () => {
     expect(db.crm_TargetLists.findUnique).toHaveBeenCalledWith({ where: { id: "L", deletedAt: null } });
     nothingWritten();
   });
+
+  it("deactivating a list used by a locked campaign throws CampaignLockedError and writes nothing", async () => {
+    (assertTargetListEditable as jest.Mock).mockRejectedValueOnce(new CampaignLockedError());
+    await expect(svc.updateTargetList(USER, "L", { name: "New", status: false })).rejects.toBeInstanceOf(CampaignLockedError);
+    expect(assertTargetListEditable).toHaveBeenCalledWith(USER, "L");
+    nothingWritten();
+  });
+
+  it("checks scope before the lock on deactivation", async () => {
+    denyScope();
+    expect(await code(svc.updateTargetList(USER, "L", { status: false }))).toBe("forbidden");
+    expect(assertTargetListEditable).not.toHaveBeenCalled();
+    nothingWritten();
+  });
+
+  it("other edits, activation and a resent inactive status are not locked", async () => {
+    await svc.updateTargetList(USER, "L", { name: "New", description: "d", status: true });
+    db.crm_TargetLists.findUnique.mockResolvedValue({ ...STORED, status: false });
+    await svc.updateTargetList(USER, "L", { name: "Newer", status: false });
+    expect(assertTargetListEditable).not.toHaveBeenCalled();
+    expect(db.crm_TargetLists.update).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe("deleteTargetList", () => {
@@ -118,6 +141,14 @@ describe("deleteTargetList", () => {
   it("refuses a list outside the caller's scope", async () => {
     denyScope();
     expect(await code(svc.deleteTargetList(USER, "L"))).toBe("forbidden");
+    expect(assertTargetListEditable).not.toHaveBeenCalled();
+    nothingWritten();
+  });
+
+  it("a locked campaign throws CampaignLockedError and writes nothing", async () => {
+    (assertTargetListEditable as jest.Mock).mockRejectedValueOnce(new CampaignLockedError());
+    await expect(svc.deleteTargetList(USER, "L")).rejects.toBeInstanceOf(CampaignLockedError);
+    expect(assertTargetListEditable).toHaveBeenCalledWith(USER, "L");
     nothingWritten();
   });
 });

@@ -36,6 +36,7 @@ const db = prismadb as unknown as Record<string, Record<string, jest.Mock>>;
 const OWNER = { id: "11111111-1111-4111-8111-111111111111", role: "user" as const };
 const STRANGER = { id: "44444444-4444-4444-8444-444444444444", role: "user" as const };
 const BOSS = { id: "55555555-5555-4555-8555-555555555555", role: "manager" as const };
+const ADMIN = { id: "66666666-6666-4666-8666-666666666666", role: "admin" as const };
 const LIST = "22222222-2222-4222-8222-222222222222";
 const TGT = "33333333-3333-4333-8333-333333333333";
 const STORED = {
@@ -47,7 +48,7 @@ const SAVED = { name: "crm/target-list.saved", data: { record_id: LIST } };
 const defined = (data: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(data).filter(([, v]) => v !== undefined));
 
-type Caller = { id: string; role: "user" | "manager" };
+type Caller = { id: string; role: "user" | "manager" | "admin" };
 
 const mcp = (name: string, args: unknown, user: Caller = OWNER) => {
   const tool = crmTargetListTools.find((t) => t.name === name)!;
@@ -219,6 +220,43 @@ it("a locked campaign refuses a user's member change on both paths", async () =>
   await expect(mcp("crm_remove_from_target_list", args)).rejects.toThrow(`CONFLICT: ${CAMPAIGN_LOCKED_MESSAGE}`);
   expect(writes()).toEqual([]);
   expect(sideEffects()).toEqual({ audit: [], events: [] });
+});
+
+it("a locked campaign refuses a user's delete and deactivation on both paths", async () => {
+  db.crm_campaigns.count.mockResolvedValue(1);
+  await expect(deleteTargetList(LIST)).resolves.toEqual({ error: CAMPAIGN_LOCKED_MESSAGE });
+  await expect(mcp("crm_delete_target_list", { id: LIST })).rejects.toThrow(`CONFLICT: ${CAMPAIGN_LOCKED_MESSAGE}`);
+  // MCP has no status field; deactivation is a form action only.
+  await expect(updateTargetList({ id: LIST, status: false })).resolves.toEqual({ error: CAMPAIGN_LOCKED_MESSAGE });
+  expect(writes()).toEqual([]);
+  expect(sideEffects()).toEqual({ audit: [], events: [] });
+});
+
+it("a locked campaign still lets a user rename the list on both paths", async () => {
+  db.crm_campaigns.count.mockResolvedValue(1);
+  const { fromAction, fromMcp } = await both(
+    () => updateTargetList({ id: LIST, name: "New", status: true }),
+    () => mcp("crm_update_target_list", { id: LIST, name: "New" }),
+  );
+  expect(fromMcp).toEqual(fromAction);
+  expect(fromAction.audit).toHaveLength(1);
+});
+
+it.each([BOSS, ADMIN])("a locked campaign does not stop a $role from deleting or deactivating", async (boss) => {
+  db.crm_campaigns.count.mockResolvedValue(1);
+  signIn(boss);
+  await expect(updateTargetList({ id: LIST, status: false })).resolves.not.toHaveProperty("error");
+  await expect(deleteTargetList(LIST)).resolves.toEqual({ success: true });
+  await expect(mcp("crm_delete_target_list", { id: LIST }, boss)).resolves.toBeDefined();
+});
+
+it("the lock never answers for a list outside the caller's scope", async () => {
+  db.crm_campaigns.count.mockResolvedValue(1);
+  signIn(STRANGER);
+  await expect(deleteTargetList(LIST)).resolves.toEqual({ error: "Forbidden" });
+  await expect(mcp("crm_delete_target_list", { id: LIST }, STRANGER)).rejects.toThrow("NOT_FOUND");
+  await expect(updateTargetList({ id: LIST, status: false })).resolves.toEqual({ error: "Forbidden" });
+  expect(writes()).toEqual([]);
 });
 
 it("a column outside the allow-list is never written: the form refuses it, MCP drops it", async () => {
