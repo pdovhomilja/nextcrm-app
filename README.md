@@ -86,26 +86,19 @@ Screenshots switch between light and dark with your GitHub theme.
     </td>
     <td width="50%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="public/readme/account-dark.webp" />
-        <img src="public/readme/account-light.webp" alt="Account detail" />
-      </picture>
-      <p align="center">Account detail</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <picture>
         <source media="(prefers-color-scheme: dark)" srcset="public/readme/mcp-dark.webp" />
-        <img src="public/readme/mcp-light.webp" alt="API tokens and MCP config in the Developer tab" />
+        <img src="public/readme/mcp-light.webp" alt="API tokens for AI agents in the Developer tab" />
       </picture>
       <p align="center">API tokens for AI agents</p>
     </td>
-    <td width="50%">
+  </tr>
+  <tr>
+    <td colspan="2">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="public/readme/dashboard-dark.webp" />
-        <img src="public/readme/dashboard-light.webp" alt="Dashboard" />
+        <source media="(prefers-color-scheme: dark)" srcset="public/readme/account-dark.webp" />
+        <img src="public/readme/account-light.webp" alt="Account detail with activities" />
       </picture>
-      <p align="center">Dashboard</p>
+      <p align="center">Account detail with activities</p>
     </td>
   </tr>
 </table>
