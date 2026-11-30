@@ -56,4 +56,14 @@ describe("getAccount scope", () => {
     const assertCall = (prismadb.crm_Accounts.findFirst as jest.Mock).mock.calls[0][0];
     expect(assertCall.where.OR).toBeUndefined();
   });
+
+  it("loads the industry name so the detail view does not show its id", async () => {
+    mockUser("manager", "m1");
+    (prismadb.crm_Accounts.findFirst as jest.Mock)
+      .mockResolvedValueOnce({ id: "a1" })
+      .mockResolvedValueOnce({ id: "a1" });
+    await getAccount("a1");
+    const detailCall = (prismadb.crm_Accounts.findFirst as jest.Mock).mock.calls[1][0];
+    expect(detailCall.include.industry_type).toEqual({ select: { name: true } });
+  });
 });

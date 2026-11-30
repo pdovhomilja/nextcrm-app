@@ -31,6 +31,7 @@ export const getAccount = async (accountId: string) => {
       contacts: true,
       opportunities: true,
       pricelist: { select: { name: true } },
+      industry_type: { select: { name: true } },
       // Documents relationship through DocumentsToAccounts junction table
       documents: {
         include: {
