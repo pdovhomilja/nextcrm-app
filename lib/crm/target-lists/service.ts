@@ -10,10 +10,10 @@ import { TARGET_LIST_FIELDS, TargetListError, type TargetListInput } from "./typ
 
 // Target list writes for every caller: server actions and MCP tools. The scope
 // check (admins and managers reach every list, a user the lists he created, a
-// partner none), the campaign approval lock on members, the audit log and
-// crm/target-list.saved live here; revalidatePath stays in the actions. A
-// locked campaign throws CampaignLockedError, which each caller maps to its
-// own response.
+// partner none), the campaign approval lock (members, delete, deactivation),
+// the audit log and crm/target-list.saved live here; revalidatePath stays in
+// the actions. A locked campaign throws CampaignLockedError, which each
+// caller maps to its own response.
 
 async function guard(check: () => Promise<void>) {
   try { await check(); } catch (e) { if (e instanceof AuthorizationError) throw new TargetListError("forbidden"); throw e; }
@@ -62,9 +62,11 @@ export async function createTargetList(user: AuthzUser, input: TargetListInput &
   return list;
 }
 
+/** Deactivating takes the campaign approval lock, after the scope check; other edits don't. */
 export async function updateTargetList(user: AuthzUser, id: string, input: TargetListInput) {
   await guard(() => assertCanWriteTargetList(user, id));
   const before = await liveList(id);
+  if (input.status === false && before.status !== false) await assertTargetListEditable(user, id);
   const list = await prismadb.crm_TargetLists.update({ where: { id }, data: fields(input) });
   const changes = diffObjects(before as Record<string, unknown>, list as Record<string, unknown>);
   await writeAuditLog({ entityType: "target_list", entityId: id, action: "updated", changes, userId: user.id });
@@ -72,9 +74,10 @@ export async function updateTargetList(user: AuthzUser, id: string, input: Targe
   return list;
 }
 
-/** Soft delete. No event: reads filter deletedAt. */
+/** Soft delete. No event: reads filter deletedAt. Scope first, then the lock, as for members. */
 export async function deleteTargetList(user: AuthzUser, id: string) {
   await guard(() => assertCanWriteTargetList(user, id));
+  await assertTargetListEditable(user, id);
   const list = await prismadb.crm_TargetLists.update({ where: { id }, data: { deletedAt: new Date(), deletedBy: user.id } });
   await writeAuditLog({ entityType: "target_list", entityId: id, action: "deleted", changes: null, userId: user.id });
   return list;
