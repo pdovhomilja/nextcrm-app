@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.46.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.46.0...v0.46.1) (2026-11-30)
+
+
+### Fixed
+
+* **target-lists:** campaign approval lock covers delete and deactivation ([#557](https://github.com/pdovhomilja/nextcrm-app/issues/557)) ([aeefea7](https://github.com/pdovhomilja/nextcrm-app/commit/aeefea703a4b4f90e47583e08065f53f35743a6e))
+
 ## [0.46.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.45.1...v0.46.0) (2026-11-30)
 
 
