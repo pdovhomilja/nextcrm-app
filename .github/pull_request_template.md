@@ -8,6 +8,6 @@
 
 ## Checklist
 
-- [ ] `pnpm lint`, `pnpm exec tsc --noEmit` and `pnpm test` pass
+- [ ] The checks in [Check locally](https://docs.nextcrm.app/docs/developers/contributing#check-locally) pass
 - [ ] Docs in `apps/docs` updated, or not needed because: …
 - [ ] PR title follows [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` …)

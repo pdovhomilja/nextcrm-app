@@ -43,7 +43,9 @@ If you give the template a different name, set `E2B_ENRICHMENT_TEMPLATE` to it. 
 ## Behaviour to expect
 
 - Background target enrichment runs as Inngest jobs, so Inngest must be running.
-- Each sandbox run has a 5-minute limit.
+- Each sandbox run has a 5-minute limit. A run that hits it is stopped and writes nothing; partial results are not applied. The job then fails and Inngest retries it up to 3 times.
+- Fields the agent reports with a confidence below 0.6 are discarded.
+- Only empty fields on the target are filled; values that are already set are never overwritten.
 - A target enriched successfully in the last 7 days is skipped unless the run is forced.
 - Contacts the agent discovers for a company are created as target contacts and enriched in separate jobs, at most 10 per run. When a contact already exists, the agent only fills its empty name, title and LinkedIn fields.
 - The agent's output is checked before it is saved: only known fields are kept, each value is at most 500 characters, and links must be `https` URLs.
