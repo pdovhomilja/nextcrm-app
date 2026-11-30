@@ -31,6 +31,8 @@ This project and everyone participating in it is governed by our commitment to:
 - Focus on constructive feedback
 - Accept responsibility and apologize when mistakes are made
 
+The full text is in [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) (Contributor Covenant 2.1). Security issues go through [SECURITY.md](SECURITY.md), not public issues.
+
 ## Getting Started
 
 ### Prerequisites

@@ -49,3 +49,7 @@ The container exits with the Prisma error in its log, and Docker restarts it in 
 ## Old installations
 
 Very old releases used MongoDB. The repository has a migration script (`pnpm migrate:mongo-to-postgres`) and a guide in `docs/POSTGRESQL_MIGRATION_GUIDE.md`. Releases that predate BetterAuth also need the steps in `docs/deployment/better-auth-migration-runbook.md`.
+
+Instances installed before document files became private keep their old MinIO bucket policy, which still allows anonymous reads of `documents/`, `images/`, `uploads/` and `thumbnails/`. Run the one-time bucket policy step in `docs/deployment/private-document-files.md` after upgrading.
+
+The migration that added the `ApiKeys` table drops the old per-user `openAi_keys` table without copying its rows. If users saved OpenAI keys in their profile before that release, they have to enter them again (or set the key for everyone in **Administration → LLM Keys** or `OPENAI_API_KEY`).
