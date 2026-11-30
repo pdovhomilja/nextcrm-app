@@ -60,6 +60,10 @@ SMTP errors are logged and do not stop the action that triggered them. If admins
 
 Resend also offers SMTP (`smtp.resend.com`), so one Resend account can serve both channels.
 
+## Mailtrap
+
+The code has a Mailtrap client (`lib/mailtrap.ts`) that takes its API token from `MAILTRAP_API_KEY` or from a service entry named `mailtrap_smtp`. No email path in the app uses it yet: login codes, invitations, invoices and notifications all go through Resend or SMTP as described above, so setting `MAILTRAP_API_KEY` alone sends nothing through Mailtrap.
+
 ## User mailboxes
 
 Users connect IMAP/SMTP accounts in their profile under **Emails**. NextCRM stores the credentials encrypted with `EMAIL_ENCRYPTION_KEY` and syncs every active account every 15 minutes through Inngest. Synced emails are linked to matching CRM records the mailbox owner can see and embedded for search (embedding needs `OPENAI_API_KEY`).

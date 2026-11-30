@@ -34,6 +34,8 @@ Edit `.env` and set at least:
 
 On a server, also set `APP_URL` and `MINIO_PUBLIC_URL` (see [Public URLs](#public-urls)).
 
+`.env` is listed in `.gitignore`, so your values are never committed. On Windows, copy the file with `Copy-Item .env.docker .env` (PowerShell) or `copy .env.docker .env` (Command Prompt) and edit it with `notepad .env`.
+
 </Step>
 <Step>
 
