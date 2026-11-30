@@ -102,7 +102,22 @@ export const crmContractTools = [
       currency: z.string().length(3).optional(),
       lineItems: z.array(lineItemSchema).optional(),
     }),
-    async handler(args: Record<string, any>, _userId: string, user: AuthzUser) {
+    async handler(
+      args: {
+        title: string;
+        value: number;
+        description?: string;
+        account?: string;
+        assigned_to?: string;
+        startDate?: string;
+        endDate?: string;
+        type?: string;
+        currency?: string;
+        lineItems?: z.infer<typeof lineItemSchema>[];
+      },
+      _userId: string,
+      user: AuthzUser
+    ) {
       const { lineItems, startDate, endDate, ...contractData } = args;
       const input = {
         ...contractData,
@@ -130,7 +145,23 @@ export const crmContractTools = [
       type: z.string().optional(),
       currency: z.string().length(3).optional(),
     }),
-    async handler(args: Record<string, any>, _userId: string, user: AuthzUser) {
+    async handler(
+      args: {
+        id: string;
+        title?: string;
+        value?: number;
+        description?: string;
+        account?: string;
+        assigned_to?: string;
+        startDate?: string;
+        endDate?: string;
+        status?: "NOTSTARTED" | "INPROGRESS" | "SIGNED";
+        type?: string;
+        currency?: string;
+      },
+      _userId: string,
+      user: AuthzUser
+    ) {
       const { id, startDate, endDate, ...rest } = args;
       const input = {
         ...rest,
