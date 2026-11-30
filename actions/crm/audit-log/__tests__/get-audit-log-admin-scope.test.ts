@@ -4,6 +4,8 @@ jest.mock("@/lib/prisma", () => ({
     users: { findUnique: jest.fn() },
     crm_AuditLog: { findMany: jest.fn(), count: jest.fn() },
     crm_Contacts: { findMany: jest.fn() },
+    crm_Targets: { findMany: jest.fn() },
+    crm_TargetLists: { findMany: jest.fn() },
   },
 }));
 
@@ -15,6 +17,8 @@ const gs = getSession as jest.MockedFunction<typeof getSession>;
 const fu = prismadb.users.findUnique as jest.MockedFunction<typeof prismadb.users.findUnique>;
 const auditFm = (prismadb as any).crm_AuditLog.findMany as jest.Mock;
 const contactsFm = (prismadb as any).crm_Contacts.findMany as jest.Mock;
+const targetsFm = (prismadb as any).crm_Targets.findMany as jest.Mock;
+const targetListsFm = (prismadb as any).crm_TargetLists.findMany as jest.Mock;
 const auditCount = (prismadb as any).crm_AuditLog.count as jest.Mock;
 
 beforeEach(() => jest.clearAllMocks());
@@ -63,4 +67,48 @@ describe("getAuditLogAdmin role guard", () => {
     expect(r.data[1].restored).toBeNull();
     expect(contactsFm).toHaveBeenCalledWith({ where: { id: { in: ["c1", "c2"] }, deletedAt: null }, select: { id: true } });
   });
+
+  it("marks a deleted target and target list restored when the record is live", async () => {
+    gs.mockResolvedValue({ user: { id: "a" } } as any);
+    fu.mockResolvedValue({ id: "a", role: "admin" } as any);
+    const when = new Date("2026-11-29T10:00:00Z");
+    auditFm
+      .mockResolvedValueOnce([
+        { id: "e1", action: "deleted", entityType: "target", entityId: "t1", createdAt: when },
+        { id: "e2", action: "deleted", entityType: "target_list", entityId: "tl1", createdAt: when },
+      ])
+      .mockResolvedValueOnce([]);
+    auditCount.mockResolvedValue(2);
+    targetsFm.mockResolvedValue([{ id: "t1" }]);
+    targetListsFm.mockResolvedValue([{ id: "tl1" }]);
+    const r = (await getAuditLogAdmin()) as any;
+    expect(r.data.map((e: any) => e.restored)).toEqual([{ at: null, by: null }, { at: null, by: null }]);
+    expect(targetsFm).toHaveBeenCalledWith({ where: { id: { in: ["t1"] }, deletedAt: null }, select: { id: true } });
+    expect(targetListsFm).toHaveBeenCalledWith({ where: { id: { in: ["tl1"] }, deletedAt: null }, select: { id: true } });
+  });
+
+  // Filtering on entityType lets Postgres use the (entityType, entityId, createdAt) index.
+  it("looks up later restored rows by the page's entity types and ids", async () => {
+    gs.mockResolvedValue({ user: { id: "a" } } as any);
+    fu.mockResolvedValue({ id: "a", role: "admin" } as any);
+    const when = new Date("2026-11-29T10:00:00Z");
+    auditFm
+      .mockResolvedValueOnce([
+        { id: "e1", action: "deleted", entityType: "contact", entityId: "c1", createdAt: when },
+        { id: "e2", action: "deleted", entityType: "target", entityId: "t1", createdAt: when },
+        { id: "e3", action: "deleted", entityType: "contact", entityId: "c2", createdAt: when },
+        { id: "e4", action: "updated", entityType: "lead", entityId: "l1", createdAt: when },
+      ])
+      .mockResolvedValueOnce([]);
+    auditCount.mockResolvedValue(4);
+    contactsFm.mockResolvedValue([]);
+    targetsFm.mockResolvedValue([]);
+    await getAuditLogAdmin();
+    expect(auditFm.mock.calls[1][0].where).toEqual({
+      action: "restored",
+      entityType: { in: ["contact", "target"] },
+      entityId: { in: ["c1", "t1", "c2"] },
+    });
+  });
 });
+

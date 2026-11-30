@@ -198,10 +198,19 @@ describe("restoreAccount", () => {
     expect(await code(svc.restoreAccount(USER, "A"))).toBe("forbidden");
     expect(await code(svc.restoreAccount({ id: "m1", role: "manager" }, "A"))).toBe("forbidden");
     expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+    db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
     await svc.restoreAccount(ADMIN, "A");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
     expect(inngest.send).not.toHaveBeenCalled();
+  });
+
+  it("refuses a missing id and a live account, with no audit row", async () => {
+    expect(await code(svc.restoreAccount(ADMIN, "A"))).toBe("forbidden");
+    db.crm_Accounts.findUnique.mockResolvedValue(null);
+    expect(await code(svc.restoreAccount(ADMIN, "missing"))).toBe("forbidden");
+    expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 });
 

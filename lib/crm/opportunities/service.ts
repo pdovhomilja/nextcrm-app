@@ -174,9 +174,11 @@ export async function deleteOpportunity(user: AuthzUser, id: string) {
   return opportunity;
 }
 
-/** Admin only. */
+/** Admin only, and only a deleted opportunity: a missing id or a live opportunity is refused and writes no audit row. */
 export async function restoreOpportunity(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new OpportunityError("forbidden");
+  const row = await prismadb.crm_Opportunities.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new OpportunityError("forbidden");
   const opportunity = await prismadb.crm_Opportunities.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
   await writeAuditLog({ entityType: "opportunity", entityId: id, action: "restored", changes: null, userId: user.id });
   return opportunity;
