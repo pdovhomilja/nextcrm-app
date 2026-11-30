@@ -69,6 +69,9 @@ export async function createContract(user: AuthzUser, input: ContractCreateInput
     include: { lineItems: true },
   });
   await writeAuditLog({ entityType: "contract", entityId: contract.id, action: "created", changes: null, userId: user.id });
+  // One row per line item, as the line item actions write. The contract value stays what the caller sent.
+  for (const item of contract.lineItems)
+    await writeAuditLog({ entityType: "contract_line_item", entityId: item.id, action: "created", changes: null, userId: user.id });
   emitSaved(contract.id);
   return contract;
 }

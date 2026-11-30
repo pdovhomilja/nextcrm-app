@@ -26,7 +26,7 @@ jest.mock("@/lib/create-safe-action", () => ({
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Contracts: {
-      create: jest.fn().mockResolvedValue({ id: "ct-1" }),
+      create: jest.fn().mockResolvedValue({ id: "ct-1", lineItems: [] }),
       update: jest.fn().mockResolvedValue({ id: "ct-1" }),
       findUnique: jest.fn().mockResolvedValue({ id: "ct-1" }),
     },

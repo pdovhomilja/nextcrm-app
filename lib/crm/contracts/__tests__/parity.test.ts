@@ -98,7 +98,7 @@ beforeEach(() => {
   db.crm_Contracts.findUnique.mockImplementation(async ({ where }) => (matches(stored, where) ? stored : null));
   db.crm_Contracts.findMany.mockImplementation(async ({ where }) => (matches(stored, where) ? [stored] : []));
   db.crm_Contracts.count.mockImplementation(async ({ where }) => (matches(stored, where) ? 1 : 0));
-  db.crm_Contracts.create.mockImplementation(async ({ data }) => ({ ...STORED, ...defined(data), id: CT }));
+  db.crm_Contracts.create.mockImplementation(async ({ data }) => ({ ...STORED, ...defined(data), id: CT, lineItems: [] }));
   db.crm_Contracts.update.mockImplementation(async ({ data }) => ({ ...stored, ...defined(data) }));
 });
 

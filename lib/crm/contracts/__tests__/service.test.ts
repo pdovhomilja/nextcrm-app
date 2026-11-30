@@ -45,7 +45,7 @@ beforeEach(() => {
   (assertCanWriteContract as jest.Mock).mockReset();
   (assertCanWriteAccount as jest.Mock).mockReset();
   (assertAssignableUser as jest.Mock).mockReset();
-  db.crm_Contracts.create.mockImplementation(async ({ data }) => ({ id: "C", ...data }));
+  db.crm_Contracts.create.mockImplementation(async ({ data }) => ({ id: "C", ...data, lineItems: [] }));
   db.crm_Contracts.update.mockImplementation(async ({ data }) => ({ ...STORED, ...data }));
   db.crm_Contracts.findUnique.mockResolvedValue(STORED);
 });
@@ -74,6 +74,17 @@ describe("createContract", () => {
     const item = { name: "Seat", quantity: 2, unit_price: 5, line_total: 10, currency: "USD", createdBy: "x" };
     await svc.createContract(USER, { title: "Deal", value: 10 }, [item as never]);
     expect(created().lineItems).toEqual({ create: [{ name: "Seat", quantity: 2, unit_price: 5, line_total: 10, currency: "USD", createdBy: "u1" }] });
+  });
+
+  it("writes one contract_line_item audit row per nested line item, after the contract's", async () => {
+    db.crm_Contracts.create.mockImplementationOnce(async () => ({ id: "C", lineItems: [{ id: "L1" }, { id: "L2" }] }));
+    const item = { name: "Seat", quantity: 1, unit_price: 5, line_total: 5, currency: "USD" };
+    await svc.createContract(USER, { title: "Deal", value: 10 }, [item, item] as never);
+    expect((writeAuditLog as jest.Mock).mock.calls.map(([p]) => p)).toEqual([
+      { entityType: "contract", entityId: "C", action: "created", changes: null, userId: "u1" },
+      { entityType: "contract_line_item", entityId: "L1", action: "created", changes: null, userId: "u1" },
+      { entityType: "contract_line_item", entityId: "L2", action: "created", changes: null, userId: "u1" },
+    ]);
   });
 
   it("needs write on the linked account and an assignable assignee", async () => {
