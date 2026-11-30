@@ -1,14 +1,17 @@
 // Regression tests for GHSA-q96c-2vj9-8v7f: MCP target-list tools must scope
 // to the caller so a normal user cannot list, read or change others' lists.
+jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(), diffObjects: jest.fn(() => []) }));
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_TargetLists: {
       findMany: jest.fn(),
       count: jest.fn(),
       findFirst: jest.fn(),
+      findUnique: jest.fn(),
       update: jest.fn(),
     },
-    targetsToTargetLists: { createMany: jest.fn(), deleteMany: jest.fn() },
+    targetsToTargetLists: { findMany: jest.fn(), createManyAndReturn: jest.fn(), deleteMany: jest.fn() },
     crm_Targets: { findMany: jest.fn() },
   },
 }));
@@ -61,7 +64,7 @@ describe("crm_get_target_list scope", () => {
 describe.each([
   ["crm_update_target_list", { id: LIST_ID, name: "x" }, "update"],
   ["crm_delete_target_list", { id: LIST_ID }, "update"],
-  ["crm_add_to_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "createMany"],
+  ["crm_add_to_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "createManyAndReturn"],
   ["crm_remove_from_target_list", { target_list_id: LIST_ID, target_ids: [LIST_ID] }, "deleteMany"],
 ] as const)("%s scope", (name, args, op) => {
   const writeMock = () =>
@@ -80,7 +83,11 @@ describe.each([
   it("manager can act on any list", async () => {
     (prismadb.crm_TargetLists.findFirst as jest.Mock).mockResolvedValue({ id: LIST_ID });
     (prismadb.crm_TargetLists.update as jest.Mock).mockResolvedValue({ id: LIST_ID, deletedAt: null });
+    (prismadb.crm_TargetLists.findUnique as jest.Mock).mockResolvedValue({ id: LIST_ID, deletedAt: null });
     (prismadb.crm_Targets.findMany as jest.Mock).mockResolvedValue([{ id: LIST_ID }]);
+    (prismadb.targetsToTargetLists.findMany as jest.Mock).mockResolvedValue(op === "deleteMany" ? [{ target_id: LIST_ID }] : []);
+    (prismadb.targetsToTargetLists.createManyAndReturn as jest.Mock).mockResolvedValue([{ target_id: LIST_ID }]);
+    (prismadb.targetsToTargetLists.deleteMany as jest.Mock).mockResolvedValue({ count: 1 });
     await run(name, args, MANAGER);
     const where = (prismadb.crm_TargetLists.findFirst as jest.Mock).mock.calls[0][0].where;
     expect(where).toEqual({ id: LIST_ID, deletedAt: null });

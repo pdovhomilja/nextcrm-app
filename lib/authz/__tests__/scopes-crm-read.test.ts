@@ -214,7 +214,7 @@ describe("filterAuthorizedTargetIds", () => {
       jest.fn().mockResolvedValue([{ id: "t1" }]);
     await filterAuthorizedTargetIds({ id: "u3", role: "user" }, ["t1", "t2"]);
     expect(prismadb.crm_Targets.findMany).toHaveBeenCalledWith({
-      where: { id: { in: ["t1", "t2"] }, created_by: "u3" },
+      where: { id: { in: ["t1", "t2"] }, deletedAt: null, created_by: "u3" },
       select: { id: true },
     });
   });

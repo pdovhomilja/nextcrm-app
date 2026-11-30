@@ -13,8 +13,15 @@ jest.mock("@/lib/authz", () => ({
   assertCanWriteTargetList: jest.fn(),
   filterAuthorizedTargetIds: jest.fn(),
   AuthenticationError: class AuthenticationError extends Error {},
-  AuthorizationError: class AuthorizationError extends Error {},
+  AuthorizationError: jest.requireActual("@/lib/authz/errors").AuthorizationError,
 }));
+// The service imports the scope helpers directly; forward them to the barrel mock.
+jest.mock("@/lib/authz/scopes/crm", () => ({
+  assertCanWriteTargetList: (...args: unknown[]) => jest.requireMock("@/lib/authz").assertCanWriteTargetList(...args),
+  filterAuthorizedTargetIds: (...args: unknown[]) => jest.requireMock("@/lib/authz").filterAuthorizedTargetIds(...args),
+}));
+jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(), diffObjects: jest.fn(() => []) }));
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/auth-server", () => ({
   getSession: jest.fn().mockResolvedValue({ user: { id: "owner" } }),
 }));
@@ -23,11 +30,12 @@ jest.mock("@/lib/prisma", () => ({
     crm_TargetLists: {
       create: jest.fn().mockResolvedValue({ id: "tl-1", targets: [] }),
       update: jest.fn().mockResolvedValue({ id: "tl-1" }),
-      findFirst: jest.fn().mockResolvedValue({ id: "tl-1" }),
+      findUnique: jest.fn().mockResolvedValue({ id: "tl-1" }),
     },
     targetsToTargetLists: {
-      createMany: jest.fn().mockResolvedValue({ count: 1 }),
-      delete: jest.fn().mockResolvedValue({}),
+      findMany: jest.fn().mockResolvedValue([]),
+      createManyAndReturn: jest.fn().mockResolvedValue([{ target_id: "t1" }]),
+      deleteMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
   },
 }));
@@ -49,8 +57,9 @@ const authed = requireAuthenticated as jest.Mock;
 const assertList = assertCanWriteTargetList as jest.Mock;
 const filterTargets = filterAuthorizedTargetIds as jest.Mock;
 const tlUpdate = prismadb.crm_TargetLists.update as jest.Mock;
-const linkCreateMany = prismadb.targetsToTargetLists.createMany as jest.Mock;
-const linkDelete = prismadb.targetsToTargetLists.delete as jest.Mock;
+const linkCreateMany = prismadb.targetsToTargetLists.createManyAndReturn as jest.Mock;
+const linkDelete = prismadb.targetsToTargetLists.deleteMany as jest.Mock;
+const linkFind = prismadb.targetsToTargetLists.findMany as jest.Mock;
 
 const OWNER = { id: "owner", role: "user" };
 
@@ -118,8 +127,15 @@ describe("removeTargetFromList", () => {
   });
 
   it("removes the link for an owner", async () => {
+    linkFind.mockResolvedValueOnce([{ target_id: "t1" }]);
     await removeTargetFromList("tl-1", "t1");
     expect(assertList).toHaveBeenCalledWith(OWNER, "tl-1");
     expect(linkDelete).toHaveBeenCalled();
+  });
+
+  it("returns the remove error for a target that is not in the list", async () => {
+    linkFind.mockResolvedValueOnce([]);
+    await expect(removeTargetFromList("tl-1", "t1")).resolves.toEqual({ error: "Failed to remove target from list" });
+    expect(linkDelete).not.toHaveBeenCalled();
   });
 });

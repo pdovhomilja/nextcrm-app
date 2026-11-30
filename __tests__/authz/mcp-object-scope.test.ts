@@ -37,7 +37,8 @@ const LEAD = { rep: randomUUID(), other: randomUUID() };
 const OPP = { rep: randomUUID(), other: randomUUID() };
 // `gone`: rep's, soft-deleted in the fixture; `doomed`: other's, deleted by boss in a test.
 const TARGET = { rep: randomUUID(), other: randomUUID(), gone: randomUUID(), doomed: randomUUID() };
-const LIST = { rep: randomUUID(), other: randomUUID() };
+// LIST.gone: rep's, soft-deleted in the fixture.
+const LIST = { rep: randomUUID(), other: randomUUID(), gone: randomUUID() };
 const TPL = { rep: randomUUID(), other: randomUUID() };
 const CAMP = { rep: randomUUID(), other: randomUUID() };
 const STEP = { rep: randomUUID(), other: randomUUID() };
@@ -90,6 +91,9 @@ beforeAll(async () => {
       { id: TARGET.doomed, last_name: `doomed-${tag}`, created_by: U.other },
     ],
   });
+  await prismadb.crm_TargetLists.create({
+    data: { id: LIST.gone, name: `gone-${tag}`, created_by: U.rep, deletedAt: new Date(), deletedBy: U.rep },
+  });
 });
 
 afterAll(async () => {
@@ -106,7 +110,10 @@ afterAll(async () => {
   await prismadb.crm_Contact_Enrichment.deleteMany({ where: { contactId: { in: Object.values(CONTACT) } } });
   await prismadb.crm_Target_Enrichment.deleteMany({ where: { targetId: { in: Object.values(TARGET) } } });
   await prismadb.targetsToTargetLists.deleteMany({ where: { target_list_id: { in: Object.values(LIST) } } });
-  await prismadb.crm_TargetLists.deleteMany({ where: { id: { in: Object.values(LIST) } } });
+  const lists = await prismadb.crm_TargetLists.findMany({ where: { name: { contains: tag } }, select: { id: true } });
+  const listIds = lists.map((l) => l.id);
+  await prismadb.crm_AuditLog.deleteMany({ where: { entityId: { in: listIds } } });
+  await prismadb.crm_TargetLists.deleteMany({ where: { id: { in: listIds } } });
   await prismadb.crm_Leads.deleteMany({ where: { id: { in: Object.values(LEAD) } } });
   await prismadb.crm_Opportunities.deleteMany({ where: { id: { in: Object.values(OPP) } } });
   await prismadb.crm_Contacts.deleteMany({ where: { id: { in: Object.values(CONTACT) } } });
@@ -219,9 +226,48 @@ describe("crm-target-lists", () => {
     expect(await members(LIST.rep)).toContain(TARGET.rep);
   });
 
+  it("crm_add_to_target_list: a soft-deleted target is not attached, even the caller's own", async () => {
+    const res = await call(crmTargetListTools, "crm_add_to_target_list", { target_list_id: LIST.rep, target_ids: [TARGET.gone] }, rep);
+    expect(res.data.added).toBe(0);
+    expect(await members(LIST.rep)).not.toContain(TARGET.gone);
+  });
+
   it("crm_add_to_target_list: manager can add any target", async () => {
     await call(crmTargetListTools, "crm_add_to_target_list", { target_list_id: LIST.other, target_ids: [TARGET.other] }, boss);
     expect(await members(LIST.other)).toEqual([TARGET.other]);
+  });
+
+  const L = crmTargetListTools;
+  // Sorted by action: two writes can land in the same millisecond.
+  const audit = async (id: string) =>
+    (await prismadb.crm_AuditLog.findMany({ where: { entityId: id }, select: { action: true, userId: true } }))
+      .sort((x, y) => x.action.localeCompare(y.action));
+
+  it("a user cannot update, delete or remove from another user's list", async () => {
+    const members = { target_list_id: LIST.other, target_ids: [TARGET.other] };
+    await expect(call(L, "crm_update_target_list", { id: LIST.other, name: `x-${tag}` }, rep)).rejects.toThrow("NOT_FOUND");
+    await expect(call(L, "crm_delete_target_list", { id: LIST.other }, rep)).rejects.toThrow("NOT_FOUND");
+    await expect(call(L, "crm_remove_from_target_list", members, rep)).rejects.toThrow("NOT_FOUND");
+    const row = await prismadb.crm_TargetLists.findUnique({ where: { id: LIST.other } });
+    expect(row).toMatchObject({ name: `other-${tag}`, deletedAt: null });
+    expect(await prismadb.targetsToTargetLists.count({ where: { target_list_id: LIST.other } })).toBe(1);
+  });
+
+  it("a manager updates another user's list, with an audit row; a soft-deleted list is NOT_FOUND", async () => {
+    await call(L, "crm_update_target_list", { id: LIST.other, name: `boss-${tag}` }, boss);
+    expect((await prismadb.crm_TargetLists.findUnique({ where: { id: LIST.other } }))?.name).toBe(`boss-${tag}`);
+    expect(await audit(LIST.other)).toEqual([
+      { action: "relation_added", userId: U.boss },
+      { action: "updated", userId: U.boss },
+    ]);
+    await expect(call(L, "crm_update_target_list", { id: LIST.gone, name: `x-${tag}` }, boss)).rejects.toThrow("NOT_FOUND");
+    expect((await prismadb.crm_TargetLists.findUnique({ where: { id: LIST.gone } }))?.name).toBe(`gone-${tag}`);
+  });
+
+  it("crm_create_target_list: the caller is the creator, with an audit row", async () => {
+    const res = await call(L, "crm_create_target_list", { name: `new-${tag}` }, rep);
+    expect(res.data).toMatchObject({ name: `new-${tag}`, created_by: U.rep });
+    expect(await audit(res.data.id)).toEqual([{ action: "created", userId: U.rep }]);
   });
 });
 

@@ -1,18 +1,14 @@
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Contacts: { updateMany: jest.fn() },
-    crm_Targets: { updateMany: jest.fn() },
   },
 }));
 
 import { prismadb } from "@/lib/prisma";
-import { tryScopedUpdateContact, tryScopedUpdateTarget } from "../scopes/crm";
+import { tryScopedUpdateContact } from "../scopes/crm";
 
 const updateManyContact = prismadb.crm_Contacts.updateMany as jest.MockedFunction<
   typeof prismadb.crm_Contacts.updateMany
->;
-const updateManyTarget = prismadb.crm_Targets.updateMany as jest.MockedFunction<
-  typeof prismadb.crm_Targets.updateMany
 >;
 
 beforeEach(() => jest.clearAllMocks());
@@ -65,40 +61,9 @@ describe("tryScopedUpdateContact", () => {
   });
 });
 
-describe("tryScopedUpdateTarget", () => {
-  it("admin: bare where", async () => {
-    updateManyTarget.mockResolvedValue({ count: 1 } as any);
-    await tryScopedUpdateTarget({ id: "u1", role: "admin" }, "t1", { website: "x" });
-    expect(updateManyTarget).toHaveBeenCalledWith({
-      where: { id: "t1" },
-      data: { website: "x", updatedBy: "u1" },
-    });
-  });
-
-  it("user: scoped to created_by only (targets have no assigned_to)", async () => {
-    updateManyTarget.mockResolvedValue({ count: 1 } as any);
-    await tryScopedUpdateTarget({ id: "u3", role: "user" }, "t1", { website: "x" });
-    expect(updateManyTarget).toHaveBeenCalledWith({
-      where: { id: "t1", created_by: "u3" },
-      data: { website: "x", updatedBy: "u3" },
-    });
-  });
-
-  it("returns false when count is 0", async () => {
-    updateManyTarget.mockResolvedValue({ count: 0 } as any);
-    const ok = await tryScopedUpdateTarget(
-      { id: "u3", role: "user" },
-      "t1",
-      { website: "x" },
-    );
-    expect(ok).toBe(false);
-  });
-});
-
 describe("tryScoped updates with a non-string id", () => {
   it.each([
     ["contact", () => tryScopedUpdateContact({ id: "u1", role: "admin" }, { in: ["c1", "c2"] } as never, { website: "x" }), updateManyContact],
-    ["target", () => tryScopedUpdateTarget({ id: "u1", role: "admin" }, { in: ["t1", "t2"] } as never, { website: "x" }), updateManyTarget],
   ] as const)("%s: returns false and updates nothing", async (_label, call, updateMany) => {
     (updateMany as jest.Mock).mockResolvedValue({ count: 2 });
     expect(await call()).toBe(false);
