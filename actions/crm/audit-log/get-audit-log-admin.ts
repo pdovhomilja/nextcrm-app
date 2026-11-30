@@ -14,6 +14,8 @@ const RESTORABLE_MODELS: Record<string, string> = {
   lead: "crm_Leads",
   opportunity: "crm_Opportunities",
   contract: "crm_Contracts",
+  target: "crm_Targets",
+  target_list: "crm_TargetLists",
 };
 
 interface AuditLogAdminFilters {
@@ -68,6 +70,7 @@ export const getAuditLogAdmin = async (filters: AuditLogAdminFilters = {}) => {
     ? await (prismadb as any).crm_AuditLog.findMany({
         where: {
           action: "restored",
+          entityType: { in: Array.from(new Set(deleted.map((e: { entityType: string }) => e.entityType))) },
           entityId: { in: deleted.map((e: { entityId: string }) => e.entityId) },
         },
         select: {
