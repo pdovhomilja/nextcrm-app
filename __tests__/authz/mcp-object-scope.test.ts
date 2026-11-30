@@ -28,6 +28,8 @@ import { crmOpportunityTools } from "@/lib/mcp/tools/crm-opportunities";
 
 const tag = randomUUID().slice(0, 8);
 const U = { rep: randomUUID(), other: randomUUID(), boss: randomUUID() };
+// A disabled user: never assignable.
+const IDLE = randomUUID();
 const rep: AuthzUser = { id: U.rep, role: "user" };
 const boss: AuthzUser = { id: U.boss, role: "manager" };
 const ACC = { rep: randomUUID(), other: randomUUID() };
@@ -54,6 +56,9 @@ beforeAll(async () => {
       id: U[k], email: `${k}-${tag}@mcp-scope.test`, name: `${k}-${tag}`,
       role: k === "boss" ? "manager" : "user", userStatus: "ACTIVE",
     })),
+  });
+  await prismadb.users.create({
+    data: { id: IDLE, email: `idle-${tag}@mcp-scope.test`, name: `idle-${tag}`, role: "user", userStatus: "INACTIVE" },
   });
   for (const k of ["rep", "other"] as const) {
     await prismadb.crm_Accounts.create({
@@ -119,9 +124,14 @@ afterAll(async () => {
   await prismadb.crm_Contacts.deleteMany({ where: { id: { in: Object.values(CONTACT) } } });
   await prismadb.crm_AuditLog.deleteMany({ where: { entityId: { in: Object.values(TARGET) } } });
   await prismadb.crm_Targets.deleteMany({ where: { id: { in: Object.values(TARGET) } } });
-  await prismadb.crm_Contracts.deleteMany({ where: { OR: [{ id: { in: Object.values(CONTRACT) } }, { title: { startsWith: `new-${tag}` } }] } });
+  const contracts = await prismadb.crm_Contracts.findMany({
+    where: { OR: [{ id: { in: Object.values(CONTRACT) } }, { title: { startsWith: `new-${tag}` } }] },
+    select: { id: true },
+  });
+  await prismadb.crm_AuditLog.deleteMany({ where: { entityId: { in: contracts.map((c) => c.id) } } });
+  await prismadb.crm_Contracts.deleteMany({ where: { id: { in: contracts.map((c) => c.id) } } });
   await prismadb.crm_Accounts.deleteMany({ where: { id: { in: Object.values(ACC) } } });
-  await prismadb.users.deleteMany({ where: { id: { in: Object.values(U) } } });
+  await prismadb.users.deleteMany({ where: { id: { in: [...Object.values(U), IDLE] } } });
   await prismadb.$disconnect();
 });
 
@@ -164,6 +174,18 @@ describe("crm-contracts", () => {
     expect(await prismadb.crm_Contracts.count({ where: { title: `new-${tag}-x` } })).toBe(0);
     await call(crmContractTools, "crm_create_contract", { title: `new-${tag}-own`, value: 1, account: ACC.rep }, rep);
     await call(crmContractTools, "crm_create_contract", { title: `new-${tag}-boss`, value: 1, account: ACC.other }, boss);
+  });
+
+  it("crm_create_contract / crm_update_contract: a disabled user cannot be the assignee", async () => {
+    await expect(
+      call(crmContractTools, "crm_create_contract", { title: `new-${tag}-idle`, value: 1, assigned_to: IDLE }, boss),
+    ).rejects.toThrow("NOT_FOUND");
+    expect(await prismadb.crm_Contracts.count({ where: { title: `new-${tag}-idle` } })).toBe(0);
+    await expect(
+      call(crmContractTools, "crm_update_contract", { id: CONTRACT.other, assigned_to: IDLE }, boss),
+    ).rejects.toThrow("NOT_FOUND");
+    expect((await prismadb.crm_Contracts.findUnique({ where: { id: CONTRACT.other } }))!.assigned_to).toBe(U.other);
+    await call(crmContractTools, "crm_create_contract", { title: `new-${tag}-assigned`, value: 1, assigned_to: U.other }, rep);
   });
 
   it("crm_delete_contract: user cannot delete another user's contract", async () => {
