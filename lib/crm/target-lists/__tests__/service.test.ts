@@ -1,6 +1,7 @@
 // Rules the target list service enforces for every caller: the role-based
 // scope, soft-deleted lists, the column allow-list, the campaign approval lock
-// on members, delete and deactivation, the audit row and crm/target-list.saved, and admin-only restore.
+// on members, delete and deactivation, the audit row and
+// crm/target-list.saved, and admin-only restore.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));

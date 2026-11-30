@@ -11,9 +11,9 @@ import { TARGET_LIST_FIELDS, TargetListError, type TargetListInput } from "./typ
 // Target list writes for every caller: server actions and MCP tools. The scope
 // check (admins and managers reach every list, a user the lists he created, a
 // partner none), the campaign approval lock (members, delete, deactivation),
-// the audit log and crm/target-list.saved live here; revalidatePath stays in the actions. A
-// locked campaign throws CampaignLockedError, which each caller maps to its
-// own response.
+// the audit log and crm/target-list.saved live here; revalidatePath stays in
+// the actions. A locked campaign throws CampaignLockedError, which each
+// caller maps to its own response.
 
 async function guard(check: () => Promise<void>) {
   try { await check(); } catch (e) { if (e instanceof AuthorizationError) throw new TargetListError("forbidden"); throw e; }

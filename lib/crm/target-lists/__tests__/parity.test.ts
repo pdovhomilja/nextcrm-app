@@ -246,8 +246,19 @@ it.each([BOSS, ADMIN])("a locked campaign does not stop a $role from deleting or
   db.crm_campaigns.count.mockResolvedValue(1);
   signIn(boss);
   await expect(updateTargetList({ id: LIST, status: false })).resolves.not.toHaveProperty("error");
-  await expect(deleteTargetList(LIST)).resolves.toEqual({ success: true });
-  await expect(mcp("crm_delete_target_list", { id: LIST }, boss)).resolves.toBeDefined();
+  expect(writes()).toEqual([{ status: false }]);
+  jest.clearAllMocks();
+  const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
+    () => deleteTargetList(LIST),
+    () => mcp("crm_delete_target_list", { id: LIST }, boss),
+  );
+  expect(actionWrite).toEqual([{ deletedAt: expect.any(Date), deletedBy: boss.id }]);
+  expect(mcpWrite).toEqual(actionWrite);
+  expect(fromAction).toEqual({
+    audit: [{ entityType: "target_list", entityId: LIST, action: "deleted", changes: null, userId: boss.id }],
+    events: [],
+  });
+  expect(fromMcp).toEqual(fromAction);
 });
 
 it("the lock never answers for a list outside the caller's scope", async () => {
