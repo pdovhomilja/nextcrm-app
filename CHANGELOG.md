@@ -5,6 +5,18 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.47.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.46.1...v0.47.0) (2026-11-30)
+
+
+### Added
+
+* **contracts:** one contract service for server actions and MCP tools ([#559](https://github.com/pdovhomilja/nextcrm-app/issues/559)) ([bc9a0f4](https://github.com/pdovhomilja/nextcrm-app/commit/bc9a0f4a22dcdc0911c09ed3cbc793d45488e611))
+
+
+### Fixed
+
+* **audit-log:** show Restored instead of Restore on a deleted row whose record is live ([#555](https://github.com/pdovhomilja/nextcrm-app/issues/555)) ([3ae04d9](https://github.com/pdovhomilja/nextcrm-app/commit/3ae04d9086d8e93deb84a65d874ce8d5a1ba5859))
+
 ## [0.46.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.46.0...v0.46.1) (2026-11-30)
 
 
