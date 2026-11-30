@@ -13,6 +13,8 @@ interface AuditEntry {
   changes: unknown;
   createdAt: Date;
   user: { id: string; name: string | null; avatar: string | null } | null;
+  /** Set on a `deleted` row whose record is live again (crm#629). */
+  restored?: { at: Date | null; by: string | null } | null;
 }
 
 interface AdminTableProps {
@@ -78,7 +80,14 @@ export function AuditAdminTable({
                   </td>
                   {role === "admin" && (
                     <td className="px-4 py-2">
-                      {entry.action === "deleted" && onRestore && (
+                      {entry.action === "deleted" && entry.restored && (
+                        <span className="text-xs text-muted-foreground">
+                          {entry.restored.at
+                            ? `Restored ${formatDistanceToNow(new Date(entry.restored.at), { addSuffix: true })}${entry.restored.by ? ` by ${entry.restored.by}` : ""}`
+                            : "Restored"}
+                        </span>
+                      )}
+                      {entry.action === "deleted" && !entry.restored && onRestore && (
                         <Button
                           size="sm"
                           variant="outline"
