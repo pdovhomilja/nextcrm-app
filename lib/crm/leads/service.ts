@@ -108,9 +108,11 @@ export async function deleteLead(user: AuthzUser, id: string) {
   return lead;
 }
 
-/** Admin only. */
+/** Admin only, and only a deleted lead: a missing id or a live lead is refused and writes no audit row. */
 export async function restoreLead(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new LeadError("forbidden");
+  const row = await prismadb.crm_Leads.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new LeadError("forbidden");
   const lead = await prismadb.crm_Leads.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
   await writeAuditLog({ entityType: "lead", entityId: id, action: "restored", changes: null, userId: user.id });
   return lead;

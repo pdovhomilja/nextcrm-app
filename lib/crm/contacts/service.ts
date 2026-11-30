@@ -167,9 +167,11 @@ export async function deleteContact(user: AuthzUser, id: string) {
   return contact;
 }
 
-/** Admin only. */
+/** Admin only, and only a deleted contact: a missing id or a live contact is refused and writes no audit row. */
 export async function restoreContact(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new ContactError("forbidden");
+  const row = await prismadb.crm_Contacts.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new ContactError("forbidden");
   const contact = await prismadb.crm_Contacts.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
   await writeAuditLog({ entityType: "contact", entityId: id, action: "restored", changes: null, userId: user.id });
   return contact;
