@@ -252,8 +252,10 @@ it.each([BOSS, ADMIN])("a locked campaign does not stop a $role from deleting or
     () => deleteTargetList(LIST),
     () => mcp("crm_delete_target_list", { id: LIST }, boss),
   );
-  expect(actionWrite).toEqual([{ deletedAt: expect.any(Date), deletedBy: boss.id }]);
-  expect(mcpWrite).toEqual(actionWrite);
+  // Both paths write the same columns; the two deletedAt stamps may differ by a few ms.
+  const deleteWrite = [{ deletedAt: expect.any(Date), deletedBy: boss.id }];
+  expect(actionWrite).toEqual(deleteWrite);
+  expect(mcpWrite).toEqual(deleteWrite);
   expect(fromAction).toEqual({
     audit: [{ entityType: "target_list", entityId: LIST, action: "deleted", changes: null, userId: boss.id }],
     events: [],
