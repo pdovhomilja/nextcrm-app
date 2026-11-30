@@ -1,27 +1,32 @@
 import { z } from "zod";
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz";
-import { filterAuthorizedTargetIds, targetListReadScopeWhere } from "@/lib/authz/scopes/crm";
-import { assertTargetListEditable } from "@/lib/campaigns/approval-lock";
+import { targetListReadScopeWhere } from "@/lib/authz/scopes/crm";
+import { CampaignLockedError } from "@/lib/campaigns/approval-lock";
+import * as svc from "@/lib/crm/target-lists/service";
+import { TargetListError } from "@/lib/crm/target-lists/types";
 import {
   paginationSchema,
   paginationArgs,
   listResponse,
   itemResponse,
   notFound,
-  assertCampaignUnlocked,
-  softDeleteData,
+  conflict,
 } from "../helpers";
 
 // Object-level authorization (GHSA-q96c-2vj9-8v7f): a `user` reaches only
-// target lists they created; managers and admins reach all. Out-of-scope
-// access returns NOT_FOUND, like the campaign tools.
-async function assertTargetListInScope(user: AuthzUser, id: string): Promise<void> {
-  const row = await prismadb.crm_TargetLists.findFirst({
-    where: { id, ...targetListReadScopeWhere(user) },
-    select: { id: true },
-  });
-  if (!row) notFound("TargetList");
+// target lists they created; managers and admins reach all. Reads use
+// targetListReadScopeWhere and writes run in lib/crm/target-lists/service.ts,
+// as the actions do. A denied, missing or soft-deleted list is NOT_FOUND (no
+// existence oracle); a locked campaign is CONFLICT.
+async function mapErrors<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof TargetListError) notFound("TargetList");
+    if (e instanceof CampaignLockedError) conflict(e.message);
+    throw e;
+  }
 }
 
 export const crmTargetListTools = [
@@ -77,10 +82,8 @@ export const crmTargetListTools = [
       name: z.string().min(1),
       description: z.string().optional(),
     }),
-    async handler(args: { name: string; description?: string }, userId: string) {
-      const tl = await prismadb.crm_TargetLists.create({
-        data: { name: args.name, description: args.description, created_by: userId },
-      });
+    async handler(args: { name: string; description?: string }, _userId: string, user: AuthzUser) {
+      const tl = await mapErrors(() => svc.createTargetList(user, args));
       return itemResponse(tl);
     },
   },
@@ -97,12 +100,8 @@ export const crmTargetListTools = [
       _userId: string,
       user: AuthzUser
     ) {
-      await assertTargetListInScope(user, args.id);
       const { id, ...updateData } = args;
-      const tl = await prismadb.crm_TargetLists.update({
-        where: { id },
-        data: updateData,
-      });
+      const tl = await mapErrors(() => svc.updateTargetList(user, id, updateData));
       return itemResponse(tl);
     },
   },
@@ -111,11 +110,7 @@ export const crmTargetListTools = [
     description: "Soft-delete a target list (sets deletedAt timestamp)",
     schema: z.object({ id: z.string().uuid() }),
     async handler(args: { id: string }, _userId: string, user: AuthzUser) {
-      await assertTargetListInScope(user, args.id);
-      const tl = await prismadb.crm_TargetLists.update({
-        where: { id: args.id },
-        data: softDeleteData(_userId),
-      });
+      const tl = await mapErrors(() => svc.deleteTargetList(user, args.id));
       return itemResponse({ id: tl.id, deletedAt: tl.deletedAt });
     },
   },
@@ -131,20 +126,11 @@ export const crmTargetListTools = [
       _userId: string,
       user: AuthzUser
     ) {
-      await assertTargetListInScope(user, args.target_list_id);
-      await assertCampaignUnlocked(() => assertTargetListEditable(user, args.target_list_id));
       // Only attach targets the caller can access (same as the addTargetsToList action).
-      const authorizedIds = await filterAuthorizedTargetIds(user, args.target_ids);
-      await prismadb.targetsToTargetLists.createMany({
-        data: authorizedIds.map((tid) => ({
-          target_id: tid,
-          target_list_id: args.target_list_id,
-        })),
-        skipDuplicates: true,
-      });
+      const { targetIds } = await mapErrors(() => svc.addTargetsToList(user, args.target_list_id, args.target_ids));
       return itemResponse({
         target_list_id: args.target_list_id,
-        added: authorizedIds.length,
+        added: targetIds.length,
       });
     },
   },
@@ -160,14 +146,7 @@ export const crmTargetListTools = [
       _userId: string,
       user: AuthzUser
     ) {
-      await assertTargetListInScope(user, args.target_list_id);
-      await assertCampaignUnlocked(() => assertTargetListEditable(user, args.target_list_id));
-      await prismadb.targetsToTargetLists.deleteMany({
-        where: {
-          target_list_id: args.target_list_id,
-          target_id: { in: args.target_ids },
-        },
-      });
+      await mapErrors(() => svc.removeTargetsFromList(user, args.target_list_id, args.target_ids));
       return itemResponse({
         target_list_id: args.target_list_id,
         removed: args.target_ids.length,

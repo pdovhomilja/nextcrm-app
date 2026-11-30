@@ -15,7 +15,6 @@ export {
 } from "./session";
 export {
   tryScopedUpdateContact,
-  tryScopedUpdateTarget,
 } from "./scopes/crm";
 export {
   assertCanReadContact,

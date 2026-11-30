@@ -6,6 +6,7 @@ enum crm_Contracts_Status {
   SIGNED = "SIGNED",
 }
 
+// Not strict: zod strips unknown keys, and lib/crm/contracts/service.ts allow-lists the columns again.
 export const UpdateContract = z.object({
   id: z.string(),
   v: z.number(),

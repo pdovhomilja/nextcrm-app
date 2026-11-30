@@ -7,10 +7,10 @@
 // __tests__/authz/action-write-scope.test.ts and the other *-scope tests.
 //
 // Known gap: it scans actions/ only. Orders, leads, opportunities, accounts,
-// contacts and targets write through a service (lib/orders/service.ts,
-// lib/crm/leads/service.ts, lib/crm/opportunities/service.ts,
+// contacts, contracts, targets and target lists write through a service
+// (lib/orders/service.ts, lib/crm/leads/service.ts, lib/crm/opportunities/service.ts,
 // lib/crm/accounts/service.ts, lib/crm/contacts/service.ts,
-// lib/crm/targets/service.ts) that checks scope
+// lib/crm/contracts/service.ts, lib/crm/targets/service.ts, lib/crm/target-lists/service.ts) that checks scope
 // itself, so those writes are outside this scan; the __tests__ folder next to each
 // service tests its checks.
 import fs from "fs";
@@ -18,7 +18,6 @@ import path from "path";
 import ts from "typescript";
 
 const REVIEWED: Record<string, string> = {
-  "actions/crm/contracts/restore-contract/index.ts#restoreContract": "admin only (session.user.role check)",
   "actions/emails/accounts.ts#deleteEmailAccount": "findFirst where { id, userId } before the write",
   "actions/emails/accounts.ts#setEmailAccountActive": "findFirst where { id, userId } before the write",
   "actions/emails/messages.ts#deleteEmail": "findFirst where { id, userId } before the write",

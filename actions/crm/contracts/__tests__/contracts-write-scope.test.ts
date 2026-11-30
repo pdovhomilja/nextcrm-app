@@ -6,8 +6,17 @@ jest.mock("@/lib/authz", () => ({
   assertCanWriteContract: jest.fn(),
   assertCanWriteAccount: jest.fn(),
   AuthenticationError: class AuthenticationError extends Error {},
-  AuthorizationError: class AuthorizationError extends Error {},
+  AuthorizationError: jest.requireActual("@/lib/authz/errors").AuthorizationError,
 }));
+// The contract service imports the scope helpers directly: forward them to the mocks above.
+jest.mock("@/lib/authz/scopes/crm", () => {
+  const authz = jest.requireMock("@/lib/authz");
+  return {
+    assertCanWriteContract: (...a: unknown[]) => authz.assertCanWriteContract(...a),
+    assertCanWriteAccount: (...a: unknown[]) => authz.assertCanWriteAccount(...a),
+  };
+});
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/auth-server", () => ({
   getSession: jest.fn().mockResolvedValue({ user: { email: "owner@x.z" } }),
 }));
@@ -17,7 +26,7 @@ jest.mock("@/lib/create-safe-action", () => ({
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Contracts: {
-      create: jest.fn().mockResolvedValue({ id: "ct-1" }),
+      create: jest.fn().mockResolvedValue({ id: "ct-1", lineItems: [] }),
       update: jest.fn().mockResolvedValue({ id: "ct-1" }),
       findUnique: jest.fn().mockResolvedValue({ id: "ct-1" }),
     },

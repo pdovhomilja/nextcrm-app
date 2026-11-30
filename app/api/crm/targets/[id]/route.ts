@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { FIELD_MAP } from "@/lib/enrichment/presets/target-fields";
-import { assertTargetEditable, CampaignLockedError } from "@/lib/campaigns/approval-lock";
+import { CampaignLockedError } from "@/lib/campaigns/approval-lock";
 import {
   requireAuthenticated,
   unauthorizedResponse,
   notFoundOrForbiddenResponse,
   AuthenticationError,
-  AuthorizationError,
-  assertCanWriteTarget,
-  tryScopedUpdateTarget,
 } from "@/lib/authz";
+import { updateTarget } from "@/lib/crm/targets/service";
+import { TargetError } from "@/lib/crm/targets/types";
 
 export async function PATCH(
   request: NextRequest,
@@ -40,18 +39,14 @@ export async function PATCH(
     return NextResponse.json({ error: "No valid fields to update" }, { status: 400 });
   }
 
-  // Scope first, so the lock message never reveals a target the caller can't write.
+  // The service checks scope, then the campaign lock, and writes the audit row and crm/target.saved.
   try {
-    await assertCanWriteTarget(user, id);
-    await assertTargetEditable(user, id, updates);
+    await updateTarget(user, id, updates);
   } catch (e) {
-    if (e instanceof AuthorizationError) return notFoundOrForbiddenResponse();
+    if (e instanceof TargetError) return notFoundOrForbiddenResponse();
     if (e instanceof CampaignLockedError) return NextResponse.json({ error: e.message }, { status: 409 });
     throw e;
   }
-
-  const ok = await tryScopedUpdateTarget(user, id, updates);
-  if (!ok) return notFoundOrForbiddenResponse();
 
   return NextResponse.json({ success: true, id });
 }
