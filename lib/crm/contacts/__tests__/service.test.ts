@@ -259,10 +259,19 @@ describe("restoreContact", () => {
     expect(await code(svc.restoreContact(USER, "C"))).toBe("forbidden");
     expect(await code(svc.restoreContact({ id: "m1", role: "manager" }, "C"))).toBe("forbidden");
     expect(db.crm_Contacts.update).not.toHaveBeenCalled();
+    db.crm_Contacts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
     await svc.restoreContact(ADMIN, "C");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
     expect(inngest.send).not.toHaveBeenCalled();
+  });
+
+  it("refuses a missing id and a live contact, with no audit row", async () => {
+    expect(await code(svc.restoreContact(ADMIN, "C"))).toBe("forbidden");
+    db.crm_Contacts.findUnique.mockResolvedValue(null);
+    expect(await code(svc.restoreContact(ADMIN, "missing"))).toBe("forbidden");
+    expect(db.crm_Contacts.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 });
 

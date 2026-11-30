@@ -147,9 +147,18 @@ describe("deleteLead and restoreLead", () => {
   it("restore is admin only", async () => {
     expect(await code(svc.restoreLead(USER, "L"))).toBe("forbidden");
     expect(db.crm_Leads.update).not.toHaveBeenCalled();
+    db.crm_Leads.findUnique.mockResolvedValue({ id: "L", assigned_to: "rep", deletedAt: new Date() });
     await svc.restoreLead(ADMIN, "L");
     expect(db.crm_Leads.update.mock.calls[0][0].data).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+  });
+
+  it("refuses a missing id and a live lead, with no audit row", async () => {
+    expect(await code(svc.restoreLead(ADMIN, "L"))).toBe("forbidden");
+    db.crm_Leads.findUnique.mockResolvedValue(null);
+    expect(await code(svc.restoreLead(ADMIN, "missing"))).toBe("forbidden");
+    expect(db.crm_Leads.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 });
 

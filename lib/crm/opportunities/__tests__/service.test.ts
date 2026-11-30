@@ -224,8 +224,17 @@ describe("deleteOpportunity / restoreOpportunity", () => {
   it("restore is admin only", async () => {
     expect(await code(svc.restoreOpportunity(USER, "O"))).toBe("forbidden");
     expect(db.crm_Opportunities.update).not.toHaveBeenCalled();
+    db.crm_Opportunities.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
     await svc.restoreOpportunity(ADMIN, "O");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+  });
+
+  it("refuses a missing id and a live opportunity, with no audit row", async () => {
+    expect(await code(svc.restoreOpportunity(ADMIN, "O"))).toBe("forbidden");
+    db.crm_Opportunities.findUnique.mockResolvedValue(null);
+    expect(await code(svc.restoreOpportunity(ADMIN, "missing"))).toBe("forbidden");
+    expect(db.crm_Opportunities.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 });
