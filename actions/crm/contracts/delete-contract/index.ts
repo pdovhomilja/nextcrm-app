@@ -1,16 +1,10 @@
 "use server";
-import { prismadb } from "@/lib/prisma";
+import * as svc from "@/lib/crm/contracts/service";
 import { DeleteContract } from "./schema";
 import { InputType, ReturnType } from "./types";
 
 import { createSafeAction } from "@/lib/create-safe-action";
-import { writeAuditLog } from "@/lib/audit-log";
-import {
-  requireAuthenticated,
-  assertCanWriteContract,
-  AuthenticationError,
-  AuthorizationError,
-} from "@/lib/authz";
+import { runContractAction } from "../run";
 
 const handler = async (data: InputType): Promise<ReturnType> => {
   const { id } = data;
@@ -21,41 +15,10 @@ const handler = async (data: InputType): Promise<ReturnType> => {
     };
   }
 
-  let user;
-  try {
-    user = await requireAuthenticated();
-  } catch (e) {
-    if (e instanceof AuthenticationError) return { error: "User not logged in." };
-    throw e;
-  }
-  try {
-    await assertCanWriteContract(user, id);
-  } catch (e) {
-    if (e instanceof AuthorizationError) return { error: "Forbidden" };
-    throw e;
-  }
-
-  try {
-    await prismadb.crm_Contracts.update({
-      where: { id: id },
-      data: { deletedAt: new Date(), deletedBy: user.id },
-    });
-    await writeAuditLog({
-      entityType: "contract",
-      entityId: id,
-      action: "deleted",
-      changes: null,
-      userId: user.id,
-    });
-  } catch (error) {
-    console.log(error);
-    return {
-      error:
-        "Something went wrong while trying to run DeleteContract action. Please try again.",
-    };
-  }
-
-  return { data: { id } };
+  return runContractAction({ verb: "delete" }, async (user) => {
+    await svc.deleteContract(user, id);
+    return { data: { id } };
+  });
 };
 
 export const deleteContract = createSafeAction(DeleteContract, handler);
