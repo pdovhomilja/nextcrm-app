@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.47.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.47.0...v0.47.1) (2026-11-30)
+
+
+### Fixed
+
+* **audit-log:** restored-state follow-ups and restore guard for accounts, contacts, leads, opportunities ([#562](https://github.com/pdovhomilja/nextcrm-app/issues/562)) ([b04dbce](https://github.com/pdovhomilja/nextcrm-app/commit/b04dbce8ec585bc7ae1766a5b8e69c9c595af94d))
+
 ## [0.47.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.46.1...v0.47.0) (2026-11-30)
 
 
