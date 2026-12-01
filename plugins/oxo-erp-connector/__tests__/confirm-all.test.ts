@@ -52,6 +52,17 @@ describe("a manager confirms every open link proposal at once", () => {
     expect(await ctx.store.get(K.confirmed(1, "a1"))).toBeNull();
     expect(await ctx.store.get(K.confirmed(2, "a2"))).toEqual({ at: later.toISOString() });
   });
+
+  it("a store failure mid-batch fails the whole action and is not counted as skipped", async () => {
+    const { ctx } = await twoProposals();
+    const set = ctx.store.set.bind(ctx.store);
+    let writes = 0;
+    ctx.store.set = async (key, value) => {
+      if (key.startsWith("confirmed:") && ++writes === 2) throw new Error("store unavailable");
+      return set(key, value);
+    };
+    await expect(confirmAllProposals(ctx, now)).rejects.toThrow("store unavailable");
+  });
 });
 
 describe("the Confirm all button and its page action", () => {
