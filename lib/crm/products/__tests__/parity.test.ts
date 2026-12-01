@@ -141,6 +141,11 @@ it("delete: the same soft delete, one audit row, no event", async () => {
   for (const row of [actionWrite[0], mcpWrite[0]]) expect(row).toEqual({ deletedAt: expect.any(Date), deletedBy: BOSS.id });
 });
 
+it("MCP delete answers with the kept status and the deletedAt it set", async () => {
+  const res = await mcp("crm_delete_product", { id: PR });
+  expect(res).toEqual({ data: { id: PR, status: "ACTIVE", deletedAt: expect.any(Date) } });
+});
+
 it("a user is refused on both paths and nothing is written", async () => {
   signIn(USER);
   await expect(createProduct({ name: "x", type: "PRODUCT", unit_price: "1", currency: "USD", status: "DRAFT", is_recurring: false })).resolves.toEqual({ error: "Forbidden" });
@@ -182,6 +187,12 @@ it("a taken SKU and a recurring product without a billing period are refused on 
   await expect(createProduct({ ...recurring, unit_price: "1" })).resolves.toEqual({ error: "Billing period is required for recurring products" });
   await expect(mcp("crm_create_product", { ...recurring, unit_price: 1 })).rejects.toThrow("Billing period is required");
   await expect(mcp("crm_update_product", { id: PR, is_recurring: true })).rejects.toThrow("Billing period is required");
+  expect(writes()).toEqual([]);
+});
+
+it("the create form schema rejects unknown fields too", async () => {
+  const res = await createProduct({ name: "x", type: "PRODUCT", unit_price: "1", currency: "USD", status: "DRAFT", is_recurring: false, source: "EXTERNAL" } as never);
+  expect(res).toHaveProperty("fieldErrors");
   expect(writes()).toEqual([]);
 });
 

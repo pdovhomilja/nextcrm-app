@@ -1,4 +1,10 @@
-import type { crm_Billing_Period, crm_Product_Status, crm_Product_Type } from "@prisma/client";
+import { z } from "zod";
+import { crm_Billing_Period, crm_Product_Status, crm_Product_Type } from "@prisma/client";
+
+// The database enums, for the form schemas and the MCP tool schemas alike.
+export const productType = z.enum(crm_Product_Type);
+export const productStatus = z.enum(crm_Product_Status);
+export const billingPeriod = z.enum(crm_Billing_Period);
 
 /** Product fields a caller may set: the product forms' and the MCP tools' fields. A key left out is not touched. */
 export interface ProductInput {

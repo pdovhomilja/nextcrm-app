@@ -2,7 +2,7 @@ import { z } from "zod";
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz";
 import { createProduct, deleteProduct, updateProduct } from "@/lib/crm/products/service";
-import { ProductError } from "@/lib/crm/products/types";
+import { ProductError, billingPeriod, productStatus, productType } from "@/lib/crm/products/types";
 import {
   paginationSchema,
   paginationArgs,
@@ -31,19 +31,18 @@ async function mapErrors<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-// billing_period lists the crm_Billing_Period values the database takes.
 const createSchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
   sku: z.string().optional(),
-  type: z.enum(["PRODUCT", "SERVICE"]),
+  type: productType,
   unit_price: z.number().min(0),
   unit_cost: z.number().min(0).optional(),
   currency: z.string().length(3),
   tax_rate: z.number().min(0).max(100).optional(),
   unit: z.string().optional(),
   is_recurring: z.boolean().optional(),
-  billing_period: z.enum(["MONTHLY", "QUARTERLY", "ANNUALLY", "ONE_TIME"]).optional(),
+  billing_period: billingPeriod.optional(),
   categoryId: z.string().uuid().optional(),
 });
 
@@ -52,15 +51,15 @@ const updateSchema = z.object({
   name: z.string().min(1).optional(),
   description: z.string().optional(),
   sku: z.string().optional(),
-  type: z.enum(["PRODUCT", "SERVICE"]).optional(),
-  status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).optional(),
+  type: productType.optional(),
+  status: productStatus.optional(),
   unit_price: z.number().min(0).optional(),
   unit_cost: z.number().min(0).optional(),
   currency: z.string().length(3).optional(),
   tax_rate: z.number().min(0).max(100).optional(),
   unit: z.string().optional(),
   is_recurring: z.boolean().optional(),
-  billing_period: z.enum(["MONTHLY", "QUARTERLY", "ANNUALLY", "ONE_TIME"]).optional(),
+  billing_period: billingPeriod.optional(),
   categoryId: z.string().uuid().optional(),
 });
 
@@ -69,7 +68,7 @@ export const crmProductTools = [
     name: "crm_list_products",
     description: "List CRM products (org-wide catalog)",
     schema: z.object({
-      status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).optional(),
+      status: productStatus.optional(),
       ...paginationSchema,
     }),
     async handler(
@@ -124,11 +123,11 @@ export const crmProductTools = [
   },
   {
     name: "crm_delete_product",
-    description: "Soft-delete a CRM product (sets deletedAt timestamp)",
+    description: "Soft-delete a CRM product: sets deletedAt and keeps its status (it is not set to ARCHIVED)",
     schema: z.object({ id: z.string().uuid() }),
     async handler(args: { id: string }, _userId: string, user: AuthzUser) {
       const product = await mapErrors(() => deleteProduct(user, args.id));
-      return itemResponse({ id: product.id, status: product.status });
+      return itemResponse({ id: product.id, status: product.status, deletedAt: product.deletedAt });
     },
   },
 ];
