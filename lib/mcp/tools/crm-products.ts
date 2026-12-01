@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz";
+import { createProduct, deleteProduct, updateProduct } from "@/lib/crm/products/service";
+import { ProductError } from "@/lib/crm/products/types";
 import {
   paginationSchema,
   paginationArgs,
@@ -8,14 +10,59 @@ import {
   itemResponse,
   notFound,
   forbidden,
+  conflict,
+  validationError,
 } from "../helpers";
-import { assertProductWritable } from "@/lib/authz/scopes/products";
 
-// The product catalog is org-wide; writes are manager/admin-only, matching the
-// server actions' requireRole(["manager", "admin"]) (GHSA-wv63-cq38-qg58).
-function assertCanManageProducts(user: AuthzUser): void {
-  if (user.role !== "manager" && user.role !== "admin") forbidden();
+// The product catalog is org-wide. Writes run in lib/crm/products/service.ts, as
+// the server actions do: managers and admins only (GHSA-wv63-cq38-qg58), a
+// product synced by a plugin is read-only, an SKU is unique and a recurring
+// product needs a billing period.
+async function mapErrors<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (!(e instanceof ProductError)) throw e;
+    if (e.code === "forbidden") forbidden();
+    if (e.code === "not_found") notFound("Product");
+    if (e.code === "sku_taken") conflict(e.message);
+    if (e.code === "billing_period_required") validationError(e.message);
+    throw new Error(e.message);
+  }
 }
+
+// billing_period lists the crm_Billing_Period values the database takes.
+const createSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().optional(),
+  sku: z.string().optional(),
+  type: z.enum(["PRODUCT", "SERVICE"]),
+  unit_price: z.number().min(0),
+  unit_cost: z.number().min(0).optional(),
+  currency: z.string().length(3),
+  tax_rate: z.number().min(0).max(100).optional(),
+  unit: z.string().optional(),
+  is_recurring: z.boolean().optional(),
+  billing_period: z.enum(["MONTHLY", "QUARTERLY", "ANNUALLY", "ONE_TIME"]).optional(),
+  categoryId: z.string().uuid().optional(),
+});
+
+const updateSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string().min(1).optional(),
+  description: z.string().optional(),
+  sku: z.string().optional(),
+  type: z.enum(["PRODUCT", "SERVICE"]).optional(),
+  status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).optional(),
+  unit_price: z.number().min(0).optional(),
+  unit_cost: z.number().min(0).optional(),
+  currency: z.string().length(3).optional(),
+  tax_rate: z.number().min(0).max(100).optional(),
+  unit: z.string().optional(),
+  is_recurring: z.boolean().optional(),
+  billing_period: z.enum(["MONTHLY", "QUARTERLY", "ANNUALLY", "ONE_TIME"]).optional(),
+  categoryId: z.string().uuid().optional(),
+});
 
 export const crmProductTools = [
   {
@@ -61,111 +108,27 @@ export const crmProductTools = [
   {
     name: "crm_create_product",
     description: "Create a new CRM product",
-    schema: z.object({
-      name: z.string().min(1),
-      description: z.string().optional(),
-      sku: z.string().optional(),
-      type: z.enum(["PRODUCT", "SERVICE"]),
-      unit_price: z.number().min(0),
-      unit_cost: z.number().min(0).optional(),
-      currency: z.string().length(3),
-      tax_rate: z.number().min(0).max(100).optional(),
-      unit: z.string().optional(),
-      is_recurring: z.boolean().optional(),
-      billing_period: z.enum(["MONTHLY", "QUARTERLY", "SEMIANNUALLY", "ANNUALLY"]).optional(),
-      categoryId: z.string().uuid().optional(),
-    }),
-    async handler(
-      args: {
-        name: string;
-        description?: string;
-        sku?: string;
-        type: string;
-        unit_price: number;
-        unit_cost?: number;
-        currency: string;
-        tax_rate?: number;
-        unit?: string;
-        is_recurring?: boolean;
-        billing_period?: string;
-        categoryId?: string;
-      },
-      userId: string,
-      user: AuthzUser
-    ) {
-      assertCanManageProducts(user);
-      const product = await prismadb.crm_Products.create({
-        data: {
-          name: args.name,
-          description: args.description,
-          sku: args.sku,
-          type: args.type as any,
-          status: "DRAFT",
-          unit_price: args.unit_price,
-          unit_cost: args.unit_cost,
-          currency: args.currency,
-          tax_rate: args.tax_rate,
-          unit: args.unit,
-          is_recurring: args.is_recurring ?? false,
-          billing_period: args.billing_period as any,
-          categoryId: args.categoryId,
-          createdBy: userId,
-          updatedBy: userId,
-        },
-      });
-      return itemResponse(product);
+    schema: createSchema,
+    async handler(args: z.infer<typeof createSchema>, _userId: string, user: AuthzUser) {
+      return itemResponse(await mapErrors(() => createProduct(user, args)));
     },
   },
   {
     name: "crm_update_product",
     description: "Update an existing CRM product by ID",
-    schema: z.object({
-      id: z.string().uuid(),
-      name: z.string().min(1).optional(),
-      description: z.string().optional(),
-      sku: z.string().optional(),
-      type: z.enum(["PRODUCT", "SERVICE"]).optional(),
-      status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).optional(),
-      unit_price: z.number().min(0).optional(),
-      unit_cost: z.number().min(0).optional(),
-      currency: z.string().length(3).optional(),
-      tax_rate: z.number().min(0).max(100).optional(),
-      unit: z.string().optional(),
-      is_recurring: z.boolean().optional(),
-      billing_period: z.enum(["MONTHLY", "QUARTERLY", "SEMIANNUALLY", "ANNUALLY"]).optional(),
-      categoryId: z.string().uuid().optional(),
-    }),
-    async handler(args: Record<string, any>, userId: string, user: AuthzUser) {
-      assertCanManageProducts(user);
-      const existing = await prismadb.crm_Products.findFirst({
-        where: { id: args.id, deletedAt: null },
-      });
-      if (!existing) notFound("Product");
-      assertProductWritable(existing);
-      const { id, ...updateData } = args;
-      const product = await prismadb.crm_Products.update({
-        where: { id },
-        data: { ...updateData, updatedBy: userId },
-      });
-      return itemResponse(product);
+    schema: updateSchema,
+    async handler(args: z.infer<typeof updateSchema>, _userId: string, user: AuthzUser) {
+      const { id, ...fields } = args;
+      return itemResponse(await mapErrors(() => updateProduct(user, id, fields)));
     },
   },
   {
     name: "crm_delete_product",
     description: "Soft-delete a CRM product (sets deletedAt timestamp)",
     schema: z.object({ id: z.string().uuid() }),
-    async handler(args: { id: string }, userId: string, user: AuthzUser) {
-      assertCanManageProducts(user);
-      const existing = await prismadb.crm_Products.findFirst({
-        where: { id: args.id, deletedAt: null },
-      });
-      if (!existing) notFound("Product");
-      assertProductWritable(existing);
-      const product = await prismadb.crm_Products.update({
-        where: { id: args.id },
-        data: { deletedAt: new Date(), deletedBy: userId, status: "ARCHIVED" as any },
-      });
-      return itemResponse({ id: product.id, status: "ARCHIVED" });
+    async handler(args: { id: string }, _userId: string, user: AuthzUser) {
+      const product = await mapErrors(() => deleteProduct(user, args.id));
+      return itemResponse({ id: product.id, status: product.status });
     },
   },
 ];
