@@ -120,7 +120,12 @@ export async function restoreAccount(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new AccountError("forbidden");
   const row = await prismadb.crm_Accounts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new AccountError("forbidden");
-  const account = await prismadb.crm_Accounts.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
+  // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
+  const account = await prismadb.crm_Accounts
+    .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
+    .catch((e) => {
+      throw (e as { code?: string }).code === "P2025" ? new AccountError("forbidden") : e;
+    });
   await writeAuditLog({ entityType: "account", entityId: id, action: "restored", changes: null, userId: user.id });
   return account;
 }

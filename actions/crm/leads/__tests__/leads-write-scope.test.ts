@@ -114,6 +114,6 @@ describe("restoreLead", () => {
     authed.mockResolvedValue({ id: "admin", role: "admin" });
     (prismadb.crm_Leads.findUnique as jest.Mock).mockResolvedValueOnce({ deletedAt: new Date() });
     await expect(restoreLead("l-1")).resolves.toEqual({ success: true });
-    expect(lUpdate).toHaveBeenCalledWith({ where: { id: "l-1" }, data: { deletedAt: null, deletedBy: null } });
+    expect(lUpdate).toHaveBeenCalledWith({ where: { id: "l-1", deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } });
   });
 });

@@ -113,7 +113,12 @@ export async function restoreLead(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new LeadError("forbidden");
   const row = await prismadb.crm_Leads.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new LeadError("forbidden");
-  const lead = await prismadb.crm_Leads.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
+  // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
+  const lead = await prismadb.crm_Leads
+    .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
+    .catch((e) => {
+      throw (e as { code?: string }).code === "P2025" ? new LeadError("forbidden") : e;
+    });
   await writeAuditLog({ entityType: "lead", entityId: id, action: "restored", changes: null, userId: user.id });
   return lead;
 }
