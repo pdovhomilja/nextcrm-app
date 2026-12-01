@@ -120,6 +120,14 @@ it("update: the same columns, an audit diff of what changed and crm/product.save
   expect(actionWrite[0]).toEqual({ name: "Renamed", unit_price: 11, updatedBy: BOSS.id, v: { increment: 1 } });
 });
 
+it("update: an emptied optional text field is cleared (null), as create leaves it unset", async () => {
+  await updateProduct({ id: PR, description: "", sku: "", unit: "", unit_cost: "", tax_rate: "", categoryId: "" });
+  expect(writes()[0]).toEqual({
+    description: null, sku: null, unit: null, unit_cost: null, tax_rate: null, categoryId: null,
+    updatedBy: BOSS.id, v: { increment: 1 },
+  });
+});
+
 it("delete: the same soft delete, one audit row, no event", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
     () => deleteProduct(PR),

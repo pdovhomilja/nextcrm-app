@@ -7,10 +7,11 @@ import { createSafeAction } from "@/lib/create-safe-action";
 import { runProductAction } from "../run";
 
 const handler = async (data: InputType): Promise<ReturnType> => {
-  const { id, sku, unit_price, unit_cost, tax_rate, unit, categoryId, ...rest } = data;
+  const { id, description, sku, unit_price, unit_cost, tax_rate, unit, categoryId, ...rest } = data;
   // A key the form left out is not touched; "" clears an optional field.
   const input: ProductInput = {
     ...rest,
+    ...(description !== undefined && { description: description || null }),
     ...(sku !== undefined && { sku: sku || null }),
     ...(unit_price !== undefined && { unit_price: parseFloat(unit_price) }),
     ...(unit_cost !== undefined && { unit_cost: unit_cost ? parseFloat(unit_cost) : null }),
