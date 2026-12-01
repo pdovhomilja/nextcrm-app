@@ -16,6 +16,7 @@ const RESTORABLE_MODELS: Record<string, string> = {
   contract: "crm_Contracts",
   target: "crm_Targets",
   target_list: "crm_TargetLists",
+  product: "crm_Products",
 };
 
 interface AuditLogAdminFilters {
