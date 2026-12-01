@@ -46,6 +46,9 @@ const createSchema = z.object({
   categoryId: z.string().uuid().optional(),
 });
 
+// A blank SKU means no SKU, as in the product form: stored as null, so it never collides with another blank one.
+const blankSkuAsNull = <T extends { sku?: string | null }>(args: T): T => (args.sku === "" ? { ...args, sku: null } : args);
+
 const updateSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).optional(),
@@ -109,7 +112,7 @@ export const crmProductTools = [
     description: "Create a new CRM product",
     schema: createSchema,
     async handler(args: z.infer<typeof createSchema>, _userId: string, user: AuthzUser) {
-      return itemResponse(await mapErrors(() => createProduct(user, args)));
+      return itemResponse(await mapErrors(() => createProduct(user, blankSkuAsNull(args))));
     },
   },
   {
@@ -118,7 +121,7 @@ export const crmProductTools = [
     schema: updateSchema,
     async handler(args: z.infer<typeof updateSchema>, _userId: string, user: AuthzUser) {
       const { id, ...fields } = args;
-      return itemResponse(await mapErrors(() => updateProduct(user, id, fields)));
+      return itemResponse(await mapErrors(() => updateProduct(user, id, blankSkuAsNull(fields))));
     },
   },
   {
