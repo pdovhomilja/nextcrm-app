@@ -11,6 +11,8 @@ export async function LinkProposalsPage({ ctx, actionButton }: PageProps<Setting
       <h1 className="text-xl font-semibold">{ctx.t("proposals.title")}</h1>
       <p className="text-muted-foreground">{ctx.t("proposals.help")}</p>
       {open.length === 0 ? <p className="text-muted-foreground">{ctx.t("proposals.empty")}</p> : (
+        <>
+        <div>{actionButton({ action: "confirmAll", input: {}, label: ctx.t("proposals.confirmAll") })}</div>
         <table className="w-full">
           <thead><tr className="text-left"><th className="py-1">{ctx.t("proposals.customer")}</th><th>{ctx.t("proposals.account")}</th><th>{ctx.t("proposals.reason")}</th><th>{ctx.t("proposals.found")}</th><th /></tr></thead>
           <tbody>{open.map((p) => {
@@ -29,6 +31,7 @@ export async function LinkProposalsPage({ ctx, actionButton }: PageProps<Setting
             );
           })}</tbody>
         </table>
+        </>
       )}
     </div>
   );

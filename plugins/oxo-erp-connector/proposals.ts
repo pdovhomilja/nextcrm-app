@@ -39,3 +39,20 @@ export async function rejectProposal(ctx: Ctx, input: Record<string, string>, no
   await decide(ctx, input, now, "rejected");
   return ctx.t("proposals.rejectedDone");
 }
+
+/** Confirms every open proposal through confirmProposal; a pair it refuses (linked, account gone, taken) is skipped. */
+export async function confirmAllProposals(ctx: Ctx, now: Date): Promise<{ confirmed: number; skipped: number }> {
+  let confirmed = 0, skipped = 0;
+  for (const { value } of await ctx.store.list("proposal:")) {
+    const p = value as Proposal;
+    if (p.decided) continue;
+    try {
+      await confirmProposal(ctx, { customerId: String(p.customerId), accountId: p.accountId }, now);
+      confirmed++;
+    } catch (e) {
+      skipped++;
+      ctx.log.info("Link proposal skipped", { customerId: p.customerId, accountId: p.accountId, reason: e instanceof Error ? e.message : String(e) });
+    }
+  }
+  return { confirmed, skipped };
+}
