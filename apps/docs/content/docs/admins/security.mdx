@@ -13,7 +13,7 @@ description: A checklist for running a NextCRM instance on the internet, with th
 - [ ] `NODE_ENV=production` (the Docker image sets it).
 - [ ] As few `admin` users as possible; everyone else `manager` or `user`.
 - [ ] `MAIL_ALLOW_PRIVATE_HOSTS` and `PLUGIN_HTTP_ALLOW_PRIVATE_HOSTS` left unset unless you need them.
-- [ ] Awareness that uploaded documents, avatars and images are readable by anyone who has the link (random UUID keys, anonymous read on the upload folders); invoices are private (see [File storage behind a proxy](/docs/admins/deployment#file-storage-behind-a-proxy)).
+- [ ] Awareness that profile photos (`avatars/`) are readable by anyone who has the link; documents, thumbnails and invoices are private and served through short-lived presigned links (see [File storage behind a proxy](/docs/admins/deployment#file-storage-behind-a-proxy)). Instances installed before document files became private need the one-time bucket policy step in [Upgrading](/docs/admins/upgrading).
 
 ## Secrets
 

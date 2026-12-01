@@ -94,7 +94,7 @@ Both compose files connect the app to MinIO at `http://minio:9000`, an address o
 1. Publish MinIO's S3 port (9000) under a domain browsers can reach, for example `https://files.example.com`.
 2. Set `MINIO_PUBLIC_URL` to that URL. The app does not need to reach it itself.
 
-The entrypoint creates the bucket (it works with `http://` and `https://` endpoints) and, if the bucket has no policy yet, allows anonymous reads of the upload folders `avatars/`, `images/`, `documents/`, `uploads/` and `thumbnails/`. Object keys are random UUIDs. Invoices stay private. If you manage the bucket policy yourself, the entrypoint leaves it alone; grant anonymous `s3:GetObject` on those folders, or file links will not open.
+The entrypoint creates the bucket (it works with `http://` and `https://` endpoints) and, if the bucket has no policy yet, allows anonymous reads of `avatars/` only (profile photos are plain URLs). Documents, thumbnails and invoices stay private; the app serves them through short-lived presigned links. If you manage the bucket policy yourself, the entrypoint leaves it alone; grant anonymous `s3:GetObject` on `avatars/`, or profile photos will not show.
 
 ## Migrations on start
 
