@@ -360,7 +360,8 @@
     "secretKeyTooShort": "Tajný klíč je příliš krátký"
   },
   "ProductsPage": {
-    "external": "Z externího systému (jen pro čtení)"
+    "external": "Z externího systému (jen pro čtení)",
+    "noCategory": "Bez kategorie"
   },
   "AdminPage": {
     "categoryExternal": "Synchronizováno z externího systému (jen pro čtení)",

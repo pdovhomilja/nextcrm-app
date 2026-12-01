@@ -1017,23 +1017,23 @@ List CRM products (org-wide catalog)
 
 ### `crm_update_product`
 
-Update an existing CRM product by ID
+Update an existing CRM product by ID. A field left out is not changed; null clears an optional field
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `billing_period` | <code>{"\"MONTHLY\" \u007c \"QUARTERLY\" \u007c \"ANNUALLY\" \u007c \"ONE_TIME\""}</code> | no |  |  |
-| `categoryId` | `string (uuid)` | no |  |  |
+| `billing_period` | <code>{"\"MONTHLY\" \u007c \"QUARTERLY\" \u007c \"ANNUALLY\" \u007c \"ONE_TIME\" \u007c null"}</code> | no |  |  |
+| `categoryId` | <code>{"string (uuid) \u007c null"}</code> | no |  |  |
 | `currency` | `string` | no |  |  |
-| `description` | `string` | no |  |  |
+| `description` | <code>{"string \u007c null"}</code> | no |  |  |
 | `id` | `string (uuid)` | yes |  |  |
 | `is_recurring` | `boolean` | no |  |  |
 | `name` | `string` | no |  |  |
-| `sku` | `string` | no |  |  |
+| `sku` | <code>{"string \u007c null"}</code> | no |  |  |
 | `status` | <code>{"\"DRAFT\" \u007c \"ACTIVE\" \u007c \"ARCHIVED\""}</code> | no |  |  |
-| `tax_rate` | `number` | no |  |  |
+| `tax_rate` | <code>{"number \u007c null"}</code> | no |  |  |
 | `type` | <code>{"\"PRODUCT\" \u007c \"SERVICE\""}</code> | no |  |  |
-| `unit` | `string` | no |  |  |
-| `unit_cost` | `number` | no |  |  |
+| `unit` | <code>{"string \u007c null"}</code> | no |  |  |
+| `unit_cost` | <code>{"number \u007c null"}</code> | no |  |  |
 | `unit_price` | `number` | no |  |  |
 
 ## Projects

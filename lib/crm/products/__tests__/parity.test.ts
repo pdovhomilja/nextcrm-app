@@ -128,7 +128,44 @@ it("update: an emptied optional text field is cleared (null), as create leaves i
   });
 });
 
-it("delete: the same soft delete, one audit row, no event", async () => {
+it("MCP update: an explicit null clears an optional field, as an emptied form field does", async () => {
+  const cleared = { description: null, sku: null, unit: null, unit_cost: null, tax_rate: null, categoryId: null };
+  const { actionWrite, mcpWrite } = await both(
+    () => updateProduct({ id: PR, description: "", sku: "", unit: "", unit_cost: "", tax_rate: "", categoryId: "" }),
+    () => mcp("crm_update_product", { id: PR, ...cleared }),
+  );
+  expect(mcpWrite).toEqual(actionWrite);
+  expect(mcpWrite[0]).toEqual({ ...cleared, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("MCP update: null clears the billing period of a product that stops being recurring", async () => {
+  stored = { ...STORED, is_recurring: true, billing_period: "MONTHLY" };
+  await mcp("crm_update_product", { id: PR, is_recurring: false, billing_period: null });
+  expect(writes()[0]).toEqual({ is_recurring: false, billing_period: null, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("action update: the billing period is cleared when the product stops being recurring", async () => {
+  stored = { ...STORED, is_recurring: true, billing_period: "MONTHLY" };
+  await expect(updateProduct({ id: PR, is_recurring: false, billing_period: null })).resolves.not.toHaveProperty("error");
+  expect(writes()[0]).toEqual({ is_recurring: false, billing_period: null, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("MCP: a blank SKU is stored as null, as the form does, so it never collides with another blank one", async () => {
+  await mcp("crm_create_product", { name: "Gadget", type: "PRODUCT", unit_price: 1, currency: "USD", sku: "" });
+  await mcp("crm_update_product", { id: PR, sku: "" });
+  expect(writes().map((w) => w.sku)).toEqual([null, null]);
+  jest.clearAllMocks();
+  await createProduct({ name: "Gadget", type: "PRODUCT", unit_price: "1", currency: "USD", status: "DRAFT", is_recurring: false, sku: "" });
+  expect(writes()[0].sku ?? null).toBeNull();
+});
+
+it("MCP update: a field the caller leaves out is not touched", async () => {
+  stored = { ...STORED, description: "Kept", unit: "pcs", unit_cost: 4, tax_rate: 21, categoryId: CAT };
+  await mcp("crm_update_product", { id: PR, name: "Renamed" });
+  expect(writes()[0]).toEqual({ name: "Renamed", updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("delete: the same soft delete, one audit row, then crm/product.saved", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
     () => deleteProduct(PR),
     () => mcp("crm_delete_product", { id: PR }),
@@ -136,7 +173,7 @@ it("delete: the same soft delete, one audit row, no event", async () => {
   expect(fromMcp).toEqual(fromAction);
   expect(fromAction).toEqual({
     audit: [{ entityType: "product", entityId: PR, action: "deleted", changes: null, userId: BOSS.id }],
-    events: [],
+    events: [{ name: "crm/product.saved", data: { record_id: PR } }],
   });
   for (const row of [actionWrite[0], mcpWrite[0]]) expect(row).toEqual({ deletedAt: expect.any(Date), deletedBy: BOSS.id });
 });
@@ -207,12 +244,15 @@ it("the form schema rejects unknown fields; neither path writes a column outside
   expect(writes()[0].v).toEqual({ increment: 1 });
 });
 
-it("restore: admin only, a deleted product only, one audit row", async () => {
+it("restore: admin only, a deleted product only, one audit row and crm/product.saved", async () => {
   stored = { ...STORED, deletedAt: new Date() };
   await expect(restoreProduct(PR)).resolves.toEqual({ error: "Forbidden" });
   signIn(ADMIN);
   await expect(restoreProduct(PR)).resolves.toEqual({ success: true });
-  expect(sideEffects().audit).toEqual([{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: ADMIN.id }]);
+  expect(sideEffects()).toEqual({
+    audit: [{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: ADMIN.id }],
+    events: [{ name: "crm/product.saved", data: { record_id: PR } }],
+  });
   jest.clearAllMocks();
   stored = { ...STORED };
   await expect(restoreProduct(PR)).resolves.toEqual({ error: "Forbidden" });

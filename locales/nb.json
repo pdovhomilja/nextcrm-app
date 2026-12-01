@@ -357,7 +357,8 @@
     "secretKeyTooShort": "Den hemmelige nøkkelen er for kort"
   },
   "ProductsPage": {
-    "external": "Fra et eksternt system (skrivebeskyttet)"
+    "external": "Fra et eksternt system (skrivebeskyttet)",
+    "noCategory": "Ingen kategori"
   },
   "AdminPage": {
     "categoryExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",

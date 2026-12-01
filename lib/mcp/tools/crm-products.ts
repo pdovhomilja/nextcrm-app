@@ -46,21 +46,24 @@ const createSchema = z.object({
   categoryId: z.string().uuid().optional(),
 });
 
+// A blank SKU means no SKU, as in the product form: stored as null, so it never collides with another blank one.
+const blankSkuAsNull = <T extends { sku?: string | null }>(args: T): T => (args.sku === "" ? { ...args, sku: null } : args);
+
 const updateSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).optional(),
-  description: z.string().optional(),
-  sku: z.string().optional(),
+  description: z.string().nullable().optional(),
+  sku: z.string().nullable().optional(),
   type: productType.optional(),
   status: productStatus.optional(),
   unit_price: z.number().min(0).optional(),
-  unit_cost: z.number().min(0).optional(),
+  unit_cost: z.number().min(0).nullable().optional(),
   currency: z.string().length(3).optional(),
-  tax_rate: z.number().min(0).max(100).optional(),
-  unit: z.string().optional(),
+  tax_rate: z.number().min(0).max(100).nullable().optional(),
+  unit: z.string().nullable().optional(),
   is_recurring: z.boolean().optional(),
-  billing_period: billingPeriod.optional(),
-  categoryId: z.string().uuid().optional(),
+  billing_period: billingPeriod.nullable().optional(),
+  categoryId: z.string().uuid().nullable().optional(),
 });
 
 export const crmProductTools = [
@@ -109,16 +112,16 @@ export const crmProductTools = [
     description: "Create a new CRM product",
     schema: createSchema,
     async handler(args: z.infer<typeof createSchema>, _userId: string, user: AuthzUser) {
-      return itemResponse(await mapErrors(() => createProduct(user, args)));
+      return itemResponse(await mapErrors(() => createProduct(user, blankSkuAsNull(args))));
     },
   },
   {
     name: "crm_update_product",
-    description: "Update an existing CRM product by ID",
+    description: "Update an existing CRM product by ID. A field left out is not changed; null clears an optional field",
     schema: updateSchema,
     async handler(args: z.infer<typeof updateSchema>, _userId: string, user: AuthzUser) {
       const { id, ...fields } = args;
-      return itemResponse(await mapErrors(() => updateProduct(user, id, fields)));
+      return itemResponse(await mapErrors(() => updateProduct(user, id, blankSkuAsNull(fields))));
     },
   },
   {
