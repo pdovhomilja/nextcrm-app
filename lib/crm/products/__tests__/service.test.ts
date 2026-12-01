@@ -27,6 +27,8 @@ const code = (p: Promise<unknown>) => p.then(() => "ok", (e) => (e instanceof Pr
 const created = () => db.crm_Products.create.mock.calls[0][0].data;
 const updated = () => db.crm_Products.update.mock.calls[0][0].data;
 const events = () => (inngest.send as jest.Mock).mock.calls.map(([e]) => e);
+const prismaError = (code: string) => Object.assign(new Error(code), { code });
+const writeWhere = () => db.crm_Products.update.mock.calls[0][0].where;
 const nothingWritten = () => {
   expect(db.crm_Products.create).not.toHaveBeenCalled();
   expect(db.crm_Products.update).not.toHaveBeenCalled();
@@ -138,5 +140,40 @@ describe("restoreProduct", () => {
     db.crm_Products.findUnique.mockResolvedValueOnce({ ...STORED, deletedAt: new Date(), source: "EXTERNAL" });
     await expect(code(svc.restoreProduct(ADMIN, "P"))).resolves.toBe("external");
     nothingWritten();
+  });
+});
+
+// The checks above read the row first; the write repeats them in its where, so
+// a row that changed in between (deleted, restored, taken over by a plugin) is
+// refused instead of written. A concurrent duplicate SKU is refused the same way.
+describe("conditional writes", () => {
+  it("update and delete write only a live CRM product, restore only a deleted one", async () => {
+    await svc.updateProduct(MANAGER, "P", { name: "x" });
+    expect(writeWhere()).toEqual({ id: "P", source: "CRM", deletedAt: null });
+    jest.clearAllMocks();
+    await svc.deleteProduct(MANAGER, "P");
+    expect(writeWhere()).toEqual({ id: "P", source: "CRM", deletedAt: null });
+    jest.clearAllMocks();
+    db.crm_Products.findUnique.mockResolvedValueOnce({ ...STORED, deletedAt: new Date() });
+    await svc.restoreProduct(ADMIN, "P");
+    expect(writeWhere()).toEqual({ id: "P", source: "CRM", deletedAt: { not: null } });
+  });
+
+  it("a row that changed after the check gives the check's error and no audit row", async () => {
+    db.crm_Products.update.mockRejectedValue(prismaError("P2025"));
+    await expect(code(svc.updateProduct(MANAGER, "P", { name: "x" }))).resolves.toBe("not_found");
+    await expect(code(svc.deleteProduct(MANAGER, "P"))).resolves.toBe("not_found");
+    db.crm_Products.findUnique.mockResolvedValueOnce({ ...STORED, deletedAt: new Date() });
+    await expect(code(svc.restoreProduct(ADMIN, "P"))).resolves.toBe("forbidden");
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+  });
+
+  it("a SKU taken between the check and the write is sku_taken, with the form's message", async () => {
+    db.crm_Products.create.mockRejectedValue(prismaError("P2002"));
+    await expect(svc.createProduct(MANAGER, { ...NEW, sku: "W-9" })).rejects.toMatchObject({ code: "sku_taken", message: 'A product with SKU "W-9" already exists' });
+    db.crm_Products.update.mockRejectedValue(prismaError("P2002"));
+    await expect(code(svc.updateProduct(MANAGER, "P", { sku: "W-9" }))).resolves.toBe("sku_taken");
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 });
