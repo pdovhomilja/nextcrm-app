@@ -65,7 +65,8 @@ const UpdateProductForm = ({
 
   const onAction = async (formData: FormData) => {
     const name = formData.get("name") as string;
-    const sku = (formData.get("sku") as string) || undefined;
+    // Optional fields go as typed: "" clears the stored value.
+    const sku = formData.get("sku") as string;
     const type = formData.get("type") as "PRODUCT" | "SERVICE" | undefined;
     const status = formData.get("status") as
       | "DRAFT"
@@ -73,12 +74,12 @@ const UpdateProductForm = ({
       | "ARCHIVED"
       | undefined;
     const unit_price = (formData.get("unit_price") as string) || undefined;
-    const unit_cost = (formData.get("unit_cost") as string) || undefined;
+    const unit_cost = formData.get("unit_cost") as string;
     const currency = (formData.get("currency") as string) || undefined;
-    const tax_rate = (formData.get("tax_rate") as string) || undefined;
-    const unit = (formData.get("unit") as string) || undefined;
+    const tax_rate = formData.get("tax_rate") as string;
+    const unit = formData.get("unit") as string;
     const categoryId = (formData.get("categoryId") as string) || null;
-    const description = (formData.get("description") as string) || undefined;
+    const description = formData.get("description") as string;
     const billing_period = isRecurring
       ? ((formData.get("billing_period") as string) as
           | "MONTHLY"

@@ -49,18 +49,18 @@ const createSchema = z.object({
 const updateSchema = z.object({
   id: z.string().uuid(),
   name: z.string().min(1).optional(),
-  description: z.string().optional(),
-  sku: z.string().optional(),
+  description: z.string().nullable().optional(),
+  sku: z.string().nullable().optional(),
   type: productType.optional(),
   status: productStatus.optional(),
   unit_price: z.number().min(0).optional(),
-  unit_cost: z.number().min(0).optional(),
+  unit_cost: z.number().min(0).nullable().optional(),
   currency: z.string().length(3).optional(),
-  tax_rate: z.number().min(0).max(100).optional(),
-  unit: z.string().optional(),
+  tax_rate: z.number().min(0).max(100).nullable().optional(),
+  unit: z.string().nullable().optional(),
   is_recurring: z.boolean().optional(),
-  billing_period: billingPeriod.optional(),
-  categoryId: z.string().uuid().optional(),
+  billing_period: billingPeriod.nullable().optional(),
+  categoryId: z.string().uuid().nullable().optional(),
 });
 
 export const crmProductTools = [
@@ -114,7 +114,7 @@ export const crmProductTools = [
   },
   {
     name: "crm_update_product",
-    description: "Update an existing CRM product by ID",
+    description: "Update an existing CRM product by ID. A field left out is not changed; null clears an optional field",
     schema: updateSchema,
     async handler(args: z.infer<typeof updateSchema>, _userId: string, user: AuthzUser) {
       const { id, ...fields } = args;

@@ -128,6 +128,28 @@ it("update: an emptied optional text field is cleared (null), as create leaves i
   });
 });
 
+it("MCP update: an explicit null clears an optional field, as an emptied form field does", async () => {
+  const cleared = { description: null, sku: null, unit: null, unit_cost: null, tax_rate: null, categoryId: null };
+  const { actionWrite, mcpWrite } = await both(
+    () => updateProduct({ id: PR, description: "", sku: "", unit: "", unit_cost: "", tax_rate: "", categoryId: "" }),
+    () => mcp("crm_update_product", { id: PR, ...cleared }),
+  );
+  expect(mcpWrite).toEqual(actionWrite);
+  expect(mcpWrite[0]).toEqual({ ...cleared, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("MCP update: null clears the billing period of a product that stops being recurring", async () => {
+  stored = { ...STORED, is_recurring: true, billing_period: "MONTHLY" };
+  await mcp("crm_update_product", { id: PR, is_recurring: false, billing_period: null });
+  expect(writes()[0]).toEqual({ is_recurring: false, billing_period: null, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("MCP update: a field the caller leaves out is not touched", async () => {
+  stored = { ...STORED, description: "Kept", unit: "pcs", unit_cost: 4, tax_rate: 21, categoryId: CAT };
+  await mcp("crm_update_product", { id: PR, name: "Renamed" });
+  expect(writes()[0]).toEqual({ name: "Renamed", updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
 it("delete: the same soft delete, one audit row, no event", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
     () => deleteProduct(PR),

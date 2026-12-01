@@ -91,7 +91,7 @@ Writes (create/update/delete) require a manager or admin role; reads are open to
 - **crm_list_products** — List CRM products (org-wide catalog)
 - **crm_get_product** — Get a single CRM product by ID
 - **crm_create_product** — Create a new CRM product
-- **crm_update_product** — Update an existing CRM product by ID
+- **crm_update_product** — Update an existing CRM product by ID. A field left out is not changed; null clears an optional field
 - **crm_delete_product** — Soft-delete a CRM product: sets deletedAt and keeps its status (it is not set to ARCHIVED)
 
 ### Contracts (5 tools)
