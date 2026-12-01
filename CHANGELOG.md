@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.0...v0.49.1) (2026-12-01)
+
+
+### Fixed
+
+* **products:** clear optional fields on update; send crm/product.saved on delete and restore ([#572](https://github.com/pdovhomilja/nextcrm-app/issues/572)) ([7279e4a](https://github.com/pdovhomilja/nextcrm-app/commit/7279e4a54a131d5b09eb61fa6d2d56fe3fb8fb96))
+
 ## [0.49.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.48.0...v0.49.0) (2026-12-01)
 
 
