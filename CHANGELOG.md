@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.48.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.47.2...v0.48.0) (2026-12-01)
+
+
+### Added
+
+* **products:** one product service for server actions and MCP tools ([#568](https://github.com/pdovhomilja/nextcrm-app/issues/568)) ([ff44154](https://github.com/pdovhomilja/nextcrm-app/commit/ff44154210138a2b1975016751b25db5413f4d52))
+
 ## [0.47.2](https://github.com/pdovhomilja/nextcrm-app/compare/v0.47.1...v0.47.2) (2026-12-01)
 
 
