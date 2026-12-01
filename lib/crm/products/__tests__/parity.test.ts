@@ -150,7 +150,7 @@ it("MCP update: a field the caller leaves out is not touched", async () => {
   expect(writes()[0]).toEqual({ name: "Renamed", updatedBy: BOSS.id, v: { increment: 1 } });
 });
 
-it("delete: the same soft delete, one audit row, no event", async () => {
+it("delete: the same soft delete, one audit row, then crm/product.saved", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
     () => deleteProduct(PR),
     () => mcp("crm_delete_product", { id: PR }),
@@ -158,7 +158,7 @@ it("delete: the same soft delete, one audit row, no event", async () => {
   expect(fromMcp).toEqual(fromAction);
   expect(fromAction).toEqual({
     audit: [{ entityType: "product", entityId: PR, action: "deleted", changes: null, userId: BOSS.id }],
-    events: [],
+    events: [{ name: "crm/product.saved", data: { record_id: PR } }],
   });
   for (const row of [actionWrite[0], mcpWrite[0]]) expect(row).toEqual({ deletedAt: expect.any(Date), deletedBy: BOSS.id });
 });
@@ -229,12 +229,15 @@ it("the form schema rejects unknown fields; neither path writes a column outside
   expect(writes()[0].v).toEqual({ increment: 1 });
 });
 
-it("restore: admin only, a deleted product only, one audit row", async () => {
+it("restore: admin only, a deleted product only, one audit row and crm/product.saved", async () => {
   stored = { ...STORED, deletedAt: new Date() };
   await expect(restoreProduct(PR)).resolves.toEqual({ error: "Forbidden" });
   signIn(ADMIN);
   await expect(restoreProduct(PR)).resolves.toEqual({ success: true });
-  expect(sideEffects().audit).toEqual([{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: ADMIN.id }]);
+  expect(sideEffects()).toEqual({
+    audit: [{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: ADMIN.id }],
+    events: [{ name: "crm/product.saved", data: { record_id: PR } }],
+  });
   jest.clearAllMocks();
   stored = { ...STORED };
   await expect(restoreProduct(PR)).resolves.toEqual({ error: "Forbidden" });

@@ -1,7 +1,7 @@
 // Rules the product service enforces for every caller: manager/admin only,
 // soft-deleted and externally managed products, the SKU and billing period
-// rules, the column allow-list, the audit row and crm/product.saved, and
-// admin-only restore.
+// rules, the column allow-list, the audit row and crm/product.saved (also on
+// delete and restore), and admin-only restore.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
@@ -29,6 +29,8 @@ const updated = () => db.crm_Products.update.mock.calls[0][0].data;
 const events = () => (inngest.send as jest.Mock).mock.calls.map(([e]) => e);
 const prismaError = (code: string) => Object.assign(new Error(code), { code });
 const writeWhere = () => db.crm_Products.update.mock.calls[0][0].where;
+const sentAfterWrite = () =>
+  (inngest.send as jest.Mock).mock.invocationCallOrder[0] > db.crm_Products.update.mock.invocationCallOrder[0];
 const nothingWritten = () => {
   expect(db.crm_Products.create).not.toHaveBeenCalled();
   expect(db.crm_Products.update).not.toHaveBeenCalled();
@@ -106,11 +108,12 @@ describe("updateProduct", () => {
 });
 
 describe("deleteProduct", () => {
-  it("soft-deletes with one audit row and no event", async () => {
+  it("soft-deletes with one audit row, then crm/product.saved once", async () => {
     await svc.deleteProduct(MANAGER, "P");
     expect(updated()).toEqual({ deletedAt: expect.any(Date), deletedBy: "m1" });
     expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "product", entityId: "P", action: "deleted", changes: null, userId: "m1" });
-    expect(events()).toEqual([]);
+    expect(events()).toEqual([{ name: "crm/product.saved", data: { record_id: "P" } }]);
+    expect(sentAfterWrite()).toBe(true);
   });
 
   it("refuses a user, a deleted product and an external product", async () => {
@@ -129,6 +132,8 @@ describe("restoreProduct", () => {
     await svc.restoreProduct(ADMIN, "P");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
     expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "product", entityId: "P", action: "restored", changes: null, userId: "a1" });
+    expect(events()).toEqual([{ name: "crm/product.saved", data: { record_id: "P" } }]);
+    expect(sentAfterWrite()).toBe(true);
   });
 
   it("refuses a manager before any read, and a missing, live or external product", async () => {

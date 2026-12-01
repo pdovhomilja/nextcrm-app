@@ -10,8 +10,9 @@ import { PRODUCT_FIELDS, ProductError, type ProductCreateInput, type ProductInpu
 // org-wide and only managers and admins write it; a product synced by a plugin
 // (source EXTERNAL) is read-only. The SKU and billing period rules, the audit
 // log and crm/product.saved live here; revalidatePath stays in the actions.
-// There is no crm/product.deleted: reads filter deletedAt. The CSV import keeps
-// its own action (bulk createMany, no second caller).
+// Delete and restore send crm/product.saved too (the row carries deletedAt), as a
+// plugin's soft delete or restore through the data API does; there is no
+// crm/product.deleted. The CSV import keeps its own action (bulk createMany, no second caller).
 
 const BILLING_PERIOD_REQUIRED = "Billing period is required for recurring products";
 
@@ -111,7 +112,7 @@ export async function updateProduct(user: AuthzUser, id: string, input: ProductI
   return product;
 }
 
-/** Soft delete. No event: reads filter deletedAt. */
+/** Soft delete, then crm/product.saved. */
 export async function deleteProduct(user: AuthzUser, id: string) {
   assertCanManage(user);
   await liveProduct(id);
@@ -120,6 +121,7 @@ export async function deleteProduct(user: AuthzUser, id: string) {
     notFound(),
   );
   await writeAuditLog({ entityType: "product", entityId: id, action: "deleted", changes: null, userId: user.id });
+  emitSaved(id);
   return product;
 }
 
@@ -134,5 +136,6 @@ export async function restoreProduct(user: AuthzUser, id: string) {
     new ProductError("forbidden"),
   );
   await writeAuditLog({ entityType: "product", entityId: id, action: "restored", changes: null, userId: user.id });
+  emitSaved(id);
   return product;
 }
