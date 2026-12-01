@@ -357,7 +357,8 @@
     "secretKeyTooShort": "Geheimschlüssel ist zu kurz"
   },
   "ProductsPage": {
-    "external": "Aus einem externen System (schreibgeschützt)"
+    "external": "Aus einem externen System (schreibgeschützt)",
+    "noCategory": "Keine Kategorie"
   },
   "AdminPage": {
     "categoryExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",

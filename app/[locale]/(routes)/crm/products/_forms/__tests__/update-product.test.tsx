@@ -2,12 +2,17 @@
 // stand-in for useState and submit the returned <form> with a FormData.
 jest.mock("react", () => ({ ...jest.requireActual("react"), useState: (init: unknown) => [init, () => undefined] }));
 jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh: jest.fn() }) }));
+jest.mock("next-intl", () => {
+  const en = jest.requireActual("@/locales/en.json");
+  return { useTranslations: (ns: string) => (key: string) => en[ns][key] };
+});
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 const execute = jest.fn(async () => undefined);
 jest.mock("@/hooks/use-action", () => ({ useAction: () => ({ execute, fieldErrors: undefined, isLoading: false }) }));
 jest.mock("@/actions/crm/products/update-product", () => ({ updateProduct: jest.fn() }));
 
 import React, { type ReactElement } from "react";
+import en from "@/locales/en.json";
 import UpdateProductForm from "@/app/[locale]/(routes)/crm/products/_forms/update-product";
 
 // Jest compiles JSX in classic mode, so the component file needs React in scope.
@@ -54,11 +59,18 @@ it("still sends the values the user kept", async () => {
   expect(sent).toMatchObject({ sku: "W-1", unit_cost: "4", tax_rate: "21", unit: "pcs", description: "Old", categoryId: "C" });
 });
 
-it("offers a no-category choice and sends it as null", async () => {
+it("offers a translated no-category choice and sends it as null", async () => {
   const tree = UpdateProductForm({ onOpen: true, setOpen: () => undefined, product: PRODUCT, categories: [] });
   const select = find(tree, (p) => p.id === "categoryId")!;
   const none = (select.props.data as { id: string; name: string }[])[0];
-  expect(none.name).toBe("No category");
+  expect(none.name).toBe(en.ProductsPage.noCategory);
   const sent = await submit({ name: "Widget", type: "PRODUCT", status: "ACTIVE", unit_price: "10", currency: "USD", categoryId: none.id });
   expect(sent).toMatchObject({ categoryId: null });
+});
+
+it("opens a product without a category on the no-category choice", () => {
+  const tree = UpdateProductForm({ onOpen: true, setOpen: () => undefined, product: { ...PRODUCT, category: null }, categories: [] });
+  const select = find(tree, (p) => p.id === "categoryId")!;
+  const none = (select.props.data as { id: string }[])[0];
+  expect(select.props.defaultValue).toBe(none.id);
 });

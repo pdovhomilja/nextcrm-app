@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { crm_ProductCategories } from "@prisma/client";
 
@@ -53,6 +54,7 @@ const UpdateProductForm = ({
   currencies = [],
 }: UpdateProductFormProps) => {
   const router = useRouter();
+  const t = useTranslations("ProductsPage");
   const [isRecurring, setIsRecurring] = useState(product.is_recurring);
 
   const { execute, fieldErrors, isLoading } = useAction(updateProduct, {
@@ -205,9 +207,9 @@ const UpdateProductForm = ({
           id="categoryId"
           label="Category"
           type="hidden"
-          data={[{ id: NO_CATEGORY, name: "No category" }, ...categories.map((c) => ({ id: c.id, name: c.name }))]}
+          data={[{ id: NO_CATEGORY, name: t("noCategory") }, ...categories.map((c) => ({ id: c.id, name: c.name }))]}
           errors={fieldErrors}
-          defaultValue={product.category?.id ?? ""}
+          defaultValue={product.category?.id ?? NO_CATEGORY}
         />
         <div className="flex items-center space-x-2">
           <Checkbox

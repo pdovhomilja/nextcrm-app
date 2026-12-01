@@ -357,7 +357,8 @@
     "secretKeyTooShort": "Secret key is too short"
   },
   "ProductsPage": {
-    "external": "From an external system (read-only)"
+    "external": "From an external system (read-only)",
+    "noCategory": "No category"
   },
   "AdminPage": {
     "categoryExternal": "Synced from an external system (read-only)",
