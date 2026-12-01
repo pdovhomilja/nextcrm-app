@@ -64,6 +64,7 @@ const PARTNER_ENTRY_POINTS = [
   "actions/dashboard/get-opportunities-count.ts",
   "actions/dashboard/get-targets-count.ts",
   "actions/dashboard/get-tasks-count.ts",
+  "actions/dashboard/get-total-revenue.ts",
   "actions/documents/get-document-versions.ts",
   "actions/documents/get-documents-by-accountId.ts",
   "actions/documents/get-documents-by-contactId.ts",
