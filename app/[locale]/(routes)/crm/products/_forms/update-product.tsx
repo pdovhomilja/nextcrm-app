@@ -42,6 +42,9 @@ interface UpdateProductFormProps {
   currencies?: { code: string; name: string; symbol: string }[];
 }
 
+// The select cannot hold an empty value, so "no category" has its own id; it is sent as null.
+const NO_CATEGORY = "none";
+
 const UpdateProductForm = ({
   onOpen,
   setOpen,
@@ -78,7 +81,8 @@ const UpdateProductForm = ({
     const currency = (formData.get("currency") as string) || undefined;
     const tax_rate = formData.get("tax_rate") as string;
     const unit = formData.get("unit") as string;
-    const categoryId = (formData.get("categoryId") as string) || null;
+    const category = formData.get("categoryId") as string;
+    const categoryId = category && category !== NO_CATEGORY ? category : null;
     const description = formData.get("description") as string;
     const billing_period = isRecurring
       ? ((formData.get("billing_period") as string) as
@@ -201,7 +205,7 @@ const UpdateProductForm = ({
           id="categoryId"
           label="Category"
           type="hidden"
-          data={categories.map((c) => ({ id: c.id, name: c.name }))}
+          data={[{ id: NO_CATEGORY, name: "No category" }, ...categories.map((c) => ({ id: c.id, name: c.name }))]}
           errors={fieldErrors}
           defaultValue={product.category?.id ?? ""}
         />

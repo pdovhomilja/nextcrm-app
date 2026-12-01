@@ -53,3 +53,12 @@ it("still sends the values the user kept", async () => {
   });
   expect(sent).toMatchObject({ sku: "W-1", unit_cost: "4", tax_rate: "21", unit: "pcs", description: "Old", categoryId: "C" });
 });
+
+it("offers a no-category choice and sends it as null", async () => {
+  const tree = UpdateProductForm({ onOpen: true, setOpen: () => undefined, product: PRODUCT, categories: [] });
+  const select = find(tree, (p) => p.id === "categoryId")!;
+  const none = (select.props.data as { id: string; name: string }[])[0];
+  expect(none.name).toBe("No category");
+  const sent = await submit({ name: "Widget", type: "PRODUCT", status: "ACTIVE", unit_price: "10", currency: "USD", categoryId: none.id });
+  expect(sent).toMatchObject({ categoryId: null });
+});
