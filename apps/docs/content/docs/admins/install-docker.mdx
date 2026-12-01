@@ -102,7 +102,7 @@ Inngest runs as a self-hosted server in production mode: every request between i
 1. Waits up to 30 seconds for Postgres.
 2. Loads `BETTER_AUTH_SECRET`, `EMAIL_ENCRYPTION_KEY`, `INNGEST_SIGNING_KEY` and `INNGEST_EVENT_KEY` from the environment, or from `/app/data/secrets`, generating and saving any that are missing (see [Secrets](#secrets)).
 3. Runs `prisma migrate deploy`.
-4. Creates the MinIO bucket if it does not exist. If the bucket has no policy yet, it allows anonymous reads of the upload folders (`avatars/`, `images/`, `documents/`, `uploads/`, `thumbnails/`), because file links in the app are plain URLs. Invoices stay private and are served through short-lived presigned links. A policy you set yourself is left alone.
+4. Creates the MinIO bucket if it does not exist. If the bucket has no policy yet, it allows anonymous reads of `avatars/` only, because profile photos are plain URLs. Documents, thumbnails and invoices stay private and are served through short-lived presigned links. A policy you set yourself is left alone.
 5. Counts rows in the `Users` table. If there are none, runs `prisma db seed`.
 6. Starts the server with `node server.js`.
 
