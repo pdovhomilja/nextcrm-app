@@ -51,6 +51,7 @@ A match in step 2 or 3 is not linked straight away. The customer is listed under
 
 - **Confirm** links the two on the next sync (queued at once): the account gets the Odoo fields and the Odoo panel, as an automatic link did before. This holds even if the customer was archived in Odoo meanwhile; it is then linked as archived.
 - **Reject** means they are different companies: the next sync creates a new account for the customer, and this pair is never proposed again.
+- **Confirm all** (above the list) confirms every open proposal at once and reports how many were confirmed and how many skipped. A proposal that a single Confirm would refuse (see below) is skipped and stays in the list.
 
 Customers already linked keep syncing as before. Confirm is refused if another Odoo customer was linked to the account in the meantime. Confirm and Reject are both refused once the customer is linked (for example by a sent order) or the account was deleted; reload the page.
 
