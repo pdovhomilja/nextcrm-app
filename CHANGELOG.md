@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.48.0...v0.49.0) (2026-12-01)
+
+
+### Added
+
+* **erp-connectors:** Confirm all on the link proposals page ([#570](https://github.com/pdovhomilja/nextcrm-app/issues/570)) ([c473dc8](https://github.com/pdovhomilja/nextcrm-app/commit/c473dc8fc43d41e20966d7d724abb0373273e2a7))
+
 ## [0.48.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.47.2...v0.48.0) (2026-12-01)
 
 
