@@ -66,7 +66,7 @@ NextCRM talks to any S3-compatible store through the AWS SDK with path-style URL
 
 The app throws at startup if any of the four required `MINIO_*` values is missing.
 
-File links are plain URLs, so browsers need anonymous read access to the upload folders (`avatars/`, `images/`, `documents/`, `uploads/`, `thumbnails/`). The Docker entrypoint sets that bucket policy when the bucket has none. Invoices (`invoices/`) stay private and are served through presigned links.
+Profile photos are linked by plain URL, so browsers need anonymous read access to `avatars/`. The Docker entrypoint sets that bucket policy (anonymous read on `avatars/` only) when the bucket has none. Everything else stays private: document files (`documents/`, `images/`, `uploads/`) open through `/api/documents/<id>/file` after an access check, and documents and invoices are handed to the browser as short-lived presigned links.
 
 ## Email
 
