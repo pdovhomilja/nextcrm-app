@@ -12,7 +12,7 @@ export default async function NewInvoicePage() {
     await Promise.all([
       prismadb.crm_Products.findMany({
         select: { id: true, name: true },
-        where: { status: "ACTIVE" },
+        where: { status: "ACTIVE", deletedAt: null },
         orderBy: { name: "asc" },
       }),
       prismadb.invoice_TaxRates.findMany({
