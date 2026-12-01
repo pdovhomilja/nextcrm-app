@@ -9,11 +9,14 @@ jest.mock("@/lib/prisma", () => ({
       findMany: jest.fn(),
       count: jest.fn(),
       findFirst: jest.fn(),
+      findUnique: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
     },
   },
 }));
+jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(), diffObjects: jest.fn(() => []) }));
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 
 import { prismadb } from "@/lib/prisma";
 import { crmProductTools } from "@/lib/mcp/tools/crm-products";
@@ -69,7 +72,7 @@ describe("crm_update_product RBAC", () => {
   });
 
   it("role 'manager' may update", async () => {
-    (prismadb.crm_Products.findFirst as jest.Mock).mockResolvedValue({ id: "p1" });
+    (prismadb.crm_Products.findUnique as jest.Mock).mockResolvedValue({ id: "p1", source: "CRM", deletedAt: null });
     (prismadb.crm_Products.update as jest.Mock).mockResolvedValue({ id: "p1" });
     await run("crm_update_product", { id: "p1", name: "ok" }, MANAGER);
     expect(prismadb.crm_Products.update).toHaveBeenCalledTimes(1);
@@ -83,7 +86,7 @@ describe("crm_delete_product RBAC", () => {
   });
 
   it("role 'manager' may soft-delete", async () => {
-    (prismadb.crm_Products.findFirst as jest.Mock).mockResolvedValue({ id: "p1" });
+    (prismadb.crm_Products.findUnique as jest.Mock).mockResolvedValue({ id: "p1", source: "CRM", deletedAt: null });
     (prismadb.crm_Products.update as jest.Mock).mockResolvedValue({ id: "p1" });
     await run("crm_delete_product", { id: "p1" }, MANAGER);
     expect(prismadb.crm_Products.update).toHaveBeenCalledTimes(1);

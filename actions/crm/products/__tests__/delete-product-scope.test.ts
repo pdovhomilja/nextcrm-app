@@ -2,10 +2,11 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn() },
-    crm_Products: { update: jest.fn(), findUnique: jest.fn().mockResolvedValue(null) },
+    crm_Products: { update: jest.fn(), findUnique: jest.fn().mockResolvedValue({ id: "p1", source: "CRM", deletedAt: null }) },
   },
 }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn() }));
 
 import { getSession } from "@/lib/auth-server";

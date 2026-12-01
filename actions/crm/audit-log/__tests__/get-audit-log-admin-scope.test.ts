@@ -6,6 +6,7 @@ jest.mock("@/lib/prisma", () => ({
     crm_Contacts: { findMany: jest.fn() },
     crm_Targets: { findMany: jest.fn() },
     crm_TargetLists: { findMany: jest.fn() },
+    crm_Products: { findMany: jest.fn() },
   },
 }));
 
@@ -19,6 +20,7 @@ const auditFm = (prismadb as any).crm_AuditLog.findMany as jest.Mock;
 const contactsFm = (prismadb as any).crm_Contacts.findMany as jest.Mock;
 const targetsFm = (prismadb as any).crm_Targets.findMany as jest.Mock;
 const targetListsFm = (prismadb as any).crm_TargetLists.findMany as jest.Mock;
+const productsFm = (prismadb as any).crm_Products.findMany as jest.Mock;
 const auditCount = (prismadb as any).crm_AuditLog.count as jest.Mock;
 
 beforeEach(() => jest.clearAllMocks());
@@ -85,6 +87,20 @@ describe("getAuditLogAdmin role guard", () => {
     expect(r.data.map((e: any) => e.restored)).toEqual([{ at: null, by: null }, { at: null, by: null }]);
     expect(targetsFm).toHaveBeenCalledWith({ where: { id: { in: ["t1"] }, deletedAt: null }, select: { id: true } });
     expect(targetListsFm).toHaveBeenCalledWith({ where: { id: { in: ["tl1"] }, deletedAt: null }, select: { id: true } });
+  });
+
+  it("marks a deleted product restored when the product is live", async () => {
+    gs.mockResolvedValue({ user: { id: "a" } } as any);
+    fu.mockResolvedValue({ id: "a", role: "admin" } as any);
+    const when = new Date("2026-11-29T10:00:00Z");
+    auditFm
+      .mockResolvedValueOnce([{ id: "e1", action: "deleted", entityType: "product", entityId: "p1", createdAt: when }])
+      .mockResolvedValueOnce([]);
+    auditCount.mockResolvedValue(1);
+    productsFm.mockResolvedValue([{ id: "p1" }]);
+    const r = (await getAuditLogAdmin()) as any;
+    expect(r.data[0].restored).toEqual({ at: null, by: null });
+    expect(productsFm).toHaveBeenCalledWith({ where: { id: { in: ["p1"] }, deletedAt: null }, select: { id: true } });
   });
 
   // Filtering on entityType lets Postgres use the (entityType, entityId, createdAt) index.

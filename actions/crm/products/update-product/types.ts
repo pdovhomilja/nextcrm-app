@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ActionState } from "@/lib/create-safe-action";
-import { UpdateProduct } from "./schema";
+import { UpdateProduct } from "../product-input";
 
 type Product = { id: string; name: string };
 
