@@ -144,6 +144,21 @@ it("MCP update: null clears the billing period of a product that stops being rec
   expect(writes()[0]).toEqual({ is_recurring: false, billing_period: null, updatedBy: BOSS.id, v: { increment: 1 } });
 });
 
+it("action update: the billing period is cleared when the product stops being recurring", async () => {
+  stored = { ...STORED, is_recurring: true, billing_period: "MONTHLY" };
+  await expect(updateProduct({ id: PR, is_recurring: false, billing_period: null })).resolves.not.toHaveProperty("error");
+  expect(writes()[0]).toEqual({ is_recurring: false, billing_period: null, updatedBy: BOSS.id, v: { increment: 1 } });
+});
+
+it("MCP: a blank SKU is stored as null, as the form does, so it never collides with another blank one", async () => {
+  await mcp("crm_create_product", { name: "Gadget", type: "PRODUCT", unit_price: 1, currency: "USD", sku: "" });
+  await mcp("crm_update_product", { id: PR, sku: "" });
+  expect(writes().map((w) => w.sku)).toEqual([null, null]);
+  jest.clearAllMocks();
+  await createProduct({ name: "Gadget", type: "PRODUCT", unit_price: "1", currency: "USD", status: "DRAFT", is_recurring: false, sku: "" });
+  expect(writes()[0].sku ?? null).toBeNull();
+});
+
 it("MCP update: a field the caller leaves out is not touched", async () => {
   stored = { ...STORED, description: "Kept", unit: "pcs", unit_cost: 4, tax_rate: 21, categoryId: CAT };
   await mcp("crm_update_product", { id: PR, name: "Renamed" });
