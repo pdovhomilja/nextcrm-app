@@ -301,3 +301,14 @@ describe("createContact in a transaction", () => {
     expect(events()).toEqual(["crm/contact.saved"]);
   });
 });
+
+describe("restoreContact after a parallel restore won", () => {
+  it("writes only while the record is still deleted; the second restore is refused with no audit row or event", async () => {
+    db.crm_Contacts.findUnique.mockResolvedValue({ deletedAt: new Date() });
+    db.crm_Contacts.update.mockRejectedValueOnce(Object.assign(new Error("P2025"), { code: "P2025" }));
+    expect(await code(svc.restoreContact(ADMIN, "C"))).toBe("forbidden");
+    expect(db.crm_Contacts.update.mock.calls[0][0].where).toEqual({ id: "C", deletedAt: { not: null } });
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+  });
+});

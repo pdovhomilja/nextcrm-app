@@ -170,3 +170,14 @@ it("createWebLead writes an audit row marked as the web form's, without a user, 
   );
   expect(inngest.send).toHaveBeenCalledWith({ name: "crm/lead.saved", data: { record_id: "L" } });
 });
+
+describe("restoreLead after a parallel restore won", () => {
+  it("writes only while the record is still deleted; the second restore is refused with no audit row or event", async () => {
+    db.crm_Leads.findUnique.mockResolvedValue({ deletedAt: new Date() });
+    db.crm_Leads.update.mockRejectedValueOnce(Object.assign(new Error("P2025"), { code: "P2025" }));
+    expect(await code(svc.restoreLead(ADMIN, "L"))).toBe("forbidden");
+    expect(db.crm_Leads.update.mock.calls[0][0].where).toEqual({ id: "L", deletedAt: { not: null } });
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+  });
+});

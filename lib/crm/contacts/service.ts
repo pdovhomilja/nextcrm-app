@@ -172,7 +172,12 @@ export async function restoreContact(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new ContactError("forbidden");
   const row = await prismadb.crm_Contacts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new ContactError("forbidden");
-  const contact = await prismadb.crm_Contacts.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
+  // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
+  const contact = await prismadb.crm_Contacts
+    .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
+    .catch((e) => {
+      throw (e as { code?: string }).code === "P2025" ? new ContactError("forbidden") : e;
+    });
   await writeAuditLog({ entityType: "contact", entityId: id, action: "restored", changes: null, userId: user.id });
   return contact;
 }

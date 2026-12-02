@@ -108,7 +108,12 @@ export async function restoreContract(user: AuthzUser, id: string) {
   if (user.role !== "admin") throw new ContractError("forbidden");
   const row = await prismadb.crm_Contracts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new ContractError("forbidden");
-  const contract = await prismadb.crm_Contracts.update({ where: { id }, data: { deletedAt: null, deletedBy: null } });
+  // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
+  const contract = await prismadb.crm_Contracts
+    .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
+    .catch((e) => {
+      throw (e as { code?: string }).code === "P2025" ? new ContractError("forbidden") : e;
+    });
   await writeAuditLog({ entityType: "contract", entityId: id, action: "restored", changes: null, userId: user.id });
   return contract;
 }

@@ -139,3 +139,14 @@ describe("restoreTarget", () => {
     nothingWritten();
   });
 });
+
+describe("restoreTarget after a parallel restore won", () => {
+  it("writes only while the record is still deleted; the second restore is refused with no audit row or event", async () => {
+    db.crm_Targets.findUnique.mockResolvedValue({ deletedAt: new Date() });
+    db.crm_Targets.update.mockRejectedValueOnce(Object.assign(new Error("P2025"), { code: "P2025" }));
+    expect(await code(svc.restoreTarget(ADMIN, "T"))).toBe("forbidden");
+    expect(db.crm_Targets.update.mock.calls[0][0].where).toEqual({ id: "T", deletedAt: { not: null } });
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+  });
+});

@@ -183,3 +183,14 @@ describe("restoreContract", () => {
     nothingWritten();
   });
 });
+
+describe("restoreContract after a parallel restore won", () => {
+  it("writes only while the record is still deleted; the second restore is refused with no audit row or event", async () => {
+    db.crm_Contracts.findUnique.mockResolvedValue({ deletedAt: new Date() });
+    db.crm_Contracts.update.mockRejectedValueOnce(Object.assign(new Error("P2025"), { code: "P2025" }));
+    expect(await code(svc.restoreContract(ADMIN, "C"))).toBe("forbidden");
+    expect(db.crm_Contracts.update.mock.calls[0][0].where).toEqual({ id: "C", deletedAt: { not: null } });
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(inngest.send).not.toHaveBeenCalled();
+  });
+});
