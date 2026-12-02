@@ -13,7 +13,7 @@ import {
 
 export async function convertTarget(
   targetId: string
-): Promise<{ accountId: string; contactId: string } | { error: string }> {
+): Promise<{ accountId: string; contactId: string | null } | { error: string }> {
   // This is a directly-callable "use server" action (invoked from
   // UpdateTargetForm as well as via convertTargetToDeal), so it needs its own
   // object-level guard: converting a target creates an account + contact and
@@ -40,13 +40,21 @@ export async function convertTarget(
     return { error: "Target needs a company name or last name to convert" };
   }
 
-  // Idempotency: already converted
-  if (target.converted_at && target.converted_account_id && target.converted_contact_id) {
+  // Idempotency: already converted. An account-only conversion has no contact, so the contact id may be null.
+  if (target.converted_at && target.converted_account_id) {
     return {
       accountId: target.converted_account_id,
       contactId: target.converted_contact_id,
     };
   }
+
+  // A target that names a person converts to an account and a contact. A company-only target (no first or
+  // last name) converts to the account alone: a contact needs a person, so none is made up from the company.
+  // A contact needs a last name, so a target with a first name only gets it as the contact's last name:
+  // never a blank last name and never the company's.
+  const firstName = target.first_name?.trim();
+  const lastName = target.last_name?.trim();
+  const namesPerson = Boolean(firstName || lastName);
 
   try {
     // Same create path as the account and contact forms and MCP tools; the audit rows and saved events
@@ -63,9 +71,9 @@ export async function convertTarget(
         description: target.description ?? undefined,
       }, tx);
 
-      const contact = await createContact(user, {
-        first_name: target.first_name ?? undefined,
-        last_name: target.last_name ?? target.company ?? "Unknown",
+      const contact = namesPerson ? await createContact(user, {
+        first_name: lastName ? firstName || undefined : undefined,
+        last_name: (lastName || firstName) as string,
         email: target.email ?? undefined,
         personal_email: target.personal_email ?? undefined,
         mobile_phone: target.mobile_phone ?? undefined,
@@ -76,14 +84,14 @@ export async function convertTarget(
         social_instagram: target.social_instagram ?? undefined,
         social_facebook: target.social_facebook ?? undefined,
         accountsIDs: account.id,
-      }, tx);
+      }, tx) : null;
 
       await tx.db.crm_Targets.update({
         where: { id: targetId },
         data: {
           converted_at: new Date(),
           converted_account_id: account.id,
-          converted_contact_id: contact.id,
+          converted_contact_id: contact?.id ?? null,
           updatedBy: user.id,
         },
       });
@@ -94,7 +102,7 @@ export async function convertTarget(
     revalidatePath("/[locale]/(routes)/campaigns/targets", "page");
     revalidatePath("/[locale]/(routes)/crm/accounts", "page");
 
-    return { accountId: account.id, contactId: contact.id };
+    return { accountId: account.id, contactId: contact?.id ?? null };
   } catch (error) {
     console.error("[convertTarget] Error:", error);
     return { error: "Failed to convert target" };

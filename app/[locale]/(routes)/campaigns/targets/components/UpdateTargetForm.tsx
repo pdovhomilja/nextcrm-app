@@ -48,7 +48,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
     if ("error" in result) {
       toast.error(result.error);
     } else {
-      toast.success("Converted! Account and Contact created.");
+      toast.success(result.contactId ? "Converted! Account and Contact created." : "Converted! Account created.");
       router.refresh();
     }
   };
@@ -381,7 +381,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
         )}
         {initialData?.converted_at ? (
           <div className="rounded-md border p-3 bg-muted text-sm text-muted-foreground">
-            Converted to Account + Contact on {new Date(initialData.converted_at).toLocaleDateString()}
+            Converted to Account{initialData.converted_contact_id ? " + Contact" : ""} on {new Date(initialData.converted_at).toLocaleDateString()}
           </div>
         ) : (
           <AlertDialog>
