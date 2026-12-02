@@ -196,4 +196,27 @@ describe("convertTarget", () => {
       await prismadb.crm_Targets.delete({ where: { id } });
     }
   });
+
+  // A first-name-only target names a person, but a contact needs a last name: the first name becomes it,
+  // never a blank last name and never the company's.
+  it("converts a first-name-only target to a contact named by that first name", async () => {
+    as("owner");
+    const id = randomUUID();
+    const company = `First-${tag}`;
+    await prismadb.crm_Targets.create({
+      data: { id, first_name: " Jan ", last_name: "", company, created_by: U.owner },
+    });
+    try {
+      const res = await convertTarget(id);
+      if ("error" in res) throw new Error(res.error);
+      created.accounts.push(res.accountId);
+      if (!res.contactId) throw new Error("expected a contact");
+      created.contacts.push(res.contactId);
+
+      const contact = await prismadb.crm_Contacts.findUniqueOrThrow({ where: { id: res.contactId } });
+      expect(contact).toMatchObject({ first_name: null, last_name: "Jan", accountsIDs: res.accountId });
+    } finally {
+      await prismadb.crm_Targets.delete({ where: { id } });
+    }
+  });
 });

@@ -50,7 +50,11 @@ export async function convertTarget(
 
   // A target that names a person converts to an account and a contact. A company-only target (no first or
   // last name) converts to the account alone: a contact needs a person, so none is made up from the company.
-  const namesPerson = Boolean(target.first_name?.trim() || target.last_name?.trim());
+  // A contact needs a last name, so a target with a first name only gets it as the contact's last name:
+  // never a blank last name and never the company's.
+  const firstName = target.first_name?.trim();
+  const lastName = target.last_name?.trim();
+  const namesPerson = Boolean(firstName || lastName);
 
   try {
     // Same create path as the account and contact forms and MCP tools; the audit rows and saved events
@@ -68,8 +72,8 @@ export async function convertTarget(
       }, tx);
 
       const contact = namesPerson ? await createContact(user, {
-        first_name: target.first_name ?? undefined,
-        last_name: target.last_name ?? target.company ?? "Unknown",
+        first_name: lastName ? firstName || undefined : undefined,
+        last_name: (lastName || firstName) as string,
         email: target.email ?? undefined,
         personal_email: target.personal_email ?? undefined,
         mobile_phone: target.mobile_phone ?? undefined,
