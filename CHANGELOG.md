@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.2](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.1...v0.49.2) (2026-12-02)
+
+
+### Fixed
+
+* **crm:** make admin restore conditional on the record still being deleted ([#574](https://github.com/pdovhomilja/nextcrm-app/issues/574)) ([ef5242a](https://github.com/pdovhomilja/nextcrm-app/commit/ef5242a07cf16ff5075ab62f13f7f1b518328a79))
+
 ## [0.49.1](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.0...v0.49.1) (2026-12-01)
 
 
