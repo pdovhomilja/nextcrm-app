@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.3](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.2...v0.49.3) (2026-12-02)
+
+
+### Fixed
+
+* **targets:** convert a company-only target to an account with no contact ([#576](https://github.com/pdovhomilja/nextcrm-app/issues/576)) ([057ac6b](https://github.com/pdovhomilja/nextcrm-app/commit/057ac6b7723b941b483f81f3da922f0ca43790cf))
+
 ## [0.49.2](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.1...v0.49.2) (2026-12-02)
 
 
