@@ -91,6 +91,24 @@ describe("convertTargetToDeal", () => {
     });
   });
 
+  it("creates the opportunity on the account alone for an account-only conversion (no contact)", async () => {
+    (convertTarget as jest.Mock).mockResolvedValue({ accountId: "a1", contactId: null });
+    (prismadb.crm_Targets.findFirst as jest.Mock).mockResolvedValue({ id: "t1", company: "Acme", last_name: "" });
+    (prismadb.crm_campaign_sends.findFirst as jest.Mock).mockResolvedValue(null);
+    (prismadb.crm_Opportunities_Sales_Stages.findFirst as jest.Mock).mockResolvedValue(null);
+    (prismadb.crm_Opportunities.findFirst as jest.Mock).mockResolvedValue(null);
+    (prismadb.crm_Opportunities.create as jest.Mock).mockResolvedValue({ id: "opp-2", sales_stage: null });
+
+    const res = await convertTargetToDeal("t1");
+
+    expect(res).toEqual({ accountId: "a1", contactId: null, opportunityId: "opp-2" });
+    // The duplicate check matches an opportunity with no contact, not any contact (null, never undefined).
+    expect((prismadb.crm_Opportunities.findFirst as jest.Mock).mock.calls[0][0].where).toMatchObject({ account: "a1", contact: null });
+    const data = (prismadb.crm_Opportunities.create as jest.Mock).mock.calls[0][0].data;
+    expect(data.account).toBe("a1");
+    expect(data.contact).toBeNull();
+  });
+
   it("works without any campaign send or configured stage", async () => {
     (convertTarget as jest.Mock).mockResolvedValue({ accountId: "a1", contactId: "c1" });
     (prismadb.crm_Targets.findFirst as jest.Mock).mockResolvedValue({

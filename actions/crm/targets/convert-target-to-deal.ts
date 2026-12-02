@@ -16,7 +16,7 @@ import { CAMPAIGN_NOT_DELETED } from "@/lib/authz/scopes/campaign-not-deleted";
 export async function convertTargetToDeal(
   targetId: string
 ): Promise<
-  { accountId: string; contactId: string; opportunityId: string } | { error: string }
+  { accountId: string; contactId: string | null; opportunityId: string } | { error: string }
 > {
   let user;
   try {

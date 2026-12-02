@@ -74,6 +74,7 @@ describe("convertTarget", () => {
     as("owner");
     const res = await convertTarget(T.plain);
     if ("error" in res) throw new Error(res.error);
+    if (!res.contactId) throw new Error("expected a contact");
     created.accounts.push(res.accountId);
     created.contacts.push(res.contactId);
 
@@ -108,6 +109,7 @@ describe("convertTarget", () => {
     const logged = jest.spyOn(console, "error").mockImplementation(() => undefined);
     const res = await convertTarget(T.afterFail);
     if ("error" in res) throw new Error(res.error);
+    if (!res.contactId) throw new Error("expected a contact");
     created.accounts.push(res.accountId);
     created.contacts.push(res.contactId);
 
@@ -160,5 +162,38 @@ describe("convertTarget", () => {
     const target = await prismadb.crm_Targets.findUniqueOrThrow({ where: { id: T.deleted } });
     expect(target.converted_at).toBeNull();
     expect(send).not.toHaveBeenCalled();
+  });
+
+  // A company-only target (last_name "", no first name) names no person, so it converts to the account
+  // alone: no contact, never one named after the company or with a blank name.
+  it("converts a company-only target to an account with no contact, and a second call returns the same", async () => {
+    as("owner");
+    const id = randomUUID();
+    const company = `Solo-${tag}`;
+    await prismadb.crm_Targets.create({
+      data: { id, first_name: "  ", last_name: "", company, company_email: `solo-${tag}@co.test`, created_by: U.owner },
+    });
+    try {
+      const res = await convertTarget(id);
+      if ("error" in res) throw new Error(res.error);
+      created.accounts.push(res.accountId);
+      expect(res.contactId).toBeNull();
+
+      const account = await prismadb.crm_Accounts.findUniqueOrThrow({ where: { id: res.accountId } });
+      expect(account).toMatchObject({ name: company, email: `solo-${tag}@co.test`, assigned_to: U.owner, createdBy: U.owner });
+      expect(await prismadb.crm_Contacts.findMany({ where: { OR: [{ last_name: company }, { accountsIDs: res.accountId }] } })).toEqual([]);
+      const target = await prismadb.crm_Targets.findUniqueOrThrow({ where: { id } });
+      expect(target).toMatchObject({ converted_account_id: res.accountId, converted_contact_id: null, updatedBy: U.owner });
+      expect(target.converted_at).not.toBeNull();
+      expect(events()).toEqual([`crm/account.saved ${res.accountId}`]);
+
+      // Idempotent: a converted account-only target answers the same ids and writes nothing more.
+      send.mockClear();
+      expect(await convertTarget(id)).toEqual({ accountId: res.accountId, contactId: null });
+      expect(await prismadb.crm_Accounts.findMany({ where: { name: company } })).toHaveLength(1);
+      expect(send).not.toHaveBeenCalled();
+    } finally {
+      await prismadb.crm_Targets.delete({ where: { id } });
+    }
   });
 });
