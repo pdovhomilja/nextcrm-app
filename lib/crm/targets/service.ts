@@ -69,9 +69,12 @@ export async function deleteTarget(user: AuthzUser, id: string) {
   return target;
 }
 
-/** Admin only, and only a deleted target: a missing id or a live target is refused and writes no audit row. */
+/**
+ * The same permission as deleteTarget, and only a deleted target: a missing id or a live target is refused and
+ * writes no audit row. assertCanWriteTarget ignores deletedAt.
+ */
 export async function restoreTarget(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new TargetError("forbidden");
+  await guard(() => assertCanWriteTarget(user, id));
   const row = await prismadb.crm_Targets.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new TargetError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

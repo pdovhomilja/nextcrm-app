@@ -7,6 +7,7 @@ jest.mock("@/lib/authz", () => ({
 }));
 // The checks run in lib/crm/leads/service.ts, which imports the leaf modules.
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   PARTNER_EDIT: { partnerEdit: true },
   assertCanWriteLead: jest.fn(),
   assertCanWriteAccount: jest.fn(),
@@ -105,13 +106,14 @@ describe("createLead", () => {
 });
 
 describe("restoreLead", () => {
-  it("refuses a non-admin and does not restore", async () => {
-    await expect(restoreLead("l-1")).resolves.toEqual({ error: "Forbidden" });
+  it("denies a caller who may not delete the lead and does not restore", async () => {
+    assertLead.mockRejectedValue(new AuthorizationError());
+    await expect(restoreLead("victim")).resolves.toEqual({ error: "Forbidden" });
+    expect(assertLead).toHaveBeenCalledWith(OWNER, "victim", { deleted: true });
     expect(lUpdate).not.toHaveBeenCalled();
   });
 
-  it("restores a deleted lead for an admin", async () => {
-    authed.mockResolvedValue({ id: "admin", role: "admin" });
+  it("restores a deleted lead for its owner", async () => {
     (prismadb.crm_Leads.findUnique as jest.Mock).mockResolvedValueOnce({ deletedAt: new Date() });
     await expect(restoreLead("l-1")).resolves.toEqual({ success: true });
     expect(lUpdate).toHaveBeenCalledWith({ where: { id: "l-1", deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } });

@@ -6,6 +6,7 @@ jest.mock("@/lib/authz", () => ({
   AuthenticationError: class AuthenticationError extends Error {},
 }));
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   PARTNER_EDIT: { partnerEdit: true },
   assertCanWriteOpportunity: jest.fn(),
 }));

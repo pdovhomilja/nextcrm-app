@@ -1,7 +1,7 @@
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
-import { assertCanWriteAccount, assertCanWriteLead, PARTNER_EDIT } from "@/lib/authz/scopes/crm";
+import { assertCanWriteAccount, assertCanWriteLead, DELETED_ROW, PARTNER_EDIT } from "@/lib/authz/scopes/crm";
 import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
@@ -108,9 +108,12 @@ export async function deleteLead(user: AuthzUser, id: string) {
   return lead;
 }
 
-/** Admin only, and only a deleted lead: a missing id or a live lead is refused and writes no audit row. */
+/**
+ * The same permission as deleteLead (partners refused), and only a deleted lead: a missing id or a live lead is
+ * refused and writes no audit row. DELETED_ROW lets assertCanWriteLead match the deleted row.
+ */
 export async function restoreLead(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new LeadError("forbidden");
+  await guard(() => assertCanWriteLead(user, id, DELETED_ROW));
   const row = await prismadb.crm_Leads.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new LeadError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

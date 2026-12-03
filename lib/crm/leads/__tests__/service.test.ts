@@ -1,10 +1,11 @@
 // Rules the lead service enforces for every caller: partner limits, assignee
-// checks, lookup ids, admin-only restore and the web-form create.
+// checks, lookup ids, restore with delete's permission and the web-form create.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn(async () => undefined) }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   PARTNER_EDIT: { partnerEdit: true },
   assertCanWriteLead: jest.fn(),
   assertCanWriteAccount: jest.fn(),
@@ -144,13 +145,23 @@ describe("deleteLead and restoreLead", () => {
     expect(inngest.send).not.toHaveBeenCalled();
   });
 
-  it("restore is admin only", async () => {
-    expect(await code(svc.restoreLead(USER, "L"))).toBe("forbidden");
-    expect(db.crm_Leads.update).not.toHaveBeenCalled();
+  it("restore checks delete's permission on the deleted row (no partner opt-in)", async () => {
     db.crm_Leads.findUnique.mockResolvedValue({ id: "L", assigned_to: "rep", deletedAt: new Date() });
-    await svc.restoreLead(ADMIN, "L");
+    await svc.restoreLead(USER, "L");
+    expect(assertCanWriteLead).toHaveBeenCalledWith(USER, "L", { deleted: true });
     expect(db.crm_Leads.update.mock.calls[0][0].data).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "u1" }));
+  });
+
+  it("a caller who may not delete the lead is refused before any read; nothing written", async () => {
+    db.crm_Leads.findUnique.mockResolvedValue({ id: "L", assigned_to: "rep", deletedAt: new Date() });
+    for (const who of [USER, PARTNER, ADMIN]) {
+      (assertCanWriteLead as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreLead(who, "L"))).toBe("forbidden");
+    }
+    expect(db.crm_Leads.findUnique).not.toHaveBeenCalled();
+    expect(db.crm_Leads.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 
   it("refuses a missing id and a live lead, with no audit row", async () => {

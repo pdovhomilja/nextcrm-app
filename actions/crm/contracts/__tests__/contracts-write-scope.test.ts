@@ -12,6 +12,7 @@ jest.mock("@/lib/authz", () => ({
 jest.mock("@/lib/authz/scopes/crm", () => {
   const authz = jest.requireMock("@/lib/authz");
   return {
+    DELETED_ROW: { deleted: true },
     assertCanWriteContract: (...a: unknown[]) => authz.assertCanWriteContract(...a),
     assertCanWriteAccount: (...a: unknown[]) => authz.assertCanWriteAccount(...a),
   };

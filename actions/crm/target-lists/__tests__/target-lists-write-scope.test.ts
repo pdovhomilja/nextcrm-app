@@ -17,6 +17,7 @@ jest.mock("@/lib/authz", () => ({
 }));
 // The service imports the scope helpers directly; forward them to the barrel mock.
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   assertCanWriteTargetList: (...args: unknown[]) => jest.requireMock("@/lib/authz").assertCanWriteTargetList(...args),
   filterAuthorizedTargetIds: (...args: unknown[]) => jest.requireMock("@/lib/authz").filterAuthorizedTargetIds(...args),
 }));

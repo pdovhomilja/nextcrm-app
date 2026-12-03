@@ -1,6 +1,6 @@
 // Rules the opportunity service enforces for every caller: partner limits, link
 // and assignee checks, lookup ids, the approval gate, the status rule and
-// admin-only restore.
+// restore with delete's permission.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn(async () => undefined) }));
@@ -11,6 +11,7 @@ jest.mock("@/lib/currency", () => ({
 }));
 jest.mock("@/lib/crm/stage-transition", () => ({ handleStageTransition: jest.fn(async () => false) }));
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   PARTNER_EDIT: { partnerEdit: true },
   assertCanWriteOpportunity: jest.fn(),
   assertCanWriteAccount: jest.fn(),
@@ -221,13 +222,23 @@ describe("deleteOpportunity / restoreOpportunity", () => {
     expect(inngest.send).not.toHaveBeenCalled();
   });
 
-  it("restore is admin only", async () => {
-    expect(await code(svc.restoreOpportunity(USER, "O"))).toBe("forbidden");
-    expect(db.crm_Opportunities.update).not.toHaveBeenCalled();
+  it("restore checks delete's permission on the deleted row (no partner opt-in)", async () => {
     db.crm_Opportunities.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreOpportunity(ADMIN, "O");
+    await svc.restoreOpportunity(USER, "O");
+    expect(assertCanWriteOpportunity).toHaveBeenCalledWith(USER, "O", { deleted: true });
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "u1" }));
+  });
+
+  it("a caller who may not delete the opportunity is refused before any read; nothing written", async () => {
+    db.crm_Opportunities.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, PARTNER, ADMIN]) {
+      (assertCanWriteOpportunity as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreOpportunity(who, "O"))).toBe("forbidden");
+    }
+    expect(db.crm_Opportunities.findUnique).not.toHaveBeenCalled();
+    expect(db.crm_Opportunities.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 
   it("refuses a missing id and a live opportunity, with no audit row", async () => {

@@ -4,7 +4,7 @@
  *
  * Fixture: two plain users (`rep`, `other`) and a `boss` (manager), each
  * user with his own opportunity, account, project task and document, and a
- * soft-deleted account and contact for the restore actions. Each
+ * soft-deleted record of each restorable kind for the restore actions. Each
  * action is called as `rep` with `other`'s record (refused with the same
  * error as a missing id, nothing written), as `rep` with his own (allowed)
  * and as `boss` with `other`'s (allowed). The session is mocked; the role
@@ -12,6 +12,7 @@
  */
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 const send = jest.fn();
 jest.mock("@/lib/resend", () => ({ __esModule: true, default: async () => ({ emails: { send } }) }));
 
@@ -23,14 +24,35 @@ import { setCaseStudyCandidate } from "@/actions/crm/accounts/case-study";
 import { disconnectDocumentFromTask } from "@/actions/projects/assign-document-to-task";
 import { restoreAccount } from "@/actions/crm/accounts/restore-account";
 import { restoreContact } from "@/actions/crm/contacts/restore-contact";
+import { restoreLead } from "@/actions/crm/leads/restore-lead";
+import { restoreOpportunity } from "@/actions/crm/opportunities/restore-opportunity";
+import { restoreContract } from "@/actions/crm/contracts/restore-contract";
+import { restoreTarget } from "@/actions/crm/targets/restore-target";
+import { restoreTargetList } from "@/actions/crm/target-lists/restore-target-list";
+import { restoreProduct } from "@/actions/crm/products/restore-product";
 
 const tag = randomUUID().slice(0, 8);
 const U = { rep: randomUUID(), other: randomUUID(), boss: randomUUID() };
 const OPP = { rep: randomUUID(), other: randomUUID(), boss: randomUUID() };
 const ACC = { rep: randomUUID(), other: randomUUID() };
-// Soft-deleted records for the restore actions.
-const DEL_ACC = { rep: randomUUID(), other: randomUUID() };
-const DEL_CON = { rep: randomUUID(), other: randomUUID() };
+// Soft-deleted records for the restore actions: one per user and kind, owned the
+// way the kind's write scope reads ownership (assigned_to/createdBy or created_by).
+const owned = (uid: string) => ({ assigned_to: uid, createdBy: uid });
+const RESTORES = [
+  ["restoreAccount", restoreAccount, "crm_Accounts", { v: 0, name: `del-${tag}` }, owned],
+  ["restoreContact", restoreContact, "crm_Contacts", { last_name: `del-${tag}` }, owned],
+  ["restoreLead", restoreLead, "crm_Leads", { lastName: `del-${tag}` }, owned],
+  ["restoreOpportunity", restoreOpportunity, "crm_Opportunities", { name: `del-${tag}` }, owned],
+  ["restoreContract", restoreContract, "crm_Contracts", { v: 0, title: `del-${tag}`, value: 1 }, owned],
+  ["restoreTarget", restoreTarget, "crm_Targets", { last_name: `del-${tag}` }, (uid: string) => ({ created_by: uid })],
+  ["restoreTargetList", restoreTargetList, "crm_TargetLists", { name: `del-${tag}` }, (uid: string) => ({ created_by: uid })],
+] as const;
+const DEL = Object.fromEntries(RESTORES.map(([name]) => [name, { rep: randomUUID(), other: randomUUID() }]));
+// Products: delete needs a manager or admin, whoever owns the row.
+const DEL_PRODUCT = randomUUID();
+const CURRENCY = `Q${String.fromCharCode(65 + Math.floor(Math.random() * 26))}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}`;
+type Delegate = { create: (a: unknown) => Promise<unknown>; deleteMany: (a: unknown) => Promise<unknown>; findUnique: (a: unknown) => Promise<{ deletedAt: Date | null }> };
+const delegate = (model: string) => (prismadb as unknown as Record<string, Delegate>)[model];
 const BOARD = { rep: randomUUID(), other: randomUUID() };
 const TASK = { rep: randomUUID(), other: randomUUID() };
 const DOC = { rep: randomUUID(), other: randomUUID() };
@@ -83,18 +105,21 @@ beforeAll(async () => {
   await prismadb.crm_Opportunities.create({
     data: { id: OPP.boss, name: `boss-${tag}`, assigned_to: U.other, createdBy: U.other },
   });
-  for (const k of ["rep", "other"] as const) {
-    const deleted = { assigned_to: U[k], createdBy: U[k], deletedAt: new Date(), deletedBy: U[k] };
-    await prismadb.crm_Accounts.create({ data: { id: DEL_ACC[k], v: 0, name: `del-${k}-${tag}`, ...deleted } });
-    await prismadb.crm_Contacts.create({ data: { id: DEL_CON[k], last_name: `del-${k}-${tag}`, ...deleted } });
-  }
+  for (const [name, , model, data, owner] of RESTORES)
+    for (const k of ["rep", "other"] as const)
+      await delegate(model).create({ data: { id: DEL[name][k], ...data, ...owner(U[k]), deletedAt: new Date(), deletedBy: U[k] } });
+  await prismadb.currency.create({ data: { code: CURRENCY, name: `del-${tag}`, symbol: "Q" } });
+  await prismadb.crm_Products.create({
+    data: { id: DEL_PRODUCT, name: `del-${tag}`, type: "PRODUCT", unit_price: 1, currency: CURRENCY, deletedAt: new Date(), deletedBy: U.rep },
+  });
 });
 
 afterAll(async () => {
-  const restorable = [...Object.values(DEL_ACC), ...Object.values(DEL_CON)];
+  const restorable = [...Object.values(DEL).flatMap((ids) => [ids.rep, ids.other]), DEL_PRODUCT];
   await prismadb.crm_AuditLog.deleteMany({ where: { entityId: { in: restorable } } });
-  await prismadb.crm_Contacts.deleteMany({ where: { id: { in: Object.values(DEL_CON) } } });
-  await prismadb.crm_Accounts.deleteMany({ where: { id: { in: Object.values(DEL_ACC) } } });
+  for (const [name, , model] of RESTORES) await delegate(model).deleteMany({ where: { id: { in: [DEL[name].rep, DEL[name].other] } } });
+  await prismadb.crm_Products.deleteMany({ where: { id: DEL_PRODUCT } });
+  await prismadb.currency.deleteMany({ where: { code: CURRENCY } });
   await prismadb.crm_Opportunities.deleteMany({ where: { id: { in: Object.values(OPP) } } });
   await prismadb.crm_Accounts.deleteMany({ where: { id: { in: Object.values(ACC) } } });
   await prismadb.tasks.deleteMany({ where: { id: { in: Object.values(TASK) } } });
@@ -181,13 +206,9 @@ describe("disconnectDocumentFromTask", () => {
 });
 
 // A restore needs the same permission as the delete it undoes.
-describe.each([
-  ["restoreAccount", restoreAccount, "crm_Accounts", DEL_ACC],
-  ["restoreContact", restoreContact, "crm_Contacts", DEL_CON],
-] as const)("%s", (_, restore, model, ID) => {
-  const deletedAt = async (id: string) =>
-    (await (prismadb[model] as unknown as { findUnique: (a: unknown) => Promise<{ deletedAt: Date | null }> })
-      .findUnique({ where: { id }, select: { deletedAt: true } })).deletedAt;
+describe.each(RESTORES)("%s", (name, restore, model) => {
+  const ID = DEL[name];
+  const deletedAt = async (id: string) => (await delegate(model).findUnique({ where: { id }, select: { deletedAt: true } })).deletedAt;
   const restored = (id: string) => prismadb.crm_AuditLog.count({ where: { entityId: id, action: "restored" } });
 
   it("user is refused on another user's deleted record, same as a missing id; it stays deleted, no audit row", async () => {
@@ -207,5 +228,21 @@ describe.each([
     expect(await restore(ID.other)).toEqual({ success: true });
     expect(await deletedAt(ID.other)).toBeNull();
     expect(await restored(ID.other)).toBe(1);
+  });
+});
+
+describe("restoreProduct", () => {
+  const deletedAt = async () => (await delegate("crm_Products").findUnique({ where: { id: DEL_PRODUCT }, select: { deletedAt: true } })).deletedAt;
+  const restored = () => prismadb.crm_AuditLog.count({ where: { entityId: DEL_PRODUCT, action: "restored" } });
+
+  it("a user is refused, as for delete; a manager restores", async () => {
+    as("rep");
+    expect(await restoreProduct(DEL_PRODUCT)).toEqual({ error: "Forbidden" });
+    expect(await deletedAt()).not.toBeNull();
+    expect(await restored()).toBe(0);
+    as("boss");
+    expect(await restoreProduct(DEL_PRODUCT)).toEqual({ success: true });
+    expect(await deletedAt()).toBeNull();
+    expect(await restored()).toBe(1);
   });
 });

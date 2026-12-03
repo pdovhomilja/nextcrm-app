@@ -125,9 +125,12 @@ export async function deleteProduct(user: AuthzUser, id: string) {
   return product;
 }
 
-/** Admin only, and only a deleted CRM product: a missing id or a live product is refused and writes no audit row. */
+/**
+ * The same permission as deleteProduct (manager or admin), and only a deleted CRM product: a missing id or a live
+ * product is refused and writes no audit row.
+ */
 export async function restoreProduct(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new ProductError("forbidden");
+  assertCanManage(user);
   const row = await prismadb.crm_Products.findUnique({ where: { id }, select: { deletedAt: true, source: true } });
   if (!row?.deletedAt) throw new ProductError("forbidden");
   assertWritable(row);

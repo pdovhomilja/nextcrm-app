@@ -1,7 +1,7 @@
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
-import { assertCanWriteAccount, assertCanWriteContract } from "@/lib/authz/scopes/crm";
+import { assertCanWriteAccount, assertCanWriteContract, DELETED_ROW } from "@/lib/authz/scopes/crm";
 import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
@@ -103,9 +103,12 @@ export async function deleteContract(user: AuthzUser, id: string) {
   return contract;
 }
 
-/** Admin only, and only a deleted contract: a missing id or a live contract is refused and writes no audit row. */
+/**
+ * The same permission as deleteContract, and only a deleted contract: a missing id or a live contract is refused
+ * and writes no audit row. DELETED_ROW lets assertCanWriteContract match the deleted row.
+ */
 export async function restoreContract(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new ContractError("forbidden");
+  await guard(() => assertCanWriteContract(user, id, DELETED_ROW));
   const row = await prismadb.crm_Contracts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new ContractError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

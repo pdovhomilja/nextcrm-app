@@ -120,11 +120,18 @@ describe("deleteTarget", () => {
 });
 
 describe("restoreTarget", () => {
-  it("lets an admin restore a deleted target, with one audit row", async () => {
+  it("checks delete's permission, with one audit row", async () => {
     db.crm_Targets.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreTarget(ADMIN, "T");
+    await svc.restoreTarget(USER, "T");
+    expect(assertCanWriteTarget).toHaveBeenCalledWith(USER, "T");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "target", entityId: "T", action: "restored", changes: null, userId: "a1" });
+    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "target", entityId: "T", action: "restored", changes: null, userId: "u1" });
+  });
+
+  it("lets every caller that may delete the target restore it: user, manager and admin", async () => {
+    db.crm_Targets.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, MANAGER, ADMIN]) expect(await code(svc.restoreTarget(who, "T"))).toBe("ok");
+    expect(db.crm_Targets.update).toHaveBeenCalledTimes(3);
   });
 
   it("refuses a missing id and a target that is not deleted, with no audit row", async () => {
@@ -134,8 +141,13 @@ describe("restoreTarget", () => {
     nothingWritten();
   });
 
-  it("refuses everyone else", async () => {
-    for (const who of [USER, MANAGER, PARTNER]) expect(await code(svc.restoreTarget(who, "T"))).toBe("forbidden");
+  it("a caller who may not delete the target is refused before any read; nothing written", async () => {
+    db.crm_Targets.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, PARTNER, MANAGER, ADMIN]) {
+      (assertCanWriteTarget as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreTarget(who, "T"))).toBe("forbidden");
+    }
+    expect(db.crm_Targets.findUnique).not.toHaveBeenCalled();
     nothingWritten();
   });
 });

@@ -5,6 +5,7 @@ import {
   assertCanWriteAccount,
   assertCanWriteContact,
   assertCanWriteOpportunity,
+  DELETED_ROW,
   assertCanReadCampaign,
   PARTNER_EDIT,
 } from "@/lib/authz/scopes/crm";
@@ -174,9 +175,12 @@ export async function deleteOpportunity(user: AuthzUser, id: string) {
   return opportunity;
 }
 
-/** Admin only, and only a deleted opportunity: a missing id or a live opportunity is refused and writes no audit row. */
+/**
+ * The same permission as deleteOpportunity (partners refused), and only a deleted opportunity: a missing id or a
+ * live opportunity is refused and writes no audit row. DELETED_ROW lets assertCanWriteOpportunity match the deleted row.
+ */
 export async function restoreOpportunity(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new OpportunityError("forbidden");
+  await guard(() => assertCanWriteOpportunity(user, id, DELETED_ROW));
   const row = await prismadb.crm_Opportunities.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new OpportunityError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

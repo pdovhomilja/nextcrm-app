@@ -213,13 +213,14 @@ it("a column outside the allow-list is never written: the form and MCP drop it",
   for (const row of writes()) for (const key of Object.keys(extra)) expect(row).not.toHaveProperty(key);
 });
 
-it("restore: admin only, a deleted contract only, one audit row", async () => {
-  signIn(BOSS);
+it("restore: delete's scope, a deleted contract only, one audit row", async () => {
+  signIn(STRANGER);
   stored = { ...STORED, deletedAt: new Date() };
   await expect(restoreContract(CT)).resolves.toEqual({ error: "Forbidden" });
-  signIn(ADMIN);
+  expect(writes()).toEqual([]);
+  signIn(OWNER);
   await expect(restoreContract(CT)).resolves.toEqual({ success: true });
-  expect(sideEffects().audit).toEqual([{ entityType: "contract", entityId: CT, action: "restored", changes: null, userId: ADMIN.id }]);
+  expect(sideEffects().audit).toEqual([{ entityType: "contract", entityId: CT, action: "restored", changes: null, userId: OWNER.id }]);
   jest.clearAllMocks();
   stored = { ...STORED };
   await expect(restoreContract(CT)).resolves.toEqual({ error: "Forbidden" });
