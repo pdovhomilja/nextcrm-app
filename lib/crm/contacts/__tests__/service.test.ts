@@ -1,6 +1,6 @@
 // Rules the contact service enforces for every caller: partner limits, the account
 // link and assignee checks, soft-deleted rows, the column allow-lists, the scoped
-// enrichment write, the events and admin-only restore.
+// enrichment write, the events and restore, which needs delete's permission.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn(async () => undefined) }));
@@ -37,6 +37,7 @@ const db = prismadb as unknown as Record<string, Record<string, jest.Mock>>;
 const USER = { id: "u1", role: "user" as const };
 const PARTNER = { id: "p1", role: "partner" as const };
 const ADMIN = { id: "a1", role: "admin" as const };
+const MANAGER = { id: "m1", role: "manager" as const };
 const STORED = { id: "C", first_name: "Jan", last_name: "Novak", website: null, assigned_to: "rep", accountsIDs: "acc", deletedAt: null };
 const code = (p: Promise<unknown>) => p.then(() => "ok", (e) => (e instanceof ContactError ? e.code : e));
 const created = () => db.crm_Contacts.create.mock.calls[0][0].data;
@@ -255,15 +256,29 @@ describe("deleteContact", () => {
 });
 
 describe("restoreContact", () => {
-  it("is admin only, writes an audit row and sends no event", async () => {
-    expect(await code(svc.restoreContact(USER, "C"))).toBe("forbidden");
-    expect(await code(svc.restoreContact({ id: "m1", role: "manager" }, "C"))).toBe("forbidden");
-    expect(db.crm_Contacts.update).not.toHaveBeenCalled();
+  it("checks delete's permission (no partner opt-in), writes an audit row and sends no event", async () => {
     db.crm_Contacts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreContact(ADMIN, "C");
+    await svc.restoreContact(USER, "C");
+    expect(assertCanWriteContact).toHaveBeenCalledWith(USER, "C");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "u1" }));
     expect(inngest.send).not.toHaveBeenCalled();
+  });
+
+  it("lets every caller that may delete the contact restore it: user, manager and admin", async () => {
+    db.crm_Contacts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, MANAGER, ADMIN]) expect(await code(svc.restoreContact(who, "C"))).toBe("ok");
+    expect(db.crm_Contacts.update).toHaveBeenCalledTimes(3);
+  });
+
+  it("a caller who may not delete the contact is refused before any read; nothing written", async () => {
+    db.crm_Contacts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, PARTNER, MANAGER, ADMIN]) {
+      (assertCanWriteContact as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreContact(who, "C"))).toBe("forbidden");
+    }
+    expect(db.crm_Contacts.findUnique).not.toHaveBeenCalled();
+    nothingWritten();
   });
 
   it("refuses a missing id and a live contact, with no audit row", async () => {

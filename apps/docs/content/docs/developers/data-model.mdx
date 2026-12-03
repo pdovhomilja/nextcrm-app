@@ -70,7 +70,7 @@ There is no global Prisma filter. Every read must add `deletedAt: null` itself:
 await prismadb.crm_Accounts.findUnique({ where: { id, deletedAt: null } });
 ```
 
-Admins can restore soft-deleted records from the audit log page.
+Admins can restore soft-deleted records from the audit log page. For accounts and contacts the service checks the same permission as the delete (`restoreAccount`, `restoreContact`), so any caller who may delete the record may restore it; a partner may do neither.
 
 ### Audit log
 

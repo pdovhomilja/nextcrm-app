@@ -1,6 +1,6 @@
 // Rules the account service enforces for every caller: partner limits, the
 // assignee and price list checks, soft-deleted rows, the column allow-list,
-// the events and admin-only restore.
+// the events and restore, which needs delete's permission.
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
@@ -194,15 +194,30 @@ describe("deleteAccount", () => {
 });
 
 describe("restoreAccount", () => {
-  it("is admin only, writes an audit row and sends no event", async () => {
-    expect(await code(svc.restoreAccount(USER, "A"))).toBe("forbidden");
-    expect(await code(svc.restoreAccount({ id: "m1", role: "manager" }, "A"))).toBe("forbidden");
-    expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+  it("checks delete's permission (no partner opt-in), writes an audit row and sends no event", async () => {
     db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreAccount(ADMIN, "A");
+    await svc.restoreAccount(USER, "A");
+    expect(assertCanWriteAccount).toHaveBeenCalledWith(USER, "A");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "a1" }));
+    expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ action: "restored", userId: "u1" }));
     expect(inngest.send).not.toHaveBeenCalled();
+  });
+
+  it("lets every caller that may delete the account restore it: user, manager and admin", async () => {
+    db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, MANAGER, ADMIN]) expect(await code(svc.restoreAccount(who, "A"))).toBe("ok");
+    expect(db.crm_Accounts.update).toHaveBeenCalledTimes(3);
+  });
+
+  it("a caller who may not delete the account is refused before any read; nothing written", async () => {
+    db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, PARTNER, MANAGER, ADMIN]) {
+      (assertCanWriteAccount as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreAccount(who, "A"))).toBe("forbidden");
+    }
+    expect(db.crm_Accounts.findUnique).not.toHaveBeenCalled();
+    expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+    expect(writeAuditLog).not.toHaveBeenCalled();
   });
 
   it("refuses a missing id and a live account, with no audit row", async () => {

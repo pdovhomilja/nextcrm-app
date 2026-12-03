@@ -115,9 +115,12 @@ export async function deleteAccount(user: AuthzUser, id: string) {
   return account;
 }
 
-/** Admin only, and only a deleted account: a missing id or a live account is refused and writes no audit row. */
+/**
+ * The same permission as deleteAccount (partners refused), and only a deleted account: a missing id or a live
+ * account is refused and writes no audit row. assertCanWriteAccount ignores deletedAt for internal roles.
+ */
 export async function restoreAccount(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new AccountError("forbidden");
+  await guard(() => assertCanWriteAccount(user, id));
   const row = await prismadb.crm_Accounts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new AccountError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
