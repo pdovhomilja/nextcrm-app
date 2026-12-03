@@ -127,17 +127,17 @@ describe("deleteProduct", () => {
 });
 
 describe("restoreProduct", () => {
-  it("restores a deleted product for an admin, with one audit row", async () => {
+  it("restores a deleted product for a manager, like delete, with one audit row", async () => {
     db.crm_Products.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreProduct(ADMIN, "P");
+    await svc.restoreProduct(MANAGER, "P");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "product", entityId: "P", action: "restored", changes: null, userId: "a1" });
+    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "product", entityId: "P", action: "restored", changes: null, userId: "m1" });
     expect(events()).toEqual([{ name: "crm/product.saved", data: { record_id: "P" } }]);
     expect(sentAfterWrite()).toBe(true);
   });
 
-  it("refuses a manager before any read, and a missing, live or external product", async () => {
-    await expect(code(svc.restoreProduct(MANAGER, "P"))).resolves.toBe("forbidden");
+  it("refuses a user before any read (delete needs a manager), and a missing, live or external product", async () => {
+    await expect(code(svc.restoreProduct(USER, "P"))).resolves.toBe("forbidden");
     expect(db.crm_Products.findUnique).not.toHaveBeenCalled();
     db.crm_Products.findUnique.mockResolvedValueOnce(null);
     await expect(code(svc.restoreProduct(ADMIN, "P"))).resolves.toBe("forbidden");

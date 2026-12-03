@@ -4,7 +4,7 @@
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
-jest.mock("@/lib/authz/scopes/crm", () => ({ assertCanWriteContract: jest.fn(), assertCanWriteAccount: jest.fn() }));
+jest.mock("@/lib/authz/scopes/crm", () => ({ DELETED_ROW: { deleted: true }, assertCanWriteContract: jest.fn(), assertCanWriteAccount: jest.fn() }));
 jest.mock("@/lib/authz/assignable-user", () => ({ assertAssignableUser: jest.fn() }));
 jest.mock("@/lib/currency", () => ({
   getDefaultCurrency: jest.fn(async () => "USD"),
@@ -163,11 +163,18 @@ describe("deleteContract", () => {
 });
 
 describe("restoreContract", () => {
-  it("lets an admin restore a deleted contract, with one audit row", async () => {
+  it("checks delete's permission on the deleted row, with one audit row", async () => {
     db.crm_Contracts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    await svc.restoreContract(ADMIN, "C");
+    await svc.restoreContract(USER, "C");
+    expect(assertCanWriteContract).toHaveBeenCalledWith(USER, "C", { deleted: true });
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "contract", entityId: "C", action: "restored", changes: null, userId: "a1" });
+    expect(writeAuditLog).toHaveBeenCalledWith({ entityType: "contract", entityId: "C", action: "restored", changes: null, userId: "u1" });
+  });
+
+  it("lets every caller that may delete the contract restore it: user, manager and admin", async () => {
+    db.crm_Contracts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
+    for (const who of [USER, MANAGER, ADMIN]) expect(await code(svc.restoreContract(who, "C"))).toBe("ok");
+    expect(db.crm_Contracts.update).toHaveBeenCalledTimes(3);
   });
 
   it("refuses a missing id and a contract that is not deleted, with no audit row", async () => {
@@ -177,9 +184,13 @@ describe("restoreContract", () => {
     nothingWritten();
   });
 
-  it("refuses everyone else", async () => {
+  it("a caller who may not delete the contract is refused before any read; nothing written", async () => {
     db.crm_Contracts.findUnique.mockResolvedValue({ ...STORED, deletedAt: new Date() });
-    for (const who of [USER, MANAGER]) expect(await code(svc.restoreContract(who, "C"))).toBe("forbidden");
+    for (const who of [USER, MANAGER, ADMIN]) {
+      (assertCanWriteContract as jest.Mock).mockRejectedValueOnce(new AuthorizationError());
+      expect(await code(svc.restoreContract(who, "C"))).toBe("forbidden");
+    }
+    expect(db.crm_Contracts.findUnique).not.toHaveBeenCalled();
     nothingWritten();
   });
 });

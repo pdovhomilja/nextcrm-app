@@ -167,9 +167,12 @@ export async function deleteContact(user: AuthzUser, id: string) {
   return contact;
 }
 
-/** Admin only, and only a deleted contact: a missing id or a live contact is refused and writes no audit row. */
+/**
+ * The same permission as deleteContact (partners refused), and only a deleted contact: a missing id or a live
+ * contact is refused and writes no audit row. assertCanWriteContact ignores deletedAt for internal roles.
+ */
 export async function restoreContact(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new ContactError("forbidden");
+  await guard(() => assertCanWriteContact(user, id));
   const row = await prismadb.crm_Contacts.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new ContactError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

@@ -7,6 +7,7 @@ jest.mock("@/lib/authz", () => ({
 }));
 // The checks run in lib/crm/opportunities/service.ts, which imports the leaf modules.
 jest.mock("@/lib/authz/scopes/crm", () => ({
+  DELETED_ROW: { deleted: true },
   PARTNER_EDIT: { partnerEdit: true },
   assertCanWriteOpportunity: jest.fn(),
   assertCanWriteAccount: jest.fn(),

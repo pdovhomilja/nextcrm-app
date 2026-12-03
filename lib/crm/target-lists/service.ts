@@ -2,7 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz/session";
 import { SCOPED_ROLES } from "@/lib/authz/roles";
 import { AuthorizationError } from "@/lib/authz/errors";
-import { assertCanWriteTargetList, filterAuthorizedTargetIds } from "@/lib/authz/scopes/crm";
+import { assertCanWriteTargetList, DELETED_ROW, filterAuthorizedTargetIds } from "@/lib/authz/scopes/crm";
 import { assertTargetListEditable } from "@/lib/campaigns/approval-lock";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
@@ -126,9 +126,13 @@ export async function removeTargetsFromList(user: AuthzUser, listId: string, tar
   return { count };
 }
 
-/** Admin only, and only a deleted list: a missing id or a live list is refused and writes no audit row. */
+/**
+ * The same permission as deleteTargetList, scope then the campaign lock (a restored list changes what a locked
+ * campaign sends), and only a deleted list: a missing id or a live list is refused and writes no audit row.
+ */
 export async function restoreTargetList(user: AuthzUser, id: string) {
-  if (user.role !== "admin") throw new TargetListError("forbidden");
+  await guard(() => assertCanWriteTargetList(user, id, DELETED_ROW));
+  await assertTargetListEditable(user, id);
   const row = await prismadb.crm_TargetLists.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new TargetListError("forbidden");
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).

@@ -244,13 +244,15 @@ it("the form schema rejects unknown fields; neither path writes a column outside
   expect(writes()[0].v).toEqual({ increment: 1 });
 });
 
-it("restore: admin only, a deleted product only, one audit row and crm/product.saved", async () => {
+it("restore: manager or admin like delete, a deleted product only, one audit row and crm/product.saved", async () => {
   stored = { ...STORED, deletedAt: new Date() };
+  signIn(USER);
   await expect(restoreProduct(PR)).resolves.toEqual({ error: "Forbidden" });
-  signIn(ADMIN);
+  expect(writes()).toEqual([]);
+  signIn(BOSS);
   await expect(restoreProduct(PR)).resolves.toEqual({ success: true });
   expect(sideEffects()).toEqual({
-    audit: [{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: ADMIN.id }],
+    audit: [{ entityType: "product", entityId: PR, action: "restored", changes: null, userId: BOSS.id }],
     events: [{ name: "crm/product.saved", data: { record_id: PR } }],
   });
   jest.clearAllMocks();

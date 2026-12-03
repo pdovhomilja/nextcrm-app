@@ -7,7 +7,8 @@ jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(), diffObjects: jes
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn().mockResolvedValue({ id: "a1", role: "admin" }) },
-    crm_Targets: { findUnique: jest.fn(), update: jest.fn() },
+    // findFirst: delete's scope check, which finds the target for an admin.
+    crm_Targets: { findFirst: jest.fn().mockResolvedValue({ id: "T" }), findUnique: jest.fn(), update: jest.fn() },
   },
 }));
 

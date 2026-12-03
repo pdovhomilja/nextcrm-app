@@ -5,7 +5,7 @@
 
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefined), diffObjects: jest.fn(() => []) }));
-jest.mock("@/lib/authz/scopes/crm", () => ({ assertCanWriteTargetList: jest.fn(), filterAuthorizedTargetIds: jest.fn() }));
+jest.mock("@/lib/authz/scopes/crm", () => ({ DELETED_ROW: { deleted: true }, assertCanWriteTargetList: jest.fn(), filterAuthorizedTargetIds: jest.fn() }));
 jest.mock("@/lib/campaigns/approval-lock", () => {
   const actual = jest.requireActual("@/lib/campaigns/approval-lock");
   return { ...actual, assertTargetListEditable: jest.fn() };
@@ -236,16 +236,30 @@ describe("removeTargetsFromList", () => {
 });
 
 describe("restoreTargetList", () => {
-  it("lets an admin restore a deleted list, with one audit row", async () => {
+  it("checks delete's scope on the deleted row and the campaign lock, with one audit row", async () => {
     db.crm_TargetLists.findUnique.mockResolvedValue({ deletedAt: new Date() });
-    await svc.restoreTargetList(ADMIN, "L");
+    await svc.restoreTargetList(USER, "L");
+    expect(assertCanWriteTargetList).toHaveBeenCalledWith(USER, "L", { deleted: true });
+    expect(assertTargetListEditable).toHaveBeenCalledWith(USER, "L");
     expect(updated()).toEqual({ deletedAt: null, deletedBy: null });
-    expect(audits()).toEqual([{ entityType: "target_list", entityId: "L", action: "restored", changes: null, userId: "a1" }]);
+    expect(audits()).toEqual([{ entityType: "target_list", entityId: "L", action: "restored", changes: null, userId: "u1" }]);
   });
 
-  it("refuses anyone but an admin", async () => {
+  it("lets every caller that may delete the list restore it: user, manager and admin", async () => {
     db.crm_TargetLists.findUnique.mockResolvedValue({ deletedAt: new Date() });
-    expect(await code(svc.restoreTargetList(MANAGER, "L"))).toBe("forbidden");
+    for (const who of [USER, MANAGER, ADMIN]) expect(await code(svc.restoreTargetList(who, "L"))).toBe("ok");
+    expect(db.crm_TargetLists.update).toHaveBeenCalledTimes(3);
+  });
+
+  it("refuses a caller outside delete's scope before any read, and a list in a locked campaign", async () => {
+    db.crm_TargetLists.findUnique.mockResolvedValue({ deletedAt: new Date() });
+    for (const who of [USER, PARTNER, MANAGER, ADMIN]) {
+      denyScope();
+      expect(await code(svc.restoreTargetList(who, "L"))).toBe("forbidden");
+    }
+    expect(db.crm_TargetLists.findUnique).not.toHaveBeenCalled();
+    (assertTargetListEditable as jest.Mock).mockRejectedValueOnce(new CampaignLockedError());
+    await expect(svc.restoreTargetList(USER, "L")).rejects.toBeInstanceOf(CampaignLockedError);
     nothingWritten();
   });
 

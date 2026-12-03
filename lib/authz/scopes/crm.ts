@@ -15,8 +15,12 @@ import type { AccountsReader } from "@/lib/crm/transaction";
 // it out, so a partner is refused there by default.
 export interface WriteOptions {
   partnerEdit?: boolean;
+  // Restores: also match a soft-deleted row (internal roles only; a partner
+  // is refused there anyway, having no PARTNER_EDIT).
+  deleted?: boolean;
 }
 export const PARTNER_EDIT: WriteOptions = { partnerEdit: true };
+export const DELETED_ROW: WriteOptions = { deleted: true };
 
 // Partner write check: refused without the opt-in, else the row must sit on
 // one of his partner accounts (never his own company account).
@@ -28,6 +32,9 @@ async function partnerCanWrite(
   if (!opts?.partnerEdit) throw new AuthorizationError();
   if (!(await find(partnerAccountWhere(user.id)))) throw new AuthorizationError();
 }
+
+// Live rows only, unless the caller restores (DELETED_ROW).
+const live = (opts?: WriteOptions) => (opts?.deleted ? {} : { deletedAt: null });
 
 type ContactWhere = NonNullable<
   Parameters<typeof prismadb.crm_Contacts.updateMany>[0]
@@ -490,8 +497,8 @@ export async function assertCanWriteLead(
   assertHandledRole(user);
   const where =
     isManagerOrAdmin(user)
-      ? { id: leadId, deletedAt: null }
-      : { id: leadId, deletedAt: null, OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
+      ? { id: leadId, ...live(opts) }
+      : { id: leadId, ...live(opts), OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
   const row = await prismadb.crm_Leads.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
@@ -513,8 +520,8 @@ export async function assertCanWriteOpportunity(
   assertHandledRole(user);
   const where =
     isManagerOrAdmin(user)
-      ? { id: opportunityId, deletedAt: null }
-      : { id: opportunityId, deletedAt: null, OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
+      ? { id: opportunityId, ...live(opts) }
+      : { id: opportunityId, ...live(opts), OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
   const row = await prismadb.crm_Opportunities.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
@@ -522,13 +529,14 @@ export async function assertCanWriteOpportunity(
 export async function assertCanWriteContract(
   user: AuthzUser,
   contractId: string,
+  opts?: WriteOptions,
 ): Promise<void> {
   assertIdString(contractId);
   assertHandledRole(user);
   const where =
     isManagerOrAdmin(user)
-      ? { id: contractId, deletedAt: null }
-      : { id: contractId, deletedAt: null, OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
+      ? { id: contractId, ...live(opts) }
+      : { id: contractId, ...live(opts), OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
   const row = await prismadb.crm_Contracts.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
@@ -537,13 +545,14 @@ export async function assertCanWriteContract(
 export async function assertCanWriteTargetList(
   user: AuthzUser,
   listId: string,
+  opts?: WriteOptions,
 ): Promise<void> {
   assertIdString(listId);
   assertHandledRole(user);
   const where =
     isManagerOrAdmin(user)
-      ? { id: listId, deletedAt: null }
-      : { id: listId, deletedAt: null, created_by: user.id };
+      ? { id: listId, ...live(opts) }
+      : { id: listId, ...live(opts), created_by: user.id };
   const row = await prismadb.crm_TargetLists.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
