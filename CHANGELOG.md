@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.5](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.4...v0.49.5) (2026-12-04)
+
+
+### Fixed
+
+* **deps:** patch all open Dependabot alerts via pnpm overrides ([#580](https://github.com/pdovhomilja/nextcrm-app/issues/580)) ([23bbfd0](https://github.com/pdovhomilja/nextcrm-app/commit/23bbfd09fcb9aedf6fe98914688ea6a51a0e4ecd))
+
 ## [0.49.4](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.3...v0.49.4) (2026-12-03)
 
 
