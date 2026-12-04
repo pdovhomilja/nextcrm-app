@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.49.4](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.3...v0.49.4) (2026-12-03)
+
+
+### Fixed
+
+* **crm:** restore a soft-deleted record with the permission that deletes it ([#578](https://github.com/pdovhomilja/nextcrm-app/issues/578)) ([571c483](https://github.com/pdovhomilja/nextcrm-app/commit/571c483e8f1e9bf9670b87531a13e7b8dc706aad))
+
 ## [0.49.3](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.2...v0.49.3) (2026-12-02)
 
 
