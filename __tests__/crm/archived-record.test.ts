@@ -91,7 +91,8 @@ describe.each(KINDS)("archived %s page", (entityType, getArchived, getLive, rest
   it("a partner is refused, even on their own partner account's record", async () => {
     as("partner");
     expect(await getArchived(IDS.archived)).toBeNull();
-    // The same partner reads the live record on that account: the refusal is the restore's, not read scope.
+    // The same partner reads the live record on that account: partners never restore, so the archived reader
+    // does not admit them (no partner opt-in) and they get "not found".
     expect(await getLive(IDS.live)).not.toBeNull();
   });
 

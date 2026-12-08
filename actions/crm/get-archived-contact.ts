@@ -7,7 +7,7 @@ import { findArchivedRecord } from "@/lib/crm/archived-record";
 export const getArchivedContact = async (contactId: string) => {
   let user;
   try {
-    user = await requireAuthenticated({ partner: true });
+    user = await requireAuthenticated();
   } catch (e) {
     if (e instanceof AuthenticationError) return null;
     throw e;
