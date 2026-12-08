@@ -20,14 +20,14 @@ const ContactViewPage = async (props: any) => {
   const params = await props.params;
   const { contactId } = params;
   const contact: any = await getContact(contactId);
+  // Before the other reads, which would query with an id that may not exist or be malformed.
+  if (!contact) return <div>Contact not found</div>;
   const opportunities: any = await getOpportunitiesFullByContactId(contactId);
   const documents = await getDocumentsByContactId(contactId);
   const accounts = await getAccountsByContactId(contactId);
   const crmData = await getAllCrmData();
 
   //  console.log(accounts, "accounts");
-
-  if (!contact) return <div>Contact not found</div>;
 
   return (
     <Container
