@@ -19,7 +19,7 @@ export async function ProfileHero({ data }: Props) {
         </div>
         <div className="text-white/75 text-sm">{data.email}</div>
         <span className="mt-1.5 inline-block rounded-full bg-white/20 px-2 py-0.5 text-xs font-semibold text-white">
-          {t("hero.role")}
+          {t(`hero.roles.${data.role}`)}
         </span>
       </div>
     </div>
