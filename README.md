@@ -49,7 +49,7 @@ NextCRM is a CRM you run on your own server, with your data in your own PostgreS
 - **Email client**: each user connects their own mailbox over IMAP/SMTP.
 - **Campaigns**: email campaigns with templates, follow-up steps and scheduling.
 - **Reports**: sales, leads, accounts, activity, campaign and user reports.
-- **Audit log**: a change history on every CRM record and an admin log that can restore deleted records.
+- **Audit log**: a change history on every CRM record and an admin log that can restore deleted records. A deleted account or contact also opens read-only, with Restore, for whoever may restore it.
 - **Search**: keyword and semantic (pgvector) search across the CRM, and "Find Similar" on detail pages.
 - **MCP server**: tools for every CRM module over streamable HTTP ([tools reference](https://docs.nextcrm.app/docs/reference/mcp-tools)).
 - **Plugins**: a plugin SDK, with bundled plugins for Odoo and OXO ERP sync, account protection and Czech ARES / EU VIES company lookup.
