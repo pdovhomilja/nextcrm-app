@@ -928,5 +928,14 @@
     "step": { "fallback": "Listepris", "fixed": "Fast pris", "base": "Grunnlag", "percentage": "Etter rabatt", "discount": "Etter rabatt", "round": "Etter avrunding", "surcharge": "Etter tillegg", "minMargin": "Etter min. margin", "maxMargin": "Etter maks. margin" },
     "problem": { "categoryRequired": "Velg en kategori.", "productRequired": "Velg et produkt.", "fixedPriceRequired": "Skriv inn den faste prisen.", "percentRequired": "Skriv inn rabatten.", "percentRange": "Rabatten må være 0–100 %.", "baseListRequired": "Velg grunnprislisten.", "baseListSelf": "En liste kan ikke være basert på seg selv.", "dateOrder": "«Gyldig til» er før «Gyldig fra».", "minQuantityNegative": "Min. antall kan ikke være negativt.", "roundPositive": "Avrundingen må være over 0.", "marginOrder": "Min. margin er høyere enn maks. margin." },
     "error": { "Unauthorized": "Logg inn på nytt.", "Forbidden": "Du kan ikke endre denne prislisten.", "Not found": "Fant ikke prislisten.", "Currency is not enabled": "Denne valutaen er ikke aktivert.", "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.", "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.", "baseListNotFound": "Fant ikke grunnprislisten.", "invalid": "Kontroller de markerte feltene." }
+  },
+  "ArchivedRecord": {
+    "title": "Arkivert",
+    "archivedOn": "Arkivert {date}.",
+    "archivedOnBy": "Arkivert {date} av {user}.",
+    "readOnly": "Posten er skrivebeskyttet til den gjenopprettes.",
+    "restore": "Gjenopprett",
+    "restoring": "Gjenoppretter...",
+    "restored": "Posten er gjenopprettet"
   }
 }
