@@ -46,9 +46,9 @@ export async function POST(request: NextRequest) {
   if (missingKey === "ANTHROPIC") {
     return NextResponse.json({ error: "NO_API_KEY" }, { status: 402 });
   }
-  if (missingKey === "E2B_API_KEY") {
+  if (missingKey) {
     return NextResponse.json(
-      { error: "E2B_API_KEY is not set on the server; bulk target enrichment needs it." },
+      { error: `${missingKey} is not set on the server; bulk target enrichment needs it.` },
       { status: 503 }
     );
   }

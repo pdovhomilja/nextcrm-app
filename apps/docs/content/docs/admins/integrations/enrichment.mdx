@@ -1,6 +1,6 @@
 ---
 title: Enrichment
-description: Keys and setup for AI enrichment of contacts and targets, including the E2B sandbox template.
+description: Keys and setup for AI enrichment of contacts and targets, including the E2B and Floo sandbox backends.
 ---
 
 Enrichment fills in fields on contacts and targets (website, industry, social profiles and similar) from public web sources. There are two engines, and they need different keys.
@@ -8,9 +8,9 @@ Enrichment fills in fields on contacts and targets (website, industry, social pr
 | Engine | Used by | Needs |
 |---|---|---|
 | Scraping + OpenAI | Contact enrichment (single and bulk), interactive target enrichment, MCP contact enrichment | OpenAI key and Firecrawl key |
-| Browser agent in an E2B sandbox | Background target enrichment (the queued "enrich" action on a target, bulk target enrichment, MCP target enrichment), and enrichment of the C-level contacts it discovers | Anthropic key, `E2B_API_KEY`, and the E2B template |
+| Browser agent in a sandbox (E2B by default, or Floo) | Background target enrichment (the queued "enrich" action on a target, bulk target enrichment, MCP target enrichment), and enrichment of the C-level contacts it discovers | Anthropic key, plus `E2B_API_KEY` and the E2B template, or `FLOO_KEY` with the Floo backend |
 
-Before queuing, bulk target enrichment and the MCP target tools check for the same keys the queued job uses: an Anthropic key (missing: the UI shows the missing-key dialog) and `E2B_API_KEY` (missing: the request fails with 503). To have every enrichment action work, configure all four keys.
+Before queuing, bulk target enrichment and the MCP target tools check for the same keys the queued job uses: an Anthropic key (missing: the UI shows the missing-key dialog) and the selected sandbox backend key, `E2B_API_KEY` or `FLOO_KEY` (missing: the request fails with 503). To have every enrichment action work, configure all four keys.
 
 ## Keys
 
@@ -22,6 +22,7 @@ OpenAI, Firecrawl and Anthropic keys are resolved in this order: environment var
 | Firecrawl | `FIRECRAWL_API_KEY` | yes |
 | Anthropic | `ANTHROPIC_API_KEY` | yes |
 | E2B | `E2B_API_KEY` | no, environment only |
+| Floo | `FLOO_KEY` | no, environment only |
 
 With Docker Compose, both compose files pass `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` to the app and leave them empty when unset, so you can use either the environment or the admin panel.
 
@@ -39,6 +40,17 @@ e2b template build
 ```
 
 If you give the template a different name, set `E2B_ENRICHMENT_TEMPLATE` to it. The default is `nextcrm-enrichment`.
+
+## Floo sandbox backend
+
+Instead of E2B, the same browser agent can run in a [Floo](https://getfloo.com) sandbox. Set:
+
+```sh
+ENRICHMENT_SANDBOX_PROVIDER=floo
+FLOO_KEY=<your Floo API key>
+```
+
+Floo's sandbox SDK is Python-only (the `floo-sandbox` package on PyPI), so the server image also needs Python 3.10 or later with that package installed (`pip install floo-sandbox`); set `FLOO_PYTHON` if it is not `python3` on the PATH. By default each sandbox is created under a Floo app named `nextcrm-enrichment` (override with `FLOO_SANDBOX_APP`) from a Node image with `agent-browser`, Chrome and the Anthropic SDK installed, mirroring `e2b.Dockerfile`. Set `FLOO_ENRICHMENT_IMAGE` to a prebuilt image that already contains those to skip the install steps. Leaving `ENRICHMENT_SANDBOX_PROVIDER` unset keeps the E2B backend.
 
 ## Behaviour to expect
 

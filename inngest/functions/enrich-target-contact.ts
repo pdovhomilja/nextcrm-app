@@ -5,7 +5,7 @@ import { getAgentScript } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-import { Sandbox } from "e2b";
+import { runEnrichmentAgent } from "@/lib/enrichment/sandbox/run-agent";
 
 const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
 
@@ -67,7 +67,7 @@ export const enrichTargetContact = inngest.createFunction(
       })
     );
 
-    const agentOutput = await step.run("run-e2b-agent", async (): Promise<AgentOutput> => {
+    const agentOutput = await step.run("run-sandbox-agent", async (): Promise<AgentOutput> => {
       const knownDomain = resolveCompanyDomain({
         companyWebsite: contact.target.company_website ?? null,
         email: contact.email ?? contact.target.email ?? null,
@@ -77,37 +77,24 @@ export const enrichTargetContact = inngest.createFunction(
       const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
       if (!anthropicKey) throw new Error("NO_API_KEY");
 
-      const script = getAgentScript();
+      const result = await runEnrichmentAgent({
+        script: getAgentScript(),
+        timeoutMs: SANDBOX_TIMEOUT_MS,
+        envs: {
+          ANTHROPIC_API_KEY: anthropicKey,
+          COMPANY_NAME: contact.target.company ?? "",
+          COMPANY_WEBSITE: contact.target.company_website ?? "",
+          TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
+          TARGET_NAME: contact.name ?? "",
+          KNOWN_DOMAIN: knownDomain ?? "",
+        },
+      });
 
-      const sandbox = await Sandbox.create(
-        process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
-        {
-          timeoutMs: SANDBOX_TIMEOUT_MS,
-          apiKey: process.env.E2B_API_KEY,
-        }
-      );
-
-      try {
-        await sandbox.files.write("/home/user/agent.mjs", script);
-        const result = await sandbox.commands.run("node /home/user/agent.mjs", {
-          envs: {
-            ANTHROPIC_API_KEY: anthropicKey,
-            COMPANY_NAME: contact.target.company ?? "",
-            COMPANY_WEBSITE: contact.target.company_website ?? "",
-            TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
-            TARGET_NAME: contact.name ?? "",
-            KNOWN_DOMAIN: knownDomain ?? "",
-          },
-        });
-
-        if (result.exitCode !== 0) {
-          throw new Error(`Agent exited ${result.exitCode}: ${result.stderr}`);
-        }
-
-        return parseAgentOutput(result.stdout);
-      } finally {
-        await sandbox.kill().catch(() => {});
+      if (result.exitCode !== 0) {
+        throw new Error(`Agent exited ${result.exitCode}: ${result.stderr}`);
       }
+
+      return parseAgentOutput(result.stdout);
     });
 
     await step.run("apply-contact-fields", async () => {

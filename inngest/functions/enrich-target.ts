@@ -5,7 +5,7 @@ import { getApiKey } from "@/lib/api-keys";
 import { getAgentScript } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
-import { Sandbox } from "e2b";
+import { runEnrichmentAgent } from "@/lib/enrichment/sandbox/run-agent";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -106,7 +106,7 @@ export const enrichTarget = inngest.createFunction(
       data: { status: "RUNNING" },
     });
 
-    const agentOutput = await step.run("run-e2b-agent", async (): Promise<AgentOutput> => {
+    const agentOutput = await step.run("run-sandbox-agent", async (): Promise<AgentOutput> => {
       const knownDomain = resolveCompanyDomain({
         companyWebsite: target.company_website ?? null,
         email: target.email ?? null,
@@ -116,44 +116,24 @@ export const enrichTarget = inngest.createFunction(
       const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
       if (!anthropicKey) throw new Error("NO_API_KEY");
 
-      const script = getAgentScript();
+      const result = await runEnrichmentAgent({
+        script: getAgentScript(),
+        timeoutMs: SANDBOX_TIMEOUT_MS,
+        envs: {
+          ANTHROPIC_API_KEY: anthropicKey,
+          COMPANY_NAME: target.company ?? "",
+          COMPANY_WEBSITE: target.company_website ?? "",
+          TARGET_EMAIL: target.email ?? "",
+          TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
+          KNOWN_DOMAIN: knownDomain ?? "",
+        },
+      });
 
-      const sandbox = await Sandbox.create(
-        process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
-        {
-          timeoutMs: SANDBOX_TIMEOUT_MS,
-          apiKey: process.env.E2B_API_KEY,
-        }
-      );
-
-      try {
-        await sandbox.files.write("/home/user/agent.mjs", script);
-        let result: { exitCode: number; stdout: string; stderr: string };
-        try {
-          result = await sandbox.commands.run("node /home/user/agent.mjs", {
-            timeoutMs: 0, // no per-request timeout; sandbox-level timeout handles the limit
-            envs: {
-              ANTHROPIC_API_KEY: anthropicKey,
-              COMPANY_NAME: target.company ?? "",
-              COMPANY_WEBSITE: target.company_website ?? "",
-              TARGET_EMAIL: target.email ?? "",
-              TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
-              KNOWN_DOMAIN: knownDomain ?? "",
-            },
-          });
-        } catch (cmdErr: unknown) {
-          const e = cmdErr as Record<string, unknown>;
-          throw new Error(`Agent failed: ${e["stderr"] ?? e["stdout"] ?? String(cmdErr)}`);
-        }
-
-        if (result.exitCode !== 0) {
-          throw new Error(`Agent exited ${result.exitCode}: ${result.stderr || result.stdout}`);
-        }
-
-        return parseAgentOutput(result.stdout);
-      } finally {
-        await sandbox.kill().catch(() => {});
+      if (result.exitCode !== 0) {
+        throw new Error(`Agent exited ${result.exitCode}: ${result.stderr || result.stdout}`);
       }
+
+      return parseAgentOutput(result.stdout);
     });
 
     await step.run("apply-target-fields", async () => {
