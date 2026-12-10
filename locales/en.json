@@ -247,6 +247,7 @@
     "name": "Opportunity name",
     "closeDate": "Expected close date",
     "closeDatePlaceholder": "Pick a expected close date",
+    "deliveryDeadlinePlaceholder": "Pick a delivery deadline",
     "salesType": "Sales type",
     "salesTypePlaceholder": "Choose type",
     "saleStage": "Sale stage",

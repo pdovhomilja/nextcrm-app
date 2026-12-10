@@ -247,6 +247,7 @@
     "name": "Назва можливості",
     "closeDate": "Очікувана дата закриття",
     "closeDatePlaceholder": "Виберіть очікувану дату закриття",
+    "deliveryDeadlinePlaceholder": "Виберіть термін доставки",
     "salesType": "Тип продажу",
     "salesTypePlaceholder": "Виберіть тип",
     "saleStage": "Стадія продажу",
