@@ -59,6 +59,7 @@ export function SetLanguage({ userId }: Props) {
     { label: t("german"), value: "de" },
     { label: t("ukrainian"), value: "uk" },
     { label: t("norwegian"), value: "nb" },
+    { label: t("arabic"), value: "ar" },
   ] as const;
 
   const form = useForm<z.infer<typeof FormSchema>>({
