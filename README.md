@@ -53,7 +53,7 @@ NextCRM is a CRM you run on your own server, with your data in your own PostgreS
 - **Search**: keyword and semantic (pgvector) search across the CRM, and "Find Similar" on detail pages.
 - **MCP server**: tools for every CRM module over streamable HTTP ([tools reference](https://docs.nextcrm.app/docs/reference/mcp-tools)).
 - **Plugins**: a plugin SDK, with bundled plugins for Odoo and OXO ERP sync, account protection and Czech ARES / EU VIES company lookup.
-- **Languages**: English, Czech, German, Ukrainian and Norwegian.
+- **Languages**: English, Czech, German, Ukrainian, Norwegian and Arabic.
 
 ## Screenshots
 

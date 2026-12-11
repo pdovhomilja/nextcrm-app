@@ -1,0 +1,63 @@
+{
+  "name": "حماية الحساب",
+  "rules": {
+    "protected": "هذه الشركة محمية حتى {until}.",
+    "alreadyInCrm": "هذه الشركة موجودة بالفعل في CRM. طُلب من مدير إسنادها إليك.",
+    "exists": "هذه الشركة موجودة بالفعل في CRM.",
+    "ownAccount": "لديك هذه الشركة بالفعل في CRM.",
+    "numberRequired": "أدخل رقم السجل التجاري للشركة.",
+    "ownerManagersOnly": "لا يمكن تغيير مالك الحساب إلا لمدير."
+  },
+  "tab": {
+    "title": "الحماية",
+    "status": "الحالة",
+    "protected": "محمي حتى {date}",
+    "contactNeeded": "يلزم التواصل قبل {date}",
+    "free": "غير محمي: لا يوجد مالك",
+    "noNumber": "غير محمي: لا يوجد رقم سجل تجاري",
+    "contact": "تواصل مؤهِّل",
+    "contactYes": "نعم، في {date}",
+    "contactNo": "ليس بعد",
+    "order": "الطلبات",
+    "lastOrder": "آخر طلب مؤكَّد في {date}",
+    "noOrder": "لا يوجد طلب مؤكَّد بعد",
+    "history": "سجل المالكين",
+    "historyEmpty": "لم تُسجَّل أي تغييرات في المالك بعد.",
+    "nobody": "لا أحد",
+    "system": "النظام",
+    "reason": {
+      "created": "أُنشئ",
+      "assigned": "أُسند",
+      "released": "حُرِّر",
+      "expired": "انتهت الحماية",
+      "expired-no-contact": "لم يتم التواصل في الوقت المحدد",
+      "install": "ثُبّتت الإضافة"
+    }
+  },
+  "expiring": {
+    "title": "حماية تقترب من الانتهاء",
+    "nav": "حماية تقترب من الانتهاء",
+    "due": "تستحق خلال {days} يوم",
+    "freed": "حُرِّرت خلال آخر 7 أيام",
+    "empty": "لا شيء هنا."
+  },
+  "admin": {
+    "conflicts": "حسابات تشترك في رقم سجل تجاري",
+    "conflictsEmpty": "لا توجد تعارضات.",
+    "key": "الرقم",
+    "account": "الحساب",
+    "other": "محتفَظ به لدى"
+  },
+  "mail": {
+    "expiredSubject": "فقد {count} حساب حمايته",
+    "expiredText": "لم يعد لهذه الحسابات مالك:",
+    "blocked-protected": {
+      "subject": "محظور: {account} محمي",
+      "text": "حاول {user} إنشاء {account}، وهو محمي لدى مالك آخر."
+    },
+    "blocked-free": {
+      "subject": "إسناد {account}",
+      "text": "حاول {user} إنشاء {account}. إنه موجود بالفعل في CRM بلا مالك. أسنده في الحساب إن كان ذلك مناسبًا."
+    }
+  }
+}

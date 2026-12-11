@@ -36,7 +36,7 @@ it("maps domain errors to keys and pricing errors to their message", async () =>
 });
 
 it("has a translation for every error key in every locale", () => {
-  for (const loc of ["en", "cz", "de", "uk", "nb"]) {
+  for (const loc of ["en", "cz", "de", "uk", "nb", "ar"]) {
     const errors = JSON.parse(readFileSync(`locales/${loc}.json`, "utf8")).OrdersPage.error;
     for (const code of [...ORDER_ERROR_CODES, "Unauthorized"]) expect([loc, code, typeof errors[code]]).toEqual([loc, code, "string"]);
   }
