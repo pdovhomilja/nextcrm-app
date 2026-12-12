@@ -6,8 +6,12 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
+import { isUuidString } from "@/lib/authz/ids";
 
 export const getTargetList = async (id: string) => {
+  // A malformed id is a missing record, not a query error.
+  if (!isUuidString(id)) return null;
+
   let user;
   try {
     user = await requireAuthenticated();

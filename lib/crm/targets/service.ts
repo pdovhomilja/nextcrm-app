@@ -69,14 +69,31 @@ export async function deleteTarget(user: AuthzUser, id: string) {
   return target;
 }
 
+// restoreTarget's permission, also read by the archived-record page: whoever passes may see the archived
+// target and restore it. Refused for a missing id and a live target too.
+async function assertCanRestoreTarget(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteTarget(user, id));
+  const row = await prismadb.crm_Targets.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new TargetError("forbidden");
+}
+
+/** True when restoreTarget would let this user restore this target: it is archived and in the delete's scope. */
+export async function canRestoreTarget(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreTarget(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof TargetError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteTarget, and only a deleted target: a missing id or a live target is refused and
  * writes no audit row. assertCanWriteTarget ignores deletedAt.
  */
 export async function restoreTarget(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteTarget(user, id));
-  const row = await prismadb.crm_Targets.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new TargetError("forbidden");
+  await assertCanRestoreTarget(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const target = await prismadb.crm_Targets
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
