@@ -2,6 +2,7 @@
 
 import { useDirection } from "@radix-ui/react-direction";
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { signOut } from "@/lib/auth-client"
 import {
   ChevronsUpDown,
@@ -61,6 +62,7 @@ interface NavUserProps {
 
 export function NavUser({ user }: NavUserProps) {
   const router = useRouter()
+  const t = useTranslations("AppShell.userMenu")
   const { isMobile } = useSidebar()
   const dir = useDirection();
   const { avatar } = useAvatarContext()
@@ -88,7 +90,7 @@ export function NavUser({ user }: NavUserProps) {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={avatarUrl} alt={user.name || "User"} />
+                <AvatarImage src={avatarUrl} alt={user.name || t("user")} />
                 <AvatarFallback className="rounded-lg">
                   {userInitials}
                 </AvatarFallback>
@@ -109,7 +111,7 @@ export function NavUser({ user }: NavUserProps) {
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
-                  <AvatarImage src={avatarUrl} alt={user.name || "User"} />
+                  <AvatarImage src={avatarUrl} alt={user.name || t("user")} />
                   <AvatarFallback className="rounded-lg">
                     {userInitials}
                   </AvatarFallback>
@@ -123,23 +125,23 @@ export function NavUser({ user }: NavUserProps) {
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => router.push("/projects/dashboard")}>
               <LayoutDashboard className="me-2 h-4 w-4" />
-              Todo Dashboard
+              {t("todoDashboard")}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => router.push(`/crm/dashboard/${user.id}`)}
             >
               <BadgeDollarSign className="me-2 h-4 w-4" />
-              Sales Dashboard
+              {t("salesDashboard")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => router.push("/profile")}>
               <Settings className="me-2 h-4 w-4" />
-              Profile Settings
+              {t("profileSettings")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={async () => { await signOut(); window.location.href = new URL("/sign-in", window.location.origin).href; }}>
               <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
-              Logout
+              {t("logout")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -36,6 +36,7 @@ export function CommandComponent() {
   const [docResults, setDocResults] = React.useState<DocumentSearchResult[]>([]);
   const router = useRouter();
   const t = useTranslations("CommandComponent");
+  const tMenu = useTranslations("ModuleMenu");
 
   React.useEffect(() => {
     if (!searchQuery || searchQuery.length < 2) {
@@ -103,7 +104,7 @@ export function CommandComponent() {
             </CommandItem>
           </CommandGroup> */}
           {docResults.length > 0 && (
-            <CommandGroup heading="Documents">
+            <CommandGroup heading={tMenu("documents")}>
               {docResults.map((doc) => (
                 <CommandItem
                   key={doc.id}

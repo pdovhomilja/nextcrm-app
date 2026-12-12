@@ -2,13 +2,22 @@
 import { getSession } from "@/lib/auth-server";
 import resendHelper from "@/lib/resend";
 import { prismadb } from "@/lib/prisma";
+import type en from "@/locales/en.json";
 
-export async function sendFeedback(data: { feedback: string }) {
+type FeedbackError = keyof typeof en.AppShell.feedback.errors;
+
+// Not the whole error: its text can quote a malformed API key.
+const logError = (error: unknown) =>
+  console.log("[FEEDBACK_SEND]", error instanceof Error ? error.name : "unknown error");
+
+export async function sendFeedback(data: {
+  feedback: string;
+}): Promise<{ success: true; error?: undefined } | { error: FeedbackError }> {
   const session = await getSession();
-  if (!session) return { error: "Unauthorized" };
+  if (!session) return { error: "unauthorized" };
 
   const { feedback } = data;
-  if (!feedback) return { error: "Missing feedback" };
+  if (!feedback) return { error: "required" };
 
   const admins = await prismadb.users.findMany({
     where: { role: "admin", userStatus: "ACTIVE" },
@@ -16,13 +25,14 @@ export async function sendFeedback(data: { feedback: string }) {
   });
   const recipients = admins.map((a) => a.email).filter(Boolean);
   if (recipients.length === 0)
-    return { error: "No active admin to receive feedback" };
+    return { error: "noAdmin" };
 
   let resend;
   try {
     resend = await resendHelper();
-  } catch (error: any) {
-    return { error: error?.message || "Resend API key is not configured" };
+  } catch (error) {
+    logError(error);
+    return { error: "notConfigured" };
   }
 
   try {
@@ -35,7 +45,7 @@ export async function sendFeedback(data: { feedback: string }) {
     });
     return { success: true };
   } catch (error) {
-    console.log("[FEEDBACK_SEND]", error);
-    return { error: "Failed to send feedback" };
+    logError(error);
+    return { error: "failed" };
   }
 }

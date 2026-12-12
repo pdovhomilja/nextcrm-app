@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useTranslations } from "next-intl"
 import { type LucideIcon, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {
@@ -62,6 +63,7 @@ interface NavMainProps {
 
 export function NavMain({ items, dict }: NavMainProps) {
   const pathname = usePathname()
+  const t = useTranslations("AppShell")
 
   // Helper function to check if a route is active
   const isRouteActive = (url: string, exact?: boolean): boolean => {
@@ -82,7 +84,7 @@ export function NavMain({ items, dict }: NavMainProps) {
 
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+      <SidebarGroupLabel>{t("navigation")}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => {
           // Check if this is a collapsible group with sub-items
