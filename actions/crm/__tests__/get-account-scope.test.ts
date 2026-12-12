@@ -20,7 +20,7 @@ describe("getAccount scope", () => {
 
   it("unauthenticated returns null and does not query account", async () => {
     (getSession as jest.Mock).mockResolvedValue(null);
-    const res = await getAccount("a1");
+    const res = await getAccount("00000000-0000-4000-8000-0000000000a1");
     expect(res).toBeNull();
     expect(prismadb.crm_Accounts.findFirst).not.toHaveBeenCalled();
   });
@@ -28,7 +28,7 @@ describe("getAccount scope", () => {
   it("user out-of-scope returns null (another rep's account by URL)", async () => {
     mockUser("user", "u1");
     (prismadb.crm_Accounts.findFirst as jest.Mock).mockResolvedValue(null);
-    const res = await getAccount("a1");
+    const res = await getAccount("00000000-0000-4000-8000-0000000000a1");
     expect(res).toBeNull();
     // only the assert call ran; detail call short-circuited
     expect(prismadb.crm_Accounts.findFirst).toHaveBeenCalledTimes(1);
@@ -39,20 +39,20 @@ describe("getAccount scope", () => {
   it("owner returns account detail", async () => {
     mockUser("user", "u1");
     (prismadb.crm_Accounts.findFirst as jest.Mock)
-      .mockResolvedValueOnce({ id: "a1" })
-      .mockResolvedValueOnce({ id: "a1", name: "Barman" });
-    const res = await getAccount("a1");
-    expect(res).toEqual({ id: "a1", name: "Barman" });
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1" })
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1", name: "Barman" });
+    const res = await getAccount("00000000-0000-4000-8000-0000000000a1");
+    expect(res).toEqual({ id: "00000000-0000-4000-8000-0000000000a1", name: "Barman" });
     expect(prismadb.crm_Accounts.findFirst).toHaveBeenCalledTimes(2);
   });
 
   it("manager returns account detail (no OR in assert where)", async () => {
     mockUser("manager", "m1");
     (prismadb.crm_Accounts.findFirst as jest.Mock)
-      .mockResolvedValueOnce({ id: "a1" })
-      .mockResolvedValueOnce({ id: "a1", name: "Barman" });
-    const res = await getAccount("a1");
-    expect(res).toEqual({ id: "a1", name: "Barman" });
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1" })
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1", name: "Barman" });
+    const res = await getAccount("00000000-0000-4000-8000-0000000000a1");
+    expect(res).toEqual({ id: "00000000-0000-4000-8000-0000000000a1", name: "Barman" });
     const assertCall = (prismadb.crm_Accounts.findFirst as jest.Mock).mock.calls[0][0];
     expect(assertCall.where.OR).toBeUndefined();
   });
@@ -60,9 +60,9 @@ describe("getAccount scope", () => {
   it("loads the industry name so the detail view does not show its id", async () => {
     mockUser("manager", "m1");
     (prismadb.crm_Accounts.findFirst as jest.Mock)
-      .mockResolvedValueOnce({ id: "a1" })
-      .mockResolvedValueOnce({ id: "a1" });
-    await getAccount("a1");
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1" })
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000a1" });
+    await getAccount("00000000-0000-4000-8000-0000000000a1");
     const detailCall = (prismadb.crm_Accounts.findFirst as jest.Mock).mock.calls[1][0];
     expect(detailCall.include.industry_type).toEqual({ select: { name: true } });
   });

@@ -63,6 +63,8 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const actor = { type: "user" as const, userId: actorUser.id, role: actorUser.role };
   const [pluginTabs, pluginPanels] = await Promise.all([getAccountTabs(actorUser.role), getAccountPanels(actorUser.role)]);
   const account: crm_Accounts | null = await getAccount(accountId);
+  // Before the other reads, which would query with an id that may not exist or be malformed.
+  if (!account) return <div>Account not found</div>;
   const opportunities: crm_Opportunities[] = serializeDecimalsList(
     await getOpportunitiesFullByAccountId(accountId)
   );
@@ -108,8 +110,6 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const activeProducts = allProducts
     .filter((p) => p.status === "ACTIVE")
     .map((p) => ({ id: p.id, name: p.name, currency: p.currency }));
-
-  if (!account) return <div>Account not found</div>;
 
   return (
     <Container
