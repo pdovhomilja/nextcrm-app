@@ -47,6 +47,12 @@ A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place 
 Once issued, an invoice can no longer be edited or cancelled. Check the draft before you click **Issue**. To correct an issued invoice, use **Duplicate** to start a new draft from it.
 </Callout>
 
+### Exchange rate when you issue
+
+If the invoice currency differs from the base currency in the invoice settings, **Issue** also stores the latest European Central Bank reference rate, read from `api.frankfurter.dev`. The rates under **Admin → Currencies** are not used here.
+
+If no valid rate arrives within 5 seconds, you see an error and the invoice stays a draft without a number. Click **Issue** again in a few minutes. If it keeps failing, an admin should check that the server can reach `api.frankfurter.dev` and that the service covers both currencies.
+
 ## Actions on an invoice
 
 The buttons at the top of the invoice detail page depend on its status.

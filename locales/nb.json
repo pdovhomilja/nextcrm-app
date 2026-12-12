@@ -673,6 +673,7 @@
     "title": "Fakturaer",
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
+    "fxRateUnavailable": "Kunne ikke hente valutakursen fra {from} til {to}. Fakturaen er fortsatt et utkast. Prøv igjen om noen minutter. Hvis feilen vedvarer, spør administratoren om denne valutaen støttes.",
     "search": "Søk i fakturaer...",
     "status": {
       "DRAFT": "Utkast",
