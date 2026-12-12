@@ -329,7 +329,12 @@
       "apiTokens": "API-токени"
     },
     "hero": {
-      "role": "Адміністратор"
+      "roles": {
+        "user": "Користувач",
+        "manager": "Менеджер",
+        "admin": "Адміністратор",
+        "partner": "Партнер"
+      }
     }
   },
   "ProfileForm": {

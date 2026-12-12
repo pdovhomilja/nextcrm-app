@@ -329,7 +329,12 @@
       "apiTokens": "API-Token"
     },
     "hero": {
-      "role": "Administrator"
+      "roles": {
+        "user": "Benutzer",
+        "manager": "Manager",
+        "admin": "Administrator",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
