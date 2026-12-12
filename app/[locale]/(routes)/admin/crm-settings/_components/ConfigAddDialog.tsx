@@ -49,7 +49,7 @@ export function ConfigAddDialog({ configType, label }: Props) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <Plus className="h-4 w-4 mr-1" /> Add {label}
+          <Plus className="h-4 w-4 me-1" /> Add {label}
         </Button>
       </DialogTrigger>
       <DialogContent>

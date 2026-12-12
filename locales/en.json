@@ -72,7 +72,7 @@
     "cardTitle": "Create new account",
     "cardDescription": "Create account by login with",
     "label": "Language",
-    "locale": "{locale, select, de {German} en {English} cz {Czech} uk {Ukrainian} nb {Norwegian} other {Unknown}}"
+    "locale": "{locale, select, de {German} en {English} cz {Czech} uk {Ukrainian} nb {Norwegian} ar {Arabic} other {Unknown}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Sales"
@@ -102,6 +102,7 @@
     "german": "German",
     "ukrainian": "Ukrainian",
     "norwegian": "Norwegian",
+    "arabic": "Arabic",
     "selectPlaceholder": "Select language...",
     "searchPlaceholder": "Search language...",
     "noResult": "No language found.",

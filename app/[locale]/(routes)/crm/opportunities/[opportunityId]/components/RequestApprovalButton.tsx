@@ -28,9 +28,9 @@ const RequestApprovalButton = ({ opportunityId }: { opportunityId: string }) => 
   return (
     <Button variant="outline" size="sm" onClick={submit} disabled={loading}>
       {loading ? (
-        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+        <Loader2 className="h-4 w-4 me-2 animate-spin" />
       ) : (
-        <FileCheck2 className="h-4 w-4 mr-2" />
+        <FileCheck2 className="h-4 w-4 me-2" />
       )}
       Request approval
     </Button>

@@ -26,7 +26,7 @@ export function EntityResultSection({ label, results }: EntityResultSectionProps
         {open ? (
           <ChevronDown className="h-4 w-4 shrink-0" />
         ) : (
-          <ChevronRight className="h-4 w-4 shrink-0" />
+          <ChevronRight className="h-4 w-4 shrink-0 rtl:rotate-180" />
         )}
         <span className="font-semibold text-sm">{label}</span>
         <Badge variant="secondary" className="text-xs">
@@ -34,7 +34,7 @@ export function EntityResultSection({ label, results }: EntityResultSectionProps
         </Badge>
       </Button>
       {open && (
-        <div className="flex flex-col gap-1 pl-6">
+        <div className="flex flex-col gap-1 ps-6">
           {results.map((r) => (
             <ResultCard key={r.id} result={r} />
           ))}

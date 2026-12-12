@@ -1,11 +1,13 @@
 import type { OrderSlotProps } from "@nextcrm/plugin-sdk";
 import { localTime, type Settings, type Secrets } from "../settings";
 import { orderPanelData } from "./data";
+import { isolate } from "./isolate";
 
 export async function OrderPanel({ orderId, ctx }: OrderSlotProps<Settings, Secrets>) {
   const d = await orderPanelData(ctx, orderId);
   if (!d) return null;
   const l = d.link;
+  const waitingSince = d.waiting ? localTime(ctx, d.waiting.waitingSince ?? new Date().toISOString()) : "";
   return (
     <div className="space-y-2 rounded-md border p-3 text-sm">
       <div className="font-medium">Odoo</div>
@@ -34,7 +36,7 @@ export async function OrderPanel({ orderId, ctx }: OrderSlotProps<Settings, Secr
             <div>
               <div className="font-medium">{ctx.t("order.invoices")}</div>
               <ul className="text-xs">{l.invoices.map((i) => (
-                <li key={i.number}>{ctx.t("order.invoice", { number: i.number, due: i.due ?? "-", amount: i.amount, residual: i.residual, state: i.paymentState })}</li>
+                <li key={i.number}>{isolate(ctx.t("order.invoice", { number: i.number, due: i.due ?? "-", amount: i.amount, residual: i.residual, state: i.paymentState }), i.number, i.due ?? "", String(i.amount), String(i.residual))}</li>
               ))}</ul>
             </div>
           )}
@@ -42,7 +44,7 @@ export async function OrderPanel({ orderId, ctx }: OrderSlotProps<Settings, Secr
       )}
       {d.waiting && (
         <div>
-          <div>{ctx.t("order.waiting", { date: localTime(ctx, d.waiting.waitingSince ?? new Date().toISOString()) })}</div>
+          <div>{isolate(ctx.t("order.waiting", { date: waitingSince }), waitingSince)}</div>
           {d.waiting.lastError && <div className="text-xs text-muted-foreground">{ctx.t("order.lastError", { error: d.waiting.lastError })}</div>}
         </div>
       )}

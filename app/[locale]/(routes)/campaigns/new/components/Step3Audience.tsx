@@ -72,7 +72,7 @@ export function Step3Audience({
               onChange={() => toggle(l.id)}
             />
             <span className="text-sm">{l.name}</span>
-            <span className="text-xs text-muted-foreground ml-auto">
+            <span className="text-xs text-muted-foreground ms-auto">
               {l._count.targets} targets
             </span>
           </label>
@@ -90,10 +90,12 @@ export function Step3Audience({
       )}
       {error && <p className="text-sm text-destructive">{error}</p>}
       <div className="flex justify-between">
-        <Button variant="outline" onClick={onBack}>
-          ← Back
+        <Button variant="outline" onClick={onBack} className="gap-1">
+          <span className="rtl:rotate-180">←</span> Back
         </Button>
-        <Button onClick={handleNext}>Next →</Button>
+        <Button onClick={handleNext} className="gap-1">
+          Next <span className="rtl:rotate-180">→</span>
+        </Button>
       </div>
     </div>
   );
