@@ -675,6 +675,7 @@
     "title": "Invoices",
     "description": "Manage invoices, payments, and billing",
     "new": "New Invoice",
+    "fxRateUnavailable": "Could not get the {from} to {to} exchange rate. The invoice is still a draft. Try again in a few minutes. If it keeps failing, ask your administrator whether this currency is supported.",
     "search": "Search invoices...",
     "status": {
       "DRAFT": "Draft",

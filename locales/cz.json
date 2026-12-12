@@ -678,6 +678,7 @@
     "title": "Faktury",
     "description": "Správa faktur, plateb a fakturace",
     "new": "Nová faktura",
+    "fxRateUnavailable": "Nepodařilo se získat kurz {from} na {to}. Faktura zůstává konceptem. Zkuste to znovu za několik minut. Pokud potíže trvají, zeptejte se správce, zda je tato měna podporovaná.",
     "search": "Hledat faktury...",
     "status": {
       "DRAFT": "Koncept",
