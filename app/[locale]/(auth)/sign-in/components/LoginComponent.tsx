@@ -28,7 +28,6 @@ type Step = "email" | "otp";
 
 export function LoginComponent() {
   const t = useTranslations("AuthPages");
-  const tAdmin = useTranslations("AdminPage.inviteForm");
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
@@ -37,10 +36,11 @@ export function LoginComponent() {
   const loginWithGoogle = async () => {
     setIsLoading(true);
     try {
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: "/",
       });
+      if (error) toast.error(t("errors.google"));
     } catch (error) {
       toast.error(t("errors.google"));
     } finally {
@@ -127,7 +127,7 @@ export function LoginComponent() {
         {step === "email" && (
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label htmlFor="email">{tAdmin("email")}</Label>
+              <Label htmlFor="email">{t("email")}</Label>
               <Input
                 id="email"
                 type="email"
