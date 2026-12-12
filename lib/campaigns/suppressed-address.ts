@@ -6,20 +6,17 @@ const bareAddress = (email: Prisma.Sql) =>
   Prisma.sql`lower(regexp_replace(${email}, '^.*<|>.*$|[\\s\\u00a0]', '', 'g'))`;
 
 /**
- * True when this address may get no campaign email, whichever target row carries
- * it: a target with the address is flagged do_not_email (deleted targets count),
- * or someone unsubscribed from a campaign email sent to it. The send keeps the
- * address it was mailed to, so that record outlives a change of the target's email.
+ * True when someone unsubscribed from a campaign email sent to this address,
+ * whichever target row carries it now. The send keeps the address it was mailed
+ * to. A target's do_not_email does not count here: it belongs to the row, whose
+ * email can change, and sendStepSkipReason honours it for that row.
  */
 export async function isSuppressedAddress(email: string): Promise<boolean> {
-  const address = bareAddress(Prisma.sql`${email}::text`);
   const [{ suppressed }] = await prismadb.$queryRaw<{ suppressed: boolean }[]>(Prisma.sql`
     SELECT EXISTS (
-      SELECT 1 FROM "crm_Targets"
-      WHERE "do_not_email" AND ${bareAddress(Prisma.sql`"email"`)} = ${address}
-    ) OR EXISTS (
       SELECT 1 FROM "crm_campaign_sends"
-      WHERE "unsubscribed_at" IS NOT NULL AND ${bareAddress(Prisma.sql`"email"`)} = ${address}
+      WHERE "unsubscribed_at" IS NOT NULL
+        AND ${bareAddress(Prisma.sql`"email"`)} = ${bareAddress(Prisma.sql`${email}::text`)}
     ) AS suppressed`);
   return suppressed;
 }

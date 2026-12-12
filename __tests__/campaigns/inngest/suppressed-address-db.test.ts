@@ -21,6 +21,8 @@ jest.mock("@/lib/campaigns/render-email", () => ({
 
 import { randomUUID } from "crypto";
 import { NextRequest } from "next/server";
+import { getCampaign } from "@/actions/campaigns/get-campaign";
+import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { GET as unsubscribe } from "@/app/api/campaigns/unsubscribe/route";
 import { campaignProcessFollowUp } from "@/inngest/functions/campaigns/process-follow-up";
@@ -219,14 +221,6 @@ describe("an unsubscribed address on another target record gets no campaign emai
     expect((await mailed([target.id])).to).toEqual([]);
   });
 
-  it("holds for an address flagged on another target without a campaign send", async () => {
-    const email = address();
-    await prismadb.crm_Targets.create({ data: { last_name: "Doe", email, do_not_email: true, deletedAt: new Date() } });
-    const again = await createTarget(user, { last_name: "Doe", email });
-
-    expect((await mailed([again.id])).to).toEqual([]);
-  });
-
   it("holds when the address unsubscribes between two attempts to send", async () => {
     const email = address();
     const target = await insertTarget(email);
@@ -249,7 +243,55 @@ describe("an unsubscribed address on another target record gets no campaign emai
   });
 });
 
+describe("unsubscribing flags only the targets with that address", () => {
+  it.each([
+    ["_", "a_b"],
+    ["%", "%"],
+  ])("an address with %s", async (_char, name) => {
+    const suffix = `-${randomUUID().slice(0, 6)}@${domain}`;
+    const same = await insertTarget(`${name}${suffix}`.toUpperCase());
+    const neighbour = await insertTarget(`axb${suffix}`);
+
+    await unsubscribedTarget(`${name}${suffix}`);
+
+    const flagged = async (id: string) => (await prismadb.crm_Targets.findUniqueOrThrow({ where: { id } })).do_not_email;
+    expect([await flagged(same.id), await flagged(neighbour.id)]).toEqual([true, false]);
+  });
+});
+
+it("the campaign page data has no unsubscribe token", async () => {
+  const target = await insertTarget(address());
+  const { campaignId } = await mailed([target.id]);
+  await prismadb.crm_campaigns.update({ where: { id: campaignId }, data: { created_by: user.id } });
+  (getSession as jest.Mock).mockResolvedValue({ user });
+  const { unsubscribe_token } = await prismadb.crm_campaign_sends.findFirstOrThrow({ where: { campaign_id: campaignId } });
+
+  const campaign = await getCampaign(campaignId);
+
+  expect(campaign?.sends).toHaveLength(1);
+  expect(JSON.stringify(campaign)).not.toContain(unsubscribe_token);
+});
+
 describe("what stays as it was", () => {
+  it("an address that never unsubscribed is mailed, although a flagged target was given it", async () => {
+    const original = await unsubscribedTarget(address());
+    const moved = address("moved");
+    await updateTarget(user, original.id, { email: moved });
+    const other = await createTarget(user, { last_name: "Doe", email: moved });
+
+    expect((await mailed([original.id])).to).toEqual([]);
+    expect((await mailed([other.id])).to).toEqual([moved]);
+  });
+
+  it("a flag set by hand holds for its own target only", async () => {
+    const email = address();
+    const flagged = await prismadb.crm_Targets.create({ data: { last_name: "Doe", email, do_not_email: true } });
+    const other = await createTarget(user, { last_name: "Doe", email });
+
+    expect((await mailed([flagged.id])).to).toEqual([]);
+    expect((await mailed([other.id])).to).toEqual([email]);
+  });
+
   it("an address that only looks similar is still mailed", async () => {
     const id = randomUUID().slice(0, 6);
     await unsubscribedTarget(`a_b-${id}@${domain}`);

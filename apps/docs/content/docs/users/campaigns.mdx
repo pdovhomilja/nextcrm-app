@@ -129,6 +129,8 @@ Every campaign email contains an unsubscribe link. An address that unsubscribes 
 
 Some of these recipients are left out before the campaign goes out. The others are listed with the status **failed**, and no email is sent to them.
 
+An unsubscribe cannot be undone in NextCRM. Clearing a target's `do_not_email` by hand in the database does not re-enable an address that unsubscribed.
+
 ## Track a campaign
 
 The **All Campaigns** table shows each campaign's status (draft, scheduled, sending, sent, paused), scheduled time, recipient count, and template. Filter by name or status.
