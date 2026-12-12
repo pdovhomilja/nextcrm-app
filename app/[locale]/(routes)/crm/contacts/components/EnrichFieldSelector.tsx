@@ -121,7 +121,7 @@ export function EnrichFieldSelector({
           className="h-8 text-sm"
         />
         <Button variant="outline" size="sm" onClick={addCustom} disabled={!customName.trim()}>
-          <Plus className="h-3 w-3 mr-1" /> Add field
+          <Plus className="h-3 w-3 me-1" /> Add field
         </Button>
       </div>
 

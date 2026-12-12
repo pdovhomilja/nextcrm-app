@@ -74,7 +74,7 @@ export function PluginSettingsForm({ pluginId, mode, fields, secretFields, value
       {mode === "install" && (
         <div className="space-y-2 border rounded-md p-3">
           <p className="text-sm font-medium">{t("permissions")}</p>
-          <ul className="text-sm list-disc pl-5">{permissions.map((p) => <li key={p}><code>{p}</code></li>)}</ul>
+          <ul className="text-sm list-disc ps-5">{permissions.map((p) => <li key={p}><code>{p}</code></li>)}</ul>
           <label className="flex items-center gap-2 text-sm">
             <Checkbox id="grant-permissions" checked={granted} onCheckedChange={(v) => setGranted(v === true)} />
             {t("confirmPermissions")}

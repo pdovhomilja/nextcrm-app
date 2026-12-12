@@ -45,7 +45,7 @@ export function AccountSwitcher({
         aria-label="Select account"
       >
         <SelectValue placeholder="Select an account">
-          <span className={cn("ml-2", isCollapsed && "hidden")}>
+          <span className={cn("ms-2", isCollapsed && "hidden")}>
             {accounts.find((account) => account.id === selectedAccount)?.label}
           </span>
         </SelectValue>

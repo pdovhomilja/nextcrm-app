@@ -60,7 +60,7 @@ export function SendEmailDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          <Send className="mr-2 h-4 w-4" />
+          <Send className="me-2 h-4 w-4" />
           Send by Email
         </Button>
       </DialogTrigger>

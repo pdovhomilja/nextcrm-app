@@ -48,7 +48,7 @@ export function RulesTable({ list, canWrite, products, categories, lists }: { li
                 <TableCell>{r.minQuantity}</TableCell>
                 <TableCell>{r.dateStart ?? "…"} – {r.dateEnd ?? "…"}</TableCell>
                 <TableCell>{s.price}</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   {canWrite && (<>
                     <Button size="sm" variant="ghost" onClick={() => setEditing(r)}>{t("edit")}</Button>
                     <Button size="sm" variant="ghost" disabled={pending} onClick={() => setDeleting(r.id)}>{t("delete")}</Button>

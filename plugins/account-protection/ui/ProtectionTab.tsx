@@ -41,9 +41,9 @@ export async function ProtectionTab({ accountId, ctx }: AccountSlotProps<Setting
             <tbody>
               {history.map((h) => (
                 <tr key={h.at} className="border-t">
-                  <td className="py-1 pr-4 whitespace-nowrap">{formatDay(h.at, ctx.locale)}</td>
-                  <td className="py-1 pr-4">{who(h.from)} → {who(h.to)}</td>
-                  <td className="py-1 pr-4">{h.byUserId ? who(h.byUserId) : ctx.t("tab.system")}</td>
+                  <td className="py-1 pe-4 whitespace-nowrap">{formatDay(h.at, ctx.locale)}</td>
+                  <td className="py-1 pe-4">{who(h.from)} → {who(h.to)}</td>
+                  <td className="py-1 pe-4">{h.byUserId ? who(h.byUserId) : ctx.t("tab.system")}</td>
                   <td className="py-1 text-muted-foreground">{ctx.t(`tab.reason.${h.reason}`)}</td>
                 </tr>
               ))}

@@ -74,7 +74,7 @@ export const columns: ColumnDef<Product>[] = [
       if (!type) return null;
       return (
         <Badge variant="outline" className={typeColorMap[type.value] ?? ""}>
-          {type.icon && <type.icon className="mr-1 h-3 w-3" />}
+          {type.icon && <type.icon className="me-1 h-3 w-3" />}
           {type.label}
         </Badge>
       );
@@ -95,7 +95,7 @@ export const columns: ColumnDef<Product>[] = [
       if (!status) return null;
       return (
         <Badge variant="outline" className={statusColorMap[status.value] ?? ""}>
-          {status.icon && <status.icon className="mr-1 h-3 w-3" />}
+          {status.icon && <status.icon className="me-1 h-3 w-3" />}
           {status.label}
         </Badge>
       );
@@ -110,7 +110,7 @@ export const columns: ColumnDef<Product>[] = [
       <DataTableColumnHeader column={column} title="Price" />
     ),
     cell: ({ row }) => (
-      <div className="text-right font-mono">
+      <div className="text-end font-mono">
         {formatPrice(row.original.unit_price, row.original.currency)}
       </div>
     ),

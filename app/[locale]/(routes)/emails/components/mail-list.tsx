@@ -33,7 +33,7 @@ export function MailList({ items, page, totalPages }: MailListProps) {
           <button
             key={item.id}
             className={cn(
-              "flex flex-col items-start gap-2 rounded-lg border p-3 text-left text-sm transition-all hover:bg-accent",
+              "flex flex-col items-start gap-2 rounded-lg border p-3 text-start text-sm transition-all hover:bg-accent",
               mail.selected === item.id && "bg-muted"
             )}
             onClick={() =>
@@ -55,7 +55,7 @@ export function MailList({ items, page, totalPages }: MailListProps) {
                 </div>
                 <div
                   className={cn(
-                    "ml-auto text-xs",
+                    "ms-auto text-xs",
                     mail.selected === item.id
                       ? "text-foreground"
                       : "text-muted-foreground"

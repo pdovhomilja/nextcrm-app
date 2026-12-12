@@ -39,7 +39,7 @@ export default function StepsTimeline({ steps }: { steps: Step[] }) {
                 {step.send_to === "non_openers" ? "Non-openers only" : "All recipients"}
               </div>
             </div>
-            <div className="text-right text-xs text-muted-foreground flex-shrink-0">
+            <div className="text-end text-xs text-muted-foreground flex-shrink-0">
               {step.sent_at ? (
                 <div className="text-green-600">
                   Sent {new Date(step.sent_at).toLocaleDateString()}

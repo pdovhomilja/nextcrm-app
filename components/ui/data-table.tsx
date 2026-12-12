@@ -83,7 +83,7 @@ export function DataTable<TData, TValue>({
         {/* Visibility */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
+            <Button variant="outline" className="ms-auto">
               Columns
             </Button>
           </DropdownMenuTrigger>

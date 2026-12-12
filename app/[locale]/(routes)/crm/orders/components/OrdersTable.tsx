@@ -16,7 +16,7 @@ export function OrdersTable({ rows, hideAccount = false }: { rows: Row[]; hideAc
           <TableHead>{t("number")}</TableHead>
           {!hideAccount && <TableHead>{t("account")}</TableHead>}
           <TableHead>{t("owner")}</TableHead><TableHead>{t("status")}</TableHead>
-          <TableHead className="text-right">{t("total")}</TableHead><TableHead>{t("date")}</TableHead><TableHead>{t("source")}</TableHead>
+          <TableHead className="text-end">{t("total")}</TableHead><TableHead>{t("date")}</TableHead><TableHead>{t("source")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -26,7 +26,7 @@ export function OrdersTable({ rows, hideAccount = false }: { rows: Row[]; hideAc
             {!hideAccount && <TableCell>{r.accountName}</TableCell>}
             <TableCell>{r.ownerName ?? "—"}</TableCell>
             <TableCell><StatusBadge status={r.status} /></TableCell>
-            <TableCell className="text-right">{r.grandTotal} {r.currency}</TableCell>
+            <TableCell className="text-end">{r.grandTotal} {r.currency}</TableCell>
             <TableCell>{r.orderDate ?? r.createdAt.slice(0, 10)}</TableCell>
             <TableCell>{t(`source${r.source}` as never)}</TableCell>
           </TableRow>

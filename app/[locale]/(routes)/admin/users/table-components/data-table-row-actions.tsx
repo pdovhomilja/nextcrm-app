@@ -160,26 +160,26 @@ export function DataTableRowActions<TData>({
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => onCopy(data?.id)}>
-            <Copy className="mr-2 w-4 h-4" />
+            <Copy className="me-2 w-4 h-4" />
             Copy ID
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => onActivate()}>
-            <UserCheck className="mr-2 w-4 h-4" />
+            <UserCheck className="me-2 w-4 h-4" />
             Activate
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onDeactivate()}>
-            <UserX className="mr-2 w-4 h-4" />
+            <UserX className="me-2 w-4 h-4" />
             Deactivate
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onRevokeTokens()}>
-            <KeyRound className="mr-2 w-4 h-4" />
+            <KeyRound className="me-2 w-4 h-4" />
             Revoke API tokens
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
-              <Shield className="mr-2 w-4 h-4" />
+              <Shield className="me-2 w-4 h-4" />
               Set Role
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
@@ -199,13 +199,13 @@ export function DataTableRowActions<TData>({
           </DropdownMenuSub>
           {data.role === "partner" && (
             <DropdownMenuItem onClick={() => setPartnerAccountOpen(true)}>
-              <Building2 className="mr-2 w-4 h-4" />
+              <Building2 className="me-2 w-4 h-4" />
               Partner account
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            <Trash className="mr-2 w-4 h-4" />
+            <Trash className="me-2 w-4 h-4" />
             Delete
           </DropdownMenuItem>
         </DropdownMenuContent>

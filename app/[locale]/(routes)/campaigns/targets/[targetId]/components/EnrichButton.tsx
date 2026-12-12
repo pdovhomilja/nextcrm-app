@@ -37,7 +37,7 @@ export function EnrichButton({ targetId }: EnrichButtonProps) {
       disabled={loading}
       title="Enrich with AI"
     >
-      <Sparkles className="h-4 w-4 mr-1 text-orange-500" />
+      <Sparkles className="h-4 w-4 me-1 text-orange-500" />
       {loading ? "Starting…" : "Enrich with AI"}
     </Button>
   );

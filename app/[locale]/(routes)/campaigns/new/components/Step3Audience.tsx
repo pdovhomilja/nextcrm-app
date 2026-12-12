@@ -72,7 +72,7 @@ export function Step3Audience({
               onChange={() => toggle(l.id)}
             />
             <span className="text-sm">{l.name}</span>
-            <span className="text-xs text-muted-foreground ml-auto">
+            <span className="text-xs text-muted-foreground ms-auto">
               {l._count.targets} targets
             </span>
           </label>

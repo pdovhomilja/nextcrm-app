@@ -90,15 +90,15 @@ export function CommandComponent() {
           <CommandEmpty>{t("noResults")}</CommandEmpty>
           {/*           <CommandGroup heading="Suggestions">
             <CommandItem>
-              <Calendar className="mr-2 h-4 w-4" />
+              <Calendar className="me-2 h-4 w-4" />
               <span>Calendar</span>
             </CommandItem>
             <CommandItem>
-              <Smile className="mr-2 h-4 w-4" />
+              <Smile className="me-2 h-4 w-4" />
               <span>Search Emoji</span>
             </CommandItem>
             <CommandItem>
-              <Calculator className="mr-2 h-4 w-4" />
+              <Calculator className="me-2 h-4 w-4" />
               <span>Calculator</span>
             </CommandItem>
           </CommandGroup> */}
@@ -112,7 +112,7 @@ export function CommandComponent() {
                     setOpen(false);
                   }}
                 >
-                  <FileText className="mr-2 h-4 w-4" />
+                  <FileText className="me-2 h-4 w-4" />
                   <div className="flex flex-col">
                     <span>{doc.name}</span>
                     {doc.summary && (
@@ -128,17 +128,17 @@ export function CommandComponent() {
           <CommandSeparator />
           <CommandGroup heading={t("settings")}>
             <CommandItem onClick={() => redirect("/")}>
-              <User className="mr-2 h-4 w-4" />
+              <User className="me-2 h-4 w-4" />
               <span>{t("dashboard")}</span>
               <CommandShortcut>Shift + ⌘ + D</CommandShortcut>
             </CommandItem>
             <CommandItem onClick={() => redirect("/profile")}>
-              <Settings className="mr-2 h-4 w-4" />
+              <Settings className="me-2 h-4 w-4" />
               <span>{t("profileSettings")}</span>
               <CommandShortcut>Shift + ⌘ + P</CommandShortcut>
             </CommandItem>
             <CommandItem onClick={async () => { await signOut(); window.location.href = new URL("/sign-in", window.location.origin).href; }}>
-              <LogOut className="mr-2 h-4 w-4" />
+              <LogOut className="me-2 h-4 w-4" />
               <span>{t("logout")}</span>
             </CommandItem>
           </CommandGroup>

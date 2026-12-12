@@ -39,9 +39,9 @@ const ExportTargetsButton = ({
       <DropdownMenuTrigger asChild>
         <Button size="sm" variant="outline" disabled={disabled || isExporting}>
           {isExporting ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <Loader2 className="me-2 h-4 w-4 animate-spin" />
           ) : (
-            <Download className="mr-2 h-4 w-4" />
+            <Download className="me-2 h-4 w-4" />
           )}
           Export
         </Button>

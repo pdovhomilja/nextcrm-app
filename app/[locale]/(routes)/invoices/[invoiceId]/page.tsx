@@ -253,19 +253,19 @@ export default async function InvoiceDetailPage({ params }: Props) {
               <TableRow>
                 <TableHead className="w-8">#</TableHead>
                 <TableHead>{t("form.description")}</TableHead>
-                <TableHead className="text-right">
+                <TableHead className="text-end">
                   {t("form.quantity")}
                 </TableHead>
-                <TableHead className="text-right">
+                <TableHead className="text-end">
                   {t("form.unitPrice")}
                 </TableHead>
-                <TableHead className="text-right">
+                <TableHead className="text-end">
                   {t("form.discount")}
                 </TableHead>
-                <TableHead className="text-right">
+                <TableHead className="text-end">
                   {t("form.taxRate")}
                 </TableHead>
-                <TableHead className="text-right">
+                <TableHead className="text-end">
                   {t("form.total")}
                 </TableHead>
               </TableRow>
@@ -280,33 +280,33 @@ export default async function InvoiceDetailPage({ params }: Props) {
                     <div>
                       <span className="font-medium">{li.description}</span>
                       {li.product && (
-                        <span className="text-xs text-muted-foreground ml-2">
+                        <span className="text-xs text-muted-foreground ms-2">
                           ({li.product.name})
                         </span>
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="text-right font-mono">
+                  <TableCell className="text-end font-mono">
                     {li.quantity.toString()}
                   </TableCell>
-                  <TableCell className="text-right font-mono">
+                  <TableCell className="text-end font-mono">
                     {formatCurrency(
                       li.unitPrice.toString(),
                       invoice.currency,
                       locale
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     {parseFloat(li.discountPercent.toString()) > 0
                       ? `${li.discountPercent}%`
                       : "-"}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     {li.taxRate
                       ? `${li.taxRate.name} (${li.taxRate.rate}%)`
                       : "-"}
                   </TableCell>
-                  <TableCell className="text-right font-mono font-medium">
+                  <TableCell className="text-end font-mono font-medium">
                     {formatCurrency(
                       li.lineTotal.toString(),
                       invoice.currency,

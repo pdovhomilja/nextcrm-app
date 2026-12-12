@@ -59,7 +59,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
             <p>{ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) })}</p>
             <table className="mt-1 text-xs">
               <tbody>{c.lists.map((l) => (
-                <tr key={l.id}><td className="pr-3">{l.chosen ? "✓" : ""}</td><td className="pr-3">{l.id}</td><td className="pr-3">{l.name}</td><td className="pr-3">{l.currency}</td><td>{l.rules}</td></tr>
+                <tr key={l.id}><td className="pe-3">{l.chosen ? "✓" : ""}</td><td className="pe-3">{l.id}</td><td className="pe-3">{l.name}</td><td className="pe-3">{l.currency}</td><td>{l.rules}</td></tr>
               ))}</tbody>
             </table>
           </div>

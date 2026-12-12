@@ -34,7 +34,7 @@ export function EntityResultSection({ label, results }: EntityResultSectionProps
         </Badge>
       </Button>
       {open && (
-        <div className="flex flex-col gap-1 pl-6">
+        <div className="flex flex-col gap-1 ps-6">
           {results.map((r) => (
             <ResultCard key={r.id} result={r} />
           ))}

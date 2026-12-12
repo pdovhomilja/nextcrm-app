@@ -66,7 +66,7 @@ export default function RecipientsTable({ sends }: { sends: Send[] }) {
               {["Name", "Email", "Status", "Opened", "Clicked", "Bounced"].map((h) => (
                 <th
                   key={h}
-                  className="px-3 py-2 text-left font-medium text-muted-foreground"
+                  className="px-3 py-2 text-start font-medium text-muted-foreground"
                 >
                   {h}
                 </th>

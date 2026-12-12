@@ -37,7 +37,7 @@ export function PriceCheckPanel({ priceListId, products }: { priceListId: string
         <div className="text-sm">
           <p className="text-lg font-semibold">{result.price} {result.currency}</p>
           <p className="text-muted-foreground">{t("listPrice")}: {result.listPrice} {result.currency} · {result.ruleId ? t("ruleApplied") : t("noRule")}</p>
-          <ol className="mt-2 list-decimal pl-5">{result.steps.map((s, i) => <li key={i}>{t(`step.${s.label}` as never)}: {s.value}</li>)}</ol>
+          <ol className="mt-2 list-decimal ps-5">{result.steps.map((s, i) => <li key={i}>{t(`step.${s.label}` as never)}: {s.value}</li>)}</ol>
         </div>
       )}
     </section>

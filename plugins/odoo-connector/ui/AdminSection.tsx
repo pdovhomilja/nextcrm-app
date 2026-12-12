@@ -35,7 +35,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
             <p>{ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) })}</p>
             <table className="mt-1 text-xs">
               <tbody>{c.lists.map((l) => (
-                <tr key={l.id}><td className="pr-3">{l.chosen ? "✓" : ""}</td><td className="pr-3">{l.id}</td><td className="pr-3">{l.name}</td><td className="pr-3">{l.currency}</td><td>{l.rules}</td></tr>
+                <tr key={l.id}><td className="pe-3">{l.chosen ? "✓" : ""}</td><td className="pe-3">{l.id}</td><td className="pe-3">{l.name}</td><td className="pe-3">{l.currency}</td><td>{l.rules}</td></tr>
               ))}</tbody>
             </table>
           </div>
@@ -58,7 +58,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
                 {c.compare.mismatches.length === 0 ? <p>{ctx.t("admin.compareClean")}</p> : (
                   <table className="mt-1 text-xs">
                     <tbody>{c.compare.mismatches.map((m, i) => (
-                      <tr key={i}><td className="pr-3">{m.list}</td><td className="pr-3">{m.product}</td><td className="pr-3">{m.quantity}</td><td className="pr-3">{m.crm}</td><td className="pr-3">{m.odoo}</td><td className="pr-3">{m.diff}</td><td>{ctx.t(`admin.reason.${m.reason}`)}</td></tr>
+                      <tr key={i}><td className="pe-3">{m.list}</td><td className="pe-3">{m.product}</td><td className="pe-3">{m.quantity}</td><td className="pe-3">{m.crm}</td><td className="pe-3">{m.odoo}</td><td className="pe-3">{m.diff}</td><td>{ctx.t(`admin.reason.${m.reason}`)}</td></tr>
                     ))}</tbody>
                   </table>
                 )}
