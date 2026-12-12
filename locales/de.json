@@ -247,6 +247,7 @@
     "name": "Name der Möglichkeit",
     "closeDate": "Erwartetes Abschlussdatum",
     "closeDatePlaceholder": "Erwartetes Abschlussdatum auswählen",
+    "deliveryDeadlinePlaceholder": "Liefertermin auswählen",
     "salesType": "Verkaufstyp",
     "salesTypePlaceholder": "Typ auswählen",
     "saleStage": "Verkaufsphase",
