@@ -46,6 +46,7 @@ jest.mock("@/emails/NewTaskFromCRMToWatchers", () => ({ __esModule: true, defaul
 
 import { requireAuthenticated, AuthorizationError } from "@/lib/authz";
 import { getSession } from "@/lib/auth-server";
+import resendHelper from "@/lib/resend";
 import { prismadb } from "@/lib/prisma";
 import { updateAccount } from "@/actions/crm/accounts/update-account";
 import { deleteAccount } from "@/actions/crm/accounts/delete-account";
@@ -138,5 +139,16 @@ describe("createTask", () => {
     const arg = taskCreate.mock.calls[0][0].data;
     expect(arg.createdBy).toBe("owner"); // authenticated caller, NOT "assignee-id"
     expect(arg.user).toBe("assignee-id"); // input user is the assignee
+  });
+
+  it("answers with a fixed message when the mail client cannot be created", async () => {
+    assertAccount.mockResolvedValue(undefined);
+    (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw mail error"));
+    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    const res = await createTask({ ...input, account: "acc-1" } as any);
+    expect(res).toEqual({ error: "Resend API key is not configured" });
+    expect(taskCreate).not.toHaveBeenCalled();
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
   });
 });
