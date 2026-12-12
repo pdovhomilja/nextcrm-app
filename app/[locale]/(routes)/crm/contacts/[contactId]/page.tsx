@@ -24,13 +24,7 @@ const ContactViewPage = async (props: any) => {
   const params = await props.params;
   const { contactId } = params;
   const contact: any = await getContact(contactId);
-  const opportunities: any = await getOpportunitiesFullByContactId(contactId);
-  const documents = await getDocumentsByContactId(contactId);
-  const accounts = await getAccountsByContactId(contactId);
-  const crmData = await getAllCrmData();
-
-  //  console.log(accounts, "accounts");
-
+  // Before the other reads, which would query with an id that may not exist or be malformed.
   if (!contact) {
     // An archived contact, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedContact(contactId);
@@ -58,6 +52,12 @@ const ContactViewPage = async (props: any) => {
       </Container>
     );
   }
+  const opportunities: any = await getOpportunitiesFullByContactId(contactId);
+  const documents = await getDocumentsByContactId(contactId);
+  const accounts = await getAccountsByContactId(contactId);
+  const crmData = await getAllCrmData();
+
+  //  console.log(accounts, "accounts");
 
   return (
     <Container

@@ -66,6 +66,34 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const actor = { type: "user" as const, userId: actorUser.id, role: actorUser.role };
   const [pluginTabs, pluginPanels] = await Promise.all([getAccountTabs(actorUser.role), getAccountPanels(actorUser.role)]);
   const account: crm_Accounts | null = await getAccount(accountId);
+  // Before the other reads, which would query with an id that may not exist or be malformed.
+  if (!account) {
+    // An archived account, for a user its restore allows; everyone else gets "not found".
+    const archived = await getArchivedAccount(accountId);
+    if (!archived) return <div>Account not found</div>;
+    const ta = await getTranslations("CrmAccountForm");
+    const tc = await getTranslations("Common");
+    const a = archived.record;
+    return (
+      <Container title={`Account: ${a.name}`} description={"Everything you need to know about sales potential"}>
+        <ArchivedRecordView
+          archived={archived}
+          recordId={a.id}
+          name={a.name}
+          restore={restoreAccount}
+          fields={[
+            { label: ta("email"), value: a.email },
+            { label: ta("officePhone"), value: a.office_phone },
+            { label: ta("website"), value: a.website },
+            { label: ta("vatNumber"), value: a.vat },
+            { label: ta("billingCity"), value: a.billing_city },
+            { label: ta("billingCountry"), value: a.billing_country },
+            { label: tc("assignedTo"), value: a.assigned_to_user?.name },
+          ]}
+        />
+      </Container>
+    );
+  }
   const opportunities: crm_Opportunities[] = serializeDecimalsList(
     await getOpportunitiesFullByAccountId(accountId)
   );
@@ -111,34 +139,6 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const activeProducts = allProducts
     .filter((p) => p.status === "ACTIVE")
     .map((p) => ({ id: p.id, name: p.name, currency: p.currency }));
-
-  if (!account) {
-    // An archived account, for a user its restore allows; everyone else gets "not found".
-    const archived = await getArchivedAccount(accountId);
-    if (!archived) return <div>Account not found</div>;
-    const ta = await getTranslations("CrmAccountForm");
-    const tc = await getTranslations("Common");
-    const a = archived.record;
-    return (
-      <Container title={`Account: ${a.name}`} description={"Everything you need to know about sales potential"}>
-        <ArchivedRecordView
-          archived={archived}
-          recordId={a.id}
-          name={a.name}
-          restore={restoreAccount}
-          fields={[
-            { label: ta("email"), value: a.email },
-            { label: ta("officePhone"), value: a.office_phone },
-            { label: ta("website"), value: a.website },
-            { label: ta("vatNumber"), value: a.vat },
-            { label: ta("billingCity"), value: a.billing_city },
-            { label: ta("billingCountry"), value: a.billing_country },
-            { label: tc("assignedTo"), value: a.assigned_to_user?.name },
-          ]}
-        />
-      </Container>
-    );
-  }
 
   return (
     <Container

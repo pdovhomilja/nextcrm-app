@@ -1,4 +1,5 @@
 import { prismadb } from "@/lib/prisma";
+import { isUuidString } from "@/lib/authz/ids";
 import type { AuthzUser } from "@/lib/authz/session";
 
 // The archived-record page, for every soft-deletable record type. A record's detail
@@ -27,6 +28,8 @@ export async function findArchivedRecord<T extends { deletedAt: Date | null; del
   id: string,
   { canRestore, load }: ArchivedRecordSource<T>,
 ): Promise<ArchivedRecord<T> | null> {
+  // A malformed id is a missing record, not a query error.
+  if (!isUuidString(id)) return null;
   if (!(await canRestore(user, id))) return null;
   const record = await load(id);
   // A row restored between the check and the read is live again: the normal page shows it.
