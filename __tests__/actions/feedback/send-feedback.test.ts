@@ -10,6 +10,7 @@ jest.mock("@/lib/resend", () => ({
 
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
+import resendHelper from "@/lib/resend";
 import { sendFeedback } from "@/actions/feedback/send-feedback";
 
 const mockGetSession = getSession as jest.Mock;
@@ -48,7 +49,7 @@ describe("sendFeedback recipients", () => {
 
     const result = await sendFeedback({ feedback: "Hello" });
 
-    expect(result).toEqual({ error: "No active admin to receive feedback" });
+    expect(result).toEqual({ error: "noAdmin" });
     expect(mockSend).not.toHaveBeenCalled();
   });
 
@@ -57,8 +58,21 @@ describe("sendFeedback recipients", () => {
 
     const result = await sendFeedback({ feedback: "Hello" });
 
-    expect(result).toEqual({ error: "Unauthorized" });
+    expect(result).toEqual({ error: "unauthorized" });
     expect(mockFindMany).not.toHaveBeenCalled();
     expect(mockSend).not.toHaveBeenCalled();
+  });
+
+  it("answers with a code, never with the text of the mail service's error", async () => {
+    mockFindMany.mockResolvedValue([{ email: "admin1@example.com" }]);
+    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+
+    (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw key error"));
+    expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "notConfigured" });
+
+    mockSend.mockRejectedValueOnce(new Error("raw send error"));
+    expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "failed" });
+
+    log.mockRestore();
   });
 });

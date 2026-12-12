@@ -3,12 +3,13 @@ import { getSession } from "@/lib/auth-server";
 import resendHelper from "@/lib/resend";
 import { prismadb } from "@/lib/prisma";
 
+/** `error` is a key of `AppShell.feedback.errors` in locales/*.json. */
 export async function sendFeedback(data: { feedback: string }) {
   const session = await getSession();
-  if (!session) return { error: "Unauthorized" };
+  if (!session) return { error: "unauthorized" };
 
   const { feedback } = data;
-  if (!feedback) return { error: "Missing feedback" };
+  if (!feedback) return { error: "required" };
 
   const admins = await prismadb.users.findMany({
     where: { role: "admin", userStatus: "ACTIVE" },
@@ -16,13 +17,14 @@ export async function sendFeedback(data: { feedback: string }) {
   });
   const recipients = admins.map((a) => a.email).filter(Boolean);
   if (recipients.length === 0)
-    return { error: "No active admin to receive feedback" };
+    return { error: "noAdmin" };
 
   let resend;
   try {
     resend = await resendHelper();
-  } catch (error: any) {
-    return { error: error?.message || "Resend API key is not configured" };
+  } catch (error) {
+    console.log("[FEEDBACK_SEND]", error);
+    return { error: "notConfigured" };
   }
 
   try {
@@ -36,6 +38,6 @@ export async function sendFeedback(data: { feedback: string }) {
     return { success: true };
   } catch (error) {
     console.log("[FEEDBACK_SEND]", error);
-    return { error: "Failed to send feedback" };
+    return { error: "failed" };
   }
 }

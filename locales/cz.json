@@ -84,6 +84,7 @@
     "success": "Úspěch",
     "error": "Chyba",
     "cancel": "Zrušit",
+    "close": "Zavřít",
     "create": "Vytvořit",
     "update": "Aktualizovat",
     "activate": "Aktivovat",
@@ -947,5 +948,101 @@
     "restore": "Obnovit",
     "restoring": "Obnovuji...",
     "restored": "Záznam obnoven"
+  },
+  "AuthPages": {
+    "githubStars": "Hvězdičky na GitHubu",
+    "welcome": "Vítejte v {appName}",
+    "login": "Přihlášení",
+    "chooseMethod": "Vyberte způsob přihlášení",
+    "continueWithGoogle": "Pokračovat přes Google",
+    "orContinueWithEmail": "Nebo pokračujte e-mailem",
+    "sendCode": "Poslat ověřovací kód",
+    "codeSentTo": "Zadejte 6místný kód zaslaný na <email></email>",
+    "verifyAndSignIn": "Ověřit a přihlásit se",
+    "useDifferentEmail": "Použít jiný e-mail",
+    "codeSent": "Ověřovací kód byl odeslán na váš e-mail.",
+    "loginSuccessful": "Přihlášení proběhlo úspěšně.",
+    "pendingTitle": "{appName} – váš účet musí povolit administrátor",
+    "pendingText": "Dobrý den, vítejte v {appName}. Požádejte někoho ze své organizace o schválení účtu. Pokud jste první uživatel, obraťte se na technickou podporu, aby účet povolila.",
+    "inactiveTitle": "Váš účet byl deaktivován administrátorem",
+    "inactiveText": "Dobrý den, váš účet v {appName} byl deaktivován. Požádejte někoho ze své organizace, aby ho znovu aktivoval.",
+    "adminList": "Seznam administrátorů",
+    "loginOtherAccount": "Přihlásit se jiným účtem",
+    "or": "nebo",
+    "tryAgain": "Zkusit znovu",
+    "errors": {
+      "google": "Přihlášení přes Google se nezdařilo.",
+      "emailRequired": "Zadejte prosím svou e-mailovou adresu.",
+      "codeRequired": "Zadejte prosím 6místný kód.",
+      "sendFailed": "Ověřovací kód se nepodařilo odeslat.",
+      "codeRejected": "Neplatný nebo prošlý kód.",
+      "verifyFailed": "Ověření se nezdařilo.",
+      "invalidEmail": "Neplatný e-mail",
+      "invalidCode": "Neplatný kód",
+      "codeExpired": "Platnost kódu vypršela",
+      "tooManyAttempts": "Příliš mnoho pokusů",
+      "tooManyRequests": "Příliš mnoho požadavků. Zkuste to prosím později.",
+      "banned": "Váš přístup do této aplikace byl zablokován. Pokud se domníváte, že jde o chybu, obraťte se na podporu."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigace",
+    "sidebar": "Postranní panel",
+    "sidebarDescription": "Zobrazí postranní panel v mobilu.",
+    "toggleSidebar": "Zobrazit nebo skrýt postranní panel",
+    "notifications": "Oznámení",
+    "suggestions": "Návrhy",
+    "search": {
+      "placeholder": "Hledat ...",
+      "submit": "Hledat"
+    },
+    "feedback": {
+      "trigger": "Zpětná vazba",
+      "label": "Pošlete nám zpětnou vazbu",
+      "placeholder": "Vaše zpětná vazba",
+      "description": "Vážíme si každé zpětné vazby. Děkujeme, že nám pomáháte aplikaci zlepšovat",
+      "submit": "Odeslat",
+      "sending": "Odesílám ...",
+      "thanks": "Děkujeme za zpětnou vazbu.",
+      "errors": {
+        "required": "Zpětná vazba musí mít alespoň 1 znak.",
+        "unauthorized": "Nejste přihlášeni",
+        "noAdmin": "Zpětnou vazbu nemá kdo přijmout, chybí aktivní administrátor",
+        "notConfigured": "Není nastaven API klíč služby Resend. Přidejte ho v administraci nebo nastavte proměnnou prostředí RESEND_API_KEY.",
+        "failed": "Zpětnou vazbu se nepodařilo odeslat",
+        "unexpected": "Něco se pokazilo. Zkuste to prosím později."
+      }
+    },
+    "theme": {
+      "toggle": "Přepnout motiv",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Podle systému"
+    },
+    "support": {
+      "help": "Potřebujete pomoc? Přidejte se k nám na",
+      "bug": "Našli jste chybu? Nahlaste ji na"
+    },
+    "footer": {
+      "poweredBy": "běží na Next.js",
+      "hostedBy": "hosting:"
+    },
+    "userMenu": {
+      "user": "Uživatel",
+      "todoDashboard": "Přehled úkolů",
+      "salesDashboard": "Přehled prodeje",
+      "profileSettings": "Nastavení profilu",
+      "logout": "Odhlásit se"
+    },
+    "adminMenu": {
+      "title": "Administrace",
+      "llmKeys": "Klíče LLM",
+      "services": "Služby",
+      "crmSettings": "Nastavení CRM",
+      "funnelSettings": "Nastavení trychtýře",
+      "calendarSettings": "Nastavení kalendáře",
+      "auditLog": "Auditní log",
+      "currencies": "Měny"
+    }
   }
 }

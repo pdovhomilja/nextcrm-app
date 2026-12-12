@@ -38,9 +38,7 @@ import LoadingModal from "./modals/loading-modal";
 import { setLanguage } from "@/actions/user/set-language";
 
 const FormSchema = z.object({
-  language: z.string({
-    message: "Please select a language.",
-  }),
+  language: z.string(),
 });
 
 type Props = {
@@ -74,7 +72,7 @@ export function SetLanguage({ userId }: Props) {
     try {
       const result = await setLanguage({ userId, language: data.language });
       if (result.error) {
-        toast.error(result.error);
+        toast.error(t("error"));
         setIsLoading(false);
         return;
       }
@@ -121,16 +119,16 @@ export function SetLanguage({ userId }: Props) {
                         ? languages.find(
                             (language) => language.value === field.value
                           )?.label
-                        : "Select language"}
+                        : t("selectPlaceholder")}
                       <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className="w-[200px] p-0">
                   <Command>
-                    <CommandInput placeholder="Search language ..." />
+                    <CommandInput placeholder={t("searchPlaceholder")} />
                     <CommandList>
-                      <CommandEmpty>No language found.</CommandEmpty>
+                      <CommandEmpty>{t("noResult")}</CommandEmpty>
                       <CommandGroup>
                         {languages.map((language) => (
                           <CommandItem

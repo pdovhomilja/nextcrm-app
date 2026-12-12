@@ -81,6 +81,7 @@
     "success": "Success",
     "error": "Error",
     "cancel": "Cancel",
+    "close": "Close",
     "create": "Create",
     "update": "Update",
     "activate": "Activate",
@@ -104,7 +105,7 @@
     "norwegian": "Norwegian",
     "arabic": "Arabic",
     "selectPlaceholder": "Select language...",
-    "searchPlaceholder": "Search language...",
+    "searchPlaceholder": "Search language ...",
     "noResult": "No language found.",
     "loadingModal": "Changing language...",
     "success": "Language changed",
@@ -944,5 +945,101 @@
     "restore": "Restore",
     "restoring": "Restoring...",
     "restored": "Record restored"
+  },
+  "AuthPages": {
+    "githubStars": "Github stars",
+    "welcome": "Welcome to {appName}",
+    "login": "Login",
+    "chooseMethod": "Choose your sign-in method",
+    "continueWithGoogle": "Continue with Google",
+    "orContinueWithEmail": "Or continue with email",
+    "sendCode": "Send verification code",
+    "codeSentTo": "Enter the 6-digit code sent to <email></email>",
+    "verifyAndSignIn": "Verify and sign in",
+    "useDifferentEmail": "Use a different email",
+    "codeSent": "Verification code sent to your email.",
+    "loginSuccessful": "Login successful.",
+    "pendingTitle": "{appName} - your account must be allowed by Admin",
+    "pendingText": "Hi, welcome to {appName}. Ask someone in your organization to approve your account. If you are fist user call to tech support to enable account.",
+    "inactiveTitle": "Your account has been deactivated by Admin",
+    "inactiveText": "Hi, your {appName} account has been disabled. Ask someone in your organization to activate your account again.",
+    "adminList": "Admin List",
+    "loginOtherAccount": "Log-in with another account",
+    "or": "or",
+    "tryAgain": "Try again",
+    "errors": {
+      "google": "Something went wrong with Google sign-in.",
+      "emailRequired": "Please enter your email address.",
+      "codeRequired": "Please enter the 6-digit code.",
+      "sendFailed": "Failed to send verification code.",
+      "codeRejected": "Invalid or expired code.",
+      "verifyFailed": "Verification failed.",
+      "invalidEmail": "Invalid email",
+      "invalidCode": "Invalid OTP",
+      "codeExpired": "OTP expired",
+      "tooManyAttempts": "Too many attempts",
+      "tooManyRequests": "Too many requests. Please try again later.",
+      "banned": "You have been banned from this application. Please contact support if you believe this is an error."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigation",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle Sidebar",
+    "notifications": "Notifications",
+    "suggestions": "Suggestions",
+    "search": {
+      "placeholder": "Search something ...",
+      "submit": "Search"
+    },
+    "feedback": {
+      "trigger": "Feedback",
+      "label": "Send us a feedback",
+      "placeholder": "Your feedback",
+      "description": "We appreciate every feedback. Thank you for helping us make this app better",
+      "submit": "Submit",
+      "sending": "Sending ...",
+      "thanks": "Thank you for your feedback.",
+      "errors": {
+        "required": "Feedback must be at least 1 character.",
+        "unauthorized": "Unauthorized",
+        "noAdmin": "No active admin to receive feedback",
+        "notConfigured": "Resend API key is not configured. Please add it in Admin settings or set RESEND_API_KEY environment variable.",
+        "failed": "Failed to send feedback",
+        "unexpected": "Something went wrong. Please try again later."
+      }
+    },
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "support": {
+      "help": "Need help? Join us on",
+      "bug": "Find a bug? Create an issue on"
+    },
+    "footer": {
+      "poweredBy": "powered by Next.js",
+      "hostedBy": "hosted by:"
+    },
+    "userMenu": {
+      "user": "User",
+      "todoDashboard": "Todo Dashboard",
+      "salesDashboard": "Sales Dashboard",
+      "profileSettings": "Profile Settings",
+      "logout": "Logout"
+    },
+    "adminMenu": {
+      "title": "Admin",
+      "llmKeys": "LLM Keys",
+      "services": "Services",
+      "crmSettings": "CRM Settings",
+      "funnelSettings": "Funnel Settings",
+      "calendarSettings": "Calendar Settings",
+      "auditLog": "Audit Log",
+      "currencies": "Currencies"
+    }
   }
 }
