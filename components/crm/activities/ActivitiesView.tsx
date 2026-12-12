@@ -51,7 +51,7 @@ export function ActivitiesView({ entityType, entityId, initialData }: Props) {
         <CardHeader className="flex flex-row items-center justify-between py-3">
           <CardTitle className="text-base">Activities</CardTitle>
           <Button size="sm" variant="outline" onClick={() => setCreateOpen(true)}>
-            <Plus className="h-4 w-4 mr-1" />
+            <Plus className="h-4 w-4 me-1" />
             Log activity
           </Button>
         </CardHeader>

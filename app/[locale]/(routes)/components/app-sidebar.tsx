@@ -159,7 +159,7 @@ export function AppSidebar({
           {/* App Name - visible when expanded, hidden when collapsed */}
           <h1
             className={cn(
-              "origin-left font-medium text-xl transition-all overflow-hidden whitespace-nowrap",
+              "origin-left rtl:origin-right font-medium text-xl transition-all overflow-hidden whitespace-nowrap",
               !isExpanded ? "w-0 opacity-0" : "w-auto opacity-100",
             )}
           >

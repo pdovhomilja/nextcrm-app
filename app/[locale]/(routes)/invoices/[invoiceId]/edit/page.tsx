@@ -95,7 +95,7 @@ export default async function EditInvoicePage({ params }: Props) {
 
   return (
     <Container
-      title={`${t("actions.edit")} - ${invoice.number ?? "DRAFT"}`}
+      title={<span>{t("actions.edit")} - <bdi>{invoice.number ?? "DRAFT"}</bdi></span>}
       description={t("description")}
     >
       <InvoiceForm

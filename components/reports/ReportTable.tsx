@@ -27,11 +27,11 @@ export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColum
       <table className="w-full">
         <thead>
           <tr className="border-b">
-            <th className="text-left py-2 text-sm text-muted-foreground">{t(nameColumnKey)}</th>
-            <th className="text-right py-2">
+            <th className="text-start py-2 text-sm text-muted-foreground">{t(nameColumnKey)}</th>
+            <th className="text-end py-2">
               <Button variant="ghost" size="sm" onClick={() => setSortAsc(!sortAsc)}>
                 {t(valueColumnKey)}
-                <ArrowUpDown className="ml-1 h-3 w-3" />
+                <ArrowUpDown className="ms-1 h-3 w-3" />
               </Button>
             </th>
           </tr>
@@ -40,7 +40,7 @@ export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColum
           {sorted.map((row) => (
             <tr key={row.name} className="border-b last:border-0">
               <td className="py-2 text-sm">{row.name}</td>
-              <td className="py-2 text-sm text-right">{new Intl.NumberFormat("en-US").format(row.Number)}</td>
+              <td className="py-2 text-sm text-end">{new Intl.NumberFormat("en-US").format(row.Number)}</td>
             </tr>
           ))}
         </tbody>

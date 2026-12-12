@@ -84,7 +84,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
         <p className="text-xs text-muted-foreground mb-3 italic">
           A system-wide key is active — your key is not in use.
           {status.maskedKey && (
-            <span className="ml-1 font-mono">{status.maskedKey}</span>
+            <span className="ms-1 font-mono">{status.maskedKey}</span>
           )}
         </p>
       )}

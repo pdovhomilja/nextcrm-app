@@ -142,11 +142,11 @@ export function DataTableRowActions<TData>({
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onWatch}>
-            <Eye className="mr-2 w-4 h-4" />
+            <Eye className="me-2 w-4 h-4" />
             Watch Account
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onUnWatch}>
-            <EyeOff className="mr-2 w-4 h-4" />
+            <EyeOff className="me-2 w-4 h-4" />
             Stop watching Account
           </DropdownMenuItem>
           <DropdownMenuSeparator />

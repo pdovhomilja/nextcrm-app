@@ -14,7 +14,7 @@ export async function LinkProposalsPage({ ctx, actionButton }: PageProps<Setting
         <>
         <div>{actionButton({ action: "confirmAll", input: {}, label: ctx.t("proposals.confirmAll") })}</div>
         <table className="w-full">
-          <thead><tr className="text-left"><th className="py-1">{ctx.t("proposals.customer")}</th><th>{ctx.t("proposals.account")}</th><th>{ctx.t("proposals.reason")}</th><th>{ctx.t("proposals.found")}</th><th /></tr></thead>
+          <thead><tr className="text-start"><th className="py-1">{ctx.t("proposals.customer")}</th><th>{ctx.t("proposals.account")}</th><th>{ctx.t("proposals.reason")}</th><th>{ctx.t("proposals.found")}</th><th /></tr></thead>
           <tbody>{open.map((p) => {
             const input = { customerId: String(p.customerId), accountId: p.accountId };
             return (
@@ -23,7 +23,7 @@ export async function LinkProposalsPage({ ctx, actionButton }: PageProps<Setting
                 <td><a className="underline" href={`/crm/accounts/${p.accountId}`}>{accounts.get(p.accountId) ?? p.accountId.slice(0, 8)}</a></td>
                 <td>{ctx.t(`admin.reason.${p.reason}`)}</td>
                 <td>{localTime(ctx, p.foundAt)}</td>
-                <td className="space-x-2 text-right">
+                <td className="space-x-2 text-end">
                   {actionButton({ action: "confirm", input, label: ctx.t("proposals.confirm") })}
                   {actionButton({ action: "reject", input, label: ctx.t("proposals.reject") })}
                 </td>

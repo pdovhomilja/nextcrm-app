@@ -172,7 +172,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
               disabled={syncingId === acc.id}
               onClick={() => handleSync(acc.id)}
             >
-              <RefreshCw className="mr-1 h-3 w-3" />
+              <RefreshCw className="me-1 h-3 w-3" />
               {syncingId === acc.id ? "Syncing…" : "Sync"}
             </Button>
             <Button
@@ -355,7 +355,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                 id="smtpSsl"
                 checked={form.smtpSsl}
                 onCheckedChange={(v) => setForm((f) => ({ ...f, smtpSsl: v }))}
-                className="ml-4"
+                className="ms-4"
               />
               <Label htmlFor="smtpSsl">SMTP SSL</Label>
             </div>

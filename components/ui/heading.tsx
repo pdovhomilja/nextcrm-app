@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
 
 interface HeadingProps {
-  title: string;
+  title: ReactNode;
   description: string;
   visibility?: string;
 }

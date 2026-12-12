@@ -27,7 +27,7 @@ export default async function OrdersPage(props: { searchParams: Promise<{ status
           </select>
         )}
         <button className="rounded-md border px-3 py-1" type="submit">{t("filter")}</button>
-        <Link className="ml-auto text-muted-foreground underline" href="/crm/accounts">{t("newHint")}</Link>
+        <Link className="ms-auto text-muted-foreground underline" href="/crm/accounts">{t("newHint")}</Link>
       </form>
       <OrdersTable rows={rows} />
     </Container>

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const EmailsSkeleton = () => (
   <div className="flex h-full">
-    <div className="w-64 border-r flex flex-col flex-shrink-0">
+    <div className="w-64 border-e flex flex-col flex-shrink-0">
       <div className="p-3 border-b">
         <Skeleton className="h-8 w-full" />
       </div>

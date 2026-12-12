@@ -1,6 +1,6 @@
 import "./globals.css";
 
-import { Inter } from "next/font/google";
+import { Inter, Noto_Sans_Arabic } from "next/font/google";
 
 import { ReactNode } from "react";
 
@@ -9,9 +9,13 @@ import { getTranslations, getMessages } from "next-intl/server";
 
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import { DirectionProvider } from "@/app/providers/DirectionProvider";
 import { ThemeProvider } from "@/app/providers/ThemeProvider";
+import { getDirection } from "@/i18n/direction";
 
 const inter = Inter({ subsets: ["latin"] });
+// Inter has no Arabic glyphs. Not preloaded, so the other locales never fetch it.
+const notoSansArabic = Noto_Sans_Arabic({ subsets: ["arabic"], preload: false });
 
 type Props = {
   children: ReactNode;
@@ -57,17 +61,21 @@ export default async function RootLayout(props: Props) {
   const { children } = props;
 
   const messages = await getMessages();
+  const dir = getDirection(locale);
+  const font = dir === "rtl" ? notoSansArabic : inter;
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className={inter.className + " min-h-screen"}>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            {children}
-          </ThemeProvider>
-        </NextIntlClientProvider>
-        <Toaster />
-        <SonnerToaster />
+    <html lang={locale} dir={dir} suppressHydrationWarning>
+      <body className={font.className + " min-h-screen"}>
+        <DirectionProvider dir={dir}>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+              {children}
+            </ThemeProvider>
+          </NextIntlClientProvider>
+          <Toaster />
+          <SonnerToaster />
+        </DirectionProvider>
       </body>
     </html>
   );

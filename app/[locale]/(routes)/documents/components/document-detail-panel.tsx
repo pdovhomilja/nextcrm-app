@@ -56,7 +56,7 @@ export function DocumentDetailPanel({
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
       <SheetContent className="w-[400px] sm:w-[540px] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle className="text-left">{document.document_name}</SheetTitle>
+          <SheetTitle className="text-start">{document.document_name}</SheetTitle>
         </SheetHeader>
 
         <div className="space-y-6 mt-6">

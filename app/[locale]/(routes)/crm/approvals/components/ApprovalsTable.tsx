@@ -58,7 +58,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
       <CardContent className="p-0">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b text-left text-muted-foreground">
+            <tr className="border-b text-start text-muted-foreground">
               <th className="px-4 py-3">Deal</th>
               <th className="px-4 py-3">Account</th>
               <th className="px-4 py-3">Rep</th>
@@ -86,7 +86,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
                     ? new Date(r.approval_requested_at).toLocaleDateString()
                     : "—"}
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="px-4 py-3 text-end">
                   <div className="flex justify-end gap-2">
                     <Button
                       size="sm"

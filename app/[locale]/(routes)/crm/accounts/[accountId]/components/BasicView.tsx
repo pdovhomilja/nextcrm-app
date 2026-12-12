@@ -120,7 +120,7 @@ export async function BasicView({ data }: OppsViewProps) {
                     </Link>
                   </div>
                 </div>
-                <p className="pr-20"></p>
+                <p className="pe-20"></p>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Globe2 className="mt-px h-5 w-5" />

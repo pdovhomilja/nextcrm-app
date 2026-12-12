@@ -44,12 +44,12 @@ export function AuditAdminTable({
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-4 py-2 text-left font-medium">Entity</th>
-              <th className="px-4 py-2 text-left font-medium">Action</th>
-              <th className="px-4 py-2 text-left font-medium">User</th>
-              <th className="px-4 py-2 text-left font-medium">Date</th>
+              <th className="px-4 py-2 text-start font-medium">Entity</th>
+              <th className="px-4 py-2 text-start font-medium">Action</th>
+              <th className="px-4 py-2 text-start font-medium">User</th>
+              <th className="px-4 py-2 text-start font-medium">Date</th>
               {role === "admin" && (
-                <th className="px-4 py-2 text-left font-medium">Actions</th>
+                <th className="px-4 py-2 text-start font-medium">Actions</th>
               )}
             </tr>
           </thead>

@@ -19,7 +19,7 @@ export async function ExpiringPage({ ctx }: PageProps<Settings>) {
     items.length === 0 ? <p className="text-muted-foreground">{ctx.t("expiring.empty")}</p> : (
       <ul className="space-y-1">
         {items.map((r) => (
-          <li key={`${r.id}-${r.day}`}><span className="mr-3 tabular-nums">{formatDay(r.day, ctx.locale)}</span><a className="underline" href={`/crm/accounts/${r.id}`}>{r.name}</a></li>
+          <li key={`${r.id}-${r.day}`}><span className="me-3 tabular-nums">{formatDay(r.day, ctx.locale)}</span><a className="underline" href={`/crm/accounts/${r.id}`}>{r.name}</a></li>
         ))}
       </ul>
     );

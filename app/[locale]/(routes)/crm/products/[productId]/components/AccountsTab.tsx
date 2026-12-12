@@ -66,8 +66,8 @@ export function AccountsTab({
         <TableRow>
           <TableHead>Account</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">Qty</TableHead>
-          <TableHead className="text-right">Price</TableHead>
+          <TableHead className="text-end">Qty</TableHead>
+          <TableHead className="text-end">Price</TableHead>
           <TableHead>Start Date</TableHead>
           <TableHead>End Date</TableHead>
           <TableHead>Renewal Date</TableHead>
@@ -89,8 +89,8 @@ export function AccountsTab({
                 {a.status}
               </Badge>
             </TableCell>
-            <TableCell className="text-right">{a.quantity}</TableCell>
-            <TableCell className="text-right">
+            <TableCell className="text-end">{a.quantity}</TableCell>
+            <TableCell className="text-end">
               {formatPrice(a.custom_price)}
             </TableCell>
             <TableCell>{formatDate(a.start_date)}</TableCell>

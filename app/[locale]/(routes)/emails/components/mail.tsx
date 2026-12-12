@@ -143,7 +143,7 @@ export function MailComponent({
               <h1 className="text-xl font-bold">
                 {activeFolder === "SENT" ? "Sent" : "Inbox"}
               </h1>
-              <TabsList className="ml-auto">
+              <TabsList className="ms-auto">
                 <TabsTrigger
                   value="all"
                   className="text-zinc-600 dark:text-zinc-200"
@@ -162,8 +162,8 @@ export function MailComponent({
             <div className="bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
               <form>
                 <div className="relative">
-                  <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder="Search" className="pl-8" />
+                  <Search className="absolute start-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input placeholder="Search" className="ps-8" />
                 </div>
               </form>
             </div>

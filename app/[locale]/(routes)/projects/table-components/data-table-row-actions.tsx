@@ -141,25 +141,25 @@ export function DataTableRowActions<TData>({
           <DropdownMenuItem
             onClick={() => router.push(`/projects/boards/${project.id}`)}
           >
-            <Glasses className="mr-2 w-4 h-4" />
+            <Glasses className="me-2 w-4 h-4" />
             {t("dataTable.viewDetail")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setEditOpen(true)}>
-            <Pencil className="mr-2 w-4 h-4" />
+            <Pencil className="me-2 w-4 h-4" />
             {t("dataTable.edit")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onWatch}>
-            <Eye className="mr-2 w-4 h-4" />
+            <Eye className="me-2 w-4 h-4" />
             {t("dataTable.watchProject")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onUnWatch}>
-            <EyeOff className="mr-2 w-4 h-4" />
+            <EyeOff className="me-2 w-4 h-4" />
             {t("dataTable.stopWatching")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            <Trash className="mr-2 w-4 h-4" />
+            <Trash className="me-2 w-4 h-4" />
             {t("dataTable.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>

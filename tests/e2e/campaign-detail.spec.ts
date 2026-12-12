@@ -62,7 +62,7 @@ test.describe.serial("Campaign Detail Page", () => {
     await page.getByRole("tab", { name: /Choose Existing/i }).click();
 
     const templateBtn = page
-      .locator('[role="tabpanel"] button.text-left')
+      .locator('[role="tabpanel"] button.text-start')
       .filter({ hasText: /PW-CD-Template/i })
       .first();
     await expect(templateBtn).toBeVisible({ timeout: 5000 });

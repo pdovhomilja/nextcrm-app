@@ -210,8 +210,8 @@ export function Step4Schedule({
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       <div className="flex justify-between">
-        <Button variant="outline" onClick={onBack}>
-          ← Back
+        <Button variant="outline" onClick={onBack} className="gap-1">
+          <span className="rtl:rotate-180">←</span> Back
         </Button>
         <Button onClick={handleSubmit} disabled={isSubmitting}>
           {isSubmitting ? "Submitting..." : "Submit Campaign"}

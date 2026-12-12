@@ -39,7 +39,7 @@ export default async function InvoicesPage() {
       <div className="flex justify-end mb-4">
         <Link href="/invoices/new">
           <Button>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="me-2 h-4 w-4" />
             {t("new")}
           </Button>
         </Link>

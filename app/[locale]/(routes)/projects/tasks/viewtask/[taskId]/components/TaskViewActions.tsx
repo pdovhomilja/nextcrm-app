@@ -62,9 +62,9 @@ const TaskViewActions = ({
           className="cursor-pointer"
           aria-disabled={isLoading}
         >
-          <CheckSquare className="w-4 h-4 mr-2" />
+          <CheckSquare className="w-4 h-4 me-2" />
           {isLoading ? (
-            <Icons.spinner className="animate-spin w-4 h-4 mr-2" />
+            <Icons.spinner className="animate-spin w-4 h-4 me-2" />
           ) : (
             "Mark as done"
           )}
@@ -75,7 +75,7 @@ const TaskViewActions = ({
         className="cursor-pointer"
         onClick={() => setOpenEdit(true)}
       >
-        <Pencil className="w-4 h-4 mr-2" />
+        <Pencil className="w-4 h-4 me-2" />
         Edit
       </Badge>
       <Sheet open={openEdit} onOpenChange={() => setOpenEdit(false)}>

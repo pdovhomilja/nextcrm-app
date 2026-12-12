@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { saveOrderSettings } from "../_actions/orders";
+import { isolate } from "@/i18n/isolate";
 
 type Settings = { name: string; template: string; resetPolicy: "YEARLY" | "NEVER"; active: boolean; emails: boolean; preview: string };
 
@@ -28,7 +29,7 @@ export function OrderSettingsForm({ initial }: { initial: Settings }) {
       <label className="block space-y-1 text-sm"><span>{t("seriesName")}</span><Input value={s.name} onChange={(e) => setS({ ...s, name: e.target.value })} /></label>
       <label className="block space-y-1 text-sm"><span>{t("template")}</span><Input value={s.template} onChange={(e) => setS({ ...s, template: e.target.value })} />
         <span className="text-xs text-muted-foreground">{t("templateHelp")}</span></label>
-      <p className="text-sm">{t("preview", { number: initial.preview })}</p>
+      <p className="text-sm">{isolate(t("preview", { number: initial.preview }), initial.preview)}</p>
       <label className="block space-y-1 text-sm"><span>{t("reset")}</span>
         <Select value={s.resetPolicy} onValueChange={(v) => setS({ ...s, resetPolicy: v as Settings["resetPolicy"] })}>
           <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>

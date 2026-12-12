@@ -57,12 +57,12 @@ const AvatarDropdown = ({ avatar, userId, name, email }: Props) => {
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={() => router.push("/profile")}>
-          <Settings className="w-4 h-4 inline-block mr-2 stroke-current text-muted-foreground" />
+          <Settings className="w-4 h-4 inline-block me-2 stroke-current text-muted-foreground" />
           <span>Profile settings</span>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={async () => { await signOut(); window.location.href = new URL("/sign-in", window.location.origin).href; }}>
-          <LogOut className="w-4 h-4 inline-block mr-2 stroke-current text-muted-foreground" />
+          <LogOut className="w-4 h-4 inline-block me-2 stroke-current text-muted-foreground rtl:-scale-x-100" />
           <span>Sign out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
