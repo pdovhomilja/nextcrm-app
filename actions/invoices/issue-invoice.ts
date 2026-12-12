@@ -50,8 +50,19 @@ export async function issueInvoice(raw: unknown) {
     throw new Error("No invoice series configured");
   }
 
-  // Fetch FX rate outside the transaction (network call)
-  const fxRate = await fetchFxRate(invoice.currency, settings.baseCurrency);
+  // Fetch FX rate outside the transaction (network call). Returned, not thrown:
+  // Next.js hides the message of a thrown server action error in production.
+  let fxRate: Decimal;
+  try {
+    fxRate = await fetchFxRate(invoice.currency, settings.baseCurrency);
+  } catch (err) {
+    console.error("[ISSUE_INVOICE] FX rate lookup failed:", err);
+    return {
+      error: "FX_RATE_UNAVAILABLE" as const,
+      from: invoice.currency,
+      to: settings.baseCurrency,
+    };
+  }
 
   const result = await prismadb.$transaction(
     async (tx) => {
