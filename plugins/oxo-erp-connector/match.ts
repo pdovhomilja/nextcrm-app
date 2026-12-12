@@ -53,6 +53,7 @@ export async function matchAccount(ctx: Ctx, customerId: number, f: AccountField
     if (m) return m;
   }
   if (f.billing_postal_code) {
+    // Not "equals": with mode insensitive it is an ILIKE, where _ and % are wildcards.
     const rows = (await ctx.data.accounts.find({ where: { deletedAt: null, name: { in: [f.name], mode: "insensitive" } } }))
       .filter((a) => zip(a.billing_postal_code) === zip(f.billing_postal_code));
     const m = await pick(ctx, customerId, rows, "name", claimed);

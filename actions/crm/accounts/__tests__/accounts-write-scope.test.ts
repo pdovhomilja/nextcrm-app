@@ -145,7 +145,7 @@ describe("createTask", () => {
     assertAccount.mockResolvedValue(undefined);
     (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw mail error"));
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
-    const res = await createTask({ ...input, account: "acc-1" } as any);
+    const res = await createTask({ ...input, account: "acc-1" });
     expect(res).toEqual({ error: "Resend API key is not configured" });
     expect(taskCreate).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
