@@ -53,7 +53,7 @@ export async function matchAccount(ctx: Ctx, customerId: number, f: AccountField
     if (m) return m;
   }
   if (f.billing_postal_code) {
-    const rows = (await ctx.data.accounts.find({ where: { deletedAt: null, name: { equals: f.name, mode: "insensitive" } } }))
+    const rows = (await ctx.data.accounts.find({ where: { deletedAt: null, name: { in: [f.name], mode: "insensitive" } } }))
       .filter((a) => zip(a.billing_postal_code) === zip(f.billing_postal_code));
     const m = await pick(ctx, customerId, rows, "name", claimed);
     if (m) return m;

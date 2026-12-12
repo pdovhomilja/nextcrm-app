@@ -6,11 +6,10 @@ function matchValue(actual: unknown, v: unknown): boolean {
   if (v === null) return actual == null; // an unset column is null in the database
   if (typeof v !== "object") return actual === v;
   const f = v as { in?: unknown[]; equals?: unknown; mode?: string };
-  if (Array.isArray(f.in)) return f.in.includes(actual);
-  if ("equals" in f) {
-    return f.mode === "insensitive" && typeof actual === "string" && typeof f.equals === "string"
-      ? actual.toLowerCase() === f.equals.toLowerCase() : actual === f.equals;
-  }
+  const same = (x: unknown) => f.mode === "insensitive" && typeof actual === "string" && typeof x === "string"
+    ? actual.toLowerCase() === x.toLowerCase() : actual === x;
+  if (Array.isArray(f.in)) return f.in.some(same);
+  if ("equals" in f) return same(f.equals);
   return actual === v;
 }
 
