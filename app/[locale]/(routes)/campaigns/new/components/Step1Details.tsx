@@ -85,7 +85,9 @@ export function Step1Details({ initialData, onNext }: Props) {
         />
       </div>
       <div className="flex justify-end">
-        <Button onClick={handleNext}>Next →</Button>
+        <Button onClick={handleNext} className="gap-1">
+          Next <span className="rtl:rotate-180">→</span>
+        </Button>
       </div>
     </div>
   );

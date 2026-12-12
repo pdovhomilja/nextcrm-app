@@ -184,7 +184,7 @@ We welcome feature suggestions! When suggesting a feature:
 - **TypeScript**: We use strict TypeScript mode. Avoid `any` types (this is an active cleanup effort!)
 - **ESLint**: Run `pnpm lint` before committing
 - **Components**: Follow shadcn/ui patterns and use existing components from `@/components/ui`
-- **Styling**: Use Tailwind CSS utility classes
+- **Styling**: Use Tailwind CSS utility classes. Name sides logically (`ms-2`, `pe-4`, `text-start`, `start-0`), not `ml-2` or `text-left`, so the layout mirrors in right-to-left languages
 - **Imports**: Use TypeScript path aliases (`@/*` for project root, `@/ui/*` for UI components)
 
 ### Testing

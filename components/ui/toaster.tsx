@@ -1,5 +1,7 @@
 "use client"
 
+import { useDirection } from "@radix-ui/react-direction"
+
 import { useToast } from "@/hooks/use-toast"
 import {
   Toast,
@@ -12,9 +14,10 @@ import {
 
 export function Toaster() {
   const { toasts } = useToast()
+  const dir = useDirection()
 
   return (
-    <ToastProvider>
+    <ToastProvider swipeDirection={dir === "rtl" ? "left" : "right"}>
       {toasts.map(function ({ id, title, description, action, ...props }) {
         return (
           <Toast key={id} {...props}>

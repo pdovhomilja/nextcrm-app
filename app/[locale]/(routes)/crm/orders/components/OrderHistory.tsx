@@ -14,7 +14,7 @@ export async function OrderHistory({ orderId }: { orderId: string }) {
             <span className="text-muted-foreground">{r.createdAt.slice(0, 16).replace("T", " ")}</span> · {r.userName ?? t("system")} · {t(`action_${r.action}` as never)}
             {changes.map((c, i) => (
               <div key={i} className="ps-4">
-                {c.field === "status" ? `${t(`status${c.old}` as never)} → ${t(`status${c.new}` as never)}` : `${c.field}: ${String(c.old ?? "—")} → ${String(c.new ?? "—")}`}
+                {c.field === "status" ? <>{t(`status${c.old}` as never)} <span className="inline-block rtl:rotate-180">→</span> {t(`status${c.new}` as never)}</> : `${c.field}: ${String(c.old ?? "—")} → ${String(c.new ?? "—")}`}
               </div>
             ))}
           </li>

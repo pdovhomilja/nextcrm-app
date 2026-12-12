@@ -189,7 +189,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
-                    <Reply className="h-4 w-4" />
+                    <Reply className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">Reply</span>
                   </Button>
                 }
@@ -200,7 +200,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" disabled={!mail}>
-                <ReplyAll className="h-4 w-4" />
+                <ReplyAll className="h-4 w-4 rtl:-scale-x-100" />
                 <span className="sr-only">Reply all</span>
               </Button>
             </TooltipTrigger>
@@ -214,7 +214,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
-                    <Forward className="h-4 w-4" />
+                    <Forward className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">Forward</span>
                   </Button>
                 }

@@ -330,7 +330,12 @@
       "apiTokens": "رموز API"
     },
     "hero": {
-      "role": "مسؤول"
+      "roles": {
+        "user": "مستخدم",
+        "manager": "مدير",
+        "admin": "مسؤول",
+        "partner": "شريك"
+      }
     }
   },
   "ProfileForm": {
@@ -862,7 +867,7 @@
     "addLine": "إضافة بند",
     "removeLine": "إزالة",
     "belowList": "أقل من القائمة",
-    "belowListTotal": "{amount} أقل من القائمة إجمالًا",
+    "belowListTotal": "أقل من القائمة بمقدار {amount} إجمالًا",
     "subtotal": "المجموع الفرعي",
     "vatTotal": "ضريبة القيمة المضافة",
     "grandTotal": "الإجمالي",
@@ -925,7 +930,7 @@
     "series": "سلسلة الأرقام",
     "seriesName": "الاسم",
     "template": "القالب",
-    "templateHelp": "'{YYYY}' هو السنة، و'{####}' هو العداد مع أصفار بادئة",
+    "templateHelp": "يمثّل '{YYYY}' السنة، ويمثّل '{####}' العدّاد مع أصفار بادئة",
     "reset": "إعادة بدء العداد",
     "resetYEARLY": "كل سنة",
     "resetNEVER": "أبدًا",
@@ -1033,5 +1038,14 @@
       "baseListNotFound": "لم يُعثر على قائمة الأسعار الأساسية.",
       "invalid": "تحقق من الحقول المميزة."
     }
+  },
+  "ArchivedRecord": {
+    "title": "مؤرشف",
+    "archivedOn": "تمت الأرشفة في {date}.",
+    "archivedOnBy": "تمت الأرشفة في {date} بواسطة {user}.",
+    "readOnly": "هذا السجل للقراءة فقط إلى أن تتم استعادته.",
+    "restore": "استعادة",
+    "restoring": "جارٍ الاستعادة...",
+    "restored": "تمت استعادة السجل"
   }
 }

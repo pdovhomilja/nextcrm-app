@@ -95,7 +95,7 @@
     "totalDiffers": "إجمالي طلب Odoo هو {odoo}؛ وهو يختلف عن إجمالي هذا الطلب.",
     "deliveries": "عمليات التسليم",
     "invoices": "الفواتير",
-    "invoice": "{number} · تستحق {due} · {amount}، المتبقي للدفع {residual} · {state}",
+    "invoice": "الفاتورة {number} · تستحق {due} · {amount}، المتبقي للدفع {residual} · {state}",
     "waiting": "بانتظار Odoo منذ {date}",
     "lastError": "آخر خطأ: {error}",
     "failed": "لم يُرسَل: {reason}",

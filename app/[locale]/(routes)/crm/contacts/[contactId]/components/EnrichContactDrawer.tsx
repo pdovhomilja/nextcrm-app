@@ -205,7 +205,7 @@ export function EnrichContactDrawer({
                     {m.sourceUrl && (
                       <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"
                         className="ms-1 text-blue-500 inline-flex items-center gap-0.5">
-                        <ExternalLink className="h-3 w-3" />
+                        <ExternalLink className="h-3 w-3 rtl:-scale-x-100" />
                       </a>
                     )}
                   </span>
@@ -265,7 +265,7 @@ export function EnrichContactDrawer({
                           {enrichment.source && (
                             <a href={enrichment.source} target="_blank" rel="noopener noreferrer"
                               className="text-xs text-blue-500 inline-flex items-center gap-0.5 mt-0.5">
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-3 w-3 rtl:-scale-x-100" />
                               Source
                             </a>
                           )}

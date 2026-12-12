@@ -123,3 +123,40 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Right-to-left locales.
+   Much of the text on an RTL page is left-to-right data: names, emails, phone
+   numbers, URLs. Each block takes its reading order from its own text, so
+   "+420 777 123 456" and "Acme Inc." stay intact, and is still aligned with the
+   page. :dir() follows the dir attribute, so a dir="ltr" island is left alone. */
+@layer base {
+  :where(
+      div, p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, label, button, input, textarea
+    ):dir(rtl),
+  :where(.flex, .inline-flex, .grid) > :where(span, a):dir(rtl),
+  :where(input, textarea):dir(rtl)::placeholder {
+    unicode-bidi: plaintext;
+  }
+  /* Not th and button: browsers center those. */
+  :where(div, p, h1, h2, h3, h4, h5, h6, li, dt, dd, td, label, input, textarea):dir(rtl),
+  :where(input, textarea):dir(rtl)::placeholder {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+  :where(code, pre, kbd):dir(rtl) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@utility text-start {
+  &:dir(rtl) {
+    text-align: right;
+  }
+}
+
+@utility text-end {
+  &:dir(rtl) {
+    text-align: left;
+  }
+}

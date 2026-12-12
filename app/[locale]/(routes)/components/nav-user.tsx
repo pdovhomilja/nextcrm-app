@@ -1,5 +1,6 @@
 "use client"
 
+import { useDirection } from "@radix-ui/react-direction";
 import { useRouter } from "next/navigation"
 import { signOut } from "@/lib/auth-client"
 import {
@@ -61,6 +62,7 @@ interface NavUserProps {
 export function NavUser({ user }: NavUserProps) {
   const router = useRouter()
   const { isMobile } = useSidebar()
+  const dir = useDirection();
   const { avatar } = useAvatarContext()
 
   // Get avatar URL or fallback to default
@@ -100,7 +102,7 @@ export function NavUser({ user }: NavUserProps) {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
+            side={isMobile ? "bottom" : dir === "rtl" ? "left" : "right"}
             align="end"
             sideOffset={4}
           >
@@ -136,7 +138,7 @@ export function NavUser({ user }: NavUserProps) {
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={async () => { await signOut(); window.location.href = new URL("/sign-in", window.location.origin).href; }}>
-              <LogOut className="me-2 h-4 w-4" />
+              <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
               Logout
             </DropdownMenuItem>
           </DropdownMenuContent>

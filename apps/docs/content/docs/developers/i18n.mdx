@@ -50,6 +50,18 @@ export function CancelButton() {
 }
 ```
 
+## Right-to-left layout
+
+Arabic is laid out from right to left. `i18n/direction.ts` decides the direction of a locale; the root layout puts it on `<html dir>` and passes it to the Radix `DirectionProvider`, so menus, dialogs and keyboard navigation follow. Everything else is CSS:
+
+- Use logical Tailwind classes: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s-*`/`rounded-e-*`. A unit test (`i18n/__tests__/logical-classes.test.ts`) fails on `ml-*`, `text-left` and the like in `app/`, `components/` and `plugins/`. `space-x-*` and `gap-*` are already logical.
+- Mirror icons that point somewhere (chevrons, arrows, sign-out) with `rtl:rotate-180` or `rtl:-scale-x-100`.
+- `side="right"` on a `Sheet` means the end side, so it opens from the left in Arabic. Tooltips and popovers keep physical sides; use `useDirection()` there.
+- Left-to-right data (emails, phone numbers, URLs, Latin names) needs no markup: `globals.css` lets each block take its reading order from its own text. Keep an Arabic message from starting with a Latin word, or the whole line reads left to right.
+- Charts stay left to right, like the other locales.
+
+Emails and generated PDFs do not use this layout and are not translated to Arabic.
+
 ## Add a string
 
 1. Pick the namespace of the page or component, or add a new top-level namespace.
@@ -67,7 +79,7 @@ Plugins keep their own messages in `plugins/<id>/messages/{en,cz,de,uk,nb,ar}.js
 
 Adding a new locale touches more than the message file. At minimum:
 
-- `i18n/routing.ts`: add the code to `locales`.
+- `i18n/routing.ts`: add the code to `locales`. For a right-to-left language, add it to `i18n/direction.ts` too, and check that the font in `app/[locale]/layout.tsx` covers the script.
 - `locales/<code>.json`: a full copy of `en.json`, translated.
 - `prisma/schema.prisma`: add the code to the `Language` enum (used for `Users.userLanguage`), with a migration.
 - `components/SetLanguage.tsx` and `app/[locale]/(routes)/profile/components/LanguageForm.tsx`: add the option to the language pickers, and add the language label to every message file.

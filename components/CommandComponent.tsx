@@ -138,7 +138,7 @@ export function CommandComponent() {
               <CommandShortcut>Shift + ⌘ + P</CommandShortcut>
             </CommandItem>
             <CommandItem onClick={async () => { await signOut(); window.location.href = new URL("/sign-in", window.location.origin).href; }}>
-              <LogOut className="me-2 h-4 w-4" />
+              <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
               <span>{t("logout")}</span>
             </CommandItem>
           </CommandGroup>

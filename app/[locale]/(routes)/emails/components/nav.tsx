@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useDirection } from "@radix-ui/react-direction";
 import { LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -23,6 +24,7 @@ interface NavProps {
 }
 
 export function Nav({ links, isCollapsed }: NavProps) {
+  const dir = useDirection();
   return (
     <div
       data-collapsed={isCollapsed}
@@ -46,7 +48,7 @@ export function Nav({ links, isCollapsed }: NavProps) {
                   <span className="sr-only">{link.title}</span>
                 </Link>
               </TooltipTrigger>
-              <TooltipContent side="right" className="flex items-center gap-4">
+              <TooltipContent side={dir === "rtl" ? "left" : "right"} className="flex items-center gap-4">
                 {link.title}
                 {link.label && (
                   <span className="ms-auto text-muted-foreground">

@@ -104,7 +104,7 @@ export function NavMain({ items, dict }: NavMainProps) {
                     >
                       {item.icon && <item.icon />}
                       <span>{item.title}</span>
-                      <ChevronRight className="ms-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                      <ChevronRight className="ms-auto transition-transform group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180 rtl:group-data-[state=open]/collapsible:rotate-90" />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                   <CollapsibleContent>
