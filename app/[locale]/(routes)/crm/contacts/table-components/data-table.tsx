@@ -30,6 +30,7 @@ import { DataTableToolbar } from "./data-table-toolbar";
 import { PanelTopClose, PanelTopOpen, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BulkEnrichModal } from "../components/BulkEnrichModal";
+import { useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -40,6 +41,8 @@ export function ContactsDataTable<TData, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
+  const tList = useTranslations("CrmPage");
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -94,7 +97,7 @@ export function ContactsDataTable<TData, TValue>({
 
       {hide ? (
         <div className="flex gap-2">
-          This content is hidden now. Click on <PanelTopOpen /> to show content
+          {t.rich("hidden", { icon: () => <PanelTopOpen /> })}
         </div>
       ) : (
         <>
@@ -103,7 +106,7 @@ export function ContactsDataTable<TData, TValue>({
             <>
               <div className="flex items-center gap-2 py-2 px-1 bg-muted/50 rounded-md border">
                 <span className="text-sm text-muted-foreground">
-                  {table.getSelectedRowModel().rows.length} selected
+                  {t("selectedCount", { count: table.getSelectedRowModel().rows.length })}
                 </span>
                 <Button
                   size="sm"
@@ -111,7 +114,7 @@ export function ContactsDataTable<TData, TValue>({
                   onClick={() => setBulkEnrichOpen(true)}
                 >
                   <Sparkles className="h-4 w-4 me-1 text-orange-500" />
-                  Enrich {table.getSelectedRowModel().rows.length} contacts
+                  {tList("contacts.enrichSelected", { count: table.getSelectedRowModel().rows.length })}
                 </Button>
               </div>
               <BulkEnrichModal
@@ -164,7 +167,7 @@ export function ContactsDataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No results.
+                      {t("noResults")}
                     </TableCell>
                   </TableRow>
                 )}

@@ -10,24 +10,27 @@ import { Opportunity } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
 type ConfigItem = { id: string; name: string };
 
-export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opportunity>[] => [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const createColumns = (t: Translate, contactTypes: ConfigItem[] = []): ColumnDef<Opportunity>[] => [
   {
     id: "select",
     header: ({ table }) => (
       <Checkbox
         checked={table.getIsAllPageRowsSelected()}
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label={t("DataTable.selectAll")}
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label={t("DataTable.selectRow")}
         onClick={(e) => e.stopPropagation()}
       />
     ),
@@ -37,7 +40,7 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   {
     accessorKey: "created_on",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Date created" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.dateCreated")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -49,13 +52,14 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
     cell: ({ row }) => (
       <div className="w-[150px]">
         {(row.getValue("assigned_to_user") as { name?: string } | null)?.name ??
-          "Unassigned"}
+          t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: true,
@@ -63,12 +67,13 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "assigned_account",
+    meta: { title: t("DataTable.columns.assignedAccount") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned account" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedAccount")} />
     ),
     cell: ({ row }) => (
       <div className="min-w-[150px]">
-        {(row.original as any).assigned_accounts?.name ?? "Unassigned"}
+        {(row.original as any).assigned_accounts?.name ?? t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: false,
@@ -76,8 +81,9 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "first_name",
+    meta: { title: t("DataTable.columns.personName") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.personName")} />
     ),
     cell: ({ row }) => <div className="">{row.getValue("first_name")}</div>,
     enableSorting: true,
@@ -85,8 +91,9 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "last_name",
+    meta: { title: t("DataTable.columns.surname") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Sure name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.surname")} />
     ),
     cell: ({ row }) => (
       <Link href={`/crm/contacts/${row.original.id}`} data-testid="contact-row-name">
@@ -98,8 +105,9 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "email",
+    meta: { title: t("DataTable.columns.email") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="E-mail" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.email")} />
     ),
     cell: ({ row }) => <div className="">{row.getValue("email")}</div>,
     enableSorting: true,
@@ -107,8 +115,9 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "mobile_phone",
+    meta: { title: t("DataTable.columns.mobile") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Mobile" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.mobile")} />
     ),
     cell: ({ row }) => <div className="">{row.getValue("mobile_phone")}</div>,
     enableSorting: true,
@@ -116,11 +125,12 @@ export const createColumns = (contactTypes: ConfigItem[] = []): ColumnDef<Opport
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => (
-      <div className="">{row.original.status ? "Active" : "Inactive"}</div>
+      <div className="">{row.original.status ? t("DataTable.active") : t("DataTable.inactive")}</div>
     ),
     enableSorting: true,
     enableHiding: true,

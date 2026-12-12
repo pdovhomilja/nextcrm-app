@@ -10,12 +10,15 @@ import { Lead } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
-export const columns: ColumnDef<Lead>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<Lead>[] => [
   {
     accessorKey: "createdAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Created" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.created")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -30,7 +33,7 @@ export const columns: ColumnDef<Lead>[] = [
   {
     accessorKey: "updatedAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Last update" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.lastUpdate")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -45,13 +48,13 @@ export const columns: ColumnDef<Lead>[] = [
   {
     accessorKey: "customerSignedDate",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Customer signed" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.customerSigned")} />
     ),
     cell: ({ row }) => (
       <div className="w-[150px]">
         {row.getValue("customerSignedDate")
           ? moment(row.getValue("customerSignedDate")).format("YY-MM-DD")
-          : "Not signed yet"}
+          : t("CrmPage.contracts.notSigned")}
       </div>
     ),
     enableSorting: false,
@@ -59,8 +62,9 @@ export const columns: ColumnDef<Lead>[] = [
   },
   {
     accessorKey: "title",
+    meta: { title: t("DataTable.columns.title") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Title" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.title")} />
     ),
 
     cell: ({ row }) => <div className="w-[150px]">{row.getValue("title")}</div>,
@@ -69,15 +73,16 @@ export const columns: ColumnDef<Lead>[] = [
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
       <div className="w-[150px]">
         {row.original.assigned_to_user
           ? row.original.assigned_to_user.name
-          : "Unassigned"}
+          : t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: true,
@@ -85,15 +90,16 @@ export const columns: ColumnDef<Lead>[] = [
   },
   {
     accessorKey: "company",
+    meta: { title: t("DataTable.columns.company") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Company" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.company")} />
     ),
 
     cell: ({ row }) => (
       <div className="">
         {row.original.assigned_account
           ? row.original.assigned_account.name
-          : "Unassigned"}
+          : t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: false,
@@ -101,8 +107,9 @@ export const columns: ColumnDef<Lead>[] = [
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -116,7 +123,7 @@ export const columns: ColumnDef<Lead>[] = [
           {status.icon && (
             <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{t(`CrmPage.contracts.status.${status.value}`)}</span>
         </div>
       );
     },

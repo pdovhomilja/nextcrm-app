@@ -125,7 +125,19 @@
       "sheetTitle": "Create new Account",
       "sheetDescription": "Add a new company or organization to your CRM system. Fill in the account details and industry information.",
       "empty": "No assigned accounts found",
-      "filterPlaceholder": "Filter accounts ..."
+      "filterPlaceholder": "Filter accounts ...",
+      "updateTitle": "Update Account - {name}",
+      "updateDescription": "Update account details",
+      "watch": "Watch Account",
+      "stopWatching": "Stop watching Account",
+      "watching": "You are now Account: {name}, watcher",
+      "notWatching": "You are no longer Account: {name}, watcher",
+      "deleted": "Account has been deleted",
+      "deleteFailed": "Something went wrong while deleting account. Please try again.",
+      "status": {
+        "Active": "Active",
+        "IN_PROGRESS": "In progress"
+      }
     },
     "contacts": {
       "pageTitle": "Contacts",
@@ -134,7 +146,13 @@
       "addNew": "Add new contact",
       "sheetTitle": "Create new Contact",
       "sheetDescription": "Add a new contact to your CRM system. Fill in the contact details and assign to an account.",
-      "empty": "No assigned contacts found"
+      "empty": "No assigned contacts found",
+      "filterPlaceholder": "Filter in last name ...",
+      "updateTitle": "Update Contact - {name}",
+      "updateDescription": "Update contact details",
+      "deleted": "Contact has been deleted",
+      "deleteFailed": "Something went wrong while deleting contact. Please try again.",
+      "enrichSelected": "Enrich {count} contacts"
     },
     "opportunities": {
       "pageTitle": "Opportunities",
@@ -143,7 +161,18 @@
       "addNew": "Add new opportunity",
       "sheetTitle": "Create new opportunity",
       "sheetDescription": "Create a new sales opportunity with account, contact, and deal information",
-      "empty": "No assigned opportunities found"
+      "empty": "No assigned opportunities found",
+      "filterPlaceholder": "Filter opportunities...",
+      "updateTitle": "Update Opportunity - {name}",
+      "updateDescription": "Update opportunity details",
+      "deleted": "Opportunity has been deleted",
+      "deleteFailed": "Something went wrong while deleting opportunity. Please try again.",
+      "status": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "PENDING": "Pending",
+        "CLOSED": "Closed"
+      }
     },
     "leads": {
       "pageTitle": "Leads",
@@ -152,7 +181,17 @@
       "addNew": "Add new lead",
       "sheetTitle": "Create new lead",
       "sheetDescription": "Fill in the details to create a new lead",
-      "empty": "No assigned leads found"
+      "empty": "No assigned leads found",
+      "filterPlaceholder": "Filter leads ...",
+      "updateTitle": "Update lead - {name}",
+      "updateDescription": "Update lead details",
+      "deleted": "Lead has been deleted",
+      "deleteFailed": "Something went wrong while deleting lead. Please try again.",
+      "status": {
+        "NEW": "New",
+        "IN_PROGRESS": "In progress",
+        "COMPLETED": "Completed"
+      }
     },
     "contracts": {
       "pageTitle": "Contracts",
@@ -161,7 +200,31 @@
       "addNew": "Add new contract",
       "sheetTitle": "Create new contract",
       "sheetDescription": "Fill in the details to create a new contract",
-      "empty": "No assigned contracts found"
+      "empty": "No assigned contracts found",
+      "filterPlaceholder": "Filter contracts ...",
+      "notSigned": "Not signed yet",
+      "deleted": "Contract has been deleted",
+      "deleteFailed": "Something went wrong while deleting contract. Please try again.",
+      "status": {
+        "NOTSTARTED": "Not started",
+        "INPROGRESS": "In progress",
+        "SIGNED": "Signed"
+      }
+    },
+    "approvals": {
+      "title": "Quote approvals",
+      "description": "Deals waiting for a quote/SOW decision",
+      "empty": "No deals waiting for approval.",
+      "deal": "Deal",
+      "rep": "Rep",
+      "requested": "Requested",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approved": "Quote approved",
+      "rejected": "Quote rejected",
+      "rejectTitle": "Reject quote — {name}",
+      "rejectPlaceholder": "What needs to change? (sent to the rep)",
+      "rejectQuote": "Reject quote"
     }
   },
   "CrmAccountForm": {
@@ -367,7 +430,23 @@
   },
   "ProductsPage": {
     "external": "From an external system (read-only)",
-    "noCategory": "No category"
+    "noCategory": "No category",
+    "title": "Products",
+    "description": "Manage your product and service catalog",
+    "catalog": "Product Catalog",
+    "empty": "No products found. Create your first product to get started.",
+    "filterPlaceholder": "Filter products ...",
+    "deleted": "Product has been deleted",
+    "deleteFailed": "Something went wrong while deleting product. Please try again.",
+    "type": {
+      "PRODUCT": "Product",
+      "SERVICE": "Service"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "ACTIVE": "Active",
+      "ARCHIVED": "Archived"
+    }
   },
   "AdminPage": {
     "categoryExternal": "Synced from an external system (read-only)",
@@ -389,7 +468,43 @@
     "users": {
       "title": "Users",
       "description": "Manage your CRM users",
-      "inviteHeading": "Invite new user"
+      "inviteHeading": "Invite new user",
+      "filterPlaceholder": "Filter Users ...",
+      "actions": "Actions",
+      "copyId": "Copy ID",
+      "idCopied": "The URL has been copied to your clipboard.",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "revokeTokens": "Revoke API tokens",
+      "setRole": "Set Role",
+      "partnerAccount": "Partner account",
+      "deleted": "User has been deleted",
+      "deleteFailed": "Something went wrong: {error}. Please try again.",
+      "activated": "User has been activated.",
+      "activateFailed": "Something went wrong while activating user. Please try again.",
+      "deactivated": "User has been deactivated.",
+      "deactivateFailed": "Something went wrong while deactivating user. Please try again.",
+      "tokensRevoked": "Revoked {count} API token(s).",
+      "revokeFailed": "Something went wrong while revoking API tokens. Please try again.",
+      "roleChanged": "User role changed to {role}.",
+      "roleFailed": "Something went wrong while changing role. Please try again.",
+      "status": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "PENDING": "Pending"
+      },
+      "roles": {
+        "admin": "Admin",
+        "manager": "Manager",
+        "user": "User",
+        "partner": "Partner"
+      },
+      "roleValues": {
+        "admin": "admin",
+        "manager": "manager",
+        "user": "user",
+        "partner": "partner"
+      }
     },
     "modules": {
       "title": "Modules",
@@ -1043,6 +1158,163 @@
       "calendarSettings": "Calendar Settings",
       "auditLog": "Audit Log",
       "currencies": "Currencies"
+    }
+  },
+  "DataTable": {
+    "sortAsc": "Asc",
+    "sortDesc": "Desc",
+    "hide": "Hide",
+    "view": "View",
+    "toggleColumns": "Toggle columns",
+    "selectedCount": "{count} selected",
+    "noMatches": "No results found.",
+    "clearFilters": "Clear filters",
+    "noResults": "No results.",
+    "reset": "Reset",
+    "rowsSelected": "{selected} of {total} row(s) selected.",
+    "rowsPerPage": "Rows per page",
+    "page": "Page {page} of {total}",
+    "goToFirst": "Go to first page",
+    "goToPrev": "Go to previous page",
+    "goToNext": "Go to next page",
+    "goToLast": "Go to last page",
+    "openMenu": "Open menu",
+    "hidden": "This content is hidden now. Click on <icon></icon> to show content",
+    "selectAll": "Select all",
+    "selectRow": "Select row",
+    "filterByName": "Filter by name ...",
+    "unassigned": "Unassigned",
+    "active": "Active",
+    "inactive": "Inactive",
+    "actions": {
+      "view": "View",
+      "update": "Update",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "confirm": {
+      "title": "Are you sure?",
+      "description": "This action cannot be undone.",
+      "continue": "Continue"
+    },
+    "columns": {
+      "account": "Account",
+      "accountContact": "Account contact",
+      "accounts": "Accounts",
+      "assignedAccount": "Assigned account",
+      "assignedTo": "Assigned to",
+      "budget": "Budget",
+      "category": "Category",
+      "company": "Company",
+      "created": "Created",
+      "createdBy": "Created By",
+      "createdOn": "Created On",
+      "customerSigned": "Customer signed",
+      "dateCreated": "Date created",
+      "description": "Description",
+      "email": "E-mail",
+      "expectedClose": "Expected close",
+      "firstName": "First name",
+      "language": "Language",
+      "lastLogin": "Last login",
+      "lastName": "Last name",
+      "lastUpdate": "Last update",
+      "mobile": "Mobile",
+      "name": "Name",
+      "nextStep": "Next step",
+      "personName": "Name",
+      "phone": "Phone",
+      "position": "Position",
+      "price": "Price",
+      "role": "Role",
+      "sku": "SKU",
+      "status": "Status",
+      "surname": "Sure name",
+      "title": "Title",
+      "type": "Type"
+    },
+    "errors": {
+      "unauthorized": "Unauthorized",
+      "forbidden": "Forbidden",
+      "notFound": "Not found",
+      "deleteAccount": "Failed to delete account",
+      "deleteContact": "Failed to delete contact",
+      "deleteLead": "Failed to delete lead",
+      "deleteOpportunity": "Failed to delete opportunity",
+      "deleteTarget": "Failed to delete target",
+      "createTargetList": "Failed to create target list",
+      "deleteTargetList": "Failed to delete target list",
+      "campaignLocked": "Used by a scheduled, sending or paused campaign: only a manager or admin can change it",
+      "campaignSending": "Cannot delete a campaign that is currently sending",
+      "opportunityNotFound": "Opportunity not found",
+      "noPendingApproval": "This deal has no pending approval request.",
+      "activateUser": "Failed to activate user",
+      "deactivateSelf": "Cannot deactivate yourself",
+      "deactivateUser": "Failed to deactivate user",
+      "deleteSelf": "Cannot delete yourself",
+      "deleteUser": "Failed to delete user",
+      "revokeTokens": "Failed to revoke API tokens",
+      "removeOwnAdminRole": "Cannot remove your own admin role",
+      "updateRole": "Failed to update user role"
+    }
+  },
+  "CampaignsPage": {
+    "title": "Campaigns",
+    "description": "Manage your email campaigns",
+    "new": "+ New Campaign",
+    "all": "All Campaigns",
+    "empty": "No campaigns found.",
+    "deleted": "Campaign has been deleted",
+    "allStatuses": "All Statuses",
+    "scheduledAt": "Scheduled At",
+    "recipients": "Recipients",
+    "template": "Template",
+    "status": {
+      "draft": "draft",
+      "scheduled": "scheduled",
+      "sending": "sending",
+      "sent": "sent",
+      "paused": "paused"
+    },
+    "templates": {
+      "pageTitle": "Campaign Templates",
+      "pageDescription": "Reusable email templates",
+      "title": "Templates",
+      "new": "+ New Template",
+      "empty": "No templates found",
+      "subject": "Subject Default",
+      "deleted": "Template has been deleted"
+    },
+    "targets": {
+      "title": "Targets",
+      "description": "Manage your marketing and sales targets",
+      "new": "+ New Target",
+      "createTitle": "Create new Target",
+      "createDescription": "Add a new target to your CRM system.",
+      "empty": "No targets found",
+      "filterPlaceholder": "Filter by last name ...",
+      "updateTitle": "Update Target - {name}",
+      "updateDescription": "Update target details",
+      "deleted": "Target has been deleted",
+      "enrichSelected": "Enrich {count} targets",
+      "export": "Export",
+      "exportCsv": "Export CSV",
+      "exportExcel": "Export Excel"
+    },
+    "targetLists": {
+      "title": "Target Lists",
+      "description": "Manage your target lists for campaigns and outreach",
+      "empty": "No target lists found",
+      "deleted": "Target list has been deleted",
+      "new": "+ New List",
+      "createTitle": "Create Target List",
+      "createDescription": "Create a new list to group your targets for campaigns or outreach.",
+      "name": "Name *",
+      "namePlaceholder": "Q1 Outreach List",
+      "descriptionPlaceholder": "A list of targets for Q1 outreach campaign",
+      "nameRequired": "Name is required.",
+      "created": "Target list created successfully",
+      "creating": "Creating..."
     }
   }
 }

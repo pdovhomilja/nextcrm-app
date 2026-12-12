@@ -8,12 +8,15 @@ import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
 import Link from "next/link";
+import type { useTranslations } from "next-intl";
 
-export const columns: ColumnDef<Account>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<Account>[] => [
   {
     accessorKey: "createdAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Created" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.created")} />
     ),
     cell: ({ row }) => (
       <div className="">
@@ -25,14 +28,15 @@ export const columns: ColumnDef<Account>[] = [
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
       <div className="w-[150px]">
         {(row.getValue("assigned_to_user") as { name?: string } | null)?.name ??
-          "Unassigned"}
+          t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: true,
@@ -40,8 +44,9 @@ export const columns: ColumnDef<Account>[] = [
   },
   {
     accessorKey: "name",
+    meta: { title: t("DataTable.columns.name") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
 
     cell: ({ row }) => (
@@ -54,8 +59,9 @@ export const columns: ColumnDef<Account>[] = [
   },
   {
     accessorKey: "email",
+    meta: { title: t("DataTable.columns.email") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="E-mail" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.email")} />
     ),
 
     cell: ({ row }) => <div className="w-[150px]">{row.getValue("email")}</div>,
@@ -64,8 +70,9 @@ export const columns: ColumnDef<Account>[] = [
   },
   {
     accessorKey: "contacts",
+    meta: { title: t("DataTable.columns.accountContact") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Account contact" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.accountContact")} />
     ),
 
     cell: ({ row }) => (
@@ -80,8 +87,9 @@ export const columns: ColumnDef<Account>[] = [
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -97,7 +105,7 @@ export const columns: ColumnDef<Account>[] = [
           {status.icon && (
             <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{t(`CrmPage.accounts.status.${status.value}`)}</span>
         </div>
       );
     },

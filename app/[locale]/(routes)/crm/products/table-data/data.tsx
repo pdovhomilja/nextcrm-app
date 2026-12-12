@@ -13,12 +13,10 @@ import {
 export const productTypes = [
   {
     value: "PRODUCT",
-    label: "Product",
     icon: BoxIcon,
   },
   {
     value: "SERVICE",
-    label: "Service",
     icon: WrenchIcon,
   },
 ];
@@ -26,17 +24,14 @@ export const productTypes = [
 export const productStatuses = [
   {
     value: "DRAFT",
-    label: "Draft",
     icon: FileEditIcon,
   },
   {
     value: "ACTIVE",
-    label: "Active",
     icon: CheckCircle2Icon,
   },
   {
     value: "ARCHIVED",
-    label: "Archived",
     icon: ArchiveIcon,
   },
 ];

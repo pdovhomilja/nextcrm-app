@@ -28,6 +28,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { deleteContact } from "@/actions/crm/contacts/delete-contact";
+import { listErrorText } from "@/lib/list-action-error";
 
 type ConfigItem = { id: string; name: string };
 
@@ -42,6 +43,7 @@ export function DataTableRowActions<TData>({
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
   const t = useTranslations("CrmPage");
+  const tTable = useTranslations("DataTable");
   const contact = opportunitySchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -54,12 +56,12 @@ export function DataTableRowActions<TData>({
     try {
       const result = await deleteContact(contact?.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Contact has been deleted");
+        toast.success(t("contacts.deleted"));
       }
     } catch (error) {
-      toast.error("Something went wrong while deleting contact. Please try again.");
+      toast.error(t("contacts.deleteFailed"));
     } finally {
       setLoading(false);
       setOpen(false);
@@ -79,8 +81,12 @@ export function DataTableRowActions<TData>({
       <Sheet open={updateOpen} onOpenChange={setUpdateOpen}>
         <SheetContent className="w-full md:max-w-[771px] overflow-y-auto">
           <SheetHeader>
-            <SheetTitle>Update Contact - {contact?.first_name} {contact?.last_name}</SheetTitle>
-            <SheetDescription>Update contact details</SheetDescription>
+            <SheetTitle>
+              {t("contacts.updateTitle", {
+                name: [contact.first_name, contact.last_name].filter(Boolean).join(" "),
+              })}
+            </SheetTitle>
+            <SheetDescription>{t("contacts.updateDescription")}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-4">
             <UpdateContactForm
@@ -98,21 +104,21 @@ export function DataTableRowActions<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
           <DropdownMenuItem
             onClick={() => router.push(`/crm/contacts/${contact?.id}`)}
           >
-            View
+            {tTable("actions.view")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setUpdateOpen(true)}>
-            Update
+            {tTable("actions.update")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {tTable("actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>

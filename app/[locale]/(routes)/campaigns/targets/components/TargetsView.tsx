@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 import {
   Card,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { columns } from "../table-components/columns";
+import { getColumns } from "../table-components/columns";
 import { NewTargetForm } from "./NewTargetForm";
 import { TargetsDataTable } from "../table-components/data-table";
 import { useRouter } from "next/navigation";
@@ -25,9 +25,13 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import ImportTargetsModal from "@/components/modals/ImportTargetsModal";
+import { useTranslations } from "next-intl";
 
 const TargetsView = ({ data }: any) => {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage.targets");
+  const tAll = useTranslations();
+  const columns = useMemo(() => getColumns(tAll), [tAll]);
   const [open, setOpen] = useState(false);
 
   return (
@@ -39,7 +43,7 @@ const TargetsView = ({ data }: any) => {
               onClick={() => router.push("/campaigns/targets")}
               className="cursor-pointer"
             >
-              Targets
+              {t("title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -47,13 +51,13 @@ const TargetsView = ({ data }: any) => {
             <ImportTargetsModal />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button size="sm">+ New Target</Button>
+                <Button size="sm">{t("new")}</Button>
               </SheetTrigger>
               <SheetContent className="max-w-2xl overflow-y-auto">
                 <SheetHeader>
-                  <SheetTitle>Create new Target</SheetTitle>
+                  <SheetTitle>{t("createTitle")}</SheetTitle>
                   <SheetDescription>
-                    Add a new target to your CRM system.
+                    {t("createDescription")}
                   </SheetDescription>
                 </SheetHeader>
                 <div className="mt-6 space-y-4">
@@ -68,7 +72,7 @@ const TargetsView = ({ data }: any) => {
 
       <CardContent>
         {!data || data.length === 0 ? (
-          "No targets found"
+          t("empty")
         ) : (
           <TargetsDataTable data={data} columns={columns} />
         )}

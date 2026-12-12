@@ -9,8 +9,12 @@ import { AdminUser } from "../table-data/schema";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { formatDistanceToNowStrict } from "date-fns";
+import type { useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 
-export const columns: ColumnDef<AdminUser>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate, locale: string): ColumnDef<AdminUser>[] => [
   /*   {
     accessorKey: "id",
     header: ({ column }) => (
@@ -22,8 +26,9 @@ export const columns: ColumnDef<AdminUser>[] = [
   }, */
   {
     accessorKey: "created_on",
+    meta: { title: t("DataTable.columns.dateCreated") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Date created" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.dateCreated")} />
     ),
     cell: ({ row }) => (
       <div className="w-[130px]">
@@ -36,7 +41,7 @@ export const columns: ColumnDef<AdminUser>[] = [
   {
     accessorKey: "lastLoginAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Last login" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.lastLogin")} />
     ),
     cell: ({ row }) => (
       <div className="min-w-[150px]">
@@ -45,6 +50,7 @@ export const columns: ColumnDef<AdminUser>[] = [
           new Date(row.original.lastLoginAt || new Date()),
           {
             addSuffix: true,
+            locale: dateFnsLocale(locale),
           }
         )}
       </div>
@@ -54,8 +60,9 @@ export const columns: ColumnDef<AdminUser>[] = [
   },
   {
     accessorKey: "name",
+    meta: { title: t("DataTable.columns.personName") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.personName")} />
     ),
 
     cell: ({ row }) => <div className="">{row.getValue("name")}</div>,
@@ -64,8 +71,9 @@ export const columns: ColumnDef<AdminUser>[] = [
   },
   {
     accessorKey: "email",
+    meta: { title: t("DataTable.columns.email") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="E-mail" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.email")} />
     ),
 
     cell: ({ row }) => <div className="">{row.getValue("email")}</div>,
@@ -74,12 +82,13 @@ export const columns: ColumnDef<AdminUser>[] = [
   },
   {
     accessorKey: "role",
+    meta: { title: t("DataTable.columns.role") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Role" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.role")} />
     ),
 
     cell: ({ row }) => (
-      <div className="">{row.original.role ?? "user"}</div>
+      <div className="">{t(`AdminPage.users.roleValues.${row.original.role ?? "user"}`)}</div>
     ),
     enableSorting: true,
     enableHiding: true,
@@ -90,8 +99,9 @@ export const columns: ColumnDef<AdminUser>[] = [
 
   {
     accessorKey: "userStatus",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -107,7 +117,7 @@ export const columns: ColumnDef<AdminUser>[] = [
           {status.icon && (
             <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{t(`AdminPage.users.status.${status.value}`)}</span>
         </div>
       );
     },
@@ -117,8 +127,9 @@ export const columns: ColumnDef<AdminUser>[] = [
   },
   {
     accessorKey: "userLanguage",
+    meta: { title: t("DataTable.columns.language") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Language" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.language")} />
     ),
 
     cell: ({ row }) => <div className="">{row.getValue("userLanguage")}</div>,
