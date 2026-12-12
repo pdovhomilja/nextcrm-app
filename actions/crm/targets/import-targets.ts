@@ -72,7 +72,7 @@ export async function importTargets(
   if (valid.length > 0) {
     // Inherit global suppression: a re-imported address that previously
     // unsubscribed must never become emailable again via import.
-    const emails = valid.map((v) => v.email).filter(Boolean) as string[];
+    const emails = [...new Set(valid.map((v) => v.email).filter(Boolean) as string[])];
     if (emails.length > 0) {
       const suppressed = await prismadb.crm_Targets.findMany({
         where: {

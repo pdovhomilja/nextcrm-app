@@ -72,6 +72,31 @@ describe("importTargets suppression inheritance", () => {
     expect(fresh.do_not_email).toBeUndefined();
   });
 
+  it("deduplicates lookup emails without dropping imported rows", async () => {
+    (prismadb.crm_Targets.findMany as jest.Mock).mockResolvedValue([
+      { email: "optedout@acme.com" },
+    ]);
+
+    const result = await importTargets(
+      makeFormData("email,last_name\noptedout@acme.com,Doe\noptedout@acme.com,Roe\nfresh@acme.com,Smith\n,Jones")
+    );
+
+    expect(prismadb.crm_Targets.findMany).toHaveBeenCalledWith({
+      where: {
+        do_not_email: true,
+        email: { in: ["optedout@acme.com", "fresh@acme.com"], mode: "insensitive" },
+      },
+      select: { email: true },
+    });
+    const rows = (prismadb.crm_Targets.createMany as jest.Mock).mock.calls[0][0].data;
+    expect(rows).toHaveLength(4);
+    expect(rows[0].do_not_email).toBe(true);
+    expect(rows[1].do_not_email).toBe(true);
+    expect(rows[2].do_not_email).toBeUndefined();
+    expect(rows[3].do_not_email).toBeUndefined();
+    expect(result).toEqual({ imported: 4, skipped: 0, errors: [] });
+  });
+
   it("skips the suppression lookup when no rows have emails", async () => {
     await importTargets(makeFormData("last_name\nDoe"));
     expect(prismadb.crm_Targets.findMany).not.toHaveBeenCalled();
