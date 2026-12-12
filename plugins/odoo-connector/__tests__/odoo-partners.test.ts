@@ -76,6 +76,14 @@ describe("salesperson", () => {
     expect(await salesperson(ctx, client, "nobody")).toBe(false);
   });
 
+  it("prefers the user whose login matches over one who only has the e-mail", async () => {
+    const { ctx, client, sales } = mkOrders();
+    sales.users.unshift({ id: 1, login: "shared", email: "rep@x.example" });
+    expect(await salesperson(ctx, client, "u-rep")).toBe(9);
+    sales.users.pop();
+    expect(await salesperson(ctx, client, "u-rep")).toBe(1);
+  });
+
   // [the owner's e-mail, another user's e-mail that Odoo's =ilike alone would return for it]
   it.each([
     ["a_b@x.example", "axb@x.example"],

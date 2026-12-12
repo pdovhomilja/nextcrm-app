@@ -28,7 +28,7 @@ export async function salesperson(ctx: Ctx, client: OdooClient, ownerId: string 
   const pattern = email.replace(/[\\%_]/g, "\\$&");
   const rows = await client.call<{ id: number; login?: string; email?: string | false }[]>("res.users", "search_read", { domain: ["|", ["login", "=ilike", pattern], ["email", "=ilike", pattern]], fields: ["id", "login", "email"] });
   const same = (v: unknown) => typeof v === "string" && v.toLowerCase() === email.toLowerCase();
-  const u = rows.find((r) => same(r.login) || same(r.email));
+  const u = rows.find((r) => same(r.login)) ?? rows.find((r) => same(r.email));
   return u?.id ?? false;
 }
 
