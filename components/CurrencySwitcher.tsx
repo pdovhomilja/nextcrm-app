@@ -30,7 +30,7 @@ export function CurrencySwitcher() {
           >
             <span className="w-6 text-center">{c.symbol}</span>
             <span className="font-medium">{c.code}</span>
-            <span className="ml-auto text-xs text-muted-foreground">{c.name}</span>
+            <span className="ms-auto text-xs text-muted-foreground">{c.name}</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -29,13 +29,13 @@ export function DataTableToolbar<TData>({
         <div className="flex items-center gap-2">
           <div className="flex rounded-md border">
             <button
-              className={`px-2 py-1 text-xs ${searchMode === "name" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-l-md`}
+              className={`px-2 py-1 text-xs ${searchMode === "name" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-s-md`}
               onClick={() => { setSearchMode("name"); table.setGlobalFilter(""); }}
             >
               Name
             </button>
             <button
-              className={`px-2 py-1 text-xs ${searchMode === "content" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-r-md`}
+              className={`px-2 py-1 text-xs ${searchMode === "content" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-e-md`}
               onClick={() => { setSearchMode("content"); table.getColumn("document_name")?.setFilterValue(""); }}
             >
               Content
@@ -81,7 +81,7 @@ export function DataTableToolbar<TData>({
             className="h-8 px-2 lg:px-3"
           >
             {t("dataTable.reset")}
-            <Cross2Icon className="ml-2 h-4 w-4" />
+            <Cross2Icon className="ms-2 h-4 w-4" />
           </Button>
         )}
       </div>

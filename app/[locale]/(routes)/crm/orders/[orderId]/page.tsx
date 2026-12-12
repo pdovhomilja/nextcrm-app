@@ -12,6 +12,7 @@ import { OrderView } from "../components/OrderView";
 import { OrderActions } from "../components/OrderActions";
 import { OrderHistory } from "../components/OrderHistory";
 import { StatusBadge } from "../components/StatusBadge";
+import { isolate } from "@/i18n/isolate";
 
 export default async function OrderPage(props: { params: Promise<{ orderId: string }> }) {
   const { orderId } = await props.params;
@@ -27,16 +28,16 @@ export default async function OrderPage(props: { params: Promise<{ orderId: stri
   ]);
   const actor = { type: "user" as const, userId: user.id, role: user.role };
   return (
-    <Container title={`${t("title")} ${order.number}`} description={order.accountName ?? ""}>
+    <Container title={<span>{t("title")} <bdi>{order.number}</bdi></span>} description={order.accountName ?? ""}>
       <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <StatusBadge status={order.status} />
           <Link className="underline" href={`/crm/accounts/${order.accountId}`}>{order.accountName}</Link>
           {order.ownerName && <span>{t("owner")}: {order.ownerName}</span>}
-          {order.orderDate && <span>{t("date")}: {order.orderDate}</span>}
-          {order.status === "PENDING_APPROVAL" && order.approvalRequestedAt && <span>{t("approvalPending", { date: order.approvalRequestedAt.slice(0, 10) })}</span>}
-          {order.approvedAt && <span>{t("approved", { date: order.approvedAt.slice(0, 10) })}</span>}
-          {order.status === "DRAFT" && order.approvalNote && <span className="text-destructive">{t("rejected", { note: order.approvalNote })}</span>}
+          {order.orderDate && <span>{t("date")}: <bdi>{order.orderDate}</bdi></span>}
+          {order.status === "PENDING_APPROVAL" && order.approvalRequestedAt && <span>{isolate(t("approvalPending", { date: order.approvalRequestedAt.slice(0, 10) }), order.approvalRequestedAt.slice(0, 10))}</span>}
+          {order.approvedAt && <span>{isolate(t("approved", { date: order.approvedAt.slice(0, 10) }), order.approvedAt.slice(0, 10))}</span>}
+          {order.status === "DRAFT" && order.approvalNote && <span className="text-destructive">{isolate(t("rejected", { note: order.approvalNote }), order.approvalNote)}</span>}
         </div>
         <OrderActions key={`${order.status}:${order.updatedAt}`} order={order} editorOpen={editable && !!form} />
         <Tabs defaultValue="order">

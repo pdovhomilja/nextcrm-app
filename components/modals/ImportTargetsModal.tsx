@@ -166,7 +166,7 @@ const ImportTargetsModal = () => {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          <Upload className="h-4 w-4 mr-2" />
+          <Upload className="h-4 w-4 me-2" />
           Import CSV / Excel
         </Button>
       </DialogTrigger>
@@ -174,7 +174,7 @@ const ImportTargetsModal = () => {
         <DialogHeader>
           <DialogTitle>
             Import Targets
-            <span className="ml-2 text-sm font-normal text-muted-foreground">
+            <span className="ms-2 text-sm font-normal text-muted-foreground">
               Step {step === "upload" ? 1 : step === "mapping" ? 2 : 3} of 3
             </span>
           </DialogTitle>
@@ -230,7 +230,7 @@ const ImportTargetsModal = () => {
                     <span className="text-sm">
                       {field.label}
                       {field.required && (
-                        <span className="text-destructive ml-1">*</span>
+                        <span className="text-destructive ms-1">*</span>
                       )}
                     </span>
                     <Select
@@ -331,7 +331,7 @@ const ImportTargetsModal = () => {
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    <Loader2 className="h-4 w-4 me-2 animate-spin" />
                     Importing…
                   </>
                 ) : (

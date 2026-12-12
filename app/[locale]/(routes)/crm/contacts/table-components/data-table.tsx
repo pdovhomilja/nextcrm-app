@@ -110,7 +110,7 @@ export function ContactsDataTable<TData, TValue>({
                   variant="outline"
                   onClick={() => setBulkEnrichOpen(true)}
                 >
-                  <Sparkles className="h-4 w-4 mr-1 text-orange-500" />
+                  <Sparkles className="h-4 w-4 me-1 text-orange-500" />
                   Enrich {table.getSelectedRowModel().rows.length} contacts
                 </Button>
               </div>

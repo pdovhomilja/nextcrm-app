@@ -129,7 +129,7 @@ export function SimilarRecordsDrawer({
               <button
                 key={record.id}
                 onClick={() => handleRecordClick(record.href)}
-                className="w-full text-left flex items-center justify-between rounded-md border px-3 py-2 hover:bg-muted transition-colors"
+                className="w-full text-start flex items-center justify-between rounded-md border px-3 py-2 hover:bg-muted transition-colors"
               >
                 <div>
                   <p className="font-medium text-sm">{record.name}</p>

@@ -197,7 +197,7 @@ const columns: ColumnDef<Campaign>[] = [
     id: "recipients",
     header: "Recipients",
     cell: ({ row }) => (
-      <div className="text-right tabular-nums">
+      <div className="text-end tabular-nums">
         {row.original._count?.sends ?? 0}
       </div>
     ),
@@ -311,7 +311,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   className="h-8 px-2 lg:px-3"
                 >
                   Reset
-                  <Cross2Icon className="ml-2 h-4 w-4" />
+                  <Cross2Icon className="ms-2 h-4 w-4" />
                 </Button>
               )}
             </div>
@@ -408,7 +408,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   disabled={!table.getCanPreviousPage()}
                 >
                   <span className="sr-only">Go to first page</span>
-                  <DoubleArrowLeftIcon className="h-4 w-4" />
+                  <DoubleArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
                   variant="outline"
@@ -417,7 +417,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   disabled={!table.getCanPreviousPage()}
                 >
                   <span className="sr-only">Go to previous page</span>
-                  <ChevronLeftIcon className="h-4 w-4" />
+                  <ChevronLeftIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
                   variant="outline"
@@ -426,7 +426,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   disabled={!table.getCanNextPage()}
                 >
                   <span className="sr-only">Go to next page</span>
-                  <ChevronRightIcon className="h-4 w-4" />
+                  <ChevronRightIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
                   variant="outline"
@@ -437,7 +437,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   disabled={!table.getCanNextPage()}
                 >
                   <span className="sr-only">Go to last page</span>
-                  <DoubleArrowRightIcon className="h-4 w-4" />
+                  <DoubleArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
               </div>
             </div>
