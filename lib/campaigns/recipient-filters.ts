@@ -24,7 +24,8 @@ export function eligibleFollowUpSendsWhere(step0Id: string, sendTo: string | nul
   } satisfies Prisma.crm_campaign_sendsWhereInput;
 }
 
-// Last-gate guard used by campaign send-step just before dispatching to Resend.
+// First check in campaign send-step, on the send and its own target. The last
+// one before Resend is isSuppressedAddress, which looks at the address.
 // Returns a skip reason, or null when the send may proceed.
 export function sendStepSkipReason(sendRecord: {
   status: string;

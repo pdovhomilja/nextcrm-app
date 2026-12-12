@@ -24,6 +24,7 @@ jest.mock("@/lib/prisma", () => ({
     crm_campaign_steps: { findFirst: jest.fn(), findUnique: jest.fn(), findMany: jest.fn() },
     crm_TargetLists: { findMany: jest.fn() },
     crm_campaign_sends: { createMany: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
+    $queryRaw: jest.fn(),
   },
 }));
 
@@ -40,6 +41,7 @@ const db = prismadb as unknown as {
   crm_campaign_steps: Record<"findFirst" | "findUnique" | "findMany", jest.Mock>;
   crm_TargetLists: Record<"findMany", jest.Mock>;
   crm_campaign_sends: Record<"createMany" | "findMany" | "findUnique" | "update" | "updateMany" | "count", jest.Mock>;
+  $queryRaw: jest.Mock;
 };
 
 function fakeStep() {
@@ -86,6 +88,7 @@ function seedCampaign(campaign: { status: string; deletedAt: Date | null }, send
   db.crm_campaign_sends.update.mockResolvedValue({});
   db.crm_campaign_sends.updateMany.mockResolvedValue({ count: 1 });
   db.crm_campaign_sends.count.mockResolvedValue(1);
+  db.$queryRaw.mockResolvedValue([{ suppressed: false }]);
   db.crm_campaigns.updateMany.mockResolvedValue({ count: 0 });
   mockResendSend.mockResolvedValue({ data: { id: "resend-1" }, error: null });
 }

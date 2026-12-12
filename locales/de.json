@@ -677,6 +677,7 @@
     "title": "Rechnungen",
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
+    "fxRateUnavailable": "Der Wechselkurs von {from} zu {to} konnte nicht abgerufen werden. Die Rechnung ist weiterhin ein Entwurf. Versuchen Sie es in einigen Minuten erneut. Wenn der Fehler bestehen bleibt, fragen Sie Ihren Administrator, ob diese Währung unterstützt wird.",
     "search": "Rechnungen suchen...",
     "status": {
       "DRAFT": "Entwurf",

@@ -69,6 +69,7 @@ import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
 import { addPayment } from "@/actions/invoices/add-payment";
+import { fetchFxRate } from "@/lib/invoices/fx";
 import { prismadb } from "@/lib/prisma";
 
 /* ------------------------------------------------------------------
@@ -228,6 +229,7 @@ describe("Invoice lifecycle", () => {
     createdInvoiceIds.push(draft.id);
 
     const issued = await issueInvoice({ invoiceId: draft.id });
+    if ("error" in issued) throw new Error(issued.error);
     expect(issued.status).toBe("ISSUED");
     expect(issued.number).toBeTruthy();
     expect(typeof issued.number).toBe("string");
@@ -238,6 +240,31 @@ describe("Invoice lifecycle", () => {
     });
     expect(fresh.billingSnapshot).toBeTruthy();
     expect(fresh.fxRateToBase).toBeTruthy();
+  });
+
+  it("leaves the draft untouched when the exchange rate is unavailable", async () => {
+    const draft = await createInvoice(draftPayload());
+    createdInvoiceIds.push(draft.id);
+    const read = () =>
+      prismadb.invoices.findUniqueOrThrow({
+        where: { id: draft.id },
+        include: { lineItems: true, activity: true },
+      });
+    const before = await read();
+
+    jest.mocked(fetchFxRate).mockRejectedValueOnce(new Error("FX fetch failed: 503"));
+    const result = await issueInvoice({ invoiceId: draft.id });
+
+    expect(result).toEqual({
+      error: "FX_RATE_UNAVAILABLE",
+      from: "USD",
+      to: expect.stringMatching(/^[A-Z]{3}$/),
+    });
+    expect(await read()).toEqual(before);
+    expect(before.status).toBe("DRAFT");
+
+    // The same draft can be issued once the rate is back
+    expect(await issueInvoice({ invoiceId: draft.id })).toMatchObject({ status: "ISSUED" });
   });
 
   it("adds payments and transitions through PARTIALLY_PAID to PAID", async () => {

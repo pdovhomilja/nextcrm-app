@@ -37,7 +37,7 @@ describe("unsubscribe global opt-out", () => {
         do_not_email: false,
         OR: [
           { id: "t-1" },
-          { email: { equals: "jane@acme.com", mode: "insensitive" } },
+          { email: { in: ["jane@acme.com"], mode: "insensitive" } },
         ],
       },
       data: { do_not_email: true, do_not_email_at: expect.any(Date) },
@@ -98,7 +98,7 @@ describe("unsubscribe global opt-out", () => {
         do_not_email: false,
         OR: [
           { id: "t-1" },
-          { email: { equals: "Jane@Acme.COM", mode: "insensitive" } },
+          { email: { in: ["Jane@Acme.COM"], mode: "insensitive" } },
         ],
       },
       data: { do_not_email: true, do_not_email_at: expect.any(Date) },
