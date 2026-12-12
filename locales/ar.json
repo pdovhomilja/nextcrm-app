@@ -248,6 +248,7 @@
     "name": "اسم الفرصة",
     "closeDate": "تاريخ الإغلاق المتوقع",
     "closeDatePlaceholder": "اختر تاريخ الإغلاق المتوقع",
+    "deliveryDeadlinePlaceholder": "اختر الموعد النهائي للتسليم",
     "salesType": "نوع البيع",
     "salesTypePlaceholder": "اختر النوع",
     "saleStage": "مرحلة البيع",
