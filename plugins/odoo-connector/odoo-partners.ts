@@ -24,7 +24,11 @@ export async function salesperson(ctx: Ctx, client: OdooClient, ownerId: string 
   const owner = ownerId ? await ctx.data.users.get(ownerId) : null;
   const email = typeof owner?.email === "string" ? owner.email : null;
   if (!email) return false;
-  const [u] = await client.call<{ id: number }[]>("res.users", "search_read", { domain: ["|", ["login", "=ilike", email], ["email", "=ilike", email]], fields: ["id"], limit: 1 });
+  // =ilike is a pattern match that also ignores accents: escape the pattern characters, then keep only the exact address.
+  const pattern = email.replace(/[\\%_]/g, "\\$&");
+  const rows = await client.call<{ id: number; login?: string; email?: string | false }[]>("res.users", "search_read", { domain: ["|", ["login", "=ilike", pattern], ["email", "=ilike", pattern]], fields: ["id", "login", "email"] });
+  const same = (v: unknown) => typeof v === "string" && v.toLowerCase() === email.toLowerCase();
+  const u = rows.find((r) => same(r.login) || same(r.email));
   return u?.id ?? false;
 }
 
