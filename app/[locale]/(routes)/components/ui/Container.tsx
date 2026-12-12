@@ -3,7 +3,7 @@ import { Separator } from "@/components/ui/separator";
 import React from "react";
 
 interface ContainerProps {
-  title: string;
+  title: React.ReactNode;
   description: string;
   visibility?: string;
   children: React.ReactNode;

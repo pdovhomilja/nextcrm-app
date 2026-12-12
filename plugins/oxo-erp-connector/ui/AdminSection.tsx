@@ -3,6 +3,7 @@ import { localTime, type Settings, type Secrets } from "../settings";
 import { K, type Conflict, type ReportRow, type RunSummary } from "../store";
 import { summaryText } from "../sync";
 import { catalogData, ordersData } from "./data";
+import { isolate } from "./isolate";
 
 function Rows({ title, rows }: { title: string; rows: ReportRow[] }) {
   if (!rows.length) return null;
@@ -10,7 +11,7 @@ function Rows({ title, rows }: { title: string; rows: ReportRow[] }) {
     <div>
       <h4 className="font-medium">{title}</h4>
       <ul className="text-xs">{rows.map((r) => (
-        <li key={r.customerId}>{r.name} (#{r.customerId}){r.accountId ? <> → <a className="underline" href={`/crm/accounts/${r.accountId}`}>{r.accountId.slice(0, 8)}</a></> : null}</li>
+        <li key={r.customerId} className="[unicode-bidi:normal]"><bdi>{r.name}</bdi> (#{r.customerId}){r.accountId ? <> <span className="inline-block rtl:rotate-180">→</span> <a className="underline" href={`/crm/accounts/${r.accountId}`}>{r.accountId.slice(0, 8)}</a></> : null}</li>
       ))}</ul>
     </div>
   );
@@ -27,12 +28,12 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
   return (
     <div className="space-y-3 rounded-md border p-4 text-sm">
       {ctx.settings.dryRun && <p className="font-medium text-amber-600">{ctx.t("admin.dryRun")}</p>}
-      <p>{ctx.t("admin.lastRun")}: {last ? `${time(last.at)} · ${summaryText(ctx, last)}` : ctx.t("admin.never")}</p>
-      {next && !ctx.settings.dryRun && <p>{ctx.t("admin.nextRun")}: {time(next.toISOString())}</p>}
+      <p>{ctx.t("admin.lastRun")}: {last ? <><bdi>{time(last.at)}</bdi> · {summaryText(ctx, last)}</> : ctx.t("admin.never")}</p>
+      {next && !ctx.settings.dryRun && <p>{ctx.t("admin.nextRun")}: <bdi>{time(next.toISOString())}</bdi></p>}
       {last?.catalog && last.catalog.listsMissing.length > 0 && <p className="text-destructive">{ctx.t("admin.listsMissing", { ids: last.catalog.listsMissing.join(", ") })}</p>}
       {report && (
         <div className="space-y-1">
-          <h3 className="font-medium">{ctx.t("admin.report", { date: time(report.at) })}</h3>
+          <h3 className="font-medium">{isolate(ctx.t("admin.report", { date: time(report.at) }), time(report.at))}</h3>
           <p>{summaryText(ctx, report)}</p>
           <Rows title={ctx.t("admin.nameLinks")} rows={report.rows.name} />
           <Rows title={ctx.t("admin.createdRows")} rows={report.rows.created} />
@@ -56,7 +57,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
         <p className="text-muted-foreground">{ctx.t("admin.priceListsHelp")}</p>
         {c.lists ? (
           <div>
-            <p>{ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) })}</p>
+            <p>{isolate(ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) }), time(c.loadedAt!))}</p>
             <table className="mt-1 text-xs">
               <tbody>{c.lists.map((l) => (
                 <tr key={l.id}><td className="pe-3">{l.chosen ? "✓" : ""}</td><td className="pe-3">{l.id}</td><td className="pe-3">{l.name}</td><td className="pe-3">{l.currency}</td><td>{l.rules}</td></tr>
@@ -76,7 +77,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
         <h3 className="font-medium">{ctx.t("admin.orders")}</h3>
         {!o.enabled ? <p className="text-muted-foreground">{ctx.t("admin.ordersOff")}</p> : <p>{ctx.t("admin.ordersCounts", { waiting: o.waiting, sent: o.sent, failed: o.failed.length })}</p>}
         {o.pending > 0 && <p>{ctx.t("admin.pending", { count: o.pending })}</p>}
-        {o.paused && <p className="text-destructive">{ctx.t("admin.ordersPaused", { date: time(o.paused.at), reason: o.paused.reason })}</p>}
+        {o.paused && <p className="text-destructive">{isolate(ctx.t("admin.ordersPaused", { date: time(o.paused.at), reason: o.paused.reason }), time(o.paused.at))}</p>}
         {o.failed.length > 0 && (
           <ul className="text-xs">{o.failed.map((f) => <li key={f.orderId}><a className="underline" href={`/crm/orders/${f.orderId}`}>{f.number}</a> · {f.reason}</li>)}</ul>
         )}

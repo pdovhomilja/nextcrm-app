@@ -106,7 +106,7 @@ Do not edit `CHANGELOG.md` or the `version` field in `package.json` by hand.
 
 - TypeScript in strict mode. Avoid `any`; replacing existing `any` types is welcome cleanup.
 - Use the `@/` path alias for imports.
-- UI uses shadcn/ui components from `components/ui` and Tailwind CSS classes.
+- UI uses shadcn/ui components from `components/ui` and Tailwind CSS classes. Name sides logically (`ms-2`, `text-start`, not `ml-2`, `text-left`), so pages also work [right to left](/docs/developers/i18n#right-to-left-layout).
 - Keep changes focused. Do not reformat or refactor code your change does not need.
 
 ### Data and security
@@ -125,7 +125,7 @@ NextCRM is one generic product used by many independent instances. Core changes 
 
 ### Translations
 
-User-facing strings go through next-intl. Add every new key to all four files in `locales/`. See [Internationalization](/docs/developers/i18n).
+User-facing strings go through next-intl. Add every new key to every file in `locales/`. See [Internationalization](/docs/developers/i18n).
 
 ## Security issues
 

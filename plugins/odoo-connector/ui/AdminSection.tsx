@@ -3,6 +3,7 @@ import { localTime, type Settings, type Secrets } from "../settings";
 import { K, type Conflict, type RunSummary } from "../store";
 import { summaryText } from "../sync";
 import { catalogData, ordersData } from "./data";
+import { isolate } from "./isolate";
 
 export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>) {
   const last = await ctx.store.get<RunSummary>(K.lastRun);
@@ -14,8 +15,8 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
   return (
     <div className="space-y-3 rounded-md border p-4 text-sm">
       {ctx.settings.dryRun && <p className="font-medium text-amber-600">{ctx.t("admin.dryRun")}</p>}
-      <p>{ctx.t("admin.lastRun")}: {last ? `${time(last.at)} · ${summaryText(ctx, last)}` : ctx.t("admin.never")}</p>
-      {next && <p>{ctx.t("admin.nextRun")}: {time(next.toISOString())}</p>}
+      <p>{ctx.t("admin.lastRun")}: {last ? <><bdi>{time(last.at)}</bdi> · {summaryText(ctx, last)}</> : ctx.t("admin.never")}</p>
+      {next && <p>{ctx.t("admin.nextRun")}: <bdi>{time(next.toISOString())}</bdi></p>}
       <div>
         <h3 className="mb-1 font-medium">{ctx.t("admin.conflicts")}</h3>
         {conflicts.length === 0 ? <p className="text-muted-foreground">{ctx.t("admin.conflictsEmpty")}</p> : (
@@ -32,7 +33,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
         <p className="text-muted-foreground">{ctx.t("admin.priceListsHelp")}</p>
         {c.lists ? (
           <div>
-            <p>{ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) })}</p>
+            <p>{isolate(ctx.t("admin.listsLoadedAt", { date: time(c.loadedAt!) }), time(c.loadedAt!))}</p>
             <table className="mt-1 text-xs">
               <tbody>{c.lists.map((l) => (
                 <tr key={l.id}><td className="pe-3">{l.chosen ? "✓" : ""}</td><td className="pe-3">{l.id}</td><td className="pe-3">{l.name}</td><td className="pe-3">{l.currency}</td><td>{l.rules}</td></tr>
@@ -51,7 +52,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
         {c.progress && c.progress.done < c.progress.total && <p>{ctx.t("admin.compareProgress", c.progress)}</p>}
         {c.compare && (
           <div>
-            <p>{ctx.t("admin.compareResult", { date: time(c.compare.at) })}</p>
+            <p>{isolate(ctx.t("admin.compareResult", { date: time(c.compare.at) }), time(c.compare.at))}</p>
             {!c.compare.ok ? <p className="text-destructive">{ctx.t("admin.compareFailed", { error: c.compare.error ?? "?" })}</p> : (
               <>
                 <ul className="text-xs">{c.compare.lists.map((l) => <li key={l.odooId}>{l.name}: {l.checked - l.failed}/{l.checked}</li>)}</ul>
@@ -77,7 +78,7 @@ export async function AdminSection({ ctx }: AdminSectionProps<Settings, Secrets>
             <ul className="text-xs">{o.imported.failed.map((f) => <li key={f.odooId}>{f.name} · {f.reason}</li>)}</ul>
           </div>
         )}
-        {o.paused && <p className="text-destructive">{ctx.t("admin.ordersPaused", { date: time(o.paused.at), reason: o.paused.reason })}</p>}
+        {o.paused && <p className="text-destructive">{isolate(ctx.t("admin.ordersPaused", { date: time(o.paused.at), reason: o.paused.reason }), time(o.paused.at))}</p>}
         {o.failed.length > 0 && (
           <ul className="text-xs">{o.failed.map((f) => <li key={f.orderId}><a className="underline" href={`/crm/orders/${f.orderId}`}>{f.number}</a> · {f.reason}</li>)}</ul>
         )}

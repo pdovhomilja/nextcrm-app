@@ -57,7 +57,8 @@ Arabic is laid out from right to left. `i18n/direction.ts` decides the direction
 - Use logical Tailwind classes: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `text-start`/`text-end`, `border-s`/`border-e`, `rounded-s-*`/`rounded-e-*`. A unit test (`i18n/__tests__/logical-classes.test.ts`) fails on `ml-*`, `text-left` and the like in `app/`, `components/` and `plugins/`. `space-x-*` and `gap-*` are already logical.
 - Mirror icons that point somewhere (chevrons, arrows, sign-out) with `rtl:rotate-180` or `rtl:-scale-x-100`.
 - `side="right"` on a `Sheet` means the end side, so it opens from the left in Arabic. Tooltips and popovers keep physical sides; use `useDirection()` there.
-- Left-to-right data (emails, phone numbers, URLs, Latin names) needs no markup: `globals.css` lets each block take its reading order from its own text. Keep an Arabic message from starting with a Latin word, or the whole line reads left to right.
+- Left-to-right data (emails, phone numbers, URLs, Latin names) in an element of its own needs no markup: `globals.css` lets each block take its reading order from its own text. Keep an Arabic message from starting with a Latin word, or the whole line reads left to right.
+- Isolate a date, phone number or signed amount that follows translated text in the same element, or Arabic pages show `2026-01-15` as `15-01-2026`. Use `<bdi>` in JSX and `isolate(t("approved", { date }), date)` from `i18n/isolate.tsx` for a value inside a message. A plugin needs its own copy of `isolate`. Do not insert Unicode isolate characters: they end up in copied and exported text.
 - Charts stay left to right, like the other locales.
 
 Emails and generated PDFs do not use this layout and are not translated to Arabic.

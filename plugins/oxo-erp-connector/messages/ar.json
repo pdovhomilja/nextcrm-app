@@ -84,7 +84,7 @@
   "mail": {
     "failingSubject": "مزامنة OXO ERP تفشل",
     "failingText": "فشلت مزامنة OXO ERP ثلاث مرات متتالية. آخر خطأ: {error}",
-    "pausedSubject": "OXO ERP لا يستلم الطلبات",
+    "pausedSubject": "لا يستلم OXO ERP الطلبات",
     "pausedText": "إرسال الطلبات إلى OXO ERP متوقف مؤقتًا: {error}. عندما يقبل OXO ERP الطلبات مجددًا، انقر على اختبار الاتصال.",
     "orderFailedSubject": "لم يُرسَل الطلب {number} إلى OXO ERP",
     "orderFailedText": "تعذّر إرسال الطلب {number} إلى OXO ERP: {error}. أصلح السبب، ثم انقر على إعادة المحاولة في الطلب.",

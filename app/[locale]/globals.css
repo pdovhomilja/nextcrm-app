@@ -149,6 +149,7 @@
   }
 }
 
+/* Under `plaintext`, `start` and `end` follow each text's own direction; these two keep to the page's. */
 @utility text-start {
   &:dir(rtl) {
     text-align: right;
