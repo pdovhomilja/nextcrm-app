@@ -5,6 +5,19 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.50.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.5...v0.50.0) (2026-12-12)
+
+
+### Added
+
+* **crm:** archived account and contact pages with Restore, for whoever may restore them ([#583](https://github.com/pdovhomilja/nextcrm-app/issues/583)) ([805a2d8](https://github.com/pdovhomilja/nextcrm-app/commit/805a2d8ef9de47d71dd872cea648dbc1f2e5e579))
+
+
+### Fixed
+
+* **crm:** a malformed account or contact id shows not found, not a 500 ([#585](https://github.com/pdovhomilja/nextcrm-app/issues/585)) ([17726e6](https://github.com/pdovhomilja/nextcrm-app/commit/17726e6bcbf22c61aa687888cecfa185b8c769dc))
+* **profile:** show the signed-in user's role on the profile badge, translated ([#584](https://github.com/pdovhomilja/nextcrm-app/issues/584)) ([b28a9ce](https://github.com/pdovhomilja/nextcrm-app/commit/b28a9ce5d7fa360c0e726768b7b291cbacadaadd))
+
 ## [0.49.5](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.4...v0.49.5) (2026-12-04)
 
 
