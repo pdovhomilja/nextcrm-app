@@ -5,6 +5,7 @@ import { resolveMergeTags } from "@/lib/campaigns/merge-tags";
 import { renderCampaignEmail } from "@/lib/campaigns/render-email";
 import { sendStepSkipReason } from "@/lib/campaigns/recipient-filters";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
+import { isSuppressedAddress } from "@/lib/campaigns/suppressed-address";
 import { buildUnsubscribeUrl } from "@/lib/campaigns/unsubscribe-url";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
 
@@ -84,6 +85,12 @@ export const campaignSendStep = inngest.createFunction(
       : process.env.RESEND_FROM_EMAIL!;
 
     const result = await step.run("send-email", async () => {
+      // The flag checked above is the target's own; the address may have unsubscribed
+      // as another target. Checked here, so a retry looks again. The message is neutral:
+      // the sender may not see that other target.
+      if (await isSuppressedAddress(sendRecord.email)) {
+        return { data: null, error: { message: "Not sent" } };
+      }
       const resend = await resendHelper();
       const sent = await resend.emails.send({
         from: fromAddress,
