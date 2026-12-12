@@ -221,7 +221,7 @@ export function LineItemsEditor({
               </SelectContent>
             </Select>
 
-            <span className="text-sm font-mono text-right">
+            <span className="text-sm font-mono text-end">
               {lineTotal.toFixed(2)}
             </span>
 

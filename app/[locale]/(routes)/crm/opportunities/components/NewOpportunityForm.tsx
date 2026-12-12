@@ -209,7 +209,7 @@ export function NewOpportunityForm({
                         <Button
                           variant={"outline"}
                           className={cn(
-                            "w-[240px] pl-3 text-left font-normal",
+                            "w-[240px] ps-3 text-start font-normal",
                             !field.value && "text-muted-foreground"
                           )}
                         >
@@ -218,7 +218,7 @@ export function NewOpportunityForm({
                           ) : (
                             <span>{t("closeDatePlaceholder")}</span>
                           )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                         </Button>
                       </FormControl>
                     </PopoverTrigger>
@@ -250,16 +250,16 @@ export function NewOpportunityForm({
                         <Button
                           variant={"outline"}
                           className={cn(
-                            "w-[240px] pl-3 text-left font-normal",
+                            "w-[240px] ps-3 text-start font-normal",
                             !field.value && "text-muted-foreground"
                           )}
                         >
                           {field.value ? (
                             format(field.value, "PPP")
                           ) : (
-                            <span>{t("closeDatePlaceholder")}</span>
+                            <span>{t("deliveryDeadlinePlaceholder")}</span>
                           )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                         </Button>
                       </FormControl>
                     </PopoverTrigger>

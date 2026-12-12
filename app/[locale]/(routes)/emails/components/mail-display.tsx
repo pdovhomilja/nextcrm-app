@@ -131,7 +131,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 </TooltipTrigger>
               </PopoverTrigger>
               <PopoverContent className="flex w-[535px] p-0">
-                <div className="flex flex-col gap-2 border-r px-2 py-4">
+                <div className="flex flex-col gap-2 border-e px-2 py-4">
                   <div className="px-4 text-sm font-medium">Snooze until</div>
                   <div className="grid min-w-[250px] gap-1">
                     <Button
@@ -139,7 +139,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Later today{" "}
-                      <span className="ml-auto text-muted-foreground">
+                      <span className="ms-auto text-muted-foreground">
                         {format(addHours(today, 4), "E, h:m b")}
                       </span>
                     </Button>
@@ -148,7 +148,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Tomorrow
-                      <span className="ml-auto text-muted-foreground">
+                      <span className="ms-auto text-muted-foreground">
                         {format(addDays(today, 1), "E, h:m b")}
                       </span>
                     </Button>
@@ -157,7 +157,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       This weekend
-                      <span className="ml-auto text-muted-foreground">
+                      <span className="ms-auto text-muted-foreground">
                         {format(nextSaturday(today), "E, h:m b")}
                       </span>
                     </Button>
@@ -166,7 +166,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                       className="justify-start font-normal"
                     >
                       Next week
-                      <span className="ml-auto text-muted-foreground">
+                      <span className="ms-auto text-muted-foreground">
                         {format(addDays(today, 7), "E, h:m b")}
                       </span>
                     </Button>
@@ -180,7 +180,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
             <TooltipContent>Snooze</TooltipContent>
           </Tooltip>
         </div>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
               <ComposeModal
@@ -189,7 +189,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
-                    <Reply className="h-4 w-4" />
+                    <Reply className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">Reply</span>
                   </Button>
                 }
@@ -200,7 +200,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" disabled={!mail}>
-                <ReplyAll className="h-4 w-4" />
+                <ReplyAll className="h-4 w-4 rtl:-scale-x-100" />
                 <span className="sr-only">Reply all</span>
               </Button>
             </TooltipTrigger>
@@ -214,7 +214,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
-                    <Forward className="h-4 w-4" />
+                    <Forward className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">Forward</span>
                   </Button>
                 }
@@ -276,7 +276,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
               </div>
             </div>
             {fullEmail?.sentAt && (
-              <div className="ml-auto text-xs text-muted-foreground">
+              <div className="ms-auto text-xs text-muted-foreground">
                 {format(new Date(fullEmail.sentAt), "PPpp")}
               </div>
             )}
@@ -314,7 +314,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                     <Switch id="mute" aria-label="Mute thread" /> Mute this
                     thread
                   </Label>
-                  <Button size="sm" className="ml-auto">
+                  <Button size="sm" className="ms-auto">
                     Send
                   </Button>
                 </div>

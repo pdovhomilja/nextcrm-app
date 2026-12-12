@@ -33,7 +33,7 @@ export function EnrichButton({ contactId, contactEmail, contactCurrentData }: En
         disabled={!contactEmail}
         title={!contactEmail ? "Add an email to enable enrichment" : "Enrich with AI"}
       >
-        <Sparkles className="h-4 w-4 mr-1 text-orange-500" />
+        <Sparkles className="h-4 w-4 me-1 text-orange-500" />
         Enrich with AI
       </Button>
       <EnrichContactDrawer

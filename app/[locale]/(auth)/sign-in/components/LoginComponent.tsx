@@ -105,7 +105,7 @@ export function LoginComponent() {
           disabled={isLoading}
           className="w-full"
         >
-          <Icons.google className="mr-2 h-4 w-4" />
+          <Icons.google className="me-2 h-4 w-4" />
           Continue with Google
         </Button>
 
@@ -135,7 +135,7 @@ export function LoginComponent() {
               />
             </div>
             <Button onClick={sendOtp} disabled={isLoading || !email}>
-              <MailIcon className="mr-2 h-4 w-4" />
+              <MailIcon className="me-2 h-4 w-4" />
               Send verification code
             </Button>
           </div>

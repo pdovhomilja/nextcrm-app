@@ -1,0 +1,131 @@
+{
+  "name": "موصِّل OXO ERP",
+  "admin": {
+    "test": "اختبار الاتصال",
+    "syncNow": "المزامنة الآن",
+    "loadLists": "تحميل قوائم الأسعار",
+    "queued": "في قائمة الانتظار: تبدأ خلال 5 دقائق.",
+    "listsLoaded": "حُمّلت {count} قائمة أسعار من OXO ERP.",
+    "running": "توجد مزامنة قيد التشغيل بالفعل.",
+    "connected": "متصل بـ OXO ERP ({lists} قائمة أسعار نشطة).",
+    "dryRun": "التشغيل التجريبي مفعّل: تُبلغ المزامنة فقط عما كانت ستغيّره. اقرأ التقرير أدناه، ثم أوقف التشغيل التجريبي من الإعدادات.",
+    "lastRun": "آخر تشغيل",
+    "never": "ليس بعد",
+    "nextRun": "التشغيل التالي",
+    "failed": "فشل: {error}",
+    "customerCounts": "العملاء: {linked} مرتبط مسبقًا، {number} مطابق بـ IČO، {vat} بـ DIČ، {name} بالاسم والرمز البريدي، {created} جديد، {updated} محدَّث، {conflicts} تعارض، {skipped} غير نشط، {failed} فاشل، {externalRefsFilled} external_ref مُعبّأ",
+    "catalogCounts": "الكتالوج: الفئات {categoriesMatched} مطابقة، {categoriesCreated} جديدة · المنتجات {productsUpdated} محدَّثة، {productsCreated} جديدة، {productsFailed} فاشلة · قوائم أسعار مستبدلة {listsReplaced} · قوائم أسعار حسابات مضبوطة {accountLists}",
+    "orderCounts": "الطلبات: {checked} مفحوص، {moved} منقول، {imported} مستورد، {updated} محدَّث، {pending} بانتظار عميله",
+    "listsMissing": "قوائم أسعار غير موجودة في OXO ERP: {ids}",
+    "report": "تقرير التشغيل التجريبي ({date})",
+    "nameLinks": "مرتبط بالاسم والرمز البريدي (تحقق منها)",
+    "createdRows": "سيُنشأ",
+    "conflicts": "عملاء يطابقون أكثر من حساب",
+    "conflictsEmpty": "لا توجد تعارضات.",
+    "conflictsHelp": "أصلح بيانات CRM (ادمج الحساب المكرر أو صحّح IČO)؛ تربط المزامنة التالية العميل.",
+    "reason": {
+      "number": "نفس IČO",
+      "vat": "نفس DIČ",
+      "name": "الاسم والرمز البريدي نفسهما",
+      "linked": "مرتبط بالفعل بعميل آخر في OXO ERP"
+    },
+    "catalog": "الكتالوج",
+    "priceListsHelp": "اختر قوائم الأسعار في الإعداد priceLists: معرّفات قوائم OXO ERP مفصولة بفواصل، مثل 3, 7. تُضاف أيضًا القوائم التي تعتمد عليها.",
+    "listsLoadedAt": "قوائم أسعار OXO ERP (حُمّلت في {date})",
+    "listsNotLoaded": "انقر على تحميل قوائم الأسعار لرؤية قوائم الأسعار في OXO ERP.",
+    "skippedRules": "قواعد لا يستطيع CRM استخدامها",
+    "syncQueued": "المزامنة في قائمة الانتظار.",
+    "orders": "الطلبات",
+    "ordersOff": "إرسال الطلبات متوقف. فعّل sendOrders في الإعدادات لإرسال الطلبات الجاهزة إلى OXO ERP.",
+    "ordersCounts": "بانتظار الإرسال {waiting} · أُرسل خلال آخر 7 أيام {sent} · فاشل {failed}",
+    "ordersPaused": "الإرسال متوقف مؤقتًا منذ {date}: {reason}. عندما يقبل OXO ERP الطلبات مجددًا، انقر على اختبار الاتصال.",
+    "pending": "{count} طلب من OXO ERP بانتظار ربط عميله"
+  },
+  "needsOwner": {
+    "title": "حسابات من OXO ERP بلا مالك",
+    "nav": "تحتاج مالكًا",
+    "help": "افتح الحساب وعيّن مالكه؛ وسيخرج بعدها من هذه القائمة.",
+    "empty": "لكل حساب مرتبط مالك."
+  },
+  "panel": {
+    "linked": "عميل OXO ERP رقم {id}",
+    "synced": "آخر مزامنة {date}",
+    "fields": "يتحكم OXO ERP في: الاسم، وIČO، وDIČ، وعنوان الفوترة، والبريد الإلكتروني، والهاتف.",
+    "inactive": "غير نشط في OXO ERP.",
+    "priceList": "قائمة الأسعار من OXO ERP: {name}",
+    "priceListMissing": "قائمة أسعار OXO ERP رقم {id} غير مستوردة",
+    "addresses": "عناوين التسليم"
+  },
+  "product": {
+    "linked": "منتج OXO ERP رقم {id}"
+  },
+  "order": {
+    "linked": "طلب OXO ERP {number}",
+    "state": "الحالة في OXO ERP: {state}",
+    "delivery": {
+      "none": "لم يُشحن",
+      "partial": "شُحن جزئيًا",
+      "full": "شُحن"
+    },
+    "deliveries": "عمليات التسليم",
+    "belowList": "أقل من سعر القائمة في OXO ERP: {lines}",
+    "waiting": "بانتظار OXO ERP منذ {date}",
+    "lastError": "آخر خطأ: {error}",
+    "failed": "لم يُرسَل: {reason}",
+    "missing": "غير موجود في OXO ERP",
+    "imported": "مستورد من OXO ERP"
+  },
+  "orders": {
+    "noAccount": "حساب الطلب بلا اسم",
+    "notOxoProduct": "المنتج {product} ليس من OXO ERP",
+    "rejectedCustomer": "لم يُرسَل: رفض مدير ربط هذا الحساب بعميل OXO ERP {customer}، وسيضع OXO ERP الطلب على ذلك العميل (IČO نفسه، أو الاسم والرمز البريدي نفسهما). أصلح العميل في OXO ERP أو IČO الحساب أو اسمه أو رمزه البريدي في CRM.",
+    "linesMissing": "{count} بند غير معروض: منتجات غير موجودة في CRM"
+  },
+  "mail": {
+    "failingSubject": "مزامنة OXO ERP تفشل",
+    "failingText": "فشلت مزامنة OXO ERP ثلاث مرات متتالية. آخر خطأ: {error}",
+    "pausedSubject": "لا يستلم OXO ERP الطلبات",
+    "pausedText": "إرسال الطلبات إلى OXO ERP متوقف مؤقتًا: {error}. عندما يقبل OXO ERP الطلبات مجددًا، انقر على اختبار الاتصال.",
+    "orderFailedSubject": "لم يُرسَل الطلب {number} إلى OXO ERP",
+    "orderFailedText": "تعذّر إرسال الطلب {number} إلى OXO ERP: {error}. أصلح السبب، ثم انقر على إعادة المحاولة في الطلب.",
+    "rejectedLinkSubject": "ذهب الطلب {number} إلى عميل في OXO ERP مرفوض لحسابه",
+    "rejectedLinkText": "أُنشئ الطلب {number} في OXO ERP على العميل {customer}، الذي رفضه مدير لهذا الحساب. لم يربط CRM بينهما. تحقق من الطلب والعميل في OXO ERP.",
+    "stuckSubject": "الطلب {number} بانتظار OXO ERP منذ يوم",
+    "stuckText": "الطلب {number} بانتظار الإرسال إلى OXO ERP منذ {since}. آخر خطأ: {error}. يواصل الموصِّل المحاولة؛ تحقق من OXO ERP.",
+    "missingSubject": "الطلب {number}: غير موجود في OXO ERP",
+    "missingText": "لم يعد الموصِّل يجد طلب CRM رقم {number} في OXO ERP. يحتفظ طلب CRM بحالته؛ ألغه يدويًا إذا أُزيل الطلب.",
+    "proposalsSubject": "{count} عميل من OXO ERP بانتظار الربط",
+    "proposalsText": "وجدت المزامنة {count} عميلًا جديدًا من OXO ERP يطابق حسابًا في CRM. يؤكد مدير كل ربط أو يرفضه ضمن مقترحات الربط."
+  },
+  "tab": {
+    "title": "OXO ERP",
+    "notLinked": "غير مرتبط بعميل في OXO ERP",
+    "orders": "الطلبات",
+    "ordersEmpty": "لا توجد طلبات بعد",
+    "number": "الرقم",
+    "oxo": "OXO ERP",
+    "date": "التاريخ",
+    "total": "الإجمالي",
+    "status": "الحالة",
+    "delivery": "التسليم"
+  },
+  "proposals": {
+    "title": "مقترحات الربط",
+    "nav": "مقترحات الربط",
+    "empty": "لا يوجد عميل بانتظار الربط.",
+    "help": "يطابق عميل من OXO ERP حسابًا واحدًا في CRM. أكّد لربطهما (تحدّث المزامنة التالية الحساب)؛ أو ارفض لإنشاء حساب مستقل للعميل. لا يُقترح الزوج المرفوض مرة أخرى.",
+    "customer": "عميل OXO ERP",
+    "account": "حساب CRM",
+    "reason": "التطابق",
+    "found": "تاريخ العثور",
+    "confirm": "تأكيد",
+    "confirmAll": "تأكيد الكل",
+    "reject": "رفض",
+    "confirmedDone": "تم التأكيد. تربط المزامنة التالية الحساب.",
+    "confirmedAllDone": "تم التأكيد: {confirmed}. تم التخطي: {skipped}. تربط المزامنة التالية الحسابات.",
+    "rejectedDone": "تم الرفض. تنشئ المزامنة التالية حسابًا للعميل.",
+    "gone": "لم يعد هذا المقترح مفتوحًا. أعد تحميل الصفحة.",
+    "taken": "هذا الحساب مرتبط بالفعل بعميل آخر.",
+    "linked": "هذا العميل مرتبط بالفعل بحساب. أعد تحميل الصفحة."
+  }
+}

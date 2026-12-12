@@ -56,7 +56,7 @@ export function AuditEntry({ entry, showRestore, onRestore }: EntryProps) {
           <Badge variant={ACTION_VARIANTS[entry.action] ?? "secondary"}>
             {ACTION_LABELS[entry.action] ?? entry.action}
           </Badge>
-          <span className="text-xs text-muted-foreground ml-auto">
+          <span className="text-xs text-muted-foreground ms-auto">
             {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true })}
           </span>
         </div>

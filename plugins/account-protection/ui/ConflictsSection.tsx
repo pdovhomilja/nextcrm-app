@@ -11,12 +11,12 @@ export async function ConflictsSection({ ctx }: AdminSectionProps<Settings>) {
       <h2 className="font-medium">{ctx.t("admin.conflicts")}</h2>
       {rows.length === 0 ? <p className="text-muted-foreground">{ctx.t("admin.conflictsEmpty")}</p> : (
         <table className="w-full">
-          <thead><tr className="text-left text-muted-foreground"><th>{ctx.t("admin.key")}</th><th>{ctx.t("admin.account")}</th><th>{ctx.t("admin.other")}</th></tr></thead>
+          <thead><tr className="text-start text-muted-foreground"><th>{ctx.t("admin.key")}</th><th>{ctx.t("admin.account")}</th><th>{ctx.t("admin.other")}</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id} className="border-t">
-                <td className="py-1 pr-4">{r.key}</td>
-                <td className="py-1 pr-4"><a className="underline" href={`/crm/accounts/${r.id}`}>{r.name}</a></td>
+                <td className="py-1 pe-4">{r.key}</td>
+                <td className="py-1 pe-4"><a className="underline" href={`/crm/accounts/${r.id}`}>{r.name}</a></td>
                 <td className="py-1"><a className="underline" href={`/crm/accounts/${r.otherAccountId}`}>{r.otherName}</a></td>
               </tr>
             ))}
