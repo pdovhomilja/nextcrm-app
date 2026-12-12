@@ -104,6 +104,7 @@
     "ukrainian": "Ukrainisch",
     "norwegian": "Norwegisch",
     "arabic": "Arabisch",
+    "select": "Sprache auswählen",
     "selectPlaceholder": "Sprache auswählen...",
     "searchPlaceholder": "Sprache suchen...",
     "noResult": "Keine Sprache gefunden.",
@@ -953,6 +954,7 @@
     "chooseMethod": "Wählen Sie Ihre Anmeldemethode",
     "continueWithGoogle": "Mit Google fortfahren",
     "orContinueWithEmail": "Oder mit E-Mail fortfahren",
+    "email": "E-Mail",
     "sendCode": "Bestätigungscode senden",
     "codeSentTo": "Geben Sie den 6-stelligen Code ein, der an <email></email> gesendet wurde",
     "verifyAndSignIn": "Bestätigen und anmelden",
@@ -1021,13 +1023,13 @@
       "bug": "Einen Fehler gefunden? Erstellen Sie ein Issue auf"
     },
     "footer": {
-      "poweredBy": "powered by Next.js",
+      "poweredBy": "betrieben mit Next.js",
       "hostedBy": "gehostet von:"
     },
     "userMenu": {
       "user": "Benutzer",
       "todoDashboard": "Aufgaben-Dashboard",
-      "salesDashboard": "Vertriebs-Dashboard",
+      "salesDashboard": "Verkaufs-Dashboard",
       "profileSettings": "Profileinstellungen",
       "logout": "Abmelden"
     },
