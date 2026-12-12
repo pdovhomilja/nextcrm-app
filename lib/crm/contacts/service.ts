@@ -167,14 +167,31 @@ export async function deleteContact(user: AuthzUser, id: string) {
   return contact;
 }
 
+// restoreContact's permission, also read by the archived-record page: whoever passes may see the archived
+// contact and restore it. Refused (as ContactError "forbidden") for a missing id and a live contact too.
+async function assertCanRestoreContact(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteContact(user, id));
+  const row = await prismadb.crm_Contacts.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new ContactError("forbidden");
+}
+
+/** True when restoreContact would let this user restore this contact: it is archived and in the delete's scope. */
+export async function canRestoreContact(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreContact(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof ContactError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteContact (partners refused), and only a deleted contact: a missing id or a live
  * contact is refused and writes no audit row. assertCanWriteContact ignores deletedAt for internal roles.
  */
 export async function restoreContact(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteContact(user, id));
-  const row = await prismadb.crm_Contacts.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new ContactError("forbidden");
+  await assertCanRestoreContact(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const contact = await prismadb.crm_Contacts
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
