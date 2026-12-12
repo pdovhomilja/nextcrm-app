@@ -2,9 +2,17 @@
 import { getSession } from "@/lib/auth-server";
 import resendHelper from "@/lib/resend";
 import { prismadb } from "@/lib/prisma";
+import type en from "@/locales/en.json";
 
-/** `error` is a key of `AppShell.feedback.errors` in locales/*.json. */
-export async function sendFeedback(data: { feedback: string }) {
+type FeedbackError = keyof typeof en.AppShell.feedback.errors;
+
+// Not the whole error: its text can quote a malformed API key.
+const logError = (error: unknown) =>
+  console.log("[FEEDBACK_SEND]", error instanceof Error ? error.name : "unknown error");
+
+export async function sendFeedback(data: {
+  feedback: string;
+}): Promise<{ success: true; error?: undefined } | { error: FeedbackError }> {
   const session = await getSession();
   if (!session) return { error: "unauthorized" };
 
@@ -23,7 +31,7 @@ export async function sendFeedback(data: { feedback: string }) {
   try {
     resend = await resendHelper();
   } catch (error) {
-    console.log("[FEEDBACK_SEND]", error);
+    logError(error);
     return { error: "notConfigured" };
   }
 
@@ -37,7 +45,7 @@ export async function sendFeedback(data: { feedback: string }) {
     });
     return { success: true };
   } catch (error) {
-    console.log("[FEEDBACK_SEND]", error);
+    logError(error);
     return { error: "failed" };
   }
 }

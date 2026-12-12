@@ -73,6 +73,11 @@ describe("sendFeedback recipients", () => {
     mockSend.mockRejectedValueOnce(new Error("raw send error"));
     expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "failed" });
 
+    // A malformed API key can be quoted in the error's text, so the log gets the name only.
+    expect(log.mock.calls).toEqual([
+      ["[FEEDBACK_SEND]", "Error"],
+      ["[FEEDBACK_SEND]", "Error"],
+    ]);
     log.mockRestore();
   });
 });
