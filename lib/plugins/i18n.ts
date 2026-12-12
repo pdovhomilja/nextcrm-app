@@ -6,8 +6,9 @@ import cz from "@/locales/cz.json";
 import de from "@/locales/de.json";
 import uk from "@/locales/uk.json";
 import nb from "@/locales/nb.json";
+import ar from "@/locales/ar.json";
 
-const CORE = { en, cz, de, uk, nb } as Record<Locale, Record<string, unknown>>;
+const CORE = { en, cz, de, uk, nb, ar } as Record<Locale, Record<string, unknown>>;
 
 export function mergePluginMessages<T extends Record<string, unknown>>(base: T, locale: Locale): T & { plugins: Record<string, unknown> } {
   const plugins: Record<string, unknown> = {};
