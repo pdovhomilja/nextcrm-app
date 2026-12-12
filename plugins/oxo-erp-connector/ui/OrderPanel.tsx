@@ -1,6 +1,7 @@
 import type { OrderSlotProps } from "@nextcrm/plugin-sdk";
 import { localTime, type Settings, type Secrets } from "../settings";
 import { orderPanelData } from "./data";
+import { isolate } from "./isolate";
 
 export async function OrderPanel({ orderId, ctx }: OrderSlotProps<Settings, Secrets>) {
   const d = await orderPanelData(ctx, orderId);
@@ -27,7 +28,7 @@ export async function OrderPanel({ orderId, ctx }: OrderSlotProps<Settings, Secr
       )}
       {d.waiting && (
         <div>
-          <div>{ctx.t("order.waiting", { date: localTime(ctx, d.waiting.waitingSince) })}</div>
+          <div>{isolate(ctx.t("order.waiting", { date: localTime(ctx, d.waiting.waitingSince) }), localTime(ctx, d.waiting.waitingSince))}</div>
           <div className="text-xs text-muted-foreground">{ctx.t("order.lastError", { error: d.waiting.lastError })}</div>
         </div>
       )}

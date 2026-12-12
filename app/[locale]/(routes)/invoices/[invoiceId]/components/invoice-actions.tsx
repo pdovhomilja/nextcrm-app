@@ -88,7 +88,7 @@ export function InvoiceActions({
         <>
           <Link href={`/invoices/${invoiceId}/edit`}>
             <Button variant="outline" size="sm">
-              <Pencil className="mr-2 h-4 w-4" />
+              <Pencil className="me-2 h-4 w-4" />
               Edit
             </Button>
           </Link>
@@ -98,7 +98,7 @@ export function InvoiceActions({
             onClick={() => handleAction("issue")}
             disabled={loading === "issue"}
           >
-            <CheckCircle className="mr-2 h-4 w-4" />
+            <CheckCircle className="me-2 h-4 w-4" />
             {loading === "issue" ? "Issuing..." : "Issue"}
           </Button>
           <Button
@@ -111,7 +111,7 @@ export function InvoiceActions({
             }}
             disabled={loading === "cancel"}
           >
-            <Ban className="mr-2 h-4 w-4" />
+            <Ban className="me-2 h-4 w-4" />
             Cancel
           </Button>
         </>
@@ -138,7 +138,7 @@ export function InvoiceActions({
         onClick={() => handleAction("duplicate")}
         disabled={loading === "duplicate"}
       >
-        <Copy className="mr-2 h-4 w-4" />
+        <Copy className="me-2 h-4 w-4" />
         Duplicate
       </Button>
 
@@ -148,7 +148,7 @@ export function InvoiceActions({
         rel="noopener noreferrer"
       >
         <Button variant="outline" size="sm">
-          <FileDown className="mr-2 h-4 w-4" />
+          <FileDown className="me-2 h-4 w-4" />
           Download PDF
         </Button>
       </a>
@@ -161,7 +161,7 @@ export function InvoiceActions({
           disabled={loading === "regenerate"}
           title="Re-render PDF using current company settings"
         >
-          <RefreshCw className="mr-2 h-4 w-4" />
+          <RefreshCw className="me-2 h-4 w-4" />
           {loading === "regenerate" ? "Regenerating..." : "Regenerate PDF"}
         </Button>
       )}

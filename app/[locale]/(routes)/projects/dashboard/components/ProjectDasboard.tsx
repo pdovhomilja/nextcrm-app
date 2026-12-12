@@ -129,14 +129,14 @@ const ProjectDashboardCockpit = ({
             <CardFooter className="space-x-2 ">
               <Link href={`/projects/tasks/viewtask/${task.id}`}>
                 <Badge variant={"outline"}>
-                  <Eye className="w-4 h-4 mr-2" />
+                  <Eye className="w-4 h-4 me-2" />
                   <span>View task</span>
                 </Badge>
               </Link>
               <Sheet>
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
-                    <MessagesSquare className="w-4 h-4 mr-2" />
+                    <MessagesSquare className="w-4 h-4 me-2" />
                     <span>Chat</span>
                   </Badge>
                 </SheetTrigger>
@@ -157,7 +157,7 @@ const ProjectDashboardCockpit = ({
                 onClick={() => onDone(task.id)}
                 className="cursor-pointer"
               >
-                <CheckSquare className="w-4 h-4 mr-2" />
+                <CheckSquare className="w-4 h-4 me-2" />
                 <span>Mark as done</span>
               </Badge>
 
@@ -179,7 +179,7 @@ const ProjectDashboardCockpit = ({
                 />
                 <div className="w-full justify-end items-end flex pt-2">
                   <Button
-                    className="ml-auto"
+                    className="ms-auto"
                     variant={"destructive"}
                     onClick={() => closeRef.current?.click()}
                   >
@@ -235,7 +235,7 @@ const ProjectDashboardCockpit = ({
             <CardFooter className="space-x-2">
               <Link href={`/projects/tasks/viewtask/${task.id}`}>
                 <Badge variant={"outline"}>
-                  <Eye className="w-4 h-4 mr-2" />
+                  <Eye className="w-4 h-4 me-2" />
                   <span>View task</span>
                 </Badge>
               </Link>
@@ -243,7 +243,7 @@ const ProjectDashboardCockpit = ({
               <Sheet>
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
-                    <MessagesSquare className="w-4 h-4 mr-2" />
+                    <MessagesSquare className="w-4 h-4 me-2" />
                     <span>Chat</span>
                   </Badge>
                 </SheetTrigger>
@@ -262,13 +262,13 @@ const ProjectDashboardCockpit = ({
               </Sheet>
 
               <Badge variant={"outline"} onClick={() => onDone(task.id)} className="cursor-pointer">
-                <CheckSquare className="w-4 h-4 mr-2" />
+                <CheckSquare className="w-4 h-4 me-2" />
                 <span>Mark as done</span>
               </Badge>
               <Sheet>
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
-                    <Pencil className="w-4 h-4 mr-2" />
+                    <Pencil className="w-4 h-4 me-2" />
                     <span>Edit</span>
                   </Badge>
                 </SheetTrigger>

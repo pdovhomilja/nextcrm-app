@@ -40,16 +40,16 @@ export function ReportToolbar({ category, currentFilters }: ReportToolbarProps) 
   return (
     <div className="flex items-center gap-2">
       <Button variant="outline" size="sm" onClick={handleExportCSV}>
-        <Download className="mr-2 h-4 w-4" />{t("exportCSV")}
+        <Download className="me-2 h-4 w-4" />{t("exportCSV")}
       </Button>
       <Button variant="outline" size="sm" onClick={handleExportPDF}>
-        <FileText className="mr-2 h-4 w-4" />{t("exportPDF")}
+        <FileText className="me-2 h-4 w-4" />{t("exportPDF")}
       </Button>
       <Button variant="outline" size="sm" onClick={() => setShowSave(true)}>
-        <Save className="mr-2 h-4 w-4" />{t("saveConfig")}
+        <Save className="me-2 h-4 w-4" />{t("saveConfig")}
       </Button>
       <Button variant="outline" size="sm" onClick={() => setShowSchedule(true)}>
-        <Clock className="mr-2 h-4 w-4" />{t("schedule")}
+        <Clock className="me-2 h-4 w-4" />{t("schedule")}
       </Button>
       <SaveConfigDialog open={showSave} onOpenChange={setShowSave} category={category} currentFilters={currentFilters} />
       <ScheduleDialog open={showSchedule} onOpenChange={setShowSchedule} />

@@ -194,7 +194,7 @@ export function EnrichContactDrawer({
 
         {step === "progress" && (
           <div className="mt-4 space-y-3">
-            <ScrollArea className="h-[400px] pr-4">
+            <ScrollArea className="h-[400px] pe-4">
               {messages.map((m, i) => (
                 <div key={i} className="flex gap-2 text-sm py-1">
                   <span className="text-muted-foreground shrink-0">
@@ -204,8 +204,8 @@ export function EnrichContactDrawer({
                     {m.message}
                     {m.sourceUrl && (
                       <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer"
-                        className="ml-1 text-blue-500 inline-flex items-center gap-0.5">
-                        <ExternalLink className="h-3 w-3" />
+                        className="ms-1 text-blue-500 inline-flex items-center gap-0.5">
+                        <ExternalLink className="h-3 w-3 rtl:-scale-x-100" />
                       </a>
                     )}
                   </span>
@@ -228,10 +228,10 @@ export function EnrichContactDrawer({
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-muted-foreground text-xs">
-                    <th className="text-left pb-2 w-6"></th>
-                    <th className="text-left pb-2">Field</th>
-                    <th className="text-left pb-2 text-muted-foreground">Current</th>
-                    <th className="text-left pb-2">Enriched</th>
+                    <th className="text-start pb-2 w-6"></th>
+                    <th className="text-start pb-2">Field</th>
+                    <th className="text-start pb-2 text-muted-foreground">Current</th>
+                    <th className="text-start pb-2">Enriched</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -251,13 +251,13 @@ export function EnrichContactDrawer({
                             }}
                           />
                         </td>
-                        <td className="py-2 pr-2 font-medium capitalize whitespace-nowrap">
+                        <td className="py-2 pe-2 font-medium capitalize whitespace-nowrap">
                           {fieldName.replace(/_/g, " ")}
                           <div className="text-xs text-muted-foreground font-normal">
                             {Math.round(enrichment.confidence * 100)}% confident
                           </div>
                         </td>
-                        <td className="py-2 pr-2 text-muted-foreground max-w-[100px] truncate">
+                        <td className="py-2 pe-2 text-muted-foreground max-w-[100px] truncate">
                           {currentValue ?? <span className="italic text-xs">empty</span>}
                         </td>
                         <td className="py-2">
@@ -265,7 +265,7 @@ export function EnrichContactDrawer({
                           {enrichment.source && (
                             <a href={enrichment.source} target="_blank" rel="noopener noreferrer"
                               className="text-xs text-blue-500 inline-flex items-center gap-0.5 mt-0.5">
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-3 w-3 rtl:-scale-x-100" />
                               Source
                             </a>
                           )}
@@ -283,11 +283,11 @@ export function EnrichContactDrawer({
                 disabled={selectedApply.size === 0 || applying}
                 onClick={handleApply}
               >
-                <CheckCircle className="h-4 w-4 mr-1" />
+                <CheckCircle className="h-4 w-4 me-1" />
                 {applying ? "Applying…" : `Apply ${selectedApply.size} fields`}
               </Button>
               <Button variant="outline" onClick={() => handleClose(false)}>
-                <XCircle className="h-4 w-4 mr-1" />
+                <XCircle className="h-4 w-4 me-1" />
                 Discard
               </Button>
             </div>

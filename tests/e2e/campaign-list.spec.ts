@@ -72,7 +72,7 @@ test.describe.serial("Campaign List", () => {
 
     // Select the PW-CL-Template
     const templateBtn = page
-      .locator('[role="tabpanel"] button.text-left')
+      .locator('[role="tabpanel"] button.text-start')
       .filter({ hasText: /PW-CL-Template/i })
       .first();
     await expect(templateBtn).toBeVisible({ timeout: 5000 });

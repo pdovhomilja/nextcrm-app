@@ -91,7 +91,7 @@ const LineItemsSection = ({
                 <Dialog open={copyDialogOpen} onOpenChange={setCopyDialogOpen}>
                   <DialogTrigger asChild>
                     <Button variant="outline" size="sm" className="mb-5">
-                      <Copy className="h-4 w-4 mr-1" />
+                      <Copy className="h-4 w-4 me-1" />
                       Copy from Opportunity
                     </Button>
                   </DialogTrigger>
