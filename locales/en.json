@@ -933,5 +933,14 @@
     "step": { "fallback": "List price", "fixed": "Fixed price", "base": "Base", "percentage": "After discount", "discount": "After discount", "round": "After rounding", "surcharge": "After extra fee", "minMargin": "After min. margin", "maxMargin": "After max. margin" },
     "problem": { "categoryRequired": "Choose a category.", "productRequired": "Choose a product.", "fixedPriceRequired": "Enter the fixed price.", "percentRequired": "Enter the discount.", "percentRange": "The discount must be 0–100 %.", "baseListRequired": "Choose the base price list.", "baseListSelf": "A list can't be based on itself.", "dateOrder": "'Valid to' is before 'Valid from'.", "minQuantityNegative": "Min. quantity can't be negative.", "roundPositive": "Rounding must be above 0.", "marginOrder": "Min. margin is above max. margin." },
     "error": { "Unauthorized": "Please sign in again.", "Forbidden": "You can't change this price list.", "Not found": "Price list not found.", "Currency is not enabled": "This currency isn't enabled.", "inUse": "This list is used by accounts or other lists. Archive it instead.", "cycle": "That base list would make the lists depend on each other in a loop.", "baseListNotFound": "Base price list not found.", "invalid": "Check the highlighted fields." }
+  },
+  "ArchivedRecord": {
+    "title": "Archived",
+    "archivedOn": "Archived on {date}.",
+    "archivedOnBy": "Archived on {date} by {user}.",
+    "readOnly": "This record is read-only until it is restored.",
+    "restore": "Restore",
+    "restoring": "Restoring...",
+    "restored": "Record restored"
   }
 }

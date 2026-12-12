@@ -936,5 +936,14 @@
     "step": { "fallback": "Ceníková cena", "fixed": "Pevná cena", "base": "Základ", "percentage": "Po slevě", "discount": "Po slevě", "round": "Po zaokrouhlení", "surcharge": "Po příplatku", "minMargin": "Po min. marži", "maxMargin": "Po max. marži" },
     "problem": { "categoryRequired": "Vyberte kategorii.", "productRequired": "Vyberte produkt.", "fixedPriceRequired": "Zadejte pevnou cenu.", "percentRequired": "Zadejte slevu.", "percentRange": "Sleva musí být 0–100 %.", "baseListRequired": "Vyberte základní ceník.", "baseListSelf": "Ceník nemůže vycházet sám ze sebe.", "dateOrder": "„Platí do“ je před „Platí od“.", "minQuantityNegative": "Min. množství nesmí být záporné.", "roundPositive": "Zaokrouhlení musí být větší než 0.", "marginOrder": "Min. marže je vyšší než max. marže." },
     "error": { "Unauthorized": "Přihlaste se znovu.", "Forbidden": "Tento ceník nemůžete měnit.", "Not found": "Ceník nenalezen.", "Currency is not enabled": "Tato měna není povolená.", "inUse": "Ceník používají firmy nebo jiné ceníky. Archivujte ho.", "cycle": "Takový základní ceník by vytvořil smyčku.", "baseListNotFound": "Základní ceník nenalezen.", "invalid": "Zkontrolujte vyznačená pole." }
+  },
+  "ArchivedRecord": {
+    "title": "Archivováno",
+    "archivedOn": "Archivováno {date}.",
+    "archivedOnBy": "Archivováno {date}, uživatel {user}.",
+    "readOnly": "Záznam je jen pro čtení, dokud nebude obnoven.",
+    "restore": "Obnovit",
+    "restoring": "Obnovuji...",
+    "restored": "Záznam obnoven"
   }
 }
