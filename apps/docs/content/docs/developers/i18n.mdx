@@ -72,6 +72,14 @@ Emails and generated PDFs do not use this layout and are not translated to Arabi
 
 Run `pnpm i18n:check` before you open the PR. It compares every locale file (and every plugin `messages/` folder) with `en.json` and fails on missing keys; CI runs it too. A key that is still missing at runtime falls back to the English text, so users never see the raw key path. If you cannot translate a key, copy the English text and say so in the PR.
 
+Errors from the server or from Better Auth are in English, so do not show their text. Have the server action return a short code and translate it in the component (`actions/feedback/send-feedback.ts` with `AppShell.feedback.errors`), or map the library's code to a key (`authErrorKey` on the sign-in page).
+
+## Lint rule for hardcoded text
+
+ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, props such as `placeholder` and `aria-label`, toasts, form messages and menu labels. The list holds the sign-in pages and the app shell. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
+
+The rule looks at how the text is written, so it misses a string that reaches the page through a variable. It does not check whether a translation differs from the English text.
+
 ## Plugin messages
 
 Plugins keep their own messages in `plugins/<id>/messages/{en,cz,de,uk,nb,ar}.json`. They are merged under `plugins.<id>` and, unlike core messages, fall back to `en` when a locale file is missing. The plugin contract test fails if a locale file is missing or lacks a key from `en.json`. See [Plugins](/docs/developers/plugins#translations).
