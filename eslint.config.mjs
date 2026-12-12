@@ -17,11 +17,12 @@ const TRANSLATED_FILES = [
   "components/ui/{command,dialog,sheet,sidebar,toaster}.tsx",
 ];
 
-// Text between tags, text props (placeholder, title, ...), toasts, and text in objects
-// (form messages, menu labels). Words in two or more letters count; names that are the
+// Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,
+// and text in objects (form messages, menu labels). Words in two or more letters count; names that are the
 // same in every language, key names and sample e-mail addresses do not.
 const WORD = "/[A-Za-z]{2}/";
-const TEXT_PROPS = "/^(alt|aria-label|description|heading|label|placeholder|title|tooltip)$/";
+const TEXT_PROPS = 
+  "/^(alt|aria-label|description|heading|label|placeholder|title|tooltip)$|(Text|Label|Title|Description|Message|Heading|Placeholder|Tooltip)$/";
 const hardcodedText = [
   `JSXElement[openingElement.name.name!=/^(CommandShortcut|kbd)$/] > JSXText[value=${WORD}][value!=/^\\s*(Vercel|shadcnUI)\\s*$/]`,
   `JSXFragment > JSXText[value=${WORD}]`,
@@ -30,6 +31,9 @@ const hardcodedText = [
     `JSXAttribute[name.name=${TEXT_PROPS}]`,
     `JSXAttribute[name.name=${TEXT_PROPS}] > JSXExpressionContainer`,
     "CallExpression[callee.object.name='toast']",
+    "CallExpression[callee.name='toast']",
+    "CallExpression[callee.object.name='z'][callee.property.name='string']",
+    "CallExpression[callee.property.name=/^(email|length|max|min|nonempty|refine|regex|url|uuid)$/]",
     "Property[key.name=/^(description|label|message|placeholder|title)$/]",
   ].flatMap((parent) =>
     ["", " > LogicalExpression", " > ConditionalExpression"].flatMap((wrap) => [

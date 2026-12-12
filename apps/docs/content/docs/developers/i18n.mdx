@@ -76,9 +76,17 @@ Errors from the server or from Better Auth are in English, so do not show their 
 
 ## Lint rule for hardcoded text
 
-ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, props such as `placeholder` and `aria-label`, toasts, form messages and menu labels. The list holds the sign-in pages and the app shell. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
+ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, text props (`placeholder`, `aria-label`, and names that end in `Text`, `Label`, `Title`, `Message` and the like), toasts, the messages of common zod checks, and `message`, `label`, `title`, `description` and `placeholder` in objects. The list holds the sign-in pages and the app shell. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
 
-The rule looks at how the text is written, so it misses a string that reaches the page through a variable. It does not check whether a translation differs from the English text.
+A clean lint run does not prove that a folder is fully translated. The rule looks only at these places in `.tsx` files, so it misses:
+
+- text that reaches the page through a variable, a function result or joined strings (`"Hello " + name`)
+- errors returned by server actions, and other text in `.ts` files
+- props, object keys and zod checks with other names, for example `cta="Buy now"` or zod's `error` option
+- text that contains `@`, which the rule takes for a sample e-mail address
+- a translation that is still the English text
+
+Open the pages in another locale as well.
 
 ## Plugin messages
 
