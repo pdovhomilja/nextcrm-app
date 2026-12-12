@@ -61,6 +61,7 @@ export default async function RootLayout(props: Props) {
   const { children } = props;
 
   const messages = await getMessages();
+  const t = await getTranslations({ locale, namespace: "AppShell" });
   const dir = getDirection(locale);
   const font = dir === "rtl" ? notoSansArabic : inter;
 
@@ -73,8 +74,8 @@ export default async function RootLayout(props: Props) {
               {children}
             </ThemeProvider>
           </NextIntlClientProvider>
-          <Toaster />
-          <SonnerToaster />
+          <Toaster label={t("notifications")} />
+          <SonnerToaster containerAriaLabel={t("notifications")} />
         </DirectionProvider>
       </body>
     </html>

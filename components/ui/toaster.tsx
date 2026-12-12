@@ -12,7 +12,7 @@ import {
   ToastViewport,
 } from "@/components/ui/toast"
 
-export function Toaster() {
+export function Toaster({ label }: { label: string }) {
   const { toasts } = useToast()
   const dir = useDirection()
 
@@ -32,7 +32,8 @@ export function Toaster() {
           </Toast>
         )
       })}
-      <ToastViewport />
+      {/* Radix replaces {hotkey} with the key that moves focus here. */}
+      <ToastViewport label={label + " ({hotkey})"} />
     </ToastProvider>
   )
 }

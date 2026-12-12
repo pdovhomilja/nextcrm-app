@@ -81,6 +81,7 @@
     "success": "Vellykket",
     "error": "Feil",
     "cancel": "Avbryt",
+    "close": "Lukk",
     "create": "Opprett",
     "update": "Oppdater",
     "activate": "Aktiver",
@@ -103,6 +104,7 @@
     "ukrainian": "Ukrainsk",
     "norwegian": "Norsk",
     "arabic": "Arabisk",
+    "select": "Velg språk",
     "selectPlaceholder": "Velg språk...",
     "searchPlaceholder": "Søk etter språk...",
     "noResult": "Fant ikke språket.",
@@ -945,5 +947,102 @@
     "restore": "Gjenopprett",
     "restoring": "Gjenoppretter...",
     "restored": "Posten er gjenopprettet"
+  },
+  "AuthPages": {
+    "githubStars": "GitHub-stjerner",
+    "welcome": "Velkommen til {appName}",
+    "login": "Innlogging",
+    "chooseMethod": "Velg hvordan du vil logge inn",
+    "continueWithGoogle": "Fortsett med Google",
+    "orContinueWithEmail": "Eller fortsett med e-post",
+    "email": "E-post",
+    "sendCode": "Send bekreftelseskode",
+    "codeSentTo": "Skriv inn den sekssifrede koden som ble sendt til <email></email>",
+    "verifyAndSignIn": "Bekreft og logg inn",
+    "useDifferentEmail": "Bruk en annen e-postadresse",
+    "codeSent": "Bekreftelseskoden er sendt til e-postadressen din.",
+    "loginSuccessful": "Du er logget inn.",
+    "pendingTitle": "{appName} – kontoen din må godkjennes av en administrator",
+    "pendingText": "Hei, velkommen til {appName}. Be noen i organisasjonen din om å godkjenne kontoen. Hvis du er den første brukeren, kontakter du teknisk støtte for å få aktivert kontoen.",
+    "inactiveTitle": "Kontoen din er deaktivert av en administrator",
+    "inactiveText": "Hei, {appName}-kontoen din er deaktivert. Be noen i organisasjonen din om å aktivere den igjen.",
+    "adminList": "Administratorer",
+    "loginOtherAccount": "Logg inn med en annen konto",
+    "or": "eller",
+    "tryAgain": "Prøv igjen",
+    "errors": {
+      "google": "Noe gikk galt under innloggingen med Google.",
+      "emailRequired": "Skriv inn e-postadressen din.",
+      "codeRequired": "Skriv inn den sekssifrede koden.",
+      "sendFailed": "Kunne ikke sende bekreftelseskoden.",
+      "codeRejected": "Koden er ugyldig eller utløpt.",
+      "verifyFailed": "Bekreftelsen mislyktes.",
+      "invalidEmail": "Ugyldig e-postadresse",
+      "invalidCode": "Ugyldig kode",
+      "codeExpired": "Koden er utløpt",
+      "tooManyAttempts": "For mange forsøk",
+      "tooManyRequests": "For mange forespørsler. Prøv igjen senere.",
+      "banned": "Du er utestengt fra dette programmet. Kontakt brukerstøtte hvis du mener dette er en feil."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigasjon",
+    "sidebar": "Sidepanel",
+    "sidebarDescription": "Viser sidepanelet på mobil.",
+    "toggleSidebar": "Vis eller skjul sidepanelet",
+    "notifications": "Varsler",
+    "suggestions": "Forslag",
+    "search": {
+      "placeholder": "Søk etter noe ...",
+      "submit": "Søk"
+    },
+    "feedback": {
+      "trigger": "Tilbakemelding",
+      "label": "Send oss en tilbakemelding",
+      "placeholder": "Din tilbakemelding",
+      "description": "Vi setter pris på alle tilbakemeldinger. Takk for at du hjelper oss med å gjøre appen bedre",
+      "submit": "Send inn",
+      "sending": "Sender ...",
+      "thanks": "Takk for tilbakemeldingen.",
+      "errors": {
+        "required": "Tilbakemeldingen må være på minst 1 tegn.",
+        "unauthorized": "Du er ikke logget inn",
+        "noAdmin": "Det finnes ingen aktiv administrator som kan motta tilbakemeldingen",
+        "notConfigured": "API-nøkkelen for Resend er ikke konfigurert. Legg den til i administrasjonsinnstillingene, eller angi miljøvariabelen RESEND_API_KEY.",
+        "failed": "Kunne ikke sende tilbakemeldingen",
+        "unexpected": "Noe gikk galt. Prøv igjen senere."
+      }
+    },
+    "theme": {
+      "toggle": "Bytt tema",
+      "light": "Lyst",
+      "dark": "Mørkt",
+      "system": "System"
+    },
+    "support": {
+      "help": "Trenger du hjelp? Bli med oss på",
+      "bug": "Funnet en feil? Meld den på"
+    },
+    "footer": {
+      "poweredBy": "drevet av Next.js",
+      "hostedBy": "driftes av:"
+    },
+    "userMenu": {
+      "user": "Bruker",
+      "todoDashboard": "Oppgaveoversikt",
+      "salesDashboard": "Salgsoversikt",
+      "profileSettings": "Profilinnstillinger",
+      "logout": "Logg ut"
+    },
+    "adminMenu": {
+      "title": "Administrasjon",
+      "llmKeys": "LLM-nøkler",
+      "services": "Tjenester",
+      "crmSettings": "CRM-innstillinger",
+      "funnelSettings": "Salgstraktinnstillinger",
+      "calendarSettings": "Kalenderinnstillinger",
+      "auditLog": "Revisjonslogg",
+      "currencies": "Valutaer"
+    }
   }
 }

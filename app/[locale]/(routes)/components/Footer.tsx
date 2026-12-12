@@ -1,10 +1,12 @@
 import getNextVersion from "@/actions/system/get-next-version";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { version } from "@/package.json";
 
 
 const Footer = async () => {
   const nextVersion = await getNextVersion();
+  const t = await getTranslations("AppShell.footer");
   //console.log(nextVersion, "nextVersion");
   return (
     <footer className="flex flex-row h-8 justify-end items-center w-full text-xs text-muted-foreground p-5">
@@ -16,7 +18,7 @@ const Footer = async () => {
         </Link>
       </div>
       <div className="hidden md:flex space-x-2 pe-2">
-        powered by Next.js
+        {t("poweredBy")}
         <span className="bg-black dark:bg-white rounded-md text-white dark:text-black px-1 mx-1">
           {nextVersion.substring(1, 7) || process.env.NEXT_PUBLIC_NEXT_VERSION}
         </span>
@@ -26,7 +28,7 @@ const Footer = async () => {
             shadcnUI
           </span>
         </Link>{" "}
-        hosted by:
+        {t("hostedBy")}
         <span className="text-bold underline hover:text-foreground transition-colors">
           <Link href="https://www.vercel.com">Vercel</Link>
         </span>

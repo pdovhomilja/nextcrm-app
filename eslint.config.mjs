@@ -1,5 +1,51 @@
 import nextConfig from "eslint-config-next/core-web-vitals";
 
+// Folders whose UI text already comes from locales/*.json. Add a folder here once its
+// text is moved, so no new English is written into the code there.
+const TRANSLATED_FILES = [
+  "app/[[]locale]/layout.tsx",
+  "app/[[]locale]/(auth)/**/*.tsx",
+  "app/[[]locale]/(routes)/layout.tsx",
+  "app/[[]locale]/(routes)/components/*.tsx",
+  "app/[[]locale]/(routes)/components/menu-items/*.tsx",
+  "app/[[]locale]/(routes)/admin/_components/AdminSidebarNav.tsx",
+  "components/CommandComponent.tsx",
+  "components/CurrencySwitcher.tsx",
+  "components/SetLanguage.tsx",
+  "components/ThemeToggle.tsx",
+  "components/support.tsx",
+  "components/ui/{command,dialog,sheet,sidebar,toaster}.tsx",
+];
+
+// Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,
+// and text in objects (form messages, menu labels). Words in two or more letters count; names that are the
+// same in every language, key names and sample e-mail addresses do not.
+const WORD = "/[A-Za-z]{2}/";
+const TEXT_PROPS = 
+  "/^(alt|aria-label|description|heading|label|placeholder|title|tooltip)$|(Text|Label|Title|Description|Message|Heading|Placeholder|Tooltip)$/";
+const hardcodedText = [
+  `JSXElement[openingElement.name.name!=/^(CommandShortcut|kbd)$/] > JSXText[value=${WORD}][value!=/^\\s*(Vercel|shadcnUI)\\s*$/]`,
+  `JSXFragment > JSXText[value=${WORD}]`,
+  ...[
+    ":matches(JSXElement, JSXFragment) > JSXExpressionContainer",
+    `JSXAttribute[name.name=${TEXT_PROPS}]`,
+    `JSXAttribute[name.name=${TEXT_PROPS}] > JSXExpressionContainer`,
+    "CallExpression[callee.object.name='toast']",
+    "CallExpression[callee.name='toast']",
+    "CallExpression[callee.object.name='z'][callee.property.name='string']",
+    "CallExpression[callee.property.name=/^(email|length|max|min|nonempty|refine|regex|url|uuid)$/]",
+    "Property[key.name=/^(description|label|message|placeholder|title)$/]",
+  ].flatMap((parent) =>
+    ["", " > LogicalExpression", " > ConditionalExpression"].flatMap((wrap) => [
+      `${parent}${wrap} > Literal[value=${WORD}][value!=/@/]`,
+      `${parent}${wrap} > TemplateLiteral > TemplateElement[value.raw=${WORD}]`,
+    ]),
+  ),
+].map((selector) => ({
+  selector,
+  message: "Move this text to locales/*.json and use next-intl (docs: developers/i18n).",
+}));
+
 const config = [
   ...nextConfig,
   { ignores: ["apps/**"] },
@@ -51,6 +97,10 @@ const config = [
       "components/modals/ImportTargetsModal.tsx",
     ],
     rules: { "react-hooks/preserve-manual-memoization": "off" },
+  },
+  {
+    files: TRANSLATED_FILES,
+    rules: { "no-restricted-syntax": ["error", ...hardcodedText] },
   },
   {
     files: ["plugins/**/*.{ts,tsx}", "plugins-private/**/*.{ts,tsx}"],

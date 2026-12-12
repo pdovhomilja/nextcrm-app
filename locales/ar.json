@@ -81,6 +81,7 @@
     "success": "نجاح",
     "error": "خطأ",
     "cancel": "إلغاء",
+    "close": "إغلاق",
     "create": "إنشاء",
     "update": "تحديث",
     "activate": "تفعيل",
@@ -103,6 +104,7 @@
     "ukrainian": "الأوكرانية",
     "norwegian": "النرويجية",
     "arabic": "العربية",
+    "select": "اختر اللغة",
     "selectPlaceholder": "اختر اللغة...",
     "searchPlaceholder": "ابحث عن لغة...",
     "noResult": "لم يُعثر على لغة.",
@@ -1049,5 +1051,102 @@
     "restore": "استعادة",
     "restoring": "جارٍ الاستعادة...",
     "restored": "تمت استعادة السجل"
+  },
+  "AuthPages": {
+    "githubStars": "نجوم GitHub",
+    "welcome": "مرحبًا بك في {appName}",
+    "login": "تسجيل الدخول",
+    "chooseMethod": "اختر طريقة تسجيل الدخول",
+    "continueWithGoogle": "المتابعة عبر Google",
+    "orContinueWithEmail": "أو تابع بالبريد الإلكتروني",
+    "email": "البريد الإلكتروني",
+    "sendCode": "إرسال رمز التحقق",
+    "codeSentTo": "أدخل الرمز المكوّن من 6 أرقام المُرسَل إلى <email></email>",
+    "verifyAndSignIn": "تحقق وسجّل الدخول",
+    "useDifferentEmail": "استخدام بريد إلكتروني آخر",
+    "codeSent": "تم إرسال رمز التحقق إلى بريدك الإلكتروني.",
+    "loginSuccessful": "تم تسجيل الدخول بنجاح.",
+    "pendingTitle": "يجب أن يوافق مسؤول على حسابك في {appName}",
+    "pendingText": "أهلًا بك في {appName}. اطلب من أحد أفراد مؤسستك الموافقة على حسابك. إذا كنت أول مستخدم، فاتصل بالدعم الفني لتفعيل الحساب.",
+    "inactiveTitle": "عطّل أحد المسؤولين حسابك",
+    "inactiveText": "مرحبًا، تم تعطيل حسابك في {appName}. اطلب من أحد أفراد مؤسستك إعادة تفعيله.",
+    "adminList": "قائمة المسؤولين",
+    "loginOtherAccount": "تسجيل الدخول بحساب آخر",
+    "or": "أو",
+    "tryAgain": "حاول مرة أخرى",
+    "errors": {
+      "google": "حدث خطأ ما أثناء تسجيل الدخول عبر Google.",
+      "emailRequired": "يُرجى إدخال بريدك الإلكتروني.",
+      "codeRequired": "يُرجى إدخال الرمز المكوّن من 6 أرقام.",
+      "sendFailed": "تعذّر إرسال رمز التحقق.",
+      "codeRejected": "الرمز غير صالح أو منتهي الصلاحية.",
+      "verifyFailed": "فشل التحقق.",
+      "invalidEmail": "البريد الإلكتروني غير صالح",
+      "invalidCode": "الرمز غير صالح",
+      "codeExpired": "انتهت صلاحية الرمز",
+      "tooManyAttempts": "محاولات كثيرة جدًا",
+      "tooManyRequests": "طلبات كثيرة جدًا. يُرجى المحاولة لاحقًا.",
+      "banned": "تم حظرك من استخدام هذا التطبيق. تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ."
+    }
+  },
+  "AppShell": {
+    "navigation": "التنقل",
+    "sidebar": "الشريط الجانبي",
+    "sidebarDescription": "يعرض الشريط الجانبي على الهاتف.",
+    "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
+    "notifications": "الإشعارات",
+    "suggestions": "اقتراحات",
+    "search": {
+      "placeholder": "ابحث عن شيء ...",
+      "submit": "بحث"
+    },
+    "feedback": {
+      "trigger": "ملاحظات",
+      "label": "أرسل إلينا ملاحظاتك",
+      "placeholder": "ملاحظاتك",
+      "description": "نقدّر كل ملاحظة. شكرًا لمساعدتنا في تحسين هذا التطبيق",
+      "submit": "إرسال",
+      "sending": "جارٍ الإرسال ...",
+      "thanks": "شكرًا على ملاحظاتك.",
+      "errors": {
+        "required": "يجب أن تتكوّن الملاحظة من حرف واحد على الأقل.",
+        "unauthorized": "لم تسجّل الدخول",
+        "noAdmin": "لا يوجد مسؤول نشط لاستلام الملاحظات",
+        "notConfigured": "لم يتم إعداد مفتاح API لخدمة Resend. أضفه في إعدادات الإدارة أو عيّن متغيّر البيئة RESEND_API_KEY.",
+        "failed": "تعذّر إرسال الملاحظات",
+        "unexpected": "حدث خطأ ما. يُرجى المحاولة لاحقًا."
+      }
+    },
+    "theme": {
+      "toggle": "تبديل المظهر",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "حسب النظام"
+    },
+    "support": {
+      "help": "هل تحتاج إلى مساعدة؟ انضم إلينا على",
+      "bug": "هل وجدت خطأً؟ أبلغ عنه على"
+    },
+    "footer": {
+      "poweredBy": "مدعوم من Next.js",
+      "hostedBy": "الاستضافة:"
+    },
+    "userMenu": {
+      "user": "مستخدم",
+      "todoDashboard": "لوحة المهام",
+      "salesDashboard": "لوحة المبيعات",
+      "profileSettings": "إعدادات الملف الشخصي",
+      "logout": "تسجيل الخروج"
+    },
+    "adminMenu": {
+      "title": "الإدارة",
+      "llmKeys": "مفاتيح LLM",
+      "services": "الخدمات",
+      "crmSettings": "إعدادات CRM",
+      "funnelSettings": "إعدادات مسار المبيعات",
+      "calendarSettings": "إعدادات التقويم",
+      "auditLog": "سجل التدقيق",
+      "currencies": "العملات"
+    }
   }
 }
