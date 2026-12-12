@@ -332,7 +332,12 @@
       "apiTokens": "API tokeny"
     },
     "hero": {
-      "role": "Administrátor"
+      "roles": {
+        "user": "Uživatel",
+        "manager": "Manažer",
+        "admin": "Administrátor",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
