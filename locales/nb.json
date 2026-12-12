@@ -247,6 +247,7 @@
     "name": "Navn på salgsmulighet",
     "closeDate": "Forventet avslutningsdato",
     "closeDatePlaceholder": "Velg forventet avslutningsdato",
+    "deliveryDeadlinePlaceholder": "Velg leveringsfrist",
     "salesType": "Salgstype",
     "salesTypePlaceholder": "Velg type",
     "saleStage": "Salgsfase",

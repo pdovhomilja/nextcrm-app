@@ -250,6 +250,7 @@
     "name": "Název příležitosti",
     "closeDate": "Očekávané datum uzavření",
     "closeDatePlaceholder": "Vyberte očekávané datum uzavření",
+    "deliveryDeadlinePlaceholder": "Vyberte termín dodání",
     "salesType": "Typ prodeje",
     "salesTypePlaceholder": "Vyberte typ",
     "saleStage": "Fáze prodeje",
