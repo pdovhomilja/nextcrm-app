@@ -261,7 +261,7 @@ export function EnrichContactDrawer({
                             }}
                           />
                         </td>
-                        <td className="py-2 pe-2 font-medium whitespace-nowrap">
+                        <td className="py-2 pe-2 font-medium">
                           {fieldLabel(t, CONTACT_PRESET_FIELDS, fieldName)}
                           <div className="text-xs text-muted-foreground font-normal capitalize">
                             {isolate(t("drawer.confidence", { percent }), percent)}
