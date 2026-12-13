@@ -175,14 +175,31 @@ export async function deleteOpportunity(user: AuthzUser, id: string) {
   return opportunity;
 }
 
+// restoreOpportunity's permission, also read by the archived-record page: whoever passes may see the archived
+// opportunity and restore it. Refused for a missing id and a live opportunity too.
+async function assertCanRestoreOpportunity(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteOpportunity(user, id, DELETED_ROW));
+  const row = await prismadb.crm_Opportunities.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new OpportunityError("forbidden");
+}
+
+/** True when restoreOpportunity would let this user restore this opportunity: it is archived and in the delete's scope. */
+export async function canRestoreOpportunity(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreOpportunity(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof OpportunityError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteOpportunity (partners refused), and only a deleted opportunity: a missing id or a
  * live opportunity is refused and writes no audit row. DELETED_ROW lets assertCanWriteOpportunity match the deleted row.
  */
 export async function restoreOpportunity(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteOpportunity(user, id, DELETED_ROW));
-  const row = await prismadb.crm_Opportunities.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new OpportunityError("forbidden");
+  await assertCanRestoreOpportunity(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const opportunity = await prismadb.crm_Opportunities
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })

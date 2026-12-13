@@ -29,7 +29,8 @@ export const getTarget = async (targetId: string) => {
   }
 
   const target = await prismadb.crm_Targets.findUnique({
-    where: { id: targetId },
+    // An archived target is not shown as live: its page shows the archived view instead.
+    where: { id: targetId, deletedAt: null },
     include: {
       crate_by_user: { select: { name: true } },
       target_lists: { include: { target_list: true } },

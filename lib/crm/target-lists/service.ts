@@ -3,7 +3,7 @@ import type { AuthzUser } from "@/lib/authz/session";
 import { SCOPED_ROLES } from "@/lib/authz/roles";
 import { AuthorizationError } from "@/lib/authz/errors";
 import { assertCanWriteTargetList, DELETED_ROW, filterAuthorizedTargetIds } from "@/lib/authz/scopes/crm";
-import { assertTargetListEditable } from "@/lib/campaigns/approval-lock";
+import { assertTargetListEditable, CampaignLockedError } from "@/lib/campaigns/approval-lock";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import { TARGET_LIST_FIELDS, TargetListError, type TargetListInput } from "./types";
@@ -126,15 +126,32 @@ export async function removeTargetsFromList(user: AuthzUser, listId: string, tar
   return { count };
 }
 
+// restoreTargetList's permission, also read by the archived-record page: whoever passes may see the archived
+// target list and restore it. Refused for a missing id and a live target list too.
+async function assertCanRestoreTargetList(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteTargetList(user, id, DELETED_ROW));
+  await assertTargetListEditable(user, id);
+  const row = await prismadb.crm_TargetLists.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new TargetListError("forbidden");
+}
+
+/** True when restoreTargetList would let this user restore this target list: it is archived and in the delete's scope. */
+export async function canRestoreTargetList(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreTargetList(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof TargetListError || e instanceof CampaignLockedError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteTargetList, scope then the campaign lock (a restored list changes what a locked
  * campaign sends), and only a deleted list: a missing id or a live list is refused and writes no audit row.
  */
 export async function restoreTargetList(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteTargetList(user, id, DELETED_ROW));
-  await assertTargetListEditable(user, id);
-  const row = await prismadb.crm_TargetLists.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new TargetListError("forbidden");
+  await assertCanRestoreTargetList(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const list = await prismadb.crm_TargetLists
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
