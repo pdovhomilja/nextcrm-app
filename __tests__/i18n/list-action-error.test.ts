@@ -26,18 +26,24 @@ const expectTranslated = (message: string) => {
 };
 const fails = async (): Promise<never> => { throw new Error("db down"); };
 
-// Messages no list can trigger: they need a call without an id or with an unknown value.
-const UNREACHABLE = / is required$|^Invalid |^Approval is already pending|^This deal is already approved/;
+// Messages no list can show: they need a call without an id or with an unknown value.
+// NO_API_KEY is a code; the dialogs answer it with their own text.
+const UNREACHABLE =
+  / is required$|^Invalid |^Missing |^Approval is already pending|^This deal is already approved|must be a non-empty array$|^sessionId required$|^Cancelled by user$/;
 const ACTION_FILES = [
   ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
   "actions/campaigns/delete-campaign.ts",
   "actions/crm/opportunities/approval.ts",
+  ...["assign-document-to-task", "delete-project", "delete-task", "watch-project"].map((f) => `actions/projects/${f}.ts`),
+  ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
+  "actions/crm/target-lists/remove-target-from-list.ts",
+  ...["contacts/enrich", "contacts/enrich-bulk", "targets/enrich-bulk", "targets/[id]/contacts"].map((f) => `app/api/crm/${f}/route.ts`),
 ];
 
 describe("listErrorText", () => {
   it.each(ACTION_FILES)("translates every error a list can get from %s", (file) => {
-    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/error: "([^"]+)"/g)).map((m) => m[1]).filter((m) => !UNREACHABLE.test(m));
-    expect(messages.length).toBeGreaterThan(1);
+    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/(?:error: |NextResponse\()"([^"]+)"/g)).map((m) => m[1]).filter((m) => m !== "NO_API_KEY" && !UNREACHABLE.test(m));
+    expect(messages.length).toBeGreaterThan(0);
     messages.forEach(expectTranslated);
   });
 
@@ -48,6 +54,7 @@ describe("listErrorText", () => {
     ["opportunity", () => runOpportunityAction({ verb: "delete" }, fails)],
     ["target", () => runTargetAction({ verb: "delete" }, fails)],
     ["target list (delete)", () => runTargetListAction({ verb: "delete" }, fails)],
+    ["target list (add targets)", () => runTargetListAction({ verb: "add" }, fails)],
     ["target list (create)", () => runTargetListAction({ verb: "create" }, fails)],
   ])("translates the failure of the %s action", async (_name, run) => {
     jest.spyOn(console, "log").mockImplementation(() => {});

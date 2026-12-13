@@ -29,3 +29,21 @@ it.each([[1, "Obohatit 1 kontakt"], [2, "Obohatit 2 kontakty"], [4, "Obohatit 4 
   "enrich %i contacts in Czech", (count, expected) => {
     expect(text("cz", "CrmPage.contacts.enrichSelected", { count })).toBe(expected);
   });
+
+it.each([
+  ["en", 1, "1 enrichment job"],
+  ["en", 2, "2 enrichment jobs"],
+  ["cz", 1, "1 úloha obohacení"],
+  ["cz", 3, "3 úlohy obohacení"],
+  ["cz", 5, "5 úloh obohacení"],
+  ["uk", 5, "5 завдань збагачення"],
+  ["ar", 2, "مهمتا إثراء"],
+  ["ar", 11, "11 مهمة إثراء"],
+])("enrichment jobs in %s: %i", (locale, count, expected) => {
+  expect(text(locale, "Enrichment.jobs.count", { count })).toBe(expected);
+});
+
+it.each([[1, "Smazán 1 dokument"], [2, "Smazány 2 dokumenty"], [5, "Smazáno 5 dokumentů"]])(
+  "delete %i documents in Czech", (count, expected) => {
+    expect(text("cz", "DocumentsPage.batch.deleted", { count })).toBe(expected);
+  });
