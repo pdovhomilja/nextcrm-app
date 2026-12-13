@@ -1,5 +1,9 @@
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { getContract } from "@/actions/crm/get-contract";
+import { getArchivedContract } from "@/actions/crm/get-archived-contract";
+import { restoreContract } from "@/actions/crm/contracts/restore-contract";
+import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
+import { getTranslations } from "next-intl/server";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { getProductsFull } from "@/actions/crm/products/get-products";
 import { serializeDecimalsList } from "@/lib/serialize-decimals";
@@ -22,7 +26,32 @@ const ContractPage = async (props: ContractDetailPageProps) => {
     getAllCrmData(),
   ]);
 
-  if (!contract) return <div>Contract not found</div>;
+  if (!contract) {
+    // An archived contract, for a user its restore allows; everyone else gets "not found".
+    const archived = await getArchivedContract(contractId);
+    if (!archived) return <div>Contract not found</div>;
+    const tf = await getTranslations("CrmContractForm");
+    const tc = await getTranslations("Common");
+    const c = archived.record;
+    return (
+      <Container title={`Contract: ${c.title}`} description={`Status: ${c.status}`}>
+        <ArchivedRecordView
+          archived={archived}
+          recordId={c.id}
+          name={c.title}
+          restore={restoreContract}
+          fields={[
+            { label: tf("value"), value: [c.value.toString(), c.currency].filter(Boolean).join(" ") },
+            { label: tf("account"), value: c.assigned_account?.name },
+            { label: tf("startDate"), value: c.startDate?.toISOString().slice(0, 10) },
+            { label: tf("endDate"), value: c.endDate?.toISOString().slice(0, 10) },
+            { label: tc("assignedTo"), value: c.assigned_to_user?.name },
+            { label: tc("description"), value: c.description },
+          ]}
+        />
+      </Container>
+    );
+  }
 
   const activeProducts = allProducts
     .filter((p: any) => p.status === "ACTIVE")
