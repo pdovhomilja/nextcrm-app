@@ -57,13 +57,13 @@ export function DataTableRowActionsTasks<TData>({
         taskId: params?.taskId as string,
       });
       if (result?.error) {
-        toast.success(listErrorText(tTable, result.error));
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success(t("disconnected"));
       }
     } catch (error) {
       console.error(error);
-      toast.success(t("disconnectFailed"));
+      toast.error(t("disconnectFailed"));
     } finally {
       router.refresh();
       setLoading(false);
