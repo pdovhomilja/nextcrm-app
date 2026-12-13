@@ -1,4 +1,5 @@
 import Papa from "papaparse";
+import { unprotectFormula } from "./csv-formula";
 
 // Parses a CSV or XLSX File into header-keyed string records.
 // Works in both the server action and the browser (exceljs is
@@ -39,6 +40,7 @@ export async function parseSpreadsheetFile(
   const { data } = Papa.parse<Record<string, string>>(text, {
     header: true,
     skipEmptyLines: "greedy",
+    transform: unprotectFormula,
   });
   return data;
 }

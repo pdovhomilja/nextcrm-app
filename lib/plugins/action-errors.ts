@@ -6,8 +6,8 @@ export async function pluginRuleErrorMessage(error: unknown): Promise<string | n
   if (!(error instanceof PluginRuleError)) return null;
   let locale: Locale = "en";
   try {
-    const { getLocale } = await import("next-intl/server");
-    locale = (await getLocale()) as Locale;
+    const { getAppLocale } = await import("@/i18n/app-locale");
+    locale = await getAppLocale();
   } catch { /* outside a request: keep en */ }
   return translatePluginMessage(error.pluginId, error.messageKey, error.params, locale);
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { getLocale, getTranslations } from "next-intl/server";
-import type { Actor, Locale, PluginContext } from "@nextcrm/plugin-sdk";
+import { getTranslations } from "next-intl/server";
+import { getAppLocale } from "@/i18n/app-locale";
+import type { Actor, PluginContext } from "@nextcrm/plugin-sdk";
 import type { RegisteredPlugin } from "../registry";
 import { createPluginContext } from "../context";
 import { writePluginLog } from "../log";
@@ -11,7 +12,7 @@ export async function PluginSlot(props: { plugin: RegisteredPlugin; actor: Actor
   const id = props.plugin.definition.id;
   let content: ReactNode;
   try {
-    const ctx = await createPluginContext({ plugin: props.plugin, actor: props.actor, locale: (await getLocale()) as Locale });
+    const ctx = await createPluginContext({ plugin: props.plugin, actor: props.actor, locale: await getAppLocale() });
     content = await props.render(ctx);
   } catch (e) {
     writePluginLog(id, "error", `UI render failed: ${String(e)}`);

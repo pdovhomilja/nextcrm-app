@@ -97,7 +97,7 @@ export const getColumns = (t: Translate): ColumnDef<Account>[] => [
       );
 
       if (!status) {
-        return null;
+        return <div className="w-[100px]">{row.getValue("status")}</div>;
       }
 
       return (

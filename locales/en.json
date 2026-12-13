@@ -136,6 +136,7 @@
       "deleteFailed": "Something went wrong while deleting account. Please try again.",
       "status": {
         "Active": "Active",
+        "Inactive": "Inactive",
         "IN_PROGRESS": "In progress"
       }
     },
@@ -186,12 +187,7 @@
       "updateTitle": "Update lead - {name}",
       "updateDescription": "Update lead details",
       "deleted": "Lead has been deleted",
-      "deleteFailed": "Something went wrong while deleting lead. Please try again.",
-      "status": {
-        "NEW": "New",
-        "IN_PROGRESS": "In progress",
-        "COMPLETED": "Completed"
-      }
+      "deleteFailed": "Something went wrong while deleting lead. Please try again."
     },
     "contracts": {
       "pageTitle": "Contracts",
@@ -1237,6 +1233,8 @@
       "deleteContact": "Failed to delete contact",
       "deleteLead": "Failed to delete lead",
       "deleteOpportunity": "Failed to delete opportunity",
+      "deleteProduct": "Failed to delete product",
+      "deleteContract": "Failed to delete contract",
       "deleteTarget": "Failed to delete target",
       "createTargetList": "Failed to create target list",
       "deleteTargetList": "Failed to delete target list",
@@ -1279,7 +1277,8 @@
       "new": "+ New Template",
       "empty": "No templates found",
       "subject": "Subject Default",
-      "deleted": "Template has been deleted"
+      "deleted": "Template has been deleted",
+      "deleteFailed": "Something went wrong while deleting template. Please try again."
     },
     "targets": {
       "title": "Targets",

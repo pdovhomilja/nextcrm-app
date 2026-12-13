@@ -21,6 +21,7 @@ import { toast } from "sonner";
 
 import { deleteProduct } from "@/actions/crm/products/delete-product";
 import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -32,6 +33,7 @@ export function DataTableRowActions<TData>({
   const router = useRouter();
   const t = useTranslations("ProductsPage");
   const tTable = useTranslations("DataTable");
+  const tCrm = useTranslations("CrmPage");
   const product = productsSchema.parse(row.original);
   const external = product.source === "EXTERNAL";
 
@@ -41,8 +43,12 @@ export function DataTableRowActions<TData>({
   const onDelete = async () => {
     setLoading(true);
     try {
-      await deleteProduct(product.id);
-      toast.success(t("deleted"));
+      const result = await deleteProduct(product.id);
+      if (result.error) {
+        toast.error(listErrorText(tTable, result.error));
+      } else {
+        toast.success(t("deleted"));
+      }
     } catch (error) {
       toast.error(t("deleteFailed"));
     } finally {
@@ -59,6 +65,7 @@ export function DataTableRowActions<TData>({
         onClose={() => setOpen(false)}
         onConfirm={onDelete}
         loading={loading}
+        description={tCrm("softDeleteDescription")}
       />
 
       <DropdownMenu>

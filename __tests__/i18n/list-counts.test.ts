@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import { createTranslator } from "next-intl";
+import { intlLocale, type AppLocale } from "@/i18n/intl-locale";
 
-const text = (locale: string, key: string, values: Record<string, number>) => {
+const text = (locale: AppLocale, key: string, values: Record<string, number>) => {
   const messages = JSON.parse(fs.readFileSync(`locales/${locale}.json`, "utf8"));
-  return (createTranslator({ locale, messages }) as unknown as (k: string, v: object) => string)(key, values);
+  return (createTranslator({ locale: intlLocale(locale), messages }) as unknown as (k: string, v: object) => string)(key, values);
 };
 
-// Czech has its own cases because "cz" is not a language code Intl knows: it would not choose "few" for 2 to 4.
-it.each([
+it.each<[AppLocale, number, string]>([
   ["cz", 1, "Vybráno 0 z 1 řádku."],
   ["cz", 3, "Vybráno 0 z 3 řádků."],
   ["cz", 21, "Vybráno 0 z 21 řádků."],

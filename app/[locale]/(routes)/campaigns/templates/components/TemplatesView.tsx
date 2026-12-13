@@ -63,6 +63,7 @@ import AlertModal from "@/components/modals/alert-modal";
 import { toast } from "sonner";
 import { deleteTemplate } from "@/actions/campaigns/templates/delete-template";
 import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 type Template = {
   id: string;
@@ -79,6 +80,7 @@ type Template = {
 
 function TemplateRowActions({ row }: { row: { original: Template } }) {
   const t = useTranslations();
+  const tTable = useTranslations("DataTable");
   const router = useRouter();
   const template = row.original;
   const [open, setOpen] = useState(false);
@@ -86,11 +88,20 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
 
   const onDelete = async () => {
     setLoading(true);
-    await deleteTemplate(template.id);
-    setLoading(false);
-    setOpen(false);
-    toast.success(t("CampaignsPage.templates.deleted"));
-    router.refresh();
+    try {
+      const result = await deleteTemplate(template.id);
+      if ("error" in result) {
+        toast.error(listErrorText(tTable, result.error));
+      } else {
+        toast.success(t("CampaignsPage.templates.deleted"));
+      }
+    } catch {
+      toast.error(t("CampaignsPage.templates.deleteFailed"));
+    } finally {
+      setLoading(false);
+      setOpen(false);
+      router.refresh();
+    }
   };
 
   return (

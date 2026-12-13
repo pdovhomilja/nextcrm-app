@@ -136,6 +136,7 @@
       "deleteFailed": "Noe gikk galt under sletting av kunden. Prøv igjen.",
       "status": {
         "Active": "Aktiv",
+        "Inactive": "Inaktiv",
         "IN_PROGRESS": "Pågår"
       }
     },
@@ -186,12 +187,7 @@
       "updateTitle": "Rediger lead – {name}",
       "updateDescription": "Rediger leadopplysninger",
       "deleted": "Leadet er slettet",
-      "deleteFailed": "Noe gikk galt under sletting av leadet. Prøv igjen.",
-      "status": {
-        "NEW": "Nytt",
-        "IN_PROGRESS": "Pågår",
-        "COMPLETED": "Fullført"
-      }
+      "deleteFailed": "Noe gikk galt under sletting av leadet. Prøv igjen."
     },
     "contracts": {
       "pageTitle": "Kontrakter",
@@ -1237,6 +1233,8 @@
       "deleteContact": "Kunne ikke slette kontakten",
       "deleteLead": "Kunne ikke slette leadet",
       "deleteOpportunity": "Kunne ikke slette salgsmuligheten",
+      "deleteProduct": "Kunne ikke slette produktet",
+      "deleteContract": "Kunne ikke slette kontrakten",
       "deleteTarget": "Kunne ikke slette målet",
       "createTargetList": "Kunne ikke opprette mållisten",
       "deleteTargetList": "Kunne ikke slette mållisten",
@@ -1279,7 +1277,8 @@
       "new": "+ Ny mal",
       "empty": "Fant ingen maler",
       "subject": "Standardemne",
-      "deleted": "Malen er slettet"
+      "deleted": "Malen er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av malen. Prøv igjen."
     },
     "targets": {
       "title": "Mål",
