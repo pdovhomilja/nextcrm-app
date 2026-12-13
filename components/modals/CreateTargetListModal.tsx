@@ -17,9 +17,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 const CreateTargetListModal = () => {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage.targetLists");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [name, setName] = useState("");
@@ -27,7 +32,7 @@ const CreateTargetListModal = () => {
 
   const handleCreate = async () => {
     if (!name.trim()) {
-      toast.error("Name is required.");
+      toast.error(t("nameRequired"));
       return;
     }
 
@@ -35,10 +40,10 @@ const CreateTargetListModal = () => {
     const result = await createTargetList({ name, description });
     setIsLoading(false);
     if (result.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
       return;
     }
-    toast.success("Target list created successfully");
+    toast.success(t("created"));
     setOpen(false);
     setName("");
     setDescription("");
@@ -48,31 +53,31 @@ const CreateTargetListModal = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button size="sm">+ New List</Button>
+        <Button size="sm">{t("new")}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Create Target List</DialogTitle>
+          <DialogTitle>{t("createTitle")}</DialogTitle>
           <DialogDescription>
-            Create a new list to group your targets for campaigns or outreach.
+            {t("createDescription")}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name *</Label>
+            <Label htmlFor="name">{t("name")}</Label>
             <Input
               id="name"
-              placeholder="Q1 Outreach List"
+              placeholder={t("namePlaceholder")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">{tCommon("description")}</Label>
             <Textarea
               id="description"
-              placeholder="A list of targets for Q1 outreach campaign"
+              placeholder={t("descriptionPlaceholder")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               disabled={isLoading}
@@ -81,10 +86,10 @@ const CreateTargetListModal = () => {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={isLoading}>
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button onClick={handleCreate} disabled={isLoading || !name.trim()}>
-            {isLoading ? "Creating..." : "Create"}
+            {isLoading ? t("creating") : tCommon("create")}
           </Button>
         </DialogFooter>
       </DialogContent>

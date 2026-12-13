@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ export function InvoiceActions({
   accountEmail,
 }: InvoiceActionsProps) {
   const router = useRouter();
+  const t = useTranslations("InvoicesPage");
   const [loading, setLoading] = useState<string | null>(null);
 
   const isDraft = status === "DRAFT";
@@ -51,7 +53,11 @@ export function InvoiceActions({
     setLoading(action);
     try {
       if (action === "issue") {
-        await issueInvoice({ invoiceId });
+        const result = await issueInvoice({ invoiceId });
+        if ("error" in result) {
+          toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
+          return;
+        }
         toast.success("Invoice issued");
         router.refresh();
       } else if (action === "cancel") {

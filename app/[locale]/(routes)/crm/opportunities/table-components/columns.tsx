@@ -13,6 +13,7 @@ import moment from "moment";
 import Link from "next/link";
 import { formatCurrency, convertAmount, type Rate } from "@/lib/currency-format";
 import { Decimal } from "@prisma/client/runtime/client";
+import type { useTranslations } from "next-intl";
 
 type ConfigItem = { id: string; name: string };
 
@@ -25,14 +26,16 @@ export type OpportunityConfig = {
   exchangeRates?: Rate[];
 };
 
-export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>[] => [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const createColumns = (t: Translate, config: OpportunityConfig): ColumnDef<Opportunity>[] => [
   /* {
     id: "select",
     header: ({ table }) => (
       <Checkbox
         checked={table.getIsAllPageRowsSelected()}
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label={t("DataTable.selectAll")}
         className="translate-y-[2px]"
       />
     ), 
@@ -40,7 +43,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label={t("DataTable.selectRow")}
         className="translate-y-[2px]"
       />
     ),
@@ -51,7 +54,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   {
     accessorKey: "close_date",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Expected close" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.expectedClose")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -65,8 +68,9 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
@@ -74,7 +78,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
         {
           //@ts-ignore
           //TODO: fix this
-          row.getValue("assigned_to_user")?.name ?? "Unassigned"
+          row.getValue("assigned_to_user")?.name ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -83,8 +87,9 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   },
   {
     accessorKey: "assigned_account",
+    meta: { title: t("DataTable.columns.assignedAccount") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned account" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedAccount")} />
     ),
 
     cell: ({ row }) => (
@@ -92,7 +97,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
         {
           //@ts-ignore
           //TODO: fix this
-          row.getValue("assigned_account")?.name ?? "Unassigned"
+          row.getValue("assigned_account")?.name ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -101,8 +106,9 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   },
   {
     accessorKey: "name",
+    meta: { title: t("DataTable.columns.name") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
 
     cell: ({ row }) => (
@@ -115,8 +121,9 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   },
   {
     accessorKey: "budget",
+    meta: { title: t("DataTable.columns.budget") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Budget" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.budget")} />
     ),
 
     cell: ({ row }) => {
@@ -137,7 +144,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   {
     accessorKey: "next_step",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Next step" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.nextStep")} />
     ),
 
     cell: ({ row }) => (
@@ -148,8 +155,9 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -165,7 +173,7 @@ export const createColumns = (config: OpportunityConfig): ColumnDef<Opportunity>
           {status.icon && (
             <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{t(`CrmPage.opportunities.status.${status.value}`)}</span>
         </div>
       );
     },

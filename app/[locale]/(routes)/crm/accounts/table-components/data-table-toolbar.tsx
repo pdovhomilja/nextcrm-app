@@ -19,13 +19,13 @@ export function DataTableToolbar<TData>({
   table,
 }: DataTableToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0;
-  const t = useTranslations("CrmPage");
+  const t = useTranslations();
 
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center space-x-2">
         <Input
-          placeholder={t("accounts.filterPlaceholder")}
+          placeholder={t("CrmPage.accounts.filterPlaceholder")}
           value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("name")?.setFilterValue(event.target.value)
@@ -48,8 +48,11 @@ export function DataTableToolbar<TData>({
         {table.getColumn("status") && (
           <DataTableFacetedFilter
             column={table.getColumn("status")}
-            title="Status"
-            options={statuses}
+            title={t("DataTable.columns.status")}
+            options={statuses.map((s) => ({
+                ...s,
+                label: t(`CrmPage.accounts.status.${s.value}`),
+              }))}
           />
         )}
         {/*        {table.getColumn("priority") && (
@@ -65,7 +68,7 @@ export function DataTableToolbar<TData>({
             onClick={() => table.resetColumnFilters()}
             className="h-8 px-2 lg:px-3"
           >
-            Reset
+            {t("DataTable.reset")}
             <Cross2Icon className="ms-2 h-4 w-4" />
           </Button>
         )}

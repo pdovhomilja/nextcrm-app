@@ -11,11 +11,12 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { columns } from "../contracts/table-components/columns";
+import { getColumns } from "../contracts/table-components/columns";
 import { ContractsDataTable } from "../contracts/table-components/data-table";
 import CreateContractForm from "../contracts/_forms/create-contract";
 
 import type { getAllCrmData } from "@/actions/crm/get-crm-data";
+import { useMemo } from "react";
 
 type CrmData = Awaited<ReturnType<typeof getAllCrmData>>;
 
@@ -28,6 +29,8 @@ interface ContractsViewProps {
 const ContractsView = ({ data, crmData, accountId }: ContractsViewProps) => {
   const { accounts, currencies } = crmData;
   const t = useTranslations("CrmPage");
+  const tAll = useTranslations();
+  const columns = useMemo(() => getColumns(tAll), [tAll]);
 
   return (
     <Card>

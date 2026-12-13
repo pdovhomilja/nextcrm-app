@@ -8,8 +8,10 @@ import {
 import { getPendingApprovals } from "@/actions/crm/opportunities/get-pending-approvals";
 import ApprovalsTable from "./components/ApprovalsTable";
 import { OrderApprovals } from "./components/OrderApprovals";
+import { getTranslations } from "next-intl/server";
 
 const ApprovalsPage = async () => {
+  const t = await getTranslations("CrmPage.approvals");
   try {
     await requireRole(["manager", "admin"]);
   } catch (e) {
@@ -21,8 +23,8 @@ const ApprovalsPage = async () => {
   const rows = Array.isArray(pending) ? pending : [];
   return (
     <Container
-      title="Quote approvals"
-      description="Deals waiting for a quote/SOW decision"
+      title={t("title")}
+      description={t("description")}
     >
       <>
         <ApprovalsTable rows={rows} />

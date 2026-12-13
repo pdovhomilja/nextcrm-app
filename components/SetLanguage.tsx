@@ -33,14 +33,13 @@ import { toast } from "sonner";
 
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { appLocale } from "@/i18n/intl-locale";
 import { useState } from "react";
 import LoadingModal from "./modals/loading-modal";
 import { setLanguage } from "@/actions/user/set-language";
 
 const FormSchema = z.object({
-  language: z.string({
-    message: "Please select a language.",
-  }),
+  language: z.string(),
 });
 
 type Props = {
@@ -50,7 +49,7 @@ type Props = {
 export function SetLanguage({ userId }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const locale = useLocale();
+  const locale = appLocale(useLocale());
   const t = useTranslations("LanguageSelector");
 
   const languages = [
@@ -74,7 +73,7 @@ export function SetLanguage({ userId }: Props) {
     try {
       const result = await setLanguage({ userId, language: data.language });
       if (result.error) {
-        toast.error(result.error);
+        toast.error(t("error"));
         setIsLoading(false);
         return;
       }
@@ -121,16 +120,16 @@ export function SetLanguage({ userId }: Props) {
                         ? languages.find(
                             (language) => language.value === field.value
                           )?.label
-                        : "Select language"}
+                        : t("select")}
                       <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className="w-[200px] p-0">
                   <Command>
-                    <CommandInput placeholder="Search language ..." />
+                    <CommandInput placeholder={t("searchPlaceholder")} />
                     <CommandList>
-                      <CommandEmpty>No language found.</CommandEmpty>
+                      <CommandEmpty>{t("noResult")}</CommandEmpty>
                       <CommandGroup>
                         {languages.map((language) => (
                           <CommandItem

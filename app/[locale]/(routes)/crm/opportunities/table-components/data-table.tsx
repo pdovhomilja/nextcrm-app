@@ -28,6 +28,7 @@ import {
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
 import { PanelTopClose, PanelTopOpen } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -38,6 +39,7 @@ export function OpportunitiesDataTable<TData, TValue>({
   columns,
   data,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -91,7 +93,7 @@ export function OpportunitiesDataTable<TData, TValue>({
 
       {hide ? (
         <div className="flex gap-2">
-          This content is hidden now. Click on <PanelTopOpen /> to show content
+          {t.rich("hidden", { icon: () => <PanelTopOpen /> })}
         </div>
       ) : (
         <>
@@ -139,7 +141,7 @@ export function OpportunitiesDataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No results.
+                      {t("noResults")}
                     </TableCell>
                   </TableRow>
                 )}

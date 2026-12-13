@@ -7,12 +7,14 @@ import {
 export const statuses = [
   {
     value: "Active",
-    label: "Active",
     icon: QuestionMarkCircledIcon,
   },
   {
+    value: "Inactive",
+    icon: CircleIcon,
+  },
+  {
     value: "IN_PROGRESS",
-    label: "In progress",
     icon: StopwatchIcon,
   },
 ];

@@ -81,6 +81,7 @@
     "success": "نجاح",
     "error": "خطأ",
     "cancel": "إلغاء",
+    "close": "إغلاق",
     "create": "إنشاء",
     "update": "تحديث",
     "activate": "تفعيل",
@@ -103,6 +104,7 @@
     "ukrainian": "الأوكرانية",
     "norwegian": "النرويجية",
     "arabic": "العربية",
+    "select": "اختر اللغة",
     "selectPlaceholder": "اختر اللغة...",
     "searchPlaceholder": "ابحث عن لغة...",
     "noResult": "لم يُعثر على لغة.",
@@ -123,7 +125,20 @@
       "sheetTitle": "إنشاء حساب جديد",
       "sheetDescription": "أضف شركة أو مؤسسة جديدة إلى نظام CRM. املأ تفاصيل الحساب ومعلومات القطاع.",
       "empty": "لم يُعثر على حسابات مُسندة",
-      "filterPlaceholder": "تصفية الحسابات ..."
+      "filterPlaceholder": "تصفية الحسابات ...",
+      "updateTitle": "تعديل الحساب - {name}",
+      "updateDescription": "عدّل تفاصيل الحساب",
+      "watch": "متابعة الحساب",
+      "stopWatching": "إيقاف متابعة الحساب",
+      "watching": "أنت تتابع الآن الحساب {name}",
+      "notWatching": "لم تعد تتابع الحساب {name}",
+      "deleted": "تم حذف الحساب",
+      "deleteFailed": "حدث خطأ ما أثناء حذف الحساب. يُرجى المحاولة مرة أخرى.",
+      "status": {
+        "Active": "نشط",
+        "Inactive": "غير نشط",
+        "IN_PROGRESS": "قيد التنفيذ"
+      }
     },
     "contacts": {
       "pageTitle": "جهات الاتصال",
@@ -132,7 +147,13 @@
       "addNew": "إضافة جهة اتصال جديدة",
       "sheetTitle": "إنشاء جهة اتصال جديدة",
       "sheetDescription": "أضف جهة اتصال جديدة إلى نظام CRM. املأ تفاصيل جهة الاتصال وأسندها إلى حساب.",
-      "empty": "لم يُعثر على جهات اتصال مُسندة"
+      "empty": "لم يُعثر على جهات اتصال مُسندة",
+      "filterPlaceholder": "تصفية حسب اسم العائلة ...",
+      "updateTitle": "تعديل جهة الاتصال - {name}",
+      "updateDescription": "عدّل تفاصيل جهة الاتصال",
+      "deleted": "تم حذف جهة الاتصال",
+      "deleteFailed": "حدث خطأ ما أثناء حذف جهة الاتصال. يُرجى المحاولة مرة أخرى.",
+      "enrichSelected": "إثراء جهات الاتصال المحددة ({count})"
     },
     "opportunities": {
       "pageTitle": "الفرص",
@@ -141,7 +162,18 @@
       "addNew": "إضافة فرصة جديدة",
       "sheetTitle": "إنشاء فرصة جديدة",
       "sheetDescription": "أنشئ فرصة مبيعات جديدة مع معلومات الحساب وجهة الاتصال والصفقة",
-      "empty": "لم يُعثر على فرص مُسندة"
+      "empty": "لم يُعثر على فرص مُسندة",
+      "filterPlaceholder": "تصفية الفرص...",
+      "updateTitle": "تعديل الفرصة - {name}",
+      "updateDescription": "عدّل تفاصيل الفرصة",
+      "deleted": "تم حذف الفرصة",
+      "deleteFailed": "حدث خطأ ما أثناء حذف الفرصة. يُرجى المحاولة مرة أخرى.",
+      "status": {
+        "ACTIVE": "نشطة",
+        "INACTIVE": "غير نشطة",
+        "PENDING": "معلّقة",
+        "CLOSED": "مغلقة"
+      }
     },
     "leads": {
       "pageTitle": "العملاء المحتملون",
@@ -150,7 +182,12 @@
       "addNew": "إضافة عميل محتمل جديد",
       "sheetTitle": "إنشاء عميل محتمل جديد",
       "sheetDescription": "املأ التفاصيل لإنشاء عميل محتمل جديد",
-      "empty": "لم يُعثر على عملاء محتملين مُسندين"
+      "empty": "لم يُعثر على عملاء محتملين مُسندين",
+      "filterPlaceholder": "تصفية العملاء المحتملين ...",
+      "updateTitle": "تعديل العميل المحتمل - {name}",
+      "updateDescription": "عدّل تفاصيل العميل المحتمل",
+      "deleted": "تم حذف العميل المحتمل",
+      "deleteFailed": "حدث خطأ ما أثناء حذف العميل المحتمل. يُرجى المحاولة مرة أخرى."
     },
     "contracts": {
       "pageTitle": "العقود",
@@ -159,7 +196,32 @@
       "addNew": "إضافة عقد جديد",
       "sheetTitle": "إنشاء عقد جديد",
       "sheetDescription": "املأ التفاصيل لإنشاء عقد جديد",
-      "empty": "لم يُعثر على عقود مُسندة"
+      "empty": "لم يُعثر على عقود مُسندة",
+      "filterPlaceholder": "تصفية العقود ...",
+      "notSigned": "لم يُوقَّع بعد",
+      "account": "الحساب",
+      "deleted": "تم حذف العقد",
+      "deleteFailed": "حدث خطأ ما أثناء حذف العقد. يُرجى المحاولة مرة أخرى.",
+      "status": {
+        "NOTSTARTED": "لم يبدأ",
+        "INPROGRESS": "قيد التنفيذ",
+        "SIGNED": "موقَّع"
+      }
+    },
+    "approvals": {
+      "title": "الموافقة على عروض الأسعار",
+      "description": "صفقات بانتظار قرار بشأن عرض السعر أو نطاق العمل (SOW)",
+      "empty": "لا توجد صفقات بانتظار الموافقة.",
+      "deal": "الصفقة",
+      "rep": "مندوب المبيعات",
+      "requested": "تاريخ الطلب",
+      "approve": "موافقة",
+      "reject": "رفض",
+      "approved": "تمت الموافقة على عرض السعر",
+      "rejected": "تم رفض عرض السعر",
+      "rejectTitle": "رفض عرض السعر — {name}",
+      "rejectPlaceholder": "ما الذي يجب تغييره؟ (يُرسَل إلى مندوب المبيعات)",
+      "rejectQuote": "رفض عرض السعر"
     }
   },
   "CrmAccountForm": {
@@ -365,7 +427,24 @@
   },
   "ProductsPage": {
     "external": "من نظام خارجي (للقراءة فقط)",
-    "noCategory": "بلا فئة"
+    "noCategory": "بلا فئة",
+    "title": "المنتجات",
+    "description": "أدِر كتالوج المنتجات والخدمات",
+    "catalog": "كتالوج المنتجات",
+    "import": "استيراد",
+    "empty": "لم يُعثر على منتجات. أنشئ منتجك الأول للبدء.",
+    "filterPlaceholder": "تصفية المنتجات ...",
+    "deleted": "تم حذف المنتج",
+    "deleteFailed": "حدث خطأ ما أثناء حذف المنتج. يُرجى المحاولة مرة أخرى.",
+    "type": {
+      "PRODUCT": "منتج",
+      "SERVICE": "خدمة"
+    },
+    "status": {
+      "DRAFT": "مسودة",
+      "ACTIVE": "نشط",
+      "ARCHIVED": "مؤرشف"
+    }
   },
   "AdminPage": {
     "categoryExternal": "مُزامَنة من نظام خارجي (للقراءة فقط)",
@@ -387,7 +466,37 @@
     "users": {
       "title": "المستخدمون",
       "description": "أدِر مستخدمي CRM",
-      "inviteHeading": "دعوة مستخدم جديد"
+      "inviteHeading": "دعوة مستخدم جديد",
+      "filterPlaceholder": "تصفية المستخدمين ...",
+      "actions": "الإجراءات",
+      "copyId": "نسخ المعرّف",
+      "idCopied": "تم نسخ المعرّف إلى الحافظة.",
+      "activate": "تفعيل",
+      "deactivate": "إلغاء التفعيل",
+      "revokeTokens": "إبطال رموز API",
+      "setRole": "تعيين الدور",
+      "partnerAccount": "حساب الشريك",
+      "deleted": "تم حذف المستخدم",
+      "deleteFailed": "حدث خطأ ما أثناء حذف المستخدم. يُرجى المحاولة مرة أخرى.",
+      "activated": "تم تفعيل المستخدم.",
+      "activateFailed": "حدث خطأ ما أثناء تفعيل المستخدم. يُرجى المحاولة مرة أخرى.",
+      "deactivated": "تم إلغاء تفعيل المستخدم.",
+      "deactivateFailed": "حدث خطأ ما أثناء إلغاء تفعيل المستخدم. يُرجى المحاولة مرة أخرى.",
+      "tokensRevoked": "عدد رموز API التي تم إبطالها: {count}.",
+      "revokeFailed": "حدث خطأ ما أثناء إبطال رموز API. يُرجى المحاولة مرة أخرى.",
+      "roleChanged": "تم تغيير دور المستخدم إلى: {role}.",
+      "roleFailed": "حدث خطأ ما أثناء تغيير الدور. يُرجى المحاولة مرة أخرى.",
+      "status": {
+        "ACTIVE": "نشط",
+        "INACTIVE": "غير نشط",
+        "PENDING": "معلّق"
+      },
+      "roleValues": {
+        "admin": "مسؤول",
+        "manager": "مدير",
+        "user": "مستخدم",
+        "partner": "شريك"
+      }
     },
     "modules": {
       "title": "الوحدات",
@@ -675,6 +784,7 @@
     "title": "الفواتير",
     "description": "أدِر الفواتير والمدفوعات والفوترة",
     "new": "فاتورة جديدة",
+    "fxRateUnavailable": "تعذّر الحصول على سعر صرف {from} إلى {to}. لا تزال الفاتورة مسودة. حاول مرة أخرى بعد بضع دقائق. إذا استمرت المشكلة، فاسأل المسؤول عمّا إذا كانت هذه العملة مدعومة.",
     "search": "ابحث في الفواتير...",
     "status": {
       "DRAFT": "مسودة",
@@ -1048,5 +1158,263 @@
     "restore": "استعادة",
     "restoring": "جارٍ الاستعادة...",
     "restored": "تمت استعادة السجل"
+  },
+  "AuthPages": {
+    "githubStars": "نجوم GitHub",
+    "welcome": "مرحبًا بك في {appName}",
+    "login": "تسجيل الدخول",
+    "chooseMethod": "اختر طريقة تسجيل الدخول",
+    "continueWithGoogle": "المتابعة عبر Google",
+    "orContinueWithEmail": "أو تابع بالبريد الإلكتروني",
+    "email": "البريد الإلكتروني",
+    "sendCode": "إرسال رمز التحقق",
+    "codeSentTo": "أدخل الرمز المكوّن من 6 أرقام المُرسَل إلى <email></email>",
+    "verifyAndSignIn": "تحقق وسجّل الدخول",
+    "useDifferentEmail": "استخدام بريد إلكتروني آخر",
+    "codeSent": "تم إرسال رمز التحقق إلى بريدك الإلكتروني.",
+    "loginSuccessful": "تم تسجيل الدخول بنجاح.",
+    "pendingTitle": "يجب أن يوافق مسؤول على حسابك في {appName}",
+    "pendingText": "أهلًا بك في {appName}. اطلب من أحد أفراد مؤسستك الموافقة على حسابك. إذا كنت أول مستخدم، فاتصل بالدعم الفني لتفعيل الحساب.",
+    "inactiveTitle": "عطّل أحد المسؤولين حسابك",
+    "inactiveText": "مرحبًا، تم تعطيل حسابك في {appName}. اطلب من أحد أفراد مؤسستك إعادة تفعيله.",
+    "adminList": "قائمة المسؤولين",
+    "loginOtherAccount": "تسجيل الدخول بحساب آخر",
+    "or": "أو",
+    "tryAgain": "حاول مرة أخرى",
+    "errors": {
+      "google": "حدث خطأ ما أثناء تسجيل الدخول عبر Google.",
+      "emailRequired": "يُرجى إدخال بريدك الإلكتروني.",
+      "codeRequired": "يُرجى إدخال الرمز المكوّن من 6 أرقام.",
+      "sendFailed": "تعذّر إرسال رمز التحقق.",
+      "codeRejected": "الرمز غير صالح أو منتهي الصلاحية.",
+      "verifyFailed": "فشل التحقق.",
+      "invalidEmail": "البريد الإلكتروني غير صالح",
+      "invalidCode": "الرمز غير صالح",
+      "codeExpired": "انتهت صلاحية الرمز",
+      "tooManyAttempts": "محاولات كثيرة جدًا",
+      "tooManyRequests": "طلبات كثيرة جدًا. يُرجى المحاولة لاحقًا.",
+      "banned": "تم حظرك من استخدام هذا التطبيق. تواصل مع الدعم إذا كنت تعتقد أن هذا خطأ."
+    }
+  },
+  "AppShell": {
+    "navigation": "التنقل",
+    "sidebar": "الشريط الجانبي",
+    "sidebarDescription": "يعرض الشريط الجانبي على الهاتف.",
+    "toggleSidebar": "إظهار الشريط الجانبي أو إخفاؤه",
+    "notifications": "الإشعارات",
+    "suggestions": "اقتراحات",
+    "search": {
+      "placeholder": "ابحث عن شيء ...",
+      "submit": "بحث"
+    },
+    "feedback": {
+      "trigger": "ملاحظات",
+      "label": "أرسل إلينا ملاحظاتك",
+      "placeholder": "ملاحظاتك",
+      "description": "نقدّر كل ملاحظة. شكرًا لمساعدتنا في تحسين هذا التطبيق",
+      "submit": "إرسال",
+      "sending": "جارٍ الإرسال ...",
+      "thanks": "شكرًا على ملاحظاتك.",
+      "errors": {
+        "required": "يجب أن تتكوّن الملاحظة من حرف واحد على الأقل.",
+        "unauthorized": "لم تسجّل الدخول",
+        "noAdmin": "لا يوجد مسؤول نشط لاستلام الملاحظات",
+        "notConfigured": "لم يتم إعداد مفتاح API لخدمة Resend. أضفه في إعدادات الإدارة أو عيّن متغيّر البيئة RESEND_API_KEY.",
+        "failed": "تعذّر إرسال الملاحظات",
+        "unexpected": "حدث خطأ ما. يُرجى المحاولة لاحقًا."
+      }
+    },
+    "theme": {
+      "toggle": "تبديل المظهر",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "حسب النظام"
+    },
+    "support": {
+      "help": "هل تحتاج إلى مساعدة؟ انضم إلينا على",
+      "bug": "هل وجدت خطأً؟ أبلغ عنه على"
+    },
+    "footer": {
+      "poweredBy": "مدعوم من Next.js",
+      "hostedBy": "الاستضافة:"
+    },
+    "userMenu": {
+      "user": "مستخدم",
+      "todoDashboard": "لوحة المهام",
+      "salesDashboard": "لوحة المبيعات",
+      "profileSettings": "إعدادات الملف الشخصي",
+      "logout": "تسجيل الخروج"
+    },
+    "adminMenu": {
+      "title": "الإدارة",
+      "llmKeys": "مفاتيح LLM",
+      "services": "الخدمات",
+      "crmSettings": "إعدادات CRM",
+      "funnelSettings": "إعدادات مسار المبيعات",
+      "calendarSettings": "إعدادات التقويم",
+      "auditLog": "سجل التدقيق",
+      "currencies": "العملات"
+    }
+  },
+  "DataTable": {
+    "sortAsc": "تصاعدي",
+    "sortDesc": "تنازلي",
+    "hide": "إخفاء",
+    "view": "عرض",
+    "toggleColumns": "إظهار/إخفاء الأعمدة",
+    "selectedCount": "المحدد: {count}",
+    "noMatches": "لم يُعثر على نتائج.",
+    "clearFilters": "مسح عوامل التصفية",
+    "noResults": "لا توجد نتائج.",
+    "reset": "إعادة تعيين",
+    "rowsSelected": "تم تحديد {selected} من {total, plural, one {صف واحد} two {صفين} few {{total} صفوف} many {{total} صفًا} other {{total} صف}}.",
+    "rowsPerPage": "الصفوف لكل صفحة",
+    "page": "صفحة {page} من {total}",
+    "goToFirst": "الانتقال إلى الصفحة الأولى",
+    "goToPrev": "الانتقال إلى الصفحة السابقة",
+    "goToNext": "الانتقال إلى الصفحة التالية",
+    "goToLast": "الانتقال إلى الصفحة الأخيرة",
+    "openMenu": "فتح القائمة",
+    "hidden": "هذا المحتوى مخفي الآن. انقر على <icon></icon> لإظهاره",
+    "selectAll": "تحديد الكل",
+    "selectRow": "تحديد الصف",
+    "filterByName": "تصفية حسب الاسم ...",
+    "unassigned": "غير مُسند",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "actions": {
+      "view": "عرض",
+      "update": "تعديل",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "confirm": {
+      "title": "هل أنت متأكد؟",
+      "description": "لا يمكن التراجع عن هذا الإجراء.",
+      "continue": "متابعة"
+    },
+    "columns": {
+      "account": "الحساب",
+      "accountContact": "جهة اتصال الحساب",
+      "accounts": "الحسابات",
+      "assignedAccount": "الحساب المُسند",
+      "assignedTo": "مُسند إلى",
+      "budget": "الميزانية",
+      "category": "الفئة",
+      "company": "الشركة",
+      "created": "تاريخ الإنشاء",
+      "createdBy": "أنشأه",
+      "createdOn": "تاريخ الإنشاء",
+      "customerSigned": "توقيع العميل",
+      "dateCreated": "تاريخ الإنشاء",
+      "description": "الوصف",
+      "email": "البريد الإلكتروني",
+      "expectedClose": "الإغلاق المتوقع",
+      "firstName": "الاسم الأول",
+      "language": "اللغة",
+      "lastLogin": "آخر تسجيل دخول",
+      "lastName": "اسم العائلة",
+      "lastUpdate": "آخر تحديث",
+      "mobile": "الجوال",
+      "name": "الاسم",
+      "nextStep": "الخطوة التالية",
+      "personName": "الاسم",
+      "phone": "الهاتف",
+      "position": "المنصب",
+      "price": "السعر",
+      "role": "الدور",
+      "sku": "SKU",
+      "status": "الحالة",
+      "surname": "اسم العائلة",
+      "title": "العنوان",
+      "type": "النوع"
+    },
+    "errors": {
+      "unauthorized": "لم تسجّل الدخول",
+      "forbidden": "غير مسموح",
+      "notFound": "غير موجود",
+      "deleteAccount": "تعذّر حذف الحساب",
+      "deleteContact": "تعذّر حذف جهة الاتصال",
+      "deleteLead": "تعذّر حذف العميل المحتمل",
+      "deleteOpportunity": "تعذّر حذف الفرصة",
+      "deleteProduct": "تعذّر حذف المنتج",
+      "deleteContract": "تعذّر حذف العقد",
+      "deleteTarget": "تعذّر حذف الهدف",
+      "createTargetList": "تعذّر إنشاء قائمة الأهداف",
+      "deleteTargetList": "تعذّر حذف قائمة الأهداف",
+      "campaignLocked": "مستخدَم في حملة مجدولة أو قيد الإرسال أو متوقفة مؤقتًا: لا يمكن تغييره إلا لمدير أو مسؤول",
+      "campaignSending": "لا يمكن حذف حملة قيد الإرسال حاليًا",
+      "opportunityNotFound": "لم يُعثر على الفرصة",
+      "noPendingApproval": "لا يوجد طلب موافقة معلّق لهذه الصفقة.",
+      "activateUser": "تعذّر تفعيل المستخدم",
+      "deactivateSelf": "لا يمكنك إلغاء تفعيل حسابك",
+      "deactivateUser": "تعذّر إلغاء تفعيل المستخدم",
+      "deleteSelf": "لا يمكنك حذف حسابك",
+      "deleteUser": "تعذّر حذف المستخدم",
+      "revokeTokens": "تعذّر إبطال رموز API",
+      "removeOwnAdminRole": "لا يمكنك إزالة دور المسؤول عن نفسك",
+      "updateRole": "تعذّر تغيير دور المستخدم"
+    }
+  },
+  "CampaignsPage": {
+    "title": "الحملات",
+    "description": "أدِر حملات البريد الإلكتروني",
+    "new": "+ حملة جديدة",
+    "all": "كل الحملات",
+    "empty": "لم يُعثر على حملات.",
+    "deleted": "تم حذف الحملة",
+    "allStatuses": "كل الحالات",
+    "scheduledAt": "موعد الإرسال",
+    "recipients": "المستلمون",
+    "template": "القالب",
+    "status": {
+      "draft": "مسودة",
+      "scheduled": "مجدولة",
+      "sending": "قيد الإرسال",
+      "sent": "مُرسلة",
+      "paused": "متوقفة مؤقتًا"
+    },
+    "templates": {
+      "pageTitle": "قوالب الحملات",
+      "pageDescription": "قوالب بريد إلكتروني قابلة لإعادة الاستخدام",
+      "title": "القوالب",
+      "new": "+ قالب جديد",
+      "empty": "لم يُعثر على قوالب",
+      "subject": "الموضوع الافتراضي",
+      "deleted": "تم حذف القالب",
+      "deleteFailed": "حدث خطأ ما أثناء حذف القالب. يُرجى المحاولة مرة أخرى."
+    },
+    "targets": {
+      "title": "الأهداف",
+      "description": "أدِر أهداف التسويق والمبيعات",
+      "new": "+ هدف جديد",
+      "import": "استيراد CSV / Excel",
+      "createTitle": "إنشاء هدف جديد",
+      "createDescription": "أضف هدفًا جديدًا إلى نظام CRM.",
+      "empty": "لم يُعثر على أهداف",
+      "filterPlaceholder": "تصفية حسب اسم العائلة ...",
+      "updateTitle": "تعديل الهدف - {name}",
+      "updateDescription": "عدّل تفاصيل الهدف",
+      "deleted": "تم حذف الهدف",
+      "enrichSelected": "إثراء الأهداف المحددة ({count})",
+      "export": "تصدير",
+      "exportCsv": "تصدير CSV",
+      "exportExcel": "تصدير Excel"
+    },
+    "targetLists": {
+      "title": "قوائم الأهداف",
+      "description": "أدِر قوائم الأهداف للحملات والتواصل",
+      "empty": "لم يُعثر على قوائم أهداف",
+      "deleted": "تم حذف قائمة الأهداف",
+      "new": "+ قائمة جديدة",
+      "createTitle": "إنشاء قائمة أهداف",
+      "createDescription": "أنشئ قائمة جديدة لتجميع أهدافك للحملات أو التواصل.",
+      "name": "الاسم *",
+      "namePlaceholder": "قائمة التواصل للربع الأول",
+      "descriptionPlaceholder": "قائمة أهداف لحملة التواصل في الربع الأول",
+      "nameRequired": "الاسم مطلوب.",
+      "created": "تم إنشاء قائمة الأهداف بنجاح",
+      "creating": "جارٍ الإنشاء..."
+    }
   }
 }

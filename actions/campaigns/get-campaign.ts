@@ -43,7 +43,17 @@ export const getCampaign = async (id: string) => {
       },
       target_lists: { include: { target_list: { select: { id: true, name: true } } } },
       sends: {
-        include: { target: { select: { first_name: true, last_name: true } } },
+        // Only what the page shows; the unsubscribe token stays on the server.
+        select: {
+          id: true,
+          email: true,
+          status: true,
+          opened_at: true,
+          clicked_at: true,
+          unsubscribed_at: true,
+          sent_at: true,
+          target: { select: { first_name: true, last_name: true } },
+        },
         orderBy: { sent_at: "desc" },
       },
     },

@@ -7,23 +7,26 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DataTableViewOptions } from "./data-table-view-options";
 
-import { statuses } from "../table-data/data";
 import { DataTableFacetedFilter } from "./data-table-faceted-filter";
+import { useTranslations } from "next-intl";
 
 interface DataTableToolbarProps<TData> {
   table: Table<TData>;
+  leadStatuses: { id: string; name: string }[];
 }
 
 export function DataTableToolbar<TData>({
   table,
+  leadStatuses,
 }: DataTableToolbarProps<TData>) {
+  const t = useTranslations();
   const isFiltered = table.getState().columnFilters.length > 0;
 
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center space-x-2">
         <Input
-          placeholder="Filter leads ..."
+          placeholder={t("CrmPage.leads.filterPlaceholder")}
           value={(table.getColumn("company")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("company")?.setFilterValue(event.target.value)
@@ -46,8 +49,8 @@ export function DataTableToolbar<TData>({
         {table.getColumn("status") && (
           <DataTableFacetedFilter
             column={table.getColumn("status")}
-            title="Status"
-            options={statuses}
+            title={t("DataTable.columns.status")}
+            options={leadStatuses.map((s) => ({ value: s.name, label: s.name }))}
           />
         )}
         {/*        {table.getColumn("priority") && (
@@ -63,7 +66,7 @@ export function DataTableToolbar<TData>({
             onClick={() => table.resetColumnFilters()}
             className="h-8 px-2 lg:px-3"
           >
-            Reset
+            {t("DataTable.reset")}
             <Cross2Icon className="ms-2 h-4 w-4" />
           </Button>
         )}

@@ -27,6 +27,7 @@ export async function generateMetadata(props: Props) {
 const AuthLayout = async ({ children }: { children: React.ReactNode }) => {
   //Get github stars from github api
   const githubStars = await getGithubRepoStars();
+  const t = await getTranslations("AuthPages");
 
   return (
     <div className="flex flex-col justify-center items-center min-h-screen w-full">
@@ -38,7 +39,7 @@ const AuthLayout = async ({ children }: { children: React.ReactNode }) => {
           <GithubIcon className="size-5" />
         </Link>
         <div className="flex items-center border rounded-md p-2 ">
-          <span className="sr-only">Github stars</span>
+          <span className="sr-only">{t("githubStars")}</span>
           {githubStars}
           <Star className="size-4" />
         </div>

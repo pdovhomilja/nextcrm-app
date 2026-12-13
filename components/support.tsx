@@ -2,10 +2,13 @@ import React from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Button } from "./ui/button";
 import { DiscordLogoIcon, GitHubLogoIcon } from "@radix-ui/react-icons";
 
 const SupportComponent = () => {
+  const t = useTranslations("AppShell.support");
+
   return (
     <Popover>
       <PopoverTrigger className="border rounded-md p-3">
@@ -16,7 +19,7 @@ const SupportComponent = () => {
         align={"end"}
       >
         <div className="flex w-full justify-between items-center gap-2">
-          <span className="text-sm">Need help? Join us on</span>
+          <span className="text-sm">{t("help")}</span>
           <Button asChild variant={"secondary"}>
             <Link
               className="border rounded-md p-2"
@@ -28,7 +31,7 @@ const SupportComponent = () => {
           </Button>
         </div>
         <div className="flex w-full justify-between items-center gap-2">
-          <span className="text-sm "> Find a bug? Create an issue on</span>
+          <span className="text-sm ">{t("bug")}</span>
           <Button asChild variant={"secondary"}>
             <Link
               className="border rounded-md p-2"

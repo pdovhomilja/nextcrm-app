@@ -6,12 +6,15 @@ import { TargetList } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
-export const columns: ColumnDef<TargetList>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<TargetList>[] => [
   {
     accessorKey: "created_on",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Date created" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.dateCreated")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -23,8 +26,9 @@ export const columns: ColumnDef<TargetList>[] = [
   },
   {
     accessorKey: "name",
+    meta: { title: t("DataTable.columns.name") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
     cell: ({ row }) => <div className="font-medium">{row.getValue("name")}</div>,
     enableSorting: true,
@@ -32,8 +36,9 @@ export const columns: ColumnDef<TargetList>[] = [
   },
   {
     accessorKey: "description",
+    meta: { title: t("DataTable.columns.description") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Description" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.description")} />
     ),
     cell: ({ row }) => (
       <div className="max-w-[300px] truncate">{row.getValue("description")}</div>
@@ -43,8 +48,9 @@ export const columns: ColumnDef<TargetList>[] = [
   },
   {
     accessorKey: "_count",
+    meta: { title: t("CampaignsPage.targets.title") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Targets" />
+      <DataTableColumnHeader column={column} title={t("CampaignsPage.targets.title")} />
     ),
     cell: ({ row }) => (
       <div className="">
@@ -56,11 +62,12 @@ export const columns: ColumnDef<TargetList>[] = [
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => (
-      <div className="">{row.original.status ? "Active" : "Inactive"}</div>
+      <div className="">{row.original.status ? t("DataTable.active") : t("DataTable.inactive")}</div>
     ),
     enableSorting: true,
     enableHiding: true,

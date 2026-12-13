@@ -81,6 +81,7 @@
     "success": "Vellykket",
     "error": "Feil",
     "cancel": "Avbryt",
+    "close": "Lukk",
     "create": "Opprett",
     "update": "Oppdater",
     "activate": "Aktiver",
@@ -103,6 +104,7 @@
     "ukrainian": "Ukrainsk",
     "norwegian": "Norsk",
     "arabic": "Arabisk",
+    "select": "Velg språk",
     "selectPlaceholder": "Velg språk...",
     "searchPlaceholder": "Søk etter språk...",
     "noResult": "Fant ikke språket.",
@@ -123,7 +125,20 @@
       "sheetTitle": "Opprett ny kunde",
       "sheetDescription": "Legg til en ny bedrift eller organisasjon i CRM-systemet. Fyll ut kundeopplysninger og bransje.",
       "empty": "Fant ingen tildelte kunder",
-      "filterPlaceholder": "Filtrer kunder ..."
+      "filterPlaceholder": "Filtrer kunder ...",
+      "updateTitle": "Rediger kunde – {name}",
+      "updateDescription": "Rediger kundeopplysninger",
+      "watch": "Følg kunde",
+      "stopWatching": "Slutt å følge kunde",
+      "watching": "Du følger nå kunden {name}",
+      "notWatching": "Du følger ikke lenger kunden {name}",
+      "deleted": "Kunden er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av kunden. Prøv igjen.",
+      "status": {
+        "Active": "Aktiv",
+        "Inactive": "Inaktiv",
+        "IN_PROGRESS": "Pågår"
+      }
     },
     "contacts": {
       "pageTitle": "Kontakter",
@@ -132,7 +147,13 @@
       "addNew": "Legg til ny kontakt",
       "sheetTitle": "Opprett ny kontakt",
       "sheetDescription": "Legg til en ny kontakt i CRM-systemet. Fyll ut kontaktopplysningene og knytt kontakten til en kunde.",
-      "empty": "Fant ingen tildelte kontakter"
+      "empty": "Fant ingen tildelte kontakter",
+      "filterPlaceholder": "Filtrer etter etternavn ...",
+      "updateTitle": "Rediger kontakt – {name}",
+      "updateDescription": "Rediger kontaktopplysninger",
+      "deleted": "Kontakten er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av kontakten. Prøv igjen.",
+      "enrichSelected": "Berik {count, plural, one {{count} kontakt} other {{count} kontakter}}"
     },
     "opportunities": {
       "pageTitle": "Salgsmuligheter",
@@ -141,7 +162,18 @@
       "addNew": "Legg til ny salgsmulighet",
       "sheetTitle": "Opprett ny salgsmulighet",
       "sheetDescription": "Opprett en ny salgsmulighet med kunde, kontakt og avtaleinformasjon",
-      "empty": "Fant ingen tildelte salgsmuligheter"
+      "empty": "Fant ingen tildelte salgsmuligheter",
+      "filterPlaceholder": "Filtrer salgsmuligheter...",
+      "updateTitle": "Rediger salgsmulighet – {name}",
+      "updateDescription": "Rediger opplysninger om salgsmuligheten",
+      "deleted": "Salgsmuligheten er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av salgsmuligheten. Prøv igjen.",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "INACTIVE": "Inaktiv",
+        "PENDING": "Venter",
+        "CLOSED": "Lukket"
+      }
     },
     "leads": {
       "pageTitle": "Leads",
@@ -150,7 +182,12 @@
       "addNew": "Legg til nytt lead",
       "sheetTitle": "Opprett nytt lead",
       "sheetDescription": "Fyll ut opplysningene for å opprette et nytt lead",
-      "empty": "Fant ingen tildelte leads"
+      "empty": "Fant ingen tildelte leads",
+      "filterPlaceholder": "Filtrer leads ...",
+      "updateTitle": "Rediger lead – {name}",
+      "updateDescription": "Rediger leadopplysninger",
+      "deleted": "Leadet er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av leadet. Prøv igjen."
     },
     "contracts": {
       "pageTitle": "Kontrakter",
@@ -159,7 +196,32 @@
       "addNew": "Legg til ny kontrakt",
       "sheetTitle": "Opprett ny kontrakt",
       "sheetDescription": "Fyll ut opplysningene for å opprette en ny kontrakt",
-      "empty": "Fant ingen tildelte kontrakter"
+      "empty": "Fant ingen tildelte kontrakter",
+      "filterPlaceholder": "Filtrer kontrakter ...",
+      "notSigned": "Ikke signert ennå",
+      "account": "Kunde",
+      "deleted": "Kontrakten er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av kontrakten. Prøv igjen.",
+      "status": {
+        "NOTSTARTED": "Ikke startet",
+        "INPROGRESS": "Pågår",
+        "SIGNED": "Signert"
+      }
+    },
+    "approvals": {
+      "title": "Godkjenning av tilbud",
+      "description": "Salgsmuligheter som venter på en beslutning om tilbud eller SOW",
+      "empty": "Ingen salgsmuligheter venter på godkjenning.",
+      "deal": "Salgsmulighet",
+      "rep": "Selger",
+      "requested": "Forespurt",
+      "approve": "Godkjenn",
+      "reject": "Avvis",
+      "approved": "Tilbudet er godkjent",
+      "rejected": "Tilbudet er avvist",
+      "rejectTitle": "Avvis tilbud – {name}",
+      "rejectPlaceholder": "Hva må endres? (sendes til selgeren)",
+      "rejectQuote": "Avvis tilbud"
     }
   },
   "CrmAccountForm": {
@@ -365,7 +427,24 @@
   },
   "ProductsPage": {
     "external": "Fra et eksternt system (skrivebeskyttet)",
-    "noCategory": "Ingen kategori"
+    "noCategory": "Ingen kategori",
+    "title": "Produkter",
+    "description": "Administrer produkt- og tjenestekatalogen",
+    "catalog": "Produktkatalog",
+    "import": "Importer",
+    "empty": "Fant ingen produkter. Opprett det første produktet for å komme i gang.",
+    "filterPlaceholder": "Filtrer produkter ...",
+    "deleted": "Produktet er slettet",
+    "deleteFailed": "Noe gikk galt under sletting av produktet. Prøv igjen.",
+    "type": {
+      "PRODUCT": "Produkt",
+      "SERVICE": "Tjeneste"
+    },
+    "status": {
+      "DRAFT": "Utkast",
+      "ACTIVE": "Aktiv",
+      "ARCHIVED": "Arkivert"
+    }
   },
   "AdminPage": {
     "categoryExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",
@@ -387,7 +466,37 @@
     "users": {
       "title": "Brukere",
       "description": "Administrer CRM-brukerne",
-      "inviteHeading": "Inviter ny bruker"
+      "inviteHeading": "Inviter ny bruker",
+      "filterPlaceholder": "Filtrer brukere ...",
+      "actions": "Handlinger",
+      "copyId": "Kopier ID",
+      "idCopied": "ID-en er kopiert til utklippstavlen.",
+      "activate": "Aktiver",
+      "deactivate": "Deaktiver",
+      "revokeTokens": "Trekk tilbake API-tokener",
+      "setRole": "Angi rolle",
+      "partnerAccount": "Partnerkunde",
+      "deleted": "Brukeren er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av brukeren. Prøv igjen.",
+      "activated": "Brukeren er aktivert.",
+      "activateFailed": "Noe gikk galt under aktivering av brukeren. Prøv igjen.",
+      "deactivated": "Brukeren er deaktivert.",
+      "deactivateFailed": "Noe gikk galt under deaktivering av brukeren. Prøv igjen.",
+      "tokensRevoked": "{count, plural, one {{count} API-token} other {{count} API-tokener}} er trukket tilbake.",
+      "revokeFailed": "Noe gikk galt under tilbaketrekking av API-tokener. Prøv igjen.",
+      "roleChanged": "Brukerrollen er endret til: {role}.",
+      "roleFailed": "Noe gikk galt under endring av rollen. Prøv igjen.",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "INACTIVE": "Inaktiv",
+        "PENDING": "Venter"
+      },
+      "roleValues": {
+        "admin": "administrator",
+        "manager": "leder",
+        "user": "bruker",
+        "partner": "partner"
+      }
     },
     "modules": {
       "title": "Moduler",
@@ -675,6 +784,7 @@
     "title": "Fakturaer",
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
+    "fxRateUnavailable": "Kunne ikke hente valutakursen fra {from} til {to}. Fakturaen er fortsatt et utkast. Prøv igjen om noen minutter. Hvis feilen vedvarer, spør administratoren om denne valutaen støttes.",
     "search": "Søk i fakturaer...",
     "status": {
       "DRAFT": "Utkast",
@@ -944,5 +1054,263 @@
     "restore": "Gjenopprett",
     "restoring": "Gjenoppretter...",
     "restored": "Posten er gjenopprettet"
+  },
+  "AuthPages": {
+    "githubStars": "GitHub-stjerner",
+    "welcome": "Velkommen til {appName}",
+    "login": "Innlogging",
+    "chooseMethod": "Velg hvordan du vil logge inn",
+    "continueWithGoogle": "Fortsett med Google",
+    "orContinueWithEmail": "Eller fortsett med e-post",
+    "email": "E-post",
+    "sendCode": "Send bekreftelseskode",
+    "codeSentTo": "Skriv inn den sekssifrede koden som ble sendt til <email></email>",
+    "verifyAndSignIn": "Bekreft og logg inn",
+    "useDifferentEmail": "Bruk en annen e-postadresse",
+    "codeSent": "Bekreftelseskoden er sendt til e-postadressen din.",
+    "loginSuccessful": "Du er logget inn.",
+    "pendingTitle": "{appName} – kontoen din må godkjennes av en administrator",
+    "pendingText": "Hei, velkommen til {appName}. Be noen i organisasjonen din om å godkjenne kontoen. Hvis du er den første brukeren, kontakter du teknisk støtte for å få aktivert kontoen.",
+    "inactiveTitle": "Kontoen din er deaktivert av en administrator",
+    "inactiveText": "Hei, {appName}-kontoen din er deaktivert. Be noen i organisasjonen din om å aktivere den igjen.",
+    "adminList": "Administratorer",
+    "loginOtherAccount": "Logg inn med en annen konto",
+    "or": "eller",
+    "tryAgain": "Prøv igjen",
+    "errors": {
+      "google": "Noe gikk galt under innloggingen med Google.",
+      "emailRequired": "Skriv inn e-postadressen din.",
+      "codeRequired": "Skriv inn den sekssifrede koden.",
+      "sendFailed": "Kunne ikke sende bekreftelseskoden.",
+      "codeRejected": "Koden er ugyldig eller utløpt.",
+      "verifyFailed": "Bekreftelsen mislyktes.",
+      "invalidEmail": "Ugyldig e-postadresse",
+      "invalidCode": "Ugyldig kode",
+      "codeExpired": "Koden er utløpt",
+      "tooManyAttempts": "For mange forsøk",
+      "tooManyRequests": "For mange forespørsler. Prøv igjen senere.",
+      "banned": "Du er utestengt fra dette programmet. Kontakt brukerstøtte hvis du mener dette er en feil."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigasjon",
+    "sidebar": "Sidepanel",
+    "sidebarDescription": "Viser sidepanelet på mobil.",
+    "toggleSidebar": "Vis eller skjul sidepanelet",
+    "notifications": "Varsler",
+    "suggestions": "Forslag",
+    "search": {
+      "placeholder": "Søk etter noe ...",
+      "submit": "Søk"
+    },
+    "feedback": {
+      "trigger": "Tilbakemelding",
+      "label": "Send oss en tilbakemelding",
+      "placeholder": "Din tilbakemelding",
+      "description": "Vi setter pris på alle tilbakemeldinger. Takk for at du hjelper oss med å gjøre appen bedre",
+      "submit": "Send inn",
+      "sending": "Sender ...",
+      "thanks": "Takk for tilbakemeldingen.",
+      "errors": {
+        "required": "Tilbakemeldingen må være på minst 1 tegn.",
+        "unauthorized": "Du er ikke logget inn",
+        "noAdmin": "Det finnes ingen aktiv administrator som kan motta tilbakemeldingen",
+        "notConfigured": "API-nøkkelen for Resend er ikke konfigurert. Legg den til i administrasjonsinnstillingene, eller angi miljøvariabelen RESEND_API_KEY.",
+        "failed": "Kunne ikke sende tilbakemeldingen",
+        "unexpected": "Noe gikk galt. Prøv igjen senere."
+      }
+    },
+    "theme": {
+      "toggle": "Bytt tema",
+      "light": "Lyst",
+      "dark": "Mørkt",
+      "system": "System"
+    },
+    "support": {
+      "help": "Trenger du hjelp? Bli med oss på",
+      "bug": "Funnet en feil? Meld den på"
+    },
+    "footer": {
+      "poweredBy": "drevet av Next.js",
+      "hostedBy": "driftes av:"
+    },
+    "userMenu": {
+      "user": "Bruker",
+      "todoDashboard": "Oppgaveoversikt",
+      "salesDashboard": "Salgsoversikt",
+      "profileSettings": "Profilinnstillinger",
+      "logout": "Logg ut"
+    },
+    "adminMenu": {
+      "title": "Administrasjon",
+      "llmKeys": "LLM-nøkler",
+      "services": "Tjenester",
+      "crmSettings": "CRM-innstillinger",
+      "funnelSettings": "Salgstraktinnstillinger",
+      "calendarSettings": "Kalenderinnstillinger",
+      "auditLog": "Revisjonslogg",
+      "currencies": "Valutaer"
+    }
+  },
+  "DataTable": {
+    "sortAsc": "Stigende",
+    "sortDesc": "Synkende",
+    "hide": "Skjul",
+    "view": "Visning",
+    "toggleColumns": "Vis/skjul kolonner",
+    "selectedCount": "{count} valgt",
+    "noMatches": "Ingen resultater funnet.",
+    "clearFilters": "Fjern filtre",
+    "noResults": "Ingen resultater.",
+    "reset": "Nullstill",
+    "rowsSelected": "{selected} av {total, plural, one {{total} rad} other {{total} rader}} valgt.",
+    "rowsPerPage": "Rader per side",
+    "page": "Side {page} av {total}",
+    "goToFirst": "Gå til første side",
+    "goToPrev": "Gå til forrige side",
+    "goToNext": "Gå til neste side",
+    "goToLast": "Gå til siste side",
+    "openMenu": "Åpne meny",
+    "hidden": "Dette innholdet er skjult. Klikk på <icon></icon> for å vise det",
+    "selectAll": "Velg alle",
+    "selectRow": "Velg rad",
+    "filterByName": "Filtrer etter navn ...",
+    "unassigned": "Ikke tildelt",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "actions": {
+      "view": "Vis",
+      "update": "Rediger",
+      "edit": "Rediger",
+      "delete": "Slett"
+    },
+    "confirm": {
+      "title": "Er du sikker?",
+      "description": "Denne handlingen kan ikke angres.",
+      "continue": "Fortsett"
+    },
+    "columns": {
+      "account": "Kunde",
+      "accountContact": "Kundekontakt",
+      "accounts": "Kunder",
+      "assignedAccount": "Tilknyttet kunde",
+      "assignedTo": "Tildelt",
+      "budget": "Budsjett",
+      "category": "Kategori",
+      "company": "Bedrift",
+      "created": "Opprettet",
+      "createdBy": "Opprettet av",
+      "createdOn": "Opprettet",
+      "customerSigned": "Signert av kunden",
+      "dateCreated": "Opprettet dato",
+      "description": "Beskrivelse",
+      "email": "E-post",
+      "expectedClose": "Forventet avslutning",
+      "firstName": "Fornavn",
+      "language": "Språk",
+      "lastLogin": "Siste innlogging",
+      "lastName": "Etternavn",
+      "lastUpdate": "Sist oppdatert",
+      "mobile": "Mobil",
+      "name": "Navn",
+      "nextStep": "Neste steg",
+      "personName": "Navn",
+      "phone": "Telefon",
+      "position": "Stilling",
+      "price": "Pris",
+      "role": "Rolle",
+      "sku": "SKU",
+      "status": "Status",
+      "surname": "Etternavn",
+      "title": "Tittel",
+      "type": "Type"
+    },
+    "errors": {
+      "unauthorized": "Du er ikke logget inn",
+      "forbidden": "Du har ikke tilgang",
+      "notFound": "Ikke funnet",
+      "deleteAccount": "Kunne ikke slette kunden",
+      "deleteContact": "Kunne ikke slette kontakten",
+      "deleteLead": "Kunne ikke slette leadet",
+      "deleteOpportunity": "Kunne ikke slette salgsmuligheten",
+      "deleteProduct": "Kunne ikke slette produktet",
+      "deleteContract": "Kunne ikke slette kontrakten",
+      "deleteTarget": "Kunne ikke slette målet",
+      "createTargetList": "Kunne ikke opprette mållisten",
+      "deleteTargetList": "Kunne ikke slette mållisten",
+      "campaignLocked": "Brukes av en kampanje som er planlagt, sendes eller er satt på pause: bare en leder eller administrator kan endre dette",
+      "campaignSending": "Kan ikke slette en kampanje som er under utsending",
+      "opportunityNotFound": "Fant ikke salgsmuligheten",
+      "noPendingApproval": "Denne salgsmuligheten har ingen ventende forespørsel om godkjenning.",
+      "activateUser": "Kunne ikke aktivere brukeren",
+      "deactivateSelf": "Du kan ikke deaktivere deg selv",
+      "deactivateUser": "Kunne ikke deaktivere brukeren",
+      "deleteSelf": "Du kan ikke slette deg selv",
+      "deleteUser": "Kunne ikke slette brukeren",
+      "revokeTokens": "Kunne ikke trekke tilbake API-tokener",
+      "removeOwnAdminRole": "Du kan ikke fjerne din egen administratorrolle",
+      "updateRole": "Kunne ikke endre brukerrollen"
+    }
+  },
+  "CampaignsPage": {
+    "title": "Kampanjer",
+    "description": "Administrer e-postkampanjene dine",
+    "new": "+ Ny kampanje",
+    "all": "Alle kampanjer",
+    "empty": "Fant ingen kampanjer.",
+    "deleted": "Kampanjen er slettet",
+    "allStatuses": "Alle statuser",
+    "scheduledAt": "Planlagt til",
+    "recipients": "Mottakere",
+    "template": "Mal",
+    "status": {
+      "draft": "utkast",
+      "scheduled": "planlagt",
+      "sending": "sendes",
+      "sent": "sendt",
+      "paused": "satt på pause"
+    },
+    "templates": {
+      "pageTitle": "Kampanjemaler",
+      "pageDescription": "E-postmaler som kan brukes på nytt",
+      "title": "Maler",
+      "new": "+ Ny mal",
+      "empty": "Fant ingen maler",
+      "subject": "Standardemne",
+      "deleted": "Malen er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av malen. Prøv igjen."
+    },
+    "targets": {
+      "title": "Mål",
+      "description": "Administrer målene dine for markedsføring og salg",
+      "new": "+ Nytt mål",
+      "import": "Importer CSV / Excel",
+      "createTitle": "Opprett nytt mål",
+      "createDescription": "Legg til et nytt mål i CRM-systemet.",
+      "empty": "Fant ingen mål",
+      "filterPlaceholder": "Filtrer etter etternavn ...",
+      "updateTitle": "Rediger mål – {name}",
+      "updateDescription": "Rediger opplysninger om målet",
+      "deleted": "Målet er slettet",
+      "enrichSelected": "Berik {count, plural, one {{count} mål} other {{count} mål}}",
+      "export": "Eksporter",
+      "exportCsv": "Eksporter CSV",
+      "exportExcel": "Eksporter Excel"
+    },
+    "targetLists": {
+      "title": "Mållister",
+      "description": "Administrer mållistene dine for kampanjer og oppsøkende salg",
+      "empty": "Fant ingen mållister",
+      "deleted": "Mållisten er slettet",
+      "new": "+ Ny liste",
+      "createTitle": "Opprett målliste",
+      "createDescription": "Opprett en ny liste for å gruppere målene dine for kampanjer eller oppsøkende salg.",
+      "name": "Navn *",
+      "namePlaceholder": "Kontaktliste 1. kvartal",
+      "descriptionPlaceholder": "En liste over mål for kampanjen i 1. kvartal",
+      "nameRequired": "Navn er påkrevd.",
+      "created": "Mållisten er opprettet",
+      "creating": "Oppretter..."
+    }
   }
 }

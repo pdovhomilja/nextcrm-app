@@ -5,6 +5,24 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.51.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.50.0...v0.51.0) (2026-12-13)
+
+
+### Added
+
+* **i18n:** Arabic delivery deadline placeholder ([a2be179](https://github.com/pdovhomilja/nextcrm-app/commit/a2be1795629b81c284d46f5eee4d0e701738c79a))
+* **i18n:** Arabic locale with right-to-left layout ([da9fa72](https://github.com/pdovhomilja/nextcrm-app/commit/da9fa72459d70c590d0aa41ddd37df0c4d84e46d))
+* **i18n:** translate the sign-in pages, app shell and admin menu ([#598](https://github.com/pdovhomilja/nextcrm-app/issues/598)) ([aef24e6](https://github.com/pdovhomilja/nextcrm-app/commit/aef24e683892ea1a3691b8ed9f37dc6543ba91a1))
+* **i18n:** translate the user, CRM and campaign lists ([#601](https://github.com/pdovhomilja/nextcrm-app/issues/601)) ([6a5bd2c](https://github.com/pdovhomilja/nextcrm-app/commit/6a5bd2c3dcfe397d3b2872844c20ac0a6cc26e9c))
+
+
+### Fixed
+
+* **campaigns:** an unsubscribed address gets no campaign email from any target record ([#597](https://github.com/pdovhomilja/nextcrm-app/issues/597)) ([8832c75](https://github.com/pdovhomilja/nextcrm-app/commit/8832c7559a9343e59721a65d451abd696fd00612))
+* correct delivery deadline translation placeholder ([#587](https://github.com/pdovhomilja/nextcrm-app/issues/587)) ([aadb05a](https://github.com/pdovhomilja/nextcrm-app/commit/aadb05ad293c301f023fd5e9dd8f70b79cdb8aaf))
+* **invoices:** validate the exchange rate and keep the draft when none is available ([#595](https://github.com/pdovhomilja/nextcrm-app/issues/595)) ([7ca0c4c](https://github.com/pdovhomilja/nextcrm-app/commit/7ca0c4cf43621d6e823b5e7683bfa54b26dcbee4))
+* plain-text ERP lookups and fixed mail client errors ([#600](https://github.com/pdovhomilja/nextcrm-app/issues/600)) ([3168453](https://github.com/pdovhomilja/nextcrm-app/commit/3168453b617105a9876f4122eff2ab941b6f9d5a))
+
 ## [0.50.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.49.5...v0.50.0) (2026-12-12)
 
 

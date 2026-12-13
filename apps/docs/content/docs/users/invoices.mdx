@@ -37,7 +37,7 @@ A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place 
 | Status | How it gets there |
 | --- | --- |
 | **Draft** | You saved a new invoice. |
-| **Issued** | You clicked **Issue** on a draft. The invoice gets its number from the series and a PDF is generated. |
+| **Issued** | You clicked **Issue** on a draft. The invoice gets its number from the series and a PDF is generated, in Czech if your language is Czech, otherwise in English. |
 | **Sent** | You sent an issued invoice by email. |
 | **Partially Paid** | Payments recorded so far are less than the total. |
 | **Paid** | Payments cover the full total. |
@@ -46,6 +46,12 @@ A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place 
 <Callout type="warn">
 Once issued, an invoice can no longer be edited or cancelled. Check the draft before you click **Issue**. To correct an issued invoice, use **Duplicate** to start a new draft from it.
 </Callout>
+
+### Exchange rate when you issue
+
+If the invoice currency differs from the base currency in the invoice settings, **Issue** also stores the latest European Central Bank reference rate, read from `api.frankfurter.dev`. The rates under **Admin → Currencies** are not used here.
+
+If no valid rate arrives within 5 seconds, you see an error and the invoice stays a draft without a number. Click **Issue** again in a few minutes. If it keeps failing, an admin should check that the server can reach `api.frankfurter.dev` and that the service covers both currencies.
 
 ## Actions on an invoice
 
@@ -56,7 +62,7 @@ The buttons at the top of the invoice detail page depend on its status.
 - **Add Payment**: issued, sent, partially paid, or overdue invoices.
 - **Duplicate**: copies the invoice into a new draft.
 - **Download PDF**: opens the PDF.
-- **Regenerate PDF**: issued invoices. Re-renders the PDF with the current company settings.
+- **Regenerate PDF**: issued invoices. Re-renders the PDF with the current company settings, in your language: Czech if your language is Czech, otherwise English.
 
 ## Record a payment
 

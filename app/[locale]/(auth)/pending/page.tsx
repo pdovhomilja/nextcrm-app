@@ -3,6 +3,7 @@ import { getSessionAnyStatus } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import TryAgain from "./components/TryAgain";
 import { Users } from "@prisma/client";
 
@@ -20,24 +21,20 @@ const PendingPage = async () => {
     return redirect("/");
   }
 
+  const t = await getTranslations("AuthPages");
+  const appName = process.env.NEXT_PUBLIC_APP_NAME ?? "";
+
   return (
     <div className="flex flex-col space-y-5 justify-center items-center max-w-3xl border rounded-md p-10 shadow-md">
       {/*       <pre>
         <code>{JSON.stringify(session, null, 2)}</code>
       </pre> */}
       <div className="flex flex-col">
-        <h1 className="text-3xl">
-          {process.env.NEXT_PUBLIC_APP_NAME} - your account must be allowed by
-          Admin
-        </h1>
-        <p>
-          Hi, welcome to {process.env.NEXT_PUBLIC_APP_NAME}. Ask someone in your
-          organization to approve your account. If you are fist user call to
-          tech support to enable account.
-        </p>
+        <h1 className="text-3xl">{t("pendingTitle", { appName })}</h1>
+        <p>{t("pendingText", { appName })}</p>
       </div>
       <div className="flex flex-col justify-center ">
-        <h2 className="flex justify-center text-xl">Admin List</h2>
+        <h2 className="flex justify-center text-xl">{t("adminList")}</h2>
         {adminUsers &&
           adminUsers?.map((user: Users) => (
             <div
@@ -56,9 +53,9 @@ const PendingPage = async () => {
       </div>
       <div className="flex flex-col md:flex-row space-x-2 justify-center items-center">
         <Button asChild>
-          <Link href="/sign-in">Log-in with another account</Link>
+          <Link href="/sign-in">{t("loginOtherAccount")}</Link>
         </Button>
-        <p>or</p>
+        <p>{t("or")}</p>
         <TryAgain />
       </div>
     </div>
