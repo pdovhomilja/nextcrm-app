@@ -30,7 +30,7 @@ it.each([[1, "Obohatit 1 kontakt"], [2, "Obohatit 2 kontakty"], [4, "Obohatit 4 
     expect(text("cz", "CrmPage.contacts.enrichSelected", { count })).toBe(expected);
   });
 
-it.each([
+it.each<[AppLocale, number, string]>([
   ["en", 1, "1 enrichment job"],
   ["en", 2, "2 enrichment jobs"],
   ["cz", 1, "1 úloha obohacení"],

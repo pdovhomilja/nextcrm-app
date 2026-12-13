@@ -14,11 +14,12 @@ import { runProductAction } from "@/actions/crm/products/run";
 import { runOpportunityAction } from "@/actions/crm/opportunities/run";
 import { runTargetAction } from "@/actions/crm/targets/run";
 import { runTargetListAction } from "@/actions/crm/target-lists/run";
+import { intlLocale } from "@/i18n/intl-locale";
 import cz from "@/locales/cz.json";
 import en from "@/locales/en.json";
 
 const t = (locale: "en" | "cz") => {
-  const translate = createTranslator({ locale, messages: { en, cz }[locale] as never, namespace: "DataTable" as never });
+  const translate = createTranslator({ locale: intlLocale(locale), messages: { en, cz }[locale] as never, namespace: "DataTable" as never });
   return translate as unknown as Parameters<typeof listErrorText>[0];
 };
 // Known to the map: Czech shows a translation, English keeps the server's own words.
