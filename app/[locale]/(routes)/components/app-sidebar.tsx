@@ -96,7 +96,7 @@ export function AppSidebar({
   const isExpanded = state === "expanded";
 
   const navItems = [
-    getDashboardMenuItem({ title: dict?.dashboard || "Dashboard" }),
+    getDashboardMenuItem({ title: dict.dashboard }),
     getCrmMenuItem({ localizations: dict.crm, role: session?.user?.role ?? undefined }),
     getCampaignsMenuItem({
       localizations: {
@@ -107,24 +107,24 @@ export function AppSidebar({
         targetLists: dict.campaigns.targetLists,
       },
     }),
-    getProjectsMenuItem({ title: dict?.projects || "Projects" }),
-    getEmailsMenuItem({ title: dict?.emails || "Emails" }),
+    getProjectsMenuItem({ title: dict.projects }),
+    getEmailsMenuItem({ title: dict.emails }),
     getReportsMenuItem({
-      title: dict?.reports || "Reports",
+      title: dict.reports,
       localizations: dict.reportsMenu,
     }),
-    getDocumentsMenuItem({ title: dict?.documents || "Documents" }),
-    getInvoicesMenuItem({ title: dict?.invoices || "Invoices" }),
+    getDocumentsMenuItem({ title: dict.documents }),
+    getInvoicesMenuItem({ title: dict.invoices }),
   ];
 
   if (pluginNav?.length) {
-    navItems.push({ title: dict?.plugins || "Plugins", icon: Puzzle, items: pluginNav });
+    navItems.push({ title: dict.plugins, icon: Puzzle, items: pluginNav });
   }
 
   // Administration: admin users only
   if (session?.user?.role === "admin") {
     navItems.push(
-      getAdministrationMenuItem({ title: dict?.settings || "Administration" }),
+      getAdministrationMenuItem({ title: dict.settings }),
     );
   }
 
@@ -159,7 +159,7 @@ export function AppSidebar({
           {/* App Name - visible when expanded, hidden when collapsed */}
           <h1
             className={cn(
-              "origin-left font-medium text-xl transition-all overflow-hidden whitespace-nowrap",
+              "origin-left rtl:origin-right font-medium text-xl transition-all overflow-hidden whitespace-nowrap",
               !isExpanded ? "w-0 opacity-0" : "w-auto opacity-100",
             )}
           >

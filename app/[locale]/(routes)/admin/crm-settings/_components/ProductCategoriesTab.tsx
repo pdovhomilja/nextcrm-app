@@ -39,7 +39,7 @@ export function ProductCategoriesTab() {
         <TableBody>
           {cats.map((c) => (
             <TableRow key={c.id}>
-              <TableCell>{c.name} <span className="text-xs text-muted-foreground">({c.productCount})</span>{c.source === "EXTERNAL" && <span className="ml-2 text-xs text-muted-foreground">{t("categoryExternal")}</span>}</TableCell>
+              <TableCell>{c.name} <span className="text-xs text-muted-foreground">({c.productCount})</span>{c.source === "EXTERNAL" && <span className="ms-2 text-xs text-muted-foreground">{t("categoryExternal")}</span>}</TableCell>
               <TableCell>
                 <Select disabled={c.source === "EXTERNAL"} value={c.parentId ?? NONE} onValueChange={(v) => save({ id: c.id, name: c.name, parentId: v === NONE ? null : v, isActive: c.isActive })}>
                   <SelectTrigger className="w-56"><SelectValue /></SelectTrigger>

@@ -1,5 +1,7 @@
 "use client"
 
+import { useDirection } from "@radix-ui/react-direction"
+
 import { useToast } from "@/hooks/use-toast"
 import {
   Toast,
@@ -10,11 +12,12 @@ import {
   ToastViewport,
 } from "@/components/ui/toast"
 
-export function Toaster() {
+export function Toaster({ label }: { label: string }) {
   const { toasts } = useToast()
+  const dir = useDirection()
 
   return (
-    <ToastProvider>
+    <ToastProvider swipeDirection={dir === "rtl" ? "left" : "right"}>
       {toasts.map(function ({ id, title, description, action, ...props }) {
         return (
           <Toast key={id} {...props}>
@@ -29,7 +32,8 @@ export function Toaster() {
           </Toast>
         )
       })}
-      <ToastViewport />
+      {/* Radix replaces {hotkey} with the key that moves focus here. */}
+      <ToastViewport label={label + " ({hotkey})"} />
     </ToastProvider>
   )
 }

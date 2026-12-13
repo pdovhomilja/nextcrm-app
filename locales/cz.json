@@ -72,7 +72,7 @@
     "cardTitle": "Vytvořit nový účet",
     "cardDescription": "Vytvořte si účet přihlášením pomocí",
     "label": "Jazyk",
-    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} other {Neznámý}}"
+    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} ar {Arabština} other {Neznámý}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Obchod",
@@ -84,6 +84,7 @@
     "success": "Úspěch",
     "error": "Chyba",
     "cancel": "Zrušit",
+    "close": "Zavřít",
     "create": "Vytvořit",
     "update": "Aktualizovat",
     "activate": "Aktivovat",
@@ -105,6 +106,8 @@
     "german": "Němčina",
     "ukrainian": "Ukrajinština",
     "norwegian": "Norština",
+    "arabic": "Arabština",
+    "select": "Vyberte jazyk",
     "selectPlaceholder": "Vyberte jazyk...",
     "searchPlaceholder": "Hledat jazyk...",
     "noResult": "Jazyk nenalezen.",
@@ -250,6 +253,7 @@
     "name": "Název příležitosti",
     "closeDate": "Očekávané datum uzavření",
     "closeDatePlaceholder": "Vyberte očekávané datum uzavření",
+    "deliveryDeadlinePlaceholder": "Vyberte termín dodání",
     "salesType": "Typ prodeje",
     "salesTypePlaceholder": "Vyberte typ",
     "saleStage": "Fáze prodeje",
@@ -332,7 +336,12 @@
       "apiTokens": "API tokeny"
     },
     "hero": {
-      "role": "Administrátor"
+      "roles": {
+        "user": "Uživatel",
+        "manager": "Manažer",
+        "admin": "Administrátor",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
@@ -671,6 +680,7 @@
     "title": "Faktury",
     "description": "Správa faktur, plateb a fakturace",
     "new": "Nová faktura",
+    "fxRateUnavailable": "Nepodařilo se získat kurz {from} na {to}. Faktura zůstává konceptem. Zkuste to znovu za několik minut. Pokud potíže trvají, zeptejte se správce, zda je tato měna podporovaná.",
     "search": "Hledat faktury...",
     "status": {
       "DRAFT": "Koncept",
@@ -931,5 +941,111 @@
     "step": { "fallback": "Ceníková cena", "fixed": "Pevná cena", "base": "Základ", "percentage": "Po slevě", "discount": "Po slevě", "round": "Po zaokrouhlení", "surcharge": "Po příplatku", "minMargin": "Po min. marži", "maxMargin": "Po max. marži" },
     "problem": { "categoryRequired": "Vyberte kategorii.", "productRequired": "Vyberte produkt.", "fixedPriceRequired": "Zadejte pevnou cenu.", "percentRequired": "Zadejte slevu.", "percentRange": "Sleva musí být 0–100 %.", "baseListRequired": "Vyberte základní ceník.", "baseListSelf": "Ceník nemůže vycházet sám ze sebe.", "dateOrder": "„Platí do“ je před „Platí od“.", "minQuantityNegative": "Min. množství nesmí být záporné.", "roundPositive": "Zaokrouhlení musí být větší než 0.", "marginOrder": "Min. marže je vyšší než max. marže." },
     "error": { "Unauthorized": "Přihlaste se znovu.", "Forbidden": "Tento ceník nemůžete měnit.", "Not found": "Ceník nenalezen.", "Currency is not enabled": "Tato měna není povolená.", "inUse": "Ceník používají firmy nebo jiné ceníky. Archivujte ho.", "cycle": "Takový základní ceník by vytvořil smyčku.", "baseListNotFound": "Základní ceník nenalezen.", "invalid": "Zkontrolujte vyznačená pole." }
+  },
+  "ArchivedRecord": {
+    "title": "Archivováno",
+    "archivedOn": "Archivováno {date}.",
+    "archivedOnBy": "Archivováno {date}, uživatel {user}.",
+    "readOnly": "Záznam je jen pro čtení, dokud nebude obnoven.",
+    "restore": "Obnovit",
+    "restoring": "Obnovuji...",
+    "restored": "Záznam obnoven"
+  },
+  "AuthPages": {
+    "githubStars": "Hvězdičky na GitHubu",
+    "welcome": "Vítejte v {appName}",
+    "login": "Přihlášení",
+    "chooseMethod": "Vyberte způsob přihlášení",
+    "continueWithGoogle": "Pokračovat přes Google",
+    "orContinueWithEmail": "Nebo pokračujte e-mailem",
+    "email": "E-mail",
+    "sendCode": "Odeslat ověřovací kód",
+    "codeSentTo": "Zadejte 6místný kód zaslaný na <email></email>",
+    "verifyAndSignIn": "Ověřit a přihlásit se",
+    "useDifferentEmail": "Použít jiný e-mail",
+    "codeSent": "Ověřovací kód byl odeslán na váš e-mail.",
+    "loginSuccessful": "Přihlášení proběhlo úspěšně.",
+    "pendingTitle": "{appName} – váš účet musí schválit administrátor",
+    "pendingText": "Dobrý den, vítejte v {appName}. Požádejte někoho ze své organizace o schválení účtu. Pokud jste první uživatel, obraťte se na technickou podporu, aby účet povolila.",
+    "inactiveTitle": "Váš účet byl deaktivován administrátorem",
+    "inactiveText": "Dobrý den, váš účet v {appName} byl deaktivován. Požádejte někoho ze své organizace, aby ho znovu aktivoval.",
+    "adminList": "Seznam administrátorů",
+    "loginOtherAccount": "Přihlásit se jiným účtem",
+    "or": "nebo",
+    "tryAgain": "Zkusit znovu",
+    "errors": {
+      "google": "Přihlášení přes Google se nezdařilo.",
+      "emailRequired": "Zadejte prosím svou e-mailovou adresu.",
+      "codeRequired": "Zadejte prosím 6místný kód.",
+      "sendFailed": "Ověřovací kód se nepodařilo odeslat.",
+      "codeRejected": "Neplatný nebo prošlý kód.",
+      "verifyFailed": "Ověření se nezdařilo.",
+      "invalidEmail": "Neplatný e-mail",
+      "invalidCode": "Neplatný kód",
+      "codeExpired": "Platnost kódu vypršela",
+      "tooManyAttempts": "Příliš mnoho pokusů",
+      "tooManyRequests": "Příliš mnoho požadavků. Zkuste to prosím později.",
+      "banned": "Váš přístup do této aplikace byl zablokován. Pokud se domníváte, že jde o chybu, obraťte se na podporu."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigace",
+    "sidebar": "Postranní panel",
+    "sidebarDescription": "Zobrazí postranní panel v mobilu.",
+    "toggleSidebar": "Zobrazit nebo skrýt postranní panel",
+    "notifications": "Oznámení",
+    "suggestions": "Návrhy",
+    "search": {
+      "placeholder": "Hledat ...",
+      "submit": "Hledat"
+    },
+    "feedback": {
+      "trigger": "Zpětná vazba",
+      "label": "Pošlete nám zpětnou vazbu",
+      "placeholder": "Vaše zpětná vazba",
+      "description": "Vážíme si každé zpětné vazby. Děkujeme, že nám pomáháte aplikaci zlepšovat",
+      "submit": "Odeslat",
+      "sending": "Odesílám ...",
+      "thanks": "Děkujeme za zpětnou vazbu.",
+      "errors": {
+        "required": "Zpětná vazba musí mít alespoň 1 znak.",
+        "unauthorized": "Nejste přihlášeni",
+        "noAdmin": "Zpětnou vazbu nemá kdo přijmout, chybí aktivní administrátor",
+        "notConfigured": "Není nastaven API klíč služby Resend. Přidejte ho v administraci nebo nastavte proměnnou prostředí RESEND_API_KEY.",
+        "failed": "Zpětnou vazbu se nepodařilo odeslat",
+        "unexpected": "Něco se pokazilo. Zkuste to prosím později."
+      }
+    },
+    "theme": {
+      "toggle": "Přepnout motiv",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Podle systému"
+    },
+    "support": {
+      "help": "Potřebujete pomoc? Přidejte se k nám na",
+      "bug": "Našli jste chybu? Nahlaste ji na"
+    },
+    "footer": {
+      "poweredBy": "běží na Next.js",
+      "hostedBy": "hosting:"
+    },
+    "userMenu": {
+      "user": "Uživatel",
+      "todoDashboard": "Přehled úkolů",
+      "salesDashboard": "Přehled prodeje",
+      "profileSettings": "Nastavení profilu",
+      "logout": "Odhlásit se"
+    },
+    "adminMenu": {
+      "title": "Administrace",
+      "llmKeys": "Klíče LLM",
+      "services": "Služby",
+      "crmSettings": "Nastavení CRM",
+      "funnelSettings": "Nastavení prodejního trychtýře",
+      "calendarSettings": "Nastavení kalendáře",
+      "auditLog": "Auditní log",
+      "currencies": "Měny"
+    }
   }
 }

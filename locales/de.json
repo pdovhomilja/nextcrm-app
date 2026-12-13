@@ -72,7 +72,7 @@
     "cardTitle": "Neuen Account erstellen",
     "cardDescription": "Erstellen Sie ein Konto, indem Sie sich anmelden mit",
     "label": "Sprache",
-    "locale": "{locale, select, de {Deutsch} en {Englisch} cz {Tschechisch} uk {Ukrainian} nb {Norwegisch} other {Unbekannt}}"
+    "locale": "{locale, select, de {Deutsch} en {Englisch} cz {Tschechisch} uk {Ukrainian} nb {Norwegisch} ar {Arabisch} other {Unbekannt}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Handel"
@@ -81,6 +81,7 @@
     "success": "Erfolg",
     "error": "Fehler",
     "cancel": "Abbrechen",
+    "close": "Schließen",
     "create": "Erstellen",
     "update": "Aktualisieren",
     "activate": "Aktivieren",
@@ -102,6 +103,8 @@
     "german": "Deutsch",
     "ukrainian": "Ukrainisch",
     "norwegian": "Norwegisch",
+    "arabic": "Arabisch",
+    "select": "Sprache auswählen",
     "selectPlaceholder": "Sprache auswählen...",
     "searchPlaceholder": "Sprache suchen...",
     "noResult": "Keine Sprache gefunden.",
@@ -247,6 +250,7 @@
     "name": "Name der Möglichkeit",
     "closeDate": "Erwartetes Abschlussdatum",
     "closeDatePlaceholder": "Erwartetes Abschlussdatum auswählen",
+    "deliveryDeadlinePlaceholder": "Liefertermin auswählen",
     "salesType": "Verkaufstyp",
     "salesTypePlaceholder": "Typ auswählen",
     "saleStage": "Verkaufsphase",
@@ -329,7 +333,12 @@
       "apiTokens": "API-Token"
     },
     "hero": {
-      "role": "Administrator"
+      "roles": {
+        "user": "Benutzer",
+        "manager": "Manager",
+        "admin": "Administrator",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
@@ -668,6 +677,7 @@
     "title": "Rechnungen",
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
+    "fxRateUnavailable": "Der Wechselkurs von {from} zu {to} konnte nicht abgerufen werden. Die Rechnung ist weiterhin ein Entwurf. Versuchen Sie es in einigen Minuten erneut. Wenn der Fehler bestehen bleibt, fragen Sie Ihren Administrator, ob diese Währung unterstützt wird.",
     "search": "Rechnungen suchen...",
     "status": {
       "DRAFT": "Entwurf",
@@ -928,5 +938,111 @@
     "step": { "fallback": "Listenpreis", "fixed": "Festpreis", "base": "Basis", "percentage": "Nach Rabatt", "discount": "Nach Rabatt", "round": "Nach Rundung", "surcharge": "Nach Zuschlag", "minMargin": "Nach Min.-Marge", "maxMargin": "Nach Max.-Marge" },
     "problem": { "categoryRequired": "Kategorie wählen.", "productRequired": "Produkt wählen.", "fixedPriceRequired": "Festpreis eingeben.", "percentRequired": "Rabatt eingeben.", "percentRange": "Rabatt muss 0–100 % sein.", "baseListRequired": "Basis-Preisliste wählen.", "baseListSelf": "Eine Liste kann nicht auf sich selbst basieren.", "dateOrder": "„Gültig bis“ liegt vor „Gültig ab“.", "minQuantityNegative": "Mindestmenge darf nicht negativ sein.", "roundPositive": "Rundung muss größer als 0 sein.", "marginOrder": "Min.-Marge liegt über Max.-Marge." },
     "error": { "Unauthorized": "Bitte erneut anmelden.", "Forbidden": "Sie können diese Preisliste nicht ändern.", "Not found": "Preisliste nicht gefunden.", "Currency is not enabled": "Diese Währung ist nicht aktiviert.", "inUse": "Die Liste wird von Konten oder anderen Listen verwendet. Bitte archivieren.", "cycle": "Diese Basisliste würde eine Schleife erzeugen.", "baseListNotFound": "Basis-Preisliste nicht gefunden.", "invalid": "Bitte markierte Felder prüfen." }
+  },
+  "ArchivedRecord": {
+    "title": "Archiviert",
+    "archivedOn": "Archiviert am {date}.",
+    "archivedOnBy": "Archiviert am {date} von {user}.",
+    "readOnly": "Dieser Datensatz ist schreibgeschützt, bis er wiederhergestellt wird.",
+    "restore": "Wiederherstellen",
+    "restoring": "Wird wiederhergestellt...",
+    "restored": "Datensatz wiederhergestellt"
+  },
+  "AuthPages": {
+    "githubStars": "GitHub-Sterne",
+    "welcome": "Willkommen bei {appName}",
+    "login": "Anmeldung",
+    "chooseMethod": "Wählen Sie Ihre Anmeldemethode",
+    "continueWithGoogle": "Mit Google fortfahren",
+    "orContinueWithEmail": "Oder mit E-Mail fortfahren",
+    "email": "E-Mail",
+    "sendCode": "Bestätigungscode senden",
+    "codeSentTo": "Geben Sie den 6-stelligen Code ein, der an <email></email> gesendet wurde",
+    "verifyAndSignIn": "Bestätigen und anmelden",
+    "useDifferentEmail": "Andere E-Mail-Adresse verwenden",
+    "codeSent": "Der Bestätigungscode wurde an Ihre E-Mail-Adresse gesendet.",
+    "loginSuccessful": "Anmeldung erfolgreich.",
+    "pendingTitle": "{appName} – Ihr Konto muss von einem Administrator freigegeben werden",
+    "pendingText": "Hallo, willkommen bei {appName}. Bitten Sie jemanden in Ihrer Organisation, Ihr Konto freizugeben. Wenn Sie der erste Benutzer sind, wenden Sie sich an den technischen Support, um das Konto freischalten zu lassen.",
+    "inactiveTitle": "Ihr Konto wurde von einem Administrator deaktiviert",
+    "inactiveText": "Hallo, Ihr {appName}-Konto wurde deaktiviert. Bitten Sie jemanden in Ihrer Organisation, Ihr Konto wieder zu aktivieren.",
+    "adminList": "Liste der Administratoren",
+    "loginOtherAccount": "Mit einem anderen Konto anmelden",
+    "or": "oder",
+    "tryAgain": "Erneut versuchen",
+    "errors": {
+      "google": "Bei der Anmeldung mit Google ist etwas schiefgelaufen.",
+      "emailRequired": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
+      "codeRequired": "Bitte geben Sie den 6-stelligen Code ein.",
+      "sendFailed": "Der Bestätigungscode konnte nicht gesendet werden.",
+      "codeRejected": "Ungültiger oder abgelaufener Code.",
+      "verifyFailed": "Die Überprüfung ist fehlgeschlagen.",
+      "invalidEmail": "Ungültige E-Mail-Adresse",
+      "invalidCode": "Ungültiger Code",
+      "codeExpired": "Der Code ist abgelaufen",
+      "tooManyAttempts": "Zu viele Versuche",
+      "tooManyRequests": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
+      "banned": "Sie wurden für diese Anwendung gesperrt. Wenden Sie sich an den Support, wenn Sie dies für einen Fehler halten."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigation",
+    "sidebar": "Seitenleiste",
+    "sidebarDescription": "Zeigt die mobile Seitenleiste an.",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden",
+    "notifications": "Benachrichtigungen",
+    "suggestions": "Vorschläge",
+    "search": {
+      "placeholder": "Suchen ...",
+      "submit": "Suchen"
+    },
+    "feedback": {
+      "trigger": "Feedback",
+      "label": "Senden Sie uns Feedback",
+      "placeholder": "Ihr Feedback",
+      "description": "Wir freuen uns über jedes Feedback. Danke, dass Sie uns helfen, diese App zu verbessern",
+      "submit": "Senden",
+      "sending": "Wird gesendet ...",
+      "thanks": "Vielen Dank für Ihr Feedback.",
+      "errors": {
+        "required": "Das Feedback muss mindestens 1 Zeichen lang sein.",
+        "unauthorized": "Nicht angemeldet",
+        "noAdmin": "Kein aktiver Administrator, der das Feedback empfangen kann",
+        "notConfigured": "Der Resend-API-Schlüssel ist nicht konfiguriert. Fügen Sie ihn in den Admin-Einstellungen hinzu oder setzen Sie die Umgebungsvariable RESEND_API_KEY.",
+        "failed": "Das Feedback konnte nicht gesendet werden",
+        "unexpected": "Etwas ist schiefgelaufen. Bitte versuchen Sie es später erneut."
+      }
+    },
+    "theme": {
+      "toggle": "Design wechseln",
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "support": {
+      "help": "Brauchen Sie Hilfe? Besuchen Sie uns auf",
+      "bug": "Einen Fehler gefunden? Erstellen Sie ein Issue auf"
+    },
+    "footer": {
+      "poweredBy": "betrieben mit Next.js",
+      "hostedBy": "gehostet von:"
+    },
+    "userMenu": {
+      "user": "Benutzer",
+      "todoDashboard": "Aufgaben-Dashboard",
+      "salesDashboard": "Verkaufs-Dashboard",
+      "profileSettings": "Profileinstellungen",
+      "logout": "Abmelden"
+    },
+    "adminMenu": {
+      "title": "Administration",
+      "llmKeys": "LLM-Schlüssel",
+      "services": "Dienste",
+      "crmSettings": "CRM-Einstellungen",
+      "funnelSettings": "Funnel-Einstellungen",
+      "calendarSettings": "Kalendereinstellungen",
+      "auditLog": "Audit-Log",
+      "currencies": "Währungen"
+    }
   }
 }

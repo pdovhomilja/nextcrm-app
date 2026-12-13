@@ -125,7 +125,11 @@ Every campaign starts with its first email (step 0). A campaign without one cann
 
 ### Unsubscribes
 
-Every campaign email contains an unsubscribe link. A target who unsubscribes is never emailed again by any campaign. If you import the same email address later, it stays unsubscribed.
+Every campaign email contains an unsubscribe link. An address that unsubscribes is never emailed again by any campaign, also when it is on another target, or on one you create, edit or import later. Capital letters, spaces and a display name (`Jane <jane@acme.com>`) make no difference.
+
+Some of these recipients are left out before the campaign goes out. The others are listed with the status **failed**, and no email is sent to them.
+
+An unsubscribe cannot be undone in NextCRM. Clearing a target's `do_not_email` by hand in the database does not re-enable an address that unsubscribed.
 
 ## Track a campaign
 

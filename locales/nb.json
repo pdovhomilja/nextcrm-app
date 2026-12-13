@@ -72,7 +72,7 @@
     "cardTitle": "Opprett ny konto",
     "cardDescription": "Opprett konto ved å logge inn med",
     "label": "Språk",
-    "locale": "{locale, select, de {Tysk} en {Engelsk} cz {Tsjekkisk} uk {Ukrainsk} nb {Norsk} other {Ukjent}}"
+    "locale": "{locale, select, de {Tysk} en {Engelsk} cz {Tsjekkisk} uk {Ukrainsk} nb {Norsk} ar {Arabisk} other {Ukjent}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Salg"
@@ -81,6 +81,7 @@
     "success": "Vellykket",
     "error": "Feil",
     "cancel": "Avbryt",
+    "close": "Lukk",
     "create": "Opprett",
     "update": "Oppdater",
     "activate": "Aktiver",
@@ -102,6 +103,8 @@
     "german": "Tysk",
     "ukrainian": "Ukrainsk",
     "norwegian": "Norsk",
+    "arabic": "Arabisk",
+    "select": "Velg språk",
     "selectPlaceholder": "Velg språk...",
     "searchPlaceholder": "Søk etter språk...",
     "noResult": "Fant ikke språket.",
@@ -247,6 +250,7 @@
     "name": "Navn på salgsmulighet",
     "closeDate": "Forventet avslutningsdato",
     "closeDatePlaceholder": "Velg forventet avslutningsdato",
+    "deliveryDeadlinePlaceholder": "Velg leveringsfrist",
     "salesType": "Salgstype",
     "salesTypePlaceholder": "Velg type",
     "saleStage": "Salgsfase",
@@ -329,7 +333,12 @@
       "apiTokens": "API-tokener"
     },
     "hero": {
-      "role": "Administrator"
+      "roles": {
+        "user": "Bruker",
+        "manager": "Leder",
+        "admin": "Administrator",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
@@ -668,6 +677,7 @@
     "title": "Fakturaer",
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
+    "fxRateUnavailable": "Kunne ikke hente valutakursen fra {from} til {to}. Fakturaen er fortsatt et utkast. Prøv igjen om noen minutter. Hvis feilen vedvarer, spør administratoren om denne valutaen støttes.",
     "search": "Søk i fakturaer...",
     "status": {
       "DRAFT": "Utkast",
@@ -928,5 +938,111 @@
     "step": { "fallback": "Listepris", "fixed": "Fast pris", "base": "Grunnlag", "percentage": "Etter rabatt", "discount": "Etter rabatt", "round": "Etter avrunding", "surcharge": "Etter tillegg", "minMargin": "Etter min. margin", "maxMargin": "Etter maks. margin" },
     "problem": { "categoryRequired": "Velg en kategori.", "productRequired": "Velg et produkt.", "fixedPriceRequired": "Skriv inn den faste prisen.", "percentRequired": "Skriv inn rabatten.", "percentRange": "Rabatten må være 0–100 %.", "baseListRequired": "Velg grunnprislisten.", "baseListSelf": "En liste kan ikke være basert på seg selv.", "dateOrder": "«Gyldig til» er før «Gyldig fra».", "minQuantityNegative": "Min. antall kan ikke være negativt.", "roundPositive": "Avrundingen må være over 0.", "marginOrder": "Min. margin er høyere enn maks. margin." },
     "error": { "Unauthorized": "Logg inn på nytt.", "Forbidden": "Du kan ikke endre denne prislisten.", "Not found": "Fant ikke prislisten.", "Currency is not enabled": "Denne valutaen er ikke aktivert.", "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.", "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.", "baseListNotFound": "Fant ikke grunnprislisten.", "invalid": "Kontroller de markerte feltene." }
+  },
+  "ArchivedRecord": {
+    "title": "Arkivert",
+    "archivedOn": "Arkivert {date}.",
+    "archivedOnBy": "Arkivert {date} av {user}.",
+    "readOnly": "Posten er skrivebeskyttet til den gjenopprettes.",
+    "restore": "Gjenopprett",
+    "restoring": "Gjenoppretter...",
+    "restored": "Posten er gjenopprettet"
+  },
+  "AuthPages": {
+    "githubStars": "GitHub-stjerner",
+    "welcome": "Velkommen til {appName}",
+    "login": "Innlogging",
+    "chooseMethod": "Velg hvordan du vil logge inn",
+    "continueWithGoogle": "Fortsett med Google",
+    "orContinueWithEmail": "Eller fortsett med e-post",
+    "email": "E-post",
+    "sendCode": "Send bekreftelseskode",
+    "codeSentTo": "Skriv inn den sekssifrede koden som ble sendt til <email></email>",
+    "verifyAndSignIn": "Bekreft og logg inn",
+    "useDifferentEmail": "Bruk en annen e-postadresse",
+    "codeSent": "Bekreftelseskoden er sendt til e-postadressen din.",
+    "loginSuccessful": "Du er logget inn.",
+    "pendingTitle": "{appName} – kontoen din må godkjennes av en administrator",
+    "pendingText": "Hei, velkommen til {appName}. Be noen i organisasjonen din om å godkjenne kontoen. Hvis du er den første brukeren, kontakter du teknisk støtte for å få aktivert kontoen.",
+    "inactiveTitle": "Kontoen din er deaktivert av en administrator",
+    "inactiveText": "Hei, {appName}-kontoen din er deaktivert. Be noen i organisasjonen din om å aktivere den igjen.",
+    "adminList": "Administratorer",
+    "loginOtherAccount": "Logg inn med en annen konto",
+    "or": "eller",
+    "tryAgain": "Prøv igjen",
+    "errors": {
+      "google": "Noe gikk galt under innloggingen med Google.",
+      "emailRequired": "Skriv inn e-postadressen din.",
+      "codeRequired": "Skriv inn den sekssifrede koden.",
+      "sendFailed": "Kunne ikke sende bekreftelseskoden.",
+      "codeRejected": "Koden er ugyldig eller utløpt.",
+      "verifyFailed": "Bekreftelsen mislyktes.",
+      "invalidEmail": "Ugyldig e-postadresse",
+      "invalidCode": "Ugyldig kode",
+      "codeExpired": "Koden er utløpt",
+      "tooManyAttempts": "For mange forsøk",
+      "tooManyRequests": "For mange forespørsler. Prøv igjen senere.",
+      "banned": "Du er utestengt fra dette programmet. Kontakt brukerstøtte hvis du mener dette er en feil."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigasjon",
+    "sidebar": "Sidepanel",
+    "sidebarDescription": "Viser sidepanelet på mobil.",
+    "toggleSidebar": "Vis eller skjul sidepanelet",
+    "notifications": "Varsler",
+    "suggestions": "Forslag",
+    "search": {
+      "placeholder": "Søk etter noe ...",
+      "submit": "Søk"
+    },
+    "feedback": {
+      "trigger": "Tilbakemelding",
+      "label": "Send oss en tilbakemelding",
+      "placeholder": "Din tilbakemelding",
+      "description": "Vi setter pris på alle tilbakemeldinger. Takk for at du hjelper oss med å gjøre appen bedre",
+      "submit": "Send inn",
+      "sending": "Sender ...",
+      "thanks": "Takk for tilbakemeldingen.",
+      "errors": {
+        "required": "Tilbakemeldingen må være på minst 1 tegn.",
+        "unauthorized": "Du er ikke logget inn",
+        "noAdmin": "Det finnes ingen aktiv administrator som kan motta tilbakemeldingen",
+        "notConfigured": "API-nøkkelen for Resend er ikke konfigurert. Legg den til i administrasjonsinnstillingene, eller angi miljøvariabelen RESEND_API_KEY.",
+        "failed": "Kunne ikke sende tilbakemeldingen",
+        "unexpected": "Noe gikk galt. Prøv igjen senere."
+      }
+    },
+    "theme": {
+      "toggle": "Bytt tema",
+      "light": "Lyst",
+      "dark": "Mørkt",
+      "system": "System"
+    },
+    "support": {
+      "help": "Trenger du hjelp? Bli med oss på",
+      "bug": "Funnet en feil? Meld den på"
+    },
+    "footer": {
+      "poweredBy": "drevet av Next.js",
+      "hostedBy": "driftes av:"
+    },
+    "userMenu": {
+      "user": "Bruker",
+      "todoDashboard": "Oppgaveoversikt",
+      "salesDashboard": "Salgsoversikt",
+      "profileSettings": "Profilinnstillinger",
+      "logout": "Logg ut"
+    },
+    "adminMenu": {
+      "title": "Administrasjon",
+      "llmKeys": "LLM-nøkler",
+      "services": "Tjenester",
+      "crmSettings": "CRM-innstillinger",
+      "funnelSettings": "Salgstraktinnstillinger",
+      "calendarSettings": "Kalenderinnstillinger",
+      "auditLog": "Revisjonslogg",
+      "currencies": "Valutaer"
+    }
   }
 }

@@ -118,7 +118,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
         <h2 className="grow font-bold text-sm ">
           {task.title === "" ? "Untitled" : task.title}
         </h2>
-        <div className="ml-1">
+        <div className="ms-1">
           {task?.dueDateAt &&
             task.taskStatus != "COMPLETE" &&
             task.dueDateAt < currentTime && (
@@ -141,8 +141,8 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
           )}
         </div>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild className="w-[25px] ml-1 ">
-            <DotsHorizontalIcon className="w-4 h-4 text-slate-600 pl-2" />
+          <DropdownMenuTrigger asChild className="w-[25px] ms-1 ">
+            <DotsHorizontalIcon className="w-4 h-4 text-slate-600 ps-2" />
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-[200px]">
             <DropdownMenuItem
@@ -566,13 +566,13 @@ const Kanban = (props: any) => {
                     <div className="flex flex-row items-center justify-between w-full border ">
                       <input
                         type="text"
-                        className="  pl-2  px-1 py-1 rounded-md m-2  "
+                        className="  ps-2  px-1 py-1 rounded-md m-2  "
                         placeholder={section?.title}
                         onChange={(e) =>
                           updateSectionTitleHandler(e, section.id)
                         }
                       />
-                      <div className="flex items-center justify-end pr-2">
+                      <div className="flex items-center justify-end pe-2">
                         <span className="border rounded-full px-2 m-2">
                           {section?.tasks?.length}
                         </span>
@@ -625,7 +625,7 @@ const Kanban = (props: any) => {
               </div>
             ))}
           </div>
-          <div className="flex justify-center items-center pl-3 h-16">
+          <div className="flex justify-center items-center ps-3 h-16">
             <PlusCircle
               className="w-8 h-8 text-slate-600 cursor-pointer"
               onClick={() => {

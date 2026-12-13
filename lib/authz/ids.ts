@@ -9,6 +9,17 @@ export function isIdString(id: unknown): id is string {
   return typeof id === "string" && id.length > 0;
 }
 
+// Most ids are Postgres uuid columns, where any other string makes the query
+// throw ("invalid input syntax for type uuid") instead of finding nothing. A
+// read that should show "not found" for a malformed id (a hand-edited URL)
+// checks it here first. isIdString stays shape-only because some ids are not
+// uuids (report configs and schedules use cuid, plugins use a string key).
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isUuidString(id: unknown): id is string {
+  return isIdString(id) && UUID.test(id);
+}
+
 export function assertIdString(id: unknown): asserts id is string {
   if (!isIdString(id)) throw new AuthorizationError();
 }

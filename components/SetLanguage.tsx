@@ -38,9 +38,7 @@ import LoadingModal from "./modals/loading-modal";
 import { setLanguage } from "@/actions/user/set-language";
 
 const FormSchema = z.object({
-  language: z.string({
-    message: "Please select a language.",
-  }),
+  language: z.string(),
 });
 
 type Props = {
@@ -59,6 +57,7 @@ export function SetLanguage({ userId }: Props) {
     { label: t("german"), value: "de" },
     { label: t("ukrainian"), value: "uk" },
     { label: t("norwegian"), value: "nb" },
+    { label: t("arabic"), value: "ar" },
   ] as const;
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -73,7 +72,7 @@ export function SetLanguage({ userId }: Props) {
     try {
       const result = await setLanguage({ userId, language: data.language });
       if (result.error) {
-        toast.error(result.error);
+        toast.error(t("error"));
         setIsLoading(false);
         return;
       }
@@ -120,16 +119,16 @@ export function SetLanguage({ userId }: Props) {
                         ? languages.find(
                             (language) => language.value === field.value
                           )?.label
-                        : "Select language"}
-                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                        : t("select")}
+                      <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className="w-[200px] p-0">
                   <Command>
-                    <CommandInput placeholder="Search language ..." />
+                    <CommandInput placeholder={t("searchPlaceholder")} />
                     <CommandList>
-                      <CommandEmpty>No language found.</CommandEmpty>
+                      <CommandEmpty>{t("noResult")}</CommandEmpty>
                       <CommandGroup>
                         {languages.map((language) => (
                           <CommandItem
@@ -142,7 +141,7 @@ export function SetLanguage({ userId }: Props) {
                           >
                             <Check
                               className={cn(
-                                "mr-2 h-4 w-4",
+                                "me-2 h-4 w-4",
                                 language.value === field.value
                                   ? "opacity-100"
                                   : "opacity-0"

@@ -117,7 +117,7 @@ export function Step2Template({
               <button
                 key={t.id}
                 type="button"
-                className={`text-left px-3 py-2 rounded text-sm hover:bg-muted ${
+                className={`text-start px-3 py-2 rounded text-sm hover:bg-muted ${
                   selectedTemplateId === t.id ? "bg-muted font-medium" : ""
                 }`}
                 onClick={() => handleSelectTemplate(t)}
@@ -161,10 +161,12 @@ export function Step2Template({
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       <div className="flex justify-between">
-        <Button variant="outline" onClick={onBack}>
-          ← Back
+        <Button variant="outline" onClick={onBack} className="gap-1">
+          <span className="rtl:rotate-180">←</span> Back
         </Button>
-        <Button onClick={handleNext}>Next →</Button>
+        <Button onClick={handleNext} className="gap-1">
+          Next <span className="rtl:rotate-180">→</span>
+        </Button>
       </div>
     </div>
   );

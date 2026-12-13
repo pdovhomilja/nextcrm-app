@@ -101,7 +101,7 @@ test.describe("Campaign Creation Wizard", () => {
     // Should see either template buttons or "No templates yet." message
     const noTemplates = page.getByText("No templates yet.");
     const templateButton = page.locator(
-      '[role="tabpanel"] button.text-left'
+      '[role="tabpanel"] button.text-start'
     ).first();
     await expect(noTemplates.or(templateButton)).toBeVisible({ timeout: 5000 });
   });

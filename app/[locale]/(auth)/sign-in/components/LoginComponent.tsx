@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth-client";
 
 import { Icons } from "@/components/ui/icons";
@@ -21,10 +22,12 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
+import { authErrorKey } from "../auth-error-key";
 
 type Step = "email" | "otp";
 
 export function LoginComponent() {
+  const t = useTranslations("AuthPages");
   const [isLoading, setIsLoading] = useState(false);
   const [step, setStep] = useState<Step>("email");
   const [email, setEmail] = useState("");
@@ -33,12 +36,13 @@ export function LoginComponent() {
   const loginWithGoogle = async () => {
     setIsLoading(true);
     try {
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: "/",
       });
+      if (error) toast.error(t("errors.google"));
     } catch (error) {
-      toast.error("Something went wrong with Google sign-in.");
+      toast.error(t("errors.google"));
     } finally {
       setIsLoading(false);
     }
@@ -46,7 +50,7 @@ export function LoginComponent() {
 
   const sendOtp = async () => {
     if (!email) {
-      toast.error("Please enter your email address.");
+      toast.error(t("errors.emailRequired"));
       return;
     }
     setIsLoading(true);
@@ -56,13 +60,13 @@ export function LoginComponent() {
         type: "sign-in",
       });
       if (error) {
-        toast.error(error.message || "Failed to send verification code.");
+        toast.error(t(`errors.${authErrorKey(error, "sendFailed")}`));
         return;
       }
       setStep("otp");
-      toast.success("Verification code sent to your email.");
+      toast.success(t("codeSent"));
     } catch (error) {
-      toast.error("Failed to send verification code.");
+      toast.error(t("errors.sendFailed"));
     } finally {
       setIsLoading(false);
     }
@@ -70,7 +74,7 @@ export function LoginComponent() {
 
   const verifyOtp = async () => {
     if (otp.length !== 6) {
-      toast.error("Please enter the 6-digit code.");
+      toast.error(t("errors.codeRequired"));
       return;
     }
     setIsLoading(true);
@@ -80,13 +84,13 @@ export function LoginComponent() {
         otp,
       });
       if (error) {
-        toast.error(error.message || "Invalid or expired code.");
+        toast.error(t(`errors.${authErrorKey(error, "codeRejected")}`));
         return;
       }
-      toast.success("Login successful.");
+      toast.success(t("loginSuccessful"));
       window.location.href = new URL("/", window.location.origin).href;
     } catch (error) {
-      toast.error("Verification failed.");
+      toast.error(t("errors.verifyFailed"));
     } finally {
       setIsLoading(false);
     }
@@ -95,8 +99,8 @@ export function LoginComponent() {
   return (
     <Card className="shadow-lg my-5">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Login</CardTitle>
-        <CardDescription>Choose your sign-in method</CardDescription>
+        <CardTitle className="text-2xl">{t("login")}</CardTitle>
+        <CardDescription>{t("chooseMethod")}</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
         <Button
@@ -105,8 +109,8 @@ export function LoginComponent() {
           disabled={isLoading}
           className="w-full"
         >
-          <Icons.google className="mr-2 h-4 w-4" />
-          Continue with Google
+          <Icons.google className="me-2 h-4 w-4" />
+          {t("continueWithGoogle")}
         </Button>
 
         <div className="relative">
@@ -115,7 +119,7 @@ export function LoginComponent() {
           </div>
           <div className="relative flex justify-center text-xs uppercase">
             <span className="bg-background px-2 text-muted-foreground">
-              Or continue with email
+              {t("orContinueWithEmail")}
             </span>
           </div>
         </div>
@@ -123,7 +127,7 @@ export function LoginComponent() {
         {step === "email" && (
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t("email")}</Label>
               <Input
                 id="email"
                 type="email"
@@ -135,8 +139,8 @@ export function LoginComponent() {
               />
             </div>
             <Button onClick={sendOtp} disabled={isLoading || !email}>
-              <MailIcon className="mr-2 h-4 w-4" />
-              Send verification code
+              <MailIcon className="me-2 h-4 w-4" />
+              {t("sendCode")}
             </Button>
           </div>
         )}
@@ -144,9 +148,16 @@ export function LoginComponent() {
         {step === "otp" && (
           <div className="grid gap-3">
             <p className="text-sm text-muted-foreground">
-              Enter the 6-digit code sent to <strong>{email}</strong>
+              {t.rich("codeSentTo", {
+                email: () => (
+                  <strong>
+                    <bdi>{email}</bdi>
+                  </strong>
+                ),
+              })}
             </p>
-            <div className="flex justify-center">
+            {/* A code reads from the left in Arabic too. */}
+            <div dir="ltr" className="flex justify-center">
               <InputOTP
                 maxLength={6}
                 value={otp}
@@ -164,7 +175,7 @@ export function LoginComponent() {
               </InputOTP>
             </div>
             <Button onClick={verifyOtp} disabled={isLoading || otp.length !== 6}>
-              Verify and sign in
+              {t("verifyAndSignIn")}
             </Button>
             <Button
               variant="ghost"
@@ -175,7 +186,7 @@ export function LoginComponent() {
               }}
               disabled={isLoading}
             >
-              Use a different email
+              {t("useDifferentEmail")}
             </Button>
           </div>
         )}

@@ -20,7 +20,7 @@ describe("getContact scope", () => {
 
   it("unauthenticated returns null and does not query contact", async () => {
     (getSession as jest.Mock).mockResolvedValue(null);
-    const res = await getContact("c1");
+    const res = await getContact("00000000-0000-4000-8000-0000000000c1");
     expect(res).toBeNull();
     expect(prismadb.crm_Contacts.findFirst).not.toHaveBeenCalled();
   });
@@ -28,7 +28,7 @@ describe("getContact scope", () => {
   it("user out-of-scope returns null (assert miss)", async () => {
     mockUser("user", "u1");
     (prismadb.crm_Contacts.findFirst as jest.Mock).mockResolvedValue(null);
-    const res = await getContact("c1");
+    const res = await getContact("00000000-0000-4000-8000-0000000000c1");
     expect(res).toBeNull();
     expect(prismadb.crm_Contacts.findFirst).toHaveBeenCalledTimes(1);
   });
@@ -36,20 +36,20 @@ describe("getContact scope", () => {
   it("owner returns contact detail", async () => {
     mockUser("user", "u1");
     (prismadb.crm_Contacts.findFirst as jest.Mock)
-      .mockResolvedValueOnce({ id: "c1" })
-      .mockResolvedValueOnce({ id: "c1", first_name: "Alice" });
-    const res = await getContact("c1");
-    expect(res).toEqual({ id: "c1", first_name: "Alice" });
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000c1" })
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000c1", first_name: "Alice" });
+    const res = await getContact("00000000-0000-4000-8000-0000000000c1");
+    expect(res).toEqual({ id: "00000000-0000-4000-8000-0000000000c1", first_name: "Alice" });
     expect(prismadb.crm_Contacts.findFirst).toHaveBeenCalledTimes(2);
   });
 
   it("manager returns contact detail (no OR in assert where)", async () => {
     mockUser("manager", "m1");
     (prismadb.crm_Contacts.findFirst as jest.Mock)
-      .mockResolvedValueOnce({ id: "c1" })
-      .mockResolvedValueOnce({ id: "c1", first_name: "Alice" });
-    const res = await getContact("c1");
-    expect(res).toEqual({ id: "c1", first_name: "Alice" });
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000c1" })
+      .mockResolvedValueOnce({ id: "00000000-0000-4000-8000-0000000000c1", first_name: "Alice" });
+    const res = await getContact("00000000-0000-4000-8000-0000000000c1");
+    expect(res).toEqual({ id: "00000000-0000-4000-8000-0000000000c1", first_name: "Alice" });
     const assertCall = (prismadb.crm_Contacts.findFirst as jest.Mock).mock.calls[0][0];
     expect(assertCall.where.OR).toBeUndefined();
   });

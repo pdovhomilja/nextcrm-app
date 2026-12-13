@@ -115,14 +115,31 @@ export async function deleteAccount(user: AuthzUser, id: string) {
   return account;
 }
 
+// restoreAccount's permission, also read by the archived-record page: whoever passes may see the archived
+// account and restore it. Refused (as AccountError "forbidden") for a missing id and a live account too.
+async function assertCanRestoreAccount(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteAccount(user, id));
+  const row = await prismadb.crm_Accounts.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new AccountError("forbidden");
+}
+
+/** True when restoreAccount would let this user restore this account: it is archived and in the delete's scope. */
+export async function canRestoreAccount(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreAccount(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof AccountError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteAccount (partners refused), and only a deleted account: a missing id or a live
  * account is refused and writes no audit row. assertCanWriteAccount ignores deletedAt for internal roles.
  */
 export async function restoreAccount(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteAccount(user, id));
-  const row = await prismadb.crm_Accounts.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new AccountError("forbidden");
+  await assertCanRestoreAccount(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const account = await prismadb.crm_Accounts
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })

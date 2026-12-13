@@ -80,7 +80,7 @@ function SortHeader({
     >
       {children}
       {sortField === field && (
-        <span className="ml-1">{sortDir === "asc" ? "↑" : "↓"}</span>
+        <span className="ms-1">{sortDir === "asc" ? "↑" : "↓"}</span>
       )}
     </TableHead>
   );

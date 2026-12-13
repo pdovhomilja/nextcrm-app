@@ -32,7 +32,8 @@ export async function GET(req: NextRequest) {
         do_not_email: false,
         OR: [
           { id: send.target_id },
-          { email: { equals: send.email, mode: "insensitive" } },
+          // Not "equals": with mode insensitive it is an ILIKE, where _ and % are wildcards.
+          { email: { in: [send.email], mode: "insensitive" } },
         ],
       },
       data: { do_not_email: true, do_not_email_at: new Date() },

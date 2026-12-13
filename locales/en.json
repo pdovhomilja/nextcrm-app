@@ -72,7 +72,7 @@
     "cardTitle": "Create new account",
     "cardDescription": "Create account by login with",
     "label": "Language",
-    "locale": "{locale, select, de {German} en {English} cz {Czech} uk {Ukrainian} nb {Norwegian} other {Unknown}}"
+    "locale": "{locale, select, de {German} en {English} cz {Czech} uk {Ukrainian} nb {Norwegian} ar {Arabic} other {Unknown}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Sales"
@@ -81,6 +81,7 @@
     "success": "Success",
     "error": "Error",
     "cancel": "Cancel",
+    "close": "Close",
     "create": "Create",
     "update": "Update",
     "activate": "Activate",
@@ -102,8 +103,10 @@
     "german": "German",
     "ukrainian": "Ukrainian",
     "norwegian": "Norwegian",
+    "arabic": "Arabic",
+    "select": "Select language",
     "selectPlaceholder": "Select language...",
-    "searchPlaceholder": "Search language...",
+    "searchPlaceholder": "Search language ...",
     "noResult": "No language found.",
     "loadingModal": "Changing language...",
     "success": "Language changed",
@@ -247,6 +250,7 @@
     "name": "Opportunity name",
     "closeDate": "Expected close date",
     "closeDatePlaceholder": "Pick a expected close date",
+    "deliveryDeadlinePlaceholder": "Pick a delivery deadline",
     "salesType": "Sales type",
     "salesTypePlaceholder": "Choose type",
     "saleStage": "Sale stage",
@@ -329,7 +333,12 @@
       "apiTokens": "API Tokens"
     },
     "hero": {
-      "role": "Admin"
+      "roles": {
+        "user": "User",
+        "manager": "Manager",
+        "admin": "Admin",
+        "partner": "Partner"
+      }
     }
   },
   "ProfileForm": {
@@ -668,6 +677,7 @@
     "title": "Invoices",
     "description": "Manage invoices, payments, and billing",
     "new": "New Invoice",
+    "fxRateUnavailable": "Could not get the {from} to {to} exchange rate. The invoice is still a draft. Try again in a few minutes. If it keeps failing, ask your administrator whether this currency is supported.",
     "search": "Search invoices...",
     "status": {
       "DRAFT": "Draft",
@@ -928,5 +938,111 @@
     "step": { "fallback": "List price", "fixed": "Fixed price", "base": "Base", "percentage": "After discount", "discount": "After discount", "round": "After rounding", "surcharge": "After extra fee", "minMargin": "After min. margin", "maxMargin": "After max. margin" },
     "problem": { "categoryRequired": "Choose a category.", "productRequired": "Choose a product.", "fixedPriceRequired": "Enter the fixed price.", "percentRequired": "Enter the discount.", "percentRange": "The discount must be 0–100 %.", "baseListRequired": "Choose the base price list.", "baseListSelf": "A list can't be based on itself.", "dateOrder": "'Valid to' is before 'Valid from'.", "minQuantityNegative": "Min. quantity can't be negative.", "roundPositive": "Rounding must be above 0.", "marginOrder": "Min. margin is above max. margin." },
     "error": { "Unauthorized": "Please sign in again.", "Forbidden": "You can't change this price list.", "Not found": "Price list not found.", "Currency is not enabled": "This currency isn't enabled.", "inUse": "This list is used by accounts or other lists. Archive it instead.", "cycle": "That base list would make the lists depend on each other in a loop.", "baseListNotFound": "Base price list not found.", "invalid": "Check the highlighted fields." }
+  },
+  "ArchivedRecord": {
+    "title": "Archived",
+    "archivedOn": "Archived on {date}.",
+    "archivedOnBy": "Archived on {date} by {user}.",
+    "readOnly": "This record is read-only until it is restored.",
+    "restore": "Restore",
+    "restoring": "Restoring...",
+    "restored": "Record restored"
+  },
+  "AuthPages": {
+    "githubStars": "Github stars",
+    "welcome": "Welcome to {appName}",
+    "login": "Login",
+    "chooseMethod": "Choose your sign-in method",
+    "continueWithGoogle": "Continue with Google",
+    "orContinueWithEmail": "Or continue with email",
+    "email": "Email",
+    "sendCode": "Send verification code",
+    "codeSentTo": "Enter the 6-digit code sent to <email></email>",
+    "verifyAndSignIn": "Verify and sign in",
+    "useDifferentEmail": "Use a different email",
+    "codeSent": "Verification code sent to your email.",
+    "loginSuccessful": "Login successful.",
+    "pendingTitle": "{appName} - your account must be allowed by Admin",
+    "pendingText": "Hi, welcome to {appName}. Ask someone in your organization to approve your account. If you are fist user call to tech support to enable account.",
+    "inactiveTitle": "Your account has been deactivated by Admin",
+    "inactiveText": "Hi, your {appName} account has been disabled. Ask someone in your organization to activate your account again.",
+    "adminList": "Admin List",
+    "loginOtherAccount": "Log-in with another account",
+    "or": "or",
+    "tryAgain": "Try again",
+    "errors": {
+      "google": "Something went wrong with Google sign-in.",
+      "emailRequired": "Please enter your email address.",
+      "codeRequired": "Please enter the 6-digit code.",
+      "sendFailed": "Failed to send verification code.",
+      "codeRejected": "Invalid or expired code.",
+      "verifyFailed": "Verification failed.",
+      "invalidEmail": "Invalid email",
+      "invalidCode": "Invalid OTP",
+      "codeExpired": "OTP expired",
+      "tooManyAttempts": "Too many attempts",
+      "tooManyRequests": "Too many requests. Please try again later.",
+      "banned": "You have been banned from this application. Please contact support if you believe this is an error."
+    }
+  },
+  "AppShell": {
+    "navigation": "Navigation",
+    "sidebar": "Sidebar",
+    "sidebarDescription": "Displays the mobile sidebar.",
+    "toggleSidebar": "Toggle Sidebar",
+    "notifications": "Notifications",
+    "suggestions": "Suggestions",
+    "search": {
+      "placeholder": "Search something ...",
+      "submit": "Search"
+    },
+    "feedback": {
+      "trigger": "Feedback",
+      "label": "Send us a feedback",
+      "placeholder": "Your feedback",
+      "description": "We appreciate every feedback. Thank you for helping us make this app better",
+      "submit": "Submit",
+      "sending": "Sending ...",
+      "thanks": "Thank you for your feedback.",
+      "errors": {
+        "required": "Feedback must be at least 1 character.",
+        "unauthorized": "Unauthorized",
+        "noAdmin": "No active admin to receive feedback",
+        "notConfigured": "Resend API key is not configured. Please add it in Admin settings or set RESEND_API_KEY environment variable.",
+        "failed": "Failed to send feedback",
+        "unexpected": "Something went wrong. Please try again later."
+      }
+    },
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "support": {
+      "help": "Need help? Join us on",
+      "bug": "Find a bug? Create an issue on"
+    },
+    "footer": {
+      "poweredBy": "powered by Next.js",
+      "hostedBy": "hosted by:"
+    },
+    "userMenu": {
+      "user": "User",
+      "todoDashboard": "Todo Dashboard",
+      "salesDashboard": "Sales Dashboard",
+      "profileSettings": "Profile Settings",
+      "logout": "Logout"
+    },
+    "adminMenu": {
+      "title": "Admin",
+      "llmKeys": "LLM Keys",
+      "services": "Services",
+      "crmSettings": "CRM Settings",
+      "funnelSettings": "Funnel Settings",
+      "calendarSettings": "Calendar Settings",
+      "auditLog": "Audit Log",
+      "currencies": "Currencies"
+    }
   }
 }

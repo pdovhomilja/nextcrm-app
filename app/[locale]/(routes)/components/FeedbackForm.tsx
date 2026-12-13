@@ -2,6 +2,7 @@
 
 import * as z from "zod";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { sendFeedback } from "@/actions/feedback/send-feedback";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,18 +22,20 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Icons } from "@/components/ui/icons";
 
-const formSchema = z.object({
-  feedback: z.string().min(1, {
-    message: "Feedback must be at least 1 character.",
-  }),
-});
-
 interface FeedbackFormProps {
   setOpen: (open: boolean) => void;
 }
 
 const FeedbackForm = ({ setOpen }: FeedbackFormProps) => {
+  const t = useTranslations("AppShell.feedback");
+  const tCommon = useTranslations("Common");
   const [loading, setLoading] = useState(false);
+
+  const formSchema = z.object({
+    feedback: z
+      .string({ message: t("errors.required") })
+      .min(1, { message: t("errors.required") }),
+  });
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -43,14 +46,14 @@ const FeedbackForm = ({ setOpen }: FeedbackFormProps) => {
     try {
       const result = await sendFeedback({ feedback: data.feedback });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(t(`errors.${result.error}`));
       } else {
-        toast.success("Thank you for your feedback.");
+        toast.success(t("thanks"));
         setOpen(false);
       }
     } catch (error) {
       console.error(error);
-      toast.error("Something went wrong. Please try again later.");
+      toast.error(t("errors.unexpected"));
     } finally {
       setLoading(false);
     }
@@ -64,17 +67,16 @@ const FeedbackForm = ({ setOpen }: FeedbackFormProps) => {
           name="feedback"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Send us a feedback</FormLabel>
+              <FormLabel>{t("label")}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Your feedback"
+                  placeholder={t("placeholder")}
                   disabled={loading}
                   {...field}
                 />
               </FormControl>
               <FormDescription className="text-xs text-muted-foreground">
-                We appreciate every feedback. Thank you for helping us make this
-                app better
+                {t("description")}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -86,16 +88,16 @@ const FeedbackForm = ({ setOpen }: FeedbackFormProps) => {
             onClick={() => setOpen(false)}
             disabled={loading}
           >
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button type="submit" variant={"secondary"} disabled={loading}>
             {loading ? (
               <div className="flex space-x-2">
                 <Icons.spinner className="h-4 w-4 animate-spin" />
-                <span>Sending ...</span>
+                <span>{t("sending")}</span>
               </div>
             ) : (
-              "Submit"
+              t("submit")
             )}
           </Button>
         </div>

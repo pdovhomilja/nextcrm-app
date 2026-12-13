@@ -43,7 +43,7 @@ export function RetryEnrichmentButton({ targetId, fields }: RetryEnrichmentButto
 
   return (
     <Button variant="ghost" size="sm" onClick={handleRetry} disabled={loading}>
-      <RotateCcw className={`h-3 w-3 mr-1 ${loading ? "animate-spin" : ""}`} />
+      <RotateCcw className={`h-3 w-3 me-1 ${loading ? "animate-spin" : ""}`} />
       Retry
     </Button>
   );

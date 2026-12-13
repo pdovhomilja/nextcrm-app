@@ -244,7 +244,7 @@ describe("final review fixes", () => {
 });
 
 it("review: the 'customer changed' email asks for nothing users cannot do on an imported order", () => {
-  for (const lang of ["en", "cz", "de", "uk", "nb"]) {
+  for (const lang of ["en", "cz", "de", "uk", "nb", "ar"]) {
     const text = require(`../messages/${lang}.json`).mail.movedText as string;
     expect(text).not.toMatch(/cancel|zrušte|stornieren|скасуйте|kanseller|avbryt|annuller/i);
   }

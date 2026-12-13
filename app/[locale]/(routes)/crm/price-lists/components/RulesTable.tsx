@@ -10,6 +10,7 @@ import { deletePriceListRule } from "@/actions/crm/price-lists/price-lists";
 import type { PriceListDetail } from "@/actions/crm/price-lists/queries";
 import { ruleSummary } from "./rule-summary";
 import { RuleSheet } from "./RuleSheet";
+import { isolate } from "@/i18n/isolate";
 
 type Option = { id: string; name: string };
 const RANK = { PRODUCT: 0, CATEGORY: 1, ALL: 2 } as const;
@@ -47,8 +48,8 @@ export function RulesTable({ list, canWrite, products, categories, lists }: { li
                 <TableCell>{s.target}</TableCell>
                 <TableCell>{r.minQuantity}</TableCell>
                 <TableCell>{r.dateStart ?? "…"} – {r.dateEnd ?? "…"}</TableCell>
-                <TableCell>{s.price}</TableCell>
-                <TableCell className="text-right">
+                <TableCell>{isolate(s.price, `−${r.priceDiscount} %`, `+${r.priceSurcharge}`)}</TableCell>
+                <TableCell className="text-end">
                   {canWrite && (<>
                     <Button size="sm" variant="ghost" onClick={() => setEditing(r)}>{t("edit")}</Button>
                     <Button size="sm" variant="ghost" disabled={pending} onClick={() => setDeleting(r.id)}>{t("delete")}</Button>

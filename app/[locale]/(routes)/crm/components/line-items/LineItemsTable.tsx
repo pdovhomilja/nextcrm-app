@@ -81,10 +81,10 @@ const LineItemsTable = ({
         <TableRow>
           <TableHead className="w-10">#</TableHead>
           <TableHead>Product</TableHead>
-          <TableHead className="w-16 text-right">Qty</TableHead>
-          <TableHead className="w-28 text-right">Unit Price</TableHead>
-          <TableHead className="w-28 text-right">Discount</TableHead>
-          <TableHead className="w-28 text-right">Line Total</TableHead>
+          <TableHead className="w-16 text-end">Qty</TableHead>
+          <TableHead className="w-28 text-end">Unit Price</TableHead>
+          <TableHead className="w-28 text-end">Discount</TableHead>
+          <TableHead className="w-28 text-end">Line Total</TableHead>
           <TableHead className="w-20"></TableHead>
         </TableRow>
       </TableHeader>
@@ -100,18 +100,18 @@ const LineItemsTable = ({
                 <div className="text-xs text-muted-foreground">{item.sku}</div>
               )}
             </TableCell>
-            <TableCell className="text-right">{item.quantity}</TableCell>
-            <TableCell className="text-right">
+            <TableCell className="text-end">{item.quantity}</TableCell>
+            <TableCell className="text-end">
               {formatPrice(item.unit_price, item.currency || currency)}
             </TableCell>
-            <TableCell className="text-right">
+            <TableCell className="text-end">
               {item.discount_type === "PERCENTAGE" && item.discount_value > 0
                 ? `${item.discount_value}%`
                 : item.discount_type === "FIXED" && item.discount_value > 0
                   ? formatPrice(item.discount_value, item.currency || currency)
                   : "-"}
             </TableCell>
-            <TableCell className="text-right font-bold">
+            <TableCell className="text-end font-bold">
               {formatPrice(item.line_total, item.currency || currency)}
             </TableCell>
             <TableCell>
@@ -139,10 +139,10 @@ const LineItemsTable = ({
       </TableBody>
       <TableFooter>
         <TableRow>
-          <TableCell colSpan={5} className="text-right font-semibold">
+          <TableCell colSpan={5} className="text-end font-semibold">
             Subtotal
           </TableCell>
-          <TableCell className="text-right font-bold">
+          <TableCell className="text-end font-bold">
             {formatPrice(subtotal, currency)}
           </TableCell>
           <TableCell />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ export function InvoiceActions({
   accountEmail,
 }: InvoiceActionsProps) {
   const router = useRouter();
+  const t = useTranslations("InvoicesPage");
   const [loading, setLoading] = useState<string | null>(null);
 
   const isDraft = status === "DRAFT";
@@ -51,7 +53,11 @@ export function InvoiceActions({
     setLoading(action);
     try {
       if (action === "issue") {
-        await issueInvoice({ invoiceId });
+        const result = await issueInvoice({ invoiceId });
+        if ("error" in result) {
+          toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
+          return;
+        }
         toast.success("Invoice issued");
         router.refresh();
       } else if (action === "cancel") {
@@ -88,7 +94,7 @@ export function InvoiceActions({
         <>
           <Link href={`/invoices/${invoiceId}/edit`}>
             <Button variant="outline" size="sm">
-              <Pencil className="mr-2 h-4 w-4" />
+              <Pencil className="me-2 h-4 w-4" />
               Edit
             </Button>
           </Link>
@@ -98,7 +104,7 @@ export function InvoiceActions({
             onClick={() => handleAction("issue")}
             disabled={loading === "issue"}
           >
-            <CheckCircle className="mr-2 h-4 w-4" />
+            <CheckCircle className="me-2 h-4 w-4" />
             {loading === "issue" ? "Issuing..." : "Issue"}
           </Button>
           <Button
@@ -111,7 +117,7 @@ export function InvoiceActions({
             }}
             disabled={loading === "cancel"}
           >
-            <Ban className="mr-2 h-4 w-4" />
+            <Ban className="me-2 h-4 w-4" />
             Cancel
           </Button>
         </>
@@ -138,7 +144,7 @@ export function InvoiceActions({
         onClick={() => handleAction("duplicate")}
         disabled={loading === "duplicate"}
       >
-        <Copy className="mr-2 h-4 w-4" />
+        <Copy className="me-2 h-4 w-4" />
         Duplicate
       </Button>
 
@@ -148,7 +154,7 @@ export function InvoiceActions({
         rel="noopener noreferrer"
       >
         <Button variant="outline" size="sm">
-          <FileDown className="mr-2 h-4 w-4" />
+          <FileDown className="me-2 h-4 w-4" />
           Download PDF
         </Button>
       </a>
@@ -161,7 +167,7 @@ export function InvoiceActions({
           disabled={loading === "regenerate"}
           title="Re-render PDF using current company settings"
         >
-          <RefreshCw className="mr-2 h-4 w-4" />
+          <RefreshCw className="me-2 h-4 w-4" />
           {loading === "regenerate" ? "Regenerating..." : "Regenerate PDF"}
         </Button>
       )}
