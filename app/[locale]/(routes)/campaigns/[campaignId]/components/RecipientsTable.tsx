@@ -22,7 +22,8 @@ const STATUS_COLORS: Record<string, string> = {
   failed: "text-red-600",
 };
 
-export default function RecipientsTable({ sends }: { sends: Send[] }) {
+// `total` also counts the recipients a campaign that has not started has no send for yet.
+export default function RecipientsTable({ sends, total }: { sends: Send[]; total: number }) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
@@ -104,7 +105,7 @@ export default function RecipientsTable({ sends }: { sends: Send[] }) {
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        {filtered.length} of {sends.length} recipients
+        {filtered.length} of {total} recipients
       </p>
     </div>
   );

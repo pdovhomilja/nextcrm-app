@@ -1268,6 +1268,7 @@
       "scheduled": "planlagt",
       "sending": "sendes",
       "sent": "sendt",
+      "no_recipients": "ingen mottakere",
       "paused": "satt på pause"
     },
     "templates": {

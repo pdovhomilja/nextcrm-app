@@ -2,6 +2,7 @@ import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { randomUUID } from "crypto";
 import { eligibleFollowUpSendsWhere } from "@/lib/campaigns/recipient-filters";
+import { liveRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 
 export const campaignProcessFollowUp = inngest.createFunction(
@@ -42,12 +43,9 @@ export const campaignProcessFollowUp = inngest.createFunction(
     });
     if (!step0) return { skipped: true, reason: "no step 0" };
 
-    const eligibleTargets = await step.run("filter-recipients", async () => {
-      return prismadb.crm_campaign_sends.findMany({
-        where: eligibleFollowUpSendsWhere(step0.id, followUpStep.send_to),
-        select: { target_id: true, email: true },
-      });
-    });
+    const eligibleTargets = await step.run("filter-recipients", () =>
+      liveRecipients(campaignId, stepId, eligibleFollowUpSendsWhere(step0.id, followUpStep.send_to))
+    );
 
     if (eligibleTargets.length === 0) return { dispatched: 0, reason: "no eligible recipients" };
 

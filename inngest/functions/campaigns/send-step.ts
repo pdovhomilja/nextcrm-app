@@ -3,7 +3,8 @@ import { prismadb } from "@/lib/prisma";
 import resendHelper from "@/lib/resend";
 import { resolveMergeTags } from "@/lib/campaigns/merge-tags";
 import { renderCampaignEmail } from "@/lib/campaigns/render-email";
-import { sendStepSkipReason } from "@/lib/campaigns/recipient-filters";
+import { SENDABLE_STATUSES, sendStepSkipReason } from "@/lib/campaigns/recipient-filters";
+import { liveRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 import { isSuppressedAddress } from "@/lib/campaigns/suppressed-address";
 import { buildUnsubscribeUrl } from "@/lib/campaigns/unsubscribe-url";
@@ -56,6 +57,12 @@ export const campaignSendStep = inngest.createFunction(
 
     const skipReason = sendStepSkipReason(sendRecord);
     if (skipReason) {
+      await step.run("mark-send-skipped", () =>
+        prismadb.crm_campaign_sends.updateMany({
+          where: { id: sendId, status: { in: SENDABLE_STATUSES } },
+          data: { status: "skipped" },
+        })
+      );
       // A skipped recipient may be the last one step 0 was waiting for.
       await step.run("mark-campaign-sent", () => markCampaignSentIfStep0Done(campaignId));
       return { skipped: true, reason: skipReason };
@@ -67,18 +74,13 @@ export const campaignSendStep = inngest.createFunction(
     // campaign, so this run has nothing more to do.
     const claim = await step.run("claim-send", () =>
       prismadb.crm_campaign_sends.updateMany({
-        where: { id: sendId, status: { in: ["queued", "failed"] } },
+        where: { id: sendId, status: { in: SENDABLE_STATUSES } },
         data: { status: "sending" },
       })
     );
     if (claim.count === 0) return { skipped: true, reason: "claimed by another run" };
 
     const unsubscribeUrl = buildUnsubscribeUrl(sendRecord.unsubscribe_token);
-
-    const html = await renderCampaignEmail({
-      contentHtml: resolveMergeTags(sendRecord.step.template.content_html, sendRecord.target, true),
-      unsubscribeUrl,
-    });
 
     const fromAddress = sendRecord.campaign.from_name
       ? `${sendRecord.campaign.from_name} <${process.env.RESEND_FROM_EMAIL}>`
@@ -91,11 +93,27 @@ export const campaignSendStep = inngest.createFunction(
       if (await isSuppressedAddress(sendRecord.email)) {
         return { data: null, error: { message: "Not sent" } };
       }
+      // Who the send may go to is read here too, not when it was queued.
+      const [recipient] = await liveRecipients(campaignId, sendRecord.step_id, { id: sendId });
+      if (!recipient) return { skipped: true as const };
+      let target: Parameters<typeof resolveMergeTags>[1] = sendRecord.target;
+      if (recipient.target_id !== sendRecord.target_id) {
+        // Its own target was archived: the send now belongs to the live one with this address.
+        ({ target } = await prismadb.crm_campaign_sends.update({
+          where: { id: sendId },
+          data: { target_id: recipient.target_id },
+          include: { target: true },
+        }));
+      }
+      const html = await renderCampaignEmail({
+        contentHtml: resolveMergeTags(sendRecord.step.template.content_html, target, true),
+        unsubscribeUrl,
+      });
       const resend = await resendHelper();
       const sent = await resend.emails.send({
         from: fromAddress,
         to: sendRecord.email,
-        subject: resolveMergeTags(sendRecord.step.subject, sendRecord.target),
+        subject: resolveMergeTags(sendRecord.step.subject, target),
         html,
         ...(sendRecord.campaign.reply_to ? { replyTo: sendRecord.campaign.reply_to } : {}),
         headers: {
@@ -113,6 +131,9 @@ export const campaignSendStep = inngest.createFunction(
     });
 
     await step.run("update-send-record", async () => {
+      if ("skipped" in result) {
+        return prismadb.crm_campaign_sends.update({ where: { id: sendId }, data: { status: "skipped" } });
+      }
       if (result.error) {
         return prismadb.crm_campaign_sends.update({
           where: { id: sendId },
@@ -131,6 +152,7 @@ export const campaignSendStep = inngest.createFunction(
 
     await step.run("mark-campaign-sent", () => markCampaignSentIfStep0Done(campaignId));
 
+    if ("skipped" in result) return { skipped: true, reason: "recipient archived" };
     return { sent: !result.error };
   }
 );

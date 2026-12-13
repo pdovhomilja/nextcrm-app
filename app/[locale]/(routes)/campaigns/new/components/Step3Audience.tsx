@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { countRecipients } from "@/actions/campaigns/count-recipients";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -31,9 +32,19 @@ export function Step3Audience({
   const filtered = targetLists.filter((l) =>
     l.name.toLowerCase().includes(search.toLowerCase())
   );
-  const totalRecipients = targetLists
-    .filter((l) => selected.has(l.id))
-    .reduce((sum, l) => sum + l._count.targets, 0);
+  // Counted on the server with the rules of the send; null while it is loading.
+  const [recipients, setRecipients] = useState<number | null>(null);
+  useEffect(() => {
+    let current = true;
+    setRecipients(null);
+    countRecipients(Array.from(selected)).then(
+      (count) => current && setRecipients(count),
+      () => undefined
+    );
+    return () => {
+      current = false;
+    };
+  }, [selected]);
 
   const toggle = (id: string) => {
     setSelected((prev) => {
@@ -85,7 +96,7 @@ export function Step3Audience({
       </div>
       {selected.size > 0 && (
         <p className="text-sm text-muted-foreground">
-          ~{totalRecipients} recipients selected across {selected.size} list(s)
+          {recipients ?? "…"} recipients selected across {selected.size} list(s)
         </p>
       )}
       {error && <p className="text-sm text-destructive">{error}</p>}

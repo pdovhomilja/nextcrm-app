@@ -8,7 +8,7 @@ describe("recipient-filters", () => {
   it("subscribedTargetsInclude excludes opted-out targets", () => {
     expect(subscribedTargetsInclude()).toEqual({
       targets: {
-        where: { target: { do_not_email: false } },
+        where: { target: { do_not_email: false, deletedAt: null } },
         include: { target: { select: { id: true, email: true } } },
       },
     });

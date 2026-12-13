@@ -1,7 +1,7 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { randomUUID } from "crypto";
-import { subscribedTargetsInclude } from "@/lib/campaigns/recipient-filters";
+import { resolveRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
 
@@ -29,23 +29,7 @@ export const campaignSendNow = inngest.createFunction(
     });
     if (!step0) return { skipped: true, reason: "no step 0" };
 
-    const targets = await step.run("resolve-recipients", async () => {
-      const lists = await prismadb.crm_TargetLists.findMany({
-        where: { campaign_lists: { some: { campaign_id: campaignId } } },
-        include: subscribedTargetsInclude(),
-      });
-      const seen = new Set<string>();
-      const unique: Array<{ id: string; email: string }> = [];
-      for (const list of lists) {
-        for (const t of list.targets) {
-          if (t.target.email && !seen.has(t.target.email)) {
-            seen.add(t.target.email);
-            unique.push({ id: t.target.id, email: t.target.email });
-          }
-        }
-      }
-      return unique;
-    });
+    const targets = await step.run("resolve-recipients", () => resolveRecipients(campaignId, step0.id));
 
     const sendRecords = await step.run("create-and-fan-out", async () => {
       await prismadb.crm_campaign_sends.createMany({

@@ -1271,6 +1271,7 @@
       "scheduled": "naplánováno",
       "sending": "odesílá se",
       "sent": "odesláno",
+      "no_recipients": "bez příjemců",
       "paused": "pozastaveno"
     },
     "templates": {

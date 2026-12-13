@@ -73,12 +73,12 @@ type Campaign = {
   scheduled_at: Date | null;
   sent_at: Date | null;
   created_on: Date | null;
-  _count?: { sends: number };
+  recipients: number;
   template?: { name: string } | null;
   created_by_user?: { name: string | null } | null;
 };
 
-const STATUS_OPTIONS = ["All", "draft", "scheduled", "sending", "sent", "paused"];
+export const STATUS_OPTIONS = ["All", "draft", "scheduled", "sending", "sent", "no_recipients", "paused"];
 
 // A stored status that is not in the list has no translation and is shown as it is.
 const statusLabel = (t: ReturnType<typeof useTranslations>, status: string) =>
@@ -208,7 +208,7 @@ const getColumns = (t: ReturnType<typeof useTranslations>): ColumnDef<Campaign>[
     header: t("CampaignsPage.recipients"),
     cell: ({ row }) => (
       <div className="text-end tabular-nums">
-        {row.original._count?.sends ?? 0}
+        {row.original.recipients}
       </div>
     ),
     enableSorting: false,

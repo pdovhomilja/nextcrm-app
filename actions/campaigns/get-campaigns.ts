@@ -1,5 +1,6 @@
 "use server";
 import { prismadb } from "@/lib/prisma";
+import { countCampaignRecipients, NOT_SKIPPED } from "@/lib/campaigns/recipient-count";
 import {
   requireAuthenticated,
   campaignReadScopeWhere,
@@ -15,7 +16,7 @@ export const getCampaigns = async (filters?: { status?: string; search?: string 
     throw e;
   }
 
-  return prismadb.crm_campaigns.findMany({
+  const campaigns = await prismadb.crm_campaigns.findMany({
     where: {
       ...campaignReadScopeWhere(user),
       ...(filters?.status ? { status: filters.status } : {}),
@@ -25,7 +26,12 @@ export const getCampaigns = async (filters?: { status?: string; search?: string 
     include: {
       template: { select: { name: true } },
       created_by_user: { select: { name: true } },
-      _count: { select: { sends: true } },
+      _count: { select: { sends: { where: NOT_SKIPPED } } },
     },
   });
+  // A campaign that is over is the number of its sends.
+  const over = (status: string | null) => status === "sent" || status === "no_recipients";
+  return Promise.all(
+    campaigns.map(async (c) => ({ ...c, recipients: over(c.status) ? c._count.sends : await countCampaignRecipients(user, c) }))
+  );
 };

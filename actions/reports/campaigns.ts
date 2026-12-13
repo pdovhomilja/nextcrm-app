@@ -2,6 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
 import { groupedToChartData, CAMPAIGN_NOT_DELETED } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
+import { NOT_SKIPPED } from "@/lib/campaigns/recipient-count";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
 const DEFAULT_SCOPE: ReportScope = getReportScope({ id: "", role: "manager" });
@@ -34,7 +35,7 @@ export async function getCampaignROI(
 ): Promise<ChartDataPoint[]> {
   const campaigns = await prismadb.crm_campaigns.findMany({
     where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, AND: [CAMPAIGN_NOT_DELETED], status: { in: ["sent", "sending"] }, ...scope.campaign },
-    select: { name: true, _count: { select: { sends: true } } },
+    select: { name: true, _count: { select: { sends: { where: NOT_SKIPPED } } } },
   });
   return campaigns.map((c: { name: string; _count: { sends: number } }) => ({ name: c.name, Number: c._count.sends }));
 }
@@ -45,7 +46,7 @@ export async function getTopTemplates(
 ): Promise<ChartDataPoint[]> {
   const campaigns = await prismadb.crm_campaigns.findMany({
     where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, AND: [CAMPAIGN_NOT_DELETED], ...scope.campaign },
-    select: { template: { select: { name: true } }, _count: { select: { sends: true } } },
+    select: { template: { select: { name: true } }, _count: { select: { sends: { where: NOT_SKIPPED } } } },
     orderBy: { sends: { _count: "desc" } },
     take: 10,
   });

@@ -20,6 +20,7 @@ export default function CampaignDetail({ campaign }: { campaign: CampaignWithDat
     scheduled: "bg-blue-100 text-blue-700",
     sending: "bg-amber-100 text-amber-700",
     sent: "bg-green-100 text-green-700",
+    no_recipients: "bg-slate-100 text-slate-700",
     paused: "bg-orange-100 text-orange-700",
   };
   const statusColor = statusColors[campaign.status ?? "draft"] ?? "bg-gray-100 text-gray-700";
@@ -34,7 +35,7 @@ export default function CampaignDetail({ campaign }: { campaign: CampaignWithDat
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-2xl font-bold">{campaign.name}</h1>
             <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColor}`}>
-              {campaign.status?.toUpperCase()}
+              {campaign.status?.replace("_", " ").toUpperCase()}
             </span>
           </div>
           {campaign.description && (
@@ -78,7 +79,7 @@ export default function CampaignDetail({ campaign }: { campaign: CampaignWithDat
       <StepsTimeline steps={campaign.steps} />
 
       {/* Recipients Table */}
-      <RecipientsTable sends={campaign.sends} />
+      <RecipientsTable sends={campaign.sends} total={campaign.recipients} />
     </div>
   );
 }

@@ -22,6 +22,7 @@ import {
   assertScopeOrNotFound,
 } from "../helpers";
 import { campaignHasFirstStep, NO_FIRST_STEP_MESSAGE } from "@/lib/campaigns/first-step";
+import { NOT_SKIPPED } from "@/lib/campaigns/recipient-count";
 import { assertCampaignEditable, assertTemplateEditable } from "@/lib/campaigns/approval-lock";
 
 // Sending emails real people, so it is manager/admin-only, matching the server
@@ -62,7 +63,7 @@ export const campaignTools = [
     name: "campaigns_list",
     description: "List campaigns the caller is allowed to see",
     schema: z.object({
-      status: z.enum(["draft", "scheduled", "sending", "sent", "paused"]).optional(),
+      status: z.enum(["draft", "scheduled", "sending", "sent", "no_recipients", "paused"]).optional(),
       ...paginationSchema,
     }),
     async handler(args: { status?: string; limit: number; offset: number }, _userId: string, user: AuthzUser) {
@@ -76,7 +77,7 @@ export const campaignTools = [
           where,
           ...paginationArgs(args),
           orderBy: [{ created_on: "desc" }, { id: "desc" }],
-          include: { _count: { select: { steps: true, sends: true } } },
+          include: { _count: { select: { steps: true, sends: { where: NOT_SKIPPED } } } },
         }),
         prismadb.crm_campaigns.count({ where }),
       ]);
@@ -93,7 +94,7 @@ export const campaignTools = [
         include: {
           steps: { orderBy: { order: "asc" }, include: { template: true } },
           target_lists: { include: { target_list: true } },
-          _count: { select: { sends: true } },
+          _count: { select: { sends: { where: NOT_SKIPPED } } },
         },
       });
       if (!campaign) notFound("Campaign");
@@ -456,7 +457,7 @@ export const campaignTools = [
       });
       if (!campaign) notFound("Campaign");
       const sends = await prismadb.crm_campaign_sends.findMany({
-        where: { campaign_id: args.id },
+        where: { campaign_id: args.id, ...NOT_SKIPPED },
         select: { status: true, opened_at: true, clicked_at: true, unsubscribed_at: true },
       });
       const stats = {

@@ -149,7 +149,7 @@ describe("send-step marks the campaign sent when step 0 is finished", () => {
 
     expect(await runSendStep(campaignId, sendIds[0])).toEqual({ skipped: true, reason: "recipient unsubscribed" });
 
-    expect((await campaign(campaignId)).status).toBe("sent");
+    expect((await campaign(campaignId)).status).toBe("no_recipients");
   });
 
   it("a failed send counts as finished", async () => {
@@ -215,15 +215,15 @@ describe("send-step run that fails after its retries", () => {
 
 describe("a campaign with no recipients", () => {
   // No send record, so no send-step ever runs: the dispatching job must finish it.
-  it("send-now marks it sent", async () => {
+  it("send-now ends it without calling it sent", async () => {
     const { campaignId } = await seed("sending", []);
 
     await (campaignSendNow as unknown as Handler)({ event: { data: { campaignId } }, step: fakeStep() });
 
-    expect((await campaign(campaignId)).status).toBe("sent");
+    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: null });
   });
 
-  it("schedule-send marks it sent", async () => {
+  it("schedule-send ends it without calling it sent", async () => {
     const { campaignId } = await seed("scheduled", []);
 
     await (campaignScheduleSend as unknown as Handler)({
@@ -231,7 +231,7 @@ describe("a campaign with no recipients", () => {
       step: fakeStep(),
     });
 
-    expect((await campaign(campaignId)).status).toBe("sent");
+    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: null });
   });
 
   it("send-now leaves a recipient's campaign sending until its send-step runs", async () => {

@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { prismadb } from "@/lib/prisma";
 
 // The bare address: "Jane <Jane@Acme.com> " and "jane@acme.com" are one mailbox.
-const bareAddress = (email: Prisma.Sql) =>
+export const bareAddress = (email: Prisma.Sql) =>
   Prisma.sql`lower(regexp_replace(${email}, '^.*<|>.*$|[\\s\\u00a0]', '', 'g'))`;
 
 /**

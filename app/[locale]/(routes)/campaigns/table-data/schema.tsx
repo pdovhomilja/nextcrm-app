@@ -7,7 +7,7 @@ export const campaignSchema = z.object({
   scheduled_at: z.date().nullable(),
   sent_at: z.date().nullable(),
   created_on: z.date().nullable(),
-  _count: z.object({ sends: z.number() }).optional(),
+  recipients: z.number(),
   template: z.object({ name: z.string() }).nullable().optional(),
 });
 

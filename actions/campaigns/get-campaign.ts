@@ -1,5 +1,6 @@
 "use server";
 import { prismadb } from "@/lib/prisma";
+import { countCampaignRecipients, countedSendsWhere } from "@/lib/campaigns/recipient-count";
 import {
   requireAuthenticated,
   assertCanReadCampaign,
@@ -23,7 +24,7 @@ export const getCampaign = async (id: string) => {
     throw e;
   }
 
-  return prismadb.crm_campaigns.findUnique({
+  const campaign = await prismadb.crm_campaigns.findUnique({
     where: { id },
     include: {
       template: true,
@@ -43,6 +44,7 @@ export const getCampaign = async (id: string) => {
       },
       target_lists: { include: { target_list: { select: { id: true, name: true } } } },
       sends: {
+        where: countedSendsWhere(id),
         // Only what the page shows; the unsubscribe token stays on the server.
         select: {
           id: true,
@@ -58,4 +60,5 @@ export const getCampaign = async (id: string) => {
       },
     },
   });
+  return campaign && { ...campaign, recipients: await countCampaignRecipients(user, campaign) };
 };

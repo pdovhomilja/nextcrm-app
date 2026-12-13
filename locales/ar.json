@@ -1372,6 +1372,7 @@
       "scheduled": "مجدولة",
       "sending": "قيد الإرسال",
       "sent": "مُرسلة",
+      "no_recipients": "بلا مستلمين",
       "paused": "متوقفة مؤقتًا"
     },
     "templates": {

@@ -24,6 +24,7 @@ jest.mock("@/lib/prisma", () => ({
     crm_campaign_steps: { findFirst: jest.fn(), findUnique: jest.fn(), findMany: jest.fn() },
     crm_TargetLists: { findMany: jest.fn() },
     crm_campaign_sends: { createMany: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
+    crm_Targets: { findMany: jest.fn(async () => []) },
     $queryRaw: jest.fn(),
   },
 }));

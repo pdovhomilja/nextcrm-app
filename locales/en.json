@@ -1268,6 +1268,7 @@
       "scheduled": "scheduled",
       "sending": "sending",
       "sent": "sent",
+      "no_recipients": "no recipients",
       "paused": "paused"
     },
     "templates": {

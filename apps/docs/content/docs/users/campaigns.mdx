@@ -66,6 +66,8 @@ A target list is the audience for a campaign.
 
 To take a target off a list, click the trash icon next to it. You can also export a list's targets with **Export**.
 
+Deleting a target or a target list archives it. An archived target stays in its lists, so it comes back with them when it is restored, but a list does not show, count or export it.
+
 ## Templates
 
 A template holds the subject line and body of an email so you can reuse it.
@@ -98,7 +100,7 @@ Open **All Campaigns** and click **+ New Campaign**. The wizard has four steps.
 **Template.** Either **Generate with AI** from a short description, or **Choose Existing** to pick a saved template. Check the **Subject Line** and **Email Content**.
 </Step>
 <Step>
-**Audience.** Select one or more target lists. The step shows how many targets each list holds.
+**Audience.** Select one or more target lists. The step shows how many targets each list holds, and how many recipients the selected lists have together. The recipient count is the number of people the campaign would mail now: each address once, without archived targets, targets without an email, and targets that opted out of email. For managers and admins it also leaves out every address that unsubscribed from an earlier campaign; with the user role those are still counted.
 </Step>
 <Step>
 **Schedule.** Under **When to send**, pick **Send now** or **Schedule for later** and set the date and time. Optionally click **+ Add follow-up** to add more emails (see below). Click **Submit Campaign**.
@@ -109,7 +111,7 @@ Open **All Campaigns** and click **+ New Campaign**. The wizard has four steps.
 Only managers and admins can send or schedule a campaign. If you have the user role, ask a manager to send it for you. The same rule applies to the MCP tools `campaigns_send` and `campaigns_resume`.
 </Callout>
 
-Once a campaign is scheduled, sending or paused, only managers and admins can change what it sends: the campaign itself, its steps, the templates it uses, the target lists it sends to (adding or removing targets, linking or unlinking lists, deleting or deactivating a list), and the fields a send uses on those targets (email, first and last name, company, position). With the user role you get the message "Used by a scheduled, sending or paused campaign: only a manager or admin can change it". Anyone who can edit a campaign can still pause it. Resuming or rescheduling a paused campaign needs a manager. Draft campaigns stay editable.
+Once a campaign is scheduled, sending or paused, only managers and admins can change what it sends: the campaign itself, its steps, the templates it uses, the target lists it sends to (adding or removing targets, linking or unlinking lists, deleting, restoring or deactivating a list), restoring an archived target that is in one of those lists, and the fields a send uses on those targets (email, first and last name, company, position). With the user role you get the message "Used by a scheduled, sending or paused campaign: only a manager or admin can change it". Anyone who can edit a campaign can still pause it. Resuming or rescheduling a paused campaign needs a manager. Draft campaigns stay editable.
 
 If the wizard cannot send or schedule a campaign for any reason, it still saves the campaign, shows the reason and opens the campaign.
 
@@ -121,9 +123,19 @@ Each follow-up has:
 - **Send to**: **All recipients** or **Non-openers only**.
 - **Template** and **Subject** for the follow-up email.
 
-Follow-ups go only to recipients whose first email was sent and who have not unsubscribed.
+Follow-ups go only to recipients whose first email was sent, who have not unsubscribed and who are not archived.
 
 Every campaign starts with its first email (step 0). A campaign without one cannot be sent, scheduled or created with a schedule date. Over MCP, `campaigns_delete_step` and `campaigns_update_step` (changing `order`) refuse to remove or move step 0 unless the campaign is a draft. Follow-up steps stay editable.
+
+### Archived targets and lists
+
+A campaign never mails an archived target, or anyone it reaches only through an archived target list. This is checked again when each email goes out, so a target archived after the campaign was scheduled, or between two steps, gets nothing more. If the same address also belongs to another target that is not archived, in a list of the campaign that is not archived, it still gets each email once, with that target's data.
+
+Emails already sent stay in the campaign's history and totals, and their unsubscribe links keep working.
+
+A restored target gets the emails that are still to come. An email that was withheld while it was archived goes out only if the campaign is paused and resumed afterwards. While a campaign that uses one of the target's lists is scheduled, sending or paused, only a manager or admin can restore the target.
+
+Taking a target off a list, or a list off the campaign, does not stop emails that were already queued or the follow-ups to people who got the first email.
 
 ### Unsubscribes
 
@@ -135,15 +147,17 @@ An unsubscribe cannot be undone in NextCRM. Clearing a target's `do_not_email` b
 
 ## Track a campaign
 
-The **All Campaigns** table shows each campaign's status (draft, scheduled, sending, sent, paused), scheduled time, recipient count, and template. Filter by name or status.
+The **All Campaigns** table shows each campaign's status (draft, scheduled, sending, sent, no recipients, paused), scheduled time, recipient count, and template. Until the first email goes out, the recipient count is the number of people the campaign would mail now. Filter by name or status.
 
 A campaign shows **sent** once its first email has gone out (or failed) to every recipient who has not unsubscribed. Follow-up emails still go out after that. A sent campaign can be deleted; a sending one cannot.
+
+A campaign shows **no recipients** when there was nobody left to mail: all its targets were archived or had opted out, or its lists were empty. Nothing was sent, and it does not count as sent.
 
 Click a campaign to see:
 
 - Totals for **Sent**, **Delivered**, **Open Rate**, **Click Rate**, and **Bounced**.
 - **Campaign Steps**: each email in the sequence with its own sent and opened counts.
-- **Recipients**: everyone the campaign was sent to. Search by name or email and filter by status.
+- **Recipients**: everyone the campaign was sent to or is about to be sent to. Search by name or email and filter by status.
 
 To stop a scheduled or sending campaign, click **Pause** on its detail page.
 

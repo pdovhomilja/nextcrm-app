@@ -1268,6 +1268,7 @@
       "scheduled": "geplant",
       "sending": "wird gesendet",
       "sent": "gesendet",
+      "no_recipients": "keine Empfänger",
       "paused": "pausiert"
     },
     "templates": {
