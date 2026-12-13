@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { isolate } from "@/i18n/isolate";
 
 interface Activity {
@@ -29,6 +29,7 @@ const ACTION_LABELS: Record<string, string> = {
 
 export function ActivityLog({ activities }: ActivityLogProps) {
   const t = useTranslations("InvoicesPage.pdfRegenerated");
+  const locale = useLocale();
 
   if (activities.length === 0) {
     return (
@@ -48,7 +49,7 @@ export function ActivityLog({ activities }: ActivityLogProps) {
                 : (ACTION_LABELS[a.action] ?? a.action)}
             </p>
             <p className="text-muted-foreground text-xs">
-              <bdi>{new Date(a.createdAt).toLocaleString()}</bdi>
+              <bdi>{new Date(a.createdAt).toLocaleString(locale)}</bdi>
               {a.actor?.name && (
                 <>
                   {" · "}
