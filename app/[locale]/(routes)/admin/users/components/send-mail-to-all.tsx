@@ -27,8 +27,13 @@ const SendMailToAll = () => {
   const t = useTranslations("AdminPage");
 
   const { execute, fieldErrors, isLoading } = useAction(sendMailToAll, {
-    onSuccess: (data) => {
-      toast.success(t("sendMail.sent"));
+    onSuccess: ({ total, failed }) => {
+      if (failed === total) {
+        toast.error(t("sendMail.notSent"));
+        return;
+      }
+      if (failed) toast.error(t("sendMail.partlySent", { failed, total }));
+      else toast.success(t("sendMail.sent"));
       closeRef.current?.click();
     },
     onError: (error) => {

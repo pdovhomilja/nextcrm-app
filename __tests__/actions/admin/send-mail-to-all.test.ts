@@ -6,13 +6,13 @@ jest.mock("@/lib/authz", () => {
 jest.mock("@/lib/prisma", () => ({
   prismadb: { users: { findMany: jest.fn() } },
 }));
-const mockResendSend = jest.fn().mockResolvedValue({});
+const mockResendSend = jest.fn().mockResolvedValue({ data: { id: "m1" }, error: null });
 jest.mock("@/lib/resend", () => ({
   __esModule: true,
   default: jest.fn(async () => ({ emails: { send: mockResendSend } })),
   getResendApiKey: jest.fn(),
 }));
-jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn().mockResolvedValue(undefined) }));
+jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn().mockResolvedValue(true) }));
 jest.mock("@react-email/render", () => ({ render: jest.fn().mockResolvedValue("<p>html</p>") }));
 jest.mock("@/emails/admin/MessageToAllUser", () => ({ __esModule: true, default: jest.fn(() => null) }));
 
@@ -51,7 +51,7 @@ describe("sendMailToAll", () => {
   it("sends once per user via Resend when a Resend key is configured", async () => {
     getKey.mockResolvedValue("re_key");
     const res = await sendMailToAll(input);
-    expect(res).toEqual({ data: input });
+    expect(res).toEqual({ data: { ...input, total: 2, failed: 0 } });
     expect(mockResendSend).toHaveBeenCalledTimes(2);
     expect(smtp).not.toHaveBeenCalled();
   });
@@ -59,9 +59,26 @@ describe("sendMailToAll", () => {
   it("sends once per user via SMTP when no Resend key is configured", async () => {
     getKey.mockResolvedValue(null);
     const res = await sendMailToAll(input);
-    expect(res).toEqual({ data: input });
+    expect(res).toEqual({ data: { ...input, total: 2, failed: 0 } });
     expect(smtp).toHaveBeenCalledTimes(2);
     expect(mockResendSend).not.toHaveBeenCalled();
+  });
+
+  it("counts the users Resend refused and still mails the others", async () => {
+    getKey.mockResolvedValue("re_key");
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    mockResendSend.mockResolvedValueOnce({ data: null, error: { name: "validation_error", statusCode: 422, message: "raw" } });
+    expect(await sendMailToAll(input)).toEqual({ data: { ...input, total: 2, failed: 1 } });
+    expect(mockResendSend.mock.calls.map((c) => c[0].to)).toEqual(["one@example.com", "two@example.com"]);
+    expect(log.mock.calls).toEqual([["[SEND_MAIL_TO_ALL] email not sent: validation_error"]]);
+    log.mockRestore();
+  });
+
+  it("counts the users SMTP could not deliver to", async () => {
+    getKey.mockResolvedValue(null);
+    smtp.mockResolvedValueOnce(false);
+    expect(await sendMailToAll(input)).toEqual({ data: { ...input, total: 2, failed: 1 } });
+    expect(smtp).toHaveBeenCalledTimes(2);
   });
 
   it("sends nothing when the caller is not an admin", async () => {

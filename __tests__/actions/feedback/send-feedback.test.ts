@@ -19,7 +19,7 @@ const mockFindMany = prismadb.users.findMany as jest.Mock;
 beforeEach(() => {
   jest.clearAllMocks();
   mockGetSession.mockResolvedValue({ user: { id: "u1" } });
-  mockSend.mockResolvedValue({ id: "mail-1" });
+  mockSend.mockResolvedValue({ data: { id: "mail-1" }, error: null });
 });
 
 describe("sendFeedback recipients", () => {
@@ -40,7 +40,8 @@ describe("sendFeedback recipients", () => {
       expect.objectContaining({
         to: ["admin1@example.com", "admin2@example.com"],
         text: "Great app",
-      })
+      }),
+      expect.anything()
     );
   });
 
@@ -65,7 +66,7 @@ describe("sendFeedback recipients", () => {
 
   it("answers with a code, never with the text of the mail service's error", async () => {
     mockFindMany.mockResolvedValue([{ email: "admin1@example.com" }]);
-    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
 
     (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw key error"));
     expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "notConfigured" });
@@ -73,10 +74,14 @@ describe("sendFeedback recipients", () => {
     mockSend.mockRejectedValueOnce(new Error("raw send error"));
     expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "failed" });
 
-    // A malformed API key can be quoted in the error's text, so the log gets the name only.
+    // Resend answers a refused message with { error }; it does not throw.
+    mockSend.mockResolvedValueOnce({ data: null, error: { name: "validation_error", statusCode: 403, message: "raw text" } });
+    expect(await sendFeedback({ feedback: "Hello" })).toEqual({ error: "failed" });
+
     expect(log.mock.calls).toEqual([
-      ["[FEEDBACK_SEND]", "Error"],
-      ["[FEEDBACK_SEND]", "Error"],
+      ["[FEEDBACK_SEND] email not sent: not_configured"],
+      ["[FEEDBACK_SEND] email not sent: send_failed"],
+      ["[FEEDBACK_SEND] email not sent: validation_error"],
     ]);
     log.mockRestore();
   });

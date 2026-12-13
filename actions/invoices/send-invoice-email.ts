@@ -4,7 +4,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { mapLegacyRole } from "@/lib/authz";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import { getInvoicePdfStream } from "@/lib/invoices/storage";
 import { InvoiceEmail } from "@/emails/InvoiceEmail";
 import { render } from "@react-email/render";
@@ -57,7 +57,6 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
   }
   const pdfBuffer = Buffer.concat(chunks);
 
-  const resend = await resendHelper();
   const fromEmail = process.env.EMAIL_FROM ?? `invoices@${process.env.NEXT_PUBLIC_APP_DOMAIN ?? "nextcrm.app"}`;
 
   const subject =
@@ -73,7 +72,7 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
     })
   );
 
-  await resend.emails.send({
+  const failure = await deliver("SEND_INVOICE_EMAIL", {
     from: fromEmail,
     to: input.to,
     subject,
@@ -85,6 +84,7 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
       },
     ],
   });
+  if (failure) return { success: false };
 
   // Update status to SENT only if currently ISSUED
   if (invoice.status === "ISSUED") {
