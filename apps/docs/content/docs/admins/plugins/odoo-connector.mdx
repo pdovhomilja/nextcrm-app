@@ -8,7 +8,7 @@ The **Odoo connector** plugin (`odoo-connector`) reads customers from an Odoo ER
 ## What it does
 
 - Every Odoo customer (a company or a person with a customer rank above zero, no parent, active) becomes an account. An existing account is reused when it matches (see below); otherwise a new one is created.
-- People under those customers (child contacts of type "contact") become contacts on the account.
+- People under those customers (child contacts of type "contact") become contacts on the account. A person takes over a contact of that account with the same email, unless the contact is deleted or already belongs to another Odoo person; otherwise a new contact is created. A contact you delete after it was linked stays deleted.
 - After the first import, the plugin checks Odoo for changed partners every `syncMinutes` minutes and updates the CRM.
 
 ## Before you start

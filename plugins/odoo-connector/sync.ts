@@ -151,7 +151,7 @@ async function syncPerson(r: Run, p: OdooPartner): Promise<void> {
   if (!current && fields.email) {
     r.taken ??= new Set((await ctx.store.list("contact:")).map((e) => (e.value as { contactId: string }).contactId));
     // Not "equals": with mode insensitive it is an ILIKE, where _ and % are wildcards.
-    const rows = await ctx.data.contacts.find({ where: { accountsIDs: parent.accountId, email: { in: [fields.email], mode: "insensitive" } } });
+    const rows = await ctx.data.contacts.find({ where: { accountsIDs: parent.accountId, deletedAt: null, email: { in: [fields.email], mode: "insensitive" } } });
     current = rows.find((c) => !r.taken?.has(c.id as string)) ?? null;
     if (current) r.taken.add(current.id as string);
   }
