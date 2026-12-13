@@ -5,6 +5,7 @@ import {
   View,
   StyleSheet,
 } from "@react-pdf/renderer";
+import { PDF_FONTS } from "../fonts";
 import { getPdfStrings, type PdfStrings } from "../i18n";
 
 /* ------------------------------------------------------------------ */
@@ -72,16 +73,17 @@ export interface InvoicePdfData {
 /* ------------------------------------------------------------------ */
 
 const s = StyleSheet.create({
-  page: { padding: 40, fontSize: 9, fontFamily: "Helvetica" },
+  page: { padding: 40, fontSize: 9, fontFamily: PDF_FONTS },
   header: { flexDirection: "row", justifyContent: "space-between", marginBottom: 20 },
-  title: { fontSize: 18, fontFamily: "Helvetica-Bold" },
+  title: { fontSize: 18, fontWeight: 700 },
   metaLabel: { fontSize: 8, color: "#666" },
-  metaValue: { fontSize: 10, fontFamily: "Helvetica-Bold" },
+  metaValue: { fontSize: 10, fontWeight: 700 },
   section: { marginBottom: 12 },
   parties: { flexDirection: "row", justifyContent: "space-between", marginBottom: 20 },
   partyBox: { width: "48%" },
-  partyTitle: { fontSize: 10, fontFamily: "Helvetica-Bold", marginBottom: 4 },
+  partyTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   partyLine: { fontSize: 9, marginBottom: 1 },
+  rtl: { direction: "rtl", textAlign: "left" },
   table: { marginBottom: 12 },
   tableHeader: {
     flexDirection: "row",
@@ -89,7 +91,7 @@ const s = StyleSheet.create({
     borderBottomColor: "#333",
     paddingBottom: 4,
     marginBottom: 4,
-    fontFamily: "Helvetica-Bold",
+    fontWeight: 700,
   },
   tableRow: {
     flexDirection: "row",
@@ -98,16 +100,16 @@ const s = StyleSheet.create({
     borderBottomColor: "#ddd",
   },
   colPos: { width: "5%" },
-  colDesc: { width: "30%" },
+  colDesc: { width: "28%" },
   colQty: { width: "10%", textAlign: "right" },
-  colPrice: { width: "15%", textAlign: "right" },
+  colPrice: { width: "17%", textAlign: "right" },
   colDisc: { width: "10%", textAlign: "right" },
   colVat: { width: "10%", textAlign: "right" },
   colTotal: { width: "20%", textAlign: "right" },
   totalsBox: { alignSelf: "flex-end", width: "40%", marginTop: 8 },
   totalsRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 2 },
   totalsLabel: { fontSize: 9 },
-  totalsValue: { fontSize: 9, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  totalsValue: { fontSize: 9, fontWeight: 700, textAlign: "right" },
   grandRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -116,10 +118,10 @@ const s = StyleSheet.create({
     borderTopColor: "#333",
     marginTop: 2,
   },
-  grandLabel: { fontSize: 11, fontFamily: "Helvetica-Bold" },
-  grandValue: { fontSize: 11, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  grandLabel: { fontSize: 11, fontWeight: 700 },
+  grandValue: { fontSize: 11, fontWeight: 700, textAlign: "right" },
   paymentBox: { marginTop: 16, padding: 8, backgroundColor: "#f5f5f5" },
-  paymentTitle: { fontSize: 10, fontFamily: "Helvetica-Bold", marginBottom: 4 },
+  paymentTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   paymentLine: { fontSize: 9, marginBottom: 1 },
   notes: { marginTop: 12, fontSize: 8, color: "#555" },
   footer: { position: "absolute", bottom: 20, left: 40, right: 40, fontSize: 7, color: "#999", textAlign: "center" },
@@ -137,18 +139,20 @@ function typeTitle(type: InvoicePdfData["type"], t: PdfStrings): string {
   }
 }
 
+/** A text that starts with an Arabic letter reads from the right, as `dir="auto"` does on a page. */
+function textDirection(text: string) {
+  return /^\P{L}*\p{Script=Arabic}/u.test(text) ? s.rtl : {};
+}
+
 function PartyBlock({ party, label }: { party: PdfParty; label: string }) {
+  const town = [party.zip, party.city].filter(Boolean).join(" ");
   return (
     <View style={s.partyBox}>
       <Text style={s.partyTitle}>{label}</Text>
-      <Text style={s.partyLine}>{party.name}</Text>
-      {party.street && <Text style={s.partyLine}>{party.street}</Text>}
-      {(party.zip || party.city) && (
-        <Text style={s.partyLine}>
-          {[party.zip, party.city].filter(Boolean).join(" ")}
-        </Text>
-      )}
-      {party.country && <Text style={s.partyLine}>{party.country}</Text>}
+      <Text style={[s.partyLine, textDirection(party.name)]}>{party.name}</Text>
+      {party.street && <Text style={[s.partyLine, textDirection(party.street)]}>{party.street}</Text>}
+      {town && <Text style={[s.partyLine, textDirection(town)]}>{town}</Text>}
+      {party.country && <Text style={[s.partyLine, textDirection(party.country)]}>{party.country}</Text>}
       {party.regId && <Text style={s.partyLine}>ID: {party.regId}</Text>}
       {party.vatId && <Text style={s.partyLine}>VAT: {party.vatId}</Text>}
     </View>
@@ -209,7 +213,7 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
           {data.lineItems.map((li) => (
             <View style={s.tableRow} key={li.position}>
               <Text style={s.colPos}>{li.position}</Text>
-              <Text style={s.colDesc}>{li.description}</Text>
+              <Text style={[s.colDesc, textDirection(li.description)]}>{li.description}</Text>
               <Text style={s.colQty}>{li.quantity}</Text>
               <Text style={s.colPrice}>{li.unitPrice}</Text>
               <Text style={s.colDisc}>{li.discountPercent}%</Text>
@@ -262,7 +266,7 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
 
         {/* Notes */}
         {data.publicNotes && (
-          <Text style={s.notes}>{data.publicNotes}</Text>
+          <Text style={[s.notes, textDirection(data.publicNotes)]}>{data.publicNotes}</Text>
         )}
 
         {/* Footer with page numbers */}
