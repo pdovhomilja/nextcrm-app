@@ -508,7 +508,8 @@
       "success": "Erfolg",
       "invited": "Benutzer erfolgreich eingeladen",
       "error": "Fehler",
-      "errorDesc": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      "errorDesc": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "notDelivered": "Der Benutzer wurde angelegt, aber die Einladungs-E-Mail wurde nicht zugestellt. Prüfen Sie die Resend-Einstellungen."
     },
     "sendMail": {
       "trigger": "E-Mail an alle senden",
@@ -517,7 +518,9 @@
       "messageTitle": "Nachrichtentitel",
       "message": "Nachricht",
       "sendButton": "Senden",
-      "sent": "E-Mail erfolgreich gesendet"
+      "sent": "E-Mail erfolgreich gesendet",
+      "notSent": "Die E-Mail wurde an niemanden gesendet. Prüfen Sie die E-Mail-Einstellungen und versuchen Sie es erneut.",
+      "partlySent": "Nicht gesendet: {failed} von {total}. Die anderen Benutzer haben die E-Mail erhalten und würden sie bei einem erneuten Versand an alle doppelt bekommen."
     }
   },
   "ProjectsPage": {
@@ -785,6 +788,7 @@
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
     "fxRateUnavailable": "Der Wechselkurs von {from} zu {to} konnte nicht abgerufen werden. Die Rechnung ist weiterhin ein Entwurf. Versuchen Sie es in einigen Minuten erneut. Wenn der Fehler bestehen bleibt, fragen Sie Ihren Administrator, ob diese Währung unterstützt wird.",
+    "emailNotSent": "Die E-Mail wurde nicht gesendet und die Rechnung nicht geändert. Prüfen Sie die Adresse und versuchen Sie es erneut, oder bitten Sie Ihren Administrator, die E-Mail-Einstellungen zu prüfen.",
     "search": "Rechnungen suchen...",
     "status": {
       "DRAFT": "Entwurf",

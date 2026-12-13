@@ -9,6 +9,7 @@ import { sendPluginNotification } from "@/lib/plugins/notify";
 
 const sent = { data: { id: "m1" }, error: null };
 const refused = (message: string) => ({ data: null, error: { name: "validation_error", statusCode: 403, message } });
+jest.spyOn(console, "error").mockImplementation(() => {});
 beforeEach(() => {
   jest.clearAllMocks();
   send.mockResolvedValue(sent);
@@ -38,9 +39,9 @@ describe("errors, which plugins write to the log admins see", () => {
     await expect(notify()).rejects.toThrow(/^Resend API key is not configured$/);
   });
 
-  it("keeps the message of a failed delivery", async () => {
-    send.mockRejectedValueOnce(new Error("delivery failed"));
-    await expect(notify()).rejects.toThrow("delivery failed");
+  it("names a failed delivery by its code only", async () => {
+    send.mockRejectedValueOnce(new Error("raw mail error"));
+    await expect(notify()).rejects.toThrow(/^Email "S" not sent to a@x.cz: send_failed$/);
   });
 });
 
@@ -53,13 +54,13 @@ describe("refused messages", () => {
     send.mockResolvedValueOnce(refused("Invalid recipient"));
     await notify();
     expect(send.mock.calls.map((c) => c[0].to)).toEqual(["a@x.cz", "b@x.cz", "c@x.cz"]);
-    expect(writePluginLog.mock.calls).toEqual([["demo", "warn", 'Email "S" refused by Resend for a@x.cz: Invalid recipient']]);
+    expect(writePluginLog.mock.calls).toEqual([["demo", "warn", 'Email "S" not sent to a@x.cz: validation_error']]);
   });
 
   it("throws when nobody was mailed, so the caller logs it and may retry", async () => {
     send.mockResolvedValue(refused("The domain is not verified"));
     await expect(notify()).rejects.toThrow(
-      "refused by Resend for a@x.cz: The domain is not verified; b@x.cz: The domain is not verified; c@x.cz: The domain is not verified",
+      "not sent to a@x.cz: validation_error; b@x.cz: validation_error; c@x.cz: validation_error",
     );
     expect(send).toHaveBeenCalledTimes(3);
     expect(writePluginLog).not.toHaveBeenCalled();

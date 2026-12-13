@@ -508,7 +508,8 @@
       "success": "Vellykket",
       "invited": "Brukeren er invitert",
       "error": "Feil",
-      "errorDesc": "Noe gikk galt. Prøv igjen."
+      "errorDesc": "Noe gikk galt. Prøv igjen.",
+      "notDelivered": "Brukeren ble opprettet, men invitasjonen på e-post ble ikke levert. Sjekk Resend-innstillingene."
     },
     "sendMail": {
       "trigger": "Send e-post til alle",
@@ -517,7 +518,9 @@
       "messageTitle": "Emne",
       "message": "Melding",
       "sendButton": "Send",
-      "sent": "E-posten er sendt"
+      "sent": "E-posten er sendt",
+      "notSent": "E-posten ble ikke sendt til noen. Sjekk e-postinnstillingene og prøv igjen.",
+      "partlySent": "Ikke sendt: {failed} av {total}. De andre brukerne har fått e-posten og vil få den to ganger hvis du sender til alle på nytt."
     }
   },
   "ProjectsPage": {
@@ -785,6 +788,7 @@
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
     "fxRateUnavailable": "Kunne ikke hente valutakursen fra {from} til {to}. Fakturaen er fortsatt et utkast. Prøv igjen om noen minutter. Hvis feilen vedvarer, spør administratoren om denne valutaen støttes.",
+    "emailNotSent": "E-posten ble ikke sendt, og fakturaen ble ikke endret. Sjekk adressen og prøv igjen, eller be administratoren sjekke e-postinnstillingene.",
     "search": "Søk i fakturaer...",
     "status": {
       "DRAFT": "Utkast",

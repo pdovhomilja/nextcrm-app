@@ -13,6 +13,8 @@ jest.mock("@/lib/resend", () => ({
   default: jest.fn(async () => ({ emails: { send } })),
 }));
 
+jest.mock("next-intl/server", () => ({ getTranslations: jest.fn(async (ns: string) => (key: string) => `${ns}.${key}`) }));
+
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
@@ -73,7 +75,7 @@ describe("inviteUser", () => {
     send.mockRejectedValueOnce(new Error("resend down"));
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Failed to invite user" });
+    expect(res).toEqual({ error: "AdminPage.inviteForm.notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "user", entityId: "new-1", action: "created", userId: "a" })
     );
@@ -83,14 +85,14 @@ describe("inviteUser", () => {
     asAdmin();
     ff.mockResolvedValue(null);
     create.mockResolvedValue({ id: "new-1", name: "New User", email: "new@example.com" } as any);
-    send.mockResolvedValue({ data: null, error: { name: "validation_error", message: "domain not verified" } });
-    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    send.mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 403, message: "domain not verified" } });
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "The user was created, but the invitation email was not delivered. Check the Resend settings." });
+    expect(res).toEqual({ error: "AdminPage.inviteForm.notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledTimes(1);
     expect(revalidatePath).toHaveBeenCalled();
-    expect(log).toHaveBeenCalledWith("[INVITE_USER]", "validation_error", "domain not verified");
+    expect(log).toHaveBeenCalledWith("[INVITE_USER] email not sent: validation_error");
     log.mockRestore();
   });
 
