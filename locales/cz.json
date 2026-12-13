@@ -1280,7 +1280,8 @@
       "new": "+ Nová šablona",
       "empty": "Nebyly nalezeny žádné šablony",
       "subject": "Výchozí předmět",
-      "deleted": "Šablona byla smazána"
+      "deleted": "Šablona byla smazána",
+      "deleteFailed": "Při mazání šablony se něco pokazilo. Zkuste to prosím znovu."
     },
     "targets": {
       "title": "Cílové osoby",

@@ -42,11 +42,19 @@ const LISTS = [
 
 const confirmDelete = async (node: React.ReactNode, action: unknown, answer: object) => {
   (action as jest.Mock).mockResolvedValue(answer);
-  renderToStaticMarkup(<NextIntlClientProvider locale="cz" timeZone="UTC" messages={cz as never}>{node}</NextIntlClientProvider>);
+  renderToStaticMarkup(<NextIntlClientProvider locale="cs" timeZone="UTC" messages={cz as never}>{node}</NextIntlClientProvider>);
   await dialog.onConfirm();
 };
 
 beforeEach(() => jest.clearAllMocks());
+
+it("closes the template dialog and says so when the delete action throws", async () => {
+  (deleteTemplate as jest.Mock).mockRejectedValue(new Error("network"));
+  renderToStaticMarkup(<NextIntlClientProvider locale="cs" timeZone="UTC" messages={cz as never}>{LISTS[2][1]}</NextIntlClientProvider>);
+  await dialog.onConfirm();
+  expect(toast.error).toHaveBeenCalledWith("Při mazání šablony se něco pokazilo. Zkuste to prosím znovu.");
+  expect(toast.success).not.toHaveBeenCalled();
+});
 
 describe.each(LISTS)("%s list", (_name, node, action, deleted) => {
   it("shows the refusal and no success", async () => {

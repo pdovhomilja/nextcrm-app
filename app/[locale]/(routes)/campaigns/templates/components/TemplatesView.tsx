@@ -88,15 +88,20 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
 
   const onDelete = async () => {
     setLoading(true);
-    const result = await deleteTemplate(template.id);
-    setLoading(false);
-    setOpen(false);
-    if ("error" in result) {
-      toast.error(listErrorText(tTable, result.error));
-      return;
+    try {
+      const result = await deleteTemplate(template.id);
+      if ("error" in result) {
+        toast.error(listErrorText(tTable, result.error));
+      } else {
+        toast.success(t("CampaignsPage.templates.deleted"));
+      }
+    } catch {
+      toast.error(t("CampaignsPage.templates.deleteFailed"));
+    } finally {
+      setLoading(false);
+      setOpen(false);
+      router.refresh();
     }
-    toast.success(t("CampaignsPage.templates.deleted"));
-    router.refresh();
   };
 
   return (

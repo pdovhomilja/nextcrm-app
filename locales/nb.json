@@ -1277,7 +1277,8 @@
       "new": "+ Ny mal",
       "empty": "Fant ingen maler",
       "subject": "Standardemne",
-      "deleted": "Malen er slettet"
+      "deleted": "Malen er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av malen. Prøv igjen."
     },
     "targets": {
       "title": "Mål",

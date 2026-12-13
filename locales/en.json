@@ -1277,7 +1277,8 @@
       "new": "+ New Template",
       "empty": "No templates found",
       "subject": "Subject Default",
-      "deleted": "Template has been deleted"
+      "deleted": "Template has been deleted",
+      "deleteFailed": "Something went wrong while deleting template. Please try again."
     },
     "targets": {
       "title": "Targets",

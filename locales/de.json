@@ -1277,7 +1277,8 @@
       "new": "+ Neue Vorlage",
       "empty": "Keine Vorlagen gefunden",
       "subject": "Standardbetreff",
-      "deleted": "Die Vorlage wurde gelöscht"
+      "deleted": "Die Vorlage wurde gelöscht",
+      "deleteFailed": "Beim Löschen der Vorlage ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
     },
     "targets": {
       "title": "Zielpersonen",
