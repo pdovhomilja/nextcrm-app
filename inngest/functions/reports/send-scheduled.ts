@@ -1,6 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import { generateCSV } from "@/actions/reports/export-csv";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import * as salesActions from "@/actions/reports/sales";
@@ -65,8 +65,9 @@ export const reportSendScheduled = inngest.createFunction(
     const dueSchedules = schedules.filter((s: any) => isScheduleDue(s.cronExpression, s.lastSentAt));
     if (dueSchedules.length === 0) return { processed: 0 };
 
+    let notSent = 0;
     for (const schedule of dueSchedules) {
-      await step.run(`send-report-${schedule.id}`, async () => {
+      const mailFailed = await step.run(`send-report-${schedule.id}`, async () => {
         const owner = await prismadb.users.findUnique({
           where: { id: schedule.createdBy },
           select: { id: true, role: true, userStatus: true },
@@ -106,22 +107,24 @@ export const reportSendScheduled = inngest.createFunction(
           attachments.push({ filename: `${schedule.reportConfig.category}-report.pdf`, content: pdfBuffer });
         }
 
-        const resend = await resendHelper();
-        await resend.emails.send({
+        const failure = await deliver(`reportSendScheduled ${schedule.id}`, {
           from: process.env.RESEND_FROM_EMAIL!,
           to: recipients,
           subject: `Report: ${schedule.reportConfig.name}`,
           text: `Your scheduled report "${schedule.reportConfig.name}" is attached.`,
           attachments,
         });
+        // One message for all recipients, so nobody got it. lastSentAt stays, and the next run (15 minutes) tries again.
+        if (failure) return true;
 
         await prismadb.crm_Report_Schedule.update({
           where: { id: schedule.id },
           data: { lastSentAt: new Date() },
         });
       });
+      if (mailFailed) notSent++;
     }
 
-    return { processed: dueSchedules.length };
+    return { processed: dueSchedules.length, notSent };
   }
 );

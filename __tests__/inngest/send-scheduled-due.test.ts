@@ -26,6 +26,7 @@ const owner = (role: string) =>
 describe("scheduled report sending", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    send.mockResolvedValue({ data: { id: "m1" }, error: null });
     owner("admin");
     (prismadb.users.findMany as jest.Mock).mockResolvedValue([{ email: "colleague@crm.example" }]);
   });
@@ -72,7 +73,7 @@ describe("scheduled report sending", () => {
       schedule({ recipients: ["colleague@crm.example", "someone@outside.example"] }),
     ]);
     await run({ step });
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["colleague@crm.example"] }));
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["colleague@crm.example"] }), expect.anything());
   });
 
   it("sends nothing when no allowed recipient is left", async () => {
@@ -87,5 +88,15 @@ describe("scheduled report sending", () => {
     (prismadb.crm_Report_Schedule.findMany as jest.Mock).mockResolvedValue([schedule({ recipients: many })]);
     await run({ step });
     expect(send.mock.calls[0][0].to).toEqual(many.slice(0, 10));
+  });
+
+  it("leaves a refused schedule due for the next run and still sends the others", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    (prismadb.crm_Report_Schedule.findMany as jest.Mock).mockResolvedValue([schedule(), schedule({ id: "s2" })]);
+    send.mockResolvedValueOnce({ data: null, error: { name: "validation_error", statusCode: 403, message: "raw text" } });
+    expect(await run({ step })).toEqual({ processed: 2, notSent: 1 });
+    expect((prismadb.crm_Report_Schedule.update as jest.Mock).mock.calls.map((c) => c[0].where.id)).toEqual(["s2"]);
+    expect(log.mock.calls).toEqual([["[reportSendScheduled s1] email not sent: validation_error"]]);
+    log.mockRestore();
   });
 });
