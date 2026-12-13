@@ -19,6 +19,14 @@ export interface FakeCatalog {
 }
 const emptyCatalog = (): FakeCatalog => ({ categories: [], variants: [], lists: [], items: [], taxes: [] });
 
+/** SQL ILIKE, as Odoo runs "=ilike" and "ilike": "%" and "_" are wildcards, "\\" escapes the next character, accents are ignored (unaccent). */
+function ilike(text: string, pattern: string): boolean {
+  const plain = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const source = plain(pattern).replace(/\\([^])|[^]/g, (c, escaped?: string) =>
+    c === "%" ? "[^]*" : c === "_" ? "[^]" : (escaped ?? c).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  return new RegExp(`^${source}$`).test(plain(text));
+}
+
 /** Odoo domains in Polish notation ("|" and "&" prefix two operands, implicit AND between terms); "a.b" reads a related row via `related`. */
 export function evalDomain(row: RecordData, domain: any[], related: (field: string, row: RecordData) => unknown = (f, r) => r[f]): boolean {
   let i = 0;
@@ -32,8 +40,8 @@ export function evalDomain(row: RecordData, domain: any[], related: (field: stri
     const x = Array.isArray(raw) ? raw[0] : raw;
     if (op === "=") return (x === undefined ? false : x) === v;
     if (op === "!=") return (x === undefined ? false : x) !== v;
-    if (op === "=ilike") return typeof x === "string" && x.toLowerCase() === String(v).toLowerCase();
-    if (op === "ilike") return typeof x === "string" && x.toLowerCase().includes(String(v).toLowerCase());
+    if (op === "=ilike") return typeof x === "string" && ilike(x, String(v));
+    if (op === "ilike") return typeof x === "string" && ilike(x, `%${v}%`);
     if (op === ">") return (x ?? "") > v;
     if (op === "in") return v.includes(x);
     if (op === "not in") return !v.includes(x);

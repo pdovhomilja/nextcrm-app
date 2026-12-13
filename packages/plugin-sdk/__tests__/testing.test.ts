@@ -35,3 +35,10 @@ it("lists external categories with their parent's ref", async () => {
   await ctx.data.productCategories.upsertExternal("2", { name: "Výrobky", parentRef: "1" });
   expect((await ctx.data.productCategories.findExternal()).map((c) => [c.ref, c.name, c.parentRef])).toEqual([["1", "Zásoby", null], ["2", "Výrobky", "1"]]);
 });
+
+it("matches a list ignoring case only when the filter asks for it", async () => {
+  const ctx = createTestContext({ data: { users: [{ id: "u1", email: "Rep@x.example" }] } });
+  const find = (email: object) => ctx.data.users.find({ where: { email } });
+  expect(await find({ in: ["rep@X.example"], mode: "insensitive" })).toHaveLength(1);
+  expect(await find({ in: ["rep@X.example"] })).toHaveLength(0);
+});
