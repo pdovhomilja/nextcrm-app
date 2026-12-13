@@ -1333,6 +1333,7 @@
       "maxTargets": "Maximum 100 targets per batch",
       "enrichmentKey": "E2B_API_KEY is not set on the server; bulk target enrichment needs it.",
       "noValidFields": "No valid fields to update",
+      "unknownFields": "Unknown fields: {fields}",
       "nameOrEmail": "name or email required"
     }
   },
@@ -1489,6 +1490,7 @@
       "apply": "Apply {count} fields",
       "discard": "Discard",
       "applied": "Contact enriched successfully",
+      "failed": "Enrichment failed",
       "applyFailed": "Failed to apply enrichment"
     },
     "jobs": {

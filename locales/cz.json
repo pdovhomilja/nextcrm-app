@@ -598,7 +598,7 @@
       "namePlaceholder": "Zadejte název úkolu",
       "descLabel": "Popis",
       "descPlaceholder": "Zadejte popis úkolu",
-      "dueDateLabel": "Datum splnění",
+      "dueDateLabel": "Termín splnění",
       "assignedToPlaceholder": "Přiřadit uživateli",
       "projectLabel": "Projekt",
       "projectPlaceholder": "Vyberte projekt",
@@ -864,7 +864,7 @@
     },
     "table": {
       "number": "Číslo",
-      "account": "Společnost",
+      "account": "Firma",
       "issueDate": "Vystaveno",
       "dueDate": "Splatnost",
       "total": "Celkem",
@@ -874,7 +874,7 @@
       "empty": "Nebyly nalezeny žádné faktury"
     },
     "form": {
-      "account": "Společnost",
+      "account": "Firma",
       "currency": "Měna",
       "series": "Fakturační řada",
       "dueDate": "Datum splatnosti",
@@ -1336,6 +1336,7 @@
       "maxTargets": "Najednou lze obohatit nejvýše 100 cílových osob",
       "enrichmentKey": "Na serveru není nastavená proměnná E2B_API_KEY, bez ní nelze cílové osoby hromadně obohatit.",
       "noValidFields": "Žádné z vybraných polí nelze uložit",
+      "unknownFields": "Neznámá pole: {fields}",
       "nameOrEmail": "Vyplňte jméno nebo e-mail"
     }
   },
@@ -1492,6 +1493,7 @@
       "apply": "Uložit {count, plural, =1 {{count} pole} =2 {{count} pole} =3 {{count} pole} =4 {{count} pole} other {{count} polí}}",
       "discard": "Zahodit",
       "applied": "Kontakt byl obohacen",
+      "failed": "Obohacení se nezdařilo",
       "applyFailed": "Nalezené údaje se nepodařilo uložit"
     },
     "jobs": {

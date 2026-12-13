@@ -861,7 +861,7 @@
     },
     "table": {
       "number": "Nummer",
-      "account": "Firma",
+      "account": "Unternehmen",
       "issueDate": "Ausgestellt",
       "dueDate": "Fällig",
       "total": "Gesamt",
@@ -871,7 +871,7 @@
       "empty": "Keine Rechnungen gefunden"
     },
     "form": {
-      "account": "Firma",
+      "account": "Unternehmen",
       "currency": "Währung",
       "series": "Nummernkreis",
       "dueDate": "Fälligkeitsdatum",
@@ -1333,6 +1333,7 @@
       "maxTargets": "Höchstens 100 Zielpersonen auf einmal",
       "enrichmentKey": "Auf dem Server ist E2B_API_KEY nicht gesetzt. Ohne diese Variable können Zielpersonen nicht gesammelt angereichert werden.",
       "noValidFields": "Keines der ausgewählten Felder kann gespeichert werden",
+      "unknownFields": "Unbekannte Felder: {fields}",
       "nameOrEmail": "Geben Sie einen Namen oder eine E-Mail-Adresse ein"
     }
   },
@@ -1390,7 +1391,7 @@
       "createDescription": "Erstellen Sie eine neue Liste, um Ihre Zielpersonen für Kampagnen oder die Kontaktaufnahme zu gruppieren.",
       "name": "Name *",
       "namePlaceholder": "Kontaktliste Q1",
-      "descriptionPlaceholder": "Eine Liste der Ziele für die Kontaktkampagne im 1. Quartal",
+      "descriptionPlaceholder": "Eine Liste der Zielpersonen für die Kontaktkampagne im 1. Quartal",
       "nameRequired": "Der Name ist erforderlich.",
       "created": "Zielliste erfolgreich erstellt",
       "creating": "Wird erstellt...",
@@ -1489,6 +1490,7 @@
       "apply": "{count, plural, one {{count} Feld} other {{count} Felder}} übernehmen",
       "discard": "Verwerfen",
       "applied": "Der Kontakt wurde angereichert",
+      "failed": "Die Anreicherung ist fehlgeschlagen",
       "applyFailed": "Die gefundenen Daten konnten nicht übernommen werden"
     },
     "jobs": {
@@ -1501,8 +1503,8 @@
       "fields": "Felder",
       "started": "Gestartet",
       "by": "Von",
-      "emptyContacts": "Noch keine Anreicherungsaufträge. Starten Sie einen aus der Kontaktliste.",
-      "emptyTargets": "Noch keine Anreicherungsaufträge. Starten Sie einen aus der Übersicht der Zielpersonen.",
+      "emptyContacts": "Noch keine Anreicherungsaufträge. Starten Sie einen über die Kontaktliste.",
+      "emptyTargets": "Noch keine Anreicherungsaufträge. Starten Sie einen über die Liste der Zielpersonen.",
       "retry": "Erneut versuchen",
       "retryQueued": "Der neue Versuch ist eingeplant. Aktualisieren Sie die Seite, um den Status zu sehen.",
       "retryFailed": "Der neue Versuch konnte nicht gestartet werden"

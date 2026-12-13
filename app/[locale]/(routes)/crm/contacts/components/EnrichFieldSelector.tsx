@@ -9,12 +9,13 @@ import { Plus, X } from "lucide-react";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import { useTranslations } from "next-intl";
 import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
-import { customField, fieldLabelKey } from "@/lib/enrichment/presets/custom-field";
+import { customField } from "@/lib/enrichment/presets/custom-field";
+import { fieldLabelKey, type PresetField } from "@/lib/enrichment/presets/field-label";
 
 interface EnrichFieldSelectorProps {
   onStart: (fields: EnrichmentField[]) => void;
   loading?: boolean;
-  presetFields?: EnrichmentField[];
+  presetFields?: PresetField[];
   defaultSelected?: string[];
 }
 
@@ -55,8 +56,9 @@ export function EnrichFieldSelector({
     setSelected((prev) => { const next = new Set(prev); next.delete(name); return next; });
   };
 
-  const allFields = [...presetFields, ...customFields];
-  const selectedFields = allFields.filter((f) => selected.has(f.name));
+  const allFields: PresetField[] = [...presetFields, ...customFields];
+  // The label key stays on the screen; the request carries only what the agent reads.
+  const selectedFields = allFields.filter((f) => selected.has(f.name)).map(({ labelKey, ...field }) => field);
 
   return (
     <div className="space-y-4">

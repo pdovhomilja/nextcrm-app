@@ -4,7 +4,7 @@ jest.mock("@/lib/authz", () => ({ requireAuthenticated: async () => ({ id: "u1" 
 
 import fs from "node:fs";
 import { createTranslator } from "next-intl";
-import { listErrorText } from "@/lib/list-action-error";
+import { listErrorText, responseErrorText } from "@/lib/list-action-error";
 import { CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
 import { runAccountAction } from "@/actions/crm/accounts/run";
 import { runContactAction } from "@/actions/crm/contacts/run";
@@ -42,7 +42,7 @@ const ACTION_FILES = [
 
 describe("listErrorText", () => {
   it.each(ACTION_FILES)("translates every error a list can get from %s", (file) => {
-    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/(?:error: |NextResponse\()"([^"]+)"/g)).map((m) => m[1]).filter((m) => m !== "NO_API_KEY" && !UNREACHABLE.test(m));
+    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/(?:error: |NextResponse\()(?:"([^"]+)"|`([^`]+)`)/g)).map((m) => m[1] ?? m[2].replace(/\$\{[^}]*\}/g, "x")).filter((m) => m !== "NO_API_KEY" && !UNREACHABLE.test(m));
     expect(messages.length).toBeGreaterThan(0);
     messages.forEach(expectTranslated);
   });
@@ -65,5 +65,23 @@ describe("listErrorText", () => {
 
   it("shows a message it does not know, such as a plugin rule, as it is", () => {
     expect(listErrorText(t("cz"), "Účet má otevřené faktury")).toBe("Účet má otevřené faktury");
+  });
+});
+
+describe("responseErrorText", () => {
+  const text = (body: string, status: number) => responseErrorText(t("cz"), new Response(body, { status }), "fallback");
+
+  it("translates the JSON error of the shared auth responses", async () => {
+    expect(await text('{"error":"Unauthorized"}', 401)).toBe(cz.DataTable.errors.unauthorized);
+    expect(await text('{"error":"Not found"}', 404)).toBe(cz.DataTable.errors.notFound);
+  });
+
+  it("translates a plain text error", async () => {
+    expect(await text("name or email required", 400)).toBe(cz.DataTable.errors.nameOrEmail);
+  });
+
+  it("uses the fallback for a server failure and an empty answer", async () => {
+    expect(await text("Internal Server Error", 500)).toBe("fallback");
+    expect(await text("", 400)).toBe("fallback");
   });
 });

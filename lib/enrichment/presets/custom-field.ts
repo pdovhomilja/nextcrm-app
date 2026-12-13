@@ -10,7 +10,3 @@ export function customField(displayName: string, description: string): Enrichmen
     required: false,
   };
 }
-
-/** The key in `Enrichment.field`. The contact preset calls its description "Company Description". */
-export const fieldLabelKey = (field: EnrichmentField) =>
-  field.displayName === "Company Description" ? "company_description" : field.name;

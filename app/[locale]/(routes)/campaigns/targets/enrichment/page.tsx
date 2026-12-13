@@ -21,6 +21,8 @@ import { formatDistanceToNowStrict } from "date-fns";
 import { RetryEnrichmentButton } from "./RetryEnrichmentButton";
 import { getLocale, getTranslations } from "next-intl/server";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
+import { fieldLabel } from "@/lib/enrichment/presets/field-label";
 
 export const dynamic = "force-dynamic";
 
@@ -123,7 +125,7 @@ export default async function TargetEnrichmentJobsPage() {
                     )}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
-                    {record.fields.join(", ")}
+                    {record.fields.map((name) => fieldLabel(t, ALL_TARGET_PRESET_FIELDS, name)).join(", ")}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
                     {formatDistanceToNowStrict(record.createdAt, {

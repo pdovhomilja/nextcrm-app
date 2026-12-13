@@ -14,6 +14,8 @@ import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
 import { useTranslations } from "next-intl";
 import { listErrorText } from "@/lib/list-action-error";
 import { isolate } from "@/i18n/isolate";
+import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
+import { fieldLabel } from "@/lib/enrichment/presets/field-label";
 
 type Step = "select" | "progress" | "diff";
 
@@ -126,7 +128,8 @@ export function EnrichContactDrawer({
         } else if (event.type === "complete") {
           setStep("diff");
         } else if (event.type === "error") {
-          toast.error(event.error);
+          console.error(event.error);
+          toast.error(t("drawer.failed"));
           setStep("select");
         }
       }
@@ -258,9 +261,9 @@ export function EnrichContactDrawer({
                             }}
                           />
                         </td>
-                        <td className="py-2 pe-2 font-medium capitalize whitespace-nowrap">
-                          {fieldName.replace(/_/g, " ")}
-                          <div className="text-xs text-muted-foreground font-normal">
+                        <td className="py-2 pe-2 font-medium whitespace-nowrap">
+                          {fieldLabel(t, CONTACT_PRESET_FIELDS, fieldName)}
+                          <div className="text-xs text-muted-foreground font-normal capitalize">
                             {isolate(t("drawer.confidence", { percent }), percent)}
                           </div>
                         </td>

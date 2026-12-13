@@ -46,12 +46,30 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["name or email required", "nameOrEmail"],
 ]);
 
+type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;
+
+// The one message with a variable part: the bulk enrichment route adds the field names.
+const UNKNOWN_FIELDS = "Unknown fields: ";
+
 /**
  * The text to show for an error a list action returned. The actions answer in English; plugin rules answer
  * in the user's language already, so a message that is not in the map is shown as it is.
  * `t` is the translator of the `DataTable` namespace.
  */
-export function listErrorText(t: (key: `errors.${ListErrorKey}`) => string, message: string): string {
+export function listErrorText(t: ListTranslator, message: string): string {
+  if (message.startsWith(UNKNOWN_FIELDS)) return t("errors.unknownFields", { fields: message.slice(UNKNOWN_FIELDS.length) });
   const key = KEY_BY_MESSAGE.get(message);
   return key ? t(`errors.${key}`) : message;
+}
+
+/** The text to show for a failed API response. The routes answer with `{ error }` as JSON or with plain text. */
+export async function responseErrorText(t: ListTranslator, res: Response, fallback: string): Promise<string> {
+  if (res.status >= 500) return fallback;
+  let message = await res.text();
+  try {
+    message = JSON.parse(message).error;
+  } catch {
+    // plain text
+  }
+  return message ? listErrorText(t, message) : fallback;
 }

@@ -1437,6 +1437,7 @@
       "maxTargets": "الحد الأقصى 100 هدف في المرة الواحدة",
       "enrichmentKey": "لم يُضبط المتغير E2B_API_KEY على الخادم، وهو مطلوب لإثراء عدة أهداف معًا.",
       "noValidFields": "لا يمكن حفظ أي من الحقول المحددة",
+      "unknownFields": "حقول غير معروفة: {fields}",
       "nameOrEmail": "أدخل الاسم أو البريد الإلكتروني"
     }
   },
@@ -1593,6 +1594,7 @@
       "apply": "تطبيق {count, plural, one {حقل واحد} two {حقلين} few {{count} حقول} many {{count} حقلًا} other {{count} حقل}}",
       "discard": "تجاهل",
       "applied": "تم إثراء جهة الاتصال",
+      "failed": "تعذّر إكمال الإثراء",
       "applyFailed": "تعذّر تطبيق الإثراء"
     },
     "jobs": {

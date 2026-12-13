@@ -13,7 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useTranslations } from "next-intl";
-import { listErrorText } from "@/lib/list-action-error";
+import { responseErrorText } from "@/lib/list-action-error";
 
 interface TargetContact {
   id: string;
@@ -57,14 +57,17 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error(await res.text());
+      if (!res.ok) {
+        toast.error(await responseErrorText(tTable, res, t("targetContacts.addFailed")));
+        return;
+      }
       const created: TargetContact = await res.json();
       setContacts((prev) => [...prev, created]);
       setOpen(false);
       setForm({ name: "", email: "", phone: "", linkedinUrl: "" });
       toast.success(t("targetContacts.added"));
-    } catch (err) {
-      toast.error(err instanceof Error ? listErrorText(tTable, err.message) : t("targetContacts.addFailed"));
+    } catch {
+      toast.error(t("targetContacts.addFailed"));
     } finally {
       setSaving(false);
     }

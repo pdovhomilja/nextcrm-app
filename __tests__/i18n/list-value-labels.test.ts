@@ -13,7 +13,7 @@ import * as tasks from "@/app/[locale]/(routes)/projects/tasks/data/data";
 import * as taskDocuments from "@/app/[locale]/(routes)/projects/tasks/viewtask/[taskId]/data/data";
 import { APP_ROLES } from "@/lib/authz/roles";
 import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
-import { fieldLabelKey } from "@/lib/enrichment/presets/custom-field";
+import { fieldLabel, fieldLabelKey } from "@/lib/enrichment/presets/field-label";
 import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
 import { Invoice_Status, crm_Enrichment_Status } from "@prisma/client";
 
@@ -44,4 +44,12 @@ it.each<[string, string[], object]>([
 ])("every %s has a label", (_name, stored, labels) => {
   expect(stored.length).toBeGreaterThan(0);
   expect(stored.filter((value) => !(value in labels))).toEqual([]);
+});
+
+it("labels a stored field name and shows the name of a custom field", () => {
+  const t = (key: string) => en.Enrichment.field[key.replace("field.", "") as keyof typeof en.Enrichment.field];
+  expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "position")).toBe("Position / Job Title");
+  expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "description")).toBe("Company Description");
+  expect(fieldLabel(t, ALL_TARGET_PRESET_FIELDS, "description")).toBe("Description");
+  expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "number_of_boats")).toBe("number_of_boats");
 });

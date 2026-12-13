@@ -1333,6 +1333,7 @@
       "maxTargets": "Høyst 100 mål om gangen",
       "enrichmentKey": "Variabelen E2B_API_KEY er ikke satt på serveren, og uten den kan ikke flere mål berikes samtidig.",
       "noValidFields": "Ingen av de valgte feltene kan lagres",
+      "unknownFields": "Ukjente felt: {fields}",
       "nameOrEmail": "Fyll inn navn eller e-post"
     }
   },
@@ -1489,6 +1490,7 @@
       "apply": "Bruk {count, plural, one {{count} felt} other {{count} felter}}",
       "discard": "Forkast",
       "applied": "Kontakten er beriket",
+      "failed": "Berikingen mislyktes",
       "applyFailed": "Kunne ikke ta i bruk opplysningene"
     },
     "jobs": {
