@@ -13,29 +13,28 @@ const activity = {
   actor: { name: "Jana Vzorová" },
 };
 
-function textOf(locale: string, entry: { meta?: object }) {
-  const html = renderToStaticMarkup(
+function htmlOf(locale: string, entry: { meta?: object }) {
+  return renderToStaticMarkup(
     <NextIntlClientProvider locale={locale === "cz" ? "cs" : locale} messages={require(`@/locales/${locale}.json`)}>
       <ActivityLog activities={[{ ...activity, ...entry }] as React.ComponentProps<typeof ActivityLog>["activities"]} />
     </NextIntlClientProvider>,
   );
-  return html.replace(/<br\/>/g, "\n").replace(/<[^>]+>/g, "");
 }
 
 it.each([
-  ["en", "PDF regenerated", "Previous file: invoices/i1.pdf", "New file: invoices/i1/v2.pdf"],
-  ["cz", "PDF znovu vygenerováno", "Původní soubor: invoices/i1.pdf", "Nový soubor: invoices/i1/v2.pdf"],
-  ["de", "PDF neu erzeugt", "Vorherige Datei: invoices/i1.pdf", "Neue Datei: invoices/i1/v2.pdf"],
-  ["uk", "PDF створено повторно", "Попередній файл: invoices/i1.pdf", "Новий файл: invoices/i1/v2.pdf"],
-  ["nb", "PDF generert på nytt", "Forrige fil: invoices/i1.pdf", "Ny fil: invoices/i1/v2.pdf"],
-  ["ar", "أُعيد إنشاء ملف PDF", "الملف السابق: invoices/i1.pdf", "الملف الجديد: invoices/i1/v2.pdf"],
+  ["en", "PDF regenerated", "Previous file: <bdi>invoices/i1.pdf</bdi>", "New file: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["cz", "PDF znovu vygenerováno", "Původní soubor: <bdi>invoices/i1.pdf</bdi>", "Nový soubor: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["de", "PDF neu erzeugt", "Vorherige Datei: <bdi>invoices/i1.pdf</bdi>", "Neue Datei: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["uk", "PDF створено повторно", "Попередній файл: <bdi>invoices/i1.pdf</bdi>", "Новий файл: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["nb", "PDF generert på nytt", "Forrige fil: <bdi>invoices/i1.pdf</bdi>", "Ny fil: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["ar", "أُعيد إنشاء ملف PDF", "الملف السابق: <bdi>invoices/i1.pdf</bdi>", "الملف الجديد: <bdi>invoices/i1/v2.pdf</bdi>"],
 ])("the history shows who regenerated a PDF, when, and both files (%s)", (locale, ...shown) => {
-  const text = textOf(locale, {});
-  for (const part of [...shown, "Jana Vzorová", "2026"]) expect(text).toContain(part);
+  const html = htmlOf(locale, {});
+  for (const part of [...shown, "Jana Vzorová", "2026"]) expect(html).toContain(part);
 });
 
 it("shows only the new file when the invoice had no PDF before", () => {
-  const text = textOf("en", { meta: { previousKey: null, key: "invoices/i1/v2.pdf" } });
-  expect(text).toContain("New file: invoices/i1/v2.pdf");
-  expect(text).not.toContain("Previous file");
+  const html = htmlOf("en", { meta: { previousKey: null, key: "invoices/i1/v2.pdf" } });
+  expect(html).toContain("New file: <bdi>invoices/i1/v2.pdf</bdi>");
+  expect(html).not.toContain("Previous file");
 });
