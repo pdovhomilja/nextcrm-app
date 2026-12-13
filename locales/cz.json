@@ -140,6 +140,7 @@
       "deleteFailed": "Při mazání firmy se něco pokazilo. Zkuste to prosím znovu.",
       "status": {
         "Active": "Aktivní",
+        "Inactive": "Neaktivní",
         "IN_PROGRESS": "Probíhá"
       }
     },
@@ -156,7 +157,7 @@
       "updateDescription": "Upravte údaje o kontaktu",
       "deleted": "Kontakt byl smazán",
       "deleteFailed": "Při mazání kontaktu se něco pokazilo. Zkuste to prosím znovu.",
-      "enrichSelected": "Obohatit {count, plural, =1 {{count} kontakt} =2 {{count} kontakty} =3 {{count} kontakty} =4 {{count} kontakty} other {{count} kontaktů}}"
+      "enrichSelected": "Obohatit {count, plural, one {{count} kontakt} few {{count} kontakty} other {{count} kontaktů}}"
     },
     "opportunities": {
       "pageTitle": "Příležitosti",
@@ -190,12 +191,7 @@
       "updateTitle": "Upravit lead – {name}",
       "updateDescription": "Upravte údaje o leadu",
       "deleted": "Lead byl smazán",
-      "deleteFailed": "Při mazání leadu se něco pokazilo. Zkuste to prosím znovu.",
-      "status": {
-        "NEW": "Nový",
-        "IN_PROGRESS": "Probíhá",
-        "COMPLETED": "Dokončený"
-      }
+      "deleteFailed": "Při mazání leadu se něco pokazilo. Zkuste to prosím znovu."
     },
     "contracts": {
       "pageTitle": "Smlouvy",
@@ -1228,7 +1224,7 @@
     "clearFilters": "Zrušit filtry",
     "noResults": "Žádné výsledky.",
     "reset": "Resetovat",
-    "rowsSelected": "Vybráno {selected} z {total, plural, =1 {{total} řádku} other {{total} řádků}}.",
+    "rowsSelected": "Vybráno {selected} z {total, plural, one {{total} řádku} other {{total} řádků}}.",
     "rowsPerPage": "Řádků na stránku",
     "page": "Strana {page} z {total}",
     "goToFirst": "Přejít na první stránku",
@@ -1303,6 +1299,8 @@
       "deleteContact": "Kontakt se nepodařilo smazat",
       "deleteLead": "Lead se nepodařilo smazat",
       "deleteOpportunity": "Příležitost se nepodařilo smazat",
+      "deleteProduct": "Produkt se nepodařilo smazat",
+      "deleteContract": "Smlouvu se nepodařilo smazat",
       "deleteTarget": "Cílovou osobu se nepodařilo smazat",
       "createTargetList": "Seznam cílových osob se nepodařilo vytvořit",
       "deleteTargetList": "Seznam cílových osob se nepodařilo smazat",
@@ -1365,7 +1363,8 @@
       "new": "+ Nová šablona",
       "empty": "Nebyly nalezeny žádné šablony",
       "subject": "Výchozí předmět",
-      "deleted": "Šablona byla smazána"
+      "deleted": "Šablona byla smazána",
+      "deleteFailed": "Při mazání šablony se něco pokazilo. Zkuste to prosím znovu."
     },
     "targets": {
       "title": "Cílové osoby",
@@ -1379,7 +1378,7 @@
       "updateTitle": "Upravit cílovou osobu – {name}",
       "updateDescription": "Upravte údaje o cílové osobě",
       "deleted": "Cílová osoba byla smazána",
-      "enrichSelected": "Obohatit {count, plural, =1 {{count} cílovou osobu} =2 {{count} cílové osoby} =3 {{count} cílové osoby} =4 {{count} cílové osoby} other {{count} cílových osob}}",
+      "enrichSelected": "Obohatit {count, plural, one {{count} cílovou osobu} few {{count} cílové osoby} other {{count} cílových osob}}",
       "export": "Exportovat",
       "exportCsv": "Exportovat CSV",
       "exportExcel": "Exportovat Excel"

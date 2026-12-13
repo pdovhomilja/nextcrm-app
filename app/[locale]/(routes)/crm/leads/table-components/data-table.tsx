@@ -107,7 +107,7 @@ export function LeadDataTable<TData, TValue>({
         </div>
       ) : (
         <>
-          <DataTableToolbar table={table} />
+          <DataTableToolbar table={table} leadStatuses={leadStatuses} />
           <div className="rounded-md border overflow-x-auto">
             <Table data-testid="leads-table">
               <TableHeader>

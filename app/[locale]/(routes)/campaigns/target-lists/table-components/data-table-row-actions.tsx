@@ -32,6 +32,7 @@ export function DataTableRowActions<TData>({
   const router = useRouter();
   const t = useTranslations("CampaignsPage.targetLists");
   const tTable = useTranslations("DataTable");
+  const tCrm = useTranslations("CrmPage");
   const targetList = targetListSchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -58,6 +59,7 @@ export function DataTableRowActions<TData>({
         onClose={() => setOpen(false)}
         onConfirm={onDelete}
         loading={loading}
+        description={tCrm("softDeleteDescription")}
       />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

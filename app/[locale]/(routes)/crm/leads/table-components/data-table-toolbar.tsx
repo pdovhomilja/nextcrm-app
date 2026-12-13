@@ -7,16 +7,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DataTableViewOptions } from "./data-table-view-options";
 
-import { statuses } from "../table-data/data";
 import { DataTableFacetedFilter } from "./data-table-faceted-filter";
 import { useTranslations } from "next-intl";
 
 interface DataTableToolbarProps<TData> {
   table: Table<TData>;
+  leadStatuses: { id: string; name: string }[];
 }
 
 export function DataTableToolbar<TData>({
   table,
+  leadStatuses,
 }: DataTableToolbarProps<TData>) {
   const t = useTranslations();
   const isFiltered = table.getState().columnFilters.length > 0;
@@ -49,10 +50,7 @@ export function DataTableToolbar<TData>({
           <DataTableFacetedFilter
             column={table.getColumn("status")}
             title={t("DataTable.columns.status")}
-            options={statuses.map((s) => ({
-                ...s,
-                label: t(`CrmPage.leads.status.${s.value}`),
-              }))}
+            options={leadStatuses.map((s) => ({ value: s.name, label: s.name }))}
           />
         )}
         {/*        {table.getColumn("priority") && (

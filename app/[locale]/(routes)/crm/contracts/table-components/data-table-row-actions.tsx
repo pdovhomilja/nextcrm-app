@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 
 import { deleteContract } from "@/actions/crm/contracts/delete-contract";
+import { listErrorText } from "@/lib/list-action-error";
 import UpdateContractForm from "../_forms/update-contract";
 
 interface DataTableRowActionsProps<TData> {
@@ -42,8 +43,12 @@ export function DataTableRowActions<TData>({
   const onDelete = async () => {
     setLoading(true);
     try {
-      await deleteContract({ id: contract.id });
-      toast.success(t("contracts.deleted"));
+      const result = await deleteContract({ id: contract.id });
+      if (result.error) {
+        toast.error(listErrorText(tTable, result.error));
+      } else {
+        toast.success(t("contracts.deleted"));
+      }
     } catch (error) {
       toast.error(t("contracts.deleteFailed"));
     } finally {

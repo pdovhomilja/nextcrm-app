@@ -34,6 +34,7 @@ export function DataTableRowActions<TData>({
   const router = useRouter();
   const t = useTranslations("CampaignsPage.targets");
   const tTable = useTranslations("DataTable");
+  const tCrm = useTranslations("CrmPage");
   const target = targetSchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -61,6 +62,7 @@ export function DataTableRowActions<TData>({
         onClose={() => setOpen(false)}
         onConfirm={onDelete}
         loading={loading}
+        description={tCrm("softDeleteDescription")}
       />
       <RightViewModalNoTrigger
         title={t("updateTitle", {

@@ -36,7 +36,8 @@ interface InvoicesTableProps {
 
 function formatDate(d: string | null, locale: string) {
   if (!d) return "-";
-  return new Date(d).toLocaleDateString(locale);
+  // The stored UTC day, as in the form and the PDF; without it the server and the browser could show different days.
+  return new Date(d).toLocaleDateString(locale, { timeZone: "UTC" });
 }
 
 function formatCurrency(amount: string, currency: string, locale: string) {

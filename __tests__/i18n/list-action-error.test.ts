@@ -9,6 +9,8 @@ import { CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
 import { runAccountAction } from "@/actions/crm/accounts/run";
 import { runContactAction } from "@/actions/crm/contacts/run";
 import { runLeadAction } from "@/actions/crm/leads/run";
+import { runContractAction } from "@/actions/crm/contracts/run";
+import { runProductAction } from "@/actions/crm/products/run";
 import { runOpportunityAction } from "@/actions/crm/opportunities/run";
 import { runTargetAction } from "@/actions/crm/targets/run";
 import { runTargetListAction } from "@/actions/crm/target-lists/run";
@@ -33,6 +35,7 @@ const UNREACHABLE =
 const ACTION_FILES = [
   ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
   "actions/campaigns/delete-campaign.ts",
+  "actions/campaigns/templates/delete-template.ts",
   "actions/crm/opportunities/approval.ts",
   ...["assign-document-to-task", "delete-project", "delete-task", "watch-project"].map((f) => `actions/projects/${f}.ts`),
   ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
@@ -52,6 +55,7 @@ describe("listErrorText", () => {
     ["contact", () => runContactAction({ verb: "delete" }, fails)],
     ["lead", () => runLeadAction({ verb: "delete" }, fails)],
     ["opportunity", () => runOpportunityAction({ verb: "delete" }, fails)],
+    ["product", () => runProductAction({ verb: "delete" }, fails)],
     ["target", () => runTargetAction({ verb: "delete" }, fails)],
     ["target list (delete)", () => runTargetListAction({ verb: "delete" }, fails)],
     ["target list (add targets)", () => runTargetListAction({ verb: "add" }, fails)],
@@ -59,6 +63,18 @@ describe("listErrorText", () => {
   ])("translates the failure of the %s action", async (_name, run) => {
     jest.spyOn(console, "log").mockImplementation(() => {});
     expectTranslated((await run()).error as string);
+  });
+
+  it("translates the contract errors, whose English names the action", async () => {
+    jest.spyOn(console, "log").mockImplementation(() => {});
+    const failed = (await runContractAction({ verb: "delete" }, fails)).error as string;
+    expect(listErrorText(t("en"), failed)).toBe("Failed to delete contract");
+    expect(listErrorText(t("cz"), failed)).toBe("Smlouvu se nepodařilo smazat");
+    expect(listErrorText(t("cz"), "User not logged in.")).toBe(cz.DataTable.errors.unauthorized);
+  });
+
+  it("says not found for a product someone else deleted", () => {
+    expect(listErrorText(t("cz"), "Product not found")).toBe(cz.DataTable.errors.notFound);
   });
 
   it("translates the lock message of a campaign in use", () => expectTranslated(CAMPAIGN_LOCKED_MESSAGE));

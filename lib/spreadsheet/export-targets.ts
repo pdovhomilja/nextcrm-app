@@ -1,15 +1,9 @@
+import { csvCell } from "./csv-formula";
 import { TARGET_FIELDS } from "./target-fields";
 
 // Builds CSV/XLSX exports of targets using the same field set the
 // import mapping supports, so exported files can be re-imported as-is.
 // exceljs is loaded lazily so it never lands in the main client bundle.
-
-function escapeCsvValue(value: string): string {
-  if (value.includes(",") || value.includes('"') || value.includes("\n")) {
-    return `"${value.replace(/"/g, '""')}"`;
-  }
-  return value;
-}
 
 function fieldValue(target: Record<string, unknown>, key: string): string {
   const value = target[key];
@@ -17,9 +11,9 @@ function fieldValue(target: Record<string, unknown>, key: string): string {
 }
 
 export function buildTargetsCsv(targets: Record<string, unknown>[]): string {
-  const header = TARGET_FIELDS.map((f) => escapeCsvValue(f.label)).join(",");
+  const header = TARGET_FIELDS.map((f) => csvCell(f.label)).join(",");
   const rows = targets.map((target) =>
-    TARGET_FIELDS.map((f) => escapeCsvValue(fieldValue(target, f.key))).join(",")
+    TARGET_FIELDS.map((f) => csvCell(fieldValue(target, f.key))).join(",")
   );
   return [header, ...rows].join("\n");
 }
