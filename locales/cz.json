@@ -98,7 +98,8 @@
     "low": "Nízká",
     "medium": "Střední",
     "high": "Vysoká",
-    "critical": "Kritická"
+    "critical": "Kritická",
+    "normal": "Normální"
   },
   "LanguageSelector": {
     "english": "Angličtina",
@@ -229,6 +230,14 @@
       "rejectTitle": "Zamítnout nabídku – {name}",
       "rejectPlaceholder": "Co je potřeba změnit? (odešle se obchodníkovi)",
       "rejectQuote": "Zamítnout nabídku"
+    },
+    "related": {
+      "createTask": "Vytvořit nový úkol",
+      "createTaskDescription": "Vytvořte pro tuto firmu nový úkol s řešitelem, termínem a prioritou",
+      "noTasks": "Nebyly nalezeny žádné přiřazené úkoly",
+      "noDocuments": "Nebyly nalezeny žádné přiřazené dokumenty",
+      "noInvoices": "Nebyly nalezeny žádné přiřazené faktury",
+      "newInvoice": "Nová faktura"
     }
   },
   "CrmAccountForm": {
@@ -539,7 +548,22 @@
     "tasks": {
       "title": "Úkoly",
       "description": "Spravujte své úkoly",
-      "newTask": "Nový úkol"
+      "newTask": "Nový úkol",
+      "userTitle": "Úkoly: {name}",
+      "userDescription": "Vše, co potřebujete vědět o úkolech",
+      "filterPlaceholder": "Filtrovat úkoly...",
+      "deleted": "Úkol byl smazán",
+      "deleteFailed": "Při mazání úkolu se něco pokazilo",
+      "status": {
+        "ACTIVE": "Aktivní",
+        "PENDING": "Čeká",
+        "COMPLETE": "Dokončený"
+      },
+      "label": {
+        "bug": "Chyba",
+        "feature": "Funkce",
+        "documentation": "Dokumentace"
+      }
     },
     "newProject": {
       "trigger": "Nový projekt",
@@ -585,25 +609,28 @@
     "dataTable": {
       "filterPlaceholder": "Filtrovat projekty...",
       "visibility": "Viditelnost",
-      "reset": "Resetovat",
-      "view": "Zobrazit",
-      "toggleColumns": "Přepnout sloupce",
-      "rowsSelected": "{selected} z {total} řádků vybráno.",
-      "rowsPerPage": "Řádků na stránku",
-      "goToFirst": "Přejít na první stránku",
-      "goToPrev": "Přejít na předchozí stránku",
-      "goToNext": "Přejít na další stránku",
-      "goToLast": "Přejít na poslední stránku",
       "viewDetail": "Zobrazit detail",
-      "edit": "Upravit",
       "watchProject": "Sledovat projekt",
       "stopWatching": "Přestat sledovat",
-      "delete": "Smazat",
-      "openMenu": "Otevřít nabídku",
       "editProject": "Upravit projekt",
       "editProjectDesc": "Upravit detaily projektu",
       "deleteError": "Chyba při mazání projektu",
-      "watchError": "Chyba při aktualizaci sledování"
+      "watchError": "Chyba při aktualizaci sledování",
+      "dateCreated": "Datum vytvoření",
+      "deleted": "Projekt {title} byl smazán",
+      "watched": "Projekt {title} teď sledujete",
+      "unwatched": "Projekt {title} už nesledujete"
+    },
+    "taskDocuments": {
+      "filterPlaceholder": "Název dokumentu ...",
+      "connect": "Připojit k úkolu",
+      "disconnect": "Odpojit od úkolu",
+      "connected": "Dokument byl připojen k úkolu",
+      "connectFailed": "Při připojování dokumentu k úkolu se něco pokazilo",
+      "disconnected": "Dokument byl odpojen od úkolu",
+      "disconnectFailed": "Při odpojování dokumentu od úkolu se něco pokazilo",
+      "title": "Dokumenty úkolu ({count})",
+      "available": "Dostupné dokumenty ({count})"
     }
   },
   "DocumentsPage": {
@@ -614,7 +641,37 @@
     "uploadOther": "Nahrát ostatní",
     "dataTable": {
       "filterPlaceholder": "Filtrovat dokumenty...",
-      "reset": "Resetovat"
+      "reset": "Resetovat",
+      "searchContent": "Obsah",
+      "contentPlaceholder": "Hledat v názvech a souhrnech...",
+      "summaryPending": "Vytvářím souhrn...",
+      "details": "Podrobnosti",
+      "viewFile": "Zobrazit soubor",
+      "fileType": "SOUBOR",
+      "deleted": "Dokument byl smazán",
+      "deleteFailed": "Při mazání dokumentu se něco pokazilo."
+    },
+    "type": {
+      "RECEIPT": "Účtenka",
+      "CONTRACT": "Smlouva",
+      "OFFER": "Nabídka",
+      "OTHER": "Ostatní"
+    },
+    "status": {
+      "PENDING": "Čeká",
+      "PROCESSING": "Zpracovává se",
+      "READY": "Hotovo",
+      "FAILED": "Selhalo"
+    },
+    "batch": {
+      "linkAccount": "Přiřadit k firmě",
+      "changeType": "Změnit typ",
+      "deleted": "{count, plural, =1 {Smazán {count} dokument} =2 {Smazány {count} dokumenty} =3 {Smazány {count} dokumenty} =4 {Smazány {count} dokumenty} other {Smazáno {count} dokumentů}}",
+      "deleteFailed": "Dokumenty se nepodařilo smazat",
+      "typeUpdated": "Typ změněn u {count, plural, =1 {{count} dokumentu} =2 {{count} dokumentů} =3 {{count} dokumentů} =4 {{count} dokumentů} other {{count} dokumentů}}",
+      "typeFailed": "Typ se nepodařilo změnit",
+      "linked": "{count, plural, =1 {K firmě přiřazen {count} dokument} =2 {K firmě přiřazeny {count} dokumenty} =3 {K firmě přiřazeny {count} dokumenty} =4 {K firmě přiřazeny {count} dokumenty} other {K firmě přiřazeno {count} dokumentů}}",
+      "linkFailed": "Dokumenty se nepodařilo přiřadit"
     }
   },
   "EmployeesPage": {
@@ -813,7 +870,8 @@
       "total": "Celkem",
       "status": "Stav",
       "type": "Typ",
-      "currency": "Měna"
+      "currency": "Měna",
+      "empty": "Nebyly nalezeny žádné faktury"
     },
     "form": {
       "account": "Společnost",
@@ -1230,7 +1288,12 @@
       "status": "Stav",
       "surname": "Příjmení",
       "title": "Název",
-      "type": "Typ"
+      "type": "Typ",
+      "date": "Datum",
+      "document": "Dokument",
+      "documentName": "Název dokumentu",
+      "dueDate": "Termín splnění",
+      "priority": "Priorita"
     },
     "errors": {
       "unauthorized": "Nejste přihlášeni",
@@ -1254,7 +1317,26 @@
       "deleteUser": "Uživatele se nepodařilo smazat",
       "revokeTokens": "API tokeny se nepodařilo zneplatnit",
       "removeOwnAdminRole": "Nemůžete sami sobě odebrat roli administrátora",
-      "updateRole": "Roli uživatele se nepodařilo změnit"
+      "updateRole": "Roli uživatele se nepodařilo změnit",
+      "deleteProject": "Projekt se nepodařilo smazat",
+      "watchProject": "Sledování projektu se nepodařilo zapnout",
+      "unwatchProject": "Sledování projektu se nepodařilo vypnout",
+      "deleteTask": "Úkol se nepodařilo smazat",
+      "taskNotFound": "Úkol nebyl nalezen",
+      "crmTaskNotFound": "Úkol v CRM nebyl nalezen",
+      "assignDocument": "Dokument se nepodařilo připojit k úkolu",
+      "disconnectDocument": "Dokument se nepodařilo odpojit od úkolu",
+      "assignDocumentCrm": "Dokument se nepodařilo připojit k úkolu v CRM",
+      "disconnectDocumentCrm": "Dokument se nepodařilo odpojit od úkolu v CRM",
+      "addTargets": "Cílové osoby se nepodařilo přidat do seznamu",
+      "removeTarget": "Cílovou osobu se nepodařilo odebrat ze seznamu",
+      "contactNotFound": "Kontakt nebyl nalezen",
+      "contactNoEmail": "Kontakt nemá e-mail. Aby šel obohatit, doplňte e-mail.",
+      "maxContacts": "Najednou lze obohatit nejvýše 100 kontaktů",
+      "maxTargets": "Najednou lze obohatit nejvýše 100 cílových osob",
+      "enrichmentKey": "Na serveru není nastavená proměnná E2B_API_KEY, bez ní nelze cílové osoby hromadně obohatit.",
+      "noValidFields": "Žádné z vybraných polí nelze uložit",
+      "nameOrEmail": "Vyplňte jméno nebo e-mail"
     }
   },
   "CampaignsPage": {
@@ -1314,7 +1396,135 @@
       "descriptionPlaceholder": "Seznam cílových osob pro oslovovací kampaň v 1. čtvrtletí",
       "nameRequired": "Název je povinný.",
       "created": "Seznam cílových osob byl úspěšně vytvořen",
-      "creating": "Vytvářím..."
+      "creating": "Vytvářím...",
+      "notFound": "Seznam cílových osob nebyl nalezen",
+      "detailTitle": "Seznam cílových osob: {name}",
+      "detailDescription": "Zobrazte a spravujte cílové osoby v tomto seznamu",
+      "id": "ID:",
+      "noValue": "Neuvedeno",
+      "createdBy": "Vytvořil(a)",
+      "createdOn": "Vytvořeno",
+      "targets": "Cílové osoby ({count})",
+      "addTarget": "+ Přidat cílovou osobu",
+      "noTargets": "V tomto seznamu zatím nejsou žádné cílové osoby.",
+      "noContactInfo": "Bez kontaktních údajů",
+      "removed": "Cílová osoba byla odebrána ze seznamu",
+      "add": {
+        "title": "Přidat cílové osoby do seznamu",
+        "description": "Vyberte cílové osoby, které chcete přidat do tohoto seznamu. Již přidané se nezobrazují.",
+        "searchPlaceholder": "Hledat podle jména, e-mailu nebo firmy...",
+        "selectAll": "Vybrat vše ({count})",
+        "loading": "Načítám cílové osoby...",
+        "loadFailed": "Cílové osoby se nepodařilo načíst",
+        "empty": "Žádné cílové osoby k dispozici.",
+        "selected": "{count, plural, =1 {Vybrána {count} cílová osoba} =2 {Vybrány {count} cílové osoby} =3 {Vybrány {count} cílové osoby} =4 {Vybrány {count} cílové osoby} other {Vybráno {count} cílových osob}}",
+        "submit": "Přidat vybrané ({count})",
+        "adding": "Přidávám...",
+        "added": "{count, plural, =1 {Do seznamu byla přidána {count} cílová osoba} =2 {Do seznamu byly přidány {count} cílové osoby} =3 {Do seznamu byly přidány {count} cílové osoby} =4 {Do seznamu byly přidány {count} cílové osoby} other {Do seznamu bylo přidáno {count} cílových osob}}"
+      }
+    }
+  },
+  "Enrichment": {
+    "withAi": "Obohatit pomocí AI",
+    "enrich": "Obohatit",
+    "starting": "Spouštím…",
+    "started": "Obohacování začalo, po dokončení vám pošleme oznámení",
+    "startFailed": "Obohacování se nepodařilo spustit",
+    "needsEmail": "Pro obohacení doplňte e-mail",
+    "status": {
+      "PENDING": "Čeká",
+      "RUNNING": "Probíhá",
+      "COMPLETED": "Dokončeno",
+      "FAILED": "Selhalo",
+      "SKIPPED": "Přeskočeno"
+    },
+    "bulk": {
+      "description": "Vyberte pole, která chcete obohatit. Obohacování poběží na pozadí. Doplní se jen prázdná pole, stávající údaje se nikdy nepřepíšou.",
+      "contactsDescription": "Vyberte pole, která chcete obohatit. Firecrawl poběží na pozadí. Doplní se jen prázdná pole, stávající údaje se nikdy nepřepíšou.",
+      "contactsStarted": "Obohacování začalo u {count, plural, =1 {{count} kontaktu} =2 {{count} kontaktů} =3 {{count} kontaktů} =4 {{count} kontaktů} other {{count} kontaktů}}. Průběh uvidíte na stránce Úlohy obohacení.",
+      "targetsStarted": "Obohacování začalo u {count, plural, =1 {{count} cílové osoby} =2 {{count} cílových osob} =3 {{count} cílových osob} =4 {{count} cílových osob} other {{count} cílových osob}}. Průběh uvidíte na stránce Úlohy obohacení.",
+      "failed": "Hromadné obohacení se nepodařilo spustit"
+    },
+    "fields": {
+      "intro": "Vyberte údaje, které chcete doplnit. Firecrawl je vyhledá na webu.",
+      "customTitle": "Přidat vlastní pole",
+      "customName": "Název pole (např. Počet zaměstnanců)",
+      "customDescription": "Popis (nepovinný)",
+      "add": "Přidat pole",
+      "start": "Spustit obohacení ({count, plural, =1 {{count} pole} =2 {{count} pole} =3 {{count} pole} =4 {{count} pole} other {{count} polí}})"
+    },
+    "field": {
+      "position": "Pozice",
+      "website": "Web firmy",
+      "company": "Název firmy",
+      "company_website": "Web firmy",
+      "personal_website": "Osobní web",
+      "social_linkedin": "URL na LinkedIn",
+      "social_twitter": "URL na Twitter / X",
+      "social_x": "URL na Twitter / X",
+      "social_facebook": "URL na Facebook",
+      "social_instagram": "URL na Instagram",
+      "company_description": "Popis firmy",
+      "description": "Popis",
+      "office_phone": "Telefon do kanceláře",
+      "mobile_phone": "Mobilní telefon",
+      "email": "E-mail",
+      "personal_email": "Osobní e-mail",
+      "company_email": "Firemní e-mail",
+      "company_phone": "Telefon firmy",
+      "city": "Město",
+      "country": "Země",
+      "industry": "Obor",
+      "employees": "Počet zaměstnanců"
+    },
+    "drawer": {
+      "description": "Firecrawl prohledá web a doplní chybějící údaje o kontaktu.",
+      "addEmail": "Aby šel tento kontakt obohatit, doplňte k němu e-mail.",
+      "noEmail": "Tento kontakt nemá e-mailovou adresu.",
+      "review": "Zkontrolujte nalezené údaje. U polí, která nechcete uložit, zrušte zaškrtnutí.",
+      "field": "Pole",
+      "current": "Současná hodnota",
+      "enriched": "Nalezená hodnota",
+      "confidence": "Jistota {percent}",
+      "emptyValue": "prázdné",
+      "source": "Zdroj",
+      "applying": "Ukládám…",
+      "apply": "Uložit {count, plural, =1 {{count} pole} =2 {{count} pole} =3 {{count} pole} =4 {{count} pole} other {{count} polí}}",
+      "discard": "Zahodit",
+      "applied": "Kontakt byl obohacen",
+      "applyFailed": "Nalezené údaje se nepodařilo uložit"
+    },
+    "jobs": {
+      "title": "Úlohy obohacení",
+      "targetsTitle": "Úlohy obohacení cílových osob",
+      "refresh": "Obnovit",
+      "count": "{count, plural, =1 {{count} úloha obohacení} =2 {{count} úlohy obohacení} =3 {{count} úlohy obohacení} =4 {{count} úlohy obohacení} other {{count} úloh obohacení}}",
+      "contact": "Kontakt",
+      "target": "Cílová osoba",
+      "fields": "Pole",
+      "started": "Spuštěno",
+      "by": "Spustil(a)",
+      "emptyContacts": "Zatím žádné úlohy obohacení. Spustíte je ze seznamu kontaktů.",
+      "emptyTargets": "Zatím žádné úlohy obohacení. Spustíte je z přehledu cílových osob.",
+      "retry": "Zkusit znovu",
+      "retryQueued": "Nový pokus je ve frontě. Aktuální stav uvidíte po obnovení stránky.",
+      "retryFailed": "Nový pokus se nepodařilo spustit"
+    },
+    "noApiKey": {
+      "title": "Chybí API klíče",
+      "description": "Obohacování potřebuje API klíče. Nastavte si je ve svém profilu, nebo požádejte administrátora o klíč pro celý systém.",
+      "settings": "Přejít do nastavení"
+    },
+    "targetContacts": {
+      "enriched": "Obohacený",
+      "add": "Přidat kontakt",
+      "adding": "Přidávám…",
+      "added": "Kontakt byl přidán",
+      "addFailed": "Kontakt se nepodařilo přidat",
+      "empty": "Zatím žádné kontakty. Spusťte obohacení a najděte kontakty na vedení firmy, nebo kontakt přidejte ručně.",
+      "namePlaceholder": "Jana Nováková",
+      "jobTitle": "Pozice",
+      "linkedin": "LinkedIn"
     }
   }
 }
