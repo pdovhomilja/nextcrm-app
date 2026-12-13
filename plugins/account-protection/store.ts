@@ -31,6 +31,13 @@ export interface Notice {
   accountId: string;
 }
 
+/** A finished mail that did not go out at once; it waits next to the notices. */
+export interface UnsentMail {
+  at: string;
+  subject: string;
+  text: string;
+}
+
 export async function startRegistration(store: RecordStore, accountId: string, reg: Registration): Promise<void> {
   await store.set(K.reg(accountId), reg);
   await store.set(K.due(dueDay(reg), accountId), {});

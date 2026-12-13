@@ -261,13 +261,12 @@ export function summaryText(ctx: Ctx, s: RunSummary): string {
 }
 
 export async function runSync(ctx: Ctx, client: OdooClient, now: Date): Promise<RunSummary> {
-  const lock = await ctx.store.get<{ until: string }>(K.lock);
   const dry = ctx.settings.dryRun;
-  if (lock && Date.parse(lock.until) > now.getTime()) {
+  // One atomic step, so of two runs that start together only one gets the lock.
+  if (!(await ctx.store.claim(K.lock, LOCK_MS))) {
     ctx.log.info("Sync skipped: another run is in progress");
     return { at: now.toISOString(), ok: false, dryRun: dry, ...zero(), error: ctx.t("admin.running") };
   }
-  await ctx.store.set(K.lock, { until: new Date(now.getTime() + LOCK_MS).toISOString() });
   const started = Date.now();
   const r: Run = { ctx, client, now, dry, counts: zero(), fields: [], countries: new Map(), owners: new Map(), started, done: new Set(), proposed: 0 };
   let summary: RunSummary;
