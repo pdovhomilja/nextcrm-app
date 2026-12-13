@@ -112,7 +112,7 @@ Every handler, hook and component receives `ctx`:
 | `ctx.data` | Data API for CRM records (permission-gated) |
 | `ctx.store` | Key-value store |
 | `ctx.http.fetch(url, init)` | Outbound HTTP (permission `http`) |
-| `ctx.notify({ userIds?, roles?, subject, text })` | Email active users by id or role (permission `notify`) |
+| `ctx.notify({ userIds?, roles?, subject, text })` | Email active users by id or role (permission `notify`). Throws when nobody could be mailed; when Resend refuses only some recipients, the others are mailed and the refusal goes to the plugin log |
 | `ctx.log.debug/info/warn/error(message, context?)` | Writes to the plugin log shown in admin |
 | `ctx.t(key, params?)` | Translates a key from the plugin's own messages |
 
