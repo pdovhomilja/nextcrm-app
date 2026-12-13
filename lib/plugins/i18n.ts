@@ -1,5 +1,6 @@
 import { createTranslator } from "next-intl";
 import type { Locale, MessageParams } from "@nextcrm/plugin-sdk";
+import { intlLocale } from "@/i18n/intl-locale";
 import { getRegistry } from "./registry";
 import en from "@/locales/en.json";
 import cz from "@/locales/cz.json";
@@ -24,7 +25,7 @@ export function translatePluginMessage(pluginId: string | null, key: string, par
   const namespace = pluginId ? `plugins.${pluginId}` : "Plugins";
   try {
     const fail = () => { throw new Error("missing"); };
-    const t = createTranslator({ locale, messages, namespace: namespace as never, onError: fail, getMessageFallback: fail });
+    const t = createTranslator({ locale: intlLocale(locale), messages, namespace: namespace as never, onError: fail, getMessageFallback: fail });
     return t(key as never, params as never);
   } catch {
     return `${pluginId ?? "core"}:${key}`;

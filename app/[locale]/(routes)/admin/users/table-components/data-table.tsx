@@ -25,18 +25,25 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { getColumns } from "./columns";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
+import { useLocale, useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
   data: TData[];
 }
 
 export function AdminUserDataTable<TData, TValue>({
-  columns,
   data,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
+  const tAll = useTranslations();
+  const locale = useLocale();
+  const columns = React.useMemo(
+    () => getColumns(tAll, locale) as ColumnDef<TData, TValue>[],
+    [tAll, locale]
+  );
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -113,7 +120,7 @@ export function AdminUserDataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

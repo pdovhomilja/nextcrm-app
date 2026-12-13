@@ -33,6 +33,7 @@ import { toast } from "sonner";
 
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { appLocale } from "@/i18n/intl-locale";
 import { useState } from "react";
 import LoadingModal from "./modals/loading-modal";
 import { setLanguage } from "@/actions/user/set-language";
@@ -48,7 +49,7 @@ type Props = {
 export function SetLanguage({ userId }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const locale = useLocale();
+  const locale = appLocale(useLocale());
   const t = useTranslations("LanguageSelector");
 
   const languages = [

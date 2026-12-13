@@ -7,8 +7,10 @@ import { getProductCategories } from "@/actions/crm/products/get-product-categor
 import ProductsView from "../components/ProductsView";
 import { serializeDecimalsList } from "@/lib/serialize-decimals";
 import { requireAuthenticated } from "@/lib/authz";
+import { getTranslations } from "next-intl/server";
 
 const ProductsPage = async () => {
+  const t = await getTranslations("ProductsPage");
   await requireAuthenticated();
   const [products, categories, crmData] = await Promise.all([
     getProductsFull(),
@@ -20,8 +22,8 @@ const ProductsPage = async () => {
 
   return (
     <Container
-      title="Products"
-      description="Manage your product and service catalog"
+      title={t("title")}
+      description={t("description")}
     >
       <Suspense fallback={<CrmTableSkeleton />}>
         <ProductsView

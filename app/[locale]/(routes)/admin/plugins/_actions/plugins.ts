@@ -5,8 +5,7 @@ import { requireRole, AuthenticationError, AuthorizationError } from "@/lib/auth
 import { installPlugin, savePluginSettings, setPluginEnabled, uninstallPlugin } from "@/lib/plugins/lifecycle";
 import { getPluginState } from "@/lib/plugins/state";
 import { decryptSecrets } from "@/lib/plugins/settings";
-import { getLocale } from "next-intl/server";
-import type { Locale } from "@nextcrm/plugin-sdk";
+import { getAppLocale } from "@/i18n/app-locale";
 import { findPlugin } from "@/lib/plugins/registry";
 import { createPluginContext } from "@/lib/plugins/context";
 import { writePluginLog } from "@/lib/plugins/log";
@@ -62,7 +61,7 @@ export async function runPluginAdminActionAction(pluginId: string, actionId: str
   const action = plugin?.definition.extensions.adminActions.find((a) => a.id === actionId);
   const state = await getPluginState(pluginId);
   if (!plugin || !action || state?.status !== "ENABLED") return { ok: false, error: "Not found" };
-  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId: adminId, role: "admin" }, locale: (await getLocale()) as Locale });
+  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId: adminId, role: "admin" }, locale: await getAppLocale() });
   try {
     const message = await action.handler(ctx);
     revalidatePath(`/admin/plugins/${pluginId}`);

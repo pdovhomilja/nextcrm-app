@@ -125,15 +125,32 @@ export async function deleteProduct(user: AuthzUser, id: string) {
   return product;
 }
 
+// restoreProduct's permission, also read by the archived-record page: whoever passes may see the archived
+// product and restore it. Refused for a missing id, a live product and an external one too.
+async function assertCanRestoreProduct(user: AuthzUser, id: string) {
+  assertCanManage(user);
+  const row = await prismadb.crm_Products.findUnique({ where: { id }, select: { deletedAt: true, source: true } });
+  if (!row?.deletedAt) throw new ProductError("forbidden");
+  assertWritable(row);
+}
+
+/** True when restoreProduct would let this user restore this product: a manager or admin, on an archived CRM product. */
+export async function canRestoreProduct(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreProduct(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof ProductError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteProduct (manager or admin), and only a deleted CRM product: a missing id or a live
  * product is refused and writes no audit row.
  */
 export async function restoreProduct(user: AuthzUser, id: string) {
-  assertCanManage(user);
-  const row = await prismadb.crm_Products.findUnique({ where: { id }, select: { deletedAt: true, source: true } });
-  if (!row?.deletedAt) throw new ProductError("forbidden");
-  assertWritable(row);
+  await assertCanRestoreProduct(user, id);
   const product = await write(
     () => prismadb.crm_Products.update({ where: { id, source: "CRM", deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } }),
     new ProductError("forbidden"),

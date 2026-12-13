@@ -9,6 +9,7 @@ import { productTypes, productStatuses } from "../table-data/data";
 import { Product } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
+import type { useTranslations } from "next-intl";
 
 function formatPrice(value: number, currency: string): string {
   const isWhole = value % 1 === 0;
@@ -34,11 +35,13 @@ const statusColorMap: Record<string, string> = {
     "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300",
 };
 
-export const columns: ColumnDef<Product>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<Product>[] => [
   {
     accessorKey: "name",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
     cell: ({ row }) => (
       <Link
@@ -53,8 +56,9 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "sku",
+    meta: { title: t("DataTable.columns.sku") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="SKU" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.sku")} />
     ),
     cell: ({ row }) => (
       <div className="w-[100px] text-muted-foreground">
@@ -66,16 +70,17 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "type",
+    meta: { title: t("DataTable.columns.type") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Type" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.type")} />
     ),
     cell: ({ row }) => {
-      const type = productTypes.find((t) => t.value === row.getValue("type"));
+      const type = productTypes.find((p) => p.value === row.getValue("type"));
       if (!type) return null;
       return (
         <Badge variant="outline" className={typeColorMap[type.value] ?? ""}>
           {type.icon && <type.icon className="me-1 h-3 w-3" />}
-          {type.label}
+          {t(`ProductsPage.type.${type.value}`)}
         </Badge>
       );
     },
@@ -85,8 +90,9 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = productStatuses.find(
@@ -96,7 +102,7 @@ export const columns: ColumnDef<Product>[] = [
       return (
         <Badge variant="outline" className={statusColorMap[status.value] ?? ""}>
           {status.icon && <status.icon className="me-1 h-3 w-3" />}
-          {status.label}
+          {t(`ProductsPage.status.${status.value}`)}
         </Badge>
       );
     },
@@ -106,8 +112,9 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "unit_price",
+    meta: { title: t("DataTable.columns.price") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Price" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.price")} />
     ),
     cell: ({ row }) => (
       <div className="text-end font-mono">
@@ -119,8 +126,9 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "category",
+    meta: { title: t("DataTable.columns.category") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Category" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.category")} />
     ),
     cell: ({ row }) => (
       <div>{row.original.category?.name ?? "-"}</div>
@@ -130,8 +138,9 @@ export const columns: ColumnDef<Product>[] = [
   },
   {
     accessorKey: "_count",
+    meta: { title: t("DataTable.columns.accounts") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Accounts" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.accounts")} />
     ),
     cell: ({ row }) => (
       <div className="text-center">

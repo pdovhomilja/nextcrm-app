@@ -1,7 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { getLocale } from "next-intl/server";
-import type { Locale } from "@nextcrm/plugin-sdk";
+import { getAppLocale } from "@/i18n/app-locale";
 import { requireAuthenticated, AuthenticationError } from "@/lib/authz";
 import { getPluginState } from "@/lib/plugins/state";
 import { findPlugin } from "@/lib/plugins/registry";
@@ -27,7 +26,7 @@ export async function runPluginPageActionAction(pluginId: string, actionId: stri
   if (!plugin || !action || state?.status !== "ENABLED") return { ok: false, error: "Not found" };
   // Partners never run a page action, even when a plugin lists the role.
   if (user.role === "partner" || !action.roles.includes(user.role)) return { ok: false, error: "Forbidden" };
-  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId: user.id, role: user.role }, locale: (await getLocale()) as Locale });
+  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId: user.id, role: user.role }, locale: await getAppLocale() });
   try {
     const message = await action.handler(ctx, { ...input });
     revalidatePath("/[locale]/(routes)/p/[pluginId]", "layout");

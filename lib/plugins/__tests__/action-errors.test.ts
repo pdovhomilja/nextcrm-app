@@ -1,4 +1,4 @@
-jest.mock("next-intl/server", () => ({ getLocale: jest.fn(async () => "cz") }));
+jest.mock("next-intl/server", () => ({ getLocale: jest.fn(async () => "cs") }));
 jest.mock("@/lib/plugins/i18n", () => ({ translatePluginMessage: (p: string | null, k: string, _x: unknown, l: string) => `${l}|${p}|${k}` }));
 import { pluginRuleErrorMessage } from "@/lib/plugins/action-errors";
 import { PluginRuleError } from "@/lib/plugins/errors";

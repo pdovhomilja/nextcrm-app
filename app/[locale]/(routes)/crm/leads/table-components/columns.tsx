@@ -6,15 +6,18 @@ import { ColumnDef } from "@tanstack/react-table";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 
-import { statuses } from "../table-data/data";
 import { Lead } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
 type ConfigItem = { id: string; name: string };
 
+type Translate = ReturnType<typeof useTranslations>;
+
 export const createColumns = (
+  t: Translate,
   leadSources: ConfigItem[],
   leadStatuses: ConfigItem[],
   leadTypes: ConfigItem[],
@@ -22,7 +25,7 @@ export const createColumns = (
   {
     accessorKey: "createdAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Expected close" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.dateCreated")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -37,7 +40,7 @@ export const createColumns = (
   {
     accessorKey: "updatedAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Last update" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.lastUpdate")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -51,8 +54,9 @@ export const createColumns = (
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
@@ -60,7 +64,7 @@ export const createColumns = (
         {
           //@ts-ignore
           //TODO: fix this
-          row.getValue("assigned_to_user")?.name ?? "Unassigned"
+          row.getValue("assigned_to_user")?.name ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -69,8 +73,9 @@ export const createColumns = (
   },
   {
     accessorKey: "company",
+    meta: { title: t("DataTable.columns.company") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Company" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.company")} />
     ),
 
     cell: ({ row }) => (
@@ -78,7 +83,7 @@ export const createColumns = (
         {
           //@ts-ignore
           //TODO: fix this
-          row.getValue("company") ?? "Unassigned"
+          row.getValue("company") ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -87,8 +92,9 @@ export const createColumns = (
   },
   {
     accessorKey: "firstName",
+    meta: { title: t("DataTable.columns.personName") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.personName")} />
     ),
 
     cell: ({ row }) => (
@@ -103,8 +109,9 @@ export const createColumns = (
   },
   {
     accessorKey: "email",
+    meta: { title: t("DataTable.columns.email") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="E-mail" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.email")} />
     ),
 
     cell: ({ row }) => <div className="w-[150px]">{row.getValue("email")}</div>,
@@ -114,7 +121,7 @@ export const createColumns = (
   {
     accessorKey: "phone",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Phone" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.phone")} />
     ),
 
     cell: ({ row }) => <div className="w-[150px]">{row.getValue("phone")}</div>,
@@ -122,28 +129,13 @@ export const createColumns = (
     enableHiding: false,
   },
   {
-    accessorKey: "status",
+    id: "status",
+    accessorFn: (lead) => leadStatuses.find((s) => s.id === lead.lead_status_id)?.name,
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
-    cell: ({ row }) => {
-      const status = statuses.find(
-        (status) => status.value === row.getValue("status")
-      );
-
-      if (!status) {
-        return null;
-      }
-
-      return (
-        <div className="flex w-[100px] items-center">
-          {status.icon && (
-            <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
-          )}
-          <span>{status.label}</span>
-        </div>
-      );
-    },
+    cell: ({ row }) => <div className="w-[100px]">{row.getValue("status")}</div>,
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id));
     },

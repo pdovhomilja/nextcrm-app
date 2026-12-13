@@ -33,8 +33,8 @@ const defaultDeps = async (): Promise<RuleDeps> => ({
 // Rules format user-facing text (dates, numbers); outside a request there is no locale, so en.
 async function resolveLocale(): Promise<Locale> {
   try {
-    const { getLocale } = await import("next-intl/server");
-    return (await getLocale()) as Locale;
+    const { getAppLocale } = await import("@/i18n/app-locale");
+    return await getAppLocale();
   } catch {
     return "en";
   }

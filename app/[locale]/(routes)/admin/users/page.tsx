@@ -6,7 +6,6 @@ import { Separator } from "@/components/ui/separator";
 
 import { getSession } from "@/lib/auth-server";
 import { AdminUserDataTable } from "./table-components/data-table";
-import { columns } from "./table-components/columns";
 import { Users } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import SendMailToAll from "./components/send-mail-to-all";
@@ -48,7 +47,7 @@ const AdminUsersPage = async () => {
       </div>
       <Separator />
 
-      <AdminUserDataTable columns={columns} data={users} />
+      <AdminUserDataTable data={users} />
     </Container>
   );
 };

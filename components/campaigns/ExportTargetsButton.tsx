@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { exportTargets } from "@/lib/spreadsheet/export-targets";
+import { useTranslations } from "next-intl";
 
 interface ExportTargetsButtonProps {
   // Getter so callers can resolve rows (filter/selection) at click time.
@@ -23,6 +24,7 @@ const ExportTargetsButton = ({
   filenameBase,
   disabled,
 }: ExportTargetsButtonProps) => {
+  const t = useTranslations("CampaignsPage.targets");
   const [isExporting, setIsExporting] = useState(false);
 
   const handleExport = async (format: "csv" | "xlsx") => {
@@ -43,15 +45,15 @@ const ExportTargetsButton = ({
           ) : (
             <Download className="me-2 h-4 w-4" />
           )}
-          Export
+          {t("export")}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => handleExport("csv")}>
-          Export CSV
+          {t("exportCsv")}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => handleExport("xlsx")}>
-          Export Excel
+          {t("exportExcel")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

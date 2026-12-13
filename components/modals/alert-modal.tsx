@@ -11,6 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 import { Icons } from "../ui/icons";
+import { useTranslations } from "next-intl";
 
 interface AlertModalProps {
   isOpen: boolean;
@@ -26,9 +27,11 @@ const AlertModal = ({
   onClose,
   onConfirm,
   loading,
-  title = "Are you sure?",
-  description = "This action cannot be undone.",
+  title,
+  description,
 }: AlertModalProps) => {
+  const t = useTranslations();
+
   const onChange = (open: boolean) => {
     if (!open) {
       onClose();
@@ -39,8 +42,8 @@ const AlertModal = ({
     <Dialog open={isOpen} onOpenChange={onChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{title ?? t("DataTable.confirm.title")}</DialogTitle>
+          <DialogDescription>{description ?? t("DataTable.confirm.description")}</DialogDescription>
         </DialogHeader>
 
         <DialogFooter>
@@ -50,10 +53,10 @@ const AlertModal = ({
             variant="outline"
             onClick={onClose}
           >
-            Cancel
+            {t("Common.cancel")}
           </Button>
           <Button disabled={loading} variant="destructive" onClick={onConfirm}>
-            {loading ? <Icons.spinner className="animate-spin" /> : "Continue"}
+            {loading ? <Icons.spinner className="animate-spin" /> : t("DataTable.confirm.continue")}
           </Button>
         </DialogFooter>
       </DialogContent>

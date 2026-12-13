@@ -14,7 +14,7 @@ NextCRM uses [next-intl](https://next-intl.dev/). The UI ships in six locales:
 | `nb` | Norwegian Bokmål | `locales/nb.json` |
 | `ar` | Arabic | `locales/ar.json` |
 
-Note that Czech uses `cz`, not the ISO code `cs`.
+Note that Czech uses `cz`, not the ISO code `cs`. The URL prefix, the stored user language, the message files and the plugin SDK all say `cz`. `Intl` knows only `cs`, so next-intl runs on `cs` (see [Czech: `cz` and `cs`](#czech-cz-and-cs)).
 
 ## How it is wired
 
@@ -22,6 +22,14 @@ Note that Czech uses `cz`, not the ISO code `cs`.
 - `proxy.ts` runs the next-intl middleware, so every page URL has a locale prefix, for example `/en/crm/accounts`. All pages live under `app/[locale]/`.
 - `i18n/request.ts` loads `locales/<locale>.json` for each request and merges plugin messages under the `plugins` key.
 - `i18n/navigation.ts` exports locale-aware `Link`, `redirect`, `usePathname`, `useRouter` and `getPathname`. Use these instead of the `next/link` and `next/navigation` versions when you link between pages.
+
+## Czech: `cz` and `cs`
+
+`i18n/request.ts` gives next-intl the code `Intl` knows, so messages, `useFormatter()` and `getFormatter()` use Czech plurals, numbers and dates. This means that in Czech:
+
+- `useLocale()` and `getLocale()` return `cs`. Pass that to `Intl`, `toLocaleString()` and `dateFnsLocale()`.
+- `params.locale` is `cz`. Turn it into the `Intl` code with `intlLocale()` from `i18n/intl-locale.ts` before you format with it.
+- To build a URL by hand, compare with a stored language or call a plugin, use `appLocale(useLocale())` from `i18n/intl-locale.ts` in a Client Component and `getAppLocale()` from `i18n/app-locale.ts` on the server. Both return `cz`. The helpers in `i18n/navigation.ts` do this for you.
 
 ## Use translations
 
@@ -69,14 +77,17 @@ Emails and generated PDFs do not use this layout and are not translated to Arabi
 2. Add the key to `locales/en.json`.
 3. Add the same key, translated, to `cz.json`, `de.json`, `uk.json`, `nb.json` and `ar.json`.
 4. Use it with `t("key")`. For values, use ICU placeholders: `"greeting": "Hello {name}"` and `t("greeting", { name })`.
+   For a counted noun, use an ICU plural. Use the categories of the language, in Czech `one`, `few` and `other`.
 
 Run `pnpm i18n:check` before you open the PR. It compares every locale file (and every plugin `messages/` folder) with `en.json` and fails on missing keys; CI runs it too. A key that is still missing at runtime falls back to the English text, so users never see the raw key path. If you cannot translate a key, copy the English text and say so in the PR.
 
 Errors from the server or from Better Auth are in English, so do not show their text. Have the server action return a short code and translate it in the component (`actions/feedback/send-feedback.ts` with `AppShell.feedback.errors`), or map the library's code to a key (`authErrorKey` on the sign-in page).
 
+The CRM, campaign and user actions return English sentences that the MCP server and tests also read, so they cannot switch to codes. Where a list shows such an error, pass it through `listErrorText` from `lib/list-action-error.ts`: it translates the messages it knows and shows any other message as it is, because plugin rules already answer in the user's language. Use it only for actions with fixed English messages, and add a new message to its map and to `DataTable.errors`. Give a new action error codes instead.
+
 ## Lint rule for hardcoded text
 
-ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, text props (`placeholder`, `aria-label`, and names that end in `Text`, `Label`, `Title`, `Message` and the like), toasts, the messages of common zod checks, and `message`, `label`, `title`, `description` and `placeholder` in objects. The list holds the sign-in pages and the app shell. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
+ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, text props (`placeholder`, `aria-label`, and names that end in `Text`, `Label`, `Title`, `Message` and the like), toasts, the messages of common zod checks, and `message`, `label`, `title`, `description` and `placeholder` in objects. The list holds the sign-in pages, the app shell, the shared table parts and the CRM, campaign and user lists. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
 
 A clean lint run does not prove that a folder is fully translated. The rule looks only at these places in `.tsx` files, so it misses:
 

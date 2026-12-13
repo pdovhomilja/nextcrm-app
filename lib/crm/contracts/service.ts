@@ -103,14 +103,31 @@ export async function deleteContract(user: AuthzUser, id: string) {
   return contract;
 }
 
+// restoreContract's permission, also read by the archived-record page: whoever passes may see the archived
+// contract and restore it. Refused for a missing id and a live contract too.
+async function assertCanRestoreContract(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteContract(user, id, DELETED_ROW));
+  const row = await prismadb.crm_Contracts.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new ContractError("forbidden");
+}
+
+/** True when restoreContract would let this user restore this contract: it is archived and in the delete's scope. */
+export async function canRestoreContract(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreContract(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof ContractError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteContract, and only a deleted contract: a missing id or a live contract is refused
  * and writes no audit row. DELETED_ROW lets assertCanWriteContract match the deleted row.
  */
 export async function restoreContract(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteContract(user, id, DELETED_ROW));
-  const row = await prismadb.crm_Contracts.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new ContractError("forbidden");
+  await assertCanRestoreContract(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const contract = await prismadb.crm_Contracts
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })
