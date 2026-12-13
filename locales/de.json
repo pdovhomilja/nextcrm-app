@@ -186,12 +186,7 @@
       "updateTitle": "Lead bearbeiten – {name}",
       "updateDescription": "Lead-Daten bearbeiten",
       "deleted": "Der Lead wurde gelöscht",
-      "deleteFailed": "Beim Löschen des Leads ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
-      "status": {
-        "NEW": "Neu",
-        "IN_PROGRESS": "In Bearbeitung",
-        "COMPLETED": "Abgeschlossen"
-      }
+      "deleteFailed": "Beim Löschen des Leads ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
     },
     "contracts": {
       "pageTitle": "Verträge",

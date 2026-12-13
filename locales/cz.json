@@ -189,12 +189,7 @@
       "updateTitle": "Upravit lead – {name}",
       "updateDescription": "Upravte údaje o leadu",
       "deleted": "Lead byl smazán",
-      "deleteFailed": "Při mazání leadu se něco pokazilo. Zkuste to prosím znovu.",
-      "status": {
-        "NEW": "Nový",
-        "IN_PROGRESS": "Probíhá",
-        "COMPLETED": "Dokončený"
-      }
+      "deleteFailed": "Při mazání leadu se něco pokazilo. Zkuste to prosím znovu."
     },
     "contracts": {
       "pageTitle": "Smlouvy",

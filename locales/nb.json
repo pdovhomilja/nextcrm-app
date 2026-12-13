@@ -186,12 +186,7 @@
       "updateTitle": "Rediger lead – {name}",
       "updateDescription": "Rediger leadopplysninger",
       "deleted": "Leadet er slettet",
-      "deleteFailed": "Noe gikk galt under sletting av leadet. Prøv igjen.",
-      "status": {
-        "NEW": "Nytt",
-        "IN_PROGRESS": "Pågår",
-        "COMPLETED": "Fullført"
-      }
+      "deleteFailed": "Noe gikk galt under sletting av leadet. Prøv igjen."
     },
     "contracts": {
       "pageTitle": "Kontrakter",

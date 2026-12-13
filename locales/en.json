@@ -186,12 +186,7 @@
       "updateTitle": "Update lead - {name}",
       "updateDescription": "Update lead details",
       "deleted": "Lead has been deleted",
-      "deleteFailed": "Something went wrong while deleting lead. Please try again.",
-      "status": {
-        "NEW": "New",
-        "IN_PROGRESS": "In progress",
-        "COMPLETED": "Completed"
-      }
+      "deleteFailed": "Something went wrong while deleting lead. Please try again."
     },
     "contracts": {
       "pageTitle": "Contracts",
