@@ -44,6 +44,7 @@ const OpportunitiesView = ({
 }: OpportunitiesViewProps) => {
   const [open, setOpen] = useState(false);
   const t = useTranslations("CrmPage");
+  const tAll = useTranslations();
   const { displayCurrency } = useCurrency();
 
   const { accounts, contacts, saleTypes, saleStages, campaigns, currencies, exchangeRates } = crmData;
@@ -54,7 +55,7 @@ const OpportunitiesView = ({
     rate: new Decimal(String(r.rate)),
   }));
 
-  const opportunityColumns = createColumns({
+  const opportunityColumns = createColumns(tAll, {
     saleTypes,
     saleStages,
     campaigns,

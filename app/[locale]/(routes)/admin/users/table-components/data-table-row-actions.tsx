@@ -29,6 +29,8 @@ import { setUserRole } from "@/actions/admin/users/set-role";
 import { revokeUserApiTokens } from "@/actions/admin/users/revoke-api-tokens";
 import type { AppRole } from "@/lib/authz";
 import { PartnerAccountDialog } from "../components/partner-account-dialog";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -38,6 +40,9 @@ export function DataTableRowActions<TData>({
   row,
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
+  const t = useTranslations("AdminPage.users");
+  const tRole = useTranslations("ProfilePage.hero.roles");
+  const tTable = useTranslations("DataTable");
   const data = adminUserSchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -46,7 +51,7 @@ export function DataTableRowActions<TData>({
 
   const onCopy = (id: string) => {
     navigator.clipboard.writeText(id);
-    toast.success("The URL has been copied to your clipboard.");
+    toast.success(t("idCopied"));
   };
 
   const onDelete = async () => {
@@ -54,13 +59,13 @@ export function DataTableRowActions<TData>({
       setLoading(true);
       const result = await deleteUser(data.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
       router.refresh();
-      toast.success("User has been deleted");
+      toast.success(t("deleted"));
     } catch (error) {
-      toast.error("Something went wrong: " + error + ". Please try again.");
+      toast.error(t("deleteFailed"));
     } finally {
       setLoading(false);
       setOpen(false);
@@ -72,13 +77,13 @@ export function DataTableRowActions<TData>({
       setLoading(true);
       const result = await activateUser(data.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
       router.refresh();
-      toast.success("User has been activated.");
+      toast.success(t("activated"));
     } catch (error) {
-      toast.error("Something went wrong while activating user. Please try again.");
+      toast.error(t("activateFailed"));
     } finally {
       setLoading(false);
     }
@@ -89,13 +94,13 @@ export function DataTableRowActions<TData>({
       setLoading(true);
       const result = await deactivateUser(data.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
       router.refresh();
-      toast.success("User has been deactivated.");
+      toast.success(t("deactivated"));
     } catch (error) {
-      toast.error("Something went wrong while deactivating user. Please try again.");
+      toast.error(t("deactivateFailed"));
     } finally {
       setLoading(false);
     }
@@ -106,12 +111,12 @@ export function DataTableRowActions<TData>({
       setLoading(true);
       const result = await revokeUserApiTokens(data.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
-      toast.success(`Revoked ${result.data?.revoked ?? 0} API token(s).`);
+      toast.success(t("tokensRevoked", { count: result.data?.revoked ?? 0 }));
     } catch (error) {
-      toast.error("Something went wrong while revoking API tokens. Please try again.");
+      toast.error(t("revokeFailed"));
     } finally {
       setLoading(false);
     }
@@ -122,13 +127,13 @@ export function DataTableRowActions<TData>({
       setLoading(true);
       const result = await setUserRole(data.id, role);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
       router.refresh();
-      toast.success(`User role changed to ${role}.`);
+      toast.success(t("roleChanged", { role: t(`roleValues.${role}`) }));
     } catch (error) {
-      toast.error("Something went wrong while changing role. Please try again.");
+      toast.error(t("roleFailed"));
     } finally {
       setLoading(false);
     }
@@ -153,60 +158,60 @@ export function DataTableRowActions<TData>({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant={"ghost"} className="h-8 w-8 p-0">
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
             <MoreHorizontal className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+          <DropdownMenuLabel>{t("actions")}</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => onCopy(data?.id)}>
             <Copy className="me-2 w-4 h-4" />
-            Copy ID
+            {t("copyId")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => onActivate()}>
             <UserCheck className="me-2 w-4 h-4" />
-            Activate
+            {t("activate")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onDeactivate()}>
             <UserX className="me-2 w-4 h-4" />
-            Deactivate
+            {t("deactivate")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onRevokeTokens()}>
             <KeyRound className="me-2 w-4 h-4" />
-            Revoke API tokens
+            {t("revokeTokens")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
               <Shield className="me-2 w-4 h-4" />
-              Set Role
+              {t("setRole")}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuItem onClick={() => onSetRole("admin")}>
-                Admin
+                {tRole("admin")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("manager")}>
-                Manager
+                {tRole("manager")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("user")}>
-                User
+                {tRole("user")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("partner")}>
-                Partner
+                {tRole("partner")}
               </DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>
           {data.role === "partner" && (
             <DropdownMenuItem onClick={() => setPartnerAccountOpen(true)}>
               <Building2 className="me-2 w-4 h-4" />
-              Partner account
+              {t("partnerAccount")}
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
             <Trash className="me-2 w-4 h-4" />
-            Delete
+            {tTable("actions.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

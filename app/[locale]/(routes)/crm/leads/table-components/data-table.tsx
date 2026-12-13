@@ -29,6 +29,7 @@ import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
 import { PanelTopClose, PanelTopOpen } from "lucide-react";
 import { createColumns } from "./columns";
+import { useTranslations } from "next-intl";
 
 type ConfigItem = { id: string; name: string };
 
@@ -46,7 +47,9 @@ export function LeadDataTable<TData, TValue>({
   leadStatuses = [],
   leadTypes = [],
 }: DataTableProps<TData, TValue>) {
-  const columns = createColumns(leadSources, leadStatuses, leadTypes) as ColumnDef<TData, TValue>[];
+  const t = useTranslations("DataTable");
+  const tAll = useTranslations();
+  const columns = createColumns(tAll, leadSources, leadStatuses, leadTypes) as ColumnDef<TData, TValue>[];
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -100,7 +103,7 @@ export function LeadDataTable<TData, TValue>({
 
       {hide ? (
         <div className="flex gap-2">
-          This content is hidden now. Click on <PanelTopOpen /> to show content
+          {t.rich("hidden", { icon: () => <PanelTopOpen /> })}
         </div>
       ) : (
         <>
@@ -148,7 +151,7 @@ export function LeadDataTable<TData, TValue>({
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No results.
+                      {t("noResults")}
                     </TableCell>
                   </TableRow>
                 )}

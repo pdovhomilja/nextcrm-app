@@ -16,9 +16,13 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { decideApproval } from "@/actions/crm/opportunities/approval";
 import type { PendingApproval } from "@/actions/crm/opportunities/get-pending-approvals";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
   const router = useRouter();
+  const t = useTranslations("CrmPage.approvals");
+  const tTable = useTranslations("DataTable");
   const [rejecting, setRejecting] = useState<PendingApproval | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,9 +35,9 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
     setBusy(true);
     try {
       const res = await decideApproval(id, decision, n);
-      if (res.error) toast.error(res.error);
+      if (res.error) toast.error(listErrorText(tTable, res.error));
       else {
-        toast.success(decision === "APPROVED" ? "Quote approved" : "Quote rejected");
+        toast.success(decision === "APPROVED" ? t("approved") : t("rejected"));
         setRejecting(null);
         setNote("");
         router.refresh();
@@ -47,7 +51,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
     return (
       <Card>
         <CardContent className="py-8 text-center text-sm text-muted-foreground">
-          No deals waiting for approval.
+          {t("empty")}
         </CardContent>
       </Card>
     );
@@ -59,11 +63,11 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b text-start text-muted-foreground">
-              <th className="px-4 py-3">Deal</th>
-              <th className="px-4 py-3">Account</th>
-              <th className="px-4 py-3">Rep</th>
-              <th className="px-4 py-3">Budget</th>
-              <th className="px-4 py-3">Requested</th>
+              <th className="px-4 py-3">{t("deal")}</th>
+              <th className="px-4 py-3">{tTable("columns.account")}</th>
+              <th className="px-4 py-3">{t("rep")}</th>
+              <th className="px-4 py-3">{tTable("columns.budget")}</th>
+              <th className="px-4 py-3">{t("requested")}</th>
               <th className="px-4 py-3" />
             </tr>
           </thead>
@@ -83,7 +87,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
                 <td className="px-4 py-3">{r.budget.toLocaleString()}</td>
                 <td className="px-4 py-3">
                   {r.approval_requested_at
-                    ? new Date(r.approval_requested_at).toLocaleDateString()
+                    ? <bdi>{new Date(r.approval_requested_at).toLocaleDateString()}</bdi>
                     : "—"}
                 </td>
                 <td className="px-4 py-3 text-end">
@@ -93,7 +97,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
                       disabled={busy}
                       onClick={() => decide(r.id, "APPROVED")}
                     >
-                      Approve
+                      {t("approve")}
                     </Button>
                     <Button
                       size="sm"
@@ -101,7 +105,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
                       disabled={busy}
                       onClick={() => setRejecting(r)}
                     >
-                      Reject
+                      {t("reject")}
                     </Button>
                   </div>
                 </td>
@@ -119,10 +123,10 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reject quote — {rejecting?.name ?? ""}</DialogTitle>
+            <DialogTitle>{t("rejectTitle", { name: rejecting?.name ?? "" })}</DialogTitle>
           </DialogHeader>
           <Textarea
-            placeholder="What needs to change? (sent to the rep)"
+            placeholder={t("rejectPlaceholder")}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={1000}
@@ -133,7 +137,7 @@ const ApprovalsTable = ({ rows }: { rows: PendingApproval[] }) => {
               disabled={busy}
               onClick={() => rejecting && decide(rejecting.id, "REJECTED", note)}
             >
-              Reject quote
+              {t("rejectQuote")}
             </Button>
           </DialogFooter>
         </DialogContent>

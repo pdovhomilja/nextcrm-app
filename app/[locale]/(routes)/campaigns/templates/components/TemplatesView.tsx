@@ -62,6 +62,7 @@ import {
 import AlertModal from "@/components/modals/alert-modal";
 import { toast } from "sonner";
 import { deleteTemplate } from "@/actions/campaigns/templates/delete-template";
+import { useTranslations } from "next-intl";
 
 type Template = {
   id: string;
@@ -77,6 +78,7 @@ type Template = {
 };
 
 function TemplateRowActions({ row }: { row: { original: Template } }) {
+  const t = useTranslations();
   const router = useRouter();
   const template = row.original;
   const [open, setOpen] = useState(false);
@@ -87,7 +89,7 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
     await deleteTemplate(template.id);
     setLoading(false);
     setOpen(false);
-    toast.success("Template has been deleted");
+    toast.success(t("CampaignsPage.templates.deleted"));
     router.refresh();
   };
 
@@ -106,7 +108,7 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{t("DataTable.openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
@@ -115,11 +117,11 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
               router.push(`/campaigns/templates/${template.id}`)
             }
           >
-            Edit
+            {t("DataTable.actions.edit")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {t("DataTable.actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -128,10 +130,10 @@ function TemplateRowActions({ row }: { row: { original: Template } }) {
   );
 }
 
-const columns: ColumnDef<Template>[] = [
+const getColumns = (t: ReturnType<typeof useTranslations>): ColumnDef<Template>[] => [
   {
     accessorKey: "name",
-    header: "Name",
+    header: t("DataTable.columns.name"),
     cell: ({ row }) => (
       <Link
         href={`/campaigns/templates/${row.original.id}`}
@@ -145,7 +147,7 @@ const columns: ColumnDef<Template>[] = [
   },
   {
     accessorKey: "subject_default",
-    header: "Subject Default",
+    header: t("CampaignsPage.templates.subject"),
     cell: ({ row }) => (
       <div className="">{row.getValue("subject_default") ?? "—"}</div>
     ),
@@ -154,7 +156,7 @@ const columns: ColumnDef<Template>[] = [
   },
   {
     id: "created_by_name",
-    header: "Created By",
+    header: t("DataTable.columns.createdBy"),
     cell: ({ row }) => (
       <div className="">{row.original.created_by_user?.name ?? "—"}</div>
     ),
@@ -163,7 +165,7 @@ const columns: ColumnDef<Template>[] = [
   },
   {
     accessorKey: "created_on",
-    header: "Created On",
+    header: t("DataTable.columns.createdOn"),
     cell: ({ row }) => (
       <div className="w-[90px]">
         {row.getValue("created_on")
@@ -181,6 +183,8 @@ const columns: ColumnDef<Template>[] = [
 ];
 
 const TemplatesView = ({ data }: { data: Template[] }) => {
+  const t = useTranslations();
+  const columns = React.useMemo(() => getColumns(t), [t]);
   const router = useRouter();
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
@@ -223,7 +227,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
               onClick={() => router.push("/campaigns/templates")}
               className="cursor-pointer"
             >
-              Templates
+              {t("CampaignsPage.templates.title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -232,7 +236,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
               size="sm"
               onClick={() => router.push("/campaigns/templates/new")}
             >
-              + New Template
+              {t("CampaignsPage.templates.new")}
             </Button>
           </div>
         </div>
@@ -241,14 +245,14 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
 
       <CardContent>
         {!data || data.length === 0 ? (
-          "No templates found"
+          t("CampaignsPage.templates.empty")
         ) : (
           <div className="space-y-4">
             {/* Toolbar */}
             <div className="flex items-center justify-between">
               <div className="flex flex-1 items-center space-x-2">
                 <Input
-                  placeholder="Filter by name ..."
+                  placeholder={t("DataTable.filterByName")}
                   value={
                     (table.getColumn("name")?.getFilterValue() as string) ?? ""
                   }
@@ -263,7 +267,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                     onClick={() => table.resetColumnFilters()}
                     className="h-8 px-2 lg:px-3"
                   >
-                    Reset
+                    {t("DataTable.reset")}
                     <Cross2Icon className="ms-2 h-4 w-4" />
                   </Button>
                 )}
@@ -312,7 +316,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                         colSpan={columns.length}
                         className="h-24 text-center"
                       >
-                        No results.
+                        {t("DataTable.noResults")}
                       </TableCell>
                     </TableRow>
                   )}
@@ -323,12 +327,14 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
             {/* Pagination */}
             <div className="flex items-center justify-between px-2">
               <div className="flex-1 text-sm text-muted-foreground">
-                {table.getFilteredSelectedRowModel().rows.length} of{" "}
-                {table.getFilteredRowModel().rows.length} row(s) selected.
+                {t("DataTable.rowsSelected", {
+                  selected: table.getFilteredSelectedRowModel().rows.length,
+                  total: table.getFilteredRowModel().rows.length,
+                })}
               </div>
               <div className="flex items-center space-x-6 lg:space-x-8">
                 <div className="flex items-center space-x-2">
-                  <p className="text-sm font-medium">Rows per page</p>
+                  <p className="text-sm font-medium">{t("DataTable.rowsPerPage")}</p>
                   <Select
                     value={`${table.getState().pagination.pageSize}`}
                     onValueChange={(value) => {
@@ -350,8 +356,10 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                   </Select>
                 </div>
                 <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-                  Page {table.getState().pagination.pageIndex + 1} of{" "}
-                  {table.getPageCount()}
+                  {t("DataTable.page", {
+                    page: table.getState().pagination.pageIndex + 1,
+                    total: table.getPageCount(),
+                  })}
                 </div>
                 <div className="flex items-center space-x-2">
                   <Button
@@ -360,7 +368,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                     onClick={() => table.setPageIndex(0)}
                     disabled={!table.getCanPreviousPage()}
                   >
-                    <span className="sr-only">Go to first page</span>
+                    <span className="sr-only">{t("DataTable.goToFirst")}</span>
                     <DoubleArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
                   </Button>
                   <Button
@@ -369,7 +377,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                     onClick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
                   >
-                    <span className="sr-only">Go to previous page</span>
+                    <span className="sr-only">{t("DataTable.goToPrev")}</span>
                     <ChevronLeftIcon className="h-4 w-4 rtl:rotate-180" />
                   </Button>
                   <Button
@@ -378,7 +386,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                     onClick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
                   >
-                    <span className="sr-only">Go to next page</span>
+                    <span className="sr-only">{t("DataTable.goToNext")}</span>
                     <ChevronRightIcon className="h-4 w-4 rtl:rotate-180" />
                   </Button>
                   <Button
@@ -389,7 +397,7 @@ const TemplatesView = ({ data }: { data: Template[] }) => {
                     }
                     disabled={!table.getCanNextPage()}
                   >
-                    <span className="sr-only">Go to last page</span>
+                    <span className="sr-only">{t("DataTable.goToLast")}</span>
                     <DoubleArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
                   </Button>
                 </div>

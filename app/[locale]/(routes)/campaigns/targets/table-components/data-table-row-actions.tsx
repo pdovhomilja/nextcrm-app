@@ -21,6 +21,8 @@ import { toast } from "sonner";
 import { deleteTarget } from "@/actions/crm/targets/delete-target";
 import RightViewModalNoTrigger from "@/components/modals/right-view-notrigger";
 import { UpdateTargetForm } from "../components/UpdateTargetForm";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -30,6 +32,8 @@ export function DataTableRowActions<TData>({
   row,
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage.targets");
+  const tTable = useTranslations("DataTable");
   const target = targetSchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -43,10 +47,10 @@ export function DataTableRowActions<TData>({
     setLoading(false);
     setOpen(false);
     if (result.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
       return;
     }
-    toast.success("Target has been deleted");
+    toast.success(t("deleted"));
     router.refresh();
   };
 
@@ -59,12 +63,10 @@ export function DataTableRowActions<TData>({
         loading={loading}
       />
       <RightViewModalNoTrigger
-        title={
-          "Update Target - " +
-          (target?.first_name ? target.first_name + " " : "") +
-          target?.last_name
-        }
-        description="Update target details"
+        title={t("updateTitle", {
+          name: [target.first_name, target.last_name].filter(Boolean).join(" "),
+        })}
+        description={t("updateDescription")}
         open={updateOpen}
         setOpen={setUpdateOpen}
       >
@@ -77,21 +79,21 @@ export function DataTableRowActions<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
           <DropdownMenuItem
             onClick={() => router.push(`/campaigns/targets/${target?.id}`)}
           >
-            View
+            {tTable("actions.view")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setUpdateOpen(true)}>
-            Update
+            {tTable("actions.update")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {tTable("actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>
