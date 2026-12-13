@@ -16,7 +16,7 @@
       "products": "Produkte",
       "priceLists": "Preislisten",
       "orders": "Bestellungen",
-      "targets": "Zielgruppen",
+      "targets": "Zielpersonen",
       "targetLists": "Ziellisten",
       "dashboard": "Dashboard",
       "myDashboard": "Mein Dashboard",
@@ -44,7 +44,7 @@
       "title": "Kampagnen",
       "all": "Alle Kampagnen",
       "templates": "Vorlagen",
-      "targets": "Zielgruppen",
+      "targets": "Zielpersonen",
       "targetLists": "Ziellisten"
     }
   },
@@ -125,7 +125,20 @@
       "sheetTitle": "Neues Unternehmen erstellen",
       "sheetDescription": "Fügen Sie ein neues Unternehmen oder eine Organisation zu Ihrem CRM-System hinzu.",
       "empty": "Keine zugewiesenen Unternehmen gefunden",
-      "filterPlaceholder": "Unternehmen filtern ..."
+      "filterPlaceholder": "Unternehmen filtern ...",
+      "updateTitle": "Unternehmen bearbeiten – {name}",
+      "updateDescription": "Unternehmensdaten bearbeiten",
+      "watch": "Unternehmen beobachten",
+      "stopWatching": "Unternehmen nicht mehr beobachten",
+      "watching": "Sie beobachten jetzt das Unternehmen {name}",
+      "notWatching": "Sie beobachten das Unternehmen {name} nicht mehr",
+      "deleted": "Das Unternehmen wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Unternehmens ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "status": {
+        "Active": "Aktiv",
+        "Inactive": "Inaktiv",
+        "IN_PROGRESS": "In Bearbeitung"
+      }
     },
     "contacts": {
       "pageTitle": "Kontakte",
@@ -134,7 +147,13 @@
       "addNew": "Neuen Kontakt hinzufügen",
       "sheetTitle": "Neuen Kontakt erstellen",
       "sheetDescription": "Fügen Sie einen neuen Kontakt zu Ihrem CRM-System hinzu.",
-      "empty": "Keine zugewiesenen Kontakte gefunden"
+      "empty": "Keine zugewiesenen Kontakte gefunden",
+      "filterPlaceholder": "Nach Nachnamen filtern ...",
+      "updateTitle": "Kontakt bearbeiten – {name}",
+      "updateDescription": "Kontaktdaten bearbeiten",
+      "deleted": "Der Kontakt wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Kontakts ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "enrichSelected": "{count, plural, one {{count} Kontakt} other {{count} Kontakte}} anreichern"
     },
     "opportunities": {
       "pageTitle": "Möglichkeiten",
@@ -143,7 +162,18 @@
       "addNew": "Neue Möglichkeit hinzufügen",
       "sheetTitle": "Neue Möglichkeit erstellen",
       "sheetDescription": "Erstellen Sie eine neue Verkaufschance mit Unternehmens-, Kontakt- und Geschäftsinformationen",
-      "empty": "Keine zugewiesenen Möglichkeiten gefunden"
+      "empty": "Keine zugewiesenen Möglichkeiten gefunden",
+      "filterPlaceholder": "Möglichkeiten filtern...",
+      "updateTitle": "Möglichkeit bearbeiten – {name}",
+      "updateDescription": "Daten der Möglichkeit bearbeiten",
+      "deleted": "Die Möglichkeit wurde gelöscht",
+      "deleteFailed": "Beim Löschen der Möglichkeit ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "INACTIVE": "Inaktiv",
+        "PENDING": "Ausstehend",
+        "CLOSED": "Abgeschlossen"
+      }
     },
     "leads": {
       "pageTitle": "Leads",
@@ -152,7 +182,12 @@
       "addNew": "Neuen Lead hinzufügen",
       "sheetTitle": "Neuen Lead erstellen",
       "sheetDescription": "Füllen Sie die Details aus, um einen neuen Lead zu erstellen",
-      "empty": "Keine zugewiesenen Leads gefunden"
+      "empty": "Keine zugewiesenen Leads gefunden",
+      "filterPlaceholder": "Leads filtern ...",
+      "updateTitle": "Lead bearbeiten – {name}",
+      "updateDescription": "Lead-Daten bearbeiten",
+      "deleted": "Der Lead wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Leads ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
     },
     "contracts": {
       "pageTitle": "Verträge",
@@ -161,7 +196,32 @@
       "addNew": "Neuen Vertrag hinzufügen",
       "sheetTitle": "Neuen Vertrag erstellen",
       "sheetDescription": "Füllen Sie die Details aus, um einen neuen Vertrag zu erstellen",
-      "empty": "Keine zugewiesenen Verträge gefunden"
+      "empty": "Keine zugewiesenen Verträge gefunden",
+      "filterPlaceholder": "Verträge filtern ...",
+      "notSigned": "Noch nicht unterzeichnet",
+      "account": "Unternehmen",
+      "deleted": "Der Vertrag wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Vertrags ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "status": {
+        "NOTSTARTED": "Nicht begonnen",
+        "INPROGRESS": "In Bearbeitung",
+        "SIGNED": "Unterzeichnet"
+      }
+    },
+    "approvals": {
+      "title": "Angebotsgenehmigungen",
+      "description": "Geschäfte, die auf eine Entscheidung zum Angebot oder SOW warten",
+      "empty": "Keine Geschäfte warten auf Genehmigung.",
+      "deal": "Geschäft",
+      "rep": "Vertriebsmitarbeiter",
+      "requested": "Angefragt",
+      "approve": "Genehmigen",
+      "reject": "Ablehnen",
+      "approved": "Angebot genehmigt",
+      "rejected": "Angebot abgelehnt",
+      "rejectTitle": "Angebot ablehnen – {name}",
+      "rejectPlaceholder": "Was muss geändert werden? (wird an den Vertriebsmitarbeiter gesendet)",
+      "rejectQuote": "Angebot ablehnen"
     }
   },
   "CrmAccountForm": {
@@ -367,7 +427,24 @@
   },
   "ProductsPage": {
     "external": "Aus einem externen System (schreibgeschützt)",
-    "noCategory": "Keine Kategorie"
+    "noCategory": "Keine Kategorie",
+    "title": "Produkte",
+    "description": "Verwalten Sie Ihren Produkt- und Dienstleistungskatalog",
+    "catalog": "Produktkatalog",
+    "import": "Importieren",
+    "empty": "Keine Produkte gefunden. Erstellen Sie Ihr erstes Produkt, um loszulegen.",
+    "filterPlaceholder": "Produkte filtern ...",
+    "deleted": "Das Produkt wurde gelöscht",
+    "deleteFailed": "Beim Löschen des Produkts ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "type": {
+      "PRODUCT": "Produkt",
+      "SERVICE": "Dienstleistung"
+    },
+    "status": {
+      "DRAFT": "Entwurf",
+      "ACTIVE": "Aktiv",
+      "ARCHIVED": "Archiviert"
+    }
   },
   "AdminPage": {
     "categoryExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",
@@ -389,7 +466,37 @@
     "users": {
       "title": "Benutzer",
       "description": "Verwalten Sie Ihre CRM-Benutzer",
-      "inviteHeading": "Neuen Benutzer einladen"
+      "inviteHeading": "Neuen Benutzer einladen",
+      "filterPlaceholder": "Benutzer filtern ...",
+      "actions": "Aktionen",
+      "copyId": "ID kopieren",
+      "idCopied": "Die ID wurde in die Zwischenablage kopiert.",
+      "activate": "Aktivieren",
+      "deactivate": "Deaktivieren",
+      "revokeTokens": "API-Tokens widerrufen",
+      "setRole": "Rolle festlegen",
+      "partnerAccount": "Partnerunternehmen",
+      "deleted": "Der Benutzer wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "activated": "Der Benutzer wurde aktiviert.",
+      "activateFailed": "Beim Aktivieren des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "deactivated": "Der Benutzer wurde deaktiviert.",
+      "deactivateFailed": "Beim Deaktivieren des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "tokensRevoked": "{count, plural, one {{count} API-Token} other {{count} API-Tokens}} widerrufen.",
+      "revokeFailed": "Beim Widerrufen der API-Tokens ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "roleChanged": "Benutzerrolle geändert in: {role}.",
+      "roleFailed": "Beim Ändern der Rolle ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "INACTIVE": "Inaktiv",
+        "PENDING": "Ausstehend"
+      },
+      "roleValues": {
+        "admin": "Administrator",
+        "manager": "Manager",
+        "user": "Benutzer",
+        "partner": "Partner"
+      }
     },
     "modules": {
       "title": "Module",
@@ -1043,6 +1150,167 @@
       "calendarSettings": "Kalendereinstellungen",
       "auditLog": "Audit-Log",
       "currencies": "Währungen"
+    }
+  },
+  "DataTable": {
+    "sortAsc": "Aufsteigend",
+    "sortDesc": "Absteigend",
+    "hide": "Ausblenden",
+    "view": "Ansicht",
+    "toggleColumns": "Spalten umschalten",
+    "selectedCount": "{count} ausgewählt",
+    "noMatches": "Keine Ergebnisse gefunden.",
+    "clearFilters": "Filter löschen",
+    "noResults": "Keine Ergebnisse.",
+    "reset": "Zurücksetzen",
+    "rowsSelected": "{selected} von {total, plural, one {{total} Zeile} other {{total} Zeilen}} ausgewählt.",
+    "rowsPerPage": "Zeilen pro Seite",
+    "page": "Seite {page} von {total}",
+    "goToFirst": "Zur ersten Seite",
+    "goToPrev": "Zur vorherigen Seite",
+    "goToNext": "Zur nächsten Seite",
+    "goToLast": "Zur letzten Seite",
+    "openMenu": "Menü öffnen",
+    "hidden": "Dieser Inhalt ist ausgeblendet. Klicken Sie auf <icon></icon>, um ihn anzuzeigen",
+    "selectAll": "Alle auswählen",
+    "selectRow": "Zeile auswählen",
+    "filterByName": "Nach Namen filtern ...",
+    "unassigned": "Nicht zugewiesen",
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "actions": {
+      "view": "Anzeigen",
+      "update": "Bearbeiten",
+      "edit": "Bearbeiten",
+      "delete": "Löschen"
+    },
+    "confirm": {
+      "title": "Sind Sie sicher?",
+      "description": "Diese Aktion kann nicht rückgängig gemacht werden.",
+      "continue": "Fortfahren"
+    },
+    "columns": {
+      "account": "Unternehmen",
+      "accountContact": "Unternehmenskontakt",
+      "accounts": "Unternehmen",
+      "assignedAccount": "Zugewiesenes Unternehmen",
+      "assignedTo": "Zugewiesen an",
+      "budget": "Budget",
+      "category": "Kategorie",
+      "company": "Unternehmen",
+      "created": "Erstellt",
+      "createdBy": "Erstellt von",
+      "createdOn": "Erstellt am",
+      "customerSigned": "Vom Kunden unterzeichnet",
+      "dateCreated": "Erstellungsdatum",
+      "description": "Beschreibung",
+      "email": "E-Mail",
+      "expectedClose": "Erwarteter Abschluss",
+      "firstName": "Vorname",
+      "language": "Sprache",
+      "lastLogin": "Letzte Anmeldung",
+      "lastName": "Nachname",
+      "lastUpdate": "Letzte Änderung",
+      "mobile": "Mobil",
+      "name": "Name",
+      "nextStep": "Nächster Schritt",
+      "personName": "Name",
+      "phone": "Telefon",
+      "position": "Position",
+      "price": "Preis",
+      "role": "Rolle",
+      "sku": "SKU",
+      "status": "Status",
+      "surname": "Nachname",
+      "title": "Titel",
+      "type": "Typ"
+    },
+    "errors": {
+      "unauthorized": "Nicht angemeldet",
+      "forbidden": "Keine Berechtigung",
+      "notFound": "Nicht gefunden",
+      "deleteAccount": "Das Unternehmen konnte nicht gelöscht werden",
+      "deleteContact": "Der Kontakt konnte nicht gelöscht werden",
+      "deleteLead": "Der Lead konnte nicht gelöscht werden",
+      "deleteOpportunity": "Die Möglichkeit konnte nicht gelöscht werden",
+      "deleteProduct": "Das Produkt konnte nicht gelöscht werden",
+      "deleteContract": "Der Vertrag konnte nicht gelöscht werden",
+      "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
+      "createTargetList": "Die Zielliste konnte nicht erstellt werden",
+      "deleteTargetList": "Die Zielliste konnte nicht gelöscht werden",
+      "campaignLocked": "Wird von einer geplanten, laufenden oder pausierten Kampagne verwendet: Nur ein Manager oder Administrator kann das ändern",
+      "campaignSending": "Eine Kampagne, die gerade gesendet wird, kann nicht gelöscht werden",
+      "opportunityNotFound": "Möglichkeit nicht gefunden",
+      "noPendingApproval": "Für dieses Geschäft liegt keine offene Genehmigungsanfrage vor.",
+      "activateUser": "Der Benutzer konnte nicht aktiviert werden",
+      "deactivateSelf": "Sie können sich nicht selbst deaktivieren",
+      "deactivateUser": "Der Benutzer konnte nicht deaktiviert werden",
+      "deleteSelf": "Sie können sich nicht selbst löschen",
+      "deleteUser": "Der Benutzer konnte nicht gelöscht werden",
+      "revokeTokens": "Die API-Tokens konnten nicht widerrufen werden",
+      "removeOwnAdminRole": "Sie können sich nicht selbst die Administratorrolle entziehen",
+      "updateRole": "Die Benutzerrolle konnte nicht geändert werden"
+    }
+  },
+  "CampaignsPage": {
+    "title": "Kampagnen",
+    "description": "Verwalten Sie Ihre E-Mail-Kampagnen",
+    "new": "+ Neue Kampagne",
+    "all": "Alle Kampagnen",
+    "empty": "Keine Kampagnen gefunden.",
+    "deleted": "Die Kampagne wurde gelöscht",
+    "allStatuses": "Alle Status",
+    "scheduledAt": "Geplant für",
+    "recipients": "Empfänger",
+    "template": "Vorlage",
+    "status": {
+      "draft": "Entwurf",
+      "scheduled": "geplant",
+      "sending": "wird gesendet",
+      "sent": "gesendet",
+      "paused": "pausiert"
+    },
+    "templates": {
+      "pageTitle": "Kampagnenvorlagen",
+      "pageDescription": "Wiederverwendbare E-Mail-Vorlagen",
+      "title": "Vorlagen",
+      "new": "+ Neue Vorlage",
+      "empty": "Keine Vorlagen gefunden",
+      "subject": "Standardbetreff",
+      "deleted": "Die Vorlage wurde gelöscht",
+      "deleteFailed": "Beim Löschen der Vorlage ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "targets": {
+      "title": "Zielpersonen",
+      "description": "Verwalten Sie Ihre Zielpersonen für Marketing und Vertrieb",
+      "new": "+ Neue Zielperson",
+      "import": "CSV / Excel importieren",
+      "createTitle": "Neue Zielperson erstellen",
+      "createDescription": "Fügen Sie Ihrem CRM-System eine neue Zielperson hinzu.",
+      "empty": "Keine Zielpersonen gefunden",
+      "filterPlaceholder": "Nach Nachnamen filtern ...",
+      "updateTitle": "Zielperson bearbeiten – {name}",
+      "updateDescription": "Daten der Zielperson bearbeiten",
+      "deleted": "Die Zielperson wurde gelöscht",
+      "enrichSelected": "{count, plural, one {{count} Zielperson} other {{count} Zielpersonen}} anreichern",
+      "export": "Exportieren",
+      "exportCsv": "CSV exportieren",
+      "exportExcel": "Excel exportieren"
+    },
+    "targetLists": {
+      "title": "Ziellisten",
+      "description": "Verwalten Sie Ihre Ziellisten für Kampagnen und Kontaktaufnahme",
+      "empty": "Keine Ziellisten gefunden",
+      "deleted": "Die Zielliste wurde gelöscht",
+      "new": "+ Neue Liste",
+      "createTitle": "Zielliste erstellen",
+      "createDescription": "Erstellen Sie eine neue Liste, um Ihre Zielpersonen für Kampagnen oder die Kontaktaufnahme zu gruppieren.",
+      "name": "Name *",
+      "namePlaceholder": "Kontaktliste Q1",
+      "descriptionPlaceholder": "Eine Liste der Ziele für die Kontaktkampagne im 1. Quartal",
+      "nameRequired": "Der Name ist erforderlich.",
+      "created": "Zielliste erfolgreich erstellt",
+      "creating": "Wird erstellt..."
     }
   }
 }

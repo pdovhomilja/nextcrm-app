@@ -8,7 +8,7 @@ import { accountSchema } from "@/app/[locale]/(routes)/crm/accounts/table-data/s
 
 // Jest compiles JSX in classic mode, so the component file needs React in scope.
 (global as unknown as { React: typeof React }).React = React;
-const { columns } = require("@/app/[locale]/(routes)/crm/accounts/table-components/columns");
+const { getColumns } = require("@/app/[locale]/(routes)/crm/accounts/table-components/columns");
 
 // Contacts imported from Odoo with a one-word name have first_name = null.
 const row = { id: "a1", name: "Puffbox s.r.o.", contacts: [{ first_name: null, last_name: "Marek" }] };
@@ -22,7 +22,7 @@ describe("accountSchema", () => {
 
 describe("accounts table contact column", () => {
   it("shows only the last name when first_name is null", () => {
-    const col = columns.find((c: { accessorKey?: string }) => c.accessorKey === "contacts")!;
+    const col = getColumns((key: string) => key).find((c: { accessorKey?: string }) => c.accessorKey === "contacts")!;
     const cell = col.cell as (ctx: unknown) => React.ReactElement;
     const html = renderToStaticMarkup(cell({ row: { original: row } }));
     expect(html).toContain("Marek");

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { columns } from "../accounts/table-components/columns";
+import { getColumns } from "../accounts/table-components/columns";
 import { NewAccountForm } from "../accounts/components/NewAccountForm";
 import { AccountDataTable } from "../accounts/table-components/data-table";
 import {
@@ -37,6 +37,8 @@ interface AccountsViewProps {
 const AccountsView = ({ data, crmData }: AccountsViewProps) => {
   const [open, setOpen] = useState(false);
   const t = useTranslations("CrmPage");
+  const tAll = useTranslations();
+  const columns = useMemo(() => getColumns(tAll), [tAll]);
 
   const { industries } = crmData;
 

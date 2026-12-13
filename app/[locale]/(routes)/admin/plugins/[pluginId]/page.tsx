@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
-import { getLocale, getTranslations } from "next-intl/server";
-import type { Locale } from "@nextcrm/plugin-sdk";
+import { getTranslations } from "next-intl/server";
+import { getAppLocale } from "@/i18n/app-locale";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireRole } from "@/lib/authz";
 import { findPlugin } from "@/lib/plugins/registry";
@@ -27,7 +27,7 @@ export default async function PluginDetailPage({ params }: { params: Promise<{ p
   const plugin = findPlugin(pluginId);
   const state = await getPluginState(pluginId);
   const summary = state ? await getUninstallSummary(pluginId) : null;
-  const locale = (await getLocale()) as Locale;
+  const locale = await getAppLocale();
 
   return (
     <div className="space-y-4">
@@ -83,7 +83,7 @@ export default async function PluginDetailPage({ params }: { params: Promise<{ p
 async function AdminSections({ pluginId, userId }: { pluginId: string; userId: string }) {
   const plugin = findPlugin(pluginId)!;
   const t = await getTranslations("Plugins");
-  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId, role: "admin" }, locale: (await getLocale()) as Locale });
+  const ctx = await createPluginContext({ plugin, actor: { type: "user", userId, role: "admin" }, locale: await getAppLocale() });
   return (
     <>
       {plugin.definition.extensions.adminSections.map((section, i) => {

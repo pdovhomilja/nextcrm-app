@@ -75,6 +75,31 @@ describe("salesperson", () => {
     expect(await salesperson(ctx, client, null)).toBe(false);
     expect(await salesperson(ctx, client, "nobody")).toBe(false);
   });
+
+  it("prefers the user whose login matches over one who only has the e-mail", async () => {
+    const { ctx, client, sales } = mkOrders();
+    sales.users.unshift({ id: 1, login: "shared", email: "rep@x.example" });
+    expect(await salesperson(ctx, client, "u-rep")).toBe(9);
+    sales.users.pop();
+    expect(await salesperson(ctx, client, "u-rep")).toBe(1);
+  });
+
+  // [the owner's e-mail, another user's e-mail that Odoo's =ilike alone would return for it]
+  it.each([
+    ["a_b@x.example", "axb@x.example"],
+    ["a%b@x.example", "axxb@x.example"],
+    ["a\\b@x.example", "ab@x.example"],
+    ["jose@x.example", "jos\u00e9@x.example"],
+  ])("takes only the user with exactly %s, even when %s comes first", async (email, other) => {
+    const { ctx, client, sales, data } = mkOrders();
+    data.users[0].email = email;
+    sales.users[0] = { id: 1, login: other, email: other };
+    expect(await salesperson(ctx, client, "u-rep")).toBe(false);
+    sales.users.push({ id: 2, login: "login", email: email.toUpperCase() });
+    expect(await salesperson(ctx, client, "u-rep")).toBe(2);
+    sales.users[1] = { id: 3, login: email.toUpperCase(), email: false };
+    expect(await salesperson(ctx, client, "u-rep")).toBe(3);
+  });
 });
 
 describe("delivery address", () => {

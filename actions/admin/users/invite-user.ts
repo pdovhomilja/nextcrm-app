@@ -39,8 +39,9 @@ export const inviteUser = async (data: {
   let resend;
   try {
     resend = await resendHelper();
-  } catch (error: any) {
-    return { error: error?.message || "Resend API key is not configured" };
+  } catch {
+    // Not the error's text: it can quote a malformed API key.
+    return { error: "Resend API key is not configured" };
   }
 
   const checkexisting = await prismadb.users.findFirst({
@@ -87,7 +88,7 @@ export const inviteUser = async (data: {
       userId: actor.id,
     });
 
-    await resend.emails.send({
+    const { error: refused } = await resend.emails.send({
       from: `${process.env.NEXT_PUBLIC_APP_NAME} <${process.env.EMAIL_FROM}>`,
       to: user.email,
       subject: `You have been invited to ${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -99,6 +100,11 @@ export const inviteUser = async (data: {
     });
 
     revalidatePath("/[locale]/(routes)/admin", "page");
+    // Resend answers a refused message with an error; it does not throw.
+    if (refused) {
+      console.log("[INVITE_USER]", refused.name, refused.message);
+      return { error: "The user was created, but the invitation email was not delivered. Check the Resend settings." };
+    }
     return { data: user };
   } catch (error) {
     console.log("[INVITE_USER]", error);

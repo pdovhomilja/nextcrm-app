@@ -63,6 +63,8 @@ import {
 import AlertModal from "@/components/modals/alert-modal";
 import { toast } from "sonner";
 import { deleteCampaign } from "@/actions/campaigns/delete-campaign";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 type Campaign = {
   id: string;
@@ -77,6 +79,12 @@ type Campaign = {
 };
 
 const STATUS_OPTIONS = ["All", "draft", "scheduled", "sending", "sent", "paused"];
+
+// A stored status that is not in the list has no translation and is shown as it is.
+const statusLabel = (t: ReturnType<typeof useTranslations>, status: string) =>
+  STATUS_OPTIONS.includes(status) ? t(`CampaignsPage.status.${status}`) : status;
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const statusBadgeClass = (status: string | null): string => {
   switch (status) {
@@ -96,6 +104,8 @@ const statusBadgeClass = (status: string | null): string => {
 };
 
 function CampaignRowActions({ row }: { row: { original: Campaign } }) {
+  const tTable = useTranslations("DataTable");
+  const t = useTranslations();
   const router = useRouter();
   const campaign = row.original;
   const [open, setOpen] = useState(false);
@@ -107,10 +117,10 @@ function CampaignRowActions({ row }: { row: { original: Campaign } }) {
     setLoading(false);
     setOpen(false);
     if ("error" in result) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
       return;
     }
-    toast.success("Campaign has been deleted");
+    toast.success(t("CampaignsPage.deleted"));
     router.refresh();
   };
 
@@ -129,18 +139,18 @@ function CampaignRowActions({ row }: { row: { original: Campaign } }) {
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{t("DataTable.openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
           <DropdownMenuItem
             onClick={() => router.push(`/campaigns/${campaign.id}`)}
           >
-            View
+            {t("DataTable.actions.view")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {t("DataTable.actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -149,10 +159,10 @@ function CampaignRowActions({ row }: { row: { original: Campaign } }) {
   );
 }
 
-const columns: ColumnDef<Campaign>[] = [
+const getColumns = (t: ReturnType<typeof useTranslations>): ColumnDef<Campaign>[] => [
   {
     accessorKey: "name",
-    header: "Name",
+    header: t("DataTable.columns.name"),
     cell: ({ row }) => (
       <Link
         href={`/campaigns/${row.original.id}`}
@@ -166,12 +176,12 @@ const columns: ColumnDef<Campaign>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: t("DataTable.columns.status"),
     cell: ({ row }) => {
       const status = row.getValue("status") as string | null;
       return status ? (
         <Badge className={statusBadgeClass(status)} variant="secondary">
-          {status}
+          {statusLabel(t, status)}
         </Badge>
       ) : (
         <span className="text-muted-foreground">—</span>
@@ -182,11 +192,11 @@ const columns: ColumnDef<Campaign>[] = [
   },
   {
     accessorKey: "scheduled_at",
-    header: "Scheduled At",
+    header: t("CampaignsPage.scheduledAt"),
     cell: ({ row }) => (
       <div className="w-[100px]">
         {row.getValue("scheduled_at")
-          ? moment(row.getValue("scheduled_at")).format("YY-MM-DD HH:mm")
+          ? <bdi>{moment(row.getValue("scheduled_at")).format("YY-MM-DD HH:mm")}</bdi>
           : "—"}
       </div>
     ),
@@ -195,7 +205,7 @@ const columns: ColumnDef<Campaign>[] = [
   },
   {
     id: "recipients",
-    header: "Recipients",
+    header: t("CampaignsPage.recipients"),
     cell: ({ row }) => (
       <div className="text-end tabular-nums">
         {row.original._count?.sends ?? 0}
@@ -206,7 +216,7 @@ const columns: ColumnDef<Campaign>[] = [
   },
   {
     id: "template_name",
-    header: "Template",
+    header: t("CampaignsPage.template"),
     cell: ({ row }) => (
       <div>{row.original.template?.name ?? "—"}</div>
     ),
@@ -220,6 +230,8 @@ const columns: ColumnDef<Campaign>[] = [
 ];
 
 const CampaignsView = ({ data }: { data: Campaign[] }) => {
+  const t = useTranslations();
+  const columns = React.useMemo(() => getColumns(t), [t]);
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -264,7 +276,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
       <CardHeader className="pb-3">
         <div className="flex justify-between">
           <div>
-            <CardTitle>All Campaigns</CardTitle>
+            <CardTitle>{t("CampaignsPage.all")}</CardTitle>
             <CardDescription></CardDescription>
           </div>
         </div>
@@ -277,7 +289,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
           <div className="flex items-center justify-between">
             <div className="flex flex-1 items-center space-x-2">
               <Input
-                placeholder="Filter by name ..."
+                placeholder={t("DataTable.filterByName")}
                 value={
                   (table.getColumn("name")?.getFilterValue() as string) ?? ""
                 }
@@ -291,12 +303,12 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                 onValueChange={(value) => setSelectedStatus(value)}
               >
                 <SelectTrigger className="h-8 w-[130px]">
-                  <SelectValue placeholder="Status" />
+                  <SelectValue placeholder={t("DataTable.columns.status")} />
                 </SelectTrigger>
                 <SelectContent>
                   {STATUS_OPTIONS.map((s) => (
                     <SelectItem key={s} value={s}>
-                      {s === "All" ? "All Statuses" : s.charAt(0).toUpperCase() + s.slice(1)}
+                      {s === "All" ? t("CampaignsPage.allStatuses") : capitalize(statusLabel(t, s))}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -310,7 +322,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   }}
                   className="h-8 px-2 lg:px-3"
                 >
-                  Reset
+                  {t("DataTable.reset")}
                   <Cross2Icon className="ms-2 h-4 w-4" />
                 </Button>
               )}
@@ -359,7 +371,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                       colSpan={columns.length}
                       className="h-24 text-center"
                     >
-                      No campaigns found.
+                      {t("CampaignsPage.empty")}
                     </TableCell>
                   </TableRow>
                 )}
@@ -370,12 +382,14 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
           {/* Pagination */}
           <div className="flex items-center justify-between px-2">
             <div className="flex-1 text-sm text-muted-foreground">
-              {table.getFilteredSelectedRowModel().rows.length} of{" "}
-              {table.getFilteredRowModel().rows.length} row(s) selected.
+              {t("DataTable.rowsSelected", {
+                selected: table.getFilteredSelectedRowModel().rows.length,
+                total: table.getFilteredRowModel().rows.length,
+              })}
             </div>
             <div className="flex items-center space-x-6 lg:space-x-8">
               <div className="flex items-center space-x-2">
-                <p className="text-sm font-medium">Rows per page</p>
+                <p className="text-sm font-medium">{t("DataTable.rowsPerPage")}</p>
                 <Select
                   value={`${table.getState().pagination.pageSize}`}
                   onValueChange={(value) => {
@@ -397,8 +411,10 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                 </Select>
               </div>
               <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-                Page {table.getState().pagination.pageIndex + 1} of{" "}
-                {table.getPageCount()}
+                {t("DataTable.page", {
+                  page: table.getState().pagination.pageIndex + 1,
+                  total: table.getPageCount(),
+                })}
               </div>
               <div className="flex items-center space-x-2">
                 <Button
@@ -407,7 +423,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   onClick={() => table.setPageIndex(0)}
                   disabled={!table.getCanPreviousPage()}
                 >
-                  <span className="sr-only">Go to first page</span>
+                  <span className="sr-only">{t("DataTable.goToFirst")}</span>
                   <DoubleArrowLeftIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
@@ -416,7 +432,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   onClick={() => table.previousPage()}
                   disabled={!table.getCanPreviousPage()}
                 >
-                  <span className="sr-only">Go to previous page</span>
+                  <span className="sr-only">{t("DataTable.goToPrev")}</span>
                   <ChevronLeftIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
@@ -425,7 +441,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   onClick={() => table.nextPage()}
                   disabled={!table.getCanNextPage()}
                 >
-                  <span className="sr-only">Go to next page</span>
+                  <span className="sr-only">{t("DataTable.goToNext")}</span>
                   <ChevronRightIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
                 <Button
@@ -436,7 +452,7 @@ const CampaignsView = ({ data }: { data: Campaign[] }) => {
                   }
                   disabled={!table.getCanNextPage()}
                 >
-                  <span className="sr-only">Go to last page</span>
+                  <span className="sr-only">{t("DataTable.goToLast")}</span>
                   <DoubleArrowRightIcon className="h-4 w-4 rtl:rotate-180" />
                 </Button>
               </div>

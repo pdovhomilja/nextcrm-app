@@ -9,7 +9,7 @@
     "crm": {
       "title": "Obchod",
       "accounts": "Firmy",
-      "opportunities": "Obchody",
+      "opportunities": "Příležitosti",
       "contacts": "Kontakty",
       "leads": "Leady",
       "contracts": "Smlouvy",
@@ -17,7 +17,7 @@
       "priceLists": "Ceníky",
       "orders": "Objednávky",
       "targets": "Cílové osoby",
-      "targetLists": "Seznamy cílů",
+      "targetLists": "Seznamy cílových osob",
       "dashboard": "Přehled",
       "myDashboard": "Můj přehled",
       "overview": "Souhrn",
@@ -45,7 +45,7 @@
       "all": "Všechny kampaně",
       "templates": "Šablony",
       "targets": "Cílové osoby",
-      "targetLists": "Seznamy cílů"
+      "targetLists": "Seznamy cílových osob"
     }
   },
   "DashboardPage": {
@@ -128,7 +128,20 @@
       "sheetTitle": "Vytvořit novou firmu",
       "sheetDescription": "Přidejte novou firmu nebo organizaci do vašeho CRM systému.",
       "empty": "Nebyly nalezeny žádné přiřazené firmy",
-      "filterPlaceholder": "Filtrovat firmy ..."
+      "filterPlaceholder": "Filtrovat firmy ...",
+      "updateTitle": "Upravit firmu – {name}",
+      "updateDescription": "Upravte údaje o firmě",
+      "watch": "Sledovat firmu",
+      "stopWatching": "Přestat sledovat firmu",
+      "watching": "Nyní sledujete firmu {name}",
+      "notWatching": "Firmu {name} už nesledujete",
+      "deleted": "Firma byla smazána",
+      "deleteFailed": "Při mazání firmy se něco pokazilo. Zkuste to prosím znovu.",
+      "status": {
+        "Active": "Aktivní",
+        "Inactive": "Neaktivní",
+        "IN_PROGRESS": "Probíhá"
+      }
     },
     "contacts": {
       "pageTitle": "Kontakty",
@@ -137,16 +150,33 @@
       "addNew": "Přidat nový kontakt",
       "sheetTitle": "Vytvořit nový kontakt",
       "sheetDescription": "Přidejte nový kontakt do vašeho CRM systému.",
-      "empty": "Nebyly nalezeny žádné přiřazené kontakty"
+      "empty": "Nebyly nalezeny žádné přiřazené kontakty",
+      "filterPlaceholder": "Filtrovat podle příjmení ...",
+      "updateTitle": "Upravit kontakt – {name}",
+      "updateDescription": "Upravte údaje o kontaktu",
+      "deleted": "Kontakt byl smazán",
+      "deleteFailed": "Při mazání kontaktu se něco pokazilo. Zkuste to prosím znovu.",
+      "enrichSelected": "Obohatit {count, plural, one {{count} kontakt} few {{count} kontakty} other {{count} kontaktů}}"
     },
     "opportunities": {
-      "pageTitle": "Obchody",
+      "pageTitle": "Příležitosti",
       "pageDescription": "Vše, co potřebujete vědět o vašich obchodních příležitostech",
-      "viewTitle": "Obchody",
+      "viewTitle": "Příležitosti",
       "addNew": "Přidat novou příležitost",
       "sheetTitle": "Vytvořit novou příležitost",
       "sheetDescription": "Vytvořte novou obchodní příležitost s informacemi o firmě, kontaktu a obchodu",
-      "empty": "Nebyly nalezeny žádné přiřazené příležitosti"
+      "empty": "Nebyly nalezeny žádné přiřazené příležitosti",
+      "filterPlaceholder": "Filtrovat příležitosti...",
+      "updateTitle": "Upravit příležitost – {name}",
+      "updateDescription": "Upravte údaje o příležitosti",
+      "deleted": "Příležitost byla smazána",
+      "deleteFailed": "Při mazání příležitosti se něco pokazilo. Zkuste to prosím znovu.",
+      "status": {
+        "ACTIVE": "Aktivní",
+        "INACTIVE": "Neaktivní",
+        "PENDING": "Čeká",
+        "CLOSED": "Uzavřená"
+      }
     },
     "leads": {
       "pageTitle": "Leady",
@@ -155,7 +185,12 @@
       "addNew": "Přidat nový lead",
       "sheetTitle": "Vytvořit nový lead",
       "sheetDescription": "Vyplňte údaje pro vytvoření nového leadu",
-      "empty": "Nebyly nalezeny žádné přiřazené leady"
+      "empty": "Nebyly nalezeny žádné přiřazené leady",
+      "filterPlaceholder": "Filtrovat leady ...",
+      "updateTitle": "Upravit lead – {name}",
+      "updateDescription": "Upravte údaje o leadu",
+      "deleted": "Lead byl smazán",
+      "deleteFailed": "Při mazání leadu se něco pokazilo. Zkuste to prosím znovu."
     },
     "contracts": {
       "pageTitle": "Smlouvy",
@@ -164,7 +199,32 @@
       "addNew": "Přidat novou smlouvu",
       "sheetTitle": "Vytvořit novou smlouvu",
       "sheetDescription": "Vyplňte údaje pro vytvoření nové smlouvy",
-      "empty": "Nebyly nalezeny žádné přiřazené smlouvy"
+      "empty": "Nebyly nalezeny žádné přiřazené smlouvy",
+      "filterPlaceholder": "Filtrovat smlouvy ...",
+      "notSigned": "Zatím nepodepsáno",
+      "account": "Firma",
+      "deleted": "Smlouva byla smazána",
+      "deleteFailed": "Při mazání smlouvy se něco pokazilo. Zkuste to prosím znovu.",
+      "status": {
+        "NOTSTARTED": "Nezahájeno",
+        "INPROGRESS": "Probíhá",
+        "SIGNED": "Podepsáno"
+      }
+    },
+    "approvals": {
+      "title": "Schvalování nabídek",
+      "description": "Obchody čekající na rozhodnutí o nabídce nebo SOW",
+      "empty": "Žádný obchod nečeká na schválení.",
+      "deal": "Obchod",
+      "rep": "Obchodník",
+      "requested": "Vyžádáno",
+      "approve": "Schválit",
+      "reject": "Zamítnout",
+      "approved": "Nabídka schválena",
+      "rejected": "Nabídka zamítnuta",
+      "rejectTitle": "Zamítnout nabídku – {name}",
+      "rejectPlaceholder": "Co je potřeba změnit? (odešle se obchodníkovi)",
+      "rejectQuote": "Zamítnout nabídku"
     }
   },
   "CrmAccountForm": {
@@ -370,7 +430,24 @@
   },
   "ProductsPage": {
     "external": "Z externího systému (jen pro čtení)",
-    "noCategory": "Bez kategorie"
+    "noCategory": "Bez kategorie",
+    "title": "Produkty",
+    "description": "Spravujte katalog produktů a služeb",
+    "catalog": "Katalog produktů",
+    "import": "Importovat",
+    "empty": "Nebyly nalezeny žádné produkty. Začněte vytvořením prvního produktu.",
+    "filterPlaceholder": "Filtrovat produkty ...",
+    "deleted": "Produkt byl smazán",
+    "deleteFailed": "Při mazání produktu se něco pokazilo. Zkuste to prosím znovu.",
+    "type": {
+      "PRODUCT": "Produkt",
+      "SERVICE": "Služba"
+    },
+    "status": {
+      "DRAFT": "Koncept",
+      "ACTIVE": "Aktivní",
+      "ARCHIVED": "Archivovaný"
+    }
   },
   "AdminPage": {
     "categoryExternal": "Synchronizováno z externího systému (jen pro čtení)",
@@ -392,7 +469,37 @@
     "users": {
       "title": "Uživatelé",
       "description": "Spravujte uživatele vašeho CRM",
-      "inviteHeading": "Pozvat nového uživatele"
+      "inviteHeading": "Pozvat nového uživatele",
+      "filterPlaceholder": "Filtrovat uživatele ...",
+      "actions": "Akce",
+      "copyId": "Kopírovat ID",
+      "idCopied": "ID bylo zkopírováno do schránky.",
+      "activate": "Aktivovat",
+      "deactivate": "Deaktivovat",
+      "revokeTokens": "Zneplatnit API tokeny",
+      "setRole": "Nastavit roli",
+      "partnerAccount": "Partnerská firma",
+      "deleted": "Uživatel byl smazán",
+      "deleteFailed": "Při mazání uživatele se něco pokazilo. Zkuste to prosím znovu.",
+      "activated": "Uživatel byl aktivován.",
+      "activateFailed": "Při aktivaci uživatele se něco pokazilo. Zkuste to prosím znovu.",
+      "deactivated": "Uživatel byl deaktivován.",
+      "deactivateFailed": "Při deaktivaci uživatele se něco pokazilo. Zkuste to prosím znovu.",
+      "tokensRevoked": "Počet zneplatněných API tokenů: {count}.",
+      "revokeFailed": "Při zneplatňování API tokenů se něco pokazilo. Zkuste to prosím znovu.",
+      "roleChanged": "Role uživatele změněna na: {role}.",
+      "roleFailed": "Při změně role se něco pokazilo. Zkuste to prosím znovu.",
+      "status": {
+        "ACTIVE": "Aktivní",
+        "INACTIVE": "Neaktivní",
+        "PENDING": "Čeká"
+      },
+      "roleValues": {
+        "admin": "administrátor",
+        "manager": "manažer",
+        "user": "uživatel",
+        "partner": "partner"
+      }
     },
     "modules": {
       "title": "Moduly",
@@ -1046,6 +1153,167 @@
       "calendarSettings": "Nastavení kalendáře",
       "auditLog": "Auditní log",
       "currencies": "Měny"
+    }
+  },
+  "DataTable": {
+    "sortAsc": "Vzestupně",
+    "sortDesc": "Sestupně",
+    "hide": "Skrýt",
+    "view": "Zobrazit",
+    "toggleColumns": "Přepnout sloupce",
+    "selectedCount": "Vybráno: {count}",
+    "noMatches": "Nic nebylo nalezeno.",
+    "clearFilters": "Zrušit filtry",
+    "noResults": "Žádné výsledky.",
+    "reset": "Resetovat",
+    "rowsSelected": "Vybráno {selected} z {total, plural, one {{total} řádku} other {{total} řádků}}.",
+    "rowsPerPage": "Řádků na stránku",
+    "page": "Strana {page} z {total}",
+    "goToFirst": "Přejít na první stránku",
+    "goToPrev": "Přejít na předchozí stránku",
+    "goToNext": "Přejít na další stránku",
+    "goToLast": "Přejít na poslední stránku",
+    "openMenu": "Otevřít nabídku",
+    "hidden": "Obsah je teď skrytý. Zobrazíte ho kliknutím na <icon></icon>",
+    "selectAll": "Vybrat vše",
+    "selectRow": "Vybrat řádek",
+    "filterByName": "Filtrovat podle názvu ...",
+    "unassigned": "Nepřiřazeno",
+    "active": "Aktivní",
+    "inactive": "Neaktivní",
+    "actions": {
+      "view": "Zobrazit",
+      "update": "Upravit",
+      "edit": "Upravit",
+      "delete": "Smazat"
+    },
+    "confirm": {
+      "title": "Opravdu?",
+      "description": "Tuto akci nelze vrátit zpět.",
+      "continue": "Pokračovat"
+    },
+    "columns": {
+      "account": "Firma",
+      "accountContact": "Kontakt firmy",
+      "accounts": "Firmy",
+      "assignedAccount": "Přiřazená firma",
+      "assignedTo": "Přiřazeno",
+      "budget": "Rozpočet",
+      "category": "Kategorie",
+      "company": "Firma",
+      "created": "Vytvořeno",
+      "createdBy": "Vytvořil(a)",
+      "createdOn": "Vytvořeno",
+      "customerSigned": "Podpis zákazníka",
+      "dateCreated": "Datum vytvoření",
+      "description": "Popis",
+      "email": "E-mail",
+      "expectedClose": "Očekávané uzavření",
+      "firstName": "Jméno",
+      "language": "Jazyk",
+      "lastLogin": "Poslední přihlášení",
+      "lastName": "Příjmení",
+      "lastUpdate": "Poslední změna",
+      "mobile": "Mobil",
+      "name": "Název",
+      "nextStep": "Další krok",
+      "personName": "Jméno",
+      "phone": "Telefon",
+      "position": "Pozice",
+      "price": "Cena",
+      "role": "Role",
+      "sku": "SKU",
+      "status": "Stav",
+      "surname": "Příjmení",
+      "title": "Název",
+      "type": "Typ"
+    },
+    "errors": {
+      "unauthorized": "Nejste přihlášeni",
+      "forbidden": "K této akci nemáte oprávnění",
+      "notFound": "Nenalezeno",
+      "deleteAccount": "Firmu se nepodařilo smazat",
+      "deleteContact": "Kontakt se nepodařilo smazat",
+      "deleteLead": "Lead se nepodařilo smazat",
+      "deleteOpportunity": "Příležitost se nepodařilo smazat",
+      "deleteProduct": "Produkt se nepodařilo smazat",
+      "deleteContract": "Smlouvu se nepodařilo smazat",
+      "deleteTarget": "Cílovou osobu se nepodařilo smazat",
+      "createTargetList": "Seznam cílových osob se nepodařilo vytvořit",
+      "deleteTargetList": "Seznam cílových osob se nepodařilo smazat",
+      "campaignLocked": "Používá to naplánovaná, odesílaná nebo pozastavená kampaň: změnit to může jen manažer nebo administrátor",
+      "campaignSending": "Kampaň, která se právě odesílá, nelze smazat",
+      "opportunityNotFound": "Příležitost nebyla nalezena",
+      "noPendingApproval": "U tohoto obchodu nečeká žádná žádost o schválení.",
+      "activateUser": "Uživatele se nepodařilo aktivovat",
+      "deactivateSelf": "Nemůžete deaktivovat sami sebe",
+      "deactivateUser": "Uživatele se nepodařilo deaktivovat",
+      "deleteSelf": "Nemůžete smazat sami sebe",
+      "deleteUser": "Uživatele se nepodařilo smazat",
+      "revokeTokens": "API tokeny se nepodařilo zneplatnit",
+      "removeOwnAdminRole": "Nemůžete sami sobě odebrat roli administrátora",
+      "updateRole": "Roli uživatele se nepodařilo změnit"
+    }
+  },
+  "CampaignsPage": {
+    "title": "Kampaně",
+    "description": "Spravujte své e-mailové kampaně",
+    "new": "+ Nová kampaň",
+    "all": "Všechny kampaně",
+    "empty": "Nebyly nalezeny žádné kampaně.",
+    "deleted": "Kampaň byla smazána",
+    "allStatuses": "Všechny stavy",
+    "scheduledAt": "Naplánováno na",
+    "recipients": "Příjemci",
+    "template": "Šablona",
+    "status": {
+      "draft": "koncept",
+      "scheduled": "naplánováno",
+      "sending": "odesílá se",
+      "sent": "odesláno",
+      "paused": "pozastaveno"
+    },
+    "templates": {
+      "pageTitle": "Šablony kampaní",
+      "pageDescription": "Opakovaně použitelné e-mailové šablony",
+      "title": "Šablony",
+      "new": "+ Nová šablona",
+      "empty": "Nebyly nalezeny žádné šablony",
+      "subject": "Výchozí předmět",
+      "deleted": "Šablona byla smazána",
+      "deleteFailed": "Při mazání šablony se něco pokazilo. Zkuste to prosím znovu."
+    },
+    "targets": {
+      "title": "Cílové osoby",
+      "description": "Spravujte cílové osoby pro marketing a prodej",
+      "new": "+ Nová cílová osoba",
+      "import": "Importovat CSV / Excel",
+      "createTitle": "Vytvořit novou cílovou osobu",
+      "createDescription": "Přidejte novou cílovou osobu do svého CRM.",
+      "empty": "Nebyly nalezeny žádné cílové osoby",
+      "filterPlaceholder": "Filtrovat podle příjmení ...",
+      "updateTitle": "Upravit cílovou osobu – {name}",
+      "updateDescription": "Upravte údaje o cílové osobě",
+      "deleted": "Cílová osoba byla smazána",
+      "enrichSelected": "Obohatit {count, plural, one {{count} cílovou osobu} few {{count} cílové osoby} other {{count} cílových osob}}",
+      "export": "Exportovat",
+      "exportCsv": "Exportovat CSV",
+      "exportExcel": "Exportovat Excel"
+    },
+    "targetLists": {
+      "title": "Seznamy cílových osob",
+      "description": "Spravujte seznamy cílových osob pro kampaně a oslovování",
+      "empty": "Nebyly nalezeny žádné seznamy cílových osob",
+      "deleted": "Seznam cílových osob byl smazán",
+      "new": "+ Nový seznam",
+      "createTitle": "Vytvořit seznam cílových osob",
+      "createDescription": "Vytvořte nový seznam a seskupte v něm cílové osoby pro kampaně nebo oslovování.",
+      "name": "Název *",
+      "namePlaceholder": "Oslovení 1. čtvrtletí",
+      "descriptionPlaceholder": "Seznam cílových osob pro oslovovací kampaň v 1. čtvrtletí",
+      "nameRequired": "Název je povinný.",
+      "created": "Seznam cílových osob byl úspěšně vytvořen",
+      "creating": "Vytvářím..."
     }
   }
 }

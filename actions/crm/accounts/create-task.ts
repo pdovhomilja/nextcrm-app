@@ -61,8 +61,9 @@ export const createTask = async (data: {
   let resend;
   try {
     resend = await resendHelper();
-  } catch (error: any) {
-    return { error: error?.message || "Resend API key is not configured" };
+  } catch {
+    // Not the error's text: it can quote a malformed API key.
+    return { error: "Resend API key is not configured" };
   }
 
   try {

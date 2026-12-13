@@ -108,14 +108,31 @@ export async function deleteLead(user: AuthzUser, id: string) {
   return lead;
 }
 
+// restoreLead's permission, also read by the archived-record page: whoever passes may see the archived
+// lead and restore it. Refused for a missing id and a live lead too.
+async function assertCanRestoreLead(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteLead(user, id, DELETED_ROW));
+  const row = await prismadb.crm_Leads.findUnique({ where: { id }, select: { deletedAt: true } });
+  if (!row?.deletedAt) throw new LeadError("forbidden");
+}
+
+/** True when restoreLead would let this user restore this lead: it is archived and in the delete's scope. */
+export async function canRestoreLead(user: AuthzUser, id: string): Promise<boolean> {
+  try {
+    await assertCanRestoreLead(user, id);
+    return true;
+  } catch (e) {
+    if (e instanceof LeadError) return false;
+    throw e;
+  }
+}
+
 /**
  * The same permission as deleteLead (partners refused), and only a deleted lead: a missing id or a live lead is
  * refused and writes no audit row. DELETED_ROW lets assertCanWriteLead match the deleted row.
  */
 export async function restoreLead(user: AuthzUser, id: string) {
-  await guard(() => assertCanWriteLead(user, id, DELETED_ROW));
-  const row = await prismadb.crm_Leads.findUnique({ where: { id }, select: { deletedAt: true } });
-  if (!row?.deletedAt) throw new LeadError("forbidden");
+  await assertCanRestoreLead(user, id);
   // The where repeats the check, so the loser of two parallel restores gets the same refusal (P2025).
   const lead = await prismadb.crm_Leads
     .update({ where: { id, deletedAt: { not: null } }, data: { deletedAt: null, deletedBy: null } })

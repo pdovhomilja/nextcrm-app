@@ -3,6 +3,8 @@
 import { useState, useRef } from "react";
 import { Upload, Download, CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 
+import { useTranslations } from "next-intl";
+
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,6 +36,7 @@ type ImportResult = {
 };
 
 export function ImportProductsDialog() {
+  const t = useTranslations("ProductsPage");
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string[][]>([]);
@@ -134,7 +137,7 @@ export function ImportProductsDialog() {
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Upload className="me-2 h-4 w-4" />
-          Import
+          {t("import")}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">

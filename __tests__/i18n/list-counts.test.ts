@@ -1,0 +1,31 @@
+import fs from "node:fs";
+import { createTranslator } from "next-intl";
+import { intlLocale, type AppLocale } from "@/i18n/intl-locale";
+
+const text = (locale: AppLocale, key: string, values: Record<string, number>) => {
+  const messages = JSON.parse(fs.readFileSync(`locales/${locale}.json`, "utf8"));
+  return (createTranslator({ locale: intlLocale(locale), messages }) as unknown as (k: string, v: object) => string)(key, values);
+};
+
+it.each<[AppLocale, number, string]>([
+  ["cz", 1, "Vybráno 0 z 1 řádku."],
+  ["cz", 3, "Vybráno 0 z 3 řádků."],
+  ["cz", 21, "Vybráno 0 z 21 řádků."],
+  ["de", 1, "0 von 1 Zeile ausgewählt."],
+  ["uk", 1, "Вибрано 0 з 1 рядка."],
+  ["uk", 3, "Вибрано 0 з 3 рядків."],
+  ["uk", 21, "Вибрано 0 з 21 рядка."],
+  ["nb", 3, "0 av 3 rader valgt."],
+  ["ar", 1, "تم تحديد 0 من صف واحد."],
+  ["ar", 2, "تم تحديد 0 من صفين."],
+  ["ar", 5, "تم تحديد 0 من 5 صفوف."],
+  ["ar", 21, "تم تحديد 0 من 21 صفًا."],
+  ["ar", 100, "تم تحديد 0 من 100 صف."],
+])("selected rows in %s of %i", (locale, total, expected) => {
+  expect(text(locale, "DataTable.rowsSelected", { selected: 0, total })).toBe(expected);
+});
+
+it.each([[1, "Obohatit 1 kontakt"], [2, "Obohatit 2 kontakty"], [4, "Obohatit 4 kontakty"], [5, "Obohatit 5 kontaktů"]])(
+  "enrich %i contacts in Czech", (count, expected) => {
+    expect(text("cz", "CrmPage.contacts.enrichSelected", { count })).toBe(expected);
+  });

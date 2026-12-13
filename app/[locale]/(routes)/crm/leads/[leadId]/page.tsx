@@ -1,4 +1,8 @@
 import { getLead } from "@/actions/crm/get-lead";
+import { getArchivedLead } from "@/actions/crm/get-archived-lead";
+import { restoreLead } from "@/actions/crm/leads/restore-lead";
+import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
+import { getTranslations } from "next-intl/server";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import React from "react";
 import { BasicView } from "./components/BasicView";
@@ -19,7 +23,34 @@ const LeadDetailPage = async (props: LeadDetailPageProps) => {
   const { leadId } = params;
   const lead: any = await getLead(leadId);
 
-  if (!lead) return <div>Lead not found</div>;
+  if (!lead) {
+    // An archived lead, for a user its restore allows; everyone else gets "not found".
+    const archived = await getArchivedLead(leadId);
+    if (!archived) return <div>Lead not found</div>;
+    const tf = await getTranslations("CrmLeadForm");
+    const tc = await getTranslations("Common");
+    const l = archived.record;
+    const name = [l.firstName, l.lastName].filter(Boolean).join(" ");
+    return (
+      <Container title={`Lead: ${name}`} description={"Everything you need to know about sales potential"}>
+        <ArchivedRecordView
+          archived={archived}
+          recordId={l.id}
+          name={name}
+          restore={restoreLead}
+          fields={[
+            { label: tf("company"), value: l.company },
+            { label: tf("jobTitle"), value: l.jobTitle },
+            { label: tf("email"), value: l.email },
+            { label: tf("phone"), value: l.phone },
+            { label: tf("assignAccount"), value: l.assigned_accounts?.name },
+            { label: tc("assignedTo"), value: l.assigned_to_user?.name },
+            { label: tc("description"), value: l.description },
+          ]}
+        />
+      </Container>
+    );
+  }
 
   return (
     <Container

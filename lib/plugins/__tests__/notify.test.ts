@@ -1,8 +1,18 @@
 const findMany = jest.fn();
 const send = jest.fn();
+const writePluginLog = jest.fn();
 jest.mock("@/lib/prisma-base", () => ({ prismaBase: { users: { findMany: (...a: unknown[]) => findMany(...a) } } }));
 jest.mock("@/lib/resend", () => ({ __esModule: true, default: jest.fn(async () => ({ emails: { send } })) }));
+jest.mock("@/lib/plugins/log", () => ({ writePluginLog: (...a: unknown[]) => writePluginLog(...a) }));
+import resendHelper from "@/lib/resend";
 import { sendPluginNotification } from "@/lib/plugins/notify";
+
+const sent = { data: { id: "m1" }, error: null };
+const refused = (message: string) => ({ data: null, error: { name: "validation_error", statusCode: 403, message } });
+beforeEach(() => {
+  jest.clearAllMocks();
+  send.mockResolvedValue(sent);
+});
 
 it("mails active users matching role (legacy roles mapped) or id, one message each (M8)", async () => {
   findMany.mockResolvedValue([
@@ -17,4 +27,41 @@ it("mails active users matching role (legacy roles mapped) or id, one message ea
   expect(recipients).toContain("a@x.cz");
   expect(recipients).toContain("c@x.cz");
   expect(recipients).not.toContain("d@x.cz");
+});
+
+describe("errors, which plugins write to the log admins see", () => {
+  const notify = () => sendPluginNotification("demo", { roles: ["admin"], subject: "S", text: "T" });
+  beforeEach(() => findMany.mockResolvedValue([{ id: "u1", email: "a@x.cz", role: "admin" }]));
+
+  it("has a fixed message when the mail client cannot be created", async () => {
+    (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw mail error"));
+    await expect(notify()).rejects.toThrow(/^Resend API key is not configured$/);
+  });
+
+  it("keeps the message of a failed delivery", async () => {
+    send.mockRejectedValueOnce(new Error("delivery failed"));
+    await expect(notify()).rejects.toThrow("delivery failed");
+  });
+});
+
+// Resend answers a refused message with { error }; it does not throw.
+describe("refused messages", () => {
+  const notify = () => sendPluginNotification("demo", { roles: ["admin"], subject: "S", text: "T" });
+  beforeEach(() => findMany.mockResolvedValue(["a", "b", "c"].map((n) => ({ id: n, email: `${n}@x.cz`, role: "admin" }))));
+
+  it("mails the others, logs the refusal and does not throw, so no retry mails them again", async () => {
+    send.mockResolvedValueOnce(refused("Invalid recipient"));
+    await notify();
+    expect(send.mock.calls.map((c) => c[0].to)).toEqual(["a@x.cz", "b@x.cz", "c@x.cz"]);
+    expect(writePluginLog.mock.calls).toEqual([["demo", "warn", 'Email "S" refused by Resend for a@x.cz: Invalid recipient']]);
+  });
+
+  it("throws when nobody was mailed, so the caller logs it and may retry", async () => {
+    send.mockResolvedValue(refused("The domain is not verified"));
+    await expect(notify()).rejects.toThrow(
+      "refused by Resend for a@x.cz: The domain is not verified; b@x.cz: The domain is not verified; c@x.cz: The domain is not verified",
+    );
+    expect(send).toHaveBeenCalledTimes(3);
+    expect(writePluginLog).not.toHaveBeenCalled();
+  });
 });

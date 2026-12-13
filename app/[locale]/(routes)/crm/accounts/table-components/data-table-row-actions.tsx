@@ -31,6 +31,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { deleteAccount } from "@/actions/crm/accounts/delete-account";
 import { watchAccount } from "@/actions/crm/accounts/watch-account";
 import { unwatchAccount } from "@/actions/crm/accounts/unwatch-account";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -41,6 +42,8 @@ export function DataTableRowActions<TData>({
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
   const t = useTranslations("CrmPage");
+  const tTable = useTranslations("DataTable");
+  const tCommon = useTranslations("Common");
   const account = accountSchema.parse(row.original);
 
   const [open, setOpen] = useState(false);
@@ -53,12 +56,12 @@ export function DataTableRowActions<TData>({
     try {
       const result = await deleteAccount(account.id);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Account has been deleted");
+        toast.success(t("accounts.deleted"));
       }
     } catch (error) {
-      toast.error("Something went wrong while deleting account. Please try again.");
+      toast.error(t("accounts.deleteFailed"));
     } finally {
       setLoading(false);
       setOpen(false);
@@ -71,12 +74,12 @@ export function DataTableRowActions<TData>({
     try {
       const result = await watchAccount(account.id);
       if (result.error) {
-        toast.error("Error");
+        toast.error(tCommon("error"));
       } else {
-        toast.success(`You are now Account: ${account.name}, watcher`);
+        toast.success(t("accounts.watching", { name: account.name }));
       }
     } catch (error) {
-      toast.error("Error");
+      toast.error(tCommon("error"));
       console.log(error);
     } finally {
       setLoading(false);
@@ -88,12 +91,12 @@ export function DataTableRowActions<TData>({
     try {
       const result = await unwatchAccount(account.id);
       if (result.error) {
-        toast.error("Error");
+        toast.error(tCommon("error"));
       } else {
-        toast.success(`You are no longer Account: ${account.name}, watcher`);
+        toast.success(t("accounts.notWatching", { name: account.name }));
       }
     } catch (error) {
-      toast.error("Error");
+      toast.error(tCommon("error"));
       console.log(error);
     } finally {
       setLoading(false);
@@ -112,8 +115,8 @@ export function DataTableRowActions<TData>({
       <Sheet open={updateOpen} onOpenChange={setUpdateOpen}>
         <SheetContent className="w-full md:max-w-[771px] overflow-y-auto">
           <SheetHeader>
-            <SheetTitle>Update Account - {account?.name}</SheetTitle>
-            <SheetDescription>Update account details</SheetDescription>
+            <SheetTitle>{t("accounts.updateTitle", { name: account.name })}</SheetTitle>
+            <SheetDescription>{t("accounts.updateDescription")}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-4">
             <UpdateAccountForm initialData={row.original} open={setUpdateOpen} />
@@ -128,30 +131,30 @@ export function DataTableRowActions<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[260px]">
           <DropdownMenuItem
             onClick={() => router.push(`/crm/accounts/${account?.id}`)}
           >
-            View
+            {tTable("actions.view")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setUpdateOpen(true)}>
-            Update
+            {tTable("actions.update")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onWatch}>
             <Eye className="me-2 w-4 h-4" />
-            Watch Account
+            {t("accounts.watch")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onUnWatch}>
             <EyeOff className="me-2 w-4 h-4" />
-            Stop watching Account
+            {t("accounts.stopWatching")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {tTable("actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>

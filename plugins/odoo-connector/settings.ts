@@ -15,7 +15,7 @@ export const settingsSchema = z.object({
   fillOwners: z.boolean().default(true),
   timeZone: z.string().refine(validZone, "An IANA time zone, e.g. Europe/Prague").default("UTC"),
 });
-export const secretsSchema = z.object({ apiKey: z.string().min(1) });
+export const secretsSchema = z.object({ apiKey: z.string().trim().regex(/^[\x21-\x7e]+$/, "An Odoo API key: letters, digits and symbols, no spaces or line breaks") });
 
 export type Settings = z.infer<typeof settingsSchema>;
 export type Secrets = z.infer<typeof secretsSchema>;

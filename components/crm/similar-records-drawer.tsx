@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import { appLocale } from "@/i18n/intl-locale";
 import {
   Drawer,
   DrawerContent,
@@ -56,7 +57,7 @@ export function SimilarRecordsDrawer({
   onOpenChange,
 }: SimilarRecordsDrawerProps) {
   const router = useRouter();
-  const locale = useLocale();
+  const locale = appLocale(useLocale());
   const [result, setResult] = useState<SimilarityResult | null>(null);
   const [isPending, startTransition] = useTransition();
 

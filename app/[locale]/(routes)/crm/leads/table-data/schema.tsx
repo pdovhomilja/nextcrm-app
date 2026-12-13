@@ -11,6 +11,7 @@ export const leadSchema = z.object({
   updatedAt: z.date().nullable(),
   firstName: z.string().optional().nullable(),
   lastName: z.string(),
+  lead_status_id: z.string().nullish(),
 });
 
 export type Lead = z.infer<typeof leadSchema>;

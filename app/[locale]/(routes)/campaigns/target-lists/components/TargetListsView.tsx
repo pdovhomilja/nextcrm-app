@@ -9,13 +9,18 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { columns } from "../table-components/columns";
+import { getColumns } from "../table-components/columns";
 import { TargetListsDataTable } from "../table-components/data-table";
 import { useRouter } from "next/navigation";
 import CreateTargetListModal from "@/components/modals/CreateTargetListModal";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 
 const TargetListsView = ({ data }: any) => {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage.targetLists");
+  const tAll = useTranslations();
+  const columns = useMemo(() => getColumns(tAll), [tAll]);
 
   return (
     <Card>
@@ -26,7 +31,7 @@ const TargetListsView = ({ data }: any) => {
               onClick={() => router.push("/campaigns/target-lists")}
               className="cursor-pointer"
             >
-              Target Lists
+              {t("title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -39,7 +44,7 @@ const TargetListsView = ({ data }: any) => {
 
       <CardContent>
         {!data || data.length === 0 ? (
-          "No target lists found"
+          t("empty")
         ) : (
           <TargetListsDataTable data={data} columns={columns} />
         )}

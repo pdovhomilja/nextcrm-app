@@ -38,6 +38,7 @@ interface ContactsViewProps {
 const ContactsView = ({ data, crmData, accountId }: ContactsViewProps) => {
   const [open, setOpen] = useState(false);
   const t = useTranslations("CrmPage");
+  const tAll = useTranslations();
 
   const { accounts, contactTypes } = crmData;
 
@@ -84,7 +85,7 @@ const ContactsView = ({ data, crmData, accountId }: ContactsViewProps) => {
         ) : (
           <ContactsDataTable
             data={data}
-            columns={createColumns(contactTypes)}
+            columns={createColumns(tAll, contactTypes)}
           />
         )}
       </CardContent>
