@@ -6,6 +6,7 @@ import { importTargets } from "@/actions/crm/targets/import-targets";
 import { suggestMapping } from "@/actions/crm/targets/suggest-mapping";
 import { parseSpreadsheetFile } from "@/lib/spreadsheet/parse";
 import { TARGET_FIELDS } from "@/lib/spreadsheet/target-fields";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +35,7 @@ const ImportTargetsModal = () => {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const t = useTranslations("CampaignsPage.targets");
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("upload");
   const [isLoading, setIsLoading] = useState(false);
@@ -167,7 +169,7 @@ const ImportTargetsModal = () => {
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Upload className="h-4 w-4 me-2" />
-          Import CSV / Excel
+          {t("import")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">

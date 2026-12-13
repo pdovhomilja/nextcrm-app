@@ -203,6 +203,7 @@
       "empty": "لم يُعثر على عقود مُسندة",
       "filterPlaceholder": "تصفية العقود ...",
       "notSigned": "لم يُوقَّع بعد",
+      "account": "الحساب",
       "deleted": "تم حذف العقد",
       "deleteFailed": "حدث خطأ ما أثناء حذف العقد. يُرجى المحاولة مرة أخرى.",
       "status": {
@@ -434,6 +435,7 @@
     "title": "المنتجات",
     "description": "أدِر كتالوج المنتجات والخدمات",
     "catalog": "كتالوج المنتجات",
+    "import": "استيراد",
     "empty": "لم يُعثر على منتجات. أنشئ منتجك الأول للبدء.",
     "filterPlaceholder": "تصفية المنتجات ...",
     "deleted": "تم حذف المنتج",
@@ -479,7 +481,7 @@
       "setRole": "تعيين الدور",
       "partnerAccount": "حساب الشريك",
       "deleted": "تم حذف المستخدم",
-      "deleteFailed": "حدث خطأ ما: {error}. يُرجى المحاولة مرة أخرى.",
+      "deleteFailed": "حدث خطأ ما أثناء حذف المستخدم. يُرجى المحاولة مرة أخرى.",
       "activated": "تم تفعيل المستخدم.",
       "activateFailed": "حدث خطأ ما أثناء تفعيل المستخدم. يُرجى المحاولة مرة أخرى.",
       "deactivated": "تم إلغاء تفعيل المستخدم.",
@@ -492,12 +494,6 @@
         "ACTIVE": "نشط",
         "INACTIVE": "غير نشط",
         "PENDING": "معلّق"
-      },
-      "roles": {
-        "admin": "مسؤول",
-        "manager": "مدير",
-        "user": "مستخدم",
-        "partner": "شريك"
       },
       "roleValues": {
         "admin": "مسؤول",
@@ -1275,7 +1271,7 @@
     "clearFilters": "مسح عوامل التصفية",
     "noResults": "لا توجد نتائج.",
     "reset": "إعادة تعيين",
-    "rowsSelected": "تم تحديد {selected} من {total} صف.",
+    "rowsSelected": "تم تحديد {selected} من {total, plural, one {صف واحد} two {صفين} few {{total} صفوف} many {{total} صفًا} other {{total} صف}}.",
     "rowsPerPage": "الصفوف لكل صفحة",
     "page": "صفحة {page} من {total}",
     "goToFirst": "الانتقال إلى الصفحة الأولى",
@@ -1393,6 +1389,7 @@
       "title": "الأهداف",
       "description": "أدِر أهداف التسويق والمبيعات",
       "new": "+ هدف جديد",
+      "import": "استيراد CSV / Excel",
       "createTitle": "إنشاء هدف جديد",
       "createDescription": "أضف هدفًا جديدًا إلى نظام CRM.",
       "empty": "لم يُعثر على أهداف",

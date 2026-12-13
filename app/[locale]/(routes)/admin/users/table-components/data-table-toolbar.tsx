@@ -49,7 +49,7 @@ export function DataTableToolbar<TData>({
             title={t("DataTable.columns.role")}
             options={roles.map((s) => ({
                 ...s,
-                label: t(`AdminPage.users.roles.${s.value}`),
+                label: t(`ProfilePage.hero.roles.${s.value}`),
               }))}
           />
         )}

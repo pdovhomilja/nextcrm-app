@@ -12,7 +12,7 @@ const values = (options: { value: string }[]) => options.map((o) => o.value);
 // The lists build these keys from the stored value, so neither the compiler nor i18n:check sees a missing one.
 it.each([
   ["user status", values(userStatuses), en.AdminPage.users.status],
-  ["user role", values(roles), en.AdminPage.users.roles],
+  ["user role", values(roles), en.ProfilePage.hero.roles],
   ["user role in a cell", [...APP_ROLES], en.AdminPage.users.roleValues],
   ["account status", values(accountStatuses), en.CrmPage.accounts.status],
   ["contract status", values(contractStatuses), en.CrmPage.contracts.status],

@@ -9,7 +9,7 @@
     "crm": {
       "title": "Obchod",
       "accounts": "Firmy",
-      "opportunities": "Obchody",
+      "opportunities": "Příležitosti",
       "contacts": "Kontakty",
       "leads": "Leady",
       "contracts": "Smlouvy",
@@ -17,7 +17,7 @@
       "priceLists": "Ceníky",
       "orders": "Objednávky",
       "targets": "Cílové osoby",
-      "targetLists": "Seznamy cílů",
+      "targetLists": "Seznamy cílových osob",
       "dashboard": "Přehled",
       "myDashboard": "Můj přehled",
       "overview": "Souhrn",
@@ -45,7 +45,7 @@
       "all": "Všechny kampaně",
       "templates": "Šablony",
       "targets": "Cílové osoby",
-      "targetLists": "Seznamy cílů"
+      "targetLists": "Seznamy cílových osob"
     }
   },
   "DashboardPage": {
@@ -155,12 +155,12 @@
       "updateDescription": "Upravte údaje o kontaktu",
       "deleted": "Kontakt byl smazán",
       "deleteFailed": "Při mazání kontaktu se něco pokazilo. Zkuste to prosím znovu.",
-      "enrichSelected": "Obohatit {count, plural, one {{count} kontakt} few {{count} kontakty} other {{count} kontaktů}}"
+      "enrichSelected": "Obohatit {count, plural, =1 {{count} kontakt} =2 {{count} kontakty} =3 {{count} kontakty} =4 {{count} kontakty} other {{count} kontaktů}}"
     },
     "opportunities": {
-      "pageTitle": "Obchody",
+      "pageTitle": "Příležitosti",
       "pageDescription": "Vše, co potřebujete vědět o vašich obchodních příležitostech",
-      "viewTitle": "Obchody",
+      "viewTitle": "Příležitosti",
       "addNew": "Přidat novou příležitost",
       "sheetTitle": "Vytvořit novou příležitost",
       "sheetDescription": "Vytvořte novou obchodní příležitost s informacemi o firmě, kontaktu a obchodu",
@@ -193,7 +193,7 @@
       "status": {
         "NEW": "Nový",
         "IN_PROGRESS": "Probíhá",
-        "COMPLETED": "Dokončeno"
+        "COMPLETED": "Dokončený"
       }
     },
     "contracts": {
@@ -206,6 +206,7 @@
       "empty": "Nebyly nalezeny žádné přiřazené smlouvy",
       "filterPlaceholder": "Filtrovat smlouvy ...",
       "notSigned": "Zatím nepodepsáno",
+      "account": "Firma",
       "deleted": "Smlouva byla smazána",
       "deleteFailed": "Při mazání smlouvy se něco pokazilo. Zkuste to prosím znovu.",
       "status": {
@@ -437,6 +438,7 @@
     "title": "Produkty",
     "description": "Spravujte katalog produktů a služeb",
     "catalog": "Katalog produktů",
+    "import": "Importovat",
     "empty": "Nebyly nalezeny žádné produkty. Začněte vytvořením prvního produktu.",
     "filterPlaceholder": "Filtrovat produkty ...",
     "deleted": "Produkt byl smazán",
@@ -482,7 +484,7 @@
       "setRole": "Nastavit roli",
       "partnerAccount": "Partnerská firma",
       "deleted": "Uživatel byl smazán",
-      "deleteFailed": "Něco se pokazilo: {error}. Zkuste to prosím znovu.",
+      "deleteFailed": "Při mazání uživatele se něco pokazilo. Zkuste to prosím znovu.",
       "activated": "Uživatel byl aktivován.",
       "activateFailed": "Při aktivaci uživatele se něco pokazilo. Zkuste to prosím znovu.",
       "deactivated": "Uživatel byl deaktivován.",
@@ -495,12 +497,6 @@
         "ACTIVE": "Aktivní",
         "INACTIVE": "Neaktivní",
         "PENDING": "Čeká"
-      },
-      "roles": {
-        "admin": "Administrátor",
-        "manager": "Manažer",
-        "user": "Uživatel",
-        "partner": "Partner"
       },
       "roleValues": {
         "admin": "administrátor",
@@ -1174,7 +1170,7 @@
     "clearFilters": "Zrušit filtry",
     "noResults": "Žádné výsledky.",
     "reset": "Resetovat",
-    "rowsSelected": "{selected} z {total} řádků vybráno.",
+    "rowsSelected": "Vybráno {selected} z {total, plural, =1 {{total} řádku} other {{total} řádků}}.",
     "rowsPerPage": "Řádků na stránku",
     "page": "Strana {page} z {total}",
     "goToFirst": "Přejít na první stránku",
@@ -1208,7 +1204,7 @@
       "assignedTo": "Přiřazeno",
       "budget": "Rozpočet",
       "category": "Kategorie",
-      "company": "Společnost",
+      "company": "Firma",
       "created": "Vytvořeno",
       "createdBy": "Vytvořil(a)",
       "createdOn": "Vytvořeno",
@@ -1245,8 +1241,8 @@
       "deleteLead": "Lead se nepodařilo smazat",
       "deleteOpportunity": "Příležitost se nepodařilo smazat",
       "deleteTarget": "Cílovou osobu se nepodařilo smazat",
-      "createTargetList": "Seznam cílů se nepodařilo vytvořit",
-      "deleteTargetList": "Seznam cílů se nepodařilo smazat",
+      "createTargetList": "Seznam cílových osob se nepodařilo vytvořit",
+      "deleteTargetList": "Seznam cílových osob se nepodařilo smazat",
       "campaignLocked": "Používá to naplánovaná, odesílaná nebo pozastavená kampaň: změnit to může jen manažer nebo administrátor",
       "campaignSending": "Kampaň, která se právě odesílá, nelze smazat",
       "opportunityNotFound": "Příležitost nebyla nalezena",
@@ -1292,6 +1288,7 @@
       "title": "Cílové osoby",
       "description": "Spravujte cílové osoby pro marketing a prodej",
       "new": "+ Nová cílová osoba",
+      "import": "Importovat CSV / Excel",
       "createTitle": "Vytvořit novou cílovou osobu",
       "createDescription": "Přidejte novou cílovou osobu do svého CRM.",
       "empty": "Nebyly nalezeny žádné cílové osoby",
@@ -1299,24 +1296,24 @@
       "updateTitle": "Upravit cílovou osobu – {name}",
       "updateDescription": "Upravte údaje o cílové osobě",
       "deleted": "Cílová osoba byla smazána",
-      "enrichSelected": "Obohatit {count, plural, one {{count} cílovou osobu} few {{count} cílové osoby} other {{count} cílových osob}}",
+      "enrichSelected": "Obohatit {count, plural, =1 {{count} cílovou osobu} =2 {{count} cílové osoby} =3 {{count} cílové osoby} =4 {{count} cílové osoby} other {{count} cílových osob}}",
       "export": "Exportovat",
       "exportCsv": "Exportovat CSV",
       "exportExcel": "Exportovat Excel"
     },
     "targetLists": {
-      "title": "Seznamy cílů",
-      "description": "Spravujte seznamy cílů pro kampaně a oslovování",
-      "empty": "Nebyly nalezeny žádné seznamy cílů",
-      "deleted": "Seznam cílů byl smazán",
+      "title": "Seznamy cílových osob",
+      "description": "Spravujte seznamy cílových osob pro kampaně a oslovování",
+      "empty": "Nebyly nalezeny žádné seznamy cílových osob",
+      "deleted": "Seznam cílových osob byl smazán",
       "new": "+ Nový seznam",
-      "createTitle": "Vytvořit seznam cílů",
+      "createTitle": "Vytvořit seznam cílových osob",
       "createDescription": "Vytvořte nový seznam a seskupte v něm cílové osoby pro kampaně nebo oslovování.",
       "name": "Název *",
       "namePlaceholder": "Oslovení 1. čtvrtletí",
-      "descriptionPlaceholder": "Seznam cílů pro oslovovací kampaň v 1. čtvrtletí",
+      "descriptionPlaceholder": "Seznam cílových osob pro oslovovací kampaň v 1. čtvrtletí",
       "nameRequired": "Název je povinný.",
-      "created": "Seznam cílů byl úspěšně vytvořen",
+      "created": "Seznam cílových osob byl úspěšně vytvořen",
       "creating": "Vytvářím..."
     }
   }

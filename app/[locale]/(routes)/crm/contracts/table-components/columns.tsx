@@ -90,9 +90,9 @@ export const getColumns = (t: Translate): ColumnDef<Lead>[] => [
   },
   {
     accessorKey: "company",
-    meta: { title: t("DataTable.columns.company") },
+    meta: { title: t("CrmPage.contracts.account") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title={t("DataTable.columns.company")} />
+      <DataTableColumnHeader column={column} title={t("CrmPage.contracts.account")} />
     ),
 
     cell: ({ row }) => (

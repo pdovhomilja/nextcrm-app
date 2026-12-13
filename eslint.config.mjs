@@ -29,7 +29,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/crm/approvals/**/*.tsx",
   "app/[[]locale]/(routes)/crm/components/{Accounts,Contacts,Contracts,Leads,Opportunities,Products}View.tsx",
   "app/[[]locale]/(routes)/crm/{accounts,contacts,contracts,leads,opportunities,products}/table-components/*.tsx",
-  "app/[[]locale]/(routes)/crm/{accounts,contracts,leads,opportunities}/table-data/*.tsx",
+  "app/[[]locale]/(routes)/crm/{accounts,contracts,leads,opportunities,products}/table-data/*.tsx",
   "app/[[]locale]/(routes)/crm/products/page.tsx",
   "components/campaigns/ExportTargetsButton.tsx",
   "components/modals/{CreateTargetListModal,alert-modal}.tsx",

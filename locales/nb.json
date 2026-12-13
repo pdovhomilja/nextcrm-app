@@ -203,6 +203,7 @@
       "empty": "Fant ingen tildelte kontrakter",
       "filterPlaceholder": "Filtrer kontrakter ...",
       "notSigned": "Ikke signert ennå",
+      "account": "Kunde",
       "deleted": "Kontrakten er slettet",
       "deleteFailed": "Noe gikk galt under sletting av kontrakten. Prøv igjen.",
       "status": {
@@ -434,6 +435,7 @@
     "title": "Produkter",
     "description": "Administrer produkt- og tjenestekatalogen",
     "catalog": "Produktkatalog",
+    "import": "Importer",
     "empty": "Fant ingen produkter. Opprett det første produktet for å komme i gang.",
     "filterPlaceholder": "Filtrer produkter ...",
     "deleted": "Produktet er slettet",
@@ -479,7 +481,7 @@
       "setRole": "Angi rolle",
       "partnerAccount": "Partnerkunde",
       "deleted": "Brukeren er slettet",
-      "deleteFailed": "Noe gikk galt: {error}. Prøv igjen.",
+      "deleteFailed": "Noe gikk galt under sletting av brukeren. Prøv igjen.",
       "activated": "Brukeren er aktivert.",
       "activateFailed": "Noe gikk galt under aktivering av brukeren. Prøv igjen.",
       "deactivated": "Brukeren er deaktivert.",
@@ -492,12 +494,6 @@
         "ACTIVE": "Aktiv",
         "INACTIVE": "Inaktiv",
         "PENDING": "Venter"
-      },
-      "roles": {
-        "admin": "Administrator",
-        "manager": "Leder",
-        "user": "Bruker",
-        "partner": "Partner"
       },
       "roleValues": {
         "admin": "administrator",
@@ -1171,7 +1167,7 @@
     "clearFilters": "Fjern filtre",
     "noResults": "Ingen resultater.",
     "reset": "Nullstill",
-    "rowsSelected": "{selected} av {total} rad(er) valgt.",
+    "rowsSelected": "{selected} av {total, plural, one {{total} rad} other {{total} rader}} valgt.",
     "rowsPerPage": "Rader per side",
     "page": "Side {page} av {total}",
     "goToFirst": "Gå til første side",
@@ -1289,6 +1285,7 @@
       "title": "Mål",
       "description": "Administrer målene dine for markedsføring og salg",
       "new": "+ Nytt mål",
+      "import": "Importer CSV / Excel",
       "createTitle": "Opprett nytt mål",
       "createDescription": "Legg til et nytt mål i CRM-systemet.",
       "empty": "Fant ingen mål",

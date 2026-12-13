@@ -41,6 +41,7 @@ export function DataTableRowActions<TData>({
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
   const t = useTranslations("AdminPage.users");
+  const tRole = useTranslations("ProfilePage.hero.roles");
   const tTable = useTranslations("DataTable");
   const data = adminUserSchema.parse(row.original);
 
@@ -64,7 +65,7 @@ export function DataTableRowActions<TData>({
       router.refresh();
       toast.success(t("deleted"));
     } catch (error) {
-      toast.error(t("deleteFailed", { error: String(error) }));
+      toast.error(t("deleteFailed"));
     } finally {
       setLoading(false);
       setOpen(false);
@@ -188,16 +189,16 @@ export function DataTableRowActions<TData>({
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuItem onClick={() => onSetRole("admin")}>
-                {t("roles.admin")}
+                {tRole("admin")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("manager")}>
-                {t("roles.manager")}
+                {tRole("manager")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("user")}>
-                {t("roles.user")}
+                {tRole("user")}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => onSetRole("partner")}>
-                {t("roles.partner")}
+                {tRole("partner")}
               </DropdownMenuItem>
             </DropdownMenuSubContent>
           </DropdownMenuSub>

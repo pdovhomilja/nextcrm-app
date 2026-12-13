@@ -203,6 +203,7 @@
       "empty": "No assigned contracts found",
       "filterPlaceholder": "Filter contracts ...",
       "notSigned": "Not signed yet",
+      "account": "Company",
       "deleted": "Contract has been deleted",
       "deleteFailed": "Something went wrong while deleting contract. Please try again.",
       "status": {
@@ -434,6 +435,7 @@
     "title": "Products",
     "description": "Manage your product and service catalog",
     "catalog": "Product Catalog",
+    "import": "Import",
     "empty": "No products found. Create your first product to get started.",
     "filterPlaceholder": "Filter products ...",
     "deleted": "Product has been deleted",
@@ -479,7 +481,7 @@
       "setRole": "Set Role",
       "partnerAccount": "Partner account",
       "deleted": "User has been deleted",
-      "deleteFailed": "Something went wrong: {error}. Please try again.",
+      "deleteFailed": "Something went wrong while deleting user. Please try again.",
       "activated": "User has been activated.",
       "activateFailed": "Something went wrong while activating user. Please try again.",
       "deactivated": "User has been deactivated.",
@@ -492,12 +494,6 @@
         "ACTIVE": "Active",
         "INACTIVE": "Inactive",
         "PENDING": "Pending"
-      },
-      "roles": {
-        "admin": "Admin",
-        "manager": "Manager",
-        "user": "User",
-        "partner": "Partner"
       },
       "roleValues": {
         "admin": "admin",
@@ -1289,6 +1285,7 @@
       "title": "Targets",
       "description": "Manage your marketing and sales targets",
       "new": "+ New Target",
+      "import": "Import CSV / Excel",
       "createTitle": "Create new Target",
       "createDescription": "Add a new target to your CRM system.",
       "empty": "No targets found",
