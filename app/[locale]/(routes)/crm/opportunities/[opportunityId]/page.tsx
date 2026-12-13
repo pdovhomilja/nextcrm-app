@@ -11,6 +11,10 @@ import AccountsView from "../../components/AccountsView";
 
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { getOpportunity } from "@/actions/crm/get-opportunity";
+import { getArchivedOpportunity } from "@/actions/crm/get-archived-opportunity";
+import { restoreOpportunity } from "@/actions/crm/opportunities/restore-opportunity";
+import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
+import { getTranslations } from "next-intl/server";
 import { getContactsByOpportunityId } from "@/actions/crm/get-contacts-by-opportunityId";
 import { getDocumentsByOpportunityId } from "@/actions/documents/get-documents-by-opportunityId";
 import { getAccountsByOpportunityId } from "@/actions/crm/get-accounts-by-opportunityId";
@@ -31,9 +35,39 @@ const OpportunityView = async (
     opportunityId
   } = params;
 
-  const [opportunity, crmData, accounts, contacts, documents, allProducts] =
+  const opportunity = await getOpportunity(opportunityId);
+  // Before the other reads, which would query with an id that may not exist or be malformed.
+  if (!opportunity) {
+    // An archived opportunity, for a user its restore allows; everyone else gets "not found".
+    const archived = await getArchivedOpportunity(opportunityId);
+    if (!archived) return <div>Opportunity not found</div>;
+    const tf = await getTranslations("CrmOpportunityForm");
+    const tc = await getTranslations("Common");
+    const o = archived.record;
+    const name = o.name ?? "";
+    return (
+      <Container title={`Opportunity ${name} - detail view`} description={"Description - " + (o.description ?? "")}>
+        <ArchivedRecordView
+          archived={archived}
+          recordId={o.id}
+          name={name}
+          restore={restoreOpportunity}
+          fields={[
+            { label: tf("assignedAccount"), value: o.assigned_account?.name },
+            { label: tf("saleStage"), value: o.assigned_sales_stage?.name },
+            { label: tf("budget"), value: [o.budget.toString(), o.currency].filter(Boolean).join(" ") },
+            { label: tf("expectedRevenue"), value: [o.expected_revenue.toString(), o.currency].filter(Boolean).join(" ") },
+            { label: tf("closeDate"), value: o.close_date?.toISOString().slice(0, 10) },
+            { label: tf("nextStep"), value: o.next_step },
+            { label: tc("assignedTo"), value: o.assigned_to_user?.name },
+          ]}
+        />
+      </Container>
+    );
+  }
+
+  const [crmData, accounts, contacts, documents, allProducts] =
     await Promise.all([
-      getOpportunity(opportunityId),
       getAllCrmData(),
       getAccountsByOpportunityId(opportunityId),
       getContactsByOpportunityId(opportunityId),
@@ -50,11 +84,9 @@ const OpportunityView = async (
       unit_price: Number(p.unit_price),
     }));
 
-  const serializedLineItems = opportunity?.lineItems
+  const serializedLineItems = opportunity.lineItems
     ? serializeDecimalsList(opportunity.lineItems as any[])
     : [];
-
-  if (!opportunity) return <div>Opportunity not found</div>;
 
   return (
     <Container

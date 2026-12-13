@@ -10,6 +10,9 @@ import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { getProduct } from "../get-product";
 
+// A uuid: the reader returns null for any other id before it queries.
+const ID = "11111111-1111-1111-1111-111111111111";
+
 const gs = getSession as jest.MockedFunction<typeof getSession>;
 const fu = prismadb.users.findUnique as jest.MockedFunction<typeof prismadb.users.findUnique>;
 const findProd = prismadb.crm_Products.findUnique as jest.MockedFunction<typeof prismadb.crm_Products.findUnique>;
@@ -21,7 +24,7 @@ beforeEach(() => {
 describe("getProduct auth gate", () => {
   it("returns null when unauthenticated", async () => {
     gs.mockResolvedValue(null as any);
-    const res = await getProduct("p1");
+    const res = await getProduct(ID);
     expect(res).toBeNull();
     expect(findProd).not.toHaveBeenCalled();
   });
@@ -29,9 +32,9 @@ describe("getProduct auth gate", () => {
   it("returns row when authenticated", async () => {
     gs.mockResolvedValue({ user: { id: "u" } } as any);
     fu.mockResolvedValue({ id: "u", role: "user" } as any);
-    findProd.mockResolvedValue({ id: "p1", name: "Widget" } as any);
-    const res = await getProduct("p1");
-    expect(res).toMatchObject({ id: "p1" });
+    findProd.mockResolvedValue({ id: ID, name: "Widget" } as any);
+    const res = await getProduct(ID);
+    expect(res).toMatchObject({ id: ID });
     expect(findProd).toHaveBeenCalled();
   });
 });

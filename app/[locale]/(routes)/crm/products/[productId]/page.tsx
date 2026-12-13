@@ -5,6 +5,9 @@ import { requireAuthenticated } from "@/lib/authz";
 import { getProductPanels } from "@/lib/plugins/slots";
 import { PluginSlot } from "@/lib/plugins/ui/PluginSlot";
 import { getProduct } from "@/actions/crm/products/get-product";
+import { getArchivedProduct } from "@/actions/crm/products/get-archived-product";
+import { restoreProduct } from "@/actions/crm/products/restore-product";
+import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
 import { getProductCategories } from "@/actions/crm/products/get-product-categories";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -32,7 +35,30 @@ const ProductPage = async (props: ProductDetailPageProps) => {
     getAllCrmData(),
   ]);
 
-  if (!product) return <div>Product not found</div>;
+  if (!product) {
+    // An archived product, for a manager or admin (who restoreProduct allows); everyone else gets "not found".
+    const archived = await getArchivedProduct(productId);
+    if (!archived) return <div>Product not found</div>;
+    const tc = await getTranslations("Common");
+    const p = archived.record;
+    return (
+      <Container title={`Product: ${p.name}`} description={`Status: ${p.status}`}>
+        <ArchivedRecordView
+          archived={archived}
+          recordId={p.id}
+          name={p.name}
+          restore={restoreProduct}
+          fields={[
+            { label: "SKU", value: p.sku },
+            { label: "Type", value: p.type },
+            { label: "Category", value: p.category?.name },
+            { label: "Unit price", value: `${p.unit_price.toString()} ${p.currency}` },
+            { label: tc("description"), value: p.description },
+          ]}
+        />
+      </Container>
+    );
+  }
 
   // Serialize decimal values for client components
   const serializedProduct = serializeDecimals(product);
