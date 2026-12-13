@@ -1,11 +1,13 @@
+import { protectFormula } from "./csv-formula";
 import { TARGET_FIELDS } from "./target-fields";
 
 // Builds CSV/XLSX exports of targets using the same field set the
 // import mapping supports, so exported files can be re-imported as-is.
 // exceljs is loaded lazily so it never lands in the main client bundle.
 
-function escapeCsvValue(value: string): string {
-  if (value.includes(",") || value.includes('"') || value.includes("\n")) {
+function escapeCsvValue(raw: string): string {
+  const value = protectFormula(raw);
+  if (/[,"\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`;
   }
   return value;

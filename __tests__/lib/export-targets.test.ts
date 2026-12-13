@@ -3,6 +3,7 @@ import {
   buildTargetsCsv,
   buildTargetsXlsxBuffer,
 } from "@/lib/spreadsheet/export-targets";
+import { parseSpreadsheetFile } from "@/lib/spreadsheet/parse";
 import { TARGET_FIELDS } from "@/lib/spreadsheet/target-fields";
 
 const col = (key: string) => TARGET_FIELDS.findIndex((f) => f.key === key);
@@ -34,6 +35,36 @@ describe("buildTargetsCsv", () => {
     expect(csv).toContain('"Do""e"');
     expect(csv).toContain('"Acme, Inc."');
     expect(csv).toContain('"l1\nl2"');
+  });
+});
+
+describe("values a spreadsheet would read as a formula", () => {
+  const companyCell = (company: string) => {
+    const row = buildTargetsCsv([{ company }]).split("\n").slice(1).join("\n");
+    return row.replace(/^,*|,*$/g, "");
+  };
+
+  it.each([
+    ["=SUM(1,2)", `"'=SUM(1,2)"`],
+    ["+SUM(1)", "'+SUM(1)"],
+    ["-SUM(1)", "'-SUM(1)"],
+    ["@SUM(1)", "'@SUM(1)"],
+    ["\t=1", "'\t=1"],
+    ["\r=1", `"'\r=1"`],
+    ["a\r=1", `"a\r=1"`],
+  ])("writes %j as text", (value, cell) => {
+    expect(companyCell(value)).toBe(cell);
+  });
+
+  it.each(["+420 777 123 456", "+1 (555) 123-4567", "+49.30/1234", "Acme = us", "a@b.cz"])("leaves %s as it is", (value) => {
+    expect(companyCell(value)).toBe(value);
+  });
+
+  it("gives the same data back when the file is imported again", async () => {
+    const values = ["=SUM(1,2)", "+SUM(1)", "-SUM(1)", "@handle", "\t=1", "\r=1", "+420 777 123 456", "'=1", "''+x", "'quoted'", "O'Neil", "- note\n- note"];
+    const csv = buildTargetsCsv(values.map((company) => ({ last_name: "Doe", company })));
+    const rows = await parseSpreadsheetFile(new File([csv], "targets.csv"));
+    expect(rows.map((r) => r[TARGET_FIELDS[col("company")].label])).toEqual(values);
   });
 });
 
