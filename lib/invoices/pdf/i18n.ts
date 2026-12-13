@@ -73,7 +73,7 @@ const CZ: PdfStrings = {
   discount: "Sleva",
   vat: "DPH",
   lineTotal: "Celkem",
-  subtotal: "Mezisouce",
+  subtotal: "Mezisoucet",
   vatTotal: "DPH celkem",
   grandTotal: "Celkem k uhrade",
   paymentInstructions: "Platebni udaje",
@@ -85,7 +85,7 @@ const CZ: PdfStrings = {
   of: "z",
 };
 
-const bundles: Record<string, PdfStrings> = { en: EN, cs: CZ };
+const bundles: Record<string, PdfStrings> = { en: EN, cz: CZ }; // by the stored user language
 
 export function getPdfStrings(locale: string): PdfStrings {
   return bundles[locale] ?? EN;
