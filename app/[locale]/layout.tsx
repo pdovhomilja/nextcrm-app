@@ -69,7 +69,7 @@ export default async function RootLayout(props: Props) {
     <html lang={locale} dir={dir} suppressHydrationWarning>
       <body className={font.className + " min-h-screen"}>
         <DirectionProvider dir={dir}>
-          <NextIntlClientProvider locale={locale} messages={messages}>
+          <NextIntlClientProvider messages={messages}>
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
               {children}
             </ThemeProvider>

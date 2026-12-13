@@ -156,7 +156,7 @@
       "updateDescription": "Upravte údaje o kontaktu",
       "deleted": "Kontakt byl smazán",
       "deleteFailed": "Při mazání kontaktu se něco pokazilo. Zkuste to prosím znovu.",
-      "enrichSelected": "Obohatit {count, plural, =1 {{count} kontakt} =2 {{count} kontakty} =3 {{count} kontakty} =4 {{count} kontakty} other {{count} kontaktů}}"
+      "enrichSelected": "Obohatit {count, plural, one {{count} kontakt} few {{count} kontakty} other {{count} kontaktů}}"
     },
     "opportunities": {
       "pageTitle": "Příležitosti",
@@ -1166,7 +1166,7 @@
     "clearFilters": "Zrušit filtry",
     "noResults": "Žádné výsledky.",
     "reset": "Resetovat",
-    "rowsSelected": "Vybráno {selected} z {total, plural, =1 {{total} řádku} other {{total} řádků}}.",
+    "rowsSelected": "Vybráno {selected} z {total, plural, one {{total} řádku} other {{total} řádků}}.",
     "rowsPerPage": "Řádků na stránku",
     "page": "Strana {page} z {total}",
     "goToFirst": "Přejít na první stránku",
@@ -1294,7 +1294,7 @@
       "updateTitle": "Upravit cílovou osobu – {name}",
       "updateDescription": "Upravte údaje o cílové osobě",
       "deleted": "Cílová osoba byla smazána",
-      "enrichSelected": "Obohatit {count, plural, =1 {{count} cílovou osobu} =2 {{count} cílové osoby} =3 {{count} cílové osoby} =4 {{count} cílové osoby} other {{count} cílových osob}}",
+      "enrichSelected": "Obohatit {count, plural, one {{count} cílovou osobu} few {{count} cílové osoby} other {{count} cílových osob}}",
       "export": "Exportovat",
       "exportCsv": "Exportovat CSV",
       "exportExcel": "Exportovat Excel"

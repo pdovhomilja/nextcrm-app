@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { appLocale } from "@/i18n/intl-locale";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import {
   Select,
@@ -14,7 +15,7 @@ import { toast } from "sonner";
 import { setLanguage } from "@/actions/user/set-language";
 
 export function LanguageForm({ userId }: { userId: string }) {
-  const locale = useLocale();
+  const locale = appLocale(useLocale());
   const router = useRouter();
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
