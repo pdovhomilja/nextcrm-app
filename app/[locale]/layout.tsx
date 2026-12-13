@@ -12,6 +12,7 @@ import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { DirectionProvider } from "@/app/providers/DirectionProvider";
 import { ThemeProvider } from "@/app/providers/ThemeProvider";
 import { getDirection } from "@/i18n/direction";
+import { intlLocale, type AppLocale } from "@/i18n/intl-locale";
 
 const inter = Inter({ subsets: ["latin"] });
 // Inter has no Arabic glyphs. Not preloaded, so the other locales never fetch it.
@@ -66,7 +67,7 @@ export default async function RootLayout(props: Props) {
   const font = dir === "rtl" ? notoSansArabic : inter;
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
+    <html lang={intlLocale(locale as AppLocale)} dir={dir} suppressHydrationWarning>
       <body className={font.className + " min-h-screen"}>
         <DirectionProvider dir={dir}>
           <NextIntlClientProvider messages={messages}>
