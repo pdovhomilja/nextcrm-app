@@ -1,7 +1,7 @@
 import type { RecordData } from "@nextcrm/plugin-sdk";
 import { runSync } from "../sync";
 import { K } from "../store";
-import { company, mk, now, person } from "./helpers";
+import { company, mk, now, person, type TestCtx } from "./helpers";
 
 it("imports people under linked customers as contacts and updates them in place (Review Focus 1)", async () => {
   const accounts: RecordData[] = [];
@@ -29,4 +29,36 @@ it("links an existing contact with the same email instead of creating one", asyn
   await runSync(ctx, client, now);
   expect(await ctx.data.contacts.find({})).toHaveLength(1);
   expect(await ctx.store.get(K.contact(11))).toEqual({ contactId: expect.any(String) });
+});
+
+describe("two people of one customer with the same email", () => {
+  const people = () => [company(1), person(11, 1, { name: "Jan Novak", email: "info@x.example" }), person(12, 1, { name: "Eva Mala", email: "INFO@x.example" })];
+  const linkOf = async (ctx: TestCtx, id: number) => (await ctx.store.get<{ contactId: string }>(K.contact(id)))?.contactId;
+
+  it("get a contact each when imported together", async () => {
+    const { ctx, client } = mk(people());
+    await runSync(ctx, client, now);
+    expect((await ctx.data.contacts.find({})).map((c) => c.last_name)).toEqual(["Novak", "Mala"]);
+    expect(await linkOf(ctx, 11)).not.toBe(await linkOf(ctx, 12));
+  });
+
+  it("only the first one takes the existing contact with that email", async () => {
+    const accounts: RecordData[] = [{ id: "a1", name: "Co 1", deletedAt: null }];
+    const { ctx, client } = mk(people(), accounts);
+    await ctx.store.set(K.partner(1), { accountId: "a1" });
+    const known = await ctx.data.contacts.create({ last_name: "Known", email: "info@x.example", accountsIDs: "a1" });
+    await runSync(ctx, client, now);
+    expect((await ctx.data.contacts.find({})).map((c) => c.last_name)).toEqual(["Novak", "Mala"]);
+    expect(await linkOf(ctx, 11)).toBe(known.id);
+  });
+
+  it("the second one gets his own contact when he is added in a later sync", async () => {
+    const [co, jan, eva] = people();
+    const partners: RecordData[] = [co, jan];
+    const { ctx, client } = mk(partners);
+    await runSync(ctx, client, now);
+    partners.push({ ...eva, write_date: "2026-10-13 07:59:00" });
+    await runSync(ctx, client, new Date(now.getTime() + 60_000));
+    expect((await ctx.data.contacts.find({})).map((c) => c.last_name)).toEqual(["Novak", "Mala"]);
+  });
 });
