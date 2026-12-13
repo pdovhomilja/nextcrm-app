@@ -175,6 +175,7 @@ describe.each([
     await runJob(job, { campaignId });
 
     expect(mailedTo()).toEqual([live.email]);
+    expect(await sendsOf(campaignId)).toMatchObject([{ target_id: live.id }]);
     expect((await campaignState(campaignId)).status).toBe("sent");
   });
 
@@ -186,6 +187,7 @@ describe.each([
     await runJob(job, { campaignId });
 
     expect(mailedTo()).toEqual([live.email]);
+    expect(await sendsOf(campaignId)).toMatchObject([{ target_id: live.id }]);
   });
 
   it("mails an address once when only one of its targets and lists is live", async () => {
@@ -339,7 +341,9 @@ describe("a follow-up", () => {
     await deleteTarget(boss, archived.id);
     await deleteTargetList(boss, seeded.lists[1]);
 
-    await runSends(await followUp(seeded));
+    const queued = await followUp(seeded);
+    expect(queued).toHaveLength(1);
+    await runSends(queued);
 
     expect(mailedTo()).toEqual([live.email]);
     // The first email stays in the history.
@@ -434,9 +438,12 @@ it("the unsubscribe link of an archived target still works", async () => {
 
 describe("the number of recipients shown", () => {
   /** The number in All Campaigns and on the campaign's page, which must agree. */
-  async function shownFor(campaignId: string) {
+  async function shownFor(campaignId: string, unsent = 0) {
     const inTable = (await getCampaigns()).find((c) => c.id === campaignId)?.recipients;
-    expect((await getCampaign(campaignId))?.recipients).toBe(inTable);
+    const page = await getCampaign(campaignId);
+    expect(page?.recipients).toBe(inTable);
+    // Its table lists the same people, once their sends exist.
+    if (page?.sends.length) expect(page.sends).toHaveLength(inTable as number - unsent);
     return inTable;
   }
 
@@ -502,7 +509,7 @@ describe("the number of recipients shown", () => {
     await insertList(campaignId, [(await insertTarget(archived.email)).id]);
     await deleteTarget(boss, archived.id);
 
-    const paused = await shownFor(campaignId);
+    const paused = await shownFor(campaignId, 1);
     await resume(campaignId);
 
     expect(mailedTo()).toEqual([archived.email]);

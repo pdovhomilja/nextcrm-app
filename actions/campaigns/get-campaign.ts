@@ -60,5 +60,5 @@ export const getCampaign = async (id: string) => {
       },
     },
   });
-  return campaign && { ...campaign, recipients: await countCampaignRecipients(user, campaign) };
+  return campaign && { ...campaign, recipients: (await countCampaignRecipients(user, [id])).get(id) ?? 0 };
 };

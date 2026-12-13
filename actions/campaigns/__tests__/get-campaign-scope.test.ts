@@ -1,4 +1,8 @@
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
+jest.mock("@/lib/campaigns/recipient-count", () => ({
+  ...jest.requireActual("@/lib/campaigns/recipient-count"),
+  countCampaignRecipients: jest.fn(async () => new Map([["c1", 3]])),
+}));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn() },
@@ -42,7 +46,7 @@ describe("getCampaign scope", () => {
     const detail = { id: "c1", name: "Spring blast" };
     (prismadb.crm_campaigns.findUnique as jest.Mock).mockResolvedValue(detail);
     const res = await getCampaign("c1");
-    expect(res).toEqual(detail);
+    expect(res).toEqual({ ...detail, recipients: 3 });
     const assertCall = (prismadb.crm_campaigns.findFirst as jest.Mock).mock.calls[0][0];
     expect(assertCall.where.id).toBe("c1");
     expect(assertCall.where.created_by).toBe("u1");
@@ -55,7 +59,7 @@ describe("getCampaign scope", () => {
     const detail = { id: "c1" };
     (prismadb.crm_campaigns.findUnique as jest.Mock).mockResolvedValue(detail);
     const res = await getCampaign("c1");
-    expect(res).toEqual(detail);
+    expect(res).toEqual({ ...detail, recipients: 3 });
     const assertCall = (prismadb.crm_campaigns.findFirst as jest.Mock).mock.calls[0][0];
     expect(assertCall.where.created_by).toBeUndefined();
     expect(assertCall.where.AND).toEqual([CAMPAIGN_NOT_DELETED]);

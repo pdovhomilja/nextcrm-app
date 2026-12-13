@@ -35,8 +35,8 @@ export function Step3Audience({
   // Counted on the server with the rules of the send; null while it is loading.
   const [recipients, setRecipients] = useState<number | null>(null);
   useEffect(() => {
+    if (selected.size === 0) return;
     let current = true;
-    setRecipients(null);
     countRecipients(Array.from(selected)).then(
       (count) => current && setRecipients(count),
       () => undefined
@@ -47,6 +47,7 @@ export function Step3Audience({
   }, [selected]);
 
   const toggle = (id: string) => {
+    setRecipients(null);
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
