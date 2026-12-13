@@ -16,6 +16,7 @@ jest.mock("@/lib/resend", () => ({
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit-log";
+import resendHelper from "@/lib/resend";
 import { inviteUser } from "../invite-user";
 
 const gs = getSession as jest.MockedFunction<typeof getSession>;
@@ -72,6 +73,18 @@ describe("inviteUser", () => {
     expect(writeAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "user", entityId: "new-1", action: "created", userId: "a" })
     );
+  });
+
+  it("answers with a fixed message when the mail client cannot be created", async () => {
+    asAdmin();
+    (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw mail error"));
+    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+
+    const res = await inviteUser(input);
+    expect(res).toEqual({ error: "Resend API key is not configured" });
+    expect(create).not.toHaveBeenCalled();
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
   });
 
   it("writes no audit row when the user already exists", async () => {

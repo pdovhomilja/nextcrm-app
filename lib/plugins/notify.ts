@@ -11,7 +11,10 @@ export async function sendPluginNotification(pluginId: string, input: NotifyInpu
     .filter((u) => u.email && (ids.has(u.id) || roles.has(mapLegacyRole(u.role))))
     .map((u) => u.email);
   if (!to.length) return;
-  const resend = await resendHelper();
+  // Plugins write this error to the log admins see. Not the original text: it can quote a malformed API key.
+  const resend = await resendHelper().catch(() => {
+    throw new Error("Resend API key is not configured");
+  });
   // One message per recipient: recipients must not see each other's addresses.
   for (const email of to) {
     await resend.emails.send({
