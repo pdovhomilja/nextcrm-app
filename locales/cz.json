@@ -139,6 +139,7 @@
       "deleteFailed": "Při mazání firmy se něco pokazilo. Zkuste to prosím znovu.",
       "status": {
         "Active": "Aktivní",
+        "Inactive": "Neaktivní",
         "IN_PROGRESS": "Probíhá"
       }
     },

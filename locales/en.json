@@ -136,6 +136,7 @@
       "deleteFailed": "Something went wrong while deleting account. Please try again.",
       "status": {
         "Active": "Active",
+        "Inactive": "Inactive",
         "IN_PROGRESS": "In progress"
       }
     },

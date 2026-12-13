@@ -136,6 +136,7 @@
       "deleteFailed": "Beim Löschen des Unternehmens ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
       "status": {
         "Active": "Aktiv",
+        "Inactive": "Inaktiv",
         "IN_PROGRESS": "In Bearbeitung"
       }
     },

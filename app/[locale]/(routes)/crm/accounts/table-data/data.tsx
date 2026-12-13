@@ -10,6 +10,10 @@ export const statuses = [
     icon: QuestionMarkCircledIcon,
   },
   {
+    value: "Inactive",
+    icon: CircleIcon,
+  },
+  {
     value: "IN_PROGRESS",
     icon: StopwatchIcon,
   },

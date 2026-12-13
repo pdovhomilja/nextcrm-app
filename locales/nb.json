@@ -136,6 +136,7 @@
       "deleteFailed": "Noe gikk galt under sletting av kunden. Prøv igjen.",
       "status": {
         "Active": "Aktiv",
+        "Inactive": "Inaktiv",
         "IN_PROGRESS": "Pågår"
       }
     },
