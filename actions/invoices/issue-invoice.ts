@@ -9,6 +9,7 @@ import { mapLegacyRole } from "@/lib/authz";
 import { consumeNextNumber } from "@/lib/invoices/numbering";
 import { fetchFxRate } from "@/lib/invoices/fx";
 import { issueInvoiceSchema } from "@/types/invoice";
+import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import type { InvoicePdfData, PdfParty } from "@/lib/invoices/pdf/templates/default-invoice";
@@ -117,6 +118,7 @@ export async function issueInvoice(raw: unknown) {
           taxableSupplyDate,
           dueDate,
           billingSnapshot,
+          pdfLanguage: invoicePdfLanguage(invoice),
           baseCurrency: settings.baseCurrency,
           fxRateToBase: fxRate.toString(),
           subtotal: totals.subtotal.toString(),
@@ -172,7 +174,7 @@ export async function issueInvoice(raw: unknown) {
       issueDate: result.issueDate!.toISOString().slice(0, 10),
       dueDate: result.dueDate?.toISOString().slice(0, 10),
       taxableSupplyDate: result.taxableSupplyDate?.toISOString().slice(0, 10),
-      locale: user.userLanguage ?? "en",
+      locale: invoicePdfLanguage(result),
       currency: result.currency,
       supplier,
       customer,

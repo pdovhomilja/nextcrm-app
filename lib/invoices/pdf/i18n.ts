@@ -85,8 +85,50 @@ const CZ: PdfStrings = {
   of: "z",
 };
 
-const bundles: Record<string, PdfStrings> = { en: EN, cz: CZ }; // by the stored user language
+/** The languages that have PDF texts, named as in the `Language` enum. */
+export const PDF_LANGUAGES = ["en", "cz"] as const;
+export type PdfLanguage = (typeof PDF_LANGUAGES)[number];
 
-export function getPdfStrings(locale: string): PdfStrings {
-  return bundles[locale] ?? EN;
+const bundles: Record<PdfLanguage, PdfStrings> = { en: EN, cz: CZ };
+
+export function getPdfStrings(language: string): PdfStrings {
+  return bundles[language as PdfLanguage] ?? EN;
+}
+
+/** Lower case without diacritics, so "ČESKÁ REPUBLIKA" and "ceska republika" are the same. */
+const normalize = (country: string) =>
+  country.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+// Czechia and Slovakia as codes and as names in the languages of the app
+const CZECH_PDF_COUNTRIES = new Set(
+  [
+    "CZ", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "Česko", "Česká republika",
+    "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "Den tsjekkiske republikk",
+    "التشيك", "جمهورية التشيك",
+    "SK", "SVK", "Slovakia", "Slovak Republic", "The Slovak Republic", "Slovensko", "Slovenská republika",
+    "Slowakei", "Slowakische Republik", "Словаччина", "Словацька Республіка", "Den slovakiske republikk",
+    "سلوفاكيا", "جمهورية سلوفاكيا",
+  ].map(normalize),
+);
+
+/** The country of an account is free text. An unknown or missing one gives English. */
+export function pdfLanguageForCountry(country: string | null | undefined): PdfLanguage {
+  if (!country) return "en";
+  // "ČR" is checked with its diacritic: CR is the code of Costa Rica
+  if (country.trim().normalize("NFC").toLowerCase() === "čr") return "cz";
+  return CZECH_PDF_COUNTRIES.has(normalize(country)) ? "cz" : "en";
+}
+
+/**
+ * The language the PDF of an invoice is printed in. A draft without a chosen language follows the
+ * customer's country, and issuing stores the result. An issued invoice without one is older than
+ * the field, when every PDF came out in English, so it stays English.
+ */
+export function invoicePdfLanguage(invoice: {
+  status: string;
+  pdfLanguage: string | null;
+  account: { billing_country: string | null } | null;
+}): PdfLanguage {
+  if (invoice.pdfLanguage) return invoice.pdfLanguage as PdfLanguage;
+  return invoice.status === "DRAFT" ? pdfLanguageForCountry(invoice.account?.billing_country) : "en";
 }

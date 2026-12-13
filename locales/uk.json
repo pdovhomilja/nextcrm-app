@@ -830,7 +830,17 @@
       "bankName": "Назва банку",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Варіабельний символ"
+      "variableSymbol": "Варіабельний символ",
+      "pdfLanguage": "Мова PDF"
+    },
+    "pdfLanguages": {
+      "en": "Англійська",
+      "cz": "Чеська"
+    },
+    "pdfRegenerated": {
+      "title": "PDF створено повторно",
+      "previousFile": "Попередній файл: {key}",
+      "newFile": "Новий файл: {key}"
     },
     "actions": {
       "issue": "Виставити",

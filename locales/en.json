@@ -830,7 +830,17 @@
       "bankName": "Bank Name",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variable Symbol"
+      "variableSymbol": "Variable Symbol",
+      "pdfLanguage": "PDF language"
+    },
+    "pdfLanguages": {
+      "en": "English",
+      "cz": "Czech"
+    },
+    "pdfRegenerated": {
+      "title": "PDF regenerated",
+      "previousFile": "Previous file: {key}",
+      "newFile": "New file: {key}"
     },
     "actions": {
       "issue": "Issue",

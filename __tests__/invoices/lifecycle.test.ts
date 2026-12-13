@@ -59,6 +59,8 @@ jest.mock("@/lib/invoices/storage", () => ({
   uploadInvoicePdf: jest.fn().mockResolvedValue("invoices/test/fake.pdf"),
 }));
 
+jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+
 /* ------------------------------------------------------------------
  * Imports
  * ------------------------------------------------------------------ */
@@ -69,6 +71,9 @@ import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
 import { addPayment } from "@/actions/invoices/add-payment";
+import { regenerateInvoicePdf } from "@/actions/invoices/regenerate-pdf";
+import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
+import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import { fetchFxRate } from "@/lib/invoices/fx";
 import { prismadb } from "@/lib/prisma";
 
@@ -338,5 +343,158 @@ describe("Invoice lifecycle", () => {
     await expect(
       updateInvoice(draft.id, { publicNotes: "Should fail" })
     ).rejects.toThrow();
+  });
+});
+
+describe("Invoice PDF", () => {
+  let czechAccountId: string;
+
+  beforeAll(async () => {
+    czechAccountId = (
+      await prismadb.crm_Accounts.create({
+        data: { v: 0, name: "Lifecycle Czech Account", status: "Active", billing_country: "Česko" },
+      })
+    ).id;
+  });
+
+  afterAll(async () => {
+    await prismadb.invoices.deleteMany({ where: { accountId: czechAccountId } });
+    await prismadb.crm_Accounts.delete({ where: { id: czechAccountId } });
+  });
+
+  const read = (id: string) =>
+    prismadb.invoices.findUniqueOrThrow({
+      where: { id },
+      include: { activity: { orderBy: { createdAt: "asc" } } },
+    });
+
+  async function draft(overrides: Record<string, unknown> = {}) {
+    const invoice = await createInvoice(draftPayload({ accountId: czechAccountId, ...overrides }));
+    createdInvoiceIds.push(invoice.id);
+    return invoice.id;
+  }
+
+  async function issue(id: string, key = "invoices/first.pdf") {
+    jest.mocked(uploadInvoicePdf).mockResolvedValueOnce(key);
+    expect(await issueInvoice({ invoiceId: id })).toMatchObject({ status: "ISSUED" });
+  }
+
+  const printedLanguage = () => jest.mocked(renderInvoicePdf).mock.lastCall?.[0].locale;
+
+  it("is printed in the chosen language, whatever the country and the user's language", async () => {
+    const id = await draft({ pdfLanguage: "en" });
+    await issue(id);
+    expect(printedLanguage()).toBe("en");
+    expect((await read(id)).pdfLanguage).toBe("en");
+  });
+
+  it("is printed in the language of the customer's country when none was chosen, and keeps it", async () => {
+    const id = await draft();
+    expect((await read(id)).pdfLanguage).toBeNull();
+    await issue(id);
+    expect(printedLanguage()).toBe("cz"); // the user's language is English
+    expect((await read(id)).pdfLanguage).toBe("cz");
+
+    // Moving the customer abroad does not change the language of an issued invoice
+    await prismadb.crm_Accounts.update({ where: { id: czechAccountId }, data: { billing_country: "Austria" } });
+    expect(await regenerateInvoicePdf(id)).toMatchObject({ ok: true });
+    await prismadb.crm_Accounts.update({ where: { id: czechAccountId }, data: { billing_country: "Česko" } });
+    expect(printedLanguage()).toBe("cz");
+  });
+
+  it("takes a language only from those that have PDF texts", async () => {
+    await expect(createInvoice(draftPayload({ pdfLanguage: "de" }))).rejects.toThrow();
+  });
+
+  it("changes the language of a draft only when the edit sends one", async () => {
+    const id = await draft({ pdfLanguage: "en" });
+    await updateInvoice(id, { publicNotes: "note" });
+    expect((await read(id)).pdfLanguage).toBe("en");
+    await updateInvoice(id, { pdfLanguage: "cz" });
+    expect((await read(id)).pdfLanguage).toBe("cz");
+  });
+
+  it("keeps a chosen language in a duplicate; one that came from the country follows it again", async () => {
+    const chosen = await draft({ pdfLanguage: "en" });
+    const fromCountry = await draft();
+    await issue(chosen);
+    await issue(fromCountry);
+
+    const copies = [await duplicateInvoice(chosen), await duplicateInvoice(fromCountry)];
+    createdInvoiceIds.push(...copies.map((c) => c.id));
+    expect(copies.map((c) => c.pdfLanguage)).toEqual(["en", null]);
+  });
+
+  it("stays English when an invoice from before the field is regenerated", async () => {
+    const id = await draft();
+    await issue(id);
+    await prismadb.invoices.update({ where: { id }, data: { pdfLanguage: null } });
+    mockGetUser.mockResolvedValueOnce({ id: mockSessionUser.id, role: "admin", userLanguage: "cz" });
+
+    expect(await regenerateInvoicePdf(id)).toMatchObject({ ok: true });
+    expect(printedLanguage()).toBe("en");
+  });
+
+  it("records who regenerated the PDF, the old file and the new one, and changes nothing else", async () => {
+    const id = await draft();
+    await issue(id, "invoices/first.pdf");
+    const before = await read(id);
+
+    jest.mocked(uploadInvoicePdf).mockResolvedValueOnce("invoices/second.pdf");
+    expect(await regenerateInvoicePdf(id)).toMatchObject({ ok: true });
+
+    const after = await read(id);
+    expect(after.activity.at(-1)).toMatchObject({
+      action: "PDF_REGENERATED",
+      actorId: mockSessionUser.id,
+      meta: { previousKey: "invoices/first.pdf", key: "invoices/second.pdf" },
+    });
+    expect(after).toEqual({
+      ...before,
+      pdfStorageKey: "invoices/second.pdf",
+      pdfGeneratedAt: expect.any(Date),
+      updatedAt: expect.any(Date),
+      activity: [...before.activity, expect.anything()],
+    });
+  });
+
+  it("keeps pointing at the old file when the upload or the database write fails", async () => {
+    const id = await draft();
+    await issue(id);
+    const before = await read(id);
+
+    jest.mocked(uploadInvoicePdf).mockRejectedValueOnce(new Error("storage down"));
+    expect(await regenerateInvoicePdf(id)).toMatchObject({ ok: false });
+    expect(await read(id)).toEqual(before);
+
+    // The activity row cannot be written for a user that does not exist
+    mockGetUser.mockResolvedValueOnce({ id: TEST_USER_ID_PLACEHOLDER, role: "admin" });
+    jest.mocked(uploadInvoicePdf).mockResolvedValueOnce("invoices/second.pdf");
+    expect(await regenerateInvoicePdf(id)).toMatchObject({ ok: false });
+    expect(await read(id)).toEqual(before);
+  });
+
+  it("leaves a full trail when the PDF is regenerated twice at once", async () => {
+    const id = await draft();
+    await issue(id, "invoices/0.pdf");
+
+    let upload = 0;
+    let release = () => {};
+    const bothUploaded = new Promise<void>((resolve) => (release = resolve));
+    const uploadTogether = async () => {
+      const key = `invoices/${++upload}.pdf`;
+      if (upload === 2) release();
+      await bothUploaded;
+      return key;
+    };
+    jest.mocked(uploadInvoicePdf).mockImplementationOnce(uploadTogether).mockImplementationOnce(uploadTogether);
+    await Promise.all([regenerateInvoicePdf(id), regenerateInvoicePdf(id)]);
+
+    const { pdfStorageKey, activity } = await read(id);
+    const steps = activity.filter((a) => a.action === "PDF_REGENERATED").map((a) => a.meta as { previousKey: string; key: string });
+    const first = steps.find((s) => s.previousKey === "invoices/0.pdf");
+    const second = steps.find((s) => s.previousKey === first?.key);
+    expect(steps).toHaveLength(2);
+    expect(second?.key).toBe(pdfStorageKey);
   });
 });

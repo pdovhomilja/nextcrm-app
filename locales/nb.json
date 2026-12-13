@@ -830,7 +830,17 @@
       "bankName": "Banknavn",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variabelt symbol"
+      "variableSymbol": "Variabelt symbol",
+      "pdfLanguage": "PDF-språk"
+    },
+    "pdfLanguages": {
+      "en": "Engelsk",
+      "cz": "Tsjekkisk"
+    },
+    "pdfRegenerated": {
+      "title": "PDF generert på nytt",
+      "previousFile": "Forrige fil: {key}",
+      "newFile": "Ny fil: {key}"
     },
     "actions": {
       "issue": "Utsted",

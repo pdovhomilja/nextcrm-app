@@ -139,9 +139,11 @@ function typeTitle(type: InvoicePdfData["type"], t: PdfStrings): string {
   }
 }
 
+const STARTS_IN_ARABIC = new RegExp("^\\P{L}*\\p{Script=Arabic}", "u");
+
 /** A text that starts with an Arabic letter reads from the right, as `dir="auto"` does on a page. */
 function textDirection(text: string) {
-  return /^\P{L}*\p{Script=Arabic}/u.test(text) ? s.rtl : {};
+  return STARTS_IN_ARABIC.test(text) ? s.rtl : {};
 }
 
 function PartyBlock({ party, label }: { party: PdfParty; label: string }) {

@@ -1,10 +1,14 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { isolate } from "@/i18n/isolate";
+
 interface Activity {
   id: string;
   action: string;
   meta: Record<string, unknown> | null;
   createdAt: string;
+  actor: { name: string | null } | null;
 }
 
 interface ActivityLogProps {
@@ -24,6 +28,8 @@ const ACTION_LABELS: Record<string, string> = {
 };
 
 export function ActivityLog({ activities }: ActivityLogProps) {
+  const t = useTranslations("InvoicesPage.pdfRegenerated");
+
   if (activities.length === 0) {
     return (
       <p className="text-sm text-muted-foreground py-4">No activity yet</p>
@@ -37,11 +43,30 @@ export function ActivityLog({ activities }: ActivityLogProps) {
           <div className="w-2 h-2 mt-2 rounded-full bg-primary flex-shrink-0" />
           <div className="text-sm">
             <p className="font-medium">
-              {ACTION_LABELS[a.action] ?? a.action}
+              {a.action === "PDF_REGENERATED"
+                ? t("title")
+                : (ACTION_LABELS[a.action] ?? a.action)}
             </p>
             <p className="text-muted-foreground text-xs">
-              {new Date(a.createdAt).toLocaleString()}
+              <bdi>{new Date(a.createdAt).toLocaleString()}</bdi>
+              {a.actor?.name && (
+                <>
+                  {" · "}
+                  <bdi>{a.actor.name}</bdi>
+                </>
+              )}
             </p>
+            {a.action === "PDF_REGENERATED" && (
+              <p className="text-muted-foreground text-xs break-all">
+                {typeof a.meta?.previousKey === "string" && (
+                  <>
+                    {isolate(t("previousFile", { key: a.meta.previousKey }), a.meta.previousKey)}
+                    <br />
+                  </>
+                )}
+                {isolate(t("newFile", { key: String(a.meta?.key) }), String(a.meta?.key))}
+              </p>
+            )}
           </div>
         </div>
       ))}

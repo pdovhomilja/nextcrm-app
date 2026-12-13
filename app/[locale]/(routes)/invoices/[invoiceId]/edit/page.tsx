@@ -83,6 +83,8 @@ export default async function EditInvoicePage({ params }: Props) {
     variableSymbol: invoice.variableSymbol,
     publicNotes: invoice.publicNotes,
     internalNotes: invoice.internalNotes,
+    pdfLanguage: invoice.pdfLanguage,
+    accountCountry: invoice.account.billing_country,
     lineItems: invoice.lineItems.map((li) => ({
       productId: li.productId,
       description: li.description,

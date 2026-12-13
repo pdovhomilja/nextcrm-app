@@ -830,7 +830,17 @@
       "bankName": "اسم البنك",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "الرمز المتغير"
+      "variableSymbol": "الرمز المتغير",
+      "pdfLanguage": "لغة ملف PDF"
+    },
+    "pdfLanguages": {
+      "en": "الإنجليزية",
+      "cz": "التشيكية"
+    },
+    "pdfRegenerated": {
+      "title": "أُعيد إنشاء ملف PDF",
+      "previousFile": "الملف السابق: {key}",
+      "newFile": "الملف الجديد: {key}"
     },
     "actions": {
       "issue": "إصدار",

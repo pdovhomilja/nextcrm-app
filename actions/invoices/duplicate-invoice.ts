@@ -8,6 +8,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
+import { pdfLanguageForCountry } from "@/lib/invoices/pdf/i18n";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
 export async function duplicateInvoice(invoiceId: string) {
@@ -21,7 +22,10 @@ export async function duplicateInvoice(invoiceId: string) {
 
   const source = await prismadb.invoices.findUniqueOrThrow({
     where: { id: invoiceId },
-    include: { lineItems: { orderBy: { position: "asc" } } },
+    include: {
+      lineItems: { orderBy: { position: "asc" } },
+      account: { select: { billing_country: true } },
+    },
   });
 
   if (
@@ -51,6 +55,12 @@ export async function duplicateInvoice(invoiceId: string) {
       dueDate: source.dueDate,
       publicNotes: source.publicNotes,
       internalNotes: source.internalNotes,
+      // The language that came from the customer's country keeps following it, e.g. when
+      // the copy goes to another customer. Only a different choice is copied.
+      pdfLanguage:
+        source.pdfLanguage === pdfLanguageForCountry(source.account.billing_country)
+          ? null
+          : source.pdfLanguage,
       bankName: source.bankName,
       bankAccount: source.bankAccount,
       iban: source.iban,

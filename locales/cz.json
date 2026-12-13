@@ -833,7 +833,17 @@
       "bankName": "Název banky",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variabilní symbol"
+      "variableSymbol": "Variabilní symbol",
+      "pdfLanguage": "Jazyk PDF"
+    },
+    "pdfLanguages": {
+      "en": "Angličtina",
+      "cz": "Čeština"
+    },
+    "pdfRegenerated": {
+      "title": "PDF znovu vygenerováno",
+      "previousFile": "Původní soubor: {key}",
+      "newFile": "Nový soubor: {key}"
     },
     "actions": {
       "issue": "Vystavit",

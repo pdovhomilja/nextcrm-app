@@ -140,6 +140,7 @@ function buildUpdateData(input: Record<string, unknown>) {
     "variableSymbol",
     "publicNotes",
     "internalNotes",
+    "pdfLanguage",
   ] as const;
   for (const f of fields) {
     if (f in input) {
