@@ -32,7 +32,7 @@ Install it under **Admin → Plugins → Odoo connector**.
 | `fillOwners` | on | Give an existing account without an owner the CRM user of its Odoo salesperson. See [Owners](#owners). |
 | `timeZone` | `UTC` | The time zone the plugin's screens and emails show times in, for example `Europe/Prague`. |
 
-The secret `apiKey` holds the Odoo user's API key. It is stored encrypted.
+The secret `apiKey` holds the Odoo user's API key. It is stored encrypted. Spaces and line breaks around the key are removed; a key with one inside, or with other than plain printable characters, is refused. If a stored key breaks this rule, the plugin log says that `apiKey` is invalid and Odoo rejects the calls until you save a valid key.
 
 ## Dry run first
 

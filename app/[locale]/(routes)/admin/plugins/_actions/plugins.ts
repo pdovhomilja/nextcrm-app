@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { ZodError } from "zod";
 import { requireRole, AuthenticationError, AuthorizationError } from "@/lib/authz";
 import { installPlugin, savePluginSettings, setPluginEnabled, uninstallPlugin } from "@/lib/plugins/lifecycle";
 import { getPluginState } from "@/lib/plugins/state";
@@ -27,6 +28,7 @@ async function asAdmin(fn: (userId: string) => Promise<void>, path = "/admin/plu
     revalidatePath(path);
     return { ok: true };
   } catch (e) {
+    if (e instanceof ZodError) return { ok: false, error: e.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") };
     return { ok: false, error: e instanceof Error ? e.message : "Failed" };
   }
 }
