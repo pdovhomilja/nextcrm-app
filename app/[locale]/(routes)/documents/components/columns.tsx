@@ -8,20 +8,21 @@ import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { ProcessingStatusBadge } from "./processing-status-badge";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
-const MIME_LABELS: Record<string, { label: string; className: string }> = {
-  "application/pdf": { label: "PDF", className: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" },
-  "image/": { label: "IMG", className: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200" },
-  "application/vnd.openxmlformats": { label: "DOCX", className: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200" },
-  "application/msword": { label: "DOC", className: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200" },
-  "text/plain": { label: "TXT", className: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200" },
+const MIME_LABELS: Record<string, { name: string; className: string }> = {
+  "application/pdf": { name: "PDF", className: "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200" },
+  "image/": { name: "IMG", className: "bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200" },
+  "application/vnd.openxmlformats": { name: "DOCX", className: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200" },
+  "application/msword": { name: "DOC", className: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-200" },
+  "text/plain": { name: "TXT", className: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200" },
 };
 
 function getMimeLabel(mimeType: string) {
   for (const [key, value] of Object.entries(MIME_LABELS)) {
     if (mimeType.startsWith(key)) return value;
   }
-  return { label: "FILE", className: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200" };
+  return { name: null, className: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200" };
 }
 
 const TYPE_COLORS: Record<string, string> = {
@@ -31,21 +32,23 @@ const TYPE_COLORS: Record<string, string> = {
   OTHER: "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200",
 };
 
-export const columns: ColumnDef<DocumentRow>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<DocumentRow>[] => [
   {
     id: "select",
     header: ({ table }) => (
       <Checkbox
         checked={table.getIsAllPageRowsSelected()}
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
+        aria-label={t("DataTable.selectAll")}
       />
     ),
     cell: ({ row }) => (
       <Checkbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
+        aria-label={t("DataTable.selectRow")}
       />
     ),
     enableSorting: false,
@@ -53,8 +56,9 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     accessorKey: "createdAt",
+    meta: { title: t("DataTable.columns.date") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Date" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.date")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px] text-muted-foreground text-sm">
@@ -65,8 +69,9 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     accessorKey: "document_name",
+    meta: { title: t("DataTable.columns.document") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Document" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.document")} />
     ),
     cell: ({ row }) => {
       const mimeLabel = getMimeLabel(row.original.document_file_mimeType);
@@ -75,7 +80,7 @@ export const columns: ColumnDef<DocumentRow>[] = [
       return (
         <div className="flex items-start gap-3">
           <Badge variant="outline" className={`text-xs shrink-0 ${mimeLabel.className}`}>
-            {mimeLabel.label}
+            {mimeLabel.name ?? t("DocumentsPage.dataTable.fileType")}
           </Badge>
           <div className="min-w-0">
             <span className="font-medium truncate block">
@@ -83,7 +88,7 @@ export const columns: ColumnDef<DocumentRow>[] = [
             </span>
             {isProcessing ? (
               <span className="text-xs text-muted-foreground italic">
-                Generating summary...
+                {t("DocumentsPage.dataTable.summaryPending")}
               </span>
             ) : summary ? (
               <span className="text-xs text-muted-foreground line-clamp-1">
@@ -97,15 +102,16 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     accessorKey: "document_system_type",
+    meta: { title: t("DataTable.columns.type") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Type" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.type")} />
     ),
     cell: ({ row }) => {
       const type = row.getValue("document_system_type") as string | null;
       if (!type) return <span className="text-muted-foreground">—</span>;
       return (
-        <Badge variant="outline" className={`text-xs ${TYPE_COLORS[type] ?? ""}`}>
-          {type}
+        <Badge variant="outline" className={`text-xs uppercase ${TYPE_COLORS[type] ?? ""}`}>
+          {t(`DocumentsPage.type.${type}`)}
         </Badge>
       );
     },
@@ -113,8 +119,9 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     id: "account",
+    meta: { title: t("DataTable.columns.account") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Account" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.account")} />
     ),
     cell: ({ row }) => {
       const accounts = row.original.accounts;
@@ -128,8 +135,9 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     accessorKey: "processing_status",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => (
       <ProcessingStatusBadge status={row.getValue("processing_status")} />
@@ -138,12 +146,13 @@ export const columns: ColumnDef<DocumentRow>[] = [
   },
   {
     accessorKey: "assigned_to_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
     cell: ({ row }) => (
       <div className="w-[120px] text-sm">
-        {(row.getValue("assigned_to_user") as { name: string | null } | null)?.name ?? "Unassigned"}
+        {(row.getValue("assigned_to_user") as { name: string | null } | null)?.name ?? t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: false,

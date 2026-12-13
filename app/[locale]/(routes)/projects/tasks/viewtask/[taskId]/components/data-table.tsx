@@ -25,18 +25,32 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { getColumns } from "./columns";
+import { getColumnsTask } from "./columns-task";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
+import { useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+  /** The documents already connected to the task; otherwise the ones that can be connected. */
+  connected?: boolean;
   data: TData[];
 }
 
 export function TaskDataTable<TData, TValue>({
-  columns,
+  connected,
   data,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
+  const tAll = useTranslations();
+  const columns = React.useMemo(
+    () =>
+      (connected ? getColumnsTask(tAll) : getColumns(tAll)) as ColumnDef<
+        TData,
+        TValue
+      >[],
+    [tAll, connected]
+  );
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -113,7 +127,7 @@ export function TaskDataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

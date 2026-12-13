@@ -2,6 +2,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 
 const STATUS_STYLES: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
@@ -21,32 +22,18 @@ const STATUS_STYLES: Record<string, string> = {
     "bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400",
 };
 
-const STATUS_LABELS: Record<string, string> = {
-  DRAFT: "Draft",
-  ISSUED: "Issued",
-  SENT: "Sent",
-  PARTIALLY_PAID: "Partially Paid",
-  PAID: "Paid",
-  OVERDUE: "Overdue",
-  CANCELLED: "Cancelled",
-  DISPUTED: "Disputed",
-  REFUNDED: "Refunded",
-  WRITTEN_OFF: "Written Off",
-};
-
 interface StatusBadgeProps {
   status: string;
-  labels?: Record<string, string>;
 }
 
-export function StatusBadge({ status, labels }: StatusBadgeProps) {
-  const displayLabels = labels ?? STATUS_LABELS;
+export function StatusBadge({ status }: StatusBadgeProps) {
+  const t = useTranslations("InvoicesPage.status");
   return (
     <Badge
       variant="outline"
       className={cn("border-0 font-medium", STATUS_STYLES[status] ?? "")}
     >
-      {displayLabels[status] ?? status}
+      {status in STATUS_STYLES ? t(status) : status}
     </Badge>
   );
 }

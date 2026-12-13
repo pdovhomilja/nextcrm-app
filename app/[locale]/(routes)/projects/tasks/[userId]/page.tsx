@@ -3,8 +3,8 @@ import { getUserTasks } from "@/actions/projects/get-user-tasks";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import React from "react";
 import { TasksDataTable } from "../components/data-table";
-import { columns } from "../components/columns";
 import { getSession } from "@/lib/auth-server";
+import { getTranslations } from "next-intl/server";
 
 type TaskDetailPageProps = {
   params: Promise<{
@@ -16,16 +16,17 @@ type TaskDetailPageProps = {
 const TaskDetailPage = async (props: TaskDetailPageProps) => {
   const params = await props.params;
   const session = await getSession();
+  const t = await getTranslations("ProjectsPage.tasks");
   const { userId } = params;
 
   const tasks: any = await getUserTasks(userId);
 
   return (
     <Container
-      title={`${session?.user.name}'s Tasks`}
-      description={"Everything you need to know about tasks"}
+      title={t("userTitle", { name: session?.user.name ?? "" })}
+      description={t("userDescription")}
     >
-      <TasksDataTable data={tasks} columns={columns} />
+      <TasksDataTable data={tasks} />
     </Container>
   );
 };

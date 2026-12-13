@@ -10,12 +10,15 @@ import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
 import Link from "next/link";
+import type { useTranslations } from "next-intl";
 
-export const columns: ColumnDef<Task>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<Task>[] => [
   {
     accessorKey: "date_created",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Date Created" />
+      <DataTableColumnHeader column={column} title={t("ProjectsPage.dataTable.dateCreated")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -27,13 +30,14 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "assigned_user",
+    meta: { title: t("DataTable.columns.assignedTo") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
       <div className="w-[150px]">
-        {row.original.assigned_user.name ?? "Unassigned"}
+        {row.original.assigned_user.name ?? t("DataTable.unassigned")}
       </div>
     ),
     enableSorting: true,
@@ -42,8 +46,9 @@ export const columns: ColumnDef<Task>[] = [
 
   {
     accessorKey: "title",
+    meta: { title: t("DataTable.columns.name") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
     cell: ({ row }) => (
       <Link href={`/projects/boards/${row.original.id}`}>
@@ -53,8 +58,9 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "description",
+    meta: { title: t("DataTable.columns.description") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Description" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.description")} />
     ),
     cell: ({ row }) => (
       <div className="w-[300px]">{row.getValue("description")}</div>
@@ -62,8 +68,9 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "visibility",
+    meta: { title: t("ProjectsPage.dataTable.visibility") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Visibility" />
+      <DataTableColumnHeader column={column} title={t("ProjectsPage.dataTable.visibility")} />
     ),
     cell: ({ row }) => {
       const status = visibility.find(
@@ -76,7 +83,9 @@ export const columns: ColumnDef<Task>[] = [
 
       return (
         <div className="flex w-[100px] items-center">
-          {status.label && <Badge variant="outline">{status.label}</Badge>}
+          <Badge variant="outline">
+            {t(`ProjectsPage.newProject.${status.value}`)}
+          </Badge>
         </div>
       );
     },

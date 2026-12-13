@@ -25,23 +25,29 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { getColumns } from "./columns";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
 import { BatchActionsBar } from "./batch-actions-bar";
 import { DocumentRow } from "../data/schema";
 import { Table as TanstackTable } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
   data: TData[];
   accounts?: { id: string; name: string }[];
 }
 
 export function DocumentsDataTable<TData, TValue>({
-  columns,
   data,
   accounts,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
+  const tAll = useTranslations();
+  const columns = React.useMemo(
+    () => getColumns(tAll) as ColumnDef<TData, TValue>[],
+    [tAll]
+  );
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -128,7 +134,7 @@ export function DocumentsDataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

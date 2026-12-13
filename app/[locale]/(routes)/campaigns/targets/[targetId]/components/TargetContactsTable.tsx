@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface TargetContact {
   id: string;
@@ -29,15 +31,18 @@ interface Props {
   contacts: TargetContact[];
 }
 
-const STATUS_BADGE: Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
-  COMPLETED: { label: "Enriched", variant: "default" },
-  RUNNING:   { label: "Running", variant: "secondary" },
-  PENDING:   { label: "Pending", variant: "outline" },
-  FAILED:    { label: "Failed", variant: "destructive" },
-  SKIPPED:   { label: "Skipped", variant: "outline" },
+const STATUS_VARIANT: Record<string, "default" | "secondary" | "destructive" | "outline"> = {
+  COMPLETED: "default",
+  RUNNING:   "secondary",
+  PENDING:   "outline",
+  FAILED:    "destructive",
+  SKIPPED:   "outline",
 };
 
 export function TargetContactsTable({ targetId, contacts: initialContacts }: Props) {
+  const t = useTranslations("Enrichment");
+  const tTable = useTranslations("DataTable");
+  const tCrm = useTranslations("CrmPage");
   const [contacts, setContacts] = useState(initialContacts);
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", linkedinUrl: "" });
@@ -57,9 +62,9 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
       setContacts((prev) => [...prev, created]);
       setOpen(false);
       setForm({ name: "", email: "", phone: "", linkedinUrl: "" });
-      toast.success("Contact added");
+      toast.success(t("targetContacts.added"));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to add contact");
+      toast.error(err instanceof Error ? listErrorText(tTable, err.message) : t("targetContacts.addFailed"));
     } finally {
       setSaving(false);
     }
@@ -74,36 +79,36 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
       setContacts((prev) =>
         prev.map((c) => c.id === contactId ? { ...c, enrichStatus: "RUNNING" } : c)
       );
-      toast.success("Enrichment started — you'll be notified when done");
+      toast.success(t("started"));
     } catch {
-      toast.error("Failed to start enrichment");
+      toast.error(t("startFailed"));
     }
   }
 
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium">Contacts</h3>
+        <h3 className="text-sm font-medium">{tCrm("contacts.viewTitle")}</h3>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button variant="outline" size="sm">Add Contact</Button>
+            <Button variant="outline" size="sm">{t("targetContacts.add")}</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add Contact</DialogTitle>
+              <DialogTitle>{t("targetContacts.add")}</DialogTitle>
             </DialogHeader>
             <form onSubmit={handleAddContact} className="space-y-4">
               <div className="space-y-1">
-                <Label htmlFor="name">Name</Label>
+                <Label htmlFor="name">{tTable("columns.personName")}</Label>
                 <Input
                   id="name"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="Jane Smith"
+                  placeholder={t("targetContacts.namePlaceholder")}
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t("field.email")}</Label>
                 <Input
                   id="email"
                   type="email"
@@ -113,7 +118,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="phone">Phone</Label>
+                <Label htmlFor="phone">{tTable("columns.phone")}</Label>
                 <Input
                   id="phone"
                   value={form.phone}
@@ -122,7 +127,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                 />
               </div>
               <div className="space-y-1">
-                <Label htmlFor="linkedinUrl">LinkedIn URL</Label>
+                <Label htmlFor="linkedinUrl">{t("field.social_linkedin")}</Label>
                 <Input
                   id="linkedinUrl"
                   value={form.linkedinUrl}
@@ -131,7 +136,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                 />
               </div>
               <Button type="submit" disabled={saving} className="w-full">
-                {saving ? "Adding…" : "Add Contact"}
+                {saving ? t("targetContacts.adding") : t("targetContacts.add")}
               </Button>
             </form>
           </DialogContent>
@@ -140,30 +145,30 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
 
       {contacts.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          No contacts yet. Run enrichment to discover C-level contacts, or add one manually.
+          {t("targetContacts.empty")}
         </p>
       ) : (
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>Title</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Phone</TableHead>
-              <TableHead>LinkedIn</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead>{tTable("columns.personName")}</TableHead>
+              <TableHead>{t("targetContacts.jobTitle")}</TableHead>
+              <TableHead>{t("field.email")}</TableHead>
+              <TableHead>{tTable("columns.phone")}</TableHead>
+              <TableHead>{t("targetContacts.linkedin")}</TableHead>
+              <TableHead>{tTable("columns.status")}</TableHead>
               <TableHead></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {contacts.map((contact) => {
-              const badge = STATUS_BADGE[contact.enrichStatus] ?? STATUS_BADGE.PENDING;
+              const status = contact.enrichStatus in STATUS_VARIANT ? contact.enrichStatus : "PENDING";
               return (
                 <TableRow key={contact.id}>
                   <TableCell className="font-medium">{contact.name ?? "—"}</TableCell>
                   <TableCell>{contact.title ?? "—"}</TableCell>
                   <TableCell>{contact.email ?? "—"}</TableCell>
-                  <TableCell>{contact.phone ?? "—"}</TableCell>
+                  <TableCell><bdi>{contact.phone ?? "—"}</bdi></TableCell>
                   <TableCell>
                     {contact.linkedinUrl ? (
                       <a
@@ -172,12 +177,14 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                         rel="noopener noreferrer"
                         className="text-sm text-blue-600 hover:underline"
                       >
-                        View
+                        {tTable("actions.view")}
                       </a>
                     ) : "—"}
                   </TableCell>
                   <TableCell>
-                    <Badge variant={badge.variant}>{badge.label}</Badge>
+                    <Badge variant={STATUS_VARIANT[status]}>
+                      {status === "COMPLETED" ? t("targetContacts.enriched") : t(`status.${status}`)}
+                    </Badge>
                   </TableCell>
                   <TableCell>
                     {(contact.enrichStatus === "PENDING" || contact.enrichStatus === "FAILED") && (
@@ -186,7 +193,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                         size="sm"
                         onClick={() => handleEnrichContact(contact.id)}
                       >
-                        Enrich
+                        {t("enrich")}
                       </Button>
                     )}
                   </TableCell>
