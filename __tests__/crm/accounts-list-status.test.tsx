@@ -7,7 +7,7 @@ import { getColumns } from "@/app/[locale]/(routes)/crm/accounts/table-component
 jest.mock("@/app/[locale]/(routes)/crm/accounts/table-components/data-table-row-actions", () => ({ DataTableRowActions: () => null }));
 (global as unknown as { React: typeof React }).React = React; // tsconfig compiles JSX the classic way in jest
 
-const t = createTranslator({ locale: "cz", messages: cz as never }) as unknown as Parameters<typeof getColumns>[0];
+const t = createTranslator({ locale: "cs", messages: cz as never }) as unknown as Parameters<typeof getColumns>[0];
 const statusCell = (stored: string | null) => {
   const column = getColumns(t).find((c) => "accessorKey" in c && c.accessorKey === "status")!;
   const html = renderToStaticMarkup((column.cell as (ctx: object) => React.ReactElement)({ row: { getValue: () => stored } }));
