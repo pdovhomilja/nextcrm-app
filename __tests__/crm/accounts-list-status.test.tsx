@@ -11,7 +11,7 @@ const t = createTranslator({ locale: "cz", messages: cz as never }) as unknown a
 const statusCell = (stored: string | null) => {
   const column = getColumns(t).find((c) => "accessorKey" in c && c.accessorKey === "status")!;
   const html = renderToStaticMarkup((column.cell as (ctx: object) => React.ReactElement)({ row: { getValue: () => stored } }));
-  return html.replace(/<[^>]+>/g, "");
+  return html.match(/[^<>]+(?=<\/)/)?.[0] ?? "";
 };
 
 // "Active" is written by the app, MCP, conversion and the ERP connectors; "Inactive" is the database default and
