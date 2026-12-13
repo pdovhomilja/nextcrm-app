@@ -33,6 +33,7 @@ export function DataTableRowActions<TData>({
   const router = useRouter();
   const t = useTranslations("ProductsPage");
   const tTable = useTranslations("DataTable");
+  const tCrm = useTranslations("CrmPage");
   const product = productsSchema.parse(row.original);
   const external = product.source === "EXTERNAL";
 
@@ -64,6 +65,7 @@ export function DataTableRowActions<TData>({
         onClose={() => setOpen(false)}
         onConfirm={onDelete}
         loading={loading}
+        description={tCrm("softDeleteDescription")}
       />
 
       <DropdownMenu>
