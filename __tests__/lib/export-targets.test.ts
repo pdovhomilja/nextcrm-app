@@ -49,19 +49,25 @@ describe("values a spreadsheet would read as a formula", () => {
     ["+SUM(1)", "'+SUM(1)"],
     ["-SUM(1)", "'-SUM(1)"],
     ["@SUM(1)", "'@SUM(1)"],
-    ["\t=1", "'\t=1"],
-    ["\r=1", `"'\r=1"`],
-    ["a\r=1", `"a\r=1"`],
+    ["\t=1", `"'\t=1"`],
+    ["\r=1", `"'\r'=1"`],
+    ["a\r=1", `"a\r'=1"`],
+    ["a\n=1", `"a\n'=1"`],
+    ["a;=1", `"a;'=1"`],
+    ['a;"=1;b', `"a;'""=1;b"`],
+    [" =1", "' =1"],
+    ["\uff1d1", "'\uff1d1"],
   ])("writes %j as text", (value, cell) => {
     expect(companyCell(value)).toBe(cell);
   });
 
-  it.each(["+420 777 123 456", "+1 (555) 123-4567", "+49.30/1234", "Acme = us", "a@b.cz"])("leaves %s as it is", (value) => {
+  it.each(["+420 777 123 456", "+1 (555) 123-4567", "+49.30/1234", "Acme = us", "a@b.cz", "Brno-město"])("leaves %s as it is", (value) => {
     expect(companyCell(value)).toBe(value);
   });
 
   it("gives the same data back when the file is imported again", async () => {
-    const values = ["=SUM(1,2)", "+SUM(1)", "-SUM(1)", "@handle", "\t=1", "\r=1", "+420 777 123 456", "'=1", "''+x", "'quoted'", "O'Neil", "- note\n- note"];
+    const values = ["=SUM(1,2)", "+SUM(1)", "-SUM(1)", "@handle", "\t=1", "\r=1", "+420 777 123 456", "'=1", "''+x", "'quoted'", "O'Neil", "- note\n- note",
+      "a;=1", "a;'=1", ";;+x", 'a;"=1;b', "a\r\n=1", " =1", "\uff1d1"];
     const csv = buildTargetsCsv(values.map((company) => ({ last_name: "Doe", company })));
     const rows = await parseSpreadsheetFile(new File([csv], "targets.csv"));
     expect(rows.map((r) => r[TARGET_FIELDS[col("company")].label])).toEqual(values);

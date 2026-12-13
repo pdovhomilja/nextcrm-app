@@ -33,7 +33,7 @@ Check the preview and start the import. Each row needs at least a last name or a
 
 To export targets, click **Export** and choose **Export CSV** or **Export Excel**. If you selected rows, only those are exported. Otherwise the export contains the rows that match your current filter.
 
-In the CSV file, a value that a spreadsheet would run as a formula (it starts with `=`, `+`, `-` or `@`) gets an apostrophe in front, so it stays text. Phone numbers such as `+420 777 123 456` are written unchanged. The CSV import removes that apostrophe again, so an exported file can be imported back.
+In the CSV file, a value that a spreadsheet would run as a formula (it starts with `=`, `+`, `-` or `@`) gets an apostrophe in front, so it stays text. The same goes for text after a `;` or a line break inside a value. Phone numbers such as `+420 777 123 456` are written unchanged. The CSV import removes these apostrophes again, so an exported file can be imported back. Import the CSV file itself: a copy saved as `.xlsx` keeps them.
 
 ### Target detail
 

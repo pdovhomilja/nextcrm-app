@@ -19,6 +19,11 @@ describe("generateCSV", () => {
     expect(csv).toContain('"Acme, Inc."');
   });
 
+  it("writes a name a spreadsheet would read as a formula as text, and numbers as they are", () => {
+    const data = [{ name: "=1+1", Number: -5 }, { name: "2026-03", Number: 1234.5 }];
+    expect(generateCSV(data, ["Name", "Count"])).toBe("Name,Count\n'=1+1,-5\n2026-03,1234.5");
+  });
+
   it("handles empty data", () => {
     const csv = generateCSV([], ["Name", "Count"]);
     expect(csv).toBe("Name,Count");
