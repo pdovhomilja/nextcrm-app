@@ -38,13 +38,19 @@ Restart the app and request a login code to test.
 </Step>
 </Steps>
 
-Login codes are sent as `NEXT_PUBLIC_APP_NAME <EMAIL_FROM>` and expire after 5 minutes. In production, a failed send makes the login request fail.
+Login codes are sent as `NEXT_PUBLIC_APP_NAME <EMAIL_FROM>` and expire after 5 minutes. The sign-in page gives the same answer whether or not the code could be sent, so it does not reveal anything about an address. If a user does not get the code, look in the app log.
+
+### When Resend refuses a message
+
+The app log has one line per message that did not go out, with a short reason and no address: `[SIGN_IN_CODE] email not sent: validation_error`. `not_configured` means there is no usable API key, `send_failed` means the message could not be built or sent. Other reasons are the [error names of the Resend API](https://resend.com/docs/api-reference/errors). After a rate limit or a missing answer, the app tries once more.
+
+- **Invoices, invitations, feedback and messages to all users:** the person who sent it sees an error. The invoice keeps its status and history; the invited user stays created.
+- **Scheduled reports:** the schedule stays due and the next run, 15 minutes later, tries again.
+- **Notifications** (tasks, approvals, orders, automation): the action itself is done; only the email is missing.
 
 ### Environment key versus the Services page
 
-**Administration → Services** lets you store a Resend key in the database. The lookup order is: `RESEND_API_KEY` first, then the stored key. The stored key covers login codes, invitations, invoice emails, task notifications and messages to all users.
-
-Automation notifications (follow-up tasks, the kill rule, the recycle digest) read `RESEND_API_KEY` directly and ignore the stored key. If you use those features, set the environment variable.
+**Administration → Services** lets you store a Resend key in the database. The lookup order is: `RESEND_API_KEY` first, then the stored key. The stored key covers everything the app sends through Resend.
 
 `RESEND_API_KEY` wins over the key on the Services page. The compose files leave it empty when unset, and empty values or template placeholders count as not set, so the stored key is used.
 
