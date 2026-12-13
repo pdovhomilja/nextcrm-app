@@ -5,8 +5,8 @@ export type PresetField = EnrichmentField & { labelKey?: string };
 
 export const fieldLabelKey = (field: PresetField) => field.labelKey ?? field.name;
 
-/** The label of a stored field name. A custom field has no label, so its stored name is shown. */
+/** The label of a stored field name. A custom field has no label, so its stored name is shown with spaces. */
 export function fieldLabel(t: (key: string) => string, presets: PresetField[], name: string): string {
   const preset = presets.find((field) => field.name === name);
-  return preset ? t(`field.${fieldLabelKey(preset)}`) : name;
+  return preset ? t(`field.${fieldLabelKey(preset)}`) : name.replace(/_/g, " ");
 }

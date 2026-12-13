@@ -49,5 +49,5 @@ it("labels a stored field name and shows the name of a custom field", () => {
   expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "position")).toBe("Position / Job Title");
   expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "description")).toBe("Company Description");
   expect(fieldLabel(t, ALL_TARGET_PRESET_FIELDS, "description")).toBe("Description");
-  expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "number_of_boats")).toBe("number_of_boats");
+  expect(fieldLabel(t, CONTACT_PRESET_FIELDS, "number_of_boats")).toBe("number of boats");
 });
