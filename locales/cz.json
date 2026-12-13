@@ -1240,6 +1240,8 @@
       "deleteContact": "Kontakt se nepodařilo smazat",
       "deleteLead": "Lead se nepodařilo smazat",
       "deleteOpportunity": "Příležitost se nepodařilo smazat",
+      "deleteProduct": "Produkt se nepodařilo smazat",
+      "deleteContract": "Smlouvu se nepodařilo smazat",
       "deleteTarget": "Cílovou osobu se nepodařilo smazat",
       "createTargetList": "Seznam cílových osob se nepodařilo vytvořit",
       "deleteTargetList": "Seznam cílových osob se nepodařilo smazat",

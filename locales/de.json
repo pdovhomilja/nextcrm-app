@@ -1237,6 +1237,8 @@
       "deleteContact": "Der Kontakt konnte nicht gelöscht werden",
       "deleteLead": "Der Lead konnte nicht gelöscht werden",
       "deleteOpportunity": "Die Möglichkeit konnte nicht gelöscht werden",
+      "deleteProduct": "Das Produkt konnte nicht gelöscht werden",
+      "deleteContract": "Der Vertrag konnte nicht gelöscht werden",
       "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
       "createTargetList": "Die Zielliste konnte nicht erstellt werden",
       "deleteTargetList": "Die Zielliste konnte nicht gelöscht werden",

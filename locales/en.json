@@ -1237,6 +1237,8 @@
       "deleteContact": "Failed to delete contact",
       "deleteLead": "Failed to delete lead",
       "deleteOpportunity": "Failed to delete opportunity",
+      "deleteProduct": "Failed to delete product",
+      "deleteContract": "Failed to delete contract",
       "deleteTarget": "Failed to delete target",
       "createTargetList": "Failed to create target list",
       "deleteTargetList": "Failed to delete target list",

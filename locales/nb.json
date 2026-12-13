@@ -1237,6 +1237,8 @@
       "deleteContact": "Kunne ikke slette kontakten",
       "deleteLead": "Kunne ikke slette leadet",
       "deleteOpportunity": "Kunne ikke slette salgsmuligheten",
+      "deleteProduct": "Kunne ikke slette produktet",
+      "deleteContract": "Kunne ikke slette kontrakten",
       "deleteTarget": "Kunne ikke slette målet",
       "createTargetList": "Kunne ikke opprette mållisten",
       "deleteTargetList": "Kunne ikke slette mållisten",
