@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { getAgentScript } from "../agent-script";
+import { agentRun, type AgentEnv } from "../agent-script";
 
 // Runs the generated sandbox script for real, with a stubbed Anthropic SDK that
 // asks for one browser_open, and a fake `agent-browser` that records its argv.
@@ -11,7 +11,7 @@ describe("enrichment agent script", () => {
 
   beforeEach(() => {
     dir = mkdtempSync(path.join(tmpdir(), "agent-script-"));
-    writeFileSync(path.join(dir, "agent.mjs"), getAgentScript());
+    writeFileSync(path.join(dir, "agent.mjs"), agentRun({} as AgentEnv).script);
 
     const sdk = path.join(dir, "node_modules", "@anthropic-ai", "sdk");
     mkdirSync(sdk, { recursive: true });

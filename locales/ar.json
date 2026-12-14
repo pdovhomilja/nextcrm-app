@@ -1575,14 +1575,17 @@
       "failed": "تعذّر بدء الإثراء الجماعي"
     },
     "fields": {
+      "addContacts": "إضافة جهات اتصال أيضًا",
+      "addContactsHint": "يُضاف المديرون الذين يُعثر عليهم في الشركة إلى جهات اتصال الهدف، مع الاسم والمنصب وحساب LinkedIn.",
       "intro": "حدّد البيانات المطلوب إثراؤها، وسيبحث عنها Firecrawl على الويب.",
       "customTitle": "إضافة حقل مخصص",
       "customName": "اسم الحقل (مثل عدد الموظفين)",
       "customDescription": "الوصف (اختياري)",
       "add": "إضافة حقل",
-      "start": "بدء الإثراء ({count, plural, one {حقل واحد} two {حقلان} few {{count} حقول} many {{count} حقلًا} other {{count} حقل}})"
+      "start": "بدء الإثراء{count, plural, =0 {} one { (حقل واحد)} two { (حقلان)} few { ({count} حقول)} many { ({count} حقلًا)} other { ({count} حقل)}}"
     },
     "field": {
+      "contacts": "جهات الاتصال",
       "position": "المنصب / المسمى الوظيفي",
       "website": "موقع الشركة",
       "company": "اسم الشركة",

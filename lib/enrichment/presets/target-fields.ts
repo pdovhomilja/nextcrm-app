@@ -55,6 +55,19 @@ export const ALL_TARGET_PRESET_FIELDS: EnrichmentField[] = [
   { name: "description",      displayName: "Description",             description: "Short company description", type: "string", required: false },
 ];
 
+// What the queued job (inngest/functions/enrich-target.ts) can fill on a target; bulk enrichment offers only these.
+const BULK_FIELD_NAMES = ["company_website", "social_linkedin", "social_x", "industry", "description", "employees", "city", "company_phone"];
+export const BULK_TARGET_FIELDS = ALL_TARGET_PRESET_FIELDS.filter((f) => BULK_FIELD_NAMES.includes(f.name));
+export const BULK_DEFAULTS = ["company_website", "social_linkedin", "industry", "description"];
+
+// Travels and is stored with the fields, so a retry repeats it. It adds target contacts; it is not a column of the target.
+export const CONTACTS_OPTION: EnrichmentField = {
+  name: "contacts", displayName: "Contact people", description: "People in management at the company", type: "string", required: false,
+};
+
+// Every name the target job understands.
+export const BULK_TARGET_CHOICES = [...BULK_TARGET_FIELDS, CONTACTS_OPTION].map((f) => f.name);
+
 // Single source of truth for which enrichment field names map to which DB columns.
 // Used by PATCH /api/crm/targets/[id] and by field name validation in enrich routes.
 export const FIELD_MAP: Record<string, string> = {

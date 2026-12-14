@@ -1471,14 +1471,17 @@
       "failed": "Failed to start bulk enrichment"
     },
     "fields": {
+      "addContacts": "Also add contact people",
+      "addContactsHint": "People in management found at the company are added to the target's contacts, with name, job title and LinkedIn.",
       "intro": "Select the data points to enrich. Firecrawl will search the web to find them.",
       "customTitle": "Add custom field",
       "customName": "Field name (e.g. Number of employees)",
       "customDescription": "Description (optional)",
       "add": "Add field",
-      "start": "Start Enrichment ({count} fields)"
+      "start": "Start Enrichment{count, plural, =0 {} one { ({count} field)} other { ({count} fields)}}"
     },
     "field": {
+      "contacts": "Contact people",
       "position": "Position / Job Title",
       "website": "Company Website",
       "company": "Company Name",

@@ -603,7 +603,7 @@ Enrich multiple contacts in bulk (max 100). Dispatches async jobs.
 
 ### `crm_enrich_target`
 
-Enrich a single target with the E2B sandbox agent (async). Requires an ANTHROPIC key and E2B_API_KEY on the server.
+Enrich a single target with the E2B sandbox agent (async). Fills only the named fields that are empty (company_website, social_linkedin, social_x, company_phone, city, industry, employees, description); the name contacts also adds people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -612,7 +612,7 @@ Enrich a single target with the E2B sandbox agent (async). Requires an ANTHROPIC
 
 ### `crm_enrich_target_bulk`
 
-Enrich multiple targets in bulk (max 100) with the E2B sandbox agent. Dispatches async jobs. Requires an ANTHROPIC key and E2B_API_KEY on the server.
+Enrich multiple targets in bulk (max 100) with the E2B sandbox agent. Dispatches async jobs. Fills only the named fields that are empty (company_website, social_linkedin, social_x, company_phone, city, industry, employees, description); the name contacts also adds people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |

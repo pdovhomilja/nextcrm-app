@@ -5,7 +5,7 @@ jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Target_Enrichment: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn() },
-    crm_Targets: { findUnique: jest.fn(), update: jest.fn() },
+    crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn() },
     crm_Target_Contact: { findUnique: jest.fn(), upsert: jest.fn(), update: jest.fn() },
   },
 }));
@@ -91,6 +91,6 @@ describe("enrich-target applies agent output within limits", () => {
   it("does not store a link that is not https", async () => {
     agentSays({ target: { social_linkedin: "javascript:alert(1)" }, contacts: [], confidence: {} });
     await runTarget();
-    expect(db.crm_Targets.update).not.toHaveBeenCalled();
+    expect(db.crm_Targets.updateMany).not.toHaveBeenCalled();
   });
 });

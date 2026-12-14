@@ -106,4 +106,20 @@ describe("POST /api/crm/targets/enrich-bulk", () => {
     expect(res.status).toBe(503);
     expect(mockedSend).not.toHaveBeenCalled();
   });
+
+  it.each([
+    [[{ name: "industry" }, { name: "contacts" }], 200, undefined],
+    [[{ name: "contacts" }], 200, undefined],
+    [[{ name: "industry" }, { name: "number_of_boats" }], 400, "Unknown fields: number_of_boats"],
+    [[{ name: "email" }], 400, "Unknown fields: email"],
+  ])("fields %j -> %i", async (fields, status, error) => {
+    mockedGetSession.mockResolvedValue({ user: { id: "m" } } as any);
+    mockedUser.mockResolvedValue({ id: "m", role: "manager" } as any);
+    mockedFindMany.mockResolvedValue([{ id: "a" }] as any);
+    const res = await POST(makeReq({ targetIds: ["a"], fields }));
+    expect(res.status).toBe(status);
+    expect((await res.json()).error).toBe(error);
+    if (status === 200) expect(mockedSend).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ fields }) }));
+    else expect(mockedSend).not.toHaveBeenCalled();
+  });
 });

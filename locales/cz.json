@@ -1474,14 +1474,17 @@
       "failed": "Hromadné obohacení se nepodařilo spustit"
     },
     "fields": {
+      "addContacts": "Přidat i kontaktní osoby",
+      "addContactsHint": "Lidé z vedení nalezení ve firmě se přidají ke kontaktům cílové osoby, se jménem, pozicí a LinkedInem.",
       "intro": "Vyberte údaje, které chcete doplnit. Firecrawl je vyhledá na webu.",
       "customTitle": "Přidat vlastní pole",
       "customName": "Název pole (např. Počet zaměstnanců)",
       "customDescription": "Popis (nepovinný)",
       "add": "Přidat pole",
-      "start": "Spustit obohacení ({count, plural, one {{count} pole} few {{count} pole} other {{count} polí}})"
+      "start": "Spustit obohacení{count, plural, =0 {} one { ({count} pole)} few { ({count} pole)} other { ({count} polí)}}"
     },
     "field": {
+      "contacts": "Kontaktní osoby",
       "position": "Pozice",
       "website": "Web firmy",
       "company": "Název firmy",
