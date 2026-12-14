@@ -855,6 +855,7 @@
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
     "fxRateUnavailable": "Kunne ikke hente valutakursen fra {from} til {to}. Fakturaen er fortsatt et utkast. Prøv igjen om noen minutter. Hvis feilen vedvarer, spør administratoren om denne valutaen støttes.",
+    "notDraft": "Denne fakturaen er ikke lenger et utkast. Noen kan ha utstedt eller kansellert den i mellomtiden. Last inn siden på nytt for å se gjeldende status.",
     "emailNotSent": "E-posten ble ikke sendt, og fakturaen ble ikke endret. Sjekk adressen og prøv igjen, eller be administratoren sjekke e-postinnstillingene.",
     "search": "Søk i fakturaer...",
     "status": {
@@ -902,7 +903,17 @@
       "bankName": "Banknavn",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variabelt symbol"
+      "variableSymbol": "Variabelt symbol",
+      "pdfLanguage": "PDF-språk"
+    },
+    "pdfLanguages": {
+      "en": "Engelsk",
+      "cz": "Tsjekkisk"
+    },
+    "pdfRegenerated": {
+      "title": "PDF generert på nytt",
+      "previousFile": "Forrige fil: {key}",
+      "newFile": "Ny fil: {key}"
     },
     "actions": {
       "issue": "Utsted",

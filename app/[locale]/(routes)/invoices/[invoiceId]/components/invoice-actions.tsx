@@ -55,13 +55,23 @@ export function InvoiceActions({
       if (action === "issue") {
         const result = await issueInvoice({ invoiceId });
         if ("error" in result) {
-          toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
+          if (result.error === "NOT_DRAFT") {
+            toast.error(t("notDraft"));
+            router.refresh();
+          } else {
+            toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
+          }
           return;
         }
         toast.success("Invoice issued");
         router.refresh();
       } else if (action === "cancel") {
-        await cancelInvoice(invoiceId);
+        const result = await cancelInvoice(invoiceId);
+        if ("error" in result) {
+          toast.error(t("notDraft"));
+          router.refresh();
+          return;
+        }
         toast.success("Invoice cancelled");
         router.refresh();
       } else {

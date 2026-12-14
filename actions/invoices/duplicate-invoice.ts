@@ -51,6 +51,7 @@ export async function duplicateInvoice(invoiceId: string) {
       dueDate: source.dueDate,
       publicNotes: source.publicNotes,
       internalNotes: source.internalNotes,
+      pdfLanguage: source.pdfLanguage,
       bankName: source.bankName,
       bankAccount: source.bankAccount,
       iban: source.iban,

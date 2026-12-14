@@ -858,6 +858,7 @@
     "description": "Správa faktur, plateb a fakturace",
     "new": "Nová faktura",
     "fxRateUnavailable": "Nepodařilo se získat kurz {from} na {to}. Faktura zůstává konceptem. Zkuste to znovu za několik minut. Pokud potíže trvají, zeptejte se správce, zda je tato měna podporovaná.",
+    "notDraft": "Tato faktura už není koncept. Někdo ji mezitím mohl vystavit nebo zrušit. Aktuální stav uvidíte po obnovení stránky.",
     "emailNotSent": "E-mail nebyl odeslán a faktura se nezměnila. Zkontrolujte adresu a zkuste to znovu, nebo požádejte správce, aby prověřil nastavení e-mailu.",
     "search": "Hledat faktury...",
     "status": {
@@ -905,7 +906,17 @@
       "bankName": "Název banky",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variabilní symbol"
+      "variableSymbol": "Variabilní symbol",
+      "pdfLanguage": "Jazyk PDF"
+    },
+    "pdfLanguages": {
+      "en": "Angličtina",
+      "cz": "Čeština"
+    },
+    "pdfRegenerated": {
+      "title": "PDF znovu vygenerováno",
+      "previousFile": "Původní soubor: {key}",
+      "newFile": "Nový soubor: {key}"
     },
     "actions": {
       "issue": "Vystavit",

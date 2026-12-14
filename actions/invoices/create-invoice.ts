@@ -63,6 +63,7 @@ export async function createInvoice(raw: unknown) {
       dueDate: input.dueDate ?? null,
       publicNotes: input.publicNotes ?? null,
       internalNotes: input.internalNotes ?? null,
+      pdfLanguage: input.pdfLanguage ?? null,
       bankName: input.bankName ?? null,
       bankAccount: input.bankAccount ?? null,
       iban: input.iban ?? null,
