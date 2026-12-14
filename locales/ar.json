@@ -1077,8 +1077,11 @@
       "delete": "حذف السلسلة",
       "empty": "لم تُضبط أي سلاسل",
       "namePlaceholder": "مثل الفواتير العادية",
-      "prefixPlaceholder": "INV-'{YYYY}'-",
-      "prefixHint": "استخدم '{YYYY}' للسنة و'{MM}' للشهر",
+      "prefixPlaceholder": "INV-'{YYYY}'-'{####}'",
+      "prefixHint": "استخدم '{YYYY}' للسنة و'{MM}' للشهر و'{####}' للرقم التسلسلي",
+      "templateNoNumber": "يجب أن يحتوي القالب على رقم تسلسلي، مثل '{####}'",
+      "templateNoYear": "مع إعادة التعيين السنوية يجب أن يحتوي القالب على '{YYYY}'، وإلا ستتكرر الأرقام",
+      "templateNoMonth": "مع إعادة التعيين الشهرية يجب أن يحتوي القالب على '{YYYY}' و'{MM}'، وإلا ستتكرر الأرقام",
       "resetPolicies": {
         "YEARLY": "سنويًا",
         "MONTHLY": "شهريًا",

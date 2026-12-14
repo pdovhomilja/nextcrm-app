@@ -1077,8 +1077,11 @@
       "delete": "Delete Series",
       "empty": "No series configured",
       "namePlaceholder": "e.g. Standard Invoices",
-      "prefixPlaceholder": "e.g. INV-'{YYYY}'-",
-      "prefixHint": "Use '{YYYY}' for year, '{MM}' for month",
+      "prefixPlaceholder": "e.g. INV-'{YYYY}'-'{####}'",
+      "prefixHint": "Use '{YYYY}' for the year, '{MM}' for the month and '{####}' for the running number",
+      "templateNoNumber": "The template needs a running number, for example '{####}'",
+      "templateNoYear": "With a yearly reset the template needs '{YYYY}', otherwise numbers would repeat",
+      "templateNoMonth": "With a monthly reset the template needs '{YYYY}' and '{MM}', otherwise numbers would repeat",
       "resetPolicies": {
         "YEARLY": "Yearly",
         "MONTHLY": "Monthly",

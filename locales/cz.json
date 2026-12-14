@@ -1080,8 +1080,11 @@
       "delete": "Smazat řadu",
       "empty": "Nejsou nastaveny žádné řady",
       "namePlaceholder": "např. Běžné faktury",
-      "prefixPlaceholder": "např. FV-'{YYYY}'-",
-      "prefixHint": "Rok zapište jako '{YYYY}', měsíc jako '{MM}'",
+      "prefixPlaceholder": "např. FV-'{YYYY}'-'{####}'",
+      "prefixHint": "Rok zapište jako '{YYYY}', měsíc jako '{MM}' a pořadové číslo jako '{####}'",
+      "templateNoNumber": "Šablona musí obsahovat pořadové číslo, například '{####}'",
+      "templateNoYear": "Při ročním restartu musí šablona obsahovat '{YYYY}', jinak by se čísla opakovala",
+      "templateNoMonth": "Při měsíčním restartu musí šablona obsahovat '{YYYY}' a '{MM}', jinak by se čísla opakovala",
       "resetPolicies": {
         "YEARLY": "Ročně",
         "MONTHLY": "Měsíčně",

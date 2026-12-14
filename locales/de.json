@@ -1077,8 +1077,11 @@
       "delete": "Nummernkreis löschen",
       "empty": "Keine Nummernkreise eingerichtet",
       "namePlaceholder": "z. B. Standardrechnungen",
-      "prefixPlaceholder": "z. B. RE-'{YYYY}'-",
-      "prefixHint": "'{YYYY}' steht für das Jahr, '{MM}' für den Monat",
+      "prefixPlaceholder": "z. B. RE-'{YYYY}'-'{####}'",
+      "prefixHint": "'{YYYY}' steht für das Jahr, '{MM}' für den Monat, '{####}' für die laufende Nummer",
+      "templateNoNumber": "Die Vorlage braucht eine laufende Nummer, zum Beispiel '{####}'",
+      "templateNoYear": "Bei jährlicher Zurücksetzung braucht die Vorlage '{YYYY}', sonst würden sich Nummern wiederholen",
+      "templateNoMonth": "Bei monatlicher Zurücksetzung braucht die Vorlage '{YYYY}' und '{MM}', sonst würden sich Nummern wiederholen",
       "resetPolicies": {
         "YEARLY": "Jährlich",
         "MONTHLY": "Monatlich",

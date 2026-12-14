@@ -5,6 +5,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { prismadb } from "@/lib/prisma";
+import { seriesTemplateError } from "@/lib/invoices/numbering";
 
 async function ensureAdmin(): Promise<NextResponse | null> {
   try {
@@ -28,6 +29,16 @@ export async function PATCH(
   if (denied) return denied;
 
   const body = await request.json();
+  if (body.prefixTemplate !== undefined || body.resetPolicy !== undefined) {
+    const stored = await prismadb.invoice_Series.findUniqueOrThrow({ where: { id } });
+    const prefixTemplate = body.prefixTemplate ?? stored.prefixTemplate;
+    const resetPolicy = body.resetPolicy ?? stored.resetPolicy;
+    // The form sends every field: an older series that breaks the rule can still be renamed or switched off
+    const changed = prefixTemplate !== stored.prefixTemplate || resetPolicy !== stored.resetPolicy;
+    const templateError = changed ? seriesTemplateError(prefixTemplate, resetPolicy) : null;
+    if (templateError) return NextResponse.json({ error: templateError }, { status: 400 });
+  }
+
   const series = await prismadb.invoice_Series.update({
     where: { id },
     data: {
