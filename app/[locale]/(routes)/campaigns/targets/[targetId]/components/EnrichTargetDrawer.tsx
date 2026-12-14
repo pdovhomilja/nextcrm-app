@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -17,6 +18,7 @@ import {
   COMPANY_PRESET_FIELDS,
   COMPANY_DEFAULTS,
 } from "@/lib/enrichment/presets/target-fields";
+import { listErrorText } from "@/lib/list-action-error";
 import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
 
 type Step = "select" | "progress" | "diff";
@@ -74,6 +76,7 @@ export function EnrichTargetDrawer({
   const [enrichmentId, setEnrichmentId] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [selectedApply, setSelectedApply] = useState<Set<string>>(new Set());
+  const tTable = useTranslations("DataTable");
   const [applying, setApplying] = useState(false);
   const [showNoApiKeyDialog, setShowNoApiKeyDialog] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -175,7 +178,7 @@ export function EnrichTargetDrawer({
       handleClose(false);
     } else {
       const err = await res.json();
-      toast.error(err.error ?? "Failed to apply enrichment");
+      toast.error(err.error ? listErrorText(tTable, err.error) : "Failed to apply enrichment");
     }
     setApplying(false);
   };

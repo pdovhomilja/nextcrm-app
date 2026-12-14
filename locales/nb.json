@@ -1326,7 +1326,7 @@
       "deleteTarget": "Kunne ikke slette målet",
       "createTargetList": "Kunne ikke opprette mållisten",
       "deleteTargetList": "Kunne ikke slette mållisten",
-      "campaignLocked": "Brukes av en kampanje som er planlagt, sendes eller er satt på pause: bare en leder eller administrator kan endre dette",
+      "campaignLocked": "Brukes av en kampanje som er planlagt, sendes, er satt på pause eller fortsatt har oppfølgings-e-poster å sende: bare en leder eller administrator kan endre dette",
       "campaignSending": "Kan ikke slette en kampanje som er under utsending",
       "opportunityNotFound": "Fant ikke salgsmuligheten",
       "noPendingApproval": "Denne salgsmuligheten har ingen ventende forespørsel om godkjenning.",

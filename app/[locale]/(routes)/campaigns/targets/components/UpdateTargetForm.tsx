@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { updateTarget } from "@/actions/crm/targets/update-target";
 import { convertTarget } from "@/actions/crm/targets/convert-target";
+import { listErrorText } from "@/lib/list-action-error";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +41,7 @@ type UpdateTargetFormProps = {
 
 export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps) {
   const router = useRouter();
+  const tTable = useTranslations("DataTable");
   const [converting, setConverting] = useState(false);
 
   const handleConvert = async () => {
@@ -112,7 +115,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
   const onSubmit = async (data: UpdateTargetFormValues) => {
     const result = await updateTarget({ id: initialData.id, ...data });
     if (result?.error) {
-      form.setError("root.serverError", { message: result.error });
+      form.setError("root.serverError", { message: listErrorText(tTable, result.error) });
     } else {
       toast.success("Target updated successfully");
       setOpen(false);

@@ -21,7 +21,7 @@ jest.mock("@/lib/campaigns/render-email", () => ({
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_campaigns: { findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn() },
-    crm_campaign_steps: { findFirst: jest.fn(), findUnique: jest.fn(), findMany: jest.fn() },
+    crm_campaign_steps: { findFirst: jest.fn(), findUnique: jest.fn(), findMany: jest.fn(), updateMany: jest.fn() },
     crm_campaign_sends: { createMany: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), findUniqueOrThrow: jest.fn(), update: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
     $queryRaw: jest.fn(),
     $transaction: jest.fn(),

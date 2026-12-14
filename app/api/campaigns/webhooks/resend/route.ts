@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prismadb } from "@/lib/prisma";
+import { optOut } from "@/lib/campaigns/suppressed-address";
 import { verifyResendSignature } from "@/lib/campaigns/resend-signature";
 
 export async function POST(req: NextRequest) {
@@ -42,6 +43,10 @@ export async function POST(req: NextRequest) {
         where: { id: send.id },
         data: { status: "bounced", error_message: "Bounced" },
       });
+      break;
+
+    case "email.complained":
+      await optOut(send);
       break;
 
     case "email.opened":

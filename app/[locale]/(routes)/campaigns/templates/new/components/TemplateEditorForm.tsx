@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TipTapEditor } from "@/components/campaigns/TipTapEditor";
 import { createTemplate } from "@/actions/campaigns/templates/create-template";
 import { updateTemplate } from "@/actions/campaigns/templates/update-template";
+import { listErrorText } from "@/lib/list-action-error";
 import { generateTemplate } from "@/actions/campaigns/templates/generate-template";
 import { previewTemplate } from "@/actions/campaigns/templates/preview-template";
 
@@ -27,6 +29,7 @@ type Props = {
 
 export default function TemplateEditorForm({ initialData, templateId }: Props) {
   const router = useRouter();
+  const tTable = useTranslations("DataTable");
   const isEditing = !!templateId;
 
   const [name, setName] = useState(initialData?.name ?? "");
@@ -106,7 +109,7 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
           content_json: contentJson,
         });
         if ("error" in res && res.error) {
-          setError(res.error);
+          setError(listErrorText(tTable, res.error));
           return;
         }
       } else {

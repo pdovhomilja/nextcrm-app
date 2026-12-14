@@ -2,7 +2,8 @@
  * Scheduling and sending a campaign needs a manager or admin, so scheduling is
  * the approval step. Once a campaign is scheduled or sending, only a manager or
  * admin may change what it sends: the campaign, its steps, the templates it
- * uses and the target lists it sends to (membership and campaign links). Draft
+ * uses and the target lists it sends to (membership and campaign links), until its
+ * last follow-up is out. Draft
  * campaigns stay editable by their owner. Every entry point (UI actions and MCP
  * tools) is called for real against Postgres. DB-backed: CI runs it in the
  * integration job.
@@ -40,9 +41,10 @@ const tag = randomUUID().slice(0, 8);
 const U = { rep: randomUUID(), boss: randomUUID() };
 const ROLE = { rep: "user", boss: "manager" } as const;
 const per = () => ({ lock: randomUUID(), draft: randomUUID() });
-const C = per(), TPL = per(), LIST = per(), LIST_X = randomUUID(), STEP = per(), STEP_DEL = per();
+const C = per(), TPL = per(), LIST = per(), LIST_X = randomUUID(), STEP = per(), STEP_DEL = per(), FOLLOW_UP = randomUUID();
 const TT = per(); // one target in each side's list only
 const T = { rmUi: randomUUID(), rmMcp: randomUUID(), addUi: randomUUID(), addMcp: randomUUID() };
+const DUE = new Date("2030-01-01T09:00:00Z");
 let n = 0;
 const next = () => `${tag}-${++n}`;
 
@@ -139,12 +141,19 @@ const ENTRIES: [string, Run][] = [
 ];
 
 describe.each(ENTRIES)("%s", (name, run) => {
-  it("refuses a plain user on a scheduled campaign and changes nothing", async () => {
+  beforeAll(() => prismadb.crm_campaign_steps.create({
+    data: { id: FOLLOW_UP, campaign_id: C.lock, order: 99, template_id: TPL.lock, subject: "later", scheduled_at: DUE },
+  }));
+  afterAll(() => prismadb.crm_campaign_steps.delete({ where: { id: FOLLOW_UP } }));
+
+  it.each(["scheduled", "sent"])("refuses a plain user on a %s campaign and changes nothing", async (status) => {
+    await prismadb.crm_campaigns.update({ where: { id: C.lock }, data: { status } });
     const before = await snapshot("lock");
     const r = await run("rep", "lock");
+    await prismadb.crm_campaigns.update({ where: { id: C.lock }, data: { status: "scheduled" } });
     expect(r.refused).toBe(true);
     expect(r.text).toContain(CAMPAIGN_LOCKED_MESSAGE);
-    expect(await snapshot("lock")).toBe(before);
+    expect(await snapshot("lock")).toBe(before.replace(`"status":"${status}"`, '"status":"scheduled"'));
   });
 
   it("lets a manager change a scheduled campaign", async () => {
@@ -175,6 +184,50 @@ describe("which statuses lock", () => {
     const r = uiRefused(await updateCampaign(C.draft, { name: `c-${next()}` }));
     expect(r.refused).toBe(locked);
   });
+
+  // The follow-up that was dispatched with the first email, and the sends it created.
+  it.each<[string, string, { scheduled_at?: Date; sent_at?: Date }, string | null, boolean]>([
+    ["its follow-up waits for its day", "sent", { scheduled_at: DUE }, null, true],
+    ["its follow-up waits again after a resume", "sent", { scheduled_at: DUE }, "sent", true],
+    ["its follow-up is going out", "sent", { scheduled_at: DUE, sent_at: DUE }, "queued", true],
+    ["a follow-up email is in flight", "sent", { scheduled_at: DUE, sent_at: DUE }, "sending", true],
+    ["its follow-up went out", "sent", { scheduled_at: DUE, sent_at: DUE }, "sent", false],
+    ["its follow-up had nobody to mail", "sent", { scheduled_at: DUE, sent_at: DUE }, null, false],
+    ["its follow-up was added after it was sent", "sent", {}, null, false],
+    ["nobody was left to mail", "no_recipients", { scheduled_at: DUE }, null, false],
+    ["all emails were withheld, which its user sees as sent", "no_recipients", { scheduled_at: DUE }, "skipped", true],
+    ["it was deleted", "deleted", { scheduled_at: DUE }, "queued", false],
+  ])("a campaign and its template when %s", async (_name, status, dates, send, locked) => {
+    const id = randomUUID(), step_id = randomUUID();
+    await prismadb.crm_campaigns.create({
+      data: { id, v: 0, name: `c-${tag}`, status: status === "deleted" ? "sent" : status, created_by: U.rep, deletedAt: status === "deleted" ? DUE : null,
+        steps: { create: { id: step_id, order: 1, template_id: TPL.draft, subject: "s", ...dates } } },
+    });
+    if (send) {
+      await prismadb.crm_campaign_sends.create({ data: { campaign_id: id, step_id, target_id: TT.draft, email: "a@approval-lock.test", status: send } });
+    }
+    // The template is also used by C.draft, which is finished.
+    await prismadb.crm_campaigns.update({ where: { id: C.draft }, data: { status: "sent" } });
+    ui("rep");
+    const template = uiRefused(await updateTemplate(TPL.draft, { name: `tpl-${next()}` }));
+    const campaign = status === "deleted" ? template : uiRefused(await updateCampaign(id, { name: `c-${next()}` }));
+    await prismadb.crm_campaign_sends.deleteMany({ where: { campaign_id: id } });
+    await prismadb.crm_campaigns.delete({ where: { id } });
+    expect([campaign.refused, template.refused]).toEqual([locked, locked]);
+  });
+
+  it("an email withheld from someone who opted out does not keep a sent campaign locked", async () => {
+    await prismadb.crm_campaigns.update({ where: { id: C.draft }, data: { status: "sent" } });
+    await prismadb.crm_Targets.update({ where: { id: TT.draft }, data: { do_not_email: true } });
+    const { id } = await prismadb.crm_campaign_sends.create({
+      data: { campaign_id: C.draft, step_id: STEP.draft, target_id: TT.draft, email: "a@approval-lock.test", status: "queued" },
+    });
+    ui("rep");
+    const r = uiRefused(await updateCampaign(C.draft, { name: `c-${next()}` }));
+    await prismadb.crm_campaign_sends.delete({ where: { id } });
+    await prismadb.crm_Targets.update({ where: { id: TT.draft }, data: { do_not_email: false } });
+    expect(r.refused).toBe(false);
+  });
 });
 
 describe("paused campaigns", () => {
@@ -189,6 +242,35 @@ describe("paused campaigns", () => {
     const name = `c-${next()}`;
     expect(uiRefused(await updateCampaign(C.draft, { name })).refused).toBe(false);
     expect(await prismadb.crm_campaigns.findUnique({ where: { id: C.draft } })).toMatchObject({ name, status: "paused" });
+  });
+});
+
+describe("a target that was taken off the list", () => {
+  const restoreList = () => prismadb.targetsToTargetLists.create({ data: { target_id: TT.draft, target_list_id: LIST.draft } });
+
+  it.each([
+    ["its email is still queued", "sending", "queued", true],
+    ["its follow-up still comes", "sent", "sent", true],
+    ["it has no email in the campaign", "sending", null, false],
+    ["the campaign is finished", "finished", "sent", false],
+  ])("a user and the fields an email uses when %s", async (_name, status, send, locked) => {
+    const follow = await prismadb.crm_campaign_steps.create({
+      data: { campaign_id: C.draft, order: 98, template_id: TPL.draft, subject: "s", scheduled_at: DUE, sent_at: status === "finished" ? DUE : null },
+    });
+    await prismadb.crm_campaigns.update({ where: { id: C.draft }, data: { status: status === "finished" ? "sent" : status } });
+    await prismadb.targetsToTargetLists.deleteMany({ where: { target_id: TT.draft } });
+    if (send) {
+      await prismadb.crm_campaign_sends.create({
+        data: { campaign_id: C.draft, step_id: STEP.draft, target_id: TT.draft, email: "a@approval-lock.test", status: send },
+      });
+    }
+    ui("rep");
+    const r = uiRefused(await updateTarget({ id: TT.draft, company: `co-${next()}` }));
+    await prismadb.crm_campaign_sends.deleteMany({ where: { campaign_id: C.draft } });
+    await prismadb.crm_campaign_steps.delete({ where: { id: follow.id } });
+    await prismadb.crm_campaigns.update({ where: { id: C.draft }, data: { status: "draft" } });
+    await restoreList();
+    expect(r.refused).toBe(locked);
   });
 });
 
