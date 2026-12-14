@@ -1096,6 +1096,7 @@
       "saveFailed": "Řadu se nepodařilo uložit",
       "deleteConfirm": "Smazat tuto řadu?",
       "deleted": "Řada byla smazána",
+      "seriesInUse": "Z této řady už mají faktury čísla, proto ji nelze smazat. Místo toho ji upravte a vypněte volbu Aktivní.",
       "deleteFailed": "Řadu se nepodařilo smazat"
     },
     "settings": {

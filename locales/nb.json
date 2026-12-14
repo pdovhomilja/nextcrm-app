@@ -1093,6 +1093,7 @@
       "saveFailed": "Kunne ikke lagre serien",
       "deleteConfirm": "Slette denne serien?",
       "deleted": "Serien er slettet",
+      "seriesInUse": "Fakturaer har allerede numre fra denne serien, så den kan ikke slettes. Rediger den og slå av Aktiv i stedet.",
       "deleteFailed": "Kunne ikke slette serien"
     },
     "settings": {

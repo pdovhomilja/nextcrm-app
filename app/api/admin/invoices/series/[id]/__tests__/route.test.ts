@@ -1,13 +1,16 @@
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
-jest.mock("@/lib/prisma", () => ({
-  prismadb: {
+jest.mock("@/lib/prisma", () => {
+  const prismadb = {
     users: { findUnique: jest.fn() },
     invoice_Series: {
       update: jest.fn(),
       delete: jest.fn(),
     },
-  },
-}));
+    invoices: { findFirst: jest.fn(async () => null) },
+    $transaction: (run: (tx: unknown) => unknown) => run(prismadb),
+  };
+  return { prismadb };
+});
 
 import { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth-server";

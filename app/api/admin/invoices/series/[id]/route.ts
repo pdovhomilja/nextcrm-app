@@ -61,6 +61,13 @@ export async function DELETE(
   const denied = await ensureAdmin();
   if (denied) return denied;
 
-  await prismadb.invoice_Series.delete({ where: { id } });
+  // Deleting clears the series on its invoices. Serializable: an invoice issued meanwhile makes it fail.
+  const inUse = await prismadb.$transaction(async (tx) => {
+    const numbered = await tx.invoices.findFirst({ where: { seriesId: id, number: { not: null } }, select: { id: true } });
+    if (!numbered) await tx.invoice_Series.delete({ where: { id } });
+    return numbered !== null;
+  }, { isolationLevel: "Serializable" });
+  if (inUse) return NextResponse.json({ error: "seriesInUse" }, { status: 409 });
+
   return NextResponse.json({ success: true });
 }

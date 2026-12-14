@@ -22,9 +22,13 @@ afterAll(async () => {
 type SeriesData = { prefixTemplate: string; resetPolicy: string; counter?: number; currentYear?: number; currentMonth?: number };
 const addSeries = (data: SeriesData) => prismadb.invoice_Series.create({ data: { name: NAME, ...data } });
 
+// Other suites issue INV-… invoices in the same database, and a taken number is skipped
+const TAG = `${randomUUID().slice(0, 8)}:`;
+const addTagged = (data: SeriesData) => addSeries({ ...data, prefixTemplate: TAG + data.prefixTemplate });
+
 /** The number an invoice issued at this moment (UTC) gets. */
 const issueAt = async (seriesId: string, at: string) =>
-  (await prismadb.$transaction((tx) => consumeNextNumber(tx, seriesId, new Date(at)), { isolationLevel: "Serializable" })).number;
+  (await prismadb.$transaction((tx) => consumeNextNumber(tx, seriesId, new Date(at)), { isolationLevel: "Serializable" })).number.replace(TAG, "");
 
 const issueAll = async (seriesId: string, moments: string[]) => {
   const numbers: string[] = [];
@@ -34,32 +38,32 @@ const issueAll = async (seriesId: string, moments: string[]) => {
 
 describe("the next number of an invoice series", () => {
   it("writes the month with two digits", async () => {
-    const { id } = await addSeries({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "NEVER" });
+    const { id } = await addTagged({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "NEVER" });
     expect(await issueAll(id, ["2026-03-05T10:00:00Z", "2026-11-05T10:00:00Z"])).toEqual(["INV-2026-03-0001", "INV-2026-11-0002"]);
   });
 
   it("restarts a monthly series each month, also in the same month of the next year", async () => {
-    const { id } = await addSeries({ prefixTemplate: "{YYYY}{MM}/{###}", resetPolicy: "MONTHLY" });
+    const { id } = await addTagged({ prefixTemplate: "{YYYY}{MM}/{###}", resetPolicy: "MONTHLY" });
     expect(await issueAll(id, [
       "2026-11-30T12:00:00Z", "2026-11-30T23:59:59.999Z", "2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z", "2027-12-02T00:00:00Z",
     ])).toEqual(["202611/001", "202611/002", "202612/001", "202612/002", "202712/001"]);
   });
 
   it("counts months and years in UTC", async () => {
-    const { id } = await addSeries({ prefixTemplate: "{YYYY}-{MM}-{#}", resetPolicy: "MONTHLY" });
+    const { id } = await addTagged({ prefixTemplate: "{YYYY}-{MM}-{#}", resetPolicy: "MONTHLY" });
     // Half past midnight on 1 January in Prague
     expect(await issueAt(id, "2027-01-01T00:30:00+01:00")).toBe("2026-12-1");
   });
 
   it("goes on counting in a yearly series that existed before, and restarts it in the new year", async () => {
-    const { id } = await addSeries({ prefixTemplate: "INV-{YYYY}-{####}", resetPolicy: "YEARLY", counter: 41, currentYear: 2026 });
+    const { id } = await addTagged({ prefixTemplate: "INV-{YYYY}-{####}", resetPolicy: "YEARLY", counter: 41, currentYear: 2026 });
     expect(await issueAll(id, ["2026-12-14T10:00:00Z", "2026-12-15T10:00:00Z", "2027-01-02T10:00:00Z"])).toEqual([
       "INV-2026-0042", "INV-2026-0043", "INV-2027-0001",
     ]);
   });
 
   it("goes on counting this month when the month of the last number is not known", async () => {
-    const { id } = await addSeries({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 7, currentYear: 2026 });
+    const { id } = await addTagged({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 7, currentYear: 2026 });
     expect(await issueAll(id, ["2026-12-14T10:00:00Z", "2026-12-15T10:00:00Z", "2027-01-02T10:00:00Z"])).toEqual([
       "INV-2026-12-0008", "INV-2026-12-0009", "INV-2027-01-0001",
     ]);
@@ -70,12 +74,12 @@ describe("the next number of an invoice series", () => {
     ["a yearly series without the year", "INV-{###}", "YEARLY", ["INV-001", "INV-002", "INV-003"]],
     ["a series without a running number", "INV-{YYYY}-", "YEARLY", ["INV-2026-1", "INV-2026-2", "INV-2027-1"]],
   ])("never repeats a number in %s", async (_name, prefixTemplate, resetPolicy, expected) => {
-    const { id } = await addSeries({ prefixTemplate, resetPolicy });
+    const { id } = await addTagged({ prefixTemplate, resetPolicy });
     expect(await issueAll(id, ["2026-11-14T10:00:00Z", "2026-12-14T10:00:00Z", "2027-01-14T10:00:00Z"])).toEqual(expected);
   });
 
   it("never gives one number to two invoices issued at the same moment around the turn of the year", async () => {
-    const { id } = await addSeries({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 9, currentYear: 2026, currentMonth: 12 });
+    const { id } = await addTagged({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 9, currentYear: 2026, currentMonth: 12 });
     const moments = ["2026-12-31T23:59:59.999Z", "2027-01-01T00:00:00Z", "2027-01-01T00:00:00Z", "2027-01-01T00:00:00.001Z"];
     const results = await Promise.allSettled(moments.map((at) => issueAt(id, at)));
     const numbers = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
@@ -87,7 +91,7 @@ describe("the next number of an invoice series", () => {
   });
 
   it("does not go back to December when another invoice started January while this one waited", async () => {
-    const { id } = await addSeries({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 9, currentYear: 2026, currentMonth: 12 });
+    const { id } = await addTagged({ prefixTemplate: "INV-{YYYY}-{MM}-{####}", resetPolicy: "MONTHLY", counter: 9, currentYear: 2026, currentMonth: 12 });
     jest.useFakeTimers({ doNotFake: ["nextTick", "setImmediate", "setTimeout", "setInterval", "clearTimeout", "clearInterval", "clearImmediate", "queueMicrotask", "performance", "hrtime"], now: new Date("2026-12-31T23:59:59.999Z") });
     try {
       const series = {
@@ -98,7 +102,8 @@ describe("the next number of an invoice series", () => {
         },
         update: prismadb.invoice_Series.update,
       };
-      expect((await consumeNextNumber({ invoice_Series: series } as never, id)).number).toBe("INV-2027-01-0002");
+      const invoices = { findMany: async () => [] };
+      expect((await consumeNextNumber({ invoice_Series: series, invoices } as never, id)).number).toBe(`${TAG}INV-2027-01-0002`);
     } finally {
       jest.useRealTimers();
     }

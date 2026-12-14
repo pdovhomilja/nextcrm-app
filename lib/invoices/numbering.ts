@@ -20,7 +20,23 @@ export function seriesTemplateError(template: string, resetPolicy: string): Seri
   return null;
 }
 
-type TxClient = Pick<DbClient, "invoice_Series">;
+type TxClient = Pick<DbClient, "invoice_Series" | "invoices">;
+
+/**
+ * The first counter from `counter` on whose number no invoice has, in any series. Numbers can be taken when the
+ * template or reset policy was changed back, another series has the same template, or the clock went back.
+ */
+async function firstFreeCounter(tx: TxClient, counter: number, numberFor: (counter: number) => string): Promise<number> {
+  // Normally the first number is free; after that look at 1000 at a time
+  for (let size = 1; ; size = 1000) {
+    const numbers = Array.from({ length: size }, (_, i) => numberFor(counter + i));
+    const taken = await tx.invoices.findMany({ where: { number: { in: numbers } }, select: { number: true } });
+    const takenNumbers = new Set(taken.map((invoice) => invoice.number));
+    const free = numbers.findIndex((number) => !takenNumbers.has(number));
+    if (free !== -1) return counter + free;
+    counter += size;
+  }
+}
 
 /**
  * The next number of the series; call it in a Serializable transaction. The UTC date decides the month and year.
@@ -43,11 +59,11 @@ export async function consumeNextNumber(
   const restart =
     seriesTemplateError(template, series.resetPolicy) === null &&
     ((series.resetPolicy === "YEARLY" && newYear) || (series.resetPolicy === "MONTHLY" && newMonth));
-  const counter = restart ? 1 : series.counter + 1;
+  const numberFor = (n: number) => formatNumber(template.replace(/\{MM\}/g, String(month).padStart(2, "0")), year, n);
+  const counter = await firstFreeCounter(tx, restart ? 1 : series.counter + 1, numberFor);
   await tx.invoice_Series.update({
     where: { id: seriesId },
     data: { counter, currentYear: year, currentMonth: month },
   });
-  const number = formatNumber(template.replace(/\{MM\}/g, String(month).padStart(2, "0")), year, counter);
-  return { number, seriesId };
+  return { number: numberFor(counter), seriesId };
 }

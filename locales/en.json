@@ -1093,6 +1093,7 @@
       "saveFailed": "Failed to save series",
       "deleteConfirm": "Delete this series?",
       "deleted": "Series deleted",
+      "seriesInUse": "Invoices already have numbers from this series, so it cannot be deleted. Edit it and turn off Active instead.",
       "deleteFailed": "Failed to delete series"
     },
     "settings": {

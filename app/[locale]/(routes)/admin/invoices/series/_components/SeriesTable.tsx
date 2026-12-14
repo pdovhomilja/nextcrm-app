@@ -114,6 +114,10 @@ export function SeriesTable({ series }: SeriesTableProps) {
       const res = await fetch(`/api/admin/invoices/series/${id}`, {
         method: "DELETE",
       });
+      if (res.status === 409) {
+        toast.error(t("seriesInUse"));
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("deleted"));
       router.refresh();

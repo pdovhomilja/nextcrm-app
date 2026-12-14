@@ -1093,6 +1093,7 @@
       "saveFailed": "Der Nummernkreis konnte nicht gespeichert werden",
       "deleteConfirm": "Diesen Nummernkreis löschen?",
       "deleted": "Nummernkreis gelöscht",
+      "seriesInUse": "Aus diesem Nummernkreis wurden bereits Rechnungsnummern vergeben, er kann nicht gelöscht werden. Bearbeiten Sie ihn und schalten Sie stattdessen „Aktiv“ aus.",
       "deleteFailed": "Der Nummernkreis konnte nicht gelöscht werden"
     },
     "settings": {
