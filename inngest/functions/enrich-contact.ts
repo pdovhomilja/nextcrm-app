@@ -168,7 +168,7 @@ export const enrichContact = inngest.createFunction(
 
     await prismadb.crm_Contact_Enrichment.update({
       where: { id: enrichmentId },
-      data: { status: "COMPLETED", result: stored as object },
+      data: { status: "COMPLETED", result: stored as object, error: null },
     });
 
     return { enriched: true, fieldsApplied: Object.keys(updates) };

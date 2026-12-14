@@ -92,6 +92,14 @@ describe("the queued job", () => {
     expect(cancelled.config.triggers).toEqual([{ event: "inngest/function.cancelled", if: 'event.data.function_id == "crm-enrich-contact"' }]);
   });
 
+  it("drops the error when a cancelled run still saves its answer", async () => {
+    search.mockImplementationOnce(async () => {
+      await prismadb.crm_Contact_Enrichment.updateMany({ where: { contactId: ID }, data: FAILED as { status: "FAILED" } });
+      return FOUND;
+    });
+    expect(await run()).toEqual({ status: "COMPLETED", error: null });
+  });
+
   it("waits as pending when it is started over MCP", async () => {
     const tool = crmEnrichmentTools.find((t) => t.name === "crm_enrich_contact")!;
     await (tool.handler as (...args: unknown[]) => Promise<unknown>)({ contactId: ID, fields: [{ name: "position" }] }, USER, { id: USER, role: "admin" });
