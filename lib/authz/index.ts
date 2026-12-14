@@ -32,7 +32,6 @@ export {
 } from "./scopes/crm";
 export {
   assertCanCancelContactEnrichment,
-  assertCanCancelTargetEnrichment,
 } from "./scopes/crm";
 export { assertCanWriteAccount } from "./scopes/crm";
 export { assertAssignableUser } from "./assignable-user";
