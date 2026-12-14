@@ -37,7 +37,7 @@ Only `ACTIVE` users get through: pages, server actions, API routes and the MCP s
 
 ### Invitation
 
-At the top of the Users page, enter a name, email and language and send the invitation. NextCRM creates the user with role `user` and status `ACTIVE` and sends an invitation email through Resend. Inviting fails with an error if no Resend key is configured. Each invitation is recorded in the [audit log](/docs/admins/audit-log) as a Created entry for the new user, naming the admin who invited them.
+At the top of the Users page, enter a name, email and language and send the invitation. NextCRM creates the user with role `user` and status `ACTIVE` and sends an invitation email through Resend. Inviting fails with an error if no Resend key is configured. If Resend refuses the email, the user is still created and the page says that the invitation was not delivered. Each invitation is recorded in the [audit log](/docs/admins/audit-log) as a Created entry for the new user, naming the admin who invited them.
 
 ### Self sign-up
 
@@ -50,7 +50,7 @@ If there are no users at all, the first account that signs up becomes `admin` an
 Open the row menu in the user table:
 
 - **Copy ID**
-- **Activate**: sets status `ACTIVE` and sends the user an email through SMTP.
+- **Activate**: sets status `ACTIVE` and sends the user an email through SMTP. If the email cannot be sent, the user is still activated and the page says so.
 - **Deactivate**: sets status `INACTIVE`, signs the user out on every device and revokes all of their API tokens. Activating the user again does not bring the tokens back; they create new ones. You cannot deactivate yourself.
 - **Revoke API tokens**: revokes all active API tokens of the user, without deactivating them. Use it when a token may have leaked.
 - **Set Role**: `admin`, `manager` or `user`. You cannot remove your own admin role.
@@ -58,7 +58,7 @@ Open the row menu in the user table:
 
 ### Message all users
 
-**Send mail to all** sends a message with a title and body to every `ACTIVE` user. It goes through Resend when a Resend key is configured (environment or **Services** page), otherwise through the SMTP server; each user gets the message once.
+**Send mail to all** sends a message with a title and body to every `ACTIVE` user. It goes through Resend when a Resend key is configured (environment or **Services** page), otherwise through the SMTP server; each user gets the message once. If some messages cannot be sent, the page says how many.
 
 ## API tokens
 

@@ -15,6 +15,7 @@ jest.mock("@/lib/resend", () => ({
 
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
+import { revalidatePath } from "next/cache";
 import { writeAuditLog } from "@/lib/audit-log";
 import resendHelper from "@/lib/resend";
 import { inviteUser } from "../invite-user";
@@ -33,14 +34,17 @@ function asAdmin() {
   fu.mockResolvedValueOnce({ name: "Admin" } as any);
 }
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  send.mockResolvedValue({ data: { id: "m1" }, error: null });
+});
 
 describe("inviteUser", () => {
   it("returns Forbidden when not admin, and writes no audit row", async () => {
     gs.mockResolvedValue({ user: { id: "u" } } as any);
     fu.mockResolvedValue({ id: "u", role: "user" } as any);
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Forbidden" });
+    expect(res).toEqual({ error: "forbidden" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });
@@ -69,10 +73,25 @@ describe("inviteUser", () => {
     send.mockRejectedValueOnce(new Error("resend down"));
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Failed to invite user" });
+    expect(res).toEqual({ error: "notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "user", entityId: "new-1", action: "created", userId: "a" })
     );
+  });
+
+  it("says the invitation was not delivered when Resend refuses it; the user stays", async () => {
+    asAdmin();
+    ff.mockResolvedValue(null);
+    create.mockResolvedValue({ id: "new-1", name: "New User", email: "new@example.com" } as any);
+    send.mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 403, message: "domain not verified" } });
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+
+    const res = await inviteUser(input);
+    expect(res).toEqual({ error: "notDelivered" });
+    expect(writeAuditLog).toHaveBeenCalledTimes(1);
+    expect(revalidatePath).toHaveBeenCalled();
+    expect(log).toHaveBeenCalledWith("[INVITE_USER] email not sent: validation_error");
+    log.mockRestore();
   });
 
   it("answers with a fixed message when the mail client cannot be created", async () => {
@@ -81,7 +100,7 @@ describe("inviteUser", () => {
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Resend API key is not configured" });
+    expect(res).toEqual({ error: "notConfigured" });
     expect(create).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
     log.mockRestore();
@@ -92,7 +111,7 @@ describe("inviteUser", () => {
     ff.mockResolvedValue({ id: "old" } as any);
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "User already exists!" });
+    expect(res).toEqual({ error: "exists" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });

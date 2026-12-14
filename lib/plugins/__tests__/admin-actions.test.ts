@@ -14,7 +14,9 @@ import { prismadb } from "@/lib/prisma";
 import { getPluginState } from "@/lib/plugins/state";
 import { findPlugin } from "@/lib/plugins/registry";
 import { writePluginLog } from "@/lib/plugins/log";
-import { runPluginAdminActionAction } from "@/app/[locale]/(routes)/admin/plugins/_actions/plugins";
+import { savePluginSettings } from "@/lib/plugins/lifecycle";
+import { z } from "@nextcrm/plugin-sdk";
+import { runPluginAdminActionAction, savePluginSettingsAction } from "@/app/[locale]/(routes)/admin/plugins/_actions/plugins";
 
 const as = (role: string) => {
   (getSession as jest.Mock).mockResolvedValue({ user: { id: "u1" } });
@@ -49,4 +51,11 @@ it("reports and logs a failing action", async () => {
   handler.mockRejectedValueOnce(new Error("Odoo rejected the API key"));
   await expect(runPluginAdminActionAction("p", "test")).resolves.toEqual({ ok: false, error: "Odoo rejected the API key" });
   expect(writePluginLog).toHaveBeenCalledWith("p", "error", expect.stringContaining("test"));
+});
+
+it("names the setting and the reason when a value is refused", async () => {
+  as("admin");
+  const schema = z.object({ url: z.string().min(1, "Enter a URL"), apiKey: z.string().regex(/^k/, "Starts with k") });
+  (savePluginSettings as jest.Mock).mockImplementationOnce(async () => schema.parse({ url: "", apiKey: "x" }));
+  await expect(savePluginSettingsAction("p", {}, {})).resolves.toEqual({ ok: false, error: "url: Enter a URL; apiKey: Starts with k" });
 });

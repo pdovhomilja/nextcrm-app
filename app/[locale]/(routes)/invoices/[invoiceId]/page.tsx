@@ -47,19 +47,6 @@ export default async function InvoiceDetailPage({ params }: Props) {
     notFound();
   }
 
-  const statusLabels: Record<string, string> = {
-    DRAFT: t("status.DRAFT"),
-    ISSUED: t("status.ISSUED"),
-    SENT: t("status.SENT"),
-    PARTIALLY_PAID: t("status.PARTIALLY_PAID"),
-    PAID: t("status.PAID"),
-    OVERDUE: t("status.OVERDUE"),
-    CANCELLED: t("status.CANCELLED"),
-    DISPUTED: t("status.DISPUTED"),
-    REFUNDED: t("status.REFUNDED"),
-    WRITTEN_OFF: t("status.WRITTEN_OFF"),
-  };
-
   const billing =
     (invoice.billingSnapshot as Record<string, string> | null) ?? {};
   const accountEmail =
@@ -74,7 +61,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
             {invoice.number ?? "DRAFT"}
           </h1>
           <Badge variant="secondary">{invoice.type}</Badge>
-          <StatusBadge status={invoice.status} labels={statusLabels} />
+          <StatusBadge status={invoice.status} />
         </div>
         <InvoiceActions
           invoiceId={invoice.id}

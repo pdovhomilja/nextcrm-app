@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 import { EnrichContactDrawer } from "./EnrichContactDrawer";
+import { useTranslations } from "next-intl";
 
 interface EnrichButtonProps {
   contactId: string;
@@ -22,6 +23,7 @@ interface EnrichButtonProps {
 }
 
 export function EnrichButton({ contactId, contactEmail, contactCurrentData }: EnrichButtonProps) {
+  const t = useTranslations("Enrichment");
   const [open, setOpen] = useState(false);
 
   return (
@@ -31,10 +33,10 @@ export function EnrichButton({ contactId, contactEmail, contactCurrentData }: En
         size="sm"
         onClick={() => setOpen(true)}
         disabled={!contactEmail}
-        title={!contactEmail ? "Add an email to enable enrichment" : "Enrich with AI"}
+        title={!contactEmail ? t("needsEmail") : t("withAi")}
       >
         <Sparkles className="h-4 w-4 me-1 text-orange-500" />
-        Enrich with AI
+        {t("withAi")}
       </Button>
       <EnrichContactDrawer
         contactId={contactId}

@@ -14,7 +14,6 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
-import { columns } from "../tasks-data-table/components/columns";
 import { TasksDataTable } from "../tasks-data-table/components/data-table";
 
 import NewTaskForm from "./NewTaskForm";
@@ -27,6 +26,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 //TODO:
 interface TasksViewProps {
@@ -36,6 +36,7 @@ interface TasksViewProps {
 
 const AccountsTasksView = ({ data, account }: TasksViewProps) => {
   const router = useRouter();
+  const t = useTranslations();
 
   const [open, setOpen] = useState(false);
 
@@ -48,7 +49,7 @@ const AccountsTasksView = ({ data, account }: TasksViewProps) => {
               onClick={() => router.push("/projects/tasks")}
               className="cursor-pointer"
             >
-              Tasks
+              {t("ProjectsPage.tasks.title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -64,10 +65,9 @@ const AccountsTasksView = ({ data, account }: TasksViewProps) => {
               </SheetTrigger>
               <SheetContent className="w-full overflow-y-auto">
                 <SheetHeader>
-                  <SheetTitle>Create new Task</SheetTitle>
+                  <SheetTitle>{t("CrmPage.related.createTask")}</SheetTitle>
                   <SheetDescription>
-                    Create a new task for this account with assigned user, due
-                    date, and priority
+                    {t("CrmPage.related.createTaskDescription")}
                   </SheetDescription>
                 </SheetHeader>
                 <div className="mt-6 space-y-4">
@@ -84,9 +84,9 @@ const AccountsTasksView = ({ data, account }: TasksViewProps) => {
       </CardHeader>
       <CardContent>
         {!data || data.length === 0 ? (
-          "No assigned tasks found"
+          t("CrmPage.related.noTasks")
         ) : (
-          <TasksDataTable data={data} columns={columns} />
+          <TasksDataTable data={data} />
         )}
       </CardContent>
     </Card>

@@ -1,6 +1,7 @@
+import { createHash } from "node:crypto";
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import { generateCSV } from "@/actions/reports/export-csv";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import * as salesActions from "@/actions/reports/sales";
@@ -34,11 +35,14 @@ export async function getReportData(category: string, filters: any, scope: Repor
   }
 }
 
-function isScheduleDue(cron: string, lastSentAt: Date | null): boolean {
+const GIVE_UP_MS = 24 * 60 * 60 * 1000;
+
+// step.run can hand dates over as text.
+function isScheduleDue(cron: string, lastSentAt: Date | string | null): boolean {
   const interval = scheduleIntervalMs(cron);
   if (interval === null) return false;
   if (!lastSentAt) return true;
-  return Date.now() - lastSentAt.getTime() >= interval;
+  return Date.now() - new Date(lastSentAt).getTime() >= interval;
 }
 
 export const reportSendScheduled = inngest.createFunction(
@@ -65,8 +69,9 @@ export const reportSendScheduled = inngest.createFunction(
     const dueSchedules = schedules.filter((s: any) => isScheduleDue(s.cronExpression, s.lastSentAt));
     if (dueSchedules.length === 0) return { processed: 0 };
 
+    let notSent = 0;
     for (const schedule of dueSchedules) {
-      await step.run(`send-report-${schedule.id}`, async () => {
+      const outcome = await step.run(`send-report-${schedule.id}`, async () => {
         const owner = await prismadb.users.findUnique({
           where: { id: schedule.createdBy },
           select: { id: true, role: true, userStatus: true },
@@ -75,7 +80,7 @@ export const reportSendScheduled = inngest.createFunction(
           console.warn(
             `[reportSendScheduled] skipping schedule ${schedule.id}: owner ${schedule.createdBy} missing or not ACTIVE`
           );
-          return;
+          return "skipped";
         }
         const role = mapLegacyRole(owner.role);
         const stored = (schedule.recipients as string[]).slice(0, MAX_REPORT_RECIPIENTS);
@@ -83,7 +88,7 @@ export const reportSendScheduled = inngest.createFunction(
         const recipients = stored.filter((r) => !refused.includes(r));
         if (recipients.length === 0) {
           console.warn(`[reportSendScheduled] skipping schedule ${schedule.id}: no allowed recipients`);
-          return;
+          return "skipped";
         }
         const scope = getReportScope({ id: owner.id, role });
 
@@ -106,22 +111,44 @@ export const reportSendScheduled = inngest.createFunction(
           attachments.push({ filename: `${schedule.reportConfig.category}-report.pdf`, content: pdfBuffer });
         }
 
-        const resend = await resendHelper();
-        await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL!,
-          to: recipients,
-          subject: `Report: ${schedule.reportConfig.name}`,
-          text: `Your scheduled report "${schedule.reportConfig.name}" is attached.`,
-          attachments,
-        });
+        // The same report to the same people keeps its key until lastSentAt moves, so Resend mails it once even when
+        // an answer or the write of lastSentAt gets lost.
+        const group = createHash("sha256").update(JSON.stringify([...recipients].sort())).digest("hex");
+        const lastSentAt = schedule.lastSentAt && new Date(schedule.lastSentAt);
+        const result = await deliver(
+          `reportSendScheduled ${schedule.id}`,
+          {
+            from: process.env.RESEND_FROM_EMAIL!,
+            to: recipients,
+            subject: `Report: ${schedule.reportConfig.name}`,
+            text: `Your scheduled report "${schedule.reportConfig.name}" is attached.`,
+            attachments,
+          },
+          { idempotencyKey: `report/${schedule.id}/${lastSentAt ? lastSentAt.toISOString() : "first"}/${group}` },
+        );
+        if (result.sent) return "sent";
 
-        await prismadb.crm_Report_Schedule.update({
-          where: { id: schedule.id },
-          data: { lastSentAt: new Date() },
-        });
+        const due = lastSentAt
+          ? lastSentAt.getTime() + scheduleIntervalMs(schedule.cronExpression)!
+          : new Date(schedule.createdAt).getTime();
+        // One message for all recipients, so nobody got it. The next run (15 minutes) tries again.
+        if (Date.now() - due < GIVE_UP_MS) return "retry";
+        console.error(`[reportSendScheduled ${schedule.id}] gave up after 24 hours, next try on the next date`);
+        return "gaveUp";
       });
+
+      if (outcome === "retry" || outcome === "gaveUp") notSent++;
+      // A step of its own: when this write fails, Inngest repeats it without mailing again.
+      if (outcome === "sent" || outcome === "gaveUp") {
+        await step.run(`close-report-${schedule.id}`, async () => {
+          await prismadb.crm_Report_Schedule.update({
+            where: { id: schedule.id },
+            data: { lastSentAt: new Date() },
+          });
+        });
+      }
     }
 
-    return { processed: dueSchedules.length };
+    return { processed: dueSchedules.length, notSent };
   }
 );

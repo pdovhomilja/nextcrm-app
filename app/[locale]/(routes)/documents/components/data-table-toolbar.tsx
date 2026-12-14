@@ -20,7 +20,7 @@ export function DataTableToolbar<TData>({
   table,
 }: DataTableToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0;
-  const t = useTranslations("DocumentsPage");
+  const t = useTranslations();
   const [searchMode, setSearchMode] = useState<"name" | "content">("name");
 
   return (
@@ -32,19 +32,19 @@ export function DataTableToolbar<TData>({
               className={`px-2 py-1 text-xs ${searchMode === "name" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-s-md`}
               onClick={() => { setSearchMode("name"); table.setGlobalFilter(""); }}
             >
-              Name
+              {t("DataTable.columns.name")}
             </button>
             <button
               className={`px-2 py-1 text-xs ${searchMode === "content" ? "bg-primary text-primary-foreground" : "text-muted-foreground"} rounded-e-md`}
               onClick={() => { setSearchMode("content"); table.getColumn("document_name")?.setFilterValue(""); }}
             >
-              Content
+              {t("DocumentsPage.dataTable.searchContent")}
             </button>
           </div>
 
           {searchMode === "name" ? (
             <Input
-              placeholder={t("dataTable.filterPlaceholder")}
+              placeholder={t("DocumentsPage.dataTable.filterPlaceholder")}
               value={(table.getColumn("document_name")?.getFilterValue() as string) ?? ""}
               onChange={(event) =>
                 table.getColumn("document_name")?.setFilterValue(event.target.value)
@@ -53,7 +53,7 @@ export function DataTableToolbar<TData>({
             />
           ) : (
             <Input
-              placeholder="Search in names & summaries..."
+              placeholder={t("DocumentsPage.dataTable.contentPlaceholder")}
               value={(table.getState().globalFilter as string) ?? ""}
               onChange={(event) => table.setGlobalFilter(event.target.value)}
               className="h-8 w-[150px] lg:w-[250px]"
@@ -63,15 +63,21 @@ export function DataTableToolbar<TData>({
         {table.getColumn("document_system_type") && (
           <DataTableFacetedFilter
             column={table.getColumn("document_system_type")}
-            title="Type"
-            options={documentSystemTypes}
+            title={t("DataTable.columns.type")}
+            options={documentSystemTypes.map((s) => ({
+              ...s,
+              label: t(`DocumentsPage.type.${s.value}`),
+            }))}
           />
         )}
         {table.getColumn("processing_status") && (
           <DataTableFacetedFilter
             column={table.getColumn("processing_status")}
-            title="Status"
-            options={processingStatuses}
+            title={t("DataTable.columns.status")}
+            options={processingStatuses.map((s) => ({
+              ...s,
+              label: t(`DocumentsPage.status.${s.value}`),
+            }))}
           />
         )}
         {isFiltered && (
@@ -80,7 +86,7 @@ export function DataTableToolbar<TData>({
             onClick={() => table.resetColumnFilters()}
             className="h-8 px-2 lg:px-3"
           >
-            {t("dataTable.reset")}
+            {t("DocumentsPage.dataTable.reset")}
             <Cross2Icon className="ms-2 h-4 w-4" />
           </Button>
         )}

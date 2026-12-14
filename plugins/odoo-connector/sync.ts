@@ -31,6 +31,8 @@ interface Run {
   owners: Map<number, string | null>;
   started: number;
   done: Set<number>;
+  /** CRM contacts that already belong to an Odoo person; read when first needed. */
+  taken?: Set<string>;
   /** Link proposals this run added (managers are told once per run). */
   proposed: number;
   catalog?: CatalogCounts;
@@ -146,13 +148,19 @@ async function syncPerson(r: Run, p: OdooPartner): Promise<void> {
   const fields = contactFields(p);
   const link = await ctx.store.get<{ contactId: string }>(K.contact(p.id));
   let current = link ? await ctx.data.contacts.get(link.contactId) : null;
-  // Not "equals": with mode insensitive it is an ILIKE, where _ and % are wildcards.
-  if (!current && fields.email) [current] = await ctx.data.contacts.find({ where: { accountsIDs: parent.accountId, email: { in: [fields.email], mode: "insensitive" } }, take: 1 });
+  if (!current && fields.email) {
+    r.taken ??= new Set((await ctx.store.list("contact:")).map((e) => (e.value as { contactId: string }).contactId));
+    // Not "equals": with mode insensitive it is an ILIKE, where _ and % are wildcards.
+    const rows = await ctx.data.contacts.find({ where: { accountsIDs: parent.accountId, deletedAt: null, email: { in: [fields.email], mode: "insensitive" } } });
+    current = rows.find((c) => !r.taken?.has(c.id as string)) ?? null;
+    if (current) r.taken.add(current.id as string);
+  }
   if (!current) {
     r.counts.created++;
     if (dry) { ctx.log.info("Dry run: would create contact", { partnerId: p.id, accountId: parent.accountId, ...fields }); return; }
     const row = await ctx.data.contacts.create({ ...fields, accountsIDs: parent.accountId });
     await ctx.store.set(K.contact(p.id), { contactId: row.id as string });
+    r.taken?.add(row.id as string);
     return;
   }
   const diff = changedFields(current, fields);
@@ -253,13 +261,12 @@ export function summaryText(ctx: Ctx, s: RunSummary): string {
 }
 
 export async function runSync(ctx: Ctx, client: OdooClient, now: Date): Promise<RunSummary> {
-  const lock = await ctx.store.get<{ until: string }>(K.lock);
   const dry = ctx.settings.dryRun;
-  if (lock && Date.parse(lock.until) > now.getTime()) {
+  // One atomic step, so of two runs that start together only one gets the lock.
+  if (!(await ctx.store.claim(K.lock, LOCK_MS))) {
     ctx.log.info("Sync skipped: another run is in progress");
-    return { at: now.toISOString(), ok: false, dryRun: dry, ...zero(), error: ctx.t("admin.running") };
+    return { at: now.toISOString(), ok: false, lockTaken: true, dryRun: dry, ...zero(), error: ctx.t("admin.running") };
   }
-  await ctx.store.set(K.lock, { until: new Date(now.getTime() + LOCK_MS).toISOString() });
   const started = Date.now();
   const r: Run = { ctx, client, now, dry, counts: zero(), fields: [], countries: new Map(), owners: new Map(), started, done: new Set(), proposed: 0 };
   let summary: RunSummary;

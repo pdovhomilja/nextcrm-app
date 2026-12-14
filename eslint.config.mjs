@@ -31,13 +31,39 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/crm/{accounts,contacts,contracts,leads,opportunities,products}/table-components/*.tsx",
   "app/[[]locale]/(routes)/crm/{accounts,contracts,leads,opportunities,products}/table-data/*.tsx",
   "app/[[]locale]/(routes)/crm/products/page.tsx",
+  "app/[[]locale]/(routes)/campaigns/target-lists/[[]targetListId]/**/*.tsx",
+  "app/[[]locale]/(routes)/campaigns/targets/components/{BulkEnrichTargetsModal,EnrichFieldSelector}.tsx",
+  "app/[[]locale]/(routes)/campaigns/targets/enrichment/*.tsx",
+  "app/[[]locale]/(routes)/campaigns/targets/[[]targetId]/components/{EnrichButton,TargetContactsTable}.tsx",
+  "app/[[]locale]/(routes)/crm/accounts/[[]accountId]/components/TasksView.tsx",
+  "app/[[]locale]/(routes)/crm/accounts/[[]accountId]/tasks-data-table/**/*.tsx",
+  "app/[[]locale]/(routes)/crm/components/{Documents,Invoices}View.tsx",
+  "app/[[]locale]/(routes)/crm/contacts/components/{BulkEnrichModal,EnrichFieldSelector}.tsx",
+  "app/[[]locale]/(routes)/crm/contacts/enrichment/*.tsx",
+  "app/[[]locale]/(routes)/crm/contacts/[[]contactId]/components/{EnrichButton,EnrichContactDrawer}.tsx",
+  "app/[[]locale]/(routes)/crm/tasks/viewtask/[[]taskId]/components/{columns,columns-task,data-table*}.tsx",
+  "app/[[]locale]/(routes)/crm/tasks/viewtask/[[]taskId]/data/*.tsx",
+  "app/[[]locale]/(routes)/documents/page.tsx",
+  "app/[[]locale]/(routes)/documents/components/{batch-actions-bar,columns,data-table*,processing-status-badge}.tsx",
+  "app/[[]locale]/(routes)/documents/data/*.tsx",
+  "app/[[]locale]/(routes)/invoices/page.tsx",
+  "app/[[]locale]/(routes)/invoices/components/{invoices-table,status-badge}.tsx",
+  "app/[[]locale]/(routes)/projects/page.tsx",
+  "app/[[]locale]/(routes)/projects/_components/*.tsx",
+  "app/[[]locale]/(routes)/projects/{data,table-components}/*.tsx",
+  "app/[[]locale]/(routes)/projects/tasks/page.tsx",
+  "app/[[]locale]/(routes)/projects/tasks/{components,data}/*.tsx",
+  "app/[[]locale]/(routes)/projects/tasks/[[]userId]/*.tsx",
+  "app/[[]locale]/(routes)/projects/tasks/viewtask/[[]taskId]/components/{columns,columns-task,data-table*}.tsx",
+  "app/[[]locale]/(routes)/projects/tasks/viewtask/[[]taskId]/data/*.tsx",
+  "app/components/NoApiKeyDialog.tsx",
   "components/campaigns/ExportTargetsButton.tsx",
-  "components/modals/{CreateTargetListModal,alert-modal}.tsx",
+  "components/modals/{AddTargetToListModal,CreateTargetListModal,alert-modal}.tsx",
 ];
 
 // Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,
 // and text in objects (form messages, menu labels). Words in two or more letters count; names that are the
-// same in every language, key names and sample e-mail addresses do not.
+// same in every language, key names, sample e-mail addresses and URLs do not.
 const WORD = "/[A-Za-z]{2}/";
 const TEXT_PROPS = 
   "/^(alt|aria-label|description|heading|label|placeholder|title|tooltip)$|(Text|Label|Title|Description|Message|Heading|Placeholder|Tooltip)$/";
@@ -55,7 +81,7 @@ const hardcodedText = [
     "Property[key.name=/^(description|label|message|placeholder|title)$/]",
   ].flatMap((parent) =>
     ["", " > LogicalExpression", " > ConditionalExpression"].flatMap((wrap) => [
-      `${parent}${wrap} > Literal[value=${WORD}][value!=/@/]`,
+      `${parent}${wrap} > Literal[value=${WORD}][value!=/@|^https?:/]`,
       `${parent}${wrap} > TemplateLiteral > TemplateElement[value.raw=${WORD}]`,
     ]),
   ),

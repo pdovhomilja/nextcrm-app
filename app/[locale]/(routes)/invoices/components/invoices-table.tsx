@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   Table,
@@ -32,17 +32,6 @@ type SortDir = "asc" | "desc";
 
 interface InvoicesTableProps {
   invoices: Invoice[];
-  statusLabels?: Record<string, string>;
-  tableLabels?: {
-    number?: string;
-    account?: string;
-    issueDate?: string;
-    dueDate?: string;
-    total?: string;
-    status?: string;
-    type?: string;
-    currency?: string;
-  };
 }
 
 function formatDate(d: string | null, locale: string) {
@@ -89,10 +78,9 @@ function SortHeader({
 
 export function InvoicesTable({
   invoices,
-  statusLabels,
-  tableLabels,
 }: InvoicesTableProps) {
   const locale = useLocale();
+  const t = useTranslations("InvoicesPage");
   const [sortField, setSortField] = useState<SortField>("issueDate");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
 
@@ -145,23 +133,22 @@ export function InvoicesTable({
     return false;
   };
 
-  const labels = tableLabels ?? {};
   const sortProps = { sortField, sortDir, onSort: toggleSort };
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <SortHeader {...sortProps} field="number">{labels.number ?? "Number"}</SortHeader>
-          <SortHeader {...sortProps} field="account">{labels.account ?? "Account"}</SortHeader>
+          <SortHeader {...sortProps} field="number">{t("table.number")}</SortHeader>
+          <SortHeader {...sortProps} field="account">{t("table.account")}</SortHeader>
           <SortHeader {...sortProps} field="issueDate">
-            {labels.issueDate ?? "Issued"}
+            {t("table.issueDate")}
           </SortHeader>
-          <SortHeader {...sortProps} field="dueDate">{labels.dueDate ?? "Due"}</SortHeader>
+          <SortHeader {...sortProps} field="dueDate">{t("table.dueDate")}</SortHeader>
           <SortHeader {...sortProps} field="grandTotal">
-            {labels.total ?? "Total"}
+            {t("table.total")}
           </SortHeader>
-          <SortHeader {...sortProps} field="status">{labels.status ?? "Status"}</SortHeader>
+          <SortHeader {...sortProps} field="status">{t("table.status")}</SortHeader>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -175,7 +162,9 @@ export function InvoicesTable({
                 href={`/invoices/${inv.id}`}
                 className="font-medium text-primary hover:underline"
               >
-                {inv.number ?? "DRAFT"}
+                {inv.number ?? (
+                  <span className="uppercase">{t("status.DRAFT")}</span>
+                )}
               </Link>
             </TableCell>
             <TableCell>{inv.account?.name ?? "-"}</TableCell>
@@ -185,7 +174,7 @@ export function InvoicesTable({
               {formatCurrency(inv.grandTotal, inv.currency, locale)}
             </TableCell>
             <TableCell>
-              <StatusBadge status={inv.status} labels={statusLabels} />
+              <StatusBadge status={inv.status} />
             </TableCell>
           </TableRow>
         ))}
@@ -195,7 +184,7 @@ export function InvoicesTable({
               colSpan={6}
               className="text-center text-muted-foreground py-8"
             >
-              No invoices found
+              {t("table.empty")}
             </TableCell>
           </TableRow>
         )}

@@ -1,7 +1,7 @@
 /**
  * The ERP connectors look up users, contacts and accounts by exact value,
  * ignoring case. "_" and "%" in that value are ordinary characters, not
- * patterns. DB-backed: CI runs it in the integration job, not the fast one.
+ * patterns. A deleted contact is not found. DB-backed: CI runs it in the integration job, not the fast one.
  */
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn().mockResolvedValue(undefined) } }));
 
@@ -87,5 +87,39 @@ describe.each([
 
     const own = await account(`BAR ${value.toUpperCase()}`);
     expect(await match()).toEqual({ kind: "name", accountId: own.id });
+  });
+});
+
+describe("an Odoo person and a deleted contact", () => {
+  const deletedAt = new Date("2026-12-01T00:00:00Z");
+  const setup = async (key: string) => {
+    const name = `Deleted ${key} ${tag}`;
+    const email = `${key}-${tag}@x.example`;
+    const { id: accountsIDs } = await account(name);
+    const old = await prismadb.crm_Contacts.create({ data: { v: 0, last_name: "Old", email, accountsIDs, deletedAt } });
+    const jan = person(2, 1, { name: "Jan Odoo", email, function: "Buyer" });
+    const { ctx, client } = mkOdoo([company(1, { name }), jan]);
+    await ctx.store.set("partner:1", { accountId: accountsIDs });
+    onPostgres(ctx);
+    const contacts = async () =>
+      (await prismadb.crm_Contacts.findMany({ where: { accountsIDs }, orderBy: { deletedAt: "asc" } }))
+        .map((c) => [c.last_name, c.position, c.deletedAt !== null]);
+    return { ctx, old, jan, sync: (at = now) => runSync(ctx, client, at), contacts };
+  };
+
+  it("a person new to the CRM gets a new contact", async () => {
+    const { sync, contacts } = await setup("new");
+    await sync();
+    expect(await contacts()).toEqual([["Old", null, true], ["Odoo", "Buyer", false]]);
+  });
+
+  it("a person whose own contact was deleted later stays with it: it is updated, not restored or replaced", async () => {
+    const { ctx, old, jan, sync, contacts } = await setup("linked");
+    await ctx.store.set("contact:2", { contactId: old.id });
+    await sync();
+    expect(await contacts()).toEqual([["Odoo", "Buyer", true]]);
+    Object.assign(jan, { function: "Head buyer", write_date: "2026-12-12 09:00:30" });
+    await sync(new Date(now.getTime() + 60_000));
+    expect(await contacts()).toEqual([["Odoo", "Head buyer", true]]);
   });
 });

@@ -95,7 +95,8 @@
     "low": "Low",
     "medium": "Medium",
     "high": "High",
-    "critical": "Critical"
+    "critical": "Critical",
+    "normal": "Normal"
   },
   "LanguageSelector": {
     "english": "English",
@@ -222,6 +223,14 @@
       "rejectTitle": "Reject quote — {name}",
       "rejectPlaceholder": "What needs to change? (sent to the rep)",
       "rejectQuote": "Reject quote"
+    },
+    "related": {
+      "createTask": "Create new Task",
+      "createTaskDescription": "Create a new task for this account with assigned user, due date, and priority",
+      "noTasks": "No assigned tasks found",
+      "noDocuments": "No assigned documents found",
+      "noInvoices": "No assigned invoices found",
+      "newInvoice": "New invoice"
     }
   },
   "CrmAccountForm": {
@@ -479,6 +488,7 @@
       "deleted": "User has been deleted",
       "deleteFailed": "Something went wrong while deleting user. Please try again.",
       "activated": "User has been activated.",
+      "activatedNoEmail": "User has been activated, but the email telling them was not sent. Check the SMTP settings.",
       "activateFailed": "Something went wrong while activating user. Please try again.",
       "deactivated": "User has been deactivated.",
       "deactivateFailed": "Something went wrong while deactivating user. Please try again.",
@@ -508,7 +518,16 @@
       "success": "Success",
       "invited": "User invited successfully",
       "error": "Error",
-      "errorDesc": "Something went wrong. Please try again."
+      "errorDesc": "Something went wrong. Please try again.",
+      "errors": {
+        "unauthorized": "Unauthorized",
+        "forbidden": "Forbidden",
+        "required": "Enter a name, an email address and a language.",
+        "notConfigured": "Resend API key is not configured. Please add it in Admin settings or set RESEND_API_KEY environment variable.",
+        "exists": "A user with this email address already exists.",
+        "failed": "Something went wrong. Please try again.",
+        "notDelivered": "The user was created, but the invitation email was not delivered. Check the Resend settings."
+      }
     },
     "sendMail": {
       "trigger": "Send mail to all",
@@ -517,7 +536,10 @@
       "messageTitle": "Message title",
       "message": "Message",
       "sendButton": "Send",
-      "sent": "Mail sent successfully"
+      "sent": "Mail sent successfully",
+      "failed": "The email could not be sent. Please try again.",
+      "notSent": "The email was not sent to anyone. Check the email settings and try again.",
+      "partlySent": "Not sent: {failed} of {total}. The other users got the email, so sending it to everyone again would give it to them twice."
     }
   },
   "ProjectsPage": {
@@ -532,7 +554,22 @@
     "tasks": {
       "title": "Tasks",
       "description": "Manage your tasks",
-      "newTask": "New task"
+      "newTask": "New task",
+      "userTitle": "{name}'s Tasks",
+      "userDescription": "Everything you need to know about tasks",
+      "filterPlaceholder": "Filter tasks...",
+      "deleted": "Task deleted successfully",
+      "deleteFailed": "Something went wrong, during deleting task",
+      "status": {
+        "ACTIVE": "Active",
+        "PENDING": "Pending",
+        "COMPLETE": "Complete"
+      },
+      "label": {
+        "bug": "Bug",
+        "feature": "Feature",
+        "documentation": "Documentation"
+      }
     },
     "newProject": {
       "trigger": "New project",
@@ -578,25 +615,28 @@
     "dataTable": {
       "filterPlaceholder": "Filter projects...",
       "visibility": "Visibility",
-      "reset": "Reset",
-      "view": "View",
-      "toggleColumns": "Toggle columns",
-      "rowsSelected": "{selected} of {total} row(s) selected.",
-      "rowsPerPage": "Rows per page",
-      "goToFirst": "Go to first page",
-      "goToPrev": "Go to previous page",
-      "goToNext": "Go to next page",
-      "goToLast": "Go to last page",
       "viewDetail": "View detail",
-      "edit": "Edit",
       "watchProject": "Watch project",
       "stopWatching": "Stop watching",
-      "delete": "Delete",
-      "openMenu": "Open menu",
       "editProject": "Edit project",
       "editProjectDesc": "Edit project details",
       "deleteError": "Error deleting project",
-      "watchError": "Error updating watch status"
+      "watchError": "Error updating watch status",
+      "dateCreated": "Date Created",
+      "deleted": "Project: {title}, deleted successfully",
+      "watched": "Project: {title}, watched successfully",
+      "unwatched": "Project: {title}, You stop watching this project successfully"
+    },
+    "taskDocuments": {
+      "filterPlaceholder": "Document name ...",
+      "connect": "Connect to task",
+      "disconnect": "Disconnect from task",
+      "connected": "Document was assigned to task",
+      "connectFailed": "Something went wrong, while assigning document to task",
+      "disconnected": "Document was disconnected from task",
+      "disconnectFailed": "Something went wrong, while disconnecting document from task",
+      "title": "Task documents ({count})",
+      "available": "Available documents ({count})"
     }
   },
   "DocumentsPage": {
@@ -607,7 +647,37 @@
     "uploadOther": "Upload other",
     "dataTable": {
       "filterPlaceholder": "Filter documents...",
-      "reset": "Reset"
+      "reset": "Reset",
+      "searchContent": "Content",
+      "contentPlaceholder": "Search in names & summaries...",
+      "summaryPending": "Generating summary...",
+      "details": "Details",
+      "viewFile": "View File",
+      "fileType": "FILE",
+      "deleted": "Document has been deleted",
+      "deleteFailed": "Something went wrong while deleting document."
+    },
+    "type": {
+      "RECEIPT": "Receipt",
+      "CONTRACT": "Contract",
+      "OFFER": "Offer",
+      "OTHER": "Other"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "PROCESSING": "Processing",
+      "READY": "Ready",
+      "FAILED": "Failed"
+    },
+    "batch": {
+      "linkAccount": "Link to Account",
+      "changeType": "Change Type",
+      "deleted": "{count} document(s) deleted",
+      "deleteFailed": "Failed to delete documents",
+      "typeUpdated": "Type updated for {count} document(s)",
+      "typeFailed": "Failed to update type",
+      "linked": "{count} document(s) linked to account",
+      "linkFailed": "Failed to link documents"
     }
   },
   "EmployeesPage": {
@@ -786,6 +856,7 @@
     "new": "New Invoice",
     "fxRateUnavailable": "Could not get the {from} to {to} exchange rate. The invoice is still a draft. Try again in a few minutes. If it keeps failing, ask your administrator whether this currency is supported.",
     "notDraft": "This invoice is no longer a draft. Someone may have issued or cancelled it in the meantime. Reload the page to see its current state.",
+    "emailNotSent": "The email was not sent and the invoice was not changed. Check the address and try again, or ask your administrator to check the email settings.",
     "search": "Search invoices...",
     "status": {
       "DRAFT": "Draft",
@@ -807,7 +878,8 @@
       "total": "Total",
       "status": "Status",
       "type": "Type",
-      "currency": "Currency"
+      "currency": "Currency",
+      "empty": "No invoices found"
     },
     "form": {
       "account": "Account",
@@ -1234,7 +1306,12 @@
       "status": "Status",
       "surname": "Sure name",
       "title": "Title",
-      "type": "Type"
+      "type": "Type",
+      "date": "Date",
+      "document": "Document",
+      "documentName": "Document name",
+      "dueDate": "Due date",
+      "priority": "Priority"
     },
     "errors": {
       "unauthorized": "Unauthorized",
@@ -1260,7 +1337,27 @@
       "deleteUser": "Failed to delete user",
       "revokeTokens": "Failed to revoke API tokens",
       "removeOwnAdminRole": "Cannot remove your own admin role",
-      "updateRole": "Failed to update user role"
+      "updateRole": "Failed to update user role",
+      "deleteProject": "Failed to delete project",
+      "watchProject": "Failed to watch project",
+      "unwatchProject": "Failed to unwatch project",
+      "deleteTask": "Failed to delete task",
+      "taskNotFound": "Task not found",
+      "crmTaskNotFound": "CRM task not found",
+      "assignDocument": "Failed to assign document to task",
+      "disconnectDocument": "Failed to disconnect document from task",
+      "assignDocumentCrm": "Failed to assign document to CRM task",
+      "disconnectDocumentCrm": "Failed to disconnect document from CRM task",
+      "addTargets": "Failed to add targets to list",
+      "removeTarget": "Failed to remove target from list",
+      "contactNotFound": "Contact not found",
+      "contactNoEmail": "Contact has no email. Add an email to enable enrichment.",
+      "maxContacts": "Maximum 100 contacts per batch",
+      "maxTargets": "Maximum 100 targets per batch",
+      "enrichmentKey": "E2B_API_KEY is not set on the server; bulk target enrichment needs it.",
+      "noValidFields": "No valid fields to update",
+      "unknownFields": "Unknown fields: {fields}",
+      "nameOrEmail": "name or email required"
     }
   },
   "CampaignsPage": {
@@ -1321,7 +1418,136 @@
       "descriptionPlaceholder": "A list of targets for Q1 outreach campaign",
       "nameRequired": "Name is required.",
       "created": "Target list created successfully",
-      "creating": "Creating..."
+      "creating": "Creating...",
+      "notFound": "Target list not found",
+      "detailTitle": "Target List: {name}",
+      "detailDescription": "View and manage targets in this list",
+      "id": "ID:",
+      "noValue": "N/A",
+      "createdBy": "Created by",
+      "createdOn": "Created on",
+      "targets": "Targets ({count})",
+      "addTarget": "+ Add Target",
+      "noTargets": "No targets in this list yet.",
+      "noContactInfo": "No contact info",
+      "removed": "Target removed from list",
+      "add": {
+        "title": "Add Targets to List",
+        "description": "Select targets to add to this list. Already-added targets are not shown.",
+        "searchPlaceholder": "Search by name, email or company...",
+        "selectAll": "Select all ({count})",
+        "loading": "Loading targets...",
+        "loadFailed": "Failed to load targets",
+        "empty": "No targets available.",
+        "selected": "{count} target(s) selected",
+        "submit": "Add Selected ({count})",
+        "adding": "Adding...",
+        "added": "Added {count} target(s) to the list"
+      }
+    }
+  },
+  "Enrichment": {
+    "withAi": "Enrich with AI",
+    "enrich": "Enrich",
+    "starting": "Starting…",
+    "started": "Enrichment started — you'll be notified when done",
+    "startFailed": "Failed to start enrichment",
+    "needsEmail": "Add an email to enable enrichment",
+    "status": {
+      "PENDING": "Pending",
+      "RUNNING": "Running",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "SKIPPED": "Skipped"
+    },
+    "bulk": {
+      "description": "Select fields to enrich. Enrichment will run in the background. Only empty fields will be filled — existing data is never overwritten.",
+      "contactsDescription": "Select fields to enrich. Firecrawl will run in the background. Only empty fields will be filled — existing data is never overwritten.",
+      "contactsStarted": "Enrichment started for {count} contacts. Check the Enrichment Jobs page for progress.",
+      "targetsStarted": "Enrichment started for {count} targets. Check the Enrichment Jobs page for progress.",
+      "failed": "Failed to start bulk enrichment"
+    },
+    "fields": {
+      "intro": "Select the data points to enrich. Firecrawl will search the web to find them.",
+      "customTitle": "Add custom field",
+      "customName": "Field name (e.g. Number of employees)",
+      "customDescription": "Description (optional)",
+      "add": "Add field",
+      "start": "Start Enrichment ({count} fields)"
+    },
+    "field": {
+      "position": "Position / Job Title",
+      "website": "Company Website",
+      "company": "Company Name",
+      "company_website": "Company Website",
+      "personal_website": "Personal Website",
+      "social_linkedin": "LinkedIn URL",
+      "social_twitter": "Twitter / X URL",
+      "social_x": "Twitter / X URL",
+      "social_facebook": "Facebook URL",
+      "social_instagram": "Instagram URL",
+      "company_description": "Company Description",
+      "description": "Description",
+      "office_phone": "Office Phone",
+      "mobile_phone": "Mobile Phone",
+      "email": "Email",
+      "personal_email": "Personal Email",
+      "company_email": "Company Email",
+      "company_phone": "Company Phone",
+      "city": "City",
+      "country": "Country",
+      "industry": "Industry",
+      "employees": "Employees"
+    },
+    "drawer": {
+      "description": "Firecrawl searches the web to fill in missing contact details.",
+      "addEmail": "Add an email to this contact to enable enrichment.",
+      "noEmail": "No email address found on this contact.",
+      "review": "Review enriched data. Uncheck any fields you don't want to apply.",
+      "field": "Field",
+      "current": "Current",
+      "enriched": "Enriched",
+      "confidence": "{percent} confident",
+      "emptyValue": "empty",
+      "source": "Source",
+      "applying": "Applying…",
+      "apply": "Apply {count} fields",
+      "discard": "Discard",
+      "applied": "Contact enriched successfully",
+      "failed": "Enrichment failed",
+      "applyFailed": "Failed to apply enrichment"
+    },
+    "jobs": {
+      "title": "Enrichment Jobs",
+      "targetsTitle": "Target Enrichment Jobs",
+      "refresh": "Refresh",
+      "count": "{count, plural, one {{count} enrichment job} other {{count} enrichment jobs}}",
+      "contact": "Contact",
+      "target": "Target",
+      "fields": "Fields",
+      "started": "Started",
+      "by": "By",
+      "emptyContacts": "No enrichment jobs yet. Start one from the contacts list.",
+      "emptyTargets": "No enrichment jobs yet. Start one from the targets list.",
+      "retry": "Retry",
+      "retryQueued": "Retry queued. Refresh to see updated status.",
+      "retryFailed": "Failed to retry"
+    },
+    "noApiKey": {
+      "title": "API Keys Required",
+      "description": "Enrichment requires API keys. Configure them in your profile settings, or ask your admin to set a system-wide key.",
+      "settings": "Go to Settings"
+    },
+    "targetContacts": {
+      "enriched": "Enriched",
+      "add": "Add Contact",
+      "adding": "Adding…",
+      "added": "Contact added",
+      "addFailed": "Failed to add contact",
+      "empty": "No contacts yet. Run enrichment to discover C-level contacts, or add one manually.",
+      "namePlaceholder": "Jane Smith",
+      "jobTitle": "Title",
+      "linkedin": "LinkedIn"
     }
   }
 }

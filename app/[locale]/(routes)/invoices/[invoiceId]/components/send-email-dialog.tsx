@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +28,7 @@ export function SendEmailDialog({
   defaultEmail,
 }: SendEmailDialogProps) {
   const router = useRouter();
+  const t = useTranslations("InvoicesPage");
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [to, setTo] = useState(defaultEmail ?? "");
@@ -40,12 +42,16 @@ export function SendEmailDialog({
     }
     setSending(true);
     try {
-      await sendInvoiceEmail({
+      const { success } = await sendInvoiceEmail({
         invoiceId,
         to,
         subject: subject || undefined,
         message: message || undefined,
       });
+      if (!success) {
+        toast.error(t("emailNotSent"));
+        return;
+      }
       toast.success("Invoice sent by email");
       setOpen(false);
       router.refresh();

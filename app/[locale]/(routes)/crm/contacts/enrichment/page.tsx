@@ -17,18 +17,22 @@ import {
 } from "@/components/ui/table";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Sparkles, RefreshCw } from "lucide-react";
-import moment from "moment";
+import { formatDistanceToNowStrict } from "date-fns";
 import { RetryEnrichmentButton } from "./RetryEnrichmentButton";
+import { getLocale, getTranslations } from "next-intl/server";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
+import { fieldLabel } from "@/lib/enrichment/presets/field-label";
 
 export const dynamic = "force-dynamic";
 
-const STATUS_LABELS = {
-  PENDING:   { label: "Pending",     variant: "secondary" } as const,
-  RUNNING:   { label: "Running",     variant: "default" } as const,
-  COMPLETED: { label: "Completed",   variant: "default" } as const,
-  FAILED:    { label: "Failed",      variant: "destructive" } as const,
-  SKIPPED:   { label: "Skipped",     variant: "outline" } as const,
-};
+const STATUS_VARIANTS = {
+  PENDING:   "secondary",
+  RUNNING:   "default",
+  COMPLETED: "default",
+  FAILED:    "destructive",
+  SKIPPED:   "outline",
+} as const;
 
 export default async function EnrichmentJobsPage() {
   let user;
@@ -38,6 +42,10 @@ export default async function EnrichmentJobsPage() {
     if (e instanceof AuthenticationError) redirect("/sign-in");
     throw e;
   }
+
+  const locale = await getLocale();
+  const t = await getTranslations("Enrichment");
+  const tTable = await getTranslations("DataTable");
 
   // Jobs on the records the caller can read.
   const records = await prismadb.crm_Contact_Enrichment.findMany({
@@ -56,32 +64,32 @@ export default async function EnrichmentJobsPage() {
 
   return (
     <div className="p-6 space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-orange-500" />
-          <h1 className="text-2xl font-semibold">Enrichment Jobs</h1>
+          <h1 className="text-2xl font-semibold">{t("jobs.title")}</h1>
         </div>
         <Link href="." className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <RefreshCw className="h-4 w-4" />
-          Refresh
+          {t("jobs.refresh")}
         </Link>
       </div>
 
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base">
-            {records.length} enrichment job{records.length !== 1 ? "s" : ""}
+            {t("jobs.count", { count: records.length })}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Contact</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Fields</TableHead>
-                <TableHead>Started</TableHead>
-                <TableHead>By</TableHead>
+                <TableHead>{t("jobs.contact")}</TableHead>
+                <TableHead>{tTable("columns.status")}</TableHead>
+                <TableHead>{t("jobs.fields")}</TableHead>
+                <TableHead>{t("jobs.started")}</TableHead>
+                <TableHead>{t("jobs.by")}</TableHead>
                 <TableHead></TableHead>
               </TableRow>
             </TableHeader>
@@ -89,12 +97,11 @@ export default async function EnrichmentJobsPage() {
               {records.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                    No enrichment jobs yet. Start one from the contacts list.
+                    {t("jobs.emptyContacts")}
                   </TableCell>
                 </TableRow>
               )}
               {records.map((record) => {
-                const statusInfo = STATUS_LABELS[record.status as keyof typeof STATUS_LABELS] ?? STATUS_LABELS.PENDING;
                 return (
                   <TableRow key={record.id} className={record.status === "RUNNING" ? "bg-muted/30" : ""}>
                     <TableCell>
@@ -109,8 +116,8 @@ export default async function EnrichmentJobsPage() {
                       )}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={statusInfo.variant}>
-                        {statusInfo.label}
+                      <Badge variant={STATUS_VARIANTS[record.status]}>
+                        {t(`status.${record.status}`)}
                       </Badge>
                       {record.error && (
                         <div className="text-xs text-muted-foreground mt-1 max-w-[200px] truncate" title={record.error}>
@@ -119,10 +126,13 @@ export default async function EnrichmentJobsPage() {
                       )}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
-                      {record.fields.join(", ")}
+                      {record.fields.map((name) => fieldLabel(t, CONTACT_PRESET_FIELDS, name)).join(", ")}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
-                      {moment(record.createdAt).fromNow()}
+                      {formatDistanceToNowStrict(record.createdAt, {
+                        addSuffix: true,
+                        locale: dateFnsLocale(locale),
+                      })}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       {record.triggered_by_user?.name ?? "—"}

@@ -4,7 +4,7 @@ import { numberKey } from "./key";
 import { ownerOf } from "./rules";
 import { contactTypes, type Ctx } from "./settings";
 import { contactSince, dueDay, evaluate, isoDay, newRegistration, type Registration } from "./state";
-import { K, addHistory, clearRegistration, lastHistory, type Notice } from "./store";
+import { K, addHistory, clearRegistration, lastHistory, type Notice, type UnsentMail } from "./store";
 import { recomputeFromOrders, register } from "./orders";
 
 const MANAGERS = ["manager", "admin"] as const;   // Ruling 7
@@ -110,19 +110,32 @@ export async function expire(ctx: Ctx, now: Date): Promise<void> {
     if (entry.key.slice(6, 16) < cutoff) await ctx.store.delete(entry.key);
   }
   if (freed.length) {
-    await ctx.notify({
-      roles: [...MANAGERS],
+    const mail = {
       subject: ctx.t("mail.expiredSubject", { count: freed.length }),
       text: [ctx.t("mail.expiredText"), ...freed.map((n) => `- ${n}`)].join("\n"),
-    });
+    };
+    try {
+      await ctx.notify({ roles: [...MANAGERS], ...mail });
+    } catch (e) {
+      // A rerun of this job would find nothing to free, so sendNotices sends the mail later.
+      ctx.log.warn(`Expiry mail not sent, will retry: ${String(e)}`);
+      const at = now.toISOString();
+      await ctx.store.set(K.notice(at, "expired"), { at, ...mail } satisfies UnsentMail);
+    }
   }
 }
 
 export async function sendNotices(ctx: Ctx, now: Date): Promise<void> {
   await resume(ctx, now);
   for (const entry of await ctx.store.list("notice:")) {
-    const n = entry.value as Notice;
+    const n = entry.value as Notice | UnsentMail;
+    const about = "text" in n ? undefined : { accountId: n.accountId };
     try {
+      if ("text" in n) {
+        await ctx.notify({ roles: [...MANAGERS], subject: n.subject, text: n.text });
+        await ctx.store.delete(entry.key);
+        continue;
+      }
       const account = await ctx.data.accounts.get(n.accountId);
       const user = n.userId ? await ctx.data.users.get(n.userId) : null;
       const params = { account: String(account?.name ?? n.accountId), user: String(user?.name ?? user?.email ?? "-") };
@@ -130,10 +143,10 @@ export async function sendNotices(ctx: Ctx, now: Date): Promise<void> {
       await ctx.store.delete(entry.key);
     } catch (e) {
       if (now.getTime() - Date.parse(n.at) > DAY) {
-        ctx.log.error(`Notice dropped after 24 h: ${String(e)}`, { accountId: n.accountId });
+        ctx.log.error(`Notice dropped after 24 h: ${String(e)}${"text" in n ? `\n${n.text}` : ""}`, about);
         await ctx.store.delete(entry.key);
       } else {
-        ctx.log.warn(`Notice not sent, will retry: ${String(e)}`, { accountId: n.accountId });
+        ctx.log.warn(`Notice not sent, will retry: ${String(e)}`, about);
       }
     }
   }

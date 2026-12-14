@@ -2,7 +2,7 @@
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import NewTaskFromCRMEmail from "@/emails/NewTaskFromCRM";
 import NewTaskFromCRMToWatchersEmail from "@/emails/NewTaskFromCRMToWatchers";
 import {
@@ -58,14 +58,6 @@ export const createTask = async (data: {
     throw e;
   }
 
-  let resend;
-  try {
-    resend = await resendHelper();
-  } catch {
-    // Not the error's text: it can quote a malformed API key.
-    return { error: "Resend API key is not configured" };
-  }
-
   try {
     const task = await prismadb.crm_Accounts_Tasks.create({
       data: {
@@ -91,7 +83,7 @@ export const createTask = async (data: {
           where: { id: user },
         });
 
-        await resend.emails.send({
+        await deliver("CREATE_TASK_EMAIL", {
           from:
             process.env.NEXT_PUBLIC_APP_NAME +
             " <" +
@@ -126,7 +118,7 @@ export const createTask = async (data: {
       });
 
       for (const watcher of accountWatchers) {
-        await resend.emails.send({
+        await deliver("CREATE_TASK_EMAIL", {
           from:
             process.env.NEXT_PUBLIC_APP_NAME +
             " <" +

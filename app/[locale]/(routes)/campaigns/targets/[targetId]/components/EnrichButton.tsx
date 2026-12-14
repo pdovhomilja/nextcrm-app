@@ -4,12 +4,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 interface EnrichButtonProps {
   targetId: string;
 }
 
 export function EnrichButton({ targetId }: EnrichButtonProps) {
+  const t = useTranslations("Enrichment");
   const [loading, setLoading] = useState(false);
 
   async function handleEnrich() {
@@ -21,9 +23,9 @@ export function EnrichButton({ targetId }: EnrichButtonProps) {
         body: JSON.stringify({ force: true }),
       });
       if (!res.ok) throw new Error(await res.text());
-      toast.success("Enrichment started — you'll be notified when done");
+      toast.success(t("started"));
     } catch {
-      toast.error("Failed to start enrichment");
+      toast.error(t("startFailed"));
     } finally {
       setLoading(false);
     }
@@ -35,10 +37,10 @@ export function EnrichButton({ targetId }: EnrichButtonProps) {
       size="sm"
       onClick={handleEnrich}
       disabled={loading}
-      title="Enrich with AI"
+      title={t("withAi")}
     >
       <Sparkles className="h-4 w-4 me-1 text-orange-500" />
-      {loading ? "Starting…" : "Enrich with AI"}
+      {loading ? t("starting") : t("withAi")}
     </Button>
   );
 }

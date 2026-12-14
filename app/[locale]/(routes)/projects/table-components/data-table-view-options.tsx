@@ -21,7 +21,7 @@ interface DataTableViewOptionsProps<TData> {
 export function DataTableViewOptions<TData>({
   table,
 }: DataTableViewOptionsProps<TData>) {
-  const t = useTranslations("ProjectsPage");
+  const t = useTranslations("DataTable");
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -31,11 +31,11 @@ export function DataTableViewOptions<TData>({
           className="ms-auto hidden h-8 lg:flex"
         >
           <MixerHorizontalIcon className="me-2 h-4 w-4" />
-          {t("dataTable.view")}
+          {t("view")}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[150px]">
-        <DropdownMenuLabel>{t("dataTable.toggleColumns")}</DropdownMenuLabel>
+        <DropdownMenuLabel>{t("toggleColumns")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {table
           .getAllColumns()

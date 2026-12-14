@@ -13,6 +13,8 @@ import { EnrichFieldSelector } from "./EnrichFieldSelector";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
 import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 
 interface BulkEnrichTargetsModalProps {
@@ -22,6 +24,9 @@ interface BulkEnrichTargetsModalProps {
 }
 
 export function BulkEnrichTargetsModal({ targetIds, open, onOpenChange }: BulkEnrichTargetsModalProps) {
+  const t = useTranslations("Enrichment");
+  const tList = useTranslations("CampaignsPage.targets");
+  const tTable = useTranslations("DataTable");
   const [loading, setLoading] = useState(false);
   const [showNoApiKeyDialog, setShowNoApiKeyDialog] = useState(false);
 
@@ -34,14 +39,14 @@ export function BulkEnrichTargetsModal({ targetIds, open, onOpenChange }: BulkEn
         body: JSON.stringify({ targetIds, fields }),
       });
       if (res.ok) {
-        toast.success(`Enrichment started for ${targetIds.length} targets. Check the Enrichment Jobs page for progress.`);
+        toast.success(t("bulk.targetsStarted", { count: targetIds.length }));
         onOpenChange(false);
       } else {
         const err = await res.json();
         if (res.status === 402 || err.error === "NO_API_KEY") {
           setShowNoApiKeyDialog(true);
         } else {
-          toast.error(err.error ?? "Failed to start bulk enrichment");
+          toast.error(err.error ? listErrorText(tTable, err.error) : t("bulk.failed"));
         }
       }
     } finally {
@@ -54,10 +59,9 @@ export function BulkEnrichTargetsModal({ targetIds, open, onOpenChange }: BulkEn
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[480px]">
         <DialogHeader>
-          <DialogTitle>Enrich {targetIds.length} targets</DialogTitle>
+          <DialogTitle>{tList("enrichSelected", { count: targetIds.length })}</DialogTitle>
           <DialogDescription>
-            Select fields to enrich. Enrichment will run in the background.
-            Only empty fields will be filled — existing data is never overwritten.
+            {t("bulk.description")}
           </DialogDescription>
         </DialogHeader>
         <EnrichFieldSelector

@@ -1,7 +1,5 @@
 const mockSend = jest.fn();
-jest.mock("resend", () => ({
-  Resend: jest.fn().mockImplementation(() => ({ emails: { send: mockSend } })),
-}));
+jest.mock("@/lib/resend", () => ({ __esModule: true, default: jest.fn(async () => ({ emails: { send: mockSend } })) }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Accounts_Tasks: { findFirst: jest.fn(), create: jest.fn() },
@@ -63,12 +61,15 @@ describe("createAutoTask", () => {
   });
 
   it("still creates the task when the notification email fails", async () => {
-    mockSend.mockRejectedValue(new Error("resend down"));
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    mockSend.mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 403, message: "raw text" } });
     const res = await createAutoTask({
       title: "T", content: "x", accountId: "a1", opportunityId: "o1",
       assigneeId: "u1", dueDateAt: new Date(),
     });
     expect(res).toEqual({ id: "t1" });
+    expect(log.mock.calls).toEqual([["[createAutoTask] email not sent: validation_error"]]);
+    log.mockRestore();
   });
 });
 

@@ -11,8 +11,6 @@ import { Separator } from "@/components/ui/separator";
 
 import { TeamConversations } from "./components/team-conversation";
 import { TaskDataTable } from "./components/data-table";
-import { columns } from "./components/columns";
-import { columnsTask } from "./components/columns-task";
 
 import TaskViewActions from "./components/TaskViewActions";
 import {
@@ -27,6 +25,7 @@ import { Calendar, Shield, User } from "lucide-react";
 import { prismadb } from "@/lib/prisma";
 import { getBoards } from "@/actions/projects/get-boards";
 import { getSession } from "@/lib/auth-server";
+import { getTranslations } from "next-intl/server";
 
 type TaskPageProps = {
   params: Promise<{
@@ -35,6 +34,7 @@ type TaskPageProps = {
 };
 
 const TaskPage = async (props: TaskPageProps) => {
+  const t = await getTranslations("ProjectsPage.taskDocuments");
   const params = await props.params;
   const session = await getSession();
   const user = session?.user;
@@ -166,14 +166,14 @@ const TaskPage = async (props: TaskPageProps) => {
           <code>{JSON.stringify(taskDocuments, null, 2)}</code>
         </pre> */}
         <h4 className="scroll-m-20 text-xl font-semibold tracking-tight py-5">
-          Task documents ({taskDocuments.length})
+          {t("title", { count: taskDocuments.length })}
         </h4>
-        <TaskDataTable data={taskDocuments} columns={columnsTask} />
+        <TaskDataTable data={taskDocuments} connected />
         <Separator />
         <h4 className="scroll-m-20 text-xl font-semibold tracking-tight py-5">
-          Available documents ({documents.length})
+          {t("available", { count: documents.length })}
         </h4>
-        <TaskDataTable data={documents} columns={columns} />
+        <TaskDataTable data={documents} />
       </div>
 
       <div className="w-full md:w-1/3">

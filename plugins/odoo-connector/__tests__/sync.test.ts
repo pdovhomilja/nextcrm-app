@@ -94,10 +94,16 @@ it("stops on a rejected key mid-run, keeps the cursor, and alerts admins after t
 
 it("skips a run while another holds the lock", async () => {
   const { ctx, client } = mk([company(1)]);
-  await ctx.store.set(K.lock, { until: new Date(now.getTime() + 60_000).toISOString() });
+  await ctx.store.set(K.lock, { until: new Date(Date.now() + 60_000).toISOString() });
   await runSync(ctx, client, now);
   expect(await ctx.store.get(K.lastRun)).toBeNull();
   expect(ctx.logs.some((l) => l.message.includes("another run"))).toBe(true);
+});
+
+it("lets only one of two runs that start together through", async () => {
+  const { ctx, client } = mk([company(1)]);
+  const runs = await Promise.all([runSync(ctx, client, now), runSync(ctx, client, now)]);
+  expect(runs.map((r) => r.ok).sort()).toEqual([false, true]);
 });
 
 it("scheduled sync waits for syncMinutes since the last run", async () => {
