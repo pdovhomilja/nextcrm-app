@@ -1,10 +1,12 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { redirect } from "next/navigation";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
+import { APP_ROLES } from "@/lib/authz/roles";
+import { withMonthNames, withNames } from "@/lib/reports/shown-names";
 import {
   getActiveUsersByYear,
   getActiveUsersLifetime,
@@ -27,6 +29,8 @@ export default async function UsersReportPage({ searchParams }: Props) {
   );
   const filters = parseSearchParamsToFilters(params);
   const t = await getTranslations("ReportsPage");
+  const locale = await getLocale();
+  const tRole = await getTranslations("ProfilePage.hero.roles");
 
   const [activeByYear, totalActive, userGrowth, usersByRole] = await Promise.all([
     getActiveUsersByYear(),
@@ -34,6 +38,9 @@ export default async function UsersReportPage({ searchParams }: Props) {
     getUserGrowth(filters),
     getUsersByRole(filters),
   ]);
+
+  // The query capitalizes the role names.
+  const roles = Object.fromEntries(APP_ROLES.map((role) => [role[0].toUpperCase() + role.slice(1), tRole(role)]));
 
   return (
     <ReportPageLayout
@@ -44,11 +51,11 @@ export default async function UsersReportPage({ searchParams }: Props) {
     >
       <Card><CardContent className="p-4">
         <p className="text-sm text-muted-foreground">{t("users.totalActive")}</p>
-        <p className="text-2xl font-bold mt-1">{totalActive.toLocaleString()}</p>
+        <p className="text-2xl font-bold mt-1">{totalActive.toLocaleString(locale)}</p>
       </CardContent></Card>
       <ReportChart data={activeByYear} titleKey="activeByYear" type="bar" />
-      <ReportChart data={userGrowth} titleKey="userGrowth" type="area" />
-      <ReportChart data={usersByRole} titleKey="usersByRole" type="pie" />
+      <ReportChart data={withMonthNames(userGrowth, locale)} titleKey="userGrowth" type="area" />
+      <ReportChart data={withNames(usersByRole, roles)} titleKey="usersByRole" type="pie" />
     </ReportPageLayout>
   );
 }

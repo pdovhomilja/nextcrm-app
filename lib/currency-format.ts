@@ -35,9 +35,12 @@ export function convertAmount(
   return amount.mul(rate).toDecimalPlaces(2);
 }
 
-export function formatCurrency(amount: Decimal, currencyCode: string): string {
+export function formatCurrency(
+  amount: Decimal,
+  currencyCode: string,
+  locale = currencyLocaleMap[currencyCode] || "en-US"
+): string {
   const num = amount.toNumber();
-  const locale = currencyLocaleMap[currencyCode] || "en-US";
   const isWhole = num % 1 === 0;
   const formatted = new Intl.NumberFormat(locale, {
     style: "currency",

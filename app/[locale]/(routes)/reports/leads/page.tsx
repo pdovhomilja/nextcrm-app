@@ -1,10 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
 import { ReportTable } from "@/components/reports/ReportTable";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
+import { withMonthNames, withNames } from "@/lib/reports/shown-names";
 import {
   getNewLeads,
   getLeadSources,
@@ -25,6 +26,8 @@ export default async function LeadsReportPage({ searchParams }: Props) {
   const filters = parseSearchParamsToFilters(params);
   const scope = getReportScope(await requireAuthenticated());
   const t = await getTranslations("ReportsPage");
+  const locale = await getLocale();
+  const tTable = await getTranslations("DataTable");
 
   const [newLeads, leadSources, conversion, newContacts, contactsByAccount] =
     await Promise.all([
@@ -44,15 +47,15 @@ export default async function LeadsReportPage({ searchParams }: Props) {
     >
       <Card><CardContent className="p-4">
         <p className="text-sm text-muted-foreground">{t("leads.conversionRate")}</p>
-        <p className="text-2xl font-bold mt-1">{conversion.rate}%</p>
+        <p className="text-2xl font-bold mt-1">{(conversion.rate / 100).toLocaleString(locale, { style: "percent" })}</p>
         <p className="text-xs text-muted-foreground mt-1">
-          {conversion.converted} / {conversion.leads} {t("leads.converted")}
+          {t("leads.converted", { converted: conversion.converted, leads: conversion.leads })}
         </p>
       </CardContent></Card>
-      <ReportChart data={newLeads} titleKey="newLeads" type="area" />
-      <ReportChart data={leadSources} titleKey="leadSources" type="bar" />
-      <ReportChart data={newContacts} titleKey="newContacts" type="area" />
-      <ReportTable data={contactsByAccount} titleKey="contactsByAccount" />
+      <ReportChart data={withMonthNames(newLeads, locale)} titleKey="newLeads" type="area" />
+      <ReportChart data={withNames(leadSources, { Unknown: t("unknown") })} titleKey="leadSources" type="bar" />
+      <ReportChart data={withMonthNames(newContacts, locale)} titleKey="newContacts" type="area" />
+      <ReportTable data={withNames(contactsByAccount, { Unassigned: tTable("unassigned") })} titleKey="contactsByAccount" />
     </ReportPageLayout>
   );
 }

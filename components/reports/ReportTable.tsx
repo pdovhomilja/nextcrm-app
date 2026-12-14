@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ChartDataPoint } from "@/actions/reports/types";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type ReportTableProps = {
   data: ChartDataPoint[];
@@ -16,6 +16,7 @@ type ReportTableProps = {
 
 export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColumnKey = "value" }: ReportTableProps) {
   const t = useTranslations("ReportsPage.charts");
+  const locale = useLocale();
   const [sortAsc, setSortAsc] = useState(false);
 
   const sorted = [...data].sort((a, b) => sortAsc ? a.Number - b.Number : b.Number - a.Number);
@@ -40,7 +41,7 @@ export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColum
           {sorted.map((row) => (
             <tr key={row.name} className="border-b last:border-0">
               <td className="py-2 text-sm">{row.name}</td>
-              <td className="py-2 text-sm text-end">{new Intl.NumberFormat("en-US").format(row.Number)}</td>
+              <td className="py-2 text-sm text-end">{row.Number.toLocaleString(locale)}</td>
             </tr>
           ))}
         </tbody>

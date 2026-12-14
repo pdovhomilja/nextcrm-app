@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
 import { ReportTable } from "@/components/reports/ReportTable";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
+import { withMonthNames, withNames } from "@/lib/reports/shown-names";
 import {
   getNewAccounts,
   getAccountsByIndustry,
@@ -23,6 +24,7 @@ export default async function AccountsReportPage({ searchParams }: Props) {
   const filters = parseSearchParamsToFilters(params);
   const scope = getReportScope(await requireAuthenticated());
   const t = await getTranslations("ReportsPage");
+  const locale = await getLocale();
 
   const [newAccounts, byIndustry, topByRevenue, bySize] = await Promise.all([
     getNewAccounts(filters, scope),
@@ -38,10 +40,10 @@ export default async function AccountsReportPage({ searchParams }: Props) {
       category="accounts"
       currentFilters={params.toString()}
     >
-      <ReportChart data={newAccounts} titleKey="newAccounts" type="area" />
-      <ReportChart data={byIndustry} titleKey="byIndustry" type="bar" />
+      <ReportChart data={withMonthNames(newAccounts, locale)} titleKey="newAccounts" type="area" />
+      <ReportChart data={withNames(byIndustry, { Unknown: t("unknown") })} titleKey="byIndustry" type="bar" />
       <ReportTable data={topByRevenue} titleKey="topByRevenue" />
-      <ReportChart data={bySize} titleKey="bySize" type="bar" />
+      <ReportChart data={withNames(bySize, { Unknown: t("unknown") })} titleKey="bySize" type="bar" />
     </ReportPageLayout>
   );
 }

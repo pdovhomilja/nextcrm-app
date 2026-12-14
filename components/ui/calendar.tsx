@@ -7,10 +7,15 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "lucide-react"
+import { useLocale } from "next-intl"
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
+import { ar, cs, de, enUS, nb, uk } from "react-day-picker/locale"
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
+
+// The texts and the first day of the week, by the locale next-intl uses
+const LOCALES: Record<string, typeof enUS> = { en: enUS, cs, de, uk, nb, ar }
 
 function Calendar({
   className,
@@ -26,9 +31,11 @@ function Calendar({
 }) {
   const defaultClassNames = getDefaultClassNames()
   const dir = useDirection()
+  const locale = LOCALES[useLocale()]
 
   return (
     <DayPicker
+      locale={locale}
       dir={dir}
       showOutsideDays={showOutsideDays}
       className={cn(
@@ -41,6 +48,11 @@ function Calendar({
       formatters={{
         formatMonthDropdown: (date) =>
           date.toLocaleString("default", { month: "short" }),
+        // Arabic has no short weekday names, the full ones run into each other
+        ...(dir === "rtl" && {
+          formatWeekdayName: (date) =>
+            date.toLocaleDateString(locale.code, { weekday: "narrow" }),
+        }),
         ...formatters,
       }}
       classNames={{
