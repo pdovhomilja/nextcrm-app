@@ -4,7 +4,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { mapLegacyRole } from "@/lib/authz";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import { getInvoicePdfStream } from "@/lib/invoices/storage";
 import { InvoiceEmail } from "@/emails/InvoiceEmail";
 import { render } from "@react-email/render";
@@ -57,7 +57,6 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
   }
   const pdfBuffer = Buffer.concat(chunks);
 
-  const resend = await resendHelper();
   const fromEmail = process.env.EMAIL_FROM ?? `invoices@${process.env.NEXT_PUBLIC_APP_DOMAIN ?? "nextcrm.app"}`;
 
   const subject =
@@ -73,7 +72,7 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
     })
   );
 
-  await resend.emails.send({
+  const delivery = await deliver("SEND_INVOICE_EMAIL", {
     from: fromEmail,
     to: input.to,
     subject,
@@ -85,33 +84,23 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
       },
     ],
   });
+  if (!delivery.sent) return { success: false };
 
-  // Update status to SENT only if currently ISSUED
-  if (invoice.status === "ISSUED") {
-    await prismadb.invoices.update({
-      where: { id: invoice.id },
-      data: {
-        status: "SENT",
-        activity: {
-          create: {
-            actorId: user.id,
-            action: "SENT",
-            meta: { to: input.to, subject },
-          },
-        },
-      },
+  // SENT only where the invoice is still ISSUED: it may have been paid or cancelled during the send
+  await prismadb.$transaction(async (tx) => {
+    const { count } = await tx.invoices.updateMany({
+      where: { id: invoice.id, status: "ISSUED" },
+      data: { status: "SENT" },
     });
-  } else {
-    // Log activity even if we don't change status
-    await prismadb.invoice_Activity.create({
+    await tx.invoice_Activity.create({
       data: {
         invoiceId: invoice.id,
         actorId: user.id,
-        action: "EMAIL_SENT",
+        action: count ? "SENT" : "EMAIL_SENT",
         meta: { to: input.to, subject },
       },
     });
-  }
+  });
 
   return { success: true };
 }

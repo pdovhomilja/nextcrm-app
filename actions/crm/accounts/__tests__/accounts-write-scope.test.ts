@@ -37,9 +37,10 @@ jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn() } }));
 jest.mock("@/lib/junction-helpers", () => ({
   junctionTableHelpers: { addWatcher: jest.fn(() => ({})), removeAccountWatcher: jest.fn(() => ({})) },
 }));
+const send = jest.fn();
 jest.mock("@/lib/resend", () => ({
   __esModule: true,
-  default: jest.fn(async () => ({ emails: { send: jest.fn().mockResolvedValue({}) } })),
+  default: jest.fn(async () => ({ emails: { send } })),
 }));
 jest.mock("@/emails/NewTaskFromCRM", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/emails/NewTaskFromCRMToWatchers", () => ({ __esModule: true, default: () => null }));
@@ -141,14 +142,28 @@ describe("createTask", () => {
     expect(arg.user).toBe("assignee-id"); // input user is the assignee
   });
 
-  it("answers with a fixed message when the mail client cannot be created", async () => {
+  it("creates the task although Resend refuses a notification, and still mails the next watcher", async () => {
     assertAccount.mockResolvedValue(undefined);
+    taskCreate.mockResolvedValue({ id: "t1" });
+    (prismadb.accountWatchers.findMany as jest.Mock).mockResolvedValueOnce([
+      { user: { email: "w1@x.example" } },
+      { user: { email: "w2@x.example" } },
+    ]);
+    send.mockReset().mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 403, message: "raw text" } });
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    expect(await createTask({ ...input, account: "acc-1" })).toEqual({ data: { id: "t1" } });
+    expect(send.mock.calls.map((c) => c[0].to).slice(-2)).toEqual(["w1@x.example", "w2@x.example"]);
+    expect(new Set(log.mock.calls.map((c) => c[0]))).toEqual(new Set(["[CREATE_TASK_EMAIL] email not sent: validation_error"]));
+    log.mockRestore();
+  });
+
+  it("creates the task although no mail client can be created", async () => {
+    assertAccount.mockResolvedValue(undefined);
+    taskCreate.mockResolvedValue({ id: "t1" });
     (resendHelper as jest.Mock).mockRejectedValueOnce(new Error("raw mail error"));
-    const log = jest.spyOn(console, "log").mockImplementation(() => {});
-    const res = await createTask({ ...input, account: "acc-1" });
-    expect(res).toEqual({ error: "Resend API key is not configured" });
-    expect(taskCreate).not.toHaveBeenCalled();
-    expect(log).not.toHaveBeenCalled();
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    expect(await createTask({ ...input, account: "acc-1" })).toEqual({ data: { id: "t1" } });
+    expect(log.mock.calls[0]).toEqual(["[CREATE_TASK_EMAIL] email not sent: not_configured"]);
     log.mockRestore();
   });
 });

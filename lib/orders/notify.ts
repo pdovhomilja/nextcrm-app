@@ -1,5 +1,5 @@
 import { prismadb } from "@/lib/prisma";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 
 const APP_URL = () => process.env.NEXT_PUBLIC_APP_URL ?? "";
 const FROM = () => `${process.env.NEXT_PUBLIC_APP_NAME} <${process.env.EMAIL_FROM}>`;
@@ -11,12 +11,7 @@ async function enabled(): Promise<boolean> {
 
 async function send(to: string[], subject: string, text: string) {
   if (!to.length) return;
-  try {
-    const resend = await resendHelper();
-    await resend.emails.send({ from: FROM(), to, subject, text });
-  } catch (error) {
-    console.error("[orders] notification failed:", error);
-  }
+  await deliver("orders", { from: FROM(), to, subject, text });
 }
 
 export async function notifyApprovers(order: { id: string; number: string }) {

@@ -1,6 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import { Resend } from "resend";
+import { deliver } from "@/lib/deliver";
 import { isKillDue } from "@/lib/crm/funnel-timers";
 import { getFunnelSettings } from "@/lib/crm/funnel-settings";
 import { getLastClientActivity } from "@/lib/crm/client-activity";
@@ -60,17 +60,12 @@ export const killRule = inngest.createFunction(
         if (opp.assigned_to) {
           const rep = await prismadb.users.findUnique({ where: { id: opp.assigned_to } });
           if (rep?.email) {
-            try {
-              const resend = new Resend(process.env.RESEND_API_KEY);
-              await resend.emails.send({
-                from: process.env.RESEND_FROM_EMAIL!,
-                to: rep.email,
-                subject: `Deal closed by ${settings.killAfterDays}-day rule: ${opp.name ?? opp.id}`,
-                text: `The deal "${opp.name ?? opp.id}" had no client activity for ${settings.killAfterDays} days and was closed as Lost.\nReopen it if this is wrong: ${process.env.NEXT_PUBLIC_APP_URL}/crm/opportunities/${opp.id}`,
-              });
-            } catch (error) {
-              console.error("[killRule] notification failed:", error);
-            }
+            await deliver("killRule", {
+              from: process.env.RESEND_FROM_EMAIL!,
+              to: rep.email,
+              subject: `Deal closed by ${settings.killAfterDays}-day rule: ${opp.name ?? opp.id}`,
+              text: `The deal "${opp.name ?? opp.id}" had no client activity for ${settings.killAfterDays} days and was closed as Lost.\nReopen it if this is wrong: ${process.env.NEXT_PUBLIC_APP_URL}/crm/opportunities/${opp.id}`,
+            });
           }
         }
         return true;

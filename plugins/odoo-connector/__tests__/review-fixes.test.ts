@@ -126,8 +126,8 @@ it("reports 403 as access denied with Odoo's message, not as a bad key (review)"
 
 it("reports a skipped run as already running, without a summary (review)", async () => {
   const { ctx, client } = mk([company(1)]);
-  await ctx.store.set(K.lock, { until: later(5).toISOString() });
-  expect(await runSync(ctx, client, now)).toMatchObject({ ok: false, error: "admin.running" });
+  await ctx.store.set(K.lock, { until: new Date(Date.now() + 5 * 60_000).toISOString() });
+  expect(await runSync(ctx, client, now)).toMatchObject({ ok: false, lockTaken: true, error: "admin.running" });
   expect(await ctx.store.get(K.lastRun)).toBeNull();
   expect(await ctx.store.get(K.failures)).toBeNull();
 });

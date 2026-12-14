@@ -81,7 +81,8 @@ export function DataTableRowActions<TData>({
         return;
       }
       router.refresh();
-      toast.success(t("activated"));
+      if (result.emailSent) toast.success(t("activated"));
+      else toast.warning(t("activatedNoEmail"));
     } catch (error) {
       toast.error(t("activateFailed"));
     } finally {

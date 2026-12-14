@@ -13,7 +13,7 @@ jest.mock("@/lib/prisma", () => ({
 }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
-const mockEmailSend = jest.fn().mockResolvedValue({});
+const mockEmailSend = jest.fn().mockResolvedValue({ data: { id: "m1" }, error: null });
 jest.mock("@/lib/resend", () => ({
   __esModule: true,
   default: jest.fn(async () => ({ emails: { send: mockEmailSend } })),
@@ -45,6 +45,15 @@ describe("requestApproval", () => {
     expect(call.data.approval_requested_at).toEqual(expect.any(Date));
     expect(call.data.approval_note).toBeNull();
     expect(mockEmailSend).toHaveBeenCalled();
+  });
+
+  it("stays PENDING and logs only the code when Resend refuses the notice", async () => {
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
+    mockEmailSend.mockResolvedValueOnce({ data: null, error: { name: "validation_error", statusCode: 403, message: "raw text" } });
+    expect(await requestApproval("o1")).toEqual({});
+    expect(prismadb.crm_Opportunities.update).toHaveBeenCalledTimes(1);
+    expect(log.mock.calls).toEqual([["[approval] email not sent: validation_error"]]);
+    log.mockRestore();
   });
 
   it("rejects when already PENDING", async () => {
