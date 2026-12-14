@@ -50,22 +50,9 @@ export const enrichTarget = inngest.createFunction(
     const run: TargetRun = { targetId, enrichmentId, fields: fields?.map((f) => f.name), force };
     const plan = await step.run("plan-run", () => planTargetRun(prismadb, run));
     if ("stopped" in plan) return stop(plan);
-    const { wantedFields, wantsContacts } = plan;
-
-    const target = await step.run("load-target", () =>
-      prismadb.crm_Targets.findUnique({
-        where: { id: targetId },
-        select: {
-          id: true, first_name: true, last_name: true,
-          email: true, company: true, company_website: true,
-          industry: true, employees: true, city: true,
-          company_phone: true, social_linkedin: true, social_x: true, description: true,
-        },
-      })
-    );
-
-    if (!target) return stop({ stopped: "SKIPPED", reason: "Target was archived" });
-    const current = target as unknown as Record<string, string | null>;
+    // `target` holds the values the plan was made from; the writes below compare with them.
+    const { target, wantedFields, wantsContacts } = plan;
+    const current = target as Record<string, string | null>;
 
     const knownDomain = resolveCompanyDomain({
       companyWebsite: target.company_website ?? null,

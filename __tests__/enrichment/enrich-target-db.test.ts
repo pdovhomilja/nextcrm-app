@@ -269,3 +269,37 @@ describe("a contact person", () => {
     expect(agent).toHaveBeenCalledTimes(1);
   });
 });
+
+it("keeps a value typed right after the job looked at the target", async () => {
+  const step = fakeStep(sendEvent);
+  const run = step.run;
+  step.run = async (id, fn) => {
+    const out = await run(id, fn);
+    if (id === "plan-run") await prismadb.crm_Targets.update({ where: { id: ID }, data: { industry: "Typed by a user" } });
+    return out;
+  };
+  expect((await start(["industry", "employees"], step)).status).toBe("COMPLETED");
+  expect(await stored()).toMatchObject({ industry: "Typed by a user", employees: "50" });
+});
+
+describe("a status left behind by a job that died", () => {
+  const HOUR = 60 * 60 * 1000;
+  const ago = (ms: number) => new Date(Date.now() - ms);
+
+  it.each([[0.9, "SKIPPED"], [1.1, "COMPLETED"]])("a target on running for %d hours: a new start is %s", async (hours, status) => {
+    await prismadb.crm_Target_Enrichment.create({ data: { targetId: ID, status: "RUNNING", fields: ["industry"], updatedAt: ago(hours * HOUR) } });
+    expect((await start(["industry"])).status).toBe(status);
+  });
+
+  it.each([[23, 0], [25, 1]])("a contact person on running for %d hours: the agent starts %d times", async (hours, times) => {
+    await prismadb.crm_Target_Contact.create({ data: { targetId: ID, name: "Eva Example", enrichStatus: "RUNNING", updatedAt: ago(hours * HOUR) } });
+    await startContact();
+    expect(agent).toHaveBeenCalledTimes(times);
+  });
+});
+
+it("a contact person completed while the job waits stays completed and costs nothing", async () => {
+  const { row } = await startContact(waitingStep(() => prismadb.crm_Target_Contact.updateMany({ where: { targetId: ID }, data: { title: "CTO", enrichStatus: "COMPLETED" } })));
+  expect(row).toMatchObject({ title: "CTO", enrichStatus: "COMPLETED" });
+  expect(agent).not.toHaveBeenCalled();
+});

@@ -48,6 +48,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
   const target = await db.crm_Targets.findFirst({
     where: { id: targetId, deletedAt: null },
     select: {
+      first_name: true, last_name: true,
       email: true, company: true, company_website: true,
       industry: true, employees: true, city: true,
       company_phone: true, social_linkedin: true, social_x: true, description: true,
@@ -87,7 +88,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
   });
   if (same) return skip(same.status === "RUNNING" ? "The same search is already running" : "Enriched within last 7 days");
 
-  return { wantedFields, wantsContacts };
+  return { target, wantedFields, wantsContacts };
 }
 
 /**
