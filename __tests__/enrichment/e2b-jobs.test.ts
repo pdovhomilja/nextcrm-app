@@ -3,11 +3,11 @@ jest.mock("@/inngest/client", () => ({
 }));
 jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
-  prismadb: {
+  prismadb: jest.requireActual("./fake-step").letAgentStart({
     crm_Target_Enrichment: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn() },
-    crm_Targets: { findUnique: jest.fn(), findFirst: jest.fn(async () => ({ id: "t1" })), updateMany: jest.fn() },
+    crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn() },
     crm_Target_Contact: { findUnique: jest.fn(), upsert: jest.fn(), update: jest.fn() },
-  },
+  }),
 }));
 const run = jest.fn();
 jest.mock("e2b", () => ({

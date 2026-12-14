@@ -136,3 +136,8 @@ dns.promises.lookup = async (host) => {
     expect(readFileSync(argsFile, "utf8").split("\n").slice(0, -1)).toEqual(["--ignore-https-errors", "open", url]);
   });
 });
+
+it("passes nothing to the sandbox but the values the script knows", () => {
+  const env: AgentEnv = { ANTHROPIC_API_KEY: "k", COMPANY_NAME: "Acme", COMPANY_WEBSITE: "", TARGET_EMAIL: "", TARGET_NAME: "", KNOWN_DOMAIN: "", WANTED_FIELDS: "", WANT_CONTACTS: "" };
+  expect(agentRun({ ...env, ANTHROPIC_BASE_URL: "https://elsewhere.example" } as AgentEnv).envs).toEqual(env);
+});
