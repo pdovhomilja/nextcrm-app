@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -16,7 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import {
   createEmailAccount,
@@ -27,17 +28,18 @@ import {
 } from "@/actions/emails/accounts";
 import type { getEmailAccounts } from "@/actions/emails/accounts";
 import { triggerSync } from "@/actions/emails/sync";
-import { isolate } from "@/i18n/isolate";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { listErrorText } from "@/lib/list-action-error";
 
 const GMAIL_LABEL = "Gmail";
 const APP_PASSWORD_SAMPLE = "xxxx xxxx xxxx xxxx";
 
-type Account = Awaited<ReturnType<typeof getEmailAccounts>>[number] & { lastSynced: string | null };
+type Account = Awaited<ReturnType<typeof getEmailAccounts>>[number];
 
 export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
   const t = useTranslations("ProfilePage.emailAccounts");
   const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -160,9 +162,14 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
             <p className="text-xs text-muted-foreground">
               <bdi>{acc.username} @ {acc.imapHost}</bdi>
             </p>
-            {acc.lastSynced && (
+            {acc.lastSyncedAt && (
               <p className="text-xs text-muted-foreground">
-                {isolate(t("lastSynced", { date: acc.lastSynced }), acc.lastSynced)}
+                {t("lastSynced", {
+                  date: formatDistanceToNow(new Date(acc.lastSyncedAt), {
+                    addSuffix: true,
+                    locale: dateFnsLocale(locale),
+                  }),
+                })}
               </p>
             )}
           </div>
