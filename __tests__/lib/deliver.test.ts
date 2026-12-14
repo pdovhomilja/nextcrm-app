@@ -59,10 +59,13 @@ it.each([
   expect(log.mock.calls).toEqual([["[TEST] email not sent: send_failed"]]);
 });
 
-it("counts a key Resend already accepted with another body as sent", async () => {
+it("counts a key Resend already has with another body as sent, and logs it without the key or an address", async () => {
+  const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
   send.mockResolvedValue(answer("invalid_idempotent_request", 409));
   expect(await deliver("TEST", mail, { idempotencyKey: "report/1" })).toEqual({ sent: true });
   expect(send.mock.calls[0][1].idempotencyKey).toBe("report/1");
+  expect(warn.mock.calls).toEqual([["[TEST] email counted as sent: Resend already has an email with this key"]]);
+  warn.mockRestore();
 });
 
 it("limits the time of each try", async () => {

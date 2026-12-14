@@ -265,7 +265,7 @@ export async function runSync(ctx: Ctx, client: OdooClient, now: Date): Promise<
   // One atomic step, so of two runs that start together only one gets the lock.
   if (!(await ctx.store.claim(K.lock, LOCK_MS))) {
     ctx.log.info("Sync skipped: another run is in progress");
-    return { at: now.toISOString(), ok: false, dryRun: dry, ...zero(), error: ctx.t("admin.running") };
+    return { at: now.toISOString(), ok: false, lockTaken: true, dryRun: dry, ...zero(), error: ctx.t("admin.running") };
   }
   const started = Date.now();
   const r: Run = { ctx, client, now, dry, counts: zero(), fields: [], countries: new Map(), owners: new Map(), started, done: new Set(), proposed: 0 };

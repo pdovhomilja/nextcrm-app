@@ -14,7 +14,8 @@ export type Delivery = { sent: true } | { sent: false; reason: string };
  * API key, so only the short reason is logged or returned.
  *
  * Pass `resend` to read the key once for many emails, and `idempotencyKey` when a later run may send the same email
- * again. Resend keeps a key for 24 hours and only for requests it accepted, so a refused email can be retried with it.
+ * again. Resend keeps a key for 24 hours. We assume that it keeps none for a request it refused, so that a refused
+ * email can be retried with the same key: its docs do not say so for a plain send.
  */
 export async function deliver(
   tag: string,
@@ -23,13 +24,18 @@ export async function deliver(
 ): Promise<Delivery> {
   const resend = options.resend ?? (await resendHelper().catch(() => null));
   const result: Delivery = resend
-    ? await trySend(resend, mail, options.idempotencyKey ?? randomUUID())
+    ? await trySend(tag, resend, mail, options.idempotencyKey ?? randomUUID())
     : { sent: false, reason: "not_configured" };
   if (!result.sent) console.error(`[${tag}] email not sent: ${result.reason}`);
   return result;
 }
 
-async function trySend(resend: Resend, mail: CreateEmailOptions, idempotencyKey: string): Promise<Delivery> {
+async function trySend(
+  tag: string,
+  resend: Resend,
+  mail: CreateEmailOptions,
+  idempotencyKey: string,
+): Promise<Delivery> {
   // The SDK hands `signal` to fetch, but its types leave it out. A cut-off try comes back as "no answer".
   const request = () => {
     const options = { idempotencyKey, signal: AbortSignal.timeout(TRY_LIMIT_MS) };
@@ -42,8 +48,12 @@ async function trySend(resend: Resend, mail: CreateEmailOptions, idempotencyKey:
       await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
       ({ data, error } = await request());
     }
-    // The second case: Resend already accepted a mail with this key, with another body (a report built again).
-    if (data || error?.name === "invalid_idempotent_request") return { sent: true };
+    if (data) return { sent: true };
+    // The key was used with another body, such as a report built again. By the assumption above, that mail went out.
+    if (error?.name === "invalid_idempotent_request") {
+      console.warn(`[${tag}] email counted as sent: Resend already has an email with this key`);
+      return { sent: true };
+    }
     return { sent: false, reason: error?.name || "send_failed" };
   } catch {
     return { sent: false, reason: "send_failed" };

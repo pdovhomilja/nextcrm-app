@@ -16,7 +16,7 @@ export async function runQueued(ctx: Ctx, now: Date, client: OdooClient = jsonCl
   if (await ctx.store.get(K.job("sync"))) {
     // A job that lost the lock to another run stays queued.
     let skipped = false;
-    try { skipped = (await sync.runSync(ctx, client, now)).error === ctx.t("admin.running"); } finally { if (!skipped) await ctx.store.delete(K.job("sync")); }
+    try { skipped = !!(await sync.runSync(ctx, client, now)).lockTaken; } finally { if (!skipped) await ctx.store.delete(K.job("sync")); }
   }
   if (await ctx.store.get(K.job("compare"))) {
     let skipped = false;
