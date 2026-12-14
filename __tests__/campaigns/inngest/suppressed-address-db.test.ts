@@ -19,7 +19,7 @@ jest.mock("@/lib/campaigns/render-email", () => ({
   renderCampaignEmail: jest.fn(async () => "<html>rendered</html>"),
 }));
 
-import { createHmac, randomUUID } from "crypto";
+import { createHmac, randomBytes, randomUUID } from "crypto";
 import { NextRequest } from "next/server";
 import { getCampaign } from "@/actions/campaigns/get-campaign";
 import { getSession } from "@/lib/auth-server";
@@ -137,7 +137,8 @@ afterAll(async () => {
 });
 
 describe("a campaign email reported as spam", () => {
-  const SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+  const newSecret = () => `whsec_${randomBytes(24).toString("base64")}`;
+  const SECRET = newSecret();
   beforeAll(() => { process.env.RESEND_WEBHOOK_SECRET = SECRET; });
   afterAll(() => { delete process.env.RESEND_WEBHOOK_SECRET; });
 
@@ -206,7 +207,7 @@ describe("a campaign email reported as spam", () => {
     const before = await state(campaignId);
 
     expect(await complain(randomUUID())).toBe(200);
-    expect(await complain(before.send.resend_message_id!, `whsec_${Buffer.from("other").toString("base64")}`)).toBe(401);
+    expect(await complain(before.send.resend_message_id!, newSecret())).toBe(401);
 
     expect(await state(campaignId)).toEqual(before);
   });
