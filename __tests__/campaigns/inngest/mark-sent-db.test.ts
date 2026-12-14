@@ -177,7 +177,7 @@ describe("send-step run that fails after its retries", () => {
 
     await runSendStepFailure(campaignId, sendIds[0], "db down");
 
-    expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "db down" });
+    expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "The email could not be sent" });
   });
 
   it("marks a send whose request got no answer unknown and finishes the campaign when it was the last step-0 send", async () => {
@@ -188,16 +188,16 @@ describe("send-step run that fails after its retries", () => {
 
     await runSendStepFailure(campaignId, sendIds[0], "Resend 503");
 
-    expect(await send(sendIds[0])).toEqual({ status: "unknown", error_message: "Resend 503" });
+    expect(await send(sendIds[0])).toEqual({ status: "unknown", error_message: "The email could not be sent" });
     expect((await campaign(campaignId)).status).toBe("sent");
   });
 
   it("keeps the campaign sending while other step-0 sends are still queued", async () => {
     const { campaignId, sendIds } = await seed("sending", [{}, {}]);
 
-    await runSendStepFailure(campaignId, sendIds[0], "Resend 503");
+    await runSendStepFailure(campaignId, sendIds[0], "Resend: 503");
 
-    expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "Resend 503" });
+    expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "503" });
     expect((await campaign(campaignId)).status).toBe("sending");
   });
 
