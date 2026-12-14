@@ -5,7 +5,7 @@ jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Target_Enrichment: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn() },
-    crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn() },
+    crm_Targets: { findUnique: jest.fn(), findFirst: jest.fn(async () => ({ id: "t1" })), updateMany: jest.fn() },
     crm_Target_Contact: { findUnique: jest.fn(), upsert: jest.fn(), update: jest.fn() },
   },
 }));
@@ -25,8 +25,12 @@ const KEY = "sk-test-model-key";
 // Like Inngest: step results are stored as JSON.
 const fakeStep = () => {
   const results: string[] = [];
-  return {
+  const step = {
     results,
+    invoke: async (_id: string, { function: fn, data }: { function: unknown; data: Record<string, unknown> }) => {
+      results.push(JSON.stringify(data));
+      return (fn as Handler)({ event: { data }, step });
+    },
     run: async (_id: string, fn: () => unknown) => {
       const out = await fn();
       const stored = out === undefined ? undefined : JSON.stringify(out);
@@ -35,6 +39,7 @@ const fakeStep = () => {
     },
     sendEvent: jest.fn(),
   };
+  return step;
 };
 const agentSays = (output: unknown) => run.mockResolvedValue({ exitCode: 0, stdout: JSON.stringify(output), stderr: "" });
 const person = (i: number, over: Record<string, unknown> = {}) =>

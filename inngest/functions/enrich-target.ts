@@ -1,16 +1,13 @@
 import { inngest } from "@/inngest/client";
+import { runEnrichmentAgent, type AgentJob } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import { getApiKey } from "@/lib/api-keys";
-import { agentRun } from "@/lib/enrichment/e2b/agent-script";
-import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
-import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
-import { Sandbox } from "e2b";
+import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey } from "@/lib/enrichment/e2b/apply-result";
 import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
 
 /** Exported for unit testing. */
 export function shouldSkipTargetEnrichment(lastCompletedAt: Date | null): boolean {
@@ -38,7 +35,7 @@ export const enrichTarget = inngest.createFunction(
     const enrichmentId = await step.run("ensure-enrichment-log", async () => {
       if (incomingEnrichmentId) return incomingEnrichmentId;
       const row = await prismadb.crm_Target_Enrichment.create({
-        data: { targetId, status: "RUNNING", triggeredBy: triggeredBy ?? null },
+        data: { targetId, status: "PENDING", triggeredBy: triggeredBy ?? null },
         select: { id: true },
       });
       return row.id;
@@ -112,62 +109,40 @@ export const enrichTarget = inngest.createFunction(
       return { skipped: "recently enriched" };
     }
 
-    await prismadb.crm_Target_Enrichment.update({
-      where: { id: enrichmentId },
-      data: { status: "RUNNING" },
+    const knownDomain = resolveCompanyDomain({
+      companyWebsite: target.company_website ?? null,
+      email: target.email ?? null,
+      companyName: target.company ?? "",
     });
 
-    const agentOutput = await step.run("run-e2b-agent", async (): Promise<AgentOutput> => {
-      const knownDomain = resolveCompanyDomain({
-        companyWebsite: target.company_website ?? null,
-        email: target.email ?? null,
-        companyName: target.company ?? "",
-      });
-
-      const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
-      if (!anthropicKey) throw new Error("NO_API_KEY");
-
-      const { script, envs } = agentRun({
-        ANTHROPIC_API_KEY: anthropicKey,
-        COMPANY_NAME: target.company ?? "",
-        COMPANY_WEBSITE: target.company_website ?? "",
-        TARGET_EMAIL: target.email ?? "",
-        TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
-        KNOWN_DOMAIN: knownDomain ?? "",
-        WANTED_FIELDS: wantedFields.join(","),
-        WANT_CONTACTS: wantsContacts ? "yes" : "",
-      });
-
-      const sandbox = await Sandbox.create(
-        process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
-        {
-          timeoutMs: SANDBOX_TIMEOUT_MS,
-          apiKey: process.env.E2B_API_KEY,
-        }
-      );
-
-      try {
-        await sandbox.files.write("/home/user/agent.mjs", script);
-        let result: { exitCode: number; stdout: string; stderr: string };
-        try {
-          result = await sandbox.commands.run("node /home/user/agent.mjs", {
-            timeoutMs: 0, // no per-request timeout; sandbox-level timeout handles the limit
-            envs,
-          });
-        } catch (cmdErr: unknown) {
-          const e = cmdErr as Record<string, unknown>;
-          throw new Error(`Agent failed: ${e["stderr"] ?? e["stdout"] ?? String(cmdErr)}`);
-        }
-
-        if (result.exitCode !== 0) {
-          throw new Error(`Agent exited ${result.exitCode}: ${result.stderr || result.stdout}`);
-        }
-
-        return parseAgentOutput(result.stdout);
-      } finally {
-        await sandbox.kill().catch(() => {});
-      }
+    const agentOutput = await step.invoke("run-e2b-agent", {
+      function: runEnrichmentAgent,
+      data: {
+        targetId,
+        enrichmentId,
+        triggeredBy,
+        env: {
+          COMPANY_NAME: target.company ?? "",
+          COMPANY_WEBSITE: target.company_website ?? "",
+          TARGET_EMAIL: target.email ?? "",
+          TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
+          KNOWN_DOMAIN: knownDomain ?? "",
+          WANTED_FIELDS: wantedFields.join(","),
+          WANT_CONTACTS: wantsContacts ? "yes" : "",
+        },
+      } satisfies AgentJob,
     });
+
+    const live = agentOutput && (await step.run("check-archived", () =>
+      prismadb.crm_Targets.findFirst({ where: { id: targetId, deletedAt: null }, select: { id: true } })
+    ));
+    if (!live) {
+      await prismadb.crm_Target_Enrichment.update({
+        where: { id: enrichmentId },
+        data: { status: "SKIPPED", error: "Target was archived" },
+      });
+      return { skipped: "target archived" };
+    }
 
     await step.run("apply-target-fields", async () => {
       const filtered = filterByConfidence(agentOutput.target, agentOutput.confidence);

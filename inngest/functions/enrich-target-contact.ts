@@ -1,13 +1,10 @@
 import { inngest } from "@/inngest/client";
+import { runEnrichmentAgent, type AgentJob } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { agentRun } from "@/lib/enrichment/e2b/agent-script";
-import { resolveCompanyDomain, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
-import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
+import { resolveCompanyDomain } from "@/lib/enrichment/e2b/apply-result";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-import { Sandbox } from "e2b";
 
-const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
 
 export const enrichTargetContact = inngest.createFunction(
   {
@@ -28,7 +25,7 @@ export const enrichTargetContact = inngest.createFunction(
         select: {
           id: true, name: true, email: true, title: true, linkedinUrl: true, phone: true,
           target: {
-            select: { company: true, company_website: true, email: true },
+            select: { id: true, company: true, company_website: true, email: true },
           },
         },
       })
@@ -67,51 +64,34 @@ export const enrichTargetContact = inngest.createFunction(
       })
     );
 
-    const agentOutput = await step.run("run-e2b-agent", async (): Promise<AgentOutput> => {
-      const knownDomain = resolveCompanyDomain({
-        companyWebsite: contact.target.company_website ?? null,
-        email: contact.email ?? contact.target.email ?? null,
-        companyName: contact.target.company ?? "",
-      });
-
-      const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
-      if (!anthropicKey) throw new Error("NO_API_KEY");
-
-      const { script, envs } = agentRun({
-        ANTHROPIC_API_KEY: anthropicKey,
-        COMPANY_NAME: contact.target.company ?? "",
-        COMPANY_WEBSITE: contact.target.company_website ?? "",
-        TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
-        TARGET_NAME: contact.name ?? "",
-        KNOWN_DOMAIN: knownDomain ?? "",
-        // This job reads only people from the answer.
-        WANTED_FIELDS: "",
-        WANT_CONTACTS: "yes",
-      });
-
-      const sandbox = await Sandbox.create(
-        process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
-        {
-          timeoutMs: SANDBOX_TIMEOUT_MS,
-          apiKey: process.env.E2B_API_KEY,
-        }
-      );
-
-      try {
-        await sandbox.files.write("/home/user/agent.mjs", script);
-        const result = await sandbox.commands.run("node /home/user/agent.mjs", {
-          envs,
-        });
-
-        if (result.exitCode !== 0) {
-          throw new Error(`Agent exited ${result.exitCode}: ${result.stderr}`);
-        }
-
-        return parseAgentOutput(result.stdout);
-      } finally {
-        await sandbox.kill().catch(() => {});
-      }
+    const knownDomain = resolveCompanyDomain({
+      companyWebsite: contact.target.company_website ?? null,
+      email: contact.email ?? contact.target.email ?? null,
+      companyName: contact.target.company ?? "",
     });
+
+    const agentOutput = await step.invoke("run-e2b-agent", {
+      function: runEnrichmentAgent,
+      data: {
+        targetId: contact.target.id,
+        triggeredBy,
+        env: {
+          COMPANY_NAME: contact.target.company ?? "",
+          COMPANY_WEBSITE: contact.target.company_website ?? "",
+          TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
+          TARGET_NAME: contact.name ?? "",
+          KNOWN_DOMAIN: knownDomain ?? "",
+          // This job reads only people from the answer.
+          WANTED_FIELDS: "",
+          WANT_CONTACTS: "yes",
+        },
+      } satisfies AgentJob,
+    });
+
+    if (!agentOutput) {
+      await prismadb.crm_Target_Contact.update({ where: { id: contactId }, data: { enrichStatus: "PENDING" } });
+      return { skipped: "target archived" };
+    }
 
     await step.run("apply-contact-fields", async () => {
       const personData = (agentOutput.contacts ?? []).find(

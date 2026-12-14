@@ -10,14 +10,16 @@ jest.mock("e2b", () => ({
 }));
 
 import { prismadb } from "@/lib/prisma";
+import { fakeStep } from "./fake-step";
 import { enrichTarget } from "@/inngest/functions/enrich-target";
 
 const ID = "e6090000-0000-4000-8000-000000000001";
+const sendEvent = jest.fn();
 const FOUND = { industry: "Robotics", city: "Brno", employees: "50" };
 const run = async (data: Record<string, unknown>) =>
   (enrichTarget as unknown as (ctx: unknown) => Promise<unknown>)({
     event: { data: { targetId: ID, ...data } },
-    step: { run: async (_id: string, fn: () => unknown) => fn(), sendEvent: jest.fn() },
+    step: fakeStep(sendEvent),
   });
 const choose = async (...names: string[]) => {
   const row = await prismadb.crm_Target_Enrichment.create({ data: { targetId: ID, status: "PENDING", fields: names } });
@@ -76,12 +78,41 @@ describe("writing the answer", () => {
     expect(await stored()).toEqual({ industry: "Typed by a user", city: "Brno", employees: "" });
   });
 
-  it("writes nothing to a target archived while the agent works", async () => {
+  const archive = () => prismadb.crm_Targets.update({ where: { id: ID }, data: { deletedAt: new Date() } });
+  const contacts = [{ name: "Eva Example", email: "eva@acme.example", title: null, linkedinUrl: null, phone: null, source: "enriched" }];
+
+  it("adds nothing and starts no paid follow-up job when the target is archived while the agent works", async () => {
     agent.mockImplementationOnce(async () => {
-      await prismadb.crm_Targets.update({ where: { id: ID }, data: { deletedAt: new Date() } });
-      return { exitCode: 0, stderr: "", stdout: JSON.stringify({ target: FOUND, contacts: [], confidence: {} }) };
+      await archive();
+      return { exitCode: 0, stderr: "", stdout: JSON.stringify({ target: FOUND, contacts, confidence: {} }) };
     });
-    await choose("industry");
+    expect(await choose("industry", "contacts")).toBe("SKIPPED");
     expect((await stored())!.industry).toBeNull();
+    expect(await prismadb.crm_Target_Contact.count({ where: { targetId: ID } })).toBe(0);
+    expect(sendEvent).not.toHaveBeenCalled();
+  });
+
+  it("does not start the agent for a target archived while the job waited", async () => {
+    await archive();
+    expect(await choose("industry")).toBe("SKIPPED");
+    expect(agent).not.toHaveBeenCalled();
+  });
+});
+
+describe("the status while a job waits for a free place", () => {
+  const status = async () => (await prismadb.crm_Target_Enrichment.findFirst({ where: { targetId: ID } }))!.status;
+
+  it("stays pending until the agent starts, then shows running", async () => {
+    const step = fakeStep();
+    const seen: string[] = [];
+    const invoke = step.invoke;
+    step.invoke = async (id, options) => { seen.push(await status()); return invoke(id, options); };
+    agent.mockImplementationOnce(async () => {
+      seen.push(await status());
+      return { exitCode: 0, stderr: "", stdout: '{"target":{},"contacts":[],"confidence":{}}' };
+    });
+    await (enrichTarget as unknown as (ctx: unknown) => Promise<unknown>)({ event: { data: { targetId: ID } }, step });
+    expect(seen).toEqual(["PENDING", "RUNNING"]);
+    expect(await status()).toBe("COMPLETED");
   });
 });

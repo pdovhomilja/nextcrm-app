@@ -69,6 +69,8 @@ Enrichment fills empty fields on contacts and targets from public web data. It r
 
 `enrich/targets.bulk` fans out to many targets.
 
+Both `enrich-target` and `enrich-target-contact` start the sandbox through `run-enrichment-agent` (`step.invoke`), which holds the limit per user. Inngest's `throttle` lets `limit` runs start at once and then refills evenly, so one hour can see up to twice `limit`.
+
 The sandbox needs `E2B_API_KEY`. The template is defined in `e2b/template.ts` (Node 20, `agent-browser`, `tsx`, the Anthropic SDK). `e2b/build.ts` builds it under the name `nextcrm-enrichment`:
 
 ```bash
