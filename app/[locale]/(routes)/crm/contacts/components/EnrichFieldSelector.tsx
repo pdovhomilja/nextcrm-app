@@ -17,6 +17,8 @@ interface EnrichFieldSelectorProps {
   loading?: boolean;
   presetFields?: PresetField[];
   defaultSelected?: string[];
+  /** Offered below the fields as its own choice, off at first: also add people found at the company. */
+  contactsOption?: EnrichmentField;
 }
 
 export function EnrichFieldSelector({
@@ -24,6 +26,7 @@ export function EnrichFieldSelector({
   loading,
   presetFields = CONTACT_PRESET_FIELDS,
   defaultSelected = ["position", "social_linkedin", "website", "description"],
+  contactsOption,
 }: EnrichFieldSelectorProps) {
   const t = useTranslations("Enrichment");
   const [selected, setSelected] = useState<Set<string>>(new Set(defaultSelected));
@@ -56,7 +59,7 @@ export function EnrichFieldSelector({
     setSelected((prev) => { const next = new Set(prev); next.delete(name); return next; });
   };
 
-  const allFields: PresetField[] = [...presetFields, ...customFields];
+  const allFields: PresetField[] = [...presetFields, ...customFields, ...(contactsOption ? [contactsOption] : [])];
   // The label key stays on the screen; the request carries only what the agent reads.
   const selectedFields = allFields.filter((f) => selected.has(f.name)).map(({ labelKey, ...field }) => field);
 
@@ -96,6 +99,23 @@ export function EnrichFieldSelector({
           </div>
         ))}
       </div>
+
+      {contactsOption && (
+        <div className="flex items-start gap-2 border rounded-md p-3">
+          <Checkbox
+            id={contactsOption.name}
+            aria-describedby="contacts-hint"
+            checked={selected.has(contactsOption.name)}
+            onCheckedChange={() => toggle(contactsOption.name)}
+          />
+          <div className="space-y-1">
+            <Label htmlFor={contactsOption.name} className="cursor-pointer font-normal">
+              {t("fields.addContacts")}
+            </Label>
+            <p id="contacts-hint" className="text-xs text-muted-foreground">{t("fields.addContactsHint")}</p>
+          </div>
+        </div>
+      )}
 
       <div className="border rounded-md p-3 space-y-2 bg-muted/30">
         <p className="text-xs font-medium text-muted-foreground">{t("fields.customTitle")}</p>

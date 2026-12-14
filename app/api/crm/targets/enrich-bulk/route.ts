@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { inngest } from "@/inngest/client";
 import { missingTargetEnrichmentKey } from "@/lib/enrichment/target-enrichment-keys";
-import { FIELD_MAP } from "@/lib/enrichment/presets/target-fields";
+import { CONTACTS_OPTION, FIELD_MAP } from "@/lib/enrichment/presets/target-fields";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import {
   requireAuthenticated,
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "fields must be a non-empty array" }, { status: 400 });
   }
 
-  const validFieldNames = new Set(Object.keys(FIELD_MAP));
+  const validFieldNames = new Set([...Object.keys(FIELD_MAP), CONTACTS_OPTION.name]);
   // fields is `any` here (destructured from request.json()) — cast before filtering
   const invalidFields = (fields as EnrichmentField[]).filter((f) => !validFieldNames.has(f.name));
   if (invalidFields.length > 0) {

@@ -11,7 +11,7 @@ import {
 import { toast } from "sonner";
 import { EnrichFieldSelector } from "./EnrichFieldSelector";
 import type { EnrichmentField } from "@/lib/enrichment/types";
-import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
+import { BULK_DEFAULTS, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
 import { useTranslations } from "next-intl";
 import { listErrorText } from "@/lib/list-action-error";
@@ -67,8 +67,9 @@ export function BulkEnrichTargetsModal({ targetIds, open, onOpenChange }: BulkEn
         <EnrichFieldSelector
           onStart={handleStart}
           loading={loading}
-          presetFields={ALL_TARGET_PRESET_FIELDS}
-          defaultSelected={["position", "company", "social_linkedin", "company_website"]}
+          presetFields={BULK_TARGET_FIELDS}
+          defaultSelected={BULK_DEFAULTS}
+          contactsOption={CONTACTS_OPTION}
         />
       </DialogContent>
     </Dialog>

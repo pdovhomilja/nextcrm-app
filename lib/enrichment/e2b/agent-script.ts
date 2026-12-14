@@ -4,7 +4,8 @@
  *  via user-controlled strings (backticks, ${...}, etc.).
  *
  *  Expected env vars (set by the Inngest caller via sandbox.commands.run envs):
- *    COMPANY_NAME, COMPANY_WEBSITE, TARGET_EMAIL, TARGET_NAME, KNOWN_DOMAIN
+ *    COMPANY_NAME, COMPANY_WEBSITE, TARGET_EMAIL, TARGET_NAME, KNOWN_DOMAIN,
+ *    WANTED_FIELDS (comma-separated), WANT_CONTACTS (empty = no)
  */
 export function getAgentScript(): string {
   return `
@@ -17,6 +18,8 @@ const companyWebsite = process.env.COMPANY_WEBSITE || '';
 const email          = process.env.TARGET_EMAIL    || '';
 const targetName     = process.env.TARGET_NAME     || '';
 const knownDomain    = process.env.KNOWN_DOMAIN    || '';
+const wantedFields   = (process.env.WANTED_FIELDS  || '').split(',').filter(Boolean);
+const wantContacts   = Boolean(process.env.WANT_CONTACTS);
 
 const domainInstruction = companyWebsite
   ? \`The company website is known: \${companyWebsite}. Open it directly — do not search for the domain.\`
@@ -24,9 +27,17 @@ const domainInstruction = companyWebsite
   ? \`Derive the company domain from the email: \${knownDomain}. Open https://\${knownDomain} directly.\`
   : \`Search for "\${companyName} official website" to discover the company domain.\`;
 
-const contactInstruction = targetName
-  ? \`Also specifically find \${targetName}'s job title and LinkedIn URL.\`
-  : '';
+const contactInstruction = !wantContacts ? '' : \`4. Use web_search to find C-level contacts: query "CEO OR CTO OR CFO OR CMO OR \\"VP Sales\\" \${companyName} site:linkedin.com".
+5. For each C-level person found in search results, record their name, title, and LinkedIn URL.
+\${targetName ? \`Also specifically find \${targetName}'s job title and LinkedIn URL.\` : ''}\`;
+
+const outputFormat = JSON.stringify({
+  target: Object.fromEntries(wantedFields.map((name) => [name, 'string or null'])),
+  contacts: wantContacts
+    ? [{ name: 'string', email: null, title: 'string or null', linkedinUrl: 'string or null', phone: null, source: 'enriched' }]
+    : [],
+  confidence: { fieldName: 0.9 },
+}, null, 2);
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
@@ -142,42 +153,17 @@ Research strategy (follow this order):
    - Company description, industry, employee count, HQ city
    - LinkedIn company URL (linkedin.com/company/...), Twitter/X URL
 3. If the homepage lacks phone or email, open the /contact or /about page with browser_open, then browser_get_text again. These pages almost always have phone and email.
-4. Use web_search to find C-level contacts: query "CEO OR CTO OR CFO OR CMO OR \\"VP Sales\\" \${companyName} site:linkedin.com".
-5. For each C-level person found in search results, record their name, title, and LinkedIn URL.
 \${contactInstruction}
 
 When you have gathered sufficient data (or exhausted reasonable research steps), output ONLY a valid JSON object in this exact format and nothing else:
 
-{
-  "target": {
-    "company_website": "string or null",
-    "industry": "string or null",
-    "employees": "string or null",
-    "city": "string or null",
-    "company_phone": "string or null",
-    "social_linkedin": "string or null",
-    "social_x": "string or null",
-    "description": "string or null"
-  },
-  "contacts": [
-    {
-      "name": "string",
-      "email": null,
-      "title": "string or null",
-      "linkedinUrl": "string or null",
-      "phone": null,
-      "source": "enriched"
-    }
-  ],
-  "confidence": {
-    "fieldName": 0.9
-  }
-}
+\${outputFormat}
 
 Rules:
 - Output ONLY the JSON — no explanation, no markdown, no code fences
 - Set confidence for any field you are not certain about (0.0 to 1.0)
 - Set null for fields you could not find
+- Research only what the JSON format asks for; skip steps that do not help with it
 - Do not search for information you already have
 - If a URL navigation fails (ERR_NAME_NOT_RESOLVED, ERR_CONNECTION_CLOSED, ERR_BLOCKED_BY_CLIENT), do NOT retry the same domain. Move on to the next research step immediately.
 - If the company website is unreachable, fall back to web_search to find info about the company.

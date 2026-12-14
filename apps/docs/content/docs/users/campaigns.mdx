@@ -47,10 +47,13 @@ Click a target to open it. From there you can:
 
 Enrichment looks up public information about a target on the web and fills in empty fields. It never overwrites data you already entered. A target needs an email or a company name before it can be enriched.
 
-- One target: open it and click **Enrich with AI**. The job runs in the background.
+- One target: open it and click **Enrich with AI**. The job runs in the background, looks for everything it can fill, and adds people it finds at the company to the target's contacts.
 - Several targets: select rows in the **Targets** table and click **Enrich N targets**. Pick the fields to fill and start. You can enrich up to 100 targets at once.
+  - You can pick company website, LinkedIn URL, Twitter / X URL, company phone, city, industry, employees and description. Only the fields you tick are filled.
+  - Tick **Also add contact people** to add people in management found at the company to the target's contacts. It is off at first.
+  - A target is skipped when every field you ticked already has a value, or when a completed job looked for the same things in the last 7 days.
 
-To follow progress, open `/campaigns/targets/enrichment` (the **Target Enrichment Jobs** page). It lists each job with its status, fields, start time, and who started it. Click **Retry** on a job that failed.
+To follow progress, open `/campaigns/targets/enrichment` (the **Target Enrichment Jobs** page). It lists each job with its status, fields, start time, and who started it. Click **Retry** on a job that failed; it looks for the same fields again.
 
 <Callout type="warn">
 Enrichment needs an AI provider key. If no key is set for your organization, add your own under [Profile → LLMs](/docs/users/profile) or ask an admin.

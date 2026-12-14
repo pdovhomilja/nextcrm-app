@@ -6,6 +6,7 @@ import { getAgentScript } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import { Sandbox } from "e2b";
+import { BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -17,16 +18,7 @@ export function shouldSkipTargetEnrichment(lastCompletedAt: Date | null): boolea
   return Date.now() - lastCompletedAt.getTime() < SEVEN_DAYS_MS;
 }
 
-const TARGET_FIELD_MAP: Record<string, string> = {
-  company_website:  "company_website",
-  industry:         "industry",
-  employees:        "employees",
-  city:             "city",
-  company_phone:    "company_phone",
-  social_linkedin:  "social_linkedin",
-  social_x:         "social_x",
-  description:      "description",
-};
+const EVERYTHING = [...BULK_TARGET_FIELDS.map((f) => f.name), CONTACTS_OPTION.name];
 
 export const enrichTarget = inngest.createFunction(
   {
@@ -36,7 +28,7 @@ export const enrichTarget = inngest.createFunction(
     retries: 3,
   },
   async ({ event, step }) => {
-    const { targetId, enrichmentId: incomingEnrichmentId, triggeredBy, force } = event.data as {
+    const { targetId, enrichmentId: incomingEnrichmentId, fields, triggeredBy, force } = event.data as {
       targetId: string;
       enrichmentId?: string;
       fields?: EnrichmentField[];
@@ -88,8 +80,29 @@ export const enrichTarget = inngest.createFunction(
       return { skipped: "no email or company" };
     }
 
+    // A run without a choice (the button on a target, older jobs) wants everything.
+    const chosen = new Set(fields?.length ? fields.map((f) => f.name) : EVERYTHING);
+    const current = target as unknown as Record<string, string | null>;
+    const wantedFields = BULK_TARGET_FIELDS.map((f) => f.name).filter((name) => chosen.has(name) && isFieldEmpty(current[name]));
+    const wantsContacts = chosen.has(CONTACTS_OPTION.name);
+    const wanted = wantsContacts ? [...wantedFields, CONTACTS_OPTION.name] : wantedFields;
+
+    if (wanted.length === 0) {
+      await prismadb.crm_Target_Enrichment.update({
+        where: { id: enrichmentId },
+        data: { status: "SKIPPED", error: "Nothing to fill: the chosen fields already have a value or cannot be filled" },
+      });
+      return { skipped: "nothing to fill" };
+    }
+
+    // Only a run that looked for the same things counts; one without fields looked for everything.
     const recentEnrichment = await prismadb.crm_Target_Enrichment.findFirst({
-      where: { targetId, status: "COMPLETED", createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) } },
+      where: {
+        targetId,
+        status: "COMPLETED",
+        createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) },
+        OR: [{ fields: { isEmpty: true } }, { fields: { hasEvery: wanted } }],
+      },
       select: { createdAt: true },
     });
 
@@ -139,6 +152,8 @@ export const enrichTarget = inngest.createFunction(
               TARGET_EMAIL: target.email ?? "",
               TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
               KNOWN_DOMAIN: knownDomain ?? "",
+              WANTED_FIELDS: wantedFields.join(","),
+              WANT_CONTACTS: wantsContacts ? "yes" : "",
             },
           });
         } catch (cmdErr: unknown) {
@@ -160,11 +175,9 @@ export const enrichTarget = inngest.createFunction(
       const filtered = filterByConfidence(agentOutput.target, agentOutput.confidence);
       const updates: Record<string, string> = {};
 
-      for (const [agentKey, value] of Object.entries(filtered)) {
-        const dbColumn = TARGET_FIELD_MAP[agentKey];
-        if (!dbColumn || !value) continue;
-        const current = (target as unknown as Record<string, string | null>)[dbColumn];
-        if (isFieldEmpty(current)) updates[dbColumn] = value;
+      for (const name of wantedFields) {
+        const value = filtered[name];
+        if (value) updates[name] = value;
       }
 
       if (Object.keys(updates).length > 0) {
@@ -175,6 +188,7 @@ export const enrichTarget = inngest.createFunction(
 
     const contactIds = await step.run("upsert-contacts", async () => {
       const ids: string[] = [];
+      if (!wantsContacts) return ids;
       for (const contact of agentOutput.contacts ?? []) {
         if (!contact.email && !contact.linkedinUrl) continue;
         const whereKey = buildContactUpsertKey(targetId, contact);

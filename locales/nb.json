@@ -1443,6 +1443,8 @@
       "failed": "Kunne ikke starte samlet beriking"
     },
     "fields": {
+      "addContacts": "Legg også til kontaktpersoner",
+      "addContactsHint": "Ledere som blir funnet i bedriften, legges til i målets kontakter, med navn, stilling og LinkedIn.",
       "intro": "Velg opplysningene som skal fylles ut. Firecrawl finner dem på nettet.",
       "customTitle": "Legg til eget felt",
       "customName": "Feltnavn (f.eks. Antall ansatte)",
@@ -1451,6 +1453,7 @@
       "start": "Start beriking ({count, plural, one {{count} felt} other {{count} felter}})"
     },
     "field": {
+      "contacts": "Kontaktpersoner",
       "position": "Stilling",
       "website": "Bedriftens nettsted",
       "company": "Bedriftsnavn",

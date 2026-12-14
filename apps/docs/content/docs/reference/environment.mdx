@@ -7,7 +7,7 @@ description: "Every environment variable the app reads, from .env.example and th
 
 Every variable listed in `.env.example` or read as `process.env.NAME` in the app code (tests, scripts and the docs app excluded). **Required** is "yes" when the `.env.example` comment says so and empty when it says nothing; **Purpose** is that comment. Variables read under a computed name are not listed. What each variable does and when you need it: [Configuration reference](/docs/admins/configuration).
 
-59 variables.
+61 variables.
 
 | Variable | Required | In `.env.example` | Purpose | Read in |
 | --- | --- | --- | --- | --- |
@@ -70,3 +70,5 @@ Every variable listed in `.env.example` or read as `process.env.NAME` in the app
 | `TARGET_NAME` |  | no |  | `lib/enrichment/e2b/agent-script.ts` |
 | `TEST_USER_EMAIL` |  | no |  | `prisma/seeds/seed.ts` |
 | `UPSTASH_REDIS_REST_URL` |  | no |  | `lib/enrichment/rate-limit.ts` |
+| `WANTED_FIELDS` |  | no |  | `lib/enrichment/e2b/agent-script.ts` |
+| `WANT_CONTACTS` |  | no |  | `lib/enrichment/e2b/agent-script.ts` |

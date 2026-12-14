@@ -1443,6 +1443,8 @@
       "failed": "Die Sammelanreicherung konnte nicht gestartet werden"
     },
     "fields": {
+      "addContacts": "Auch Ansprechpartner hinzufügen",
+      "addContactsHint": "Gefundene Führungskräfte des Unternehmens werden zu den Kontakten der Zielperson hinzugefügt, mit Name, Position und LinkedIn.",
       "intro": "Wählen Sie die Daten aus, die ergänzt werden sollen. Firecrawl sucht sie im Web.",
       "customTitle": "Eigenes Feld hinzufügen",
       "customName": "Feldname (z. B. Anzahl der Mitarbeiter)",
@@ -1451,6 +1453,7 @@
       "start": "Anreicherung starten ({count, plural, one {{count} Feld} other {{count} Felder}})"
     },
     "field": {
+      "contacts": "Ansprechpartner",
       "position": "Position / Berufsbezeichnung",
       "website": "Website des Unternehmens",
       "company": "Name des Unternehmens",
