@@ -61,7 +61,7 @@ If no valid rate arrives within 5 seconds, you see an error and the invoice stay
 The labels on the PDF are printed in the language set on the invoice, not in the language of the person who issues it.
 
 - Customers in Czechia and Slovakia get Czech. Every other country, an empty one, and one that NextCRM does not recognize get English. The billing country is a free text field; its name in any language of the app and the codes `CZ` and `SK` are recognized.
-- Until you pick a language yourself, it follows the customer, also when you choose another account or its billing country changes before you issue the invoice. A language you picked stays.
+- Until you pick a language yourself, it follows the customer, also when you choose another account or its billing country changes before you issue the invoice. A language you picked stays, also when it is the preselected one.
 - The language is fixed when you issue the invoice. The detail page shows it under **Details**.
 - A duplicate keeps the language you picked on the original.
 
@@ -73,12 +73,12 @@ Names, addresses, product descriptions, and notes are printed as you typed them.
 
 The buttons at the top of the invoice detail page depend on its status.
 
-- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save.
+- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and your change is not saved.
 - **Send by Email**: issued or sent invoices. Enter the recipient in **To** (prefilled with the account's email), and optionally a **Subject (optional)** and **Message (optional)**. The PDF is attached.
 - **Add Payment**: issued, sent, partially paid, or overdue invoices.
 - **Duplicate**: copies the invoice into a new draft.
 - **Download PDF**: opens the PDF.
-- **Regenerate PDF**: issued invoices. Makes a new PDF with the current company settings, in the [PDF language](#pdf-language) of the invoice. The customer's details, the items, and the totals stay as they were issued. The earlier file is kept in the storage, and **Activity** shows who made the new one, when, and the names of both files. **Download PDF** and **Send by Email** always use the newest file.
+- **Regenerate PDF**: issued invoices. Makes a new PDF with the current company settings, in the [PDF language](#pdf-language) of the invoice. The customer's details, the items, the VAT rates, and the totals stay as they were issued. The earlier file is kept in the storage, and **Activity** shows who made the new one, when, and the names of both files. **Download PDF** and **Send by Email** always use the newest file.
 
 ## Record a payment
 

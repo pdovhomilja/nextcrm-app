@@ -64,9 +64,16 @@ it("prints the Czech texts with their diacritics", () => {
     dueDate: "2026-12-28",
     taxableSupplyDate: "2026-12-14",
     payment: { variableSymbol: "20260001" },
+    customer: { name: "Zákazník", regId: "00000002", vatId: "CZ00000002" },
   });
   for (const label of [
     "Faktura", "Datum vystavení", "Datum splatnosti", "Datum zdanitelného plnění", "Dodavatel", "Odběratel",
     "Množství", "Cena za jednotku", "Mezisoučet", "Celkem k úhradě", "Platební údaje", "Variabilní symbol: 20260001",
+    "IČO: 00000002", "DIČ: CZ00000002",
   ]) expect(text).toContain(label);
+}, 30_000);
+
+it("labels the company numbers in English", () => {
+  const { text } = render({ customer: { name: "Customer", regId: "00000002", vatId: "CZ00000002" } });
+  expect(text).toContain("\nID: 00000002\nVAT: CZ00000002\n");
 }, 30_000);

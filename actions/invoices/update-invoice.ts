@@ -5,7 +5,7 @@ import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { updateInvoiceSchema } from "@/types/invoice";
-import { canEditInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
+import { canEditInvoice } from "@/lib/invoices/permissions";
 import {
   mapLegacyRole,
   assertCanWriteAccount,
@@ -24,12 +24,13 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
 
   if (
     !canEditInvoice(
-      { status: existing.status as InvoiceStatus, createdBy: existing.createdBy },
+      { status: "DRAFT", createdBy: existing.createdBy },
       { id: user.id, role: mapLegacyRole(user.role) }
     )
   ) {
     throw new Error("Cannot edit this invoice");
   }
+  if (existing.status !== "DRAFT") return { error: "NOT_DRAFT" as const };
 
   if ("accountId" in (input as Record<string, unknown>) && (input as { accountId?: string }).accountId) {
     try {
@@ -74,7 +75,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
 
       // Update invoice with new totals and recreate line items
       const updated = await tx.invoices.update({
-        where: { id: invoiceId },
+        where: { id: invoiceId, status: "DRAFT" },
         data: {
           ...buildUpdateData(input),
           subtotal: totals.subtotal.toString(),
@@ -108,21 +109,28 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
       });
 
       return serializeDecimals(updated);
-    });
+    }).catch(notDraft);
   }
 
   // No line items change — simple field update
   const updated = await prismadb.invoices.update({
-    where: { id: invoiceId },
+    where: { id: invoiceId, status: "DRAFT" },
     data: {
       ...buildUpdateData(input),
       activity: {
         create: { actorId: user.id, action: "UPDATED" },
       },
     },
-  });
+  }).catch(notDraft);
 
-  return serializeDecimals(updated);
+  return "error" in updated ? updated : serializeDecimals(updated);
+}
+
+// The writes repeat the draft check in their where, so an invoice issued or cancelled meanwhile
+// stays as it is (P2025)
+function notDraft(e: unknown) {
+  if ((e as { code?: string }).code === "P2025") return { error: "NOT_DRAFT" as const };
+  throw e;
 }
 
 function buildUpdateData(input: Record<string, unknown>) {

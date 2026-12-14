@@ -194,8 +194,9 @@ export function InvoiceForm({
   const handleAccountChange = async (id: string) => {
     setAccountId(id);
     if (!id) return;
-    const account = await getAccountById(id);
-    setCountries((prev) => ({ ...prev, [id]: account?.billing_country ?? null }));
+    // Without an answer the form shows English; issuing reads the country again
+    const account = await getAccountById(id).catch(() => null);
+    if (account) setCountries((prev) => ({ ...prev, [id]: account.billing_country }));
   };
 
   const handleSubmit = async () => {
@@ -240,6 +241,10 @@ export function InvoiceForm({
         ? await updateInvoice(initialData.id, body)
         : await createInvoice(body);
 
+      if ("error" in result) {
+        toast.error(t("notDraft"));
+        return;
+      }
       toast.success(isEdit ? "Invoice updated" : "Invoice created");
       router.push(`/invoices/${result.id}`);
     } catch (err) {
@@ -340,12 +345,13 @@ export function InvoiceForm({
 
           <div className="space-y-2">
             <Label htmlFor="pdf-language">{t("form.pdfLanguage")}</Label>
+            {/* The customer's language is a placeholder, so that picking it counts as a choice */}
             <Select
-              value={pdfLanguage ?? customerLanguage}
+              value={pdfLanguage ?? ""}
               onValueChange={(v) => setPdfLanguage(v as PdfLanguage)}
             >
-              <SelectTrigger id="pdf-language">
-                <SelectValue />
+              <SelectTrigger id="pdf-language" className="data-[placeholder]:text-foreground">
+                <SelectValue placeholder={t(`pdfLanguages.${customerLanguage}`)} />
               </SelectTrigger>
               <SelectContent>
                 {PDF_LANGUAGES.map((code) => (

@@ -48,6 +48,7 @@ type InvoiceForPdf = {
     unitPrice: unknown;
     discountPercent: unknown;
     lineTotal: unknown;
+    taxRateSnapshot: unknown;
     taxRate: { rate: unknown } | null;
   }>;
 };
@@ -104,6 +105,10 @@ function buildCustomer(invoice: InvoiceForPdf): PdfParty {
   };
 }
 
+/** The rate saved at issue. The live one, which may have changed since, only for a line without it. */
+const lineTaxRate = (li: InvoiceForPdf["lineItems"][number]) =>
+  String(li.taxRateSnapshot ?? li.taxRate?.rate ?? "0");
+
 export function buildInvoicePdfData(
   invoice: InvoiceForPdf,
   settings: SettingsForPdf,
@@ -118,7 +123,7 @@ export function buildInvoicePdfData(
       quantity: new Decimal(String(li.quantity)),
       unitPrice: new Decimal(String(li.unitPrice)),
       discountPercent: new Decimal(String(li.discountPercent)),
-      taxRate: li.taxRate ? new Decimal(String(li.taxRate.rate)) : new Decimal(0),
+      taxRate: new Decimal(lineTaxRate(li)),
     }))
   ).vatBreakdown;
 
@@ -138,7 +143,7 @@ export function buildInvoicePdfData(
       quantity: String(li.quantity),
       unitPrice: String(li.unitPrice),
       discountPercent: String(li.discountPercent),
-      taxRate: li.taxRate ? String(li.taxRate.rate) : "0",
+      taxRate: lineTaxRate(li),
       lineTotal: String(li.lineTotal),
     })),
     subtotal: String(invoice.subtotal),

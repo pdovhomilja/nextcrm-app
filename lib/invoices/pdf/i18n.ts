@@ -36,8 +36,8 @@ const EN: PdfStrings = {
   taxableSupplyDate: "Taxable Supply Date",
   supplier: "Supplier",
   customer: "Customer",
-  vatId: "VAT ID",
-  regId: "Reg. ID",
+  vatId: "VAT",
+  regId: "ID",
   description: "Description",
   qty: "Qty",
   unitPrice: "Unit Price",
@@ -102,33 +102,40 @@ const normalize = (country: string) =>
 // Czechia and Slovakia as codes and as names in the languages of the app
 const CZECH_PDF_COUNTRIES = new Set(
   [
-    "CZ", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "Česko", "Česká republika",
+    "CZ", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "Czech Rep", "Česko", "Česká republika",
     "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "Den tsjekkiske republikk",
     "التشيك", "جمهورية التشيك",
-    "SK", "SVK", "Slovakia", "Slovak Republic", "The Slovak Republic", "Slovensko", "Slovenská republika",
+    "SK", "SVK", "Slovakia", "Slovak Republic", "The Slovak Republic", "Slovak Rep", "Slovensko", "Slovenská republika",
     "Slowakei", "Slowakische Republik", "Словаччина", "Словацька Республіка", "Den slovakiske republikk",
     "سلوفاكيا", "جمهورية سلوفاكيا",
   ].map(normalize),
 );
 
+function isCzechPdfCountry(name: string): boolean {
+  const country = name.trim().replace(/\.$/, "");
+  // "ČR" is checked with its diacritic: CR is the code of Costa Rica
+  return country.normalize("NFC").toLowerCase() === "čr" || CZECH_PDF_COUNTRIES.has(normalize(country));
+}
+
 /** The country of an account is free text. An unknown or missing one gives English. */
 export function pdfLanguageForCountry(country: string | null | undefined): PdfLanguage {
-  if (!country) return "en";
-  // "ČR" is checked with its diacritic: CR is the code of Costa Rica
-  if (country.trim().normalize("NFC").toLowerCase() === "čr") return "cz";
-  return CZECH_PDF_COUNTRIES.has(normalize(country)) ? "cz" : "en";
+  // "Slovakia (Slovak Republic)", "Česko (CZ)": the name and the one in brackets must both be known
+  const [, name, other] = country?.trim().match(/^([^()]+)(?:\(([^()]+)\))?$/) ?? [];
+  return name && isCzechPdfCountry(name) && (!other || isCzechPdfCountry(other)) ? "cz" : "en";
 }
 
 /**
- * The language the PDF of an invoice is printed in. A draft without a chosen language follows the
- * customer's country, and issuing stores the result. An issued invoice without one is older than
- * the field, when every PDF came out in English, so it stays English.
+ * The language the PDF of an invoice is printed in: the one the user picked, else the one of the
+ * customer's country, which issuing saves in the billing snapshot. An issued invoice with neither is
+ * older than the field, when every PDF came out in English, so it stays English.
  */
 export function invoicePdfLanguage(invoice: {
   status: string;
   pdfLanguage: string | null;
+  billingSnapshot: unknown;
   account: { billing_country: string | null } | null;
 }): PdfLanguage {
   if (invoice.pdfLanguage) return invoice.pdfLanguage as PdfLanguage;
-  return invoice.status === "DRAFT" ? pdfLanguageForCountry(invoice.account?.billing_country) : "en";
+  if (invoice.status === "DRAFT") return pdfLanguageForCountry(invoice.account?.billing_country);
+  return (invoice.billingSnapshot as { pdf_language?: PdfLanguage } | null)?.pdf_language ?? "en";
 }

@@ -20,6 +20,7 @@ jest.mock("@/actions/invoices/create-invoice", () => ({ createInvoice: jest.fn(a
 jest.mock("@/actions/invoices/update-invoice", () => ({ updateInvoice: jest.fn(async () => ({ id: "i1" })) }));
 jest.mock("@/actions/crm/accounts/get-account-by-id", () => ({ getAccountById: jest.fn() }));
 
+import { toast } from "sonner";
 import { getAccountById } from "@/actions/crm/accounts/get-account-by-id";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
 import { InvoiceForm } from "@/app/[locale]/(routes)/invoices/components/invoice-form";
@@ -57,8 +58,14 @@ function open(initialData?: FormProps["initialData"]) {
     )!;
     return all(field, (el) => !!el.props.onValueChange)[0];
   };
+  // Radix reports a pick of the shown language only while the field has no value, only a placeholder
+  const language = () => {
+    const field = languageField();
+    return (field.props.value || all(field, (el) => !!el.props.placeholder)[0].props.placeholder).replace("pdfLanguages.", "");
+  };
   return {
-    language: () => languageField().props.value,
+    language,
+    canPick: (code: string) => languageField().props.value !== code,
     pickLanguage: (code: string) => languageField().props.onValueChange(code),
     pickCustomer: (id: string) => all(tree(), (el) => el.type === AccountSearchCombobox)[0].props.onChange(id),
     save: () => all(tree(), (el) => el.type === Button)[0].props.onClick(),
@@ -105,6 +112,29 @@ it("ignores the country of a customer that is no longer selected", async () => {
   answer({ id: "german", name: "german", billing_country: "Germany" });
   await slow;
   expect(form.language()).toBe("cz");
+});
+
+it("counts picking the preselected language as a choice", async () => {
+  const form = open(invoice);
+  expect(form.language()).toBe("cz");
+  expect(form.canPick("cz")).toBe(true);
+  form.pickLanguage("cz");
+  await form.pickCustomer("german");
+  expect(form.language()).toBe("cz");
+});
+
+it("shows English when the customer's country cannot be read", async () => {
+  const form = open(invoice);
+  jest.mocked(getAccountById).mockRejectedValueOnce(new Error("offline"));
+  await expect(form.pickCustomer("german")).resolves.toBeUndefined();
+  expect(form.language()).toBe("en");
+});
+
+it("says so when the invoice is no longer a draft", async () => {
+  jest.mocked(updateInvoice).mockResolvedValueOnce({ error: "NOT_DRAFT" } as never);
+  await open(invoice).save();
+  expect(toast.error).toHaveBeenCalledWith("notDraft");
+  expect(toast.success).not.toHaveBeenCalled();
 });
 
 it("saves only a language the user picked", async () => {

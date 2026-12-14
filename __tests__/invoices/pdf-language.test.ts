@@ -14,6 +14,7 @@ describe("the PDF language for a customer's country", () => {
     "CZ", "cz", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "CZECH REPUBLIC", " Česko ", "ceska republika",
     "Česká republika", "ČR", "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "التشيك",
     "SK", "SVK", "Slovakia", "Slovak Republic", "Slovensko", "Slovenská republika", "Slowakei", "Словаччина", "سلوفاكيا",
+    "Slovakia (Slovak Republic)", "Czech Rep.", "Slovak Rep.", "Česko (CZ)", "Česko (ČR)", "Czechia.", "ČR.",
   ])("is Czech for %s", (country) => {
     expect(pdfLanguageForCountry(country)).toBe("cz");
   });
@@ -26,7 +27,7 @@ describe("the PDF language for a customer's country", () => {
   });
 
   // CR and SR are the ISO codes of Costa Rica and Suriname
-  it.each(["Germany", "Slovenia", "Slovinsko", "SI", "CR", "SR", "Česko-německá", "", "   ", "?", null, undefined])(
+  it.each(["Germany", "Slovenia", "Slovinsko", "SI", "CR", "SR", "CR.", "Germany (CZ)", "Česko (Německo)", "(CZ)", "Dominican Rep.", "Czech", "Česko-německá", "", "   ", "?", null, undefined])(
     "is English for %p",
     (country) => {
       expect(pdfLanguageForCountry(country)).toBe("en");
@@ -37,18 +38,24 @@ describe("the PDF language for a customer's country", () => {
 describe("the PDF language of an invoice", () => {
   const czech = { billing_country: "Česko" };
 
-  it("is the one chosen on the invoice", () => {
-    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: "en", account: czech })).toBe("en");
-    expect(invoicePdfLanguage({ status: "PAID", pdfLanguage: "cz", account: null })).toBe("cz");
+  it("is the one picked on the invoice", () => {
+    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: "en", billingSnapshot: null, account: czech })).toBe("en");
+    expect(invoicePdfLanguage({ status: "PAID", pdfLanguage: "cz", billingSnapshot: null, account: null })).toBe("cz");
   });
 
   it("follows the customer's country while a draft has none", () => {
-    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: null, account: czech })).toBe("cz");
-    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: null, account: { billing_country: "Austria" } })).toBe("en");
+    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: null, billingSnapshot: null, account: czech })).toBe("cz");
+    expect(invoicePdfLanguage({ status: "DRAFT", pdfLanguage: null, billingSnapshot: null, account: { billing_country: "Austria" } })).toBe("en");
+  });
+
+  it("is the one it was issued in, even if the customer has moved since", () => {
+    const billingSnapshot = { name: "X", pdf_language: "cz" };
+    const account = { billing_country: "Austria" };
+    expect(invoicePdfLanguage({ status: "PAID", pdfLanguage: null, billingSnapshot, account })).toBe("cz");
   });
 
   // Every PDF made before invoices had a language is in English
   it("stays English for an invoice issued before the field existed", () => {
-    expect(invoicePdfLanguage({ status: "PAID", pdfLanguage: null, account: czech })).toBe("en");
+    expect(invoicePdfLanguage({ status: "PAID", pdfLanguage: null, billingSnapshot: { name: "X", country: "Česko" }, account: czech })).toBe("en");
   });
 });

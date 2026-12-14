@@ -24,7 +24,7 @@ export async function cancelInvoice(invoiceId: string) {
   }
 
   const updated = await prismadb.invoices.update({
-    where: { id: invoiceId },
+    where: { id: invoiceId, status: "DRAFT" },
     data: {
       status: "CANCELLED",
       activity: {

@@ -146,7 +146,7 @@ function textDirection(text: string) {
   return STARTS_IN_ARABIC.test(text) ? s.rtl : {};
 }
 
-function PartyBlock({ party, label }: { party: PdfParty; label: string }) {
+function PartyBlock({ party, label, t }: { party: PdfParty; label: string; t: PdfStrings }) {
   const town = [party.zip, party.city].filter(Boolean).join(" ");
   return (
     <View style={s.partyBox}>
@@ -155,8 +155,8 @@ function PartyBlock({ party, label }: { party: PdfParty; label: string }) {
       {party.street && <Text style={[s.partyLine, textDirection(party.street)]}>{party.street}</Text>}
       {town && <Text style={[s.partyLine, textDirection(town)]}>{town}</Text>}
       {party.country && <Text style={[s.partyLine, textDirection(party.country)]}>{party.country}</Text>}
-      {party.regId && <Text style={s.partyLine}>ID: {party.regId}</Text>}
-      {party.vatId && <Text style={s.partyLine}>VAT: {party.vatId}</Text>}
+      {party.regId && <Text style={s.partyLine}>{t.regId}: {party.regId}</Text>}
+      {party.vatId && <Text style={s.partyLine}>{t.vatId}: {party.vatId}</Text>}
     </View>
   );
 }
@@ -197,8 +197,8 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
 
         {/* Parties */}
         <View style={s.parties}>
-          <PartyBlock party={data.supplier} label={t.supplier} />
-          <PartyBlock party={data.customer} label={t.customer} />
+          <PartyBlock party={data.supplier} label={t.supplier} t={t} />
+          <PartyBlock party={data.customer} label={t.customer} t={t} />
         </View>
 
         {/* Line items table */}

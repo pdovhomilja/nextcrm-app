@@ -4,7 +4,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
 import { computeInvoiceTotals } from "@/lib/invoices/totals";
-import { canIssueInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
+import { canIssueInvoice } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
 import { consumeNextNumber } from "@/lib/invoices/numbering";
 import { fetchFxRate } from "@/lib/invoices/fx";
@@ -12,7 +12,7 @@ import { issueInvoiceSchema } from "@/types/invoice";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { uploadInvoicePdf } from "@/lib/invoices/storage";
-import type { InvoicePdfData, PdfParty } from "@/lib/invoices/pdf/templates/default-invoice";
+import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
 export async function issueInvoice(raw: unknown) {
@@ -30,12 +30,13 @@ export async function issueInvoice(raw: unknown) {
 
   if (
     !canIssueInvoice(
-      { status: invoice.status as InvoiceStatus, createdBy: invoice.createdBy },
+      { status: "DRAFT", createdBy: invoice.createdBy },
       { id: user.id, role: mapLegacyRole(user.role) }
     )
   ) {
     throw new Error("Cannot issue this invoice");
   }
+  if (invoice.status !== "DRAFT") return { error: "NOT_DRAFT" as const };
 
   if (invoice.lineItems.length === 0) {
     throw new Error("Invoice must have at least one line item");
@@ -80,6 +81,7 @@ export async function issueInvoice(raw: unknown) {
         country: acct.billing_country ?? null,
         vat_id: acct.vat ?? null,
         registration_id: acct.company_id ?? null,
+        pdf_language: invoicePdfLanguage(invoice),
       };
 
       // Snapshot per-line taxRateSnapshot and recompute totals
@@ -107,9 +109,9 @@ export async function issueInvoice(raw: unknown) {
         invoice.dueDate ??
         new Date(issueDate.getTime() + settings.defaultDueDays * 24 * 60 * 60 * 1000);
 
-      // Update invoice
+      // Only if still a draft: someone may have issued it since it was read above
       const updated = await tx.invoices.update({
-        where: { id: invoice.id },
+        where: { id: invoice.id, status: "DRAFT" },
         data: {
           status: "ISSUED",
           number,
@@ -118,7 +120,6 @@ export async function issueInvoice(raw: unknown) {
           taxableSupplyDate,
           dueDate,
           billingSnapshot,
-          pdfLanguage: invoicePdfLanguage(invoice),
           baseCurrency: settings.baseCurrency,
           fxRateToBase: fxRate.toString(),
           subtotal: totals.subtotal.toString(),
@@ -139,79 +140,26 @@ export async function issueInvoice(raw: unknown) {
       return updated;
     },
     { isolationLevel: "Serializable" }
-  );
+  ).catch(async (err) => {
+    // Rolled back, with the number. The other run may have won the invoice, or only the series.
+    const { status } = await prismadb.invoices.findUniqueOrThrow({
+      where: { id: invoice.id },
+      select: { status: true },
+    });
+    if (status === "DRAFT") throw err;
+    return null;
+  });
+  if (!result) return { error: "NOT_DRAFT" as const };
 
   // After transaction: generate PDF (non-blocking for the legal issuance)
   try {
-    const customer: PdfParty = {
-      name: result.account.name,
-      street: result.account.billing_street ?? undefined,
-      city: result.account.billing_city ?? undefined,
-      zip: result.account.billing_postal_code ?? undefined,
-      country: result.account.billing_country ?? undefined,
-      vatId: result.account.vat ?? undefined,
-      regId: result.account.company_id ?? undefined,
-    };
-
-    // Supplier info — use company details from Invoice_Settings (fallback to app name)
-    const settings = await prismadb.invoice_Settings.findFirst();
-    const supplier: PdfParty = {
-      name:
-        settings?.companyName ??
-        process.env.NEXT_PUBLIC_APP_NAME ??
-        "NextCRM",
-      street: settings?.companyAddress ?? undefined,
-      city: settings?.companyCity ?? undefined,
-      zip: settings?.companyZip ?? undefined,
-      country: settings?.companyCountry ?? undefined,
-      vatId: settings?.companyVatId ?? undefined,
-      regId: settings?.companyRegNo ?? undefined,
-    };
-
-    const pdfData: InvoicePdfData = {
-      type: result.type as InvoicePdfData["type"],
-      number: result.number!,
-      issueDate: result.issueDate!.toISOString().slice(0, 10),
-      dueDate: result.dueDate?.toISOString().slice(0, 10),
-      taxableSupplyDate: result.taxableSupplyDate?.toISOString().slice(0, 10),
-      locale: invoicePdfLanguage(result),
-      currency: result.currency,
-      supplier,
-      customer,
-      lineItems: result.lineItems.map((li) => ({
-        position: li.position,
-        description: li.description,
-        quantity: li.quantity.toString(),
-        unitPrice: li.unitPrice.toString(),
-        discountPercent: li.discountPercent.toString(),
-        taxRate: li.taxRate ? li.taxRate.rate.toString() : "0",
-        lineTotal: li.lineTotal.toString(),
-      })),
-      subtotal: result.subtotal.toString(),
-      vatTotal: result.vatTotal.toString(),
-      grandTotal: result.grandTotal.toString(),
-      vatBreakdown: computeInvoiceTotals(
-        result.lineItems.map((li) => ({
-          quantity: new Decimal(li.quantity.toString()),
-          unitPrice: new Decimal(li.unitPrice.toString()),
-          discountPercent: new Decimal(li.discountPercent.toString()),
-          taxRate: li.taxRate ? new Decimal(li.taxRate.rate.toString()) : new Decimal(0),
-        }))
-      ).vatBreakdown,
-      payment: {
-        bankName: result.bankName ?? settings?.bankName ?? undefined,
-        iban: result.iban ?? settings?.iban ?? undefined,
-        swift: result.swift ?? settings?.swift ?? undefined,
-        variableSymbol: result.variableSymbol ?? undefined,
-      },
-      publicNotes: result.publicNotes ?? undefined,
-    };
-
+    const pdfData = buildInvoicePdfData(result, settings, invoicePdfLanguage(result));
     const pdfBuffer = await renderInvoicePdf(pdfData);
     const storageKey = await uploadInvoicePdf(result.id, pdfBuffer);
 
-    await prismadb.invoices.update({
-      where: { id: result.id },
+    // A regenerated PDF may be there already, and it is the newer one
+    await prismadb.invoices.updateMany({
+      where: { id: result.id, pdfStorageKey: null },
       data: { pdfStorageKey: storageKey, pdfGeneratedAt: new Date() },
     });
   } catch (err) {
