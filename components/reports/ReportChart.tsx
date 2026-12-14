@@ -28,7 +28,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { ChartDataPoint } from "@/actions/reports/types";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 // The data keys of the series; their labels are in ReportsPage.charts.series.
 export const CHART_SERIES = ["Number", "Created", "Completed"] as const;
@@ -69,6 +69,7 @@ export function ReportChart({
   layout = "vertical",
 }: ReportChartProps) {
   const t = useTranslations("ReportsPage.charts");
+  const locale = useLocale();
   const chartConfig = buildChartConfig(categories, (series) => t(`series.${series}`));
   const showLegend = categories.length > 1;
 
@@ -127,7 +128,12 @@ export function ReportChart({
             <AreaChart data={data} margin={{ left: 12, right: 12 }}>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
-              <YAxis tickLine={false} axisLine={false} width={48} />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                width={48}
+                tickFormatter={(value: number) => value.toLocaleString(locale)}
+              />
               <ChartTooltip content={<ChartTooltipContent />} />
               {showLegend && <ChartLegend content={<ChartLegendContent />} />}
               {categories.map((cat, i) => (
