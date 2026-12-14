@@ -341,7 +341,7 @@ model crm_campaigns {
   from_name    String?
   reply_to     String?
   scheduled_at DateTime?
-  sent_at      DateTime?
+  sent_at      DateTime? // when the first email was finished, also for no_recipients
   created_by   String?   @db.Uuid
   created_on   DateTime? @default(now())
   updatedAt    DateTime? @updatedAt

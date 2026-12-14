@@ -10,7 +10,7 @@ import { buildUnsubscribeUrl } from "@/lib/campaigns/unsubscribe-url";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
 
 // Resend answered that it did not take the mail. Anything else may have been accepted: no
-// answer, a server error, or a key that Resend knows (it stores keys of accepted requests only).
+// answer, a server error, or a key that Resend has already seen.
 const isRefusal = ({ name, statusCode }: { name: string; statusCode: number | null }) =>
   statusCode !== null && statusCode >= 400 && statusCode < 500 &&
   name !== "concurrent_idempotent_requests" && name !== "invalid_idempotent_request";
@@ -95,11 +95,11 @@ export const campaignSendStep = inngest.createFunction(
       : process.env.RESEND_FROM_EMAIL!;
 
     const result = await step.run("send-email", async () => {
-      // sent_at is set right before the request. A retry that finds it repeats the same
-      // request, whatever happened to the recipient since: the first one may have been accepted.
+      // Checked on every attempt: a retry may come after the recipient opted out or was archived.
+      if (await isWithheld(sendId)) return { withheld: true as const };
+      // sent_at is set right before the request. With it, this is a retry of a request that
+      // may have been accepted.
       const { sent_at: asked } = await prismadb.crm_campaign_sends.findUniqueOrThrow({ where: { id: sendId }, select: { sent_at: true } });
-      // Checked here, not when it was queued, so a retry looks again.
-      if (!asked && (await isWithheld(sendId))) return { withheld: true as const };
       const html = await renderCampaignEmail({
         contentHtml: resolveMergeTags(sendRecord.step.template.content_html, sendRecord.target, true),
         unsubscribeUrl,
@@ -123,8 +123,8 @@ export const campaignSendStep = inngest.createFunction(
         },
       }, {
         // A retry whose first attempt Resend accepted gets that response back, no
-        // second mail. Resend stores only accepted requests, for 24 hours, so a
-        // send it refused can still be retried with this key.
+        // second mail. Resend keeps keys for 24 hours. Its docs do not say whether a
+        // refused request keeps its key; we assume not, so a refused send is retried with it.
         idempotencyKey: `campaign-send/${sendId}`,
       });
       if (answer.error && (asked || !isRefusal(answer.error))) throw new Error(answer.error.message);
@@ -134,7 +134,11 @@ export const campaignSendStep = inngest.createFunction(
 
     await step.run("update-send-record", async () => {
       if ("withheld" in result) {
-        // A send that failed before stays failed.
+        // After an unanswered request it may have been mailed. One that failed before stays failed.
+        await prismadb.crm_campaign_sends.updateMany({
+          where: { id: sendId, status: "sending", sent_at: { not: null } },
+          data: { status: "unknown" },
+        });
         return prismadb.crm_campaign_sends.updateMany({
           where: { id: sendId, status: "sending", sent_at: null },
           data: { status: sendRecord.status === "failed" ? "failed" : "skipped" },

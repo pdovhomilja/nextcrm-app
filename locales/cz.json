@@ -1265,6 +1265,7 @@
     "allStatuses": "Všechny stavy",
     "scheduledAt": "Naplánováno na",
     "recipients": "Příjemci",
+    "sendUnknown": "Neznámý",
     "audience": "{recipients, plural, one {# příjemce} few {# příjemci} many {# příjemce} other {# příjemců}} {lists, plural, one {v # vybraném seznamu} few {ve # vybraných seznamech} many {v # vybraného seznamu} other {v # vybraných seznamech}}",
     "template": "Šablona",
     "status": {

@@ -25,7 +25,7 @@ export async function markCampaignSentIfStep0Done(campaignId: string) {
   });
   const { count } = await prismadb.crm_campaigns.updateMany({
     where: { id: campaignId, status: "sending", deletedAt: null },
-    data: tried > 0 ? { status: "sent", sent_at: new Date() } : { status: "no_recipients" },
+    data: { status: tried > 0 ? "sent" : "no_recipients", sent_at: new Date() },
   });
   return { marked: count > 0 };
 }

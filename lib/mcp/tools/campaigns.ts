@@ -77,7 +77,7 @@ export const campaignTools = [
           where,
           ...paginationArgs(args),
           orderBy: [{ created_on: "desc" }, { id: "desc" }],
-          include: { _count: { select: { steps: true } } },
+          include: { _count: { select: { steps: true, sends: true } } },
         }),
         prismadb.crm_campaigns.count({ where }),
       ]);
@@ -94,6 +94,7 @@ export const campaignTools = [
         include: {
           steps: { orderBy: { order: "asc" }, include: { template: true } },
           target_lists: { include: { target_list: true } },
+          _count: { select: { sends: true } },
         },
       });
       if (!campaign) notFound("Campaign");
@@ -457,7 +458,7 @@ export const campaignTools = [
   // ── Stats ─────────────────────────────────────────────
   {
     name: "campaigns_get_stats",
-    description: "Get send/open/click/unsubscribe stats for a campaign. Without the manager or admin role: the first email only, and one number (processed) for every email that is finished",
+    description: "Get send/open/click/unsubscribe stats for a campaign",
     schema: z.object({ id: z.string().uuid() }),
     async handler(args: { id: string }, _userId: string, user: AuthzUser) {
       const campaign = await prismadb.crm_campaigns.findFirst({
@@ -466,24 +467,18 @@ export const campaignTools = [
       if (!campaign) notFound("Campaign");
       const sends = await sendsSeenBy(user, args.id, await prismadb.crm_campaign_sends.findMany({
         where: { campaign_id: args.id },
-        select: { id: true, email: true, status: true, opened_at: true, clicked_at: true, unsubscribed_at: true, sent_at: true },
+        select: { id: true, status: true, opened_at: true, clicked_at: true, unsubscribed_at: true },
       }));
-      const count = (status: string) => sends.filter((s) => s.status === status).length;
       const stats = {
         total: sends.length,
-        // Who does not see opt-outs (see sendsSeenBy) gets "processed" instead of what it stands for.
-        ...(isManagerOrAdmin(user)
-          ? {
-              sent: count("sent") + count("delivered"),
-              delivered: count("delivered"),
-              unknown: count("unknown"),
-              unsubscribed: sends.filter((s) => s.unsubscribed_at).length,
-            }
-          : { processed: count("processed") }),
-        bounced: count("bounced"),
-        failed: count("failed"),
+        sent: sends.filter((s) => s.status === "sent" || s.status === "delivered").length,
+        delivered: sends.filter((s) => s.status === "delivered").length,
+        bounced: sends.filter((s) => s.status === "bounced").length,
+        failed: sends.filter((s) => s.status === "failed").length,
+        unknown: sends.filter((s) => s.status === "unknown").length,
         opened: sends.filter((s) => s.opened_at).length,
         clicked: sends.filter((s) => s.clicked_at).length,
+        unsubscribed: sends.filter((s) => s.unsubscribed_at).length,
       };
       return itemResponse(stats);
     },

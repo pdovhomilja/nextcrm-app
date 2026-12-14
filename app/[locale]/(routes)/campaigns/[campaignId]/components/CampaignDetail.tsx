@@ -9,9 +9,7 @@ type CampaignWithData = NonNullable<Awaited<ReturnType<typeof getCampaign>>>;
 export default async function CampaignDetail({ campaign }: { campaign: CampaignWithData }) {
   const t = await getTranslations("CampaignsPage.status");
   const sends = campaign.sends;
-  // Only managers and admins are told how an email ended, see lib/campaigns/recipient-count.ts.
-  const processed = sends.filter((s) => s.status === "processed").length;
-  const totalSent = sends.filter((s) => ["processed", "sent", "delivered", "bounced"].includes(s.status)).length;
+  const totalSent = sends.filter((s) => ["sent", "delivered", "bounced"].includes(s.status)).length;
   const delivered = sends.filter((s) => s.status === "delivered").length;
   const opened = sends.filter((s) => s.opened_at != null).length;
   const clicked = sends.filter((s) => s.clicked_at != null).length;
@@ -66,9 +64,8 @@ export default async function CampaignDetail({ campaign }: { campaign: CampaignW
       {/* Stats row */}
       <div className="grid grid-cols-5 gap-4">
         {[
-          ...(processed > 0
-            ? [{ label: "Processed", value: processed }]
-            : [{ label: "Sent", value: totalSent }, { label: "Delivered", value: delivered }]),
+          { label: "Sent", value: totalSent },
+          { label: "Delivered", value: delivered },
           { label: "Open Rate", value: `${openRate}%` },
           { label: "Click Rate", value: `${clickRate}%` },
           { label: "Bounced", value: bounced },

@@ -86,9 +86,9 @@ function seedCampaign(campaign: { status: string; deletedAt: Date | null }, send
   db.crm_campaign_sends.updateMany.mockResolvedValue({ count: 1 });
   db.crm_campaign_sends.count.mockResolvedValue(0);
   db.crm_campaign_sends.findUniqueOrThrow.mockResolvedValue({ sent_at: null });
-  // The recipients of a step; nothing for "may this send not go out?" (isWithheld).
+  // The recipients of a step; nothing for "may this send not go out?" (isWithheld) and claimSend.
   db.$queryRaw.mockImplementation(async (sql: { sql?: string }) =>
-    sql.sql?.startsWith("SELECT 1") ? [] : [{ id: "t-1", email: "a@example.com" }]);
+    !sql.sql || sql.sql.startsWith("SELECT 1") ? [] : [{ id: "t-1", email: "a@example.com" }]);
   db.$transaction.mockImplementation((run: (tx: unknown) => unknown) => run(prismadb));
   db.crm_campaigns.updateMany.mockResolvedValue({ count: 0 });
   mockResendSend.mockResolvedValue({ data: { id: "resend-1" }, error: null });

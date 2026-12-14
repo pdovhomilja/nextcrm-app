@@ -85,12 +85,11 @@ export async function createSends(campaignId: string, stepId: string, recipients
  */
 export function claimSend({ id, step_id, email }: { id: string; step_id: string; email: string }) {
   return prismadb.$transaction(async (tx) => {
-    await tx.$queryRaw`SELECT "id" FROM "crm_campaign_sends"
+    const sends = await tx.$queryRaw<{ id: string; status: string }[]>`
+      SELECT "id", "status" FROM "crm_campaign_sends"
       WHERE "step_id" = ${step_id}::uuid AND "email" = ${email} ORDER BY "id" FOR UPDATE`;
-    const duplicate = await tx.crm_campaign_sends.count({
-      where: { step_id, email, id: { not: id }, status: { notIn: SENDABLE_STATUSES } },
-    });
-    if (duplicate > 0) {
+    const duplicate = sends.some((s) => s.id !== id && !SENDABLE_STATUSES.includes(s.status));
+    if (duplicate) {
       await tx.crm_campaign_sends.updateMany({ where: { id, status: "queued" }, data: { status: "skipped" } });
       return { count: 0 };
     }

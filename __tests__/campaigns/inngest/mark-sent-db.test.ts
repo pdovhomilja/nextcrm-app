@@ -220,7 +220,7 @@ describe("a campaign with no recipients", () => {
 
     await (campaignSendNow as unknown as Handler)({ event: { data: { campaignId } }, step: fakeStep() });
 
-    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: null });
+    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: expect.any(Date) });
   });
 
   it("schedule-send ends it without calling it sent", async () => {
@@ -231,7 +231,7 @@ describe("a campaign with no recipients", () => {
       step: fakeStep(),
     });
 
-    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: null });
+    expect(await campaign(campaignId)).toEqual({ status: "no_recipients", sent_at: expect.any(Date) });
   });
 
   it("send-now leaves a recipient's campaign sending until its send-step runs", async () => {

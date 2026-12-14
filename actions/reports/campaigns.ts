@@ -2,7 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
 import { groupedToChartData, CAMPAIGN_NOT_DELETED } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
-import { campaignStatusWhere, countShownSends, sendsInPeriodWhere } from "@/lib/campaigns/recipient-count";
+import { campaignStatusWhere, countShownSends } from "@/lib/campaigns/recipient-count";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
 const DEFAULT_SCOPE: ReportScope = getReportScope({ id: "", role: "manager" });
@@ -15,8 +15,9 @@ export async function getCampaignPerformance(
 }> {
   // Sends are scoped through their parent campaign; a deleted campaign's sends drop out.
   const dateFilter = {
-    ...sendsInPeriodWhere(scope, filters.dateFrom, filters.dateTo),
-    ...(scope.seesOptOuts ? { status: "sent" } : {}),
+    sent_at: { gte: filters.dateFrom, lte: filters.dateTo },
+    status: "sent",
+    campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED] },
   };
   const sent = await prismadb.crm_campaign_sends.count({ where: dateFilter });
   const opened = await prismadb.crm_campaign_sends.count({ where: { ...dateFilter, opened_at: { not: null } } });

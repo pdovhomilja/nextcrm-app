@@ -112,6 +112,7 @@ describe("convert to deal campaign credit (convertTargetToDeal)", () => {
     ["only deleted campaigns emailed the target", "creator", ["uiDeleted", "mcpDeleted"], null],
     ["the live campaign belongs to another user", "rep", ["normal", "mcpDeleted"], "normal"],
     ["the live campaign has a NULL status", "creator", ["normal", "nullStatus", "uiDeleted"], "nullStatus"],
+    ["the newest send never went out", "creator", ["normal", "nullStatus"], "normal"],
   ];
   const targets = CASES.map(() => randomUUID());
   const steps: Partial<Record<K, string>> = {};
@@ -141,6 +142,9 @@ describe("convert to deal campaign credit (convertTargetToDeal)", () => {
         });
       }
     }
+    await prismadb.crm_campaign_sends.updateMany({
+      where: { target_id: targets[CASES.length - 1], campaign_id: C.nullStatus }, data: { status: "skipped", sent_at: null },
+    });
   });
 
   afterAll(async () => {

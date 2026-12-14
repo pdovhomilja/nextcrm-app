@@ -68,11 +68,11 @@ beforeAll(async () => {
     await prismadb.crm_campaigns.create({
       data: {
         id: CAMPAIGN[k], v: 0, name: `sd-${k}-${tag}`, status: STATUS[k], created_by: U, template_id: TEMPLATE[k],
-        created_on: JUNE, scheduled_at: SENT_AT, deletedAt: k === "deleted" ? DELETED : null,
+        created_on: JUNE, deletedAt: k === "deleted" ? DELETED : null,
       },
     });
     const step = await prismadb.crm_campaign_steps.create({
-      data: { campaign_id: CAMPAIGN[k], order: 0, template_id: TEMPLATE[k], subject: "s" },
+      data: { campaign_id: CAMPAIGN[k], order: 1, template_id: TEMPLATE[k], subject: "s" },
     });
     await prismadb.crm_campaign_sends.create({
       data: {
@@ -85,10 +85,10 @@ beforeAll(async () => {
     data: { id: OTHER, email: `sd-o-${tag}@reports.test`, name: `sd-o-${tag}`, role: "user", userStatus: "ACTIVE" },
   });
   await prismadb.crm_campaigns.create({
-    data: { id: OTHER_CAMPAIGN, v: 0, name: `sd-other-${tag}`, status: "sent", created_by: OTHER, created_on: JUNE, scheduled_at: SENT_AT },
+    data: { id: OTHER_CAMPAIGN, v: 0, name: `sd-other-${tag}`, status: "sent", created_by: OTHER, created_on: JUNE },
   });
   const otherStep = await prismadb.crm_campaign_steps.create({
-    data: { campaign_id: OTHER_CAMPAIGN, order: 0, template_id: TEMPLATE.live, subject: "s" },
+    data: { campaign_id: OTHER_CAMPAIGN, order: 1, template_id: TEMPLATE.live, subject: "s" },
   });
   await prismadb.crm_campaign_sends.create({
     data: {

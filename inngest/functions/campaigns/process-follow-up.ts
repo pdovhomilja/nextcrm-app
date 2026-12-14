@@ -41,7 +41,7 @@ export const campaignProcessFollowUp = inngest.createFunction(
     });
     if (!step0) return { skipped: true, reason: "no step 0" };
 
-    const eligibleTargets = await step.run("filter-recipients", () =>
+    const eligibleTargets = await step.run("follow-up-recipients", () =>
       followUpRecipients(step0.id, followUpStep.send_to)
     );
 

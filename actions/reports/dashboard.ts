@@ -5,7 +5,6 @@ import { getExchangeRates, convertAmount } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
-import { sendsInPeriodWhere } from "@/lib/campaigns/recipient-count";
 
 const DEFAULT_SCOPE: ReportScope = getReportScope({ id: "", role: "manager" });
 
@@ -116,10 +115,10 @@ export async function getDashboardKPIs(
     }),
     // campaignsSent: sends are scoped through their parent campaign
     prismadb.crm_campaign_sends.count({
-      where: sendsInPeriodWhere(scope, filters.dateFrom, filters.dateTo),
+      where: { sent_at: { gte: filters.dateFrom, lte: filters.dateTo }, campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED] } },
     }),
     prismadb.crm_campaign_sends.count({
-      where: sendsInPeriodWhere(scope, prev.dateFrom, prev.dateTo),
+      where: { sent_at: { gte: prev.dateFrom, lte: prev.dateTo }, campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED] } },
     }),
     // newAccounts
     prismadb.crm_Accounts.count({

@@ -133,7 +133,7 @@ A campaign never mails an archived target, or anyone it reaches only through an 
 
 Emails already sent stay in the campaign's history and totals, and their unsubscribe links keep working.
 
-A restored target gets the emails that are still to come. An email that was withheld while it was archived goes out only if the campaign is paused and resumed afterwards. While a campaign that uses one of the target's lists is scheduled, sending or paused, only a manager or admin can restore the target.
+A restored target gets the emails that are still to come. An email that was withheld while it was archived goes out only if the campaign is paused and resumed afterwards, which is possible until the campaign shows **sent**. While a campaign that uses one of the target's lists is scheduled, sending or paused, only a manager or admin can restore the target.
 
 Taking a target off a list, or a list off the campaign, does not stop emails that were already queued or the follow-ups to people who got the first email. Archiving the target or the list does.
 
@@ -141,7 +141,7 @@ Taking a target off a list, or a list off the campaign, does not stop emails tha
 
 Every campaign email contains an unsubscribe link. An address that unsubscribes is never emailed again by any campaign, also when it is on another target, or on one you create, edit or import later. Capital letters, spaces and a display name (`Jane <jane@acme.com>`) make no difference.
 
-Managers and admins do not see these addresses among the recipients of a campaign, before or after it is sent. With the user role you are not told that an address unsubscribed, so it stays in your numbers; see [With the user role](#with-the-user-role).
+For managers and admins these addresses do not count as recipients of a campaign, before or after it is sent. With the user role they do, and the withheld email is listed as **failed**.
 
 An unsubscribe cannot be undone in NextCRM. Clearing a target's `do_not_email` by hand in the database does not re-enable an address that unsubscribed.
 
@@ -151,7 +151,7 @@ The **All Campaigns** table shows each campaign's status (draft, scheduled, send
 
 A campaign shows **sent** once its first email has gone out (or failed, or got no answer from the mail provider) to every recipient who has not unsubscribed. Follow-up emails still go out after that. A sent campaign can be deleted; a sending one cannot.
 
-A campaign shows **no recipients** when there was nobody left to mail: all its targets were archived, had opted out or unsubscribed, or its lists were empty. Nothing was sent, and it does not count as sent.
+A campaign shows **no recipients** when there was nobody left to mail: all its targets were archived, had opted out or unsubscribed, or its lists were empty. Nothing was sent, and it does not count as sent. With the user role, a campaign whose emails were all withheld shows **sent**, with those emails as failed.
 
 Click a campaign to see:
 
@@ -159,11 +159,9 @@ Click a campaign to see:
 - **Campaign Steps**: each email in the sequence with its own sent and opened counts.
 - **Recipients**: everyone the campaign was sent to or is about to be sent to. Search by name or email and filter by status. Each email has its own row, and the number below the table counts people.
 
-An email with the status **failed** was not sent; it is tried again when the campaign is paused and resumed. **Unknown** means that the mail provider gave no answer, so the email may have been sent. It is not sent again, to avoid mailing anyone twice. Your mail provider's log shows what happened to it.
+An email with the status **failed** was not sent. If the campaign is still sending, pause it and resume it over MCP (`campaigns_resume`) to try again. A campaign that shows **sent** cannot be paused, so its failed emails stay as they are.
 
-### With the user role
-
-Managers and admins see how each email ended. With the user role, every email that is finished has the status **processed**, whether it was sent or withheld, and a finished campaign shows **sent**, also when nobody was left to mail. You see the first email only, not the follow-ups. The same goes for the reports on your campaigns and for the MCP tools. Opens, clicks, bounces and failures are shown as usual. Ask a manager if you need to know whether an email was sent.
+**Unknown** means that the mail provider gave no answer, so the email may or may not have arrived. It is never sent again, to avoid mailing anyone twice. Your mail provider's log shows what happened to it.
 
 To stop a scheduled or sending campaign, click **Pause** on its detail page.
 

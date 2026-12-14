@@ -403,6 +403,20 @@ describe("a follow-up", () => {
     expect(mailedTo()).toEqual([]);
   });
 
+  it("goes out from a run that read its recipients before the step changed its result", async () => {
+    const seeded = await firstEmailSent([await insertTarget()]);
+    const step = fakeStep();
+    const run = step.run.getMockImplementation()!;
+    step.run.mockImplementation(async (name, fn) =>
+      name === "filter-recipients" ? ([{ target_id: "old", email: "old@x.test" }] as never) : run(name, fn));
+
+    await (campaignProcessFollowUp as unknown as Handler)({
+      event: { data: { campaignId: seeded.campaignId, stepId: seeded.followUpId, scheduledAt: new Date().toISOString() } }, step,
+    });
+
+    expect(step.sendEvent.mock.calls[0][1]).toHaveLength(1);
+  });
+
   // With delay_days 0 it runs before the first email is out, and again on every resume.
   it("goes to an address once, also when its target is archived and the campaign is resumed midway", async () => {
     const [target, late] = [await insertTarget(), await insertTarget()];
@@ -529,22 +543,35 @@ describe("when the mail provider gives no answer", () => {
     return { target, campaignId, event };
   }
 
-  it.each([
-    ["archived", (id: string) => deleteTarget(boss, id)],
-    ["opted out", (id: string) => prismadb.crm_Targets.update({ where: { id }, data: { do_not_email: true } })],
-  ])("the retry repeats the same request although the target was %s meanwhile", async (_name, change) => {
+  it("the retry repeats the same request", async () => {
     const { target, campaignId, event } = await queuedSend();
     const step = memoStep();
     mockResendSend.mockImplementationOnce(lost);
     await expect(runSend(event, step)).rejects.toThrow("socket hang up");
     await prismadb.crm_Targets.update({ where: { id: target.id }, data: { first_name: "Changed" } });
-    await change(target.id);
 
     await runSend(event, step);
 
     expect(mockResendSend).toHaveBeenCalledTimes(2);
     expect(mockResendSend.mock.calls[1]).toEqual(mockResendSend.mock.calls[0]);
     expect(await sendsOf(campaignId)).toMatchObject([{ status: "sent" }]);
+  });
+
+  it.each([
+    ["is archived", (id: string) => deleteTarget(boss, id)],
+    ["opts out", (id: string) => prismadb.crm_Targets.update({ where: { id }, data: { do_not_email: true } })],
+  ])("there is no retry to a target that %s meanwhile; the send ends as unknown", async (_name, change) => {
+    const { target, campaignId, event } = await queuedSend();
+    const step = memoStep();
+    mockResendSend.mockImplementationOnce(lost);
+    await expect(runSend(event, step)).rejects.toThrow("socket hang up");
+    await change(target.id);
+
+    await runSend(event, step);
+
+    expect(mockResendSend).toHaveBeenCalledTimes(1);
+    expect(await sendsOf(campaignId)).toMatchObject([{ status: "unknown" }]);
+    expect((await campaignState(campaignId)).status).toBe("sent");
   });
 
   it.each([
@@ -813,46 +840,34 @@ describe("an address that unsubscribed from an earlier campaign", () => {
   }
 
   it.each([["its only recipient", false], ["one of several", true]])(
-    "as %s: a user is told the same as about an address that did not", async (_name, withOthers) => {
+    "as %s: a user sees a campaign that differs in nothing from one whose email was refused", async (_name, withOthers) => {
       const { unsubscribed, normal } = await twinCampaigns(withOthers);
-      const bothTold = async (stage: string) => {
+      const people = withOthers ? 2 : 1;
+      const bothTold = async () => {
         const of = await toldTo(rep, unsubscribed);
-        expect({ stage, ...of }).toEqual({ stage, ...(await toldTo(rep, normal)) });
+        expect(of).toEqual(await toldTo(rep, normal));
+        expect([of.page.recipients, of.wizard]).toEqual([people, people]);
         return of;
       };
-      const people = withOthers ? 2 : 1;
-      expect((await bothTold("draft")).page.recipients).toBe(people);
+      await bothTold();
 
-      const queued = [];
+      mockResendSend.mockImplementation(async ({ to }) => (to === normal.targets[0].email ? refusal : { data: { id: randomUUID() }, error: null }));
       for (const { campaignId } of [unsubscribed, normal]) {
         await prismadb.crm_campaigns.update({ where: { id: campaignId }, data: { status: "sending" } });
-        queued.push(...(await dispatch(campaignSendNow, { campaignId })));
+        await runJob(campaignSendNow, { campaignId });
       }
-      expect((await bothTold("queued")).page.recipients).toBe(people);
+      for (const seeded of [unsubscribed, normal]) await runSends(await followUp(seeded));
+      const { page, mcp } = await bothTold();
 
-      await runSends(queued);
-      const sent = await bothTold("sent");
-      expect(sent.page).toMatchObject({ status: "sent", recipients: people });
-      expect(sent.page.sends.map((s: { status: string }) => s.status)).toEqual(Array(people).fill("processed"));
-
-      await prismadb.crm_campaign_sends.updateMany({
-        where: { campaign_id: { in: [unsubscribed.campaignId, normal.campaignId] }, status: "sent" }, data: { status: "delivered" },
-      });
-      await bothTold("delivered");
-
-      await runSends([...(await followUp(unsubscribed)), ...(await followUp(normal))]);
-      await bothTold("followed up");
-      await Promise.all([unsubscribed, normal].map(({ targets }) => deleteTarget(boss, targets[0].id)));
-      expect((await bothTold("archived")).page.recipients).toBe(people);
+      expect(page).toMatchObject({ status: "sent", sent_at: "date" });
+      expect(page.sends.map((s: { status: string }) => s.status).sort()).toEqual(withOthers ? ["failed", "sent", "sent"] : ["failed"]);
+      const sent = withOthers ? 2 : 0;
+      expect(mcp[2]).toEqual({ total: 1 + sent, sent, delivered: 0, bounced: 0, failed: 1, unknown: 0, opened: 0, clicked: 0, unsubscribed: 0 });
 
       const refused = async (campaignId: string) =>
         callTool("campaigns_pause", { id: campaignId }, rep).then(() => "", (e: Error) => e.message);
       expect(await refused(unsubscribed.campaignId)).toBe(await refused(normal.campaignId));
-      const renamed = async (id: string) => {
-        const { status, sent_at } = await callTool("campaigns_update", { id, description: "x" }, rep);
-        return { status, sent_at };
-      };
-      expect(await renamed(unsubscribed.campaignId)).toEqual(await renamed(normal.campaignId));
+      expect((await callTool("campaigns_update", { id: unsubscribed.campaignId, description: "x" }, rep)).status).toBe("sent");
     });
 
   it.each([["its only recipient", false, "no_recipients"], ["one of several", true, "sent"]])(
@@ -867,13 +882,13 @@ describe("an address that unsubscribed from an earlier campaign", () => {
       const people = withOthers ? 1 : 0;
       expect(mailedTo()).toHaveLength(people);
       expect([before.wizard, before.page.recipients, after.page.recipients, after.page.sends.length]).toEqual(Array(4).fill(people));
-      expect(after.page.status).toBe(status);
+      expect(after.page).toMatchObject({ status, sent_at: withOthers ? "date" : null });
       expect(after.mcp[2]).toMatchObject({ total: people, sent: people, failed: 0 });
     });
 });
 
 describe("a campaign with no recipients left ends without being reported as sent", () => {
-  const NOBODY = { status: "no_recipients", sent_at: null };
+  const NOBODY = { status: "no_recipients", sent_at: expect.any(Date) };
 
   it.each([
     ["sent now", campaignSendNow, "sending"],

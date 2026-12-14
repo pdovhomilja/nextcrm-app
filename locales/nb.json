@@ -1262,6 +1262,7 @@
     "allStatuses": "Alle statuser",
     "scheduledAt": "Planlagt til",
     "recipients": "Mottakere",
+    "sendUnknown": "Ukjent",
     "audience": "{recipients, plural, one {# mottaker} other {# mottakere}} i {lists, plural, one {# valgt liste} other {# valgte lister}}",
     "template": "Mal",
     "status": {

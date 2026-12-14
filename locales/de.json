@@ -1262,6 +1262,7 @@
     "allStatuses": "Alle Status",
     "scheduledAt": "Geplant für",
     "recipients": "Empfänger",
+    "sendUnknown": "Unbekannt",
     "audience": "{recipients, plural, one {# Empfänger} other {# Empfänger}} in {lists, plural, one {# ausgewählten Liste} other {# ausgewählten Listen}}",
     "template": "Vorlage",
     "status": {

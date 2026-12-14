@@ -14,7 +14,7 @@ export interface ReportScope {
   activity: Record<string, unknown>;
   contract: Record<string, unknown>;
   allowUserDirectory: boolean;
-  // Whether an address that unsubscribed may show in the numbers (lib/campaigns/recipient-count.ts).
+  // Whether withheld campaign emails show as such (lib/campaigns/recipient-count.ts).
   seesOptOuts: boolean;
 }
 

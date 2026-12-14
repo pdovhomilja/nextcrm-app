@@ -69,10 +69,10 @@ beforeAll(async () => {
   const sends = { A: [{ opened: true, clicked: false }], B: [{ opened: true, clicked: true }, { opened: false, clicked: false }] };
   for (const k of ["A", "B"] as const) {
     await prismadb.crm_campaigns.create({
-      data: { id: CAMPAIGN[k], v: 0, name: `${k}-${tag}`, status: "sent", scheduled_at: new Date("2001-06-01"), created_by: U[k] },
+      data: { id: CAMPAIGN[k], v: 0, name: `${k}-${tag}`, status: "sent", created_by: U[k] },
     });
     const step = await prismadb.crm_campaign_steps.create({
-      data: { campaign_id: CAMPAIGN[k], order: 0, template_id: TEMPLATE, subject: "s" },
+      data: { campaign_id: CAMPAIGN[k], order: 1, template_id: TEMPLATE, subject: "s" },
     });
     for (const [i, s] of Array.from(sends[k].entries())) {
       await prismadb.crm_campaign_sends.create({

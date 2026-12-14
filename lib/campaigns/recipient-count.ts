@@ -3,29 +3,19 @@ import { prismadb } from "@/lib/prisma";
 import { isManagerOrAdmin } from "@/lib/authz/roles";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import type { AuthzUser } from "@/lib/authz/session";
-import { CAMPAIGN_NOT_DELETED } from "@/lib/authz/scopes/campaign-not-deleted";
 import { LIST_TARGETS, SENDS, WITHHELD } from "@/lib/campaigns/recipients";
 import { hasUnsubscribed } from "@/lib/campaigns/suppressed-address";
 
 // What the app, the reports and MCP show about a campaign's recipients, with the rules of the
-// send (recipients.ts). An address that unsubscribed from any campaign gets no other one; only
-// managers and admins, who can send, are shown that. Everyone else gets the same numbers,
-// statuses and rows as if the address had been mailed ("processed" for every email that is
-// finished), because any difference would tell him that the address unsubscribed.
+// send (recipients.ts). Only managers and admins, who can send, see that an email was withheld.
+// For everyone else "skipped" reads "failed", and the emails and people behind it stay in the
+// numbers: otherwise he could tell that an address unsubscribed from another user's campaign.
 
-/** SELECT: the sends to show. */
-const shownSends = (seesOptOuts: boolean, campaignIds: string[]) =>
-  seesOptOuts
-    ? // Those that went out or still will.
-      Prisma.sql`
-        SELECT s."id", s."campaign_id", s."email", st."order" FROM ${SENDS}
-        WHERE s."campaign_id" = ANY(${campaignIds}::uuid[]) AND s."status" <> 'skipped' AND NOT (s."status" = 'queued' AND ${WITHHELD})`
-    : // The first email to each address, whatever became of it. A follow-up would tell: it goes
-      // only to those who got the first one.
-      Prisma.sql`
-        SELECT DISTINCT ON (s."step_id", s."email") s."id", s."campaign_id", s."email", st."order" FROM ${SENDS}
-        WHERE s."campaign_id" = ANY(${campaignIds}::uuid[]) AND st."order" = 0
-        ORDER BY s."step_id", s."email", s."status" = 'skipped'`;
+/** SELECT: the sends to show. Managers and admins get those that went out or still will. */
+const shownSends = (seesOptOuts: boolean, campaignIds: string[]) => Prisma.sql`
+  SELECT s."id", s."campaign_id", s."email", st."order" FROM ${SENDS}
+  WHERE s."campaign_id" = ANY(${campaignIds}::uuid[])
+    ${seesOptOuts ? Prisma.sql`AND s."status" <> 'skipped' AND NOT (s."status" = 'queued' AND ${WITHHELD})` : Prisma.empty}`;
 
 const mayBeMailed = (seesOptOuts: boolean) =>
   seesOptOuts ? Prisma.sql`NOT ${hasUnsubscribed(Prisma.sql`t."email"`)}` : Prisma.sql`TRUE`;
@@ -46,7 +36,7 @@ export async function countListRecipients(user: AuthzUser, listIds: string[]): P
 async function countRecipients(seesOptOuts: boolean, campaignIds: string[]): Promise<Map<string, number>> {
   const rows = await prismadb.$queryRaw<{ id: string; recipients: number }[]>(Prisma.sql`
     WITH shown AS (${shownSends(seesOptOuts, campaignIds)}), sends AS (
-      SELECT "campaign_id", count(*) AS n FROM shown WHERE "order" = 0 GROUP BY "campaign_id"
+      SELECT "campaign_id", count(DISTINCT "email") AS n FROM shown WHERE "order" = 0 GROUP BY "campaign_id"
     ), planned AS (
       SELECT cl."campaign_id", count(DISTINCT t."email") AS n
       FROM "CampaignToTargetLists" cl, ${LIST_TARGETS}
@@ -78,10 +68,10 @@ export async function campaignsSeenBy<C extends { id: string; status: string | n
   const counts = await countRecipients(seesOptOuts, campaigns.map((c) => c.id));
   return campaigns.map((c) => {
     const recipients = counts.get(c.id) ?? 0;
-    if (seesOptOuts) return { ...c, recipients };
-    // "no_recipients" has no sent_at, and he would see recipients: for him both are "sent".
-    const status = c.status === "no_recipients" && recipients > 0 ? "sent" : c.status;
-    return { ...c, recipients, status, sent_at: null };
+    if (c.status !== "no_recipients") return { ...c, recipients };
+    // Its sends were all withheld: "sent" for who does not see that.
+    if (!seesOptOuts && recipients > 0) return { ...c, recipients, status: "sent" };
+    return { ...c, recipients, sent_at: null };
   });
 }
 
@@ -93,20 +83,12 @@ export function campaignStatusWhere(seesOptOuts: boolean, status: string): Prism
   return { status };
 }
 
-const FINISHED = ["sent", "delivered", "skipped", "unknown"];
-
 /** The sends of a campaign that the user may see, as he may see them. */
-export async function sendsSeenBy<
-  S extends { id: string; email: string; status: string; sent_at: Date | null; unsubscribed_at: Date | null },
->(user: AuthzUser, campaignId: string, sends: S[]): Promise<S[]> {
-  const seesOptOuts = isManagerOrAdmin(user);
-  const rows = await prismadb.$queryRaw<{ id: string }[]>(shownSends(seesOptOuts, [campaignId]));
-  const ids = new Set(rows.map((r) => r.id));
-  const shown = sends.filter((s) => ids.has(s.id));
-  if (seesOptOuts) return shown;
-  return shown
-    .map((s) => ({ ...s, status: FINISHED.includes(s.status) ? "processed" : s.status, sent_at: null, unsubscribed_at: null }))
-    .sort((a, b) => a.email.localeCompare(b.email));
+export async function sendsSeenBy<S extends { id: string; status: string }>(user: AuthzUser, campaignId: string, sends: S[]): Promise<S[]> {
+  if (!isManagerOrAdmin(user)) return sends.map((s) => (s.status === "skipped" ? { ...s, status: "failed" } : s));
+  const shown = await prismadb.$queryRaw<{ id: string }[]>(shownSends(true, [campaignId]));
+  const ids = new Set(shown.map((s) => s.id));
+  return sends.filter((s) => ids.has(s.id));
 }
 
 /** For reports: how many sends each campaign shows. */
@@ -115,18 +97,4 @@ export async function countShownSends(scope: ReportScope, campaignIds: string[])
     SELECT "campaign_id" AS id, count(*)::int AS sends
     FROM (${shownSends(scope.seesOptOuts, campaignIds)}) shown GROUP BY "campaign_id"`);
   return new Map(rows.map((r) => [r.id, r.sends]));
-}
-
-/**
- * For reports: the sends of a period, by when each went out. Without the right to see opt-outs
- * they are the first emails of the campaigns of that period, withheld ones included.
- */
-export function sendsInPeriodWhere(scope: ReportScope, dateFrom: Date, dateTo: Date): Prisma.crm_campaign_sendsWhereInput {
-  const period = { gte: dateFrom, lte: dateTo };
-  if (scope.seesOptOuts) return { sent_at: period, campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED] } };
-  return {
-    step: { order: 0 },
-    status: { notIn: ["queued", "sending", "failed"] },
-    campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED, { scheduled_at: period }] },
-  };
 }
