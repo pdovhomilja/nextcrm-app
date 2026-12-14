@@ -605,6 +605,7 @@
       "deleteInUse": "{count, plural, one {Tuto hodnotu používá # záznam.} few {Tuto hodnotu používají # záznamy.} other {Tuto hodnotu používá # záznamů.}} Před smazáním vyberte náhradu.",
       "selectReplacement": "Vyberte náhradu…",
       "replacementRequired": "Před smazáním vyberte náhradu",
+      "replacementOtherTrigger": "Tyto fáze spouštějí různé automatizace. Vyberte fázi se stejným spouštěčem automatizace, nebo spouštěč nejdřív změňte.",
       "reassignAndDelete": "Nahradit a smazat",
       "deleting": "Mažu…",
       "deleted": "Hodnota byla smazána",

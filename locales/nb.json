@@ -602,6 +602,7 @@
       "deleteInUse": "{count, plural, one {# post} other {# poster}} bruker denne verdien. Velg en erstatning før du sletter.",
       "selectReplacement": "Velg erstatning…",
       "replacementRequired": "Velg en erstatning før du sletter",
+      "replacementOtherTrigger": "De to fasene starter ulike automatiseringer. Velg en fase med samme automatiseringsutløser, eller endre utløseren først.",
       "reassignAndDelete": "Erstatt og slett",
       "deleting": "Sletter…",
       "deleted": "Verdien er slettet",

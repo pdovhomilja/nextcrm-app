@@ -602,6 +602,7 @@
       "deleteInUse": "{count, plural, one {# Datensatz verwendet} other {# Datensätze verwenden}} diesen Wert. Wählen Sie vor dem Löschen einen Ersatz aus.",
       "selectReplacement": "Ersatz auswählen…",
       "replacementRequired": "Wählen Sie vor dem Löschen einen Ersatz aus",
+      "replacementOtherTrigger": "Die beiden Phasen starten verschiedene Automatisierungen. Wählen Sie eine Phase mit demselben Automatisierungsauslöser oder ändern Sie zuerst den Auslöser.",
       "reassignAndDelete": "Ersetzen und löschen",
       "deleting": "Wird gelöscht…",
       "deleted": "Wert gelöscht",
