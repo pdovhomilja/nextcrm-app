@@ -319,7 +319,7 @@ describe("what stays as it was", () => {
     const { campaignId } = await mailed([again.id]);
 
     const send = await prismadb.crm_campaign_sends.findFirstOrThrow({ where: { campaign_id: campaignId } });
-    expect(send).toMatchObject({ status: "failed", error_message: "Not sent", unsubscribed_at: null, sent_at: null });
+    expect(send).toMatchObject({ status: "skipped", error_message: null, unsubscribed_at: null, sent_at: null });
     expect((await prismadb.crm_Targets.findUniqueOrThrow({ where: { id: again.id } })).do_not_email).toBe(false);
   });
 });

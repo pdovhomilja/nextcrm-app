@@ -22,9 +22,9 @@ jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_campaigns: { findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn() },
     crm_campaign_steps: { findFirst: jest.fn(), findUnique: jest.fn(), findMany: jest.fn() },
-    crm_TargetLists: { findMany: jest.fn() },
-    crm_campaign_sends: { createMany: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
+    crm_campaign_sends: { createMany: jest.fn(), findMany: jest.fn(), findUnique: jest.fn(), findUniqueOrThrow: jest.fn(), update: jest.fn(), updateMany: jest.fn(), count: jest.fn() },
     $queryRaw: jest.fn(),
+    $transaction: jest.fn(),
   },
 }));
 
@@ -39,9 +39,9 @@ type Handler = (ctx: { event: { data: Record<string, unknown> }; step: unknown }
 const db = prismadb as unknown as {
   crm_campaigns: Record<"findUnique" | "update" | "updateMany", jest.Mock>;
   crm_campaign_steps: Record<"findFirst" | "findUnique" | "findMany", jest.Mock>;
-  crm_TargetLists: Record<"findMany", jest.Mock>;
-  crm_campaign_sends: Record<"createMany" | "findMany" | "findUnique" | "update" | "updateMany" | "count", jest.Mock>;
+  crm_campaign_sends: Record<"createMany" | "findMany" | "findUnique" | "findUniqueOrThrow" | "update" | "updateMany" | "count", jest.Mock>;
   $queryRaw: jest.Mock;
+  $transaction: jest.Mock;
 };
 
 function fakeStep() {
@@ -67,9 +67,6 @@ function seedCampaign(campaign: { status: string; deletedAt: Date | null }, send
   db.crm_campaign_steps.findFirst.mockResolvedValue(step0);
   db.crm_campaign_steps.findUnique.mockResolvedValue(followUp);
   db.crm_campaign_steps.findMany.mockResolvedValue([]);
-  db.crm_TargetLists.findMany.mockResolvedValue([
-    { targets: [{ target: { id: "t-1", email: "a@example.com" } }] },
-  ]);
   db.crm_campaign_sends.createMany.mockResolvedValue({ count: 1 });
   db.crm_campaign_sends.findMany.mockResolvedValue([
     { id: "send-1", target_id: "t-1", email: "a@example.com", unsubscribe_token: "tok" },
@@ -87,8 +84,12 @@ function seedCampaign(campaign: { status: string; deletedAt: Date | null }, send
   });
   db.crm_campaign_sends.update.mockResolvedValue({});
   db.crm_campaign_sends.updateMany.mockResolvedValue({ count: 1 });
-  db.crm_campaign_sends.count.mockResolvedValue(1);
-  db.$queryRaw.mockResolvedValue([{ suppressed: false }]);
+  db.crm_campaign_sends.count.mockResolvedValue(0);
+  db.crm_campaign_sends.findUniqueOrThrow.mockResolvedValue({ sent_at: null });
+  // The recipients of a step; nothing for "may this send not go out?" (isWithheld) and claimSend.
+  db.$queryRaw.mockImplementation(async (sql: { sql?: string }) =>
+    !sql.sql || sql.sql.startsWith("SELECT 1") ? [] : [{ id: "t-1", email: "a@example.com" }]);
+  db.$transaction.mockImplementation((run: (tx: unknown) => unknown) => run(prismadb));
   db.crm_campaigns.updateMany.mockResolvedValue({ count: 0 });
   mockResendSend.mockResolvedValue({ data: { id: "resend-1" }, error: null });
 }

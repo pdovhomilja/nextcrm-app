@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { countRecipients } from "@/actions/campaigns/count-recipients";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -22,6 +24,7 @@ export function Step3Audience({
   onNext,
   onBack,
 }: Props) {
+  const t = useTranslations("CampaignsPage");
   const [selected, setSelected] = useState<Set<string>>(
     new Set(initialData.target_list_ids ?? [])
   );
@@ -31,11 +34,22 @@ export function Step3Audience({
   const filtered = targetLists.filter((l) =>
     l.name.toLowerCase().includes(search.toLowerCase())
   );
-  const totalRecipients = targetLists
-    .filter((l) => selected.has(l.id))
-    .reduce((sum, l) => sum + l._count.targets, 0);
+  // Counted on the server with the rules of the send; null while it is loading.
+  const [recipients, setRecipients] = useState<number | null>(null);
+  useEffect(() => {
+    if (selected.size === 0) return;
+    let current = true;
+    countRecipients(Array.from(selected)).then(
+      (count) => current && setRecipients(count),
+      () => undefined
+    );
+    return () => {
+      current = false;
+    };
+  }, [selected]);
 
   const toggle = (id: string) => {
+    setRecipients(null);
     setSelected((prev) => {
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
@@ -85,7 +99,7 @@ export function Step3Audience({
       </div>
       {selected.size > 0 && (
         <p className="text-sm text-muted-foreground">
-          ~{totalRecipients} recipients selected across {selected.size} list(s)
+          {recipients === null ? "…" : t("audience", { recipients, lists: selected.size })}
         </p>
       )}
       {error && <p className="text-sm text-destructive">{error}</p>}

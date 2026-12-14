@@ -1,5 +1,6 @@
 "use server";
 import { prismadb } from "@/lib/prisma";
+import { campaignsSeenBy, sendsSeenBy } from "@/lib/campaigns/recipient-count";
 import {
   requireAuthenticated,
   assertCanReadCampaign,
@@ -23,29 +24,17 @@ export const getCampaign = async (id: string) => {
     throw e;
   }
 
-  return prismadb.crm_campaigns.findUnique({
+  const campaign = await prismadb.crm_campaigns.findUnique({
     where: { id },
     include: {
       template: true,
-      steps: {
-        orderBy: { order: "asc" },
-        include: {
-          template: true,
-          sends: {
-            select: {
-              status: true,
-              opened_at: true,
-              clicked_at: true,
-              unsubscribed_at: true,
-            },
-          },
-        },
-      },
+      steps: { orderBy: { order: "asc" }, include: { template: true } },
       target_lists: { include: { target_list: { select: { id: true, name: true } } } },
       sends: {
         // Only what the page shows; the unsubscribe token stays on the server.
         select: {
           id: true,
+          step_id: true,
           email: true,
           status: true,
           opened_at: true,
@@ -58,4 +47,13 @@ export const getCampaign = async (id: string) => {
       },
     },
   });
+  if (!campaign) return null;
+
+  const [seen] = await campaignsSeenBy(user, [campaign]);
+  const sends = await sendsSeenBy(user, id, campaign.sends);
+  return {
+    ...seen,
+    sends,
+    steps: campaign.steps.map((step) => ({ ...step, sends: sends.filter((s) => s.step_id === step.id) })),
+  };
 };

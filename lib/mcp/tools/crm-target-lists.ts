@@ -29,6 +29,9 @@ async function mapErrors<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
+// An archived target stays in its lists, for a restore, but is not shown or counted.
+const LIVE_TARGETS = { where: { target: { deletedAt: null } } };
+
 export const crmTargetListTools = [
   {
     name: "crm_list_target_lists",
@@ -41,7 +44,7 @@ export const crmTargetListTools = [
           where,
           ...paginationArgs(args),
           orderBy: [{ created_on: "desc" }, { id: "desc" }],
-          include: { _count: { select: { targets: true } } },
+          include: { _count: { select: { targets: LIVE_TARGETS } } },
         }),
         prismadb.crm_TargetLists.count({ where }),
       ]);
@@ -64,11 +67,12 @@ export const crmTargetListTools = [
         where: { id: args.id, ...targetListReadScopeWhere(user) },
         include: {
           targets: {
+            ...LIVE_TARGETS,
             ...paginationArgs(args),
             orderBy: { target_id: "asc" },
             include: { target: true },
           },
-          _count: { select: { targets: true } },
+          _count: { select: { targets: LIVE_TARGETS } },
         },
       });
       if (!tl) notFound("TargetList");

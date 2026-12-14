@@ -1463,12 +1463,15 @@
     "allStatuses": "كل الحالات",
     "scheduledAt": "موعد الإرسال",
     "recipients": "المستلمون",
+    "sendUnknown": "غير معروف",
+    "audience": "{recipients, plural, zero {لا مستلمين} one {مستلم واحد} two {مستلمان} few {# مستلمين} many {# مستلمًا} other {# مستلم}} في {lists, plural, zero {# قائمة محددة} one {قائمة محددة واحدة} two {قائمتين محددتين} few {# قوائم محددة} many {# قائمة محددة} other {# قائمة محددة}}",
     "template": "القالب",
     "status": {
       "draft": "مسودة",
       "scheduled": "مجدولة",
       "sending": "قيد الإرسال",
       "sent": "مُرسلة",
+      "no_recipients": "بلا مستلمين",
       "paused": "متوقفة مؤقتًا"
     },
     "templates": {

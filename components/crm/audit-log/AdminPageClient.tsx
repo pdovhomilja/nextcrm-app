@@ -1,7 +1,9 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { toast } from "sonner";
+import { listErrorText } from "@/lib/list-action-error";
 import { AuditAdminTable } from "./AdminTable";
 import { restoreAccount } from "@/actions/crm/accounts/restore-account";
 import { restoreContact } from "@/actions/crm/contacts/restore-contact";
@@ -17,6 +19,7 @@ type Props = Omit<React.ComponentProps<typeof AuditAdminTable>, "onRestore">;
 
 export function AdminAuditLogClient(props: Props) {
   const router = useRouter();
+  const tTable = useTranslations("DataTable");
   const [, startTransition] = useTransition();
 
   const handleRestore = (entityType: string, entityId: string) => {
@@ -51,7 +54,7 @@ export function AdminAuditLogClient(props: Props) {
           result = { error: "Unknown entity type" };
       }
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success("Record restored successfully");
         router.refresh();

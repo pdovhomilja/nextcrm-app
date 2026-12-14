@@ -8,6 +8,7 @@ jest.mock("@/lib/campaigns/approval-lock", () => ({
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
+    $queryRaw: jest.fn(async () => []),
     users: { findUnique: jest.fn() },
     crm_campaigns: { findFirst: jest.fn(), update: jest.fn() },
   },

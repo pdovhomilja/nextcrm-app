@@ -1,5 +1,7 @@
 "use server";
 import { prismadb } from "@/lib/prisma";
+import { campaignsSeenBy, campaignStatusWhere } from "@/lib/campaigns/recipient-count";
+import { isManagerOrAdmin } from "@/lib/authz/roles";
 import {
   requireAuthenticated,
   campaignReadScopeWhere,
@@ -15,17 +17,17 @@ export const getCampaigns = async (filters?: { status?: string; search?: string 
     throw e;
   }
 
-  return prismadb.crm_campaigns.findMany({
+  const campaigns = await prismadb.crm_campaigns.findMany({
     where: {
       ...campaignReadScopeWhere(user),
-      ...(filters?.status ? { status: filters.status } : {}),
+      ...(filters?.status ? campaignStatusWhere(isManagerOrAdmin(user), filters.status) : {}),
       ...(filters?.search ? { name: { contains: filters.search, mode: "insensitive" } } : {}),
     },
     orderBy: { created_on: "desc" },
     include: {
       template: { select: { name: true } },
       created_by_user: { select: { name: true } },
-      _count: { select: { sends: true } },
     },
   });
+  return campaignsSeenBy(user, campaigns);
 };
