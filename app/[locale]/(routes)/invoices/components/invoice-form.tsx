@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,12 @@ import { LineItemsEditor, LineItemRow } from "./line-items-editor";
 import { TotalsPanel } from "./totals-panel";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
 import { INVOICE_TYPES } from "@/types/invoice";
+import {
+  PDF_LANGUAGES,
+  pdfLanguageForCountry,
+  type PdfLanguage,
+} from "@/lib/invoices/pdf/i18n";
+import { getAccountById } from "@/actions/crm/accounts/get-account-by-id";
 import { createInvoice } from "@/actions/invoices/create-invoice";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
 
@@ -74,6 +80,8 @@ interface InvoiceFormProps {
     variableSymbol: string | null;
     publicNotes: string | null;
     internalNotes: string | null;
+    pdfLanguage: PdfLanguage | null;
+    accountCountry: string | null;
     lineItems: Array<{
       productId: string | null;
       description: string;
@@ -96,11 +104,20 @@ export function InvoiceForm({
 }: InvoiceFormProps) {
   const router = useRouter();
   const locale = useLocale();
+  const t = useTranslations("InvoicesPage");
   const [saving, setSaving] = useState(false);
   const isEdit = !!initialData;
 
   const [type, setType] = useState(initialData?.type ?? "INVOICE");
   const [accountId, setAccountId] = useState(initialData?.accountId ?? "");
+  const [countries, setCountries] = useState<Record<string, string | null>>(
+    initialData ? { [initialData.accountId]: initialData.accountCountry } : {}
+  );
+  // null until the user picks one: the language then follows the customer's country
+  const [pdfLanguage, setPdfLanguage] = useState<PdfLanguage | null>(
+    initialData?.pdfLanguage ?? null
+  );
+  const customerLanguage = pdfLanguageForCountry(countries[accountId]);
   const [seriesId, setSeriesId] = useState(
     initialData?.seriesId ?? settings?.defaultSeriesId ?? ""
   );
@@ -174,6 +191,14 @@ export function InvoiceForm({
     taxRate: getTaxRateValue(li.taxRateId),
   }));
 
+  const handleAccountChange = async (id: string) => {
+    setAccountId(id);
+    if (!id) return;
+    // Without an answer the form shows English; issuing reads the country again
+    const account = await getAccountById(id).catch(() => null);
+    if (account) setCountries((prev) => ({ ...prev, [id]: account.billing_country }));
+  };
+
   const handleSubmit = async () => {
     if (!accountId) {
       toast.error("Please select an account");
@@ -198,6 +223,7 @@ export function InvoiceForm({
         variableSymbol: variableSymbol || null,
         publicNotes: publicNotes || null,
         internalNotes: internalNotes || null,
+        pdfLanguage,
         lineItems: lineItems
           .filter((l) => l.description)
           .map((l, i) => ({
@@ -215,6 +241,10 @@ export function InvoiceForm({
         ? await updateInvoice(initialData.id, body)
         : await createInvoice(body);
 
+      if ("error" in result) {
+        toast.error(t("notDraft"));
+        return;
+      }
       toast.success(isEdit ? "Invoice updated" : "Invoice created");
       router.push(`/invoices/${result.id}`);
     } catch (err) {
@@ -252,7 +282,7 @@ export function InvoiceForm({
             <Label>{l.account ?? "Account"}</Label>
             <AccountSearchCombobox
               value={accountId}
-              onChange={setAccountId}
+              onChange={handleAccountChange}
               placeholder="Select account..."
             />
           </div>
@@ -311,6 +341,26 @@ export function InvoiceForm({
               onChange={(e) => setVariableSymbol(e.target.value)}
               placeholder="Variable symbol"
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="pdf-language">{t("form.pdfLanguage")}</Label>
+            {/* The customer's language is a placeholder, so that picking it counts as a choice */}
+            <Select
+              value={pdfLanguage ?? ""}
+              onValueChange={(v) => setPdfLanguage(v as PdfLanguage)}
+            >
+              <SelectTrigger id="pdf-language" className="data-[placeholder]:text-foreground">
+                <SelectValue placeholder={t(`pdfLanguages.${customerLanguage}`)} />
+              </SelectTrigger>
+              <SelectContent>
+                {PDF_LANGUAGES.map((code) => (
+                  <SelectItem key={code} value={code}>
+                    {t(`pdfLanguages.${code}`)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
 

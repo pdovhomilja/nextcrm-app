@@ -63,8 +63,9 @@ Enrichment fills empty fields on contacts and targets from public web data. It r
 1. Resolves an Anthropic key with `getApiKey("ANTHROPIC", triggeredBy)`.
 2. Starts an [E2B](https://e2b.dev/) sandbox from the template in `E2B_ENRICHMENT_TEMPLATE` (default `nextcrm-enrichment`), with a 5-minute timeout.
 3. Runs the agent script from `lib/enrichment/e2b/agent-script.ts` inside the sandbox. It drives a headless Chrome through `agent-browser` and uses Claude (`claude-sonnet-4-6`) with browser and web-search tools.
+   The agent is asked only for the chosen fields that are still empty. `fields` in the event is the choice; the entry `contacts` (`CONTACTS_OPTION`) asks for people. An event without `fields` wants everything. With nothing left to look for, the job is `SKIPPED` and no sandbox starts.
 4. Applies the result with `lib/enrichment/e2b/apply-result.ts`. Fields with confidence below 0.6 are dropped, and only empty fields on the target are filled.
-5. Creates `crm_Target_Contact` rows for people it found, then sends one `enrich/target.contact.run` event per contact. `enrich-target-contact` enriches each one in its own sandbox.
+5. Creates `crm_Target_Contact` rows for people it found, if contacts were chosen, then sends one `enrich/target.contact.run` event per contact. `enrich-target-contact` enriches each one in its own sandbox.
 
 `enrich/targets.bulk` fans out to many targets.
 

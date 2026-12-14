@@ -1,0 +1,40 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { ActivityLog } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log";
+
+(global as { React?: typeof React }).React = React;
+
+const activity = {
+  id: "a1",
+  action: "PDF_REGENERATED",
+  meta: { previousKey: "invoices/i1.pdf", key: "invoices/i1/v2.pdf" },
+  createdAt: "2026-12-14T09:30:00.000Z",
+  actor: { name: "Jana Vzorová" },
+};
+
+function htmlOf(locale: string, entry: { meta?: object }) {
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale === "cz" ? "cs" : locale} messages={require(`@/locales/${locale}.json`)}>
+      <ActivityLog activities={[{ ...activity, ...entry }] as React.ComponentProps<typeof ActivityLog>["activities"]} />
+    </NextIntlClientProvider>,
+  );
+}
+
+it.each([
+  ["en", "PDF regenerated", "Previous file: <bdi>invoices/i1.pdf</bdi>", "New file: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["cz", "PDF znovu vygenerováno", "Původní soubor: <bdi>invoices/i1.pdf</bdi>", "Nový soubor: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["de", "PDF neu erzeugt", "Vorherige Datei: <bdi>invoices/i1.pdf</bdi>", "Neue Datei: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["uk", "PDF створено повторно", "Попередній файл: <bdi>invoices/i1.pdf</bdi>", "Новий файл: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["nb", "PDF generert på nytt", "Forrige fil: <bdi>invoices/i1.pdf</bdi>", "Ny fil: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["ar", "أُعيد إنشاء ملف PDF", "الملف السابق: <bdi>invoices/i1.pdf</bdi>", "الملف الجديد: <bdi>invoices/i1/v2.pdf</bdi>"],
+])("the history shows who regenerated a PDF, when, and both files (%s)", (locale, ...shown) => {
+  const html = htmlOf(locale, {});
+  for (const part of [...shown, "Jana Vzorová", "2026"]) expect(html).toContain(part);
+});
+
+it("shows only the new file when the invoice had no PDF before", () => {
+  const html = htmlOf("en", { meta: { previousKey: null, key: "invoices/i1/v2.pdf" } });
+  expect(html).toContain("New file: <bdi>invoices/i1/v2.pdf</bdi>");
+  expect(html).not.toContain("Previous file");
+});

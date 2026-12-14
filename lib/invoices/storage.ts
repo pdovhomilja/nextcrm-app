@@ -1,8 +1,10 @@
+import { randomUUID } from "node:crypto";
 import { PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { minioClient, MINIO_BUCKET, presignGet } from "@/lib/minio";
 
+// A new key for every upload: the PDF a customer already has is never overwritten.
 function invoiceKey(invoiceId: string) {
-  return `invoices/${invoiceId}.pdf`;
+  return `invoices/${invoiceId}/${randomUUID()}.pdf`;
 }
 
 export async function uploadInvoicePdf(invoiceId: string, pdf: Buffer): Promise<string> {

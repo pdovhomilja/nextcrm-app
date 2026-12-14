@@ -91,7 +91,8 @@ export function AccountSearchCombobox({
   useEffect(() => {
     if (!value || selectedInList) return;
     startTransition(async () => {
-      const account = await getAccountById(value);
+      // A failed lookup must not take the whole form down
+      const account = await getAccountById(value).catch(() => null);
       setSelectedAccount(account);
     });
   }, [value, selectedInList]);

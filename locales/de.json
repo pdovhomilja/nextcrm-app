@@ -855,6 +855,7 @@
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
     "fxRateUnavailable": "Der Wechselkurs von {from} zu {to} konnte nicht abgerufen werden. Die Rechnung ist weiterhin ein Entwurf. Versuchen Sie es in einigen Minuten erneut. Wenn der Fehler bestehen bleibt, fragen Sie Ihren Administrator, ob diese Währung unterstützt wird.",
+    "notDraft": "Diese Rechnung ist kein Entwurf mehr. Möglicherweise wurde sie inzwischen ausgestellt oder storniert. Laden Sie die Seite neu, um den aktuellen Stand zu sehen.",
     "emailNotSent": "Die E-Mail wurde nicht gesendet und die Rechnung nicht geändert. Prüfen Sie die Adresse und versuchen Sie es erneut, oder bitten Sie Ihren Administrator, die E-Mail-Einstellungen zu prüfen.",
     "search": "Rechnungen suchen...",
     "status": {
@@ -902,7 +903,17 @@
       "bankName": "Bankname",
       "iban": "IBAN",
       "swift": "SWIFT",
-      "variableSymbol": "Variables Symbol"
+      "variableSymbol": "Variables Symbol",
+      "pdfLanguage": "PDF-Sprache"
+    },
+    "pdfLanguages": {
+      "en": "Englisch",
+      "cz": "Tschechisch"
+    },
+    "pdfRegenerated": {
+      "title": "PDF neu erzeugt",
+      "previousFile": "Vorherige Datei: {key}",
+      "newFile": "Neue Datei: {key}"
     },
     "actions": {
       "issue": "Ausstellen",
@@ -1460,14 +1471,17 @@
       "failed": "Die Sammelanreicherung konnte nicht gestartet werden"
     },
     "fields": {
+      "addContacts": "Auch Ansprechpartner hinzufügen",
+      "addContactsHint": "Gefundene Führungskräfte des Unternehmens werden zu den Kontakten der Zielperson hinzugefügt, mit Name, Position und LinkedIn.",
       "intro": "Wählen Sie die Daten aus, die ergänzt werden sollen. Firecrawl sucht sie im Web.",
       "customTitle": "Eigenes Feld hinzufügen",
       "customName": "Feldname (z. B. Anzahl der Mitarbeiter)",
       "customDescription": "Beschreibung (optional)",
       "add": "Feld hinzufügen",
-      "start": "Anreicherung starten ({count, plural, one {{count} Feld} other {{count} Felder}})"
+      "start": "Anreicherung starten{count, plural, =0 {} one { ({count} Feld)} other { ({count} Felder)}}"
     },
     "field": {
+      "contacts": "Ansprechpartner",
       "position": "Position / Berufsbezeichnung",
       "website": "Website des Unternehmens",
       "company": "Name des Unternehmens",

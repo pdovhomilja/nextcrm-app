@@ -73,4 +73,4 @@ Three tabs:
 - **Series:** numbering sequences with prefix and suffix.
 - **Tax rates:** rates offered on invoice lines.
 
-Invoice PDFs are stored in object storage. Sending an invoice by email uses Resend with `EMAIL_FROM` as sender.
+Invoice PDFs are stored in object storage. Regenerating a PDF adds a new file and keeps the earlier one; the invoice's activity lists both keys. Sending an invoice by email uses Resend with `EMAIL_FROM` as sender.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PDF_LANGUAGES } from "@/lib/invoices/pdf/i18n";
 
 /* ------------------------------------------------------------------ */
 /*  Shared constants                                                   */
@@ -46,6 +47,7 @@ export const createInvoiceSchema = z.object({
   variableSymbol: z.string().optional().nullable(),
   publicNotes: z.string().optional().nullable(),
   internalNotes: z.string().optional().nullable(),
+  pdfLanguage: z.enum(PDF_LANGUAGES).optional().nullable(),
   lineItems: z.array(lineItemInputSchema).min(1, "At least one line item is required"),
   originalInvoiceId: z.string().uuid().optional().nullable(),
 });
@@ -69,6 +71,7 @@ export const updateInvoiceSchema = z.object({
   variableSymbol: z.string().optional().nullable(),
   publicNotes: z.string().optional().nullable(),
   internalNotes: z.string().optional().nullable(),
+  pdfLanguage: z.enum(PDF_LANGUAGES).optional().nullable(),
   lineItems: z.array(lineItemInputSchema).min(1).optional(),
 });
 
