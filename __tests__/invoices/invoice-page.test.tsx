@@ -1,0 +1,64 @@
+const refresh = jest.fn();
+// No jsdom here: the buttons are called as functions, so useState only has to hold its first value.
+jest.mock("react", () => ({ ...jest.requireActual("react"), useState: (initial: unknown) => [initial, jest.fn()] }));
+jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh }), notFound: jest.fn() }));
+jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+jest.mock("next-intl/server", () => ({ getLocale: async () => "en", getTranslations: async () => (key: string) => key }));
+jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
+jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn() }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({ ActivityLog: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog", () => ({ SendEmailDialog: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/add-payment-dialog", () => ({ AddPaymentDialog: () => null }));
+jest.mock("@/actions/invoices/issue-invoice", () => ({ issueInvoice: jest.fn() }));
+jest.mock("@/actions/invoices/cancel-invoice", () => ({ cancelInvoice: jest.fn() }));
+jest.mock("@/actions/invoices/duplicate-invoice", () => ({ duplicateInvoice: jest.fn() }));
+jest.mock("@/actions/invoices/regenerate-pdf", () => ({ regenerateInvoicePdf: jest.fn() }));
+
+import React, { type ReactElement, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { toast } from "sonner";
+import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
+import { issueInvoice } from "@/actions/invoices/issue-invoice";
+import { InvoiceActions } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/invoice-actions";
+import InvoiceDetailPage from "@/app/[locale]/(routes)/invoices/[invoiceId]/page";
+import { getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
+import { Button } from "@/components/ui/button";
+
+(global as { React?: typeof React }).React = React;
+
+it("shows the postal code saved at issue", async () => {
+  jest.mocked(getInvoiceById).mockResolvedValue({
+    id: "i1", number: "2026-1", type: "INVOICE", status: "ISSUED", currency: "EUR", pdfLanguage: null,
+    billingSnapshot: { name: "Customer", street: "Long Street 5", city: "Sampletown", zip: "674 01" },
+    account: { name: "Customer" }, lineItems: [], payments: [], activity: [],
+    issueDate: null, dueDate: null, taxableSupplyDate: null,
+    subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
+  } as never);
+  const html = renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));
+  expect(html).toContain("Long Street 5, Sampletown 674 01");
+});
+
+type Props = { variant?: string; onClick: () => unknown; children?: ReactNode };
+function buttons(node: ReactNode): ReactElement<Props>[] {
+  if (Array.isArray(node)) return node.flatMap(buttons);
+  if (!node || typeof node !== "object" || !("props" in node)) return [];
+  const el = node as ReactElement<Props>;
+  return el.type === Button ? [el] : buttons(el.props.children);
+}
+
+it.each([
+  ["issue", "default", issueInvoice],
+  ["cancel", "destructive", cancelInvoice],
+])("says so and reloads when the invoice to %s is no longer a draft", async (_, variant, action) => {
+  jest.clearAllMocks();
+  jest.mocked(action as jest.Mock).mockResolvedValueOnce({ error: "NOT_DRAFT" });
+  (globalThis as { confirm?: unknown }).confirm = () => true;
+  const actions = InvoiceActions({ invoiceId: "i1", status: "DRAFT", balanceDue: "0", currency: "EUR" });
+  buttons(actions).find((b) => b.props.variant === variant)!.props.onClick();
+  await new Promise((resolve) => setTimeout(resolve));
+
+  expect(toast.error).toHaveBeenCalledWith("notDraft");
+  expect(toast.success).not.toHaveBeenCalled();
+  expect(refresh).toHaveBeenCalled();
+});

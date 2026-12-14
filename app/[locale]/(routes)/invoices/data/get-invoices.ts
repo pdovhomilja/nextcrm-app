@@ -25,7 +25,10 @@ export async function getInvoiceById(id: string) {
         orderBy: { position: "asc" },
       },
       payments: { orderBy: { paidAt: "desc" } },
-      activity: { orderBy: { createdAt: "desc" } },
+      activity: {
+        include: { actor: { select: { name: true } } },
+        orderBy: { createdAt: "desc" },
+      },
       attachments: true,
       account: true,
       series: true,
