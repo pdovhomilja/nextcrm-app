@@ -1568,7 +1568,7 @@
       "customName": "اسم الحقل (مثل عدد الموظفين)",
       "customDescription": "الوصف (اختياري)",
       "add": "إضافة حقل",
-      "start": "بدء الإثراء ({count, plural, one {حقل واحد} two {حقلان} few {{count} حقول} many {{count} حقلًا} other {{count} حقل}})"
+      "start": "بدء الإثراء{count, plural, =0 {} one { (حقل واحد)} two { (حقلان)} few { ({count} حقول)} many { ({count} حقلًا)} other { ({count} حقل)}}"
     },
     "field": {
       "contacts": "جهات الاتصال",

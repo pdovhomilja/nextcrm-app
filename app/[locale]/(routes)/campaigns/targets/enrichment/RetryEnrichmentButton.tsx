@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { listErrorText } from "@/lib/list-action-error";
 import { customField } from "@/lib/enrichment/presets/custom-field";
-import { BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
+import { BULK_TARGET_CHOICES } from "@/lib/enrichment/presets/target-fields";
 
 interface RetryEnrichmentButtonProps {
   targetId: string;
@@ -20,7 +20,7 @@ export function RetryEnrichmentButton({ targetId, fields }: RetryEnrichmentButto
   const [loading, setLoading] = useState(false);
 
   // A job started without a choice (the button on a target) looked for everything.
-  const names = fields.length > 0 ? fields : [...BULK_TARGET_FIELDS, CONTACTS_OPTION].map((f) => f.name);
+  const names = fields.length > 0 ? fields : BULK_TARGET_CHOICES;
 
   const handleRetry = async () => {
     setLoading(true);

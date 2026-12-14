@@ -2,6 +2,7 @@ import { z } from "zod";
 import { prismadb } from "@/lib/prisma";
 import { inngest } from "@/inngest/client";
 import { getApiKey } from "@/lib/api-keys";
+import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS } from "@/lib/enrichment/presets/target-fields";
 import { missingTargetEnrichmentKey } from "@/lib/enrichment/target-enrichment-keys";
 import type { AuthzUser } from "@/lib/authz";
 import {
@@ -111,13 +112,13 @@ export const crmEnrichmentTools = [
   {
     name: "crm_enrich_target",
     description:
-      "Enrich a single target with the E2B sandbox agent (async). Fills only the named fields that are empty: company_website, social_linkedin, social_x, industry, description, employees, city, company_phone. Add the name contacts to also add people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.",
+      `Enrich a single target with the E2B sandbox agent (async). Fills only the named fields that are empty (${BULK_TARGET_FIELDS.map((f) => f.name).join(", ")}); the name contacts also adds people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.`,
     schema: z.object({
       targetId: z.string().uuid(),
       fields: z
         .array(
           z.object({
-            name: z.string(),
+            name: z.enum(BULK_TARGET_CHOICES),
             description: z.string().optional(),
           })
         )
@@ -165,13 +166,13 @@ export const crmEnrichmentTools = [
   },
   {
     name: "crm_enrich_target_bulk",
-    description: "Enrich multiple targets in bulk (max 100) with the E2B sandbox agent. Dispatches async jobs. Fills only the named fields that are empty: company_website, social_linkedin, social_x, industry, description, employees, city, company_phone. Add the name contacts to also add people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.",
+    description: `Enrich multiple targets in bulk (max 100) with the E2B sandbox agent. Dispatches async jobs. Fills only the named fields that are empty (${BULK_TARGET_FIELDS.map((f) => f.name).join(", ")}); the name contacts also adds people found at the company. Requires an ANTHROPIC key and E2B_API_KEY on the server.`,
     schema: z.object({
       targetIds: z.array(z.string().uuid()).min(1).max(100),
       fields: z
         .array(
           z.object({
-            name: z.string(),
+            name: z.enum(BULK_TARGET_CHOICES),
             description: z.string().optional(),
           })
         )

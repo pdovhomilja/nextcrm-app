@@ -4,7 +4,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const clicks: Array<() => unknown> = [];
-jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
+jest.mock("next-intl", () => ({ useTranslations: () => (key: string, values?: { count?: number }) => (values?.count === undefined ? key : `${key}:${values.count}`) }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("@/app/components/NoApiKeyDialog", () => ({ NoApiKeyDialog: () => null }));
 jest.mock("@/components/ui/dialog", () => {
@@ -19,6 +19,7 @@ jest.mock("@/components/ui/button", () => ({
 }));
 
 import { BulkEnrichTargetsModal } from "@/app/[locale]/(routes)/campaigns/targets/components/BulkEnrichTargetsModal";
+import { EnrichFieldSelector } from "@/app/[locale]/(routes)/crm/contacts/components/EnrichFieldSelector";
 import { RetryEnrichmentButton } from "@/app/[locale]/(routes)/campaigns/targets/enrichment/RetryEnrichmentButton";
 
 const FILLABLE = ["company_website", "social_linkedin", "social_x", "company_phone", "city", "industry", "employees", "description"];
@@ -37,6 +38,17 @@ describe("bulk target dialog", () => {
     const boxes = Array.from(render().matchAll(/<input type="checkbox" id="(\w+)"( checked="")?/g)).map((m) => [m[1], Boolean(m[2])]);
     const on = ["company_website", "social_linkedin", "industry", "description"];
     expect(boxes).toEqual([...FILLABLE.map((name) => [name, on.includes(name)]), ["contacts", false]]);
+  });
+
+  it("has no custom field box and does not name Firecrawl; the contact dialog keeps both", () => {
+    const html = render();
+    expect(html).not.toMatch(/fields\.custom|fields\.intro/);
+    expect(renderToStaticMarkup(<EnrichFieldSelector onStart={jest.fn()} />)).toMatch(/fields\.intro[\s\S]*fields\.customTitle/);
+  });
+
+  it("does not count contacts as a field on the button", () => {
+    const html = renderToStaticMarkup(<EnrichFieldSelector forTargets presetFields={[]} defaultSelected={["contacts"]} onStart={jest.fn()} />);
+    expect(html).toContain("fields.start:0");
   });
 
   it("sends the ticked fields, without contacts", async () => {

@@ -65,6 +65,9 @@ export const CONTACTS_OPTION: EnrichmentField = {
   name: "contacts", displayName: "Contact people", description: "People in management at the company", type: "string", required: false,
 };
 
+// Every name the target job understands.
+export const BULK_TARGET_CHOICES = [...BULK_TARGET_FIELDS, CONTACTS_OPTION].map((f) => f.name);
+
 // Single source of truth for which enrichment field names map to which DB columns.
 // Used by PATCH /api/crm/targets/[id] and by field name validation in enrich routes.
 export const FIELD_MAP: Record<string, string> = {

@@ -6,7 +6,7 @@ import { agentRun } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import { Sandbox } from "e2b";
-import { BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
+import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -17,8 +17,6 @@ export function shouldSkipTargetEnrichment(lastCompletedAt: Date | null): boolea
   if (!lastCompletedAt) return false;
   return Date.now() - lastCompletedAt.getTime() < SEVEN_DAYS_MS;
 }
-
-const EVERYTHING = [...BULK_TARGET_FIELDS.map((f) => f.name), CONTACTS_OPTION.name];
 
 export const enrichTarget = inngest.createFunction(
   {
@@ -81,7 +79,7 @@ export const enrichTarget = inngest.createFunction(
     }
 
     // A run without a choice (the button on a target, older jobs) wants everything.
-    const chosen = new Set(fields?.length ? fields.map((f) => f.name) : EVERYTHING);
+    const chosen = new Set(fields?.length ? fields.map((f) => f.name) : BULK_TARGET_CHOICES);
     const current = target as unknown as Record<string, string | null>;
     const wantedFields = BULK_TARGET_FIELDS.map((f) => f.name).filter((name) => chosen.has(name) && isFieldEmpty(current[name]));
     const wantsContacts = chosen.has(CONTACTS_OPTION.name);

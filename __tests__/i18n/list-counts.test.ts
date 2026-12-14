@@ -47,3 +47,20 @@ it.each([[1, "Smazán 1 dokument"], [2, "Smazány 2 dokumenty"], [5, "Smazáno 5
   "delete %i documents in Czech", (count, expected) => {
     expect(text("cz", "DocumentsPage.batch.deleted", { count })).toBe(expected);
   });
+
+it.each<[AppLocale, number, string]>([
+  ["en", 0, "Start Enrichment"],
+  ["en", 1, "Start Enrichment (1 field)"],
+  ["en", 5, "Start Enrichment (5 fields)"],
+  ["cz", 0, "Spustit obohacení"],
+  ["cz", 1, "Spustit obohacení (1 pole)"],
+  ["cz", 3, "Spustit obohacení (3 pole)"],
+  ["cz", 5, "Spustit obohacení (5 polí)"],
+  ["de", 0, "Anreicherung starten"],
+  ["uk", 0, "Почати збагачення"],
+  ["nb", 0, "Start beriking"],
+  ["ar", 0, "بدء الإثراء"],
+  ["ar", 2, "بدء الإثراء (حقلان)"],
+])("start button in %s with %i fields", (locale, count, expected) => {
+  expect(text(locale, "Enrichment.fields.start", { count })).toBe(expected);
+});

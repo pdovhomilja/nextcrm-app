@@ -1464,7 +1464,7 @@
       "customName": "Назва поля (напр. Кількість працівників)",
       "customDescription": "Опис (необов'язково)",
       "add": "Додати поле",
-      "start": "Почати збагачення ({count, plural, one {{count} поле} few {{count} поля} many {{count} полів} other {{count} поля}})"
+      "start": "Почати збагачення{count, plural, =0 {} one { ({count} поле)} few { ({count} поля)} many { ({count} полів)} other { ({count} поля)}}"
     },
     "field": {
       "contacts": "Контактні особи",

@@ -1467,7 +1467,7 @@
       "customName": "Název pole (např. Počet zaměstnanců)",
       "customDescription": "Popis (nepovinný)",
       "add": "Přidat pole",
-      "start": "Spustit obohacení ({count, plural, one {{count} pole} few {{count} pole} other {{count} polí}})"
+      "start": "Spustit obohacení{count, plural, =0 {} one { ({count} pole)} few { ({count} pole)} other { ({count} polí)}}"
     },
     "field": {
       "contacts": "Kontaktní osoby",

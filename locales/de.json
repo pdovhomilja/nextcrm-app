@@ -1464,7 +1464,7 @@
       "customName": "Feldname (z. B. Anzahl der Mitarbeiter)",
       "customDescription": "Beschreibung (optional)",
       "add": "Feld hinzufügen",
-      "start": "Anreicherung starten ({count, plural, one {{count} Feld} other {{count} Felder}})"
+      "start": "Anreicherung starten{count, plural, =0 {} one { ({count} Feld)} other { ({count} Felder)}}"
     },
     "field": {
       "contacts": "Ansprechpartner",
