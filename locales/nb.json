@@ -415,6 +415,64 @@
         "admin": "Administrator",
         "partner": "Partner"
       }
+    },
+    "emailAccounts": {
+      "title": "E-postkontoer",
+      "empty": "Ingen e-postkontoer er koblet til.",
+      "lastSynced": "Sist synkronisert: {date}",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "sync": "Synkroniser",
+      "syncing": "Synkroniserer…",
+      "delete": "Slett",
+      "deleteConfirm": "Slette denne e-postkontoen og all synkronisert e-post?",
+      "add": "Legg til e-postkonto",
+      "dialog": {
+        "gmailTitle": "Koble til Gmail-konto",
+        "imapTitle": "Koble til IMAP-konto",
+        "gmail": "Koble til Gmail",
+        "other": "Annen IMAP",
+        "label": "Navn (f.eks. Jobb-Gmail)",
+        "imapHost": "IMAP-server",
+        "imapPort": "IMAP-port",
+        "smtpHost": "SMTP-server",
+        "smtpPort": "SMTP-port",
+        "username": "Brukernavn / e-post",
+        "gmailHint": "Gmail krever et <b>app-passord på 16 tegn</b>, det vanlige Gmail-passordet ditt fungerer ikke. <a>Opprett et her</a> (Google-konto → Sikkerhet → App-passord), og skriv det inn nedenfor.",
+        "appPassword": "App-passord (16 tegn)",
+        "password": "Passord",
+        "sentFolder": "Navn på sendt-mappen",
+        "sentFolderPlaceholder": "f.eks. Sent eller [Gmail]/Sent Mail",
+        "discover": "Finn mapper",
+        "discovering": "Søker…",
+        "selfSigned": "Tillat selvsignerte TLS-sertifikater",
+        "selfSignedHint": "Av som standard. Slå på bare for en e-postserver du selv styrer, og som bruker et selvsignert sertifikat.",
+        "test": "Test tilkoblingen",
+        "testing": "Tester…",
+        "testOk": "Tilkoblingen var vellykket",
+        "save": "Lagre",
+        "imapSsl": "SSL for IMAP",
+        "smtpSsl": "SSL for SMTP"
+      }
+    },
+    "apiTokens": {
+      "title": "API-tokener",
+      "description": "Opprett tokener for å koble til KI-agenter via MCP. Tokenprefiks: <code>nxtc__</code>",
+      "namePlaceholder": "Tokennavn (f.eks. Claude Desktop)",
+      "expiryTitle": "Utløpsdato (valgfritt)",
+      "generate": "Opprett",
+      "generating": "Oppretter…",
+      "name": "Navn",
+      "prefix": "Prefiks",
+      "created": "Opprettet",
+      "expires": "Utløper",
+      "never": "Aldri",
+      "revoke": "Trekk tilbake",
+      "revokeConfirm": "Trekke tilbake dette tokenet? Dette kan ikke angres.",
+      "createdTitle": "Tokenet er opprettet",
+      "createdDescription": "Kopier tokenet nå. Det vises ikke igjen.",
+      "copy": "Kopier til utklippstavlen",
+      "copied": "Kopiert!"
     }
   },
   "ProfileForm": {
@@ -836,13 +894,13 @@
       "avgDeal": "Gjennomsnittlig avtalestørrelse",
       "winRate": "Vinnrate",
       "cycleLength": "Gj.sn. salgssyklus",
-      "days": "dager"
+      "days": "{count, plural, one {# dag} other {# dager}}"
     },
     "leads": {
       "title": "Rapporter for leads og kontakter",
       "description": "Analyse av leadgenerering og kontakter",
       "conversionRate": "Konverteringsrate",
-      "converted": "konvertert"
+      "converted": "{converted} / {leads} konvertert"
     },
     "accounts": {
       "title": "Kunderapporter",
@@ -919,7 +977,12 @@
       "targetGrowth": "Vekst i mållister",
       "activeByYear": "Aktive brukere per år",
       "name": "Navn",
-      "value": "Verdi"
+      "value": "Verdi",
+      "series": {
+        "Number": "Antall",
+        "Created": "Opprettet",
+        "Completed": "Fullført"
+      }
     },
     "toolbar": {
       "exportCSV": "Eksporter CSV",
@@ -958,6 +1021,22 @@
     "savedReports": {
       "placeholder": "Lagrede rapporter...",
       "shared": "delt"
+    },
+    "unknown": "Ukjent",
+    "activityTypes": {
+      "call": "samtale",
+      "meeting": "møte",
+      "note": "notat",
+      "email": "e-post",
+      "visit": "besøk"
+    },
+    "categories": {
+      "sales": "salg",
+      "leads": "leads",
+      "accounts": "kunder",
+      "activity": "aktivitet",
+      "campaigns": "kampanjer",
+      "users": "brukere"
     }
   },
   "InvoicesPage": {
@@ -1517,7 +1596,15 @@
       "userNotFound": "Fant ikke brukeren",
       "accountNotFound": "Fant ikke kunden",
       "userNotPartner": "Brukeren er ikke partner",
-      "partnerAccount": "Kunne ikke oppdatere partnerkunden"
+      "partnerAccount": "Kunne ikke oppdatere partnerkunden",
+      "unsupportedImapPort": "IMAP-porten støttes ikke",
+      "mailTimeout": "Tilkoblingen ble tidsavbrutt",
+      "mailTimeoutCheck": "Tilkoblingen ble tidsavbrutt. Sjekk server og port.",
+      "mailAuth": "Innloggingen mislyktes. Sjekk brukernavn og passord.",
+      "mailTls": "TLS-feil. Sjekk SSL-innstillingen for denne porten.",
+      "mailConnect": "Kunne ikke koble til e-postserveren.",
+      "mailIncomplete": "Kunne ikke fullføre tilkoblingen til e-postserveren.",
+      "maxTokens": "Maks. 10 aktive tokener per bruker"
     }
   },
   "CampaignsPage": {
@@ -1939,6 +2026,66 @@
       "vat_total": "MVA",
       "web_form": "Nettskjema",
       "website": "Nettsted"
+    }
+  },
+  "EmailsPage": {
+    "description": "De tilkoblede postboksene dine",
+    "noMailbox": "Du har ikke koblet til noen postboks ennå.",
+    "setUpMailbox": "Gå til profilen din for å sette opp den første postboksen",
+    "selectAccount": "Velg konto",
+    "selectAccountPlaceholder": "Velg en konto",
+    "compose": "Skriv ny",
+    "inbox": "Innboks",
+    "sent": "Sendt",
+    "allMail": "Alle",
+    "unread": "Uleste",
+    "search": "Søk",
+    "unknownSender": "Ukjent avsender",
+    "noSubject": "(uten emne)",
+    "previous": "Forrige",
+    "next": "Neste",
+    "message": {
+      "archive": "Arkiver",
+      "junk": "Flytt til søppelpost",
+      "trash": "Flytt til papirkurven",
+      "snooze": "Utsett",
+      "snoozeUntil": "Utsett til",
+      "laterToday": "Senere i dag",
+      "tomorrow": "I morgen",
+      "thisWeekend": "I helgen",
+      "nextWeek": "Neste uke",
+      "reply": "Svar",
+      "replyAll": "Svar alle",
+      "forward": "Videresend",
+      "more": "Mer",
+      "markUnread": "Merk som ulest",
+      "star": "Stjernemerk samtalen",
+      "addLabel": "Legg til etikett",
+      "mute": "Demp samtalen",
+      "muteThis": "Demp denne samtalen",
+      "unknown": "(ukjent)",
+      "from": "Fra:",
+      "to": "Til:",
+      "cc": "Kopi:",
+      "body": "E-postens innhold",
+      "noContent": "(Uten innhold)",
+      "loading": "Laster...",
+      "replyTo": "Svar til {name}...",
+      "send": "Send",
+      "none": "Ingen melding er valgt"
+    },
+    "composeDialog": {
+      "new": "Ny e-post",
+      "reply": "Svar",
+      "forward": "Videresending",
+      "to": "Til",
+      "cc": "Kopi",
+      "subject": "Emne",
+      "message": "Melding",
+      "send": "Send",
+      "sending": "Sender…",
+      "failed": "Sendingen mislyktes",
+      "original": "Opprinnelig melding"
     }
   }
 }

@@ -415,6 +415,64 @@
         "admin": "Admin",
         "partner": "Partner"
       }
+    },
+    "emailAccounts": {
+      "title": "Email Accounts",
+      "empty": "No email accounts connected.",
+      "lastSynced": "Last synced: {date}",
+      "active": "Active",
+      "inactive": "Inactive",
+      "sync": "Sync",
+      "syncing": "Syncing…",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this email account and all synced emails?",
+      "add": "Add Email Account",
+      "dialog": {
+        "gmailTitle": "Connect Gmail Account",
+        "imapTitle": "Connect IMAP Account",
+        "gmail": "Connect Gmail",
+        "other": "Other IMAP",
+        "label": "Label (e.g. Work Gmail)",
+        "imapHost": "IMAP Host",
+        "imapPort": "IMAP Port",
+        "smtpHost": "SMTP Host",
+        "smtpPort": "SMTP Port",
+        "username": "Username / Email",
+        "gmailHint": "Gmail requires a <b>16-character App Password</b> — your regular Gmail password won't work. <a>Create one here</a> (Google Account → Security → App Passwords). Enter it below.",
+        "appPassword": "App Password (16 characters)",
+        "password": "Password",
+        "sentFolder": "Sent Folder Name",
+        "sentFolderPlaceholder": "e.g. Sent or [Gmail]/Sent Mail",
+        "discover": "Discover folders",
+        "discovering": "Discovering…",
+        "selfSigned": "Allow self-signed TLS certificates",
+        "selfSignedHint": "Off by default. Enable only for a mail server you control that uses a self-signed certificate.",
+        "test": "Test Connection",
+        "testing": "Testing…",
+        "testOk": "Connection successful",
+        "save": "Save",
+        "imapSsl": "IMAP SSL",
+        "smtpSsl": "SMTP SSL"
+      }
+    },
+    "apiTokens": {
+      "title": "API Tokens",
+      "description": "Generate tokens to connect AI agents via MCP. Token prefix: <code>nxtc__</code>",
+      "namePlaceholder": "Token name (e.g. Claude Desktop)",
+      "expiryTitle": "Optional expiry date",
+      "generate": "Generate",
+      "generating": "Generating…",
+      "name": "Name",
+      "prefix": "Prefix",
+      "created": "Created",
+      "expires": "Expires",
+      "never": "Never",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke this token? This cannot be undone.",
+      "createdTitle": "Token Created",
+      "createdDescription": "Copy this token now. It will not be shown again.",
+      "copy": "Copy to clipboard",
+      "copied": "Copied!"
     }
   },
   "ProfileForm": {
@@ -836,13 +894,13 @@
       "avgDeal": "Average Deal Size",
       "winRate": "Win Rate",
       "cycleLength": "Avg. Sales Cycle",
-      "days": "days"
+      "days": "{count, plural, one {# day} other {# days}}"
     },
     "leads": {
       "title": "Leads & Contacts Reports",
       "description": "Lead generation and contact analytics",
       "conversionRate": "Conversion Rate",
-      "converted": "converted"
+      "converted": "{converted} / {leads} converted"
     },
     "accounts": {
       "title": "Accounts Reports",
@@ -919,7 +977,12 @@
       "targetGrowth": "Target List Growth",
       "activeByYear": "Active Users by Year",
       "name": "Name",
-      "value": "Value"
+      "value": "Value",
+      "series": {
+        "Number": "Number",
+        "Created": "Created",
+        "Completed": "Completed"
+      }
     },
     "toolbar": {
       "exportCSV": "Export CSV",
@@ -958,6 +1021,22 @@
     "savedReports": {
       "placeholder": "Saved reports...",
       "shared": "shared"
+    },
+    "unknown": "Unknown",
+    "activityTypes": {
+      "call": "call",
+      "meeting": "meeting",
+      "note": "note",
+      "email": "email",
+      "visit": "visit"
+    },
+    "categories": {
+      "sales": "sales",
+      "leads": "leads",
+      "accounts": "accounts",
+      "activity": "activity",
+      "campaigns": "campaigns",
+      "users": "users"
     }
   },
   "InvoicesPage": {
@@ -1517,7 +1596,15 @@
       "userNotFound": "User not found",
       "accountNotFound": "Account not found",
       "userNotPartner": "User is not a partner",
-      "partnerAccount": "Failed to update partner account"
+      "partnerAccount": "Failed to update partner account",
+      "unsupportedImapPort": "Unsupported IMAP port",
+      "mailTimeout": "Connection timed out",
+      "mailTimeoutCheck": "Connection timed out. Check the host and port.",
+      "mailAuth": "Authentication failed. Check the username and password.",
+      "mailTls": "TLS error. Check the SSL setting for this port.",
+      "mailConnect": "Could not connect to the mail server.",
+      "mailIncomplete": "Could not complete the connection to the mail server.",
+      "maxTokens": "Maximum 10 active tokens allowed per user"
     }
   },
   "CampaignsPage": {
@@ -1939,6 +2026,66 @@
       "vat_total": "VAT",
       "web_form": "Web form",
       "website": "Website"
+    }
+  },
+  "EmailsPage": {
+    "description": "Your connected mailboxes",
+    "noMailbox": "You don't have any mailbox registered yet.",
+    "setUpMailbox": "Go to your profile to set up your first mailbox",
+    "selectAccount": "Select account",
+    "selectAccountPlaceholder": "Select an account",
+    "compose": "Compose",
+    "inbox": "Inbox",
+    "sent": "Sent",
+    "allMail": "All mail",
+    "unread": "Unread",
+    "search": "Search",
+    "unknownSender": "Unknown",
+    "noSubject": "(no subject)",
+    "previous": "Previous",
+    "next": "Next",
+    "message": {
+      "archive": "Archive",
+      "junk": "Move to junk",
+      "trash": "Move to trash",
+      "snooze": "Snooze",
+      "snoozeUntil": "Snooze until",
+      "laterToday": "Later today",
+      "tomorrow": "Tomorrow",
+      "thisWeekend": "This weekend",
+      "nextWeek": "Next week",
+      "reply": "Reply",
+      "replyAll": "Reply all",
+      "forward": "Forward",
+      "more": "More",
+      "markUnread": "Mark as unread",
+      "star": "Star thread",
+      "addLabel": "Add label",
+      "mute": "Mute thread",
+      "muteThis": "Mute this thread",
+      "unknown": "(unknown)",
+      "from": "From:",
+      "to": "To:",
+      "cc": "CC:",
+      "body": "Email body",
+      "noContent": "(No content)",
+      "loading": "Loading...",
+      "replyTo": "Reply to {name}...",
+      "send": "Send",
+      "none": "No message selected"
+    },
+    "composeDialog": {
+      "new": "New Email",
+      "reply": "Reply",
+      "forward": "Forward",
+      "to": "To",
+      "cc": "CC",
+      "subject": "Subject",
+      "message": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "failed": "Send failed",
+      "original": "Original"
     }
   }
 }
