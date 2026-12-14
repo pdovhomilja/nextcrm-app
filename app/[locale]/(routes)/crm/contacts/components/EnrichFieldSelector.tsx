@@ -108,7 +108,7 @@ export function EnrichFieldSelector({
             checked={selected.has(contactsOption.name)}
             onCheckedChange={() => toggle(contactsOption.name)}
           />
-          <div className="space-y-1">
+          <div className="grid gap-1.5 leading-none">
             <Label htmlFor={contactsOption.name} className="cursor-pointer font-normal">
               {t("fields.addContacts")}
             </Label>

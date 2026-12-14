@@ -34,7 +34,7 @@ describe("bulk target dialog", () => {
   const render = () => renderToStaticMarkup(<BulkEnrichTargetsModal targetIds={["t1"]} open onOpenChange={jest.fn()} />);
 
   it("offers only what the job can fill, and contacts as an option that is off", () => {
-    const boxes = [...render().matchAll(/<input type="checkbox" id="(\w+)"( checked="")?/g)].map((m) => [m[1], Boolean(m[2])]);
+    const boxes = Array.from(render().matchAll(/<input type="checkbox" id="(\w+)"( checked="")?/g)).map((m) => [m[1], Boolean(m[2])]);
     const on = ["company_website", "social_linkedin", "industry", "description"];
     expect(boxes).toEqual([...FILLABLE.map((name) => [name, on.includes(name)]), ["contacts", false]]);
   });
