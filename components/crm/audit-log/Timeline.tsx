@@ -1,5 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { AuditEntry } from "./Entry";
 import { getAuditLogByEntity } from "@/actions/crm/audit-log/get-audit-log-by-entity";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ interface TimelineProps {
 }
 
 export function AuditTimeline({ entityType, entityId, initialData, role, onRestore }: TimelineProps) {
+  const t = useTranslations("AuditLog");
   const [entries, setEntries] = useState<AuditLogEntry[]>(initialData.data);
   const [cursor, setCursor] = useState<string | null>(initialData.nextCursor);
   const [isPending, startTransition] = useTransition();
@@ -28,7 +30,7 @@ export function AuditTimeline({ entityType, entityId, initialData, role, onResto
   };
 
   if (entries.length === 0) {
-    return <p className="text-sm text-muted-foreground py-4">No history yet.</p>;
+    return <p className="text-sm text-muted-foreground py-4">{t("noHistory")}</p>;
   }
 
   return (
@@ -51,7 +53,7 @@ export function AuditTimeline({ entityType, entityId, initialData, role, onResto
           onClick={loadMore}
           disabled={isPending}
         >
-          {isPending ? "Loading..." : "Load more"}
+          {isPending ? t("loading") : t("loadMore")}
         </Button>
       )}
     </div>

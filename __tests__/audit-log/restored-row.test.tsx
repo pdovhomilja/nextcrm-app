@@ -1,5 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import en from "@/locales/en.json";
 
 // Jest compiles JSX in classic mode, so the component file needs React in scope.
 (global as unknown as { React: typeof React }).React = React;
@@ -22,14 +24,16 @@ describe("audit log, deleted row after a restore (#629)", () => {
 
   const render = (entries: unknown[]) =>
     renderToStaticMarkup(
-      <AuditAdminTable
-        entries={entries as never}
-        total={entries.length}
-        page={1}
-        totalPages={1}
-        role="admin"
-        onRestore={() => undefined}
-      />,
+      <NextIntlClientProvider locale="en" messages={en}>
+        <AuditAdminTable
+          entries={entries as never}
+          total={entries.length}
+          page={1}
+          totalPages={1}
+          role="admin"
+          onRestore={() => undefined}
+        />
+      </NextIntlClientProvider>,
     );
 
   it("still-archived record keeps Restore and no Restored text", () => {

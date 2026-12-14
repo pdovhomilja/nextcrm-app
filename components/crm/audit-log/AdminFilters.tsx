@@ -1,5 +1,6 @@
 "use client";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+
+const ENTITY_TYPES = ["account", "contact", "lead", "opportunity", "contract", "target", "target_list", "product"] as const;
+const ACTIONS = ["created", "updated", "deleted", "restored", "relation_added", "relation_removed"] as const;
 
 interface AdminFiltersProps {
   entityType?: string;
@@ -23,6 +27,8 @@ export function AdminFilters({
   dateFrom,
   dateTo,
 }: AdminFiltersProps) {
+  const t = useTranslations("AuditLog");
+  const tTable = useTranslations("DataTable");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -46,19 +52,14 @@ export function AdminFilters({
         value={entityType ?? "all"}
         onValueChange={(v) => apply({ entityType: v === "all" ? "" : v })}
       >
-        <SelectTrigger className="w-40">
-          <SelectValue placeholder="Entity type" />
+        <SelectTrigger className="w-auto gap-2 sm:min-w-40">
+          <SelectValue placeholder={t("column.entity")} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All entities</SelectItem>
-          <SelectItem value="account">Account</SelectItem>
-          <SelectItem value="contact">Contact</SelectItem>
-          <SelectItem value="lead">Lead</SelectItem>
-          <SelectItem value="opportunity">Opportunity</SelectItem>
-          <SelectItem value="contract">Contract</SelectItem>
-          <SelectItem value="target">Target</SelectItem>
-          <SelectItem value="target_list">Target list</SelectItem>
-          <SelectItem value="product">Product</SelectItem>
+          <SelectItem value="all">{t("allEntities")}</SelectItem>
+          {ENTITY_TYPES.map((value) => (
+            <SelectItem key={value} value={value}>{t(`entity.${value}`)}</SelectItem>
+          ))}
         </SelectContent>
       </Select>
 
@@ -66,17 +67,14 @@ export function AdminFilters({
         value={action ?? "all"}
         onValueChange={(v) => apply({ action: v === "all" ? "" : v })}
       >
-        <SelectTrigger className="w-40">
-          <SelectValue placeholder="Action" />
+        <SelectTrigger className="w-auto gap-2 sm:min-w-40">
+          <SelectValue placeholder={t("column.action")} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All actions</SelectItem>
-          <SelectItem value="created">Created</SelectItem>
-          <SelectItem value="updated">Updated</SelectItem>
-          <SelectItem value="deleted">Deleted</SelectItem>
-          <SelectItem value="restored">Restored</SelectItem>
-          <SelectItem value="relation_added">Relation added</SelectItem>
-          <SelectItem value="relation_removed">Relation removed</SelectItem>
+          <SelectItem value="all">{t("allActions")}</SelectItem>
+          {ACTIONS.map((value) => (
+            <SelectItem key={value} value={value}>{t(`action.${value}`)}</SelectItem>
+          ))}
         </SelectContent>
       </Select>
 
@@ -86,21 +84,21 @@ export function AdminFilters({
           className="w-36"
           value={dateFrom ?? ""}
           onChange={(e) => apply({ dateFrom: e.target.value })}
-          placeholder="From"
+          placeholder={t("from")}
         />
-        <span className="text-muted-foreground text-sm">to</span>
+        <span className="text-muted-foreground text-sm">{t("dateSeparator")}</span>
         <Input
           type="date"
           className="w-36"
           value={dateTo ?? ""}
           onChange={(e) => apply({ dateTo: e.target.value })}
-          placeholder="To"
+          placeholder={t("to")}
         />
       </div>
 
       {(entityType || action || dateFrom || dateTo) && (
         <Button variant="ghost" size="sm" onClick={clear}>
-          Clear filters
+          {tTable("clearFilters")}
         </Button>
       )}
     </div>
