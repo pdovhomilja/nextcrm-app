@@ -1,12 +1,13 @@
 "use client";
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { auditLabel } from "@/lib/audit-label";
+import { RESTORABLE_MODELS } from "@/lib/audit-log-restored";
 
 interface AuditEntry {
   id: string;
@@ -41,10 +42,17 @@ export function AuditAdminTable({
   const tTable = useTranslations("DataTable");
   const locale = useLocale();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const timeAgo = (date: Date) =>
     formatDistanceToNow(new Date(date), { addSuffix: true, locale: dateFnsLocale(locale) });
+
+  const goToPage = (target: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", String(target));
+    router.push(`?${params.toString()}`);
+  };
 
   return (
     <div className="space-y-4">
@@ -96,7 +104,7 @@ export function AuditAdminTable({
                               : t("restoredAt", { time: timeAgo(entry.restored.at) })}
                         </span>
                       )}
-                      {entry.action === "deleted" && !entry.restored && onRestore && (
+                      {entry.action === "deleted" && !entry.restored && onRestore && entry.entityType in RESTORABLE_MODELS && (
                         <Button
                           size="sm"
                           variant="outline"
@@ -141,7 +149,7 @@ export function AuditAdminTable({
           size="sm"
           variant="outline"
           disabled={page <= 1}
-          onClick={() => router.push(`?page=${page - 1}`)}
+          onClick={() => goToPage(page - 1)}
         >
           {t("previous")}
         </Button>
@@ -152,7 +160,7 @@ export function AuditAdminTable({
           size="sm"
           variant="outline"
           disabled={page >= totalPages}
-          onClick={() => router.push(`?page=${page + 1}`)}
+          onClick={() => goToPage(page + 1)}
         >
           {t("next")}
         </Button>
