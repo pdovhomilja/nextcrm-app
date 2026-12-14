@@ -5,9 +5,11 @@ description: Review every change to CRM records and restore deleted ones.
 
 NextCRM records changes to accounts, contacts, leads, opportunities, contracts, products, targets and target lists. Each entry stores the entity, the action, a before/after diff of changed fields, the user and the time. Users see the history of a single record on its **History** tab. Admins see everything under **Administration → Audit Log** (`/admin/audit-log`).
 
-Changes made by a plugin show the user as System and start with the change `plugin`, set to the plugin id.
+Changes made by a plugin show the user as System and start with the change **Plugin**, set to the plugin id.
 
-Inviting a user from the Users page (`/admin/users`) writes a Created entry for the new user, with the inviting admin as the user and the change `invitedBy`, set to that admin's id. It is written when the account is created, so it stays even if the invite email fails.
+Inviting a user from the Users page (`/admin/users`) writes a Created entry for the new user, with the inviting admin as the user and the change **Invited by**, set to that admin's id. It is written when the account is created, so it stays even if the invite email fails.
+
+Entities, actions and field names are shown in the language of the page. The old and new values are shown as they were recorded. A field that NextCRM has no label for, for example one written by a plugin, shows its stored name in plain words: `number_of_boats` becomes "Number of boats".
 
 ## Filters
 
@@ -23,7 +25,7 @@ CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides th
 
 Restoring a target or a target list used by a campaign that is scheduled, sending or paused, or still has follow-ups to send, is open to managers and admins only, since it adds recipients to that campaign.
 
-Adding targets to a target list or removing them writes a Relation added or Relation removed entry on the list, with the target ids in the change `targets`. This is the same from the web app and from MCP.
+Adding targets to a target list or removing them writes a Relation added or Relation removed entry on the list, with the target ids in the change **Targets**. This is the same from the web app and from MCP.
 
 Product creates, edits and deletes are recorded the same way from the web app and from MCP. A product synced by a plugin cannot be restored here.
 

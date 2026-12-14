@@ -40,10 +40,10 @@ Shows the Resend API key from the environment and the one stored in the database
 
 Edit the values offered in CRM forms. Each tab is one list: Industries, Contact Types, Lead Sources, Lead Statuses, Lead Types, Opportunity Types and Sales Stages. You can add, rename and delete values. The seed fills every list with defaults on first start.
 
-Sales stages have an extra **Automation trigger** field. The available kinds are `pre_sale`, `qualified`, `purchase_order`, `delivery` and `care`. Two of them drive background automations:
+Sales stages have an extra **Automation trigger** field. The available kinds are Pre-sale, Qualified, Purchase order, Delivery and Care; the API and the MCP server call them `pre_sale`, `qualified`, `purchase_order`, `delivery` and `care`. Two of them drive background automations:
 
-- `qualified`: entering this stage starts a five-touch follow-up cadence, and the daily kill rule watches deals in it.
-- `care`: entering this stage schedules post-delivery check-ins.
+- **Qualified**: entering this stage starts a five-touch follow-up cadence, and the daily kill rule watches deals in it.
+- **Care**: entering this stage schedules post-delivery check-ins.
 
 See [Background jobs](/docs/admins/background-jobs) for when these run.
 
