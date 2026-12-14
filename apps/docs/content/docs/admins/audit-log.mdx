@@ -13,15 +13,15 @@ Entities and actions are shown in the language of the page. Click a row in the a
 
 ## Filters
 
-- **Entity:** Account, Contact, Lead, Opportunity, Contract, Product, Target, Target list, or all.
-- **Action:** Created, Updated, Deleted, Restored, Relation added, Relation removed, or all.
-- **Date range:** from and to.
+- **Entity:** every type the log records, from accounts and contacts to orders, price lists, users and plugins, or all.
+- **Action:** every recorded action, for example Created, Deleted, Imported or Settings changed, or all.
+- **Date range:** from and to. Both days are included and count in UTC.
 
-The table is paginated. With "All entities" selected you also see entries written by other parts of the system, for example plugin installs and setting changes.
+The table is paginated. The filters stay on while you move between pages.
 
 ## Deleted records and restore
 
-CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides the record from normal views, but the row stays in the database. Entries with the action Deleted have a restore button in the admin audit log while the record is still archived. Restoring brings the record back and writes a Restored entry. A restore of a record that is not archived, or no longer exists, is refused and writes nothing. Once the record is back, its Deleted entry shows "Restored" (with the time and the user from the Restored entry) in place of the button.
+CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides the record from normal views, but the row stays in the database. Deleted entries of accounts, contacts, leads, opportunities, contracts, products, targets and target lists have a restore button in the admin audit log while the record is still archived. Other types, such as orders and price lists, cannot be restored there. Restoring brings the record back and writes a Restored entry. A restore of a record that is not archived, or no longer exists, is refused and writes nothing. Once the record is back, its Deleted entry shows "Restored" (with the time and the user from the Restored entry) in place of the button.
 
 Restoring a target or a target list used by a campaign that is scheduled, sending or paused, or still has follow-ups to send, is open to managers and admins only, since it adds recipients to that campaign.
 
