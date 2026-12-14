@@ -21,6 +21,7 @@ jest.mock("@/lib/campaigns/render-email", () => ({
 }));
 
 import { randomUUID } from "crypto";
+import fs from "node:fs";
 import { NextRequest } from "next/server";
 import { countRecipients } from "@/actions/campaigns/count-recipients";
 import { getCampaign } from "@/actions/campaigns/get-campaign";
@@ -40,7 +41,7 @@ import { campaignScheduleSend } from "@/inngest/functions/campaigns/schedule-sen
 import { campaignSendNow } from "@/inngest/functions/campaigns/send-now";
 import { campaignSendStep } from "@/inngest/functions/campaigns/send-step";
 import { deleteTargetList, restoreTargetList } from "@/lib/crm/target-lists/service";
-import { CampaignLockedError, CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
+import { assertCampaignEditable, CampaignLockedError, CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
 import { canRestoreTarget, deleteTarget, restoreTarget } from "@/lib/crm/targets/service";
 import { campaignTools } from "@/lib/mcp/tools/campaigns";
 import { crmTargetListTools } from "@/lib/mcp/tools/crm-target-lists";
@@ -258,6 +259,94 @@ describe.each([
     const statuses = Object.fromEntries((await sendsOf(campaignId)).map((s) => [s.target_id, s.status]));
     expect(statuses).toEqual({ [archived.id]: "skipped", [member.id]: "skipped", [live.id]: "sent" });
     expect((await campaignState(campaignId)).status).toBe("sent");
+  });
+});
+
+describe("a campaign stays locked for users until its last email is out", () => {
+  const locked = ({ campaignId }: { campaignId: string }) =>
+    assertCampaignEditable(rep, campaignId).then(() => false, (e) => e instanceof CampaignLockedError);
+
+  it.each([
+    ["sent now", "sending", campaignSendNow],
+    ["scheduled", "scheduled", campaignScheduleSend],
+  ])("%s: while a follow-up waits, and until its emails are out", async (_name, status, job) => {
+    const seeded = await seedCampaign(status, [await insertTarget()]);
+    const step = () => prismadb.crm_campaign_steps.findUniqueOrThrow({ where: { id: seeded.followUpId } });
+
+    const first = await dispatch(job, { campaignId: seeded.campaignId });
+    expect((await step()).scheduled_at!.getTime()).toBeGreaterThan(Date.now() + 2.9 * 86_400_000);
+    await runSends(first);
+    expect((await campaignState(seeded.campaignId)).status).toBe("sent");
+    expect(await locked(seeded)).toBe(true);
+
+    const second = await followUp(seeded);
+    expect(await locked(seeded)).toBe(true);
+    await runSends(second);
+    expect(await locked(seeded)).toBe(false);
+    expect((await step()).sent_at).toBeInstanceOf(Date);
+  });
+
+  it("is locked before the first email can finish the campaign", async () => {
+    const seeded = await seedCampaign("sending", [await insertTarget()]);
+    const step = fakeStep();
+    step.sendEvent.mockImplementation(async (_name, events) => runSends(events.filter((e) => e.name === "campaigns/send-step")) as never);
+    const check = jest.fn();
+    const run = step.run.getMockImplementation()!;
+    step.run.mockImplementation(async (name, fn) => { check(await locked(seeded)); return run(name, fn) as never; });
+    await (campaignSendNow as unknown as Handler)({ event: { data: { campaignId: seeded.campaignId } }, step });
+    expect(check.mock.calls.flat()).not.toContain(false);
+  });
+
+  it("opens when the follow-up finds nobody to mail", async () => {
+    const target = await insertTarget();
+    const seeded = await seedCampaign("sending", [target]);
+    await runJob(campaignSendNow, { campaignId: seeded.campaignId });
+    await deleteTarget(boss, target.id);
+    expect(await locked(seeded)).toBe(true);
+    expect(await followUp(seeded)).toEqual([]);
+    expect(await locked(seeded)).toBe(false);
+  });
+
+  it("is locked again when a resume dispatches a follow-up that already ran", async () => {
+    const seeded = await seedCampaign("sending", [await insertTarget()]);
+    await runJob(campaignSendNow, { campaignId: seeded.campaignId });
+    await runSends(await followUp(seeded));
+    expect(await locked(seeded)).toBe(false);
+    await resume(seeded.campaignId);
+    expect((await campaignState(seeded.campaignId)).status).toBe("sent");
+    expect(await locked(seeded)).toBe(true);
+  });
+
+  it("the migration locks old campaigns whose follow-up waits and opens the finished ones", async () => {
+    const DAY = 86_400_000;
+    const old = async (status: string, sentDaysAgo: number | null, stepDue: number | null, send?: string) => {
+      const target = await insertTarget();
+      const seeded = await seedCampaign(status, [target]);
+      const at = (days: number | null) => (days === null ? null : new Date(Date.now() - days * DAY));
+      await prismadb.crm_campaigns.update({ where: { id: seeded.campaignId }, data: { sent_at: at(sentDaysAgo) } });
+      await prismadb.crm_campaign_steps.update({ where: { id: seeded.followUpId }, data: { scheduled_at: at(stepDue) } });
+      if (send) {
+        await prismadb.crm_campaign_sends.create({
+          data: { campaign_id: seeded.campaignId, step_id: seeded.followUpId, target_id: target.id, email: target.email, status: send },
+        });
+      }
+      return seeded;
+    };
+    // The follow-up is due three days after the first email.
+    const waiting = [await old("sent", 1, null), await old("sent", 1, -2), await old("sent", 1, 10), await old("sent", 4, 1, "queued")];
+    const finished = [await old("sent", 10, null), await old("sent", 10, 7), await old("sent", 10, 7, "sent"), await old("sent", 1, null, "sent")];
+    const sending = await old("sending", null, null);
+
+    const sql = fs.readFileSync("prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql", "utf8");
+    // Other suites use the same database, so only these campaigns.
+    const ids = [...waiting, ...finished, sending].map((c) => `'${c.campaignId}'`);
+    const scoped = sql.replace('WHERE s."order" > 0', `WHERE c."id" IN (${ids}) AND s."order" > 0`);
+    expect(scoped).not.toBe(sql);
+    await prismadb.$executeRawUnsafe(scoped);
+    await prismadb.crm_campaigns.update({ where: { id: sending.campaignId }, data: { status: "sent" } });
+
+    for (const seeded of [...waiting, sending]) expect(await locked(seeded)).toBe(true);
+    for (const seeded of finished) expect(await locked(seeded)).toBe(false);
   });
 });
 

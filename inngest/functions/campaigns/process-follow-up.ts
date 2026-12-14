@@ -1,5 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
+import { markFollowUpDone } from "@/lib/campaigns/follow-up-dates";
 import { createSends, followUpRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 
@@ -45,7 +46,10 @@ export const campaignProcessFollowUp = inngest.createFunction(
       followUpRecipients(step0.id, followUpStep.send_to)
     );
 
-    if (eligibleTargets.length === 0) return { dispatched: 0, reason: "no eligible recipients" };
+    if (eligibleTargets.length === 0) {
+      await step.run("mark-follow-up-done", () => markFollowUpDone(stepId));
+      return { dispatched: 0, reason: "no eligible recipients" };
+    }
 
     const sendRecords = await step.run("create-send-records", () => createSends(campaignId, stepId, eligibleTargets));
 
@@ -56,6 +60,8 @@ export const campaignProcessFollowUp = inngest.createFunction(
         data: { sendId: s.id, campaignId },
       }))
     );
+
+    await step.run("mark-follow-up-done", () => markFollowUpDone(stepId));
 
     return { dispatched: sendRecords.length };
   }

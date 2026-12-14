@@ -1315,7 +1315,7 @@
       "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
       "createTargetList": "Die Zielliste konnte nicht erstellt werden",
       "deleteTargetList": "Die Zielliste konnte nicht gelöscht werden",
-      "campaignLocked": "Wird von einer geplanten, laufenden oder pausierten Kampagne verwendet: Nur ein Manager oder Administrator kann das ändern",
+      "campaignLocked": "Wird von einer Kampagne verwendet, die geplant ist, läuft, pausiert ist oder noch Folge-E-Mails verschickt: Nur ein Manager oder Administrator kann das ändern",
       "campaignSending": "Eine Kampagne, die gerade gesendet wird, kann nicht gelöscht werden",
       "opportunityNotFound": "Möglichkeit nicht gefunden",
       "noPendingApproval": "Für dieses Geschäft liegt keine offene Genehmigungsanfrage vor.",

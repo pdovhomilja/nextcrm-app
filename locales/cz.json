@@ -1318,7 +1318,7 @@
       "deleteTarget": "Cílovou osobu se nepodařilo smazat",
       "createTargetList": "Seznam cílových osob se nepodařilo vytvořit",
       "deleteTargetList": "Seznam cílových osob se nepodařilo smazat",
-      "campaignLocked": "Používá to naplánovaná, odesílaná nebo pozastavená kampaň: změnit to může jen manažer nebo administrátor",
+      "campaignLocked": "Používá to kampaň, která je naplánovaná, odesílá se, je pozastavená nebo má ještě odeslat navazující e-maily: změnit to může jen manažer nebo administrátor",
       "campaignSending": "Kampaň, která se právě odesílá, nelze smazat",
       "opportunityNotFound": "Příležitost nebyla nalezena",
       "noPendingApproval": "U tohoto obchodu nečeká žádná žádost o schválení.",

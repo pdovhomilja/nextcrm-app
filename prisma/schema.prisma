@@ -387,8 +387,8 @@ model crm_campaign_steps {
   subject      String
   delay_days   Int       @default(0)
   send_to      String    @default("all")  // "all" | "non_openers"
-  scheduled_at DateTime?
-  sent_at      DateTime?
+  scheduled_at DateTime? // follow-ups: due then; waiting while sent_at is null (approval lock)
+  sent_at      DateTime? // follow-ups: when it ran, also with nobody to mail
 
   campaign crm_campaigns          @relation(fields: [campaign_id], references: [id], onDelete: Cascade)
   template crm_campaign_templates @relation(fields: [template_id], references: [id])

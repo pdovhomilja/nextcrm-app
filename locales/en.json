@@ -1315,7 +1315,7 @@
       "deleteTarget": "Failed to delete target",
       "createTargetList": "Failed to create target list",
       "deleteTargetList": "Failed to delete target list",
-      "campaignLocked": "Used by a scheduled, sending or paused campaign: only a manager or admin can change it",
+      "campaignLocked": "Used by a campaign that is scheduled, sending or paused, or still has follow-ups to send: only a manager or admin can change it",
       "campaignSending": "Cannot delete a campaign that is currently sending",
       "opportunityNotFound": "Opportunity not found",
       "noPendingApproval": "This deal has no pending approval request.",
