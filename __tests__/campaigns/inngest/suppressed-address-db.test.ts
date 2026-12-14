@@ -19,12 +19,13 @@ jest.mock("@/lib/campaigns/render-email", () => ({
   renderCampaignEmail: jest.fn(async () => "<html>rendered</html>"),
 }));
 
-import { randomUUID } from "crypto";
+import { createHmac, randomUUID } from "crypto";
 import { NextRequest } from "next/server";
 import { getCampaign } from "@/actions/campaigns/get-campaign";
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { GET as unsubscribe } from "@/app/api/campaigns/unsubscribe/route";
+import { POST as resendWebhook } from "@/app/api/campaigns/webhooks/resend/route";
 import { campaignProcessFollowUp } from "@/inngest/functions/campaigns/process-follow-up";
 import { campaignScheduleSend } from "@/inngest/functions/campaigns/schedule-send";
 import { campaignSendNow } from "@/inngest/functions/campaigns/send-now";
@@ -133,6 +134,82 @@ afterAll(async () => {
   await prismadb.crm_campaign_templates.deleteMany({ where: { id: templateId } });
   await prismadb.users.delete({ where: { id: user.id } });
   await prismadb.$disconnect();
+});
+
+describe("a campaign email reported as spam", () => {
+  const SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
+  beforeAll(() => { process.env.RESEND_WEBHOOK_SECRET = SECRET; });
+  afterAll(() => { delete process.env.RESEND_WEBHOOK_SECRET; });
+
+  // As in Resend's docs: email_id is the id of the send, message_id the mail's header.
+  async function complain(emailId: string, secret = SECRET) {
+    const body = JSON.stringify({
+      type: "email.complained", created_at: "2026-12-14T10:00:00.000Z",
+      data: { email_id: emailId, message_id: "<x@mail.test>", created_at: "2026-12-14T09:00:00.000Z", to: ["x@mail.test"] },
+    });
+    const ts = String(Math.floor(Date.now() / 1000));
+    const sig = createHmac("sha256", Buffer.from(secret.slice(6), "base64")).update(`msg_1.${ts}.${body}`).digest("base64");
+    const headers = { "svix-id": "msg_1", "svix-timestamp": ts, "svix-signature": `v1,${sig}` };
+    return (await resendWebhook(new NextRequest("http://localhost/api/campaigns/webhooks/resend", { method: "POST", headers, body }))).status;
+  }
+  const state = async (campaign_id: string) => ({
+    send: await prismadb.crm_campaign_sends.findFirstOrThrow({ where: { campaign_id } }),
+    targets: await prismadb.crm_Targets.findMany({
+      where: { email: { contains: domain } }, select: { id: true, do_not_email: true, do_not_email_at: true }, orderBy: { id: "asc" },
+    }),
+  });
+
+  it("has the same effect as unsubscribing, also for follow-ups, later campaigns and other targets", async () => {
+    const [complained, clicked, other] = [await insertTarget(address()), await insertTarget(address()), await insertTarget(address())];
+    const twin = await insertTarget(complained.email!.toUpperCase());
+    const { campaignId } = await mailed([complained.id, clicked.id, other.id]);
+    const send = await prismadb.crm_campaign_sends.findFirstOrThrow({ where: { campaign_id: campaignId, target_id: complained.id } });
+
+    expect(await complain(send.resend_message_id!)).toBe(200);
+    await clickUnsubscribe({ campaign_id: campaignId, target_id: clicked.id });
+
+    const marks = async (target_id: string) => {
+      const { status, error_message, unsubscribed_at, target } = await prismadb.crm_campaign_sends.findFirstOrThrow({
+        where: { campaign_id: campaignId, target_id }, include: { target: true },
+      });
+      return { status, error_message, unsubscribed: !!unsubscribed_at, flag: target.do_not_email, at: !!target.do_not_email_at };
+    };
+    expect(await marks(complained.id)).toEqual({ status: "sent", error_message: null, unsubscribed: true, flag: true, at: true });
+    expect(await marks(clicked.id)).toEqual(await marks(complained.id));
+    expect(await marks(other.id)).toMatchObject({ unsubscribed: false, flag: false });
+    expect((await prismadb.crm_Targets.findUniqueOrThrow({ where: { id: twin.id } })).do_not_email).toBe(true);
+
+    const followUp = await prismadb.crm_campaign_steps.create({
+      data: { campaign_id: campaignId, order: 1, template_id: templateId, subject: "Again" },
+    });
+    mockResendSend.mockClear();
+    await runJob(campaignProcessFollowUp, { campaignId, stepId: followUp.id, scheduledAt: new Date().toISOString() });
+    expect(mockResendSend.mock.calls.map(([mail]) => mail.to)).toEqual([other.email]);
+
+    const later = await insertTarget(`Jane <${complained.email}>`);
+    expect((await mailed([complained.id, twin.id, later.id, other.id])).to).toEqual([other.email]);
+  });
+
+  it("changes nothing when it is repeated", async () => {
+    const { campaignId } = await mailed([(await insertTarget(address())).id]);
+    const { resend_message_id } = (await state(campaignId)).send;
+    await complain(resend_message_id!);
+    const before = await state(campaignId);
+
+    expect(await complain(resend_message_id!)).toBe(200);
+
+    expect(await state(campaignId)).toEqual(before);
+  });
+
+  it("changes nothing for an unknown email id or a wrong signature", async () => {
+    const { campaignId } = await mailed([(await insertTarget(address())).id]);
+    const before = await state(campaignId);
+
+    expect(await complain(randomUUID())).toBe(200);
+    expect(await complain(before.send.resend_message_id!, `whsec_${Buffer.from("other").toString("base64")}`)).toBe(401);
+
+    expect(await state(campaignId)).toEqual(before);
+  });
 });
 
 describe("an unsubscribed address on another target record gets no campaign email", () => {
