@@ -139,6 +139,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec prisma generate
+      - name: Raise the connection limit
+        # Every suite has its own pool, and idle connections stay open for 10 s after it:
+        # together the parallel suites pass the default limit of 100.
+        run: |
+          docker exec ${{ job.services.postgres.id }} psql -U postgres -c "ALTER SYSTEM SET max_connections = 300"
+          docker restart ${{ job.services.postgres.id }}
+          timeout 60 bash -c 'until pg_isready -h localhost -U postgres; do sleep 1; done'
       - name: Apply all migrations to a fresh database
         run: pnpm exec prisma migrate deploy
       - name: Database-backed test suites
