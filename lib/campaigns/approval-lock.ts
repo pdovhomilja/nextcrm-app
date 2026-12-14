@@ -65,8 +65,12 @@ export const assertTemplateEditable = (user: AuthzUser, templateId: string) =>
 export const assertTargetListEditable = (user: AuthzUser, targetListId: string) =>
   assertNoLockedCampaign(user, { target_lists: { some: { target_list_id: targetListId } } });
 
+// Also by its sends: a target taken off the list still gets its queued emails and follow-ups.
 const usesTarget = (targetId: string): Prisma.crm_campaignsWhereInput => ({
-  target_lists: { some: { target_list: { targets: { some: { target_id: targetId } } } } },
+  OR: [
+    { target_lists: { some: { target_list: { targets: { some: { target_id: targetId } } } } } },
+    { sends: { some: { target_id: targetId } } },
+  ],
 });
 
 // Restoring a target adds a recipient to every campaign that uses a list it is in.

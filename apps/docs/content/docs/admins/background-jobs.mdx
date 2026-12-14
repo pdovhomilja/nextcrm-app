@@ -41,6 +41,24 @@ Installed plugins can add their own scheduled and event-driven functions; they a
 
 Records that existed before you set `OPENAI_API_KEY` have no embeddings, so they do not show up in semantic search or "Find similar". To embed them, send the event `crm/backfill.requested` from the Inngest dashboard. With the bundled server, uncomment the `8288` port mapping of the `inngest` service in `docker-compose.yml` (or use an SSH tunnel), open the dashboard and send the event. Close the port again afterwards.
 
+### A campaign stays locked
+
+Users cannot change a campaign until its last follow-up is out (see [Campaigns](/docs/users/campaigns)). Managers and admins always can. When a follow-up job fails for good, the lock ends by itself. Two things keep it longer than needed:
+
+- **A follow-up job was cancelled in Inngest or lost.** Its step keeps the planned date. The same happens when the job of the first email dies before it has planned the follow-ups.
+- **An email is stuck in `queued` or `sending`,** because its job was cancelled or lost. An email whose job fails becomes `failed` or `unknown` by itself.
+
+Deleting the campaign ends the lock. To keep the campaign, first check in Inngest that no run for it is waiting or running: these statements do not stop a run, and what it sends could then be changed without approval. Then run them on the database with the campaign's id:
+
+```sql
+UPDATE "crm_campaign_steps" SET "scheduled_at" = NULL
+WHERE "campaign_id" = '<campaign id>' AND "order" > 0 AND "sent_at" IS NULL;
+
+UPDATE "crm_campaign_sends"
+SET "status" = CASE WHEN "sent_at" IS NULL THEN 'failed' ELSE 'unknown' END
+WHERE "campaign_id" = '<campaign id>' AND "status" IN ('queued', 'sending');
+```
+
 ## Running Inngest
 
 <Tabs items={["Bundled server", "Inngest Cloud"]}>

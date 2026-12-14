@@ -286,14 +286,18 @@ describe("a campaign stays locked for users until its last email is out", () => 
     expect((await step()).sent_at).toBeInstanceOf(Date);
   });
 
-  it("is locked before the first email can finish the campaign", async () => {
-    const seeded = await seedCampaign("sending", [await insertTarget()]);
+  it.each([
+    ["send now", "sending", campaignSendNow],
+    ["a scheduled send", "scheduled", campaignScheduleSend],
+  ])("%s locks it before the first email can finish the campaign", async (_name, status, job) => {
+    const seeded = await seedCampaign(status, [await insertTarget()]);
     const step = fakeStep();
     step.sendEvent.mockImplementation(async (_name, events) => runSends(events.filter((e) => e.name === "campaigns/send-step")) as never);
     const check = jest.fn();
     const run = step.run.getMockImplementation()!;
     step.run.mockImplementation(async (name, fn) => { check(await locked(seeded)); return run(name, fn) as never; });
-    await (campaignSendNow as unknown as Handler)({ event: { data: { campaignId: seeded.campaignId } }, step });
+    await (job as unknown as Handler)({ event: { data: { campaignId: seeded.campaignId, scheduledAt: new Date().toISOString() } }, step });
+    expect((await campaignState(seeded.campaignId)).status).toBe("sent");
     expect(check.mock.calls.flat()).not.toContain(false);
   });
 
@@ -317,36 +321,126 @@ describe("a campaign stays locked for users until its last email is out", () => 
     expect(await locked(seeded)).toBe(true);
   });
 
-  it("the migration locks old campaigns whose follow-up waits and opens the finished ones", async () => {
-    const DAY = 86_400_000;
-    const old = async (status: string, sentDaysAgo: number | null, stepDue: number | null, send?: string) => {
-      const target = await insertTarget();
-      const seeded = await seedCampaign(status, [target]);
-      const at = (days: number | null) => (days === null ? null : new Date(Date.now() - days * DAY));
-      await prismadb.crm_campaigns.update({ where: { id: seeded.campaignId }, data: { sent_at: at(sentDaysAgo) } });
-      await prismadb.crm_campaign_steps.update({ where: { id: seeded.followUpId }, data: { scheduled_at: at(stepDue) } });
-      if (send) {
-        await prismadb.crm_campaign_sends.create({
-          data: { campaign_id: seeded.campaignId, step_id: seeded.followUpId, target_id: target.id, email: target.email, status: send },
-        });
-      }
+  describe("when the follow-up job fails for good", () => {
+    const fail = ({ campaignId, followUpId }: { campaignId: string; followUpId: string }) =>
+      (campaignProcessFollowUp as unknown as { config: { onFailure: (ctx: object) => Promise<unknown> } }).config.onFailure({
+        event: { data: { event: { data: { campaignId, stepId: followUpId } } } }, error: new Error("down"), step: fakeStep(),
+      });
+    const firstEmailOut = async () => {
+      const seeded = await seedCampaign("sending", [await insertTarget()]);
+      await runJob(campaignSendNow, { campaignId: seeded.campaignId });
       return seeded;
     };
+
+    it("opens the campaign when no email was created, and does not show the follow-up as sent", async () => {
+      const seeded = await firstEmailOut();
+      expect(await locked(seeded)).toBe(true);
+      await fail(seeded);
+      expect(await locked(seeded)).toBe(false);
+      expect(await prismadb.crm_campaign_steps.findUniqueOrThrow({ where: { id: seeded.followUpId } })).toMatchObject({ scheduled_at: null, sent_at: null });
+    });
+
+    it.each(["queued", "sending"])("stays locked while one of its emails is %s", async (status) => {
+      const seeded = await firstEmailOut();
+      const [event] = await followUp(seeded);
+      await prismadb.crm_campaign_steps.update({ where: { id: seeded.followUpId }, data: { sent_at: null } });
+      const where = { id: event.data.sendId as string };
+      await prismadb.crm_campaign_sends.update({ where, data: { status } });
+      await fail(seeded);
+      expect(await locked(seeded)).toBe(true);
+      await prismadb.crm_campaign_sends.update({ where, data: { status: "unknown" } });
+      expect(await locked(seeded)).toBe(false);
+    });
+  });
+
+  describe("the migration for old campaigns", () => {
+    const at = (daysAgo: number | null) => (daysAgo === null ? null : new Date(Date.now() - daysAgo * 86_400_000));
+    type Old = { campaignId: string; followUpId: string };
     // The follow-up is due three days after the first email.
-    const waiting = [await old("sent", 1, null), await old("sent", 1, -2), await old("sent", 1, 10), await old("sent", 4, 1, "queued")];
-    const finished = [await old("sent", 10, null), await old("sent", 10, 7), await old("sent", 10, 7, "sent"), await old("sent", 1, null, "sent")];
-    const sending = await old("sending", null, null);
-
-    const sql = fs.readFileSync("prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql", "utf8");
+    const old = async (status: string, sent: number | null, stepDue: number | null, send?: { status: string; sent: number | null }) => {
+      const target = await insertTarget();
+      const seeded = await seedCampaign(status, [target]);
+      await prismadb.crm_campaigns.update({ where: { id: seeded.campaignId }, data: { sent_at: at(sent) } });
+      await prismadb.crm_campaign_steps.update({ where: { id: seeded.followUpId }, data: { scheduled_at: at(stepDue) } });
+      if (send) await followUpSend(seeded, target, send);
+      return seeded;
+    };
+    const followUpSend = ({ campaignId, followUpId }: Old, target: { id: string; email: string }, send: { status: string; sent: number | null }) =>
+      prismadb.crm_campaign_sends.create({
+        data: { campaign_id: campaignId, step_id: followUpId, target_id: target.id, email: target.email, status: send.status, sent_at: at(send.sent) },
+      });
+    const sql = () => fs.readFileSync("prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql", "utf8");
     // Other suites use the same database, so only these campaigns.
-    const ids = [...waiting, ...finished, sending].map((c) => `'${c.campaignId}'`);
-    const scoped = sql.replace('WHERE s."order" > 0', `WHERE c."id" IN (${ids}) AND s."order" > 0`);
-    expect(scoped).not.toBe(sql);
-    await prismadb.$executeRawUnsafe(scoped);
-    await prismadb.crm_campaigns.update({ where: { id: sending.campaignId }, data: { status: "sent" } });
+    const migrate = async (...olds: Old[]) => {
+      const scoped = sql().replace('WHERE s."order" > 0', `WHERE c."id" IN (${olds.map((c) => `'${c.campaignId}'`)}) AND s."order" > 0`);
+      expect(scoped).not.toBe(sql());
+      await prismadb.$executeRawUnsafe(scoped);
+    };
+    const dates = ({ followUpId }: Old) =>
+      prismadb.crm_campaign_steps.findUniqueOrThrow({ where: { id: followUpId }, select: { scheduled_at: true, sent_at: true } });
+    const dueIn = async (seeded: Old) => ((await dates(seeded)).scheduled_at!.getTime() - Date.now()) / 86_400_000;
 
-    for (const seeded of [...waiting, sending]) expect(await locked(seeded)).toBe(true);
-    for (const seeded of finished) expect(await locked(seeded)).toBe(false);
+    it.each<[string, Parameters<typeof old>, number | null]>([
+      ["without a date", ["sent", 1, null], 2],
+      ["with the wizard's date, sent early", ["sent", 1, -5], 5],
+      ["with the wizard's date, resumed later", ["sent", 1, 10], 2],
+      ["that ran before a resume and waits again", ["sent", 1, 4, { status: "sent", sent: 4 }], 2],
+      ["of a campaign that is still sending", ["sending", null, null], 3],
+    ])("locks a waiting follow-up %s", async (_name, args, due) => {
+      const seeded = await old(...args);
+      await migrate(seeded);
+      expect(await dueIn(seeded)).toBeCloseTo(due!, 1);
+      await prismadb.crm_campaigns.update({ where: { id: seeded.campaignId }, data: { status: "sent" } });
+      expect(await locked(seeded)).toBe(true);
+    });
+
+    it.each<[string, Parameters<typeof old>, boolean]>([
+      ["it was due long ago", ["sent", 10, 7], false],
+      ["it was due long ago and has no date", ["sent", 10, null], false],
+      ["its emails went out", ["sent", 1, null, { status: "sent", sent: 0.5 }], false],
+      ["its emails are still queued", ["sent", 10, 7, { status: "queued", sent: null }], true],
+      ["nothing says when it would be due", ["sent", null, null], false],
+    ])("a follow-up when %s", async (_name, args, stays) => {
+      const seeded = await old(...args);
+      await migrate(seeded);
+      expect(await locked(seeded)).toBe(stays);
+    });
+
+    it("leaves a follow-up without a date when nothing says when it would be due", async () => {
+      const seeded = await old("sent", null, null);
+      await migrate(seeded);
+      expect(await dates(seeded)).toEqual({ scheduled_at: null, sent_at: null });
+    });
+
+    it("changes nothing when it runs again", async () => {
+      const olds = [
+        await old("sent", 1, null), await old("sent", 1, -5), await old("sent", 1, 10), await old("sent", 10, 7), await old("sent", 10, null),
+        await old("sent", 1, null, { status: "sent", sent: 0.5 }), await old("sent", null, null), await old("sent", null, -2),
+        await old("sending", null, null), await old("sending", null, 1), await old("no_recipients", 1, null),
+      ];
+      await migrate(...olds);
+      const first = await Promise.all(olds.map(dates));
+      await migrate(...olds);
+      expect(await Promise.all(olds.map(dates))).toEqual(first);
+    });
+
+    it("corrects, when run again, what an old container did after the first run", async () => {
+      const target = await insertTarget();
+      const ran = await old("sent", 1, null), foundNobody = await old("sent", 1, null), dispatched = await old("draft", null, null);
+      const stillWaiting = await old("sent", 1, null);
+      const all = [ran, foundNobody, dispatched, stillWaiting];
+      await migrate(...all);
+      // Old code writes no dates on the step.
+      await followUpSend(ran, target, { status: "sent", sent: 0 });
+      await prismadb.crm_campaigns.update({ where: { id: foundNobody.campaignId }, data: { sent_at: at(4) } });
+      await prismadb.crm_campaign_steps.update({ where: { id: foundNobody.followUpId }, data: { scheduled_at: at(1) } });
+      await prismadb.crm_campaigns.update({ where: { id: dispatched.campaignId }, data: { status: "sent", sent_at: at(0) } });
+      expect(await Promise.all(all.map(locked))).toEqual([true, true, false, true]);
+
+      await migrate(...all);
+
+      expect(await Promise.all(all.map(locked))).toEqual([false, false, true, true]);
+    });
   });
 });
 

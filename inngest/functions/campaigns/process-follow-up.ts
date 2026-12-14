@@ -14,6 +14,14 @@ export const campaignProcessFollowUp = inngest.createFunction(
       // Resume goes through campaigns/send-now, which dispatches every follow-up again.
       { event: "campaigns/paused", match: "data.campaignId" },
     ],
+    // A run that failed for good ends the wait. Emails it already created keep the approval
+    // lock themselves, as long as they are queued or sending.
+    onFailure: async ({ event, step }) => {
+      const { stepId } = event.data.event.data as { stepId: string };
+      await step.run("mark-follow-up-failed", () =>
+        prismadb.crm_campaign_steps.updateMany({ where: { id: stepId }, data: { scheduled_at: null } })
+      );
+    },
   },
   async ({ event, step }) => {
     const { campaignId, stepId, scheduledAt } = event.data as {

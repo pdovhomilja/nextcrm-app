@@ -113,7 +113,9 @@ Only managers and admins can send or schedule a campaign. If you have the user r
 
 From the moment a campaign is scheduled or sent until its last follow-up is out, only managers and admins can change what it sends: the campaign itself, its steps, the templates it uses, the target lists it sends to (adding or removing targets, linking or unlinking lists, deleting, restoring or deactivating a list), restoring an archived target that is in one of those lists, and the fields a send uses on those targets (email, first and last name, company, position). With the user role you get the message "Used by a campaign that is scheduled, sending or paused, or still has follow-ups to send: only a manager or admin can change it". Anyone who can edit a campaign can still pause it while it is scheduled or sending, or delete it when it is not sending. Resuming or rescheduling a paused campaign needs a manager.
 
-Drafts, deleted campaigns and finished ones are not locked. A campaign is finished when it shows **sent** and its last follow-up has gone out or found nobody to mail. A template or target list used by several campaigns is locked as long as any one of them is. To change the text for a new campaign meanwhile, create a new template.
+Drafts, deleted campaigns and finished ones are not locked. A campaign is finished when it shows **sent** and its last follow-up has gone out or found nobody to mail. A template or target list used by several campaigns is locked as long as any one of them is. If a campaign stays locked although nothing is left to send, ask an admin to [release it](/docs/admins/background-jobs#a-campaign-stays-locked).
+
+To change the text for a new campaign meanwhile, create a new template.
 
 If the wizard cannot send or schedule a campaign for any reason, it still saves the campaign, shows the reason and opens the campaign.
 

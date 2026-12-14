@@ -42,6 +42,19 @@ Redeploy the resource. `docker-compose-coolify.yml` runs the published release i
 
 If the new build contains newer plugin versions, their upgrade hooks run in the background after the app starts. The plugin page shows "Upgrade pending" until the upgrade has finished. See [Plugins](/docs/admins/plugins#upgrades).
 
+## Campaign follow-ups
+
+The migration `20261214120000_campaign_follow_up_dates` records which follow-ups still wait, so that their campaigns stay locked for users. It runs when the new container starts. If the old container still finishes campaign jobs after that, their dates are missing or out of date: a waiting follow-up is not locked, or a finished one stays locked.
+
+Upgrade when no campaign is sending and no follow-up is due. If that is not possible, run the same statement again after the old container has stopped:
+
+```sh
+docker compose exec -e PGTZ=UTC app sh -c \
+  'psql "$DATABASE_URL" -f prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql'
+```
+
+It corrects those follow-ups and leaves the others as they are, so you can repeat it. Repeat it once more after their planned date if a campaign without follow-up emails to send is still locked.
+
 ## If a migration fails
 
 The container exits with the Prisma error in its log, and Docker restarts it in a loop. Do not edit the database by hand to get past it. Restore the backup you made before the upgrade, go back to the previous release (`git checkout <previous tag>`), start the stack again, and report the error on GitHub.
