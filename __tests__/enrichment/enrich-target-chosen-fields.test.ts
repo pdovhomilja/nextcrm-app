@@ -4,11 +4,11 @@ jest.mock("@/inngest/client", () => ({
 }));
 jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn(async () => "sk-test") }));
 jest.mock("@/lib/prisma", () => ({
-  prismadb: {
+  prismadb: jest.requireActual("./fake-step").letAgentStart({
     crm_Target_Enrichment: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn() },
     crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn(async () => ({ count: 1 })) },
     crm_Target_Contact: { upsert: jest.fn(), update: jest.fn() },
-  },
+  }),
 }));
 const agent = jest.fn();
 jest.mock("e2b", () => ({
@@ -16,6 +16,7 @@ jest.mock("e2b", () => ({
 }));
 
 import { prismadb } from "@/lib/prisma";
+import { fakeStep } from "./fake-step";
 import { enrichTarget } from "@/inngest/functions/enrich-target";
 
 const db = prismadb as unknown as Record<string, Record<string, jest.Mock>>;
@@ -23,7 +24,7 @@ const sendEvent = jest.fn();
 const run = (names?: string[]) =>
   (enrichTarget as unknown as (ctx: unknown) => Promise<unknown>)({
     event: { data: { targetId: "t1", enrichmentId: "e1", triggeredBy: "u1", fields: names?.map((name) => ({ name })) } },
-    step: { run: async (_id: string, fn: () => unknown) => fn(), sendEvent },
+    step: fakeStep(sendEvent),
   });
 const written = () => Object.assign({}, ...db.crm_Targets.updateMany.mock.calls.map(([args]) => args.data));
 const finalStatus = () => db.crm_Target_Enrichment.update.mock.calls.at(-1)?.[0].data;

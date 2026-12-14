@@ -37,6 +37,7 @@ Set `INNGEST_DEV=1` in `.env.local` so the SDK uses the dev server. The dev serv
 | `enrich-target` | `enrich/target.run` | Enriches one target in an E2B sandbox |
 | `enrich-targets-bulk` | `enrich/targets.bulk` | Fans out target enrichment |
 | `enrich-target-contact` | `enrich/target.contact.run` | Enriches one discovered target contact in E2B |
+| `run-enrichment-agent` | none, invoked by the two jobs above | One paid run of the agent in E2B, limited per user |
 | `email-sync-account` | `email/sync-account` | Syncs one IMAP account |
 | `email-embed-email` | `email/embed-email` | Embeds one email |
 | `email-link-crm` | `email/link-crm` | Links an email to CRM records |

@@ -18,7 +18,9 @@ export interface AgentEnv {
  *  prevents script-injection via user-controlled strings (backticks, ${...}, etc.).
  */
 export function agentRun(env: AgentEnv): { script: string; envs: Record<string, string> } {
-  return { script: agentScript(), envs: { ...env } };
+  // By name: anything else in the event stays out of the sandbox.
+  const { ANTHROPIC_API_KEY, COMPANY_NAME, COMPANY_WEBSITE, TARGET_EMAIL, TARGET_NAME, KNOWN_DOMAIN, WANTED_FIELDS, WANT_CONTACTS } = env;
+  return { script: agentScript(), envs: { ANTHROPIC_API_KEY, COMPANY_NAME, COMPANY_WEBSITE, TARGET_EMAIL, TARGET_NAME, KNOWN_DOMAIN, WANTED_FIELDS, WANT_CONTACTS } };
 }
 
 function agentScript(): string {
@@ -42,7 +44,7 @@ const domainInstruction = companyWebsite
   : \`Search for "\${companyName} official website" to discover the company domain.\`;
 
 // The research steps name only what is wanted.
-const named = (labels) => wantedFields.length && Object.keys(labels).filter((name) => wantedFields.includes(name)).map((name) => labels[name]).join(', ');
+const named = (labels) => Object.keys(labels).filter((name) => wantedFields.includes(name)).map((name) => labels[name]).join(', ');
 const companyFacts = named({ description: 'description', industry: 'industry', employees: 'employee count', city: 'HQ city' });
 const wantPhone = wantedFields.includes('company_phone');
 const scanFor = [

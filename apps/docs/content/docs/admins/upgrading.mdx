@@ -38,6 +38,16 @@ A `docker-compose.override.yml` you created is not part of the repository, so `g
 
 Redeploy the resource. `docker-compose-coolify.yml` runs the published release image (`ghcr.io/pdovhomilja/nextcrm-app`), so Coolify pulls the newest release and starts it; migrations run on start as above. To pin a release, set `NEXTCRM_VERSION` to its tag (for example `v0.26.0`) and redeploy.
 
+## Background jobs
+
+The bundled Inngest server finds new and changed jobs within a minute. With Inngest Cloud or a separate Inngest server, sync the app right after every upgrade: open the app in the Inngest dashboard and choose **Resync**, or run:
+
+```sh
+curl -X PUT https://<your host>/api/inngest
+```
+
+Until then new jobs do not exist for Inngest. Enrichment of targets, for example, ends as **Failed** and has to be started again.
+
 ## Plugins
 
 If the new build contains newer plugin versions, their upgrade hooks run in the background after the app starts. The plugin page shows "Upgrade pending" until the upgrade has finished. See [Plugins](/docs/admins/plugins#upgrades).

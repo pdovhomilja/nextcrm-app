@@ -29,7 +29,7 @@ Inngest evaluates cron expressions in UTC.
 | Embeddings | Embed Backfill All CRM Records | Event `crm/backfill.requested`, sent manually | `OPENAI_API_KEY` |
 | Email | Sync Account, Link to CRM, Embed Email | Mailbox sync | IMAP access; `OPENAI_API_KEY` for embeddings |
 | Enrichment | Enrich Contact, Enrich Contacts Bulk | User starts enrichment | OpenAI and Firecrawl keys |
-| Enrichment | Enrich Target, Enrich Targets Bulk, Enrich Target Contact | User or MCP starts enrichment | Anthropic key, `E2B_API_KEY` |
+| Enrichment | Enrich Target, Enrich Targets Bulk, Enrich Target Contact, Run Enrichment Agent | User or MCP starts enrichment | Anthropic key, `E2B_API_KEY` |
 | Campaigns | Schedule Send, Send Now, Send Step, Process Follow-up | User sends or schedules a campaign | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` |
 | Sales automation | Qualified follow-up cadence, Care touchpoints | An opportunity changes stage | Sales stages with automation triggers |
 | Calendar | Process calendar event, Google Calendar sync (one connection), Calendar outbound sync | Calendly webhook, sync, CRM changes | Calendar setup |
@@ -83,7 +83,7 @@ Queued runs, schedules and sleeps are kept in the `inngest_data` volume, so they
 </Tab>
 <Tab value="Inngest Cloud">
 
-Set `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY` from the Inngest dashboard and register `https://<your host>/api/inngest` as the app URL in Inngest. The compose files point the app at the bundled server through `INNGEST_BASE_URL`, so with Cloud remove that line from the `app` environment (for example with an override file) and drop the `inngest` service.
+Set `INNGEST_EVENT_KEY` and `INNGEST_SIGNING_KEY` from the Inngest dashboard and register `https://<your host>/api/inngest` as the app URL in Inngest. Sync it again right after [every upgrade](/docs/admins/upgrading#background-jobs). The compose files point the app at the bundled server through `INNGEST_BASE_URL`, so with Cloud remove that line from the `app` environment (for example with an override file) and drop the `inngest` service.
 
 </Tab>
 </Tabs>

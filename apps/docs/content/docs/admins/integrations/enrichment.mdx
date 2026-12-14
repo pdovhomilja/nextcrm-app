@@ -43,6 +43,10 @@ If you give the template a different name, set `E2B_ENRICHMENT_TEMPLATE` to it. 
 ## Behaviour to expect
 
 - Background target enrichment runs as Inngest jobs, so Inngest must be running.
+- Sandbox runs are limited per user: at most 5 at once and at most 200 in an hour, counting targets and contact people together. 100 can start right away, then one place frees up every 36 seconds. Further runs wait in Inngest and are not lost; a waiting target shows **Pending**, a waiting contact person **Running**. Jobs skipped before they are queued for the agent do not count. Automatic retries of a failed run are not counted again.
+- Right before the agent starts, the job checks again that the user who started it is active, that the target is not archived, and that nobody has filled or looked up the same fields meanwhile. To stop a user's waiting runs, deactivate the user.
+- A run that fails, is cancelled in Inngest or cannot start ends as **Failed**, after at most 4 starts of the agent. The cause is in the Inngest run.
+- The limit is set in `inngest/functions/run-enrichment-agent.ts`. Contact enrichment through Firecrawl has no such limit.
 - Each sandbox run has a 5-minute limit. A run that hits it is stopped and writes nothing; partial results are not applied. The job then fails and Inngest retries it up to 3 times.
 - Fields the agent reports with a confidence below 0.6 are discarded.
 - Bulk and MCP target enrichment fill only the chosen fields: `company_website`, `social_linkedin`, `social_x`, `industry`, `description`, `employees`, `city`, `company_phone`. Contacts are added only when `contacts` is chosen too. The MCP tools refuse any other name. The button on a target has no choice and looks for everything.

@@ -128,15 +128,13 @@ function draftPayload(
 
 beforeAll(async () => {
   // Use a real user for the mocks — requireAuthenticated() looks the session
-  // user up in the DB, so the id must exist. Create one on a fresh DB (CI).
-  let existingUser = await prismadb.users.findFirst({
-    where: { role: "admin" },
+  // user up in the DB, so the id must exist. Its own one: a user borrowed from
+  // another suite may be deleted by it meanwhile.
+  const existingUser = await prismadb.users.upsert({
+    where: { email: "lifecycle-test@example.com" },
+    update: {},
+    create: { email: "lifecycle-test@example.com", role: "admin" },
   });
-  if (!existingUser) {
-    existingUser = await prismadb.users.create({
-      data: { email: "lifecycle-test@example.com", role: "admin" },
-    });
-  }
   mockSessionUser.id = existingUser.id;
   mockGetUser.mockResolvedValue({
     id: existingUser.id,
