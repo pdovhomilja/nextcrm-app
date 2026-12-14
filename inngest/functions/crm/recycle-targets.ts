@@ -1,6 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import { Resend } from "resend";
+import { deliver } from "@/lib/deliver";
 import { findRecycleCandidates, RECYCLED_LIST_NAME } from "@/lib/crm/recycle";
 import { getFunnelSettings } from "@/lib/crm/funnel-settings";
 
@@ -49,17 +49,12 @@ export const recycleTargets = inngest.createFunction(
       });
       const to = admins.map((a) => a.email).filter(Boolean) as string[];
       if (to.length === 0) return;
-      try {
-        const resend = new Resend(process.env.RESEND_API_KEY);
-        await resend.emails.send({
-          from: process.env.RESEND_FROM_EMAIL!,
-          to,
-          subject: `${candidateIds.length} targets recycled — assign a new sequence`,
-          text: `${candidateIds.length} targets finished their sequence with no response and were added to the "${RECYCLED_LIST_NAME}" target list.\nAssign the list to a fresh campaign: ${process.env.NEXT_PUBLIC_APP_URL}/campaigns/target-lists`,
-        });
-      } catch (error) {
-        console.error("[recycleTargets] digest failed:", error);
-      }
+      await deliver("recycleTargets", {
+        from: process.env.RESEND_FROM_EMAIL!,
+        to,
+        subject: `${candidateIds.length} targets recycled — assign a new sequence`,
+        text: `${candidateIds.length} targets finished their sequence with no response and were added to the "${RECYCLED_LIST_NAME}" target list.\nAssign the list to a fresh campaign: ${process.env.NEXT_PUBLIC_APP_URL}/campaigns/target-lists`,
+      });
     });
 
     return { recycled: candidateIds.length };

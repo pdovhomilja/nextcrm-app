@@ -10,7 +10,7 @@ const db: Record<string, any> = {
 db.$transaction = jest.fn(async (fn: (tx: unknown) => unknown) => fn(db));
 jest.mock("@/lib/prisma", () => ({ prismadb: db }));
 jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn() }));
-const send = jest.fn();
+const send = jest.fn(async () => ({ data: { id: "m1" }, error: null }));
 jest.mock("@/lib/resend", () => ({ __esModule: true, default: jest.fn(async () => ({ emails: { send } })) }));
 jest.mock("@/lib/pricing/get-price", () => ({ ...jest.requireActual("@/lib/pricing/get-price"), getPrice: jest.fn() }));
 
@@ -41,7 +41,7 @@ it("sends a rep's below-list order to approval and emails managers", async () =>
   db.crm_Orders.findFirst.mockResolvedValue(order({ lines: [line({ unitPrice: new Decimal(45), unitPriceOverridden: true })] }));
   await expect(submitOrder(rep, "o1")).resolves.toEqual({ status: "PENDING_APPROVAL" });
   expect(statusUpdate()).toMatchObject({ where: { id: "o1", status: "DRAFT" }, data: { status: "PENDING_APPROVAL", approvalRequestedAt: expect.any(Date) } });
-  expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["boss@x.test"] }));
+  expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["boss@x.test"] }), expect.anything());
   expect(writeAuditLog).toHaveBeenCalledWith(expect.objectContaining({ entityType: "order", changes: [{ field: "status", old: "DRAFT", new: "PENDING_APPROVAL" }] }));
 });
 
@@ -53,7 +53,7 @@ describe("a partner's orders follow the same approval rule as a rep's", () => {
     db.crm_Orders.findFirst.mockResolvedValue(below());
     await expect(submitOrder(partner, "o1")).resolves.toEqual({ status: "PENDING_APPROVAL" });
     expect(statusUpdate()).toMatchObject({ data: { status: "PENDING_APPROVAL", approvalRequestedAt: expect.any(Date) } });
-    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["boss@x.test"] }));
+    expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["boss@x.test"] }), expect.anything());
   });
 
   it("lets a partner's order at list price through", async () => {
@@ -94,7 +94,7 @@ it("approves and rejects with a required note, emailing the creator", async () =
   await expect(decideApproval(manager, "o1", "REJECTED", "  ")).rejects.toMatchObject({ code: "noteRequired" });
   await expect(decideApproval(manager, "o1", "REJECTED", "Too cheap")).resolves.toEqual({ status: "DRAFT" });
   expect(statusUpdate()).toMatchObject({ data: { status: "DRAFT", approvalNote: "Too cheap", approvalRequestedAt: null } });
-  expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["rep@x.test"] }));
+  expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: ["rep@x.test"] }), expect.anything());
   jest.clearAllMocks();
   db.crm_Orders.updateMany.mockResolvedValue({ count: 1 });
   await expect(decideApproval(manager, "o1", "APPROVED")).resolves.toEqual({ status: "READY" });

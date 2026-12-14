@@ -55,7 +55,7 @@ export function InviteForm() {
       const result = await inviteUser(data);
 
       if (result.error) {
-        toast.error(result.error);
+        toast.error(t(`inviteForm.errors.${result.error}`));
       } else {
         toast.success(t("inviteForm.invited"));
       }

@@ -75,7 +75,7 @@ Pick a **Format**: CSV, PDF, or **Both (CSV + PDF)**. Click **Create Schedule**.
 </Step>
 </Steps>
 
-The first email goes out within about 15 minutes. After that, NextCRM sends the report again once a day (daily), 7 days (weekly), or 28 days (monthly) have passed since the last send. The report arrives as an attachment with the subject "Report: " followed by the report name.
+The first email goes out within about 15 minutes. After that, NextCRM sends the report again once a day (daily), 7 days (weekly), or 28 days (monthly) have passed since the last send. If the email cannot be sent, NextCRM tries again every 15 minutes until 24 hours after the report was due, then waits for the next date. The report arrives as an attachment with the subject "Report: " followed by the report name.
 
 <Callout type="warn">
 There is no screen yet to list, change, or stop a schedule. Ask an admin if you need one removed.

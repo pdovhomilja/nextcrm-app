@@ -71,6 +71,8 @@ export interface CompareResult {
 export interface RunSummary {
   at: string;
   ok: boolean;
+  /** Another run holds the lock, so this one did nothing. */
+  lockTaken?: true;
   dryRun: boolean;
   created: number;
   updated: number;

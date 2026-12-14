@@ -1,5 +1,5 @@
 import { prismadb } from "@/lib/prisma";
-import { Resend } from "resend";
+import { deliver } from "@/lib/deliver";
 
 // Task creation for the funnel timer engine. No session context — the
 // assignee is the deal's rep; notification is best-effort.
@@ -52,8 +52,7 @@ export async function createAutoTask(opts: {
   try {
     const assignee = await prismadb.users.findUnique({ where: { id: assigneeId } });
     if (assignee?.email) {
-      const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
+      await deliver("createAutoTask", {
         from: process.env.RESEND_FROM_EMAIL!,
         to: assignee.email,
         subject: `New task - ${title}`,

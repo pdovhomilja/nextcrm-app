@@ -8,9 +8,10 @@ interface EmailOptions {
   html?: string;
 }
 
+/** Never throws: returns false when the mail server did not take the email. */
 export default async function sendEmail(
   emailOptions: EmailOptions
-): Promise<void> {
+): Promise<boolean> {
   const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,
     port: 465,
@@ -24,8 +25,10 @@ export default async function sendEmail(
   try {
     await transporter.sendMail(emailOptions);
     console.log(`Email sent to ${emailOptions.to}`);
-    return Promise.resolve(console.log(`Email sent to ${emailOptions.to}`));
+    return true;
   } catch (error: any | Error) {
-    console.error(`Error occurred while sending email: ${error.message}`);
+    // Not the error's text: it can hold the recipient's address and the server's answer.
+    console.error(`Error occurred while sending email: ${error.code}`);
+    return false;
   }
 }

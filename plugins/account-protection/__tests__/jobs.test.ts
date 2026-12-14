@@ -90,6 +90,28 @@ it("sends queued notices to managers and deletes them", async () => {
   expect(await ctx.store.list("notice:")).toEqual([]);
 });
 
+it("sends the mail about freed accounts later when it did not go out at once", async () => {
+  const ctx = mk([{ id: "acc-1", name: "Alza", assigned_to: "rep1" }]);
+  await registered(ctx, "acc-1", reg1);
+  const notify = ctx.notify;
+  ctx.notify = async () => { throw new Error("mail refused"); };
+  await expire(ctx, new Date("2026-11-01T06:00:00Z"));
+  ctx.notify = notify;
+  await sendNotices(ctx, new Date("2026-11-01T06:05:00Z"));
+  expect(ctx.notifications).toEqual([{ roles: ["manager", "admin"], subject: "mail.expiredSubject", text: "mail.expiredText\n- Alza" }]);
+  expect(await ctx.store.list("notice:")).toEqual([]);
+});
+
+it("names the freed accounts in the log when their mail could not be sent for 24 hours", async () => {
+  const ctx = mk([{ id: "acc-1", name: "Alza", assigned_to: "rep1" }]);
+  await registered(ctx, "acc-1", reg1);
+  ctx.notify = async () => { throw new Error("mail refused"); };
+  await expire(ctx, new Date("2026-11-01T06:00:00Z"));
+  await sendNotices(ctx, new Date("2026-11-02T06:01:00Z"));
+  expect(await ctx.store.list("notice:")).toEqual([]);
+  expect(ctx.logs.find((l) => l.level === "error")).toMatchObject({ message: expect.stringContaining("Alza") });
+});
+
 it("keeps a failing notice for retry and drops it after 24 hours", async () => {
   const ctx = mk([{ id: "acc-1", name: "Alza" }]);
   ctx.notify = async () => { throw new Error("smtp down"); };
