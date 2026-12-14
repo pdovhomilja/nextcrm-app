@@ -2,7 +2,6 @@ import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { getDocuments } from "@/actions/documents/get-documents";
 import { getAccounts } from "@/actions/crm/get-accounts";
 import { DocumentsDataTable } from "./components/data-table";
-import { columns } from "./components/columns";
 import { BulkUploadModal } from "./components/bulk-upload-modal";
 import { getTranslations } from "next-intl/server";
 
@@ -20,7 +19,7 @@ const DocumentsPage = async () => {
       <div className="flex justify-end py-5">
         <BulkUploadModal />
       </div>
-      <DocumentsDataTable data={documents} columns={columns} accounts={accountOptions} />
+      <DocumentsDataTable data={documents} accounts={accountOptions} />
     </Container>
   );
 };

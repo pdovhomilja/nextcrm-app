@@ -7,32 +7,25 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Plus, X } from "lucide-react";
 import type { EnrichmentField } from "@/lib/enrichment/types";
-
-const PRESET_FIELDS: EnrichmentField[] = [
-  { name: "position",         displayName: "Position / Job Title",  description: "The contact's job title or role at their company", type: "string", required: false },
-  { name: "website",          displayName: "Company Website",        description: "The company's official website URL", type: "string", required: false },
-  { name: "social_linkedin",  displayName: "LinkedIn URL",           description: "The contact's or company's LinkedIn profile URL", type: "string", required: false },
-  { name: "social_twitter",   displayName: "Twitter / X URL",        description: "The contact's or company's Twitter/X profile URL", type: "string", required: false },
-  { name: "social_facebook",  displayName: "Facebook URL",           description: "The contact's or company's Facebook page URL", type: "string", required: false },
-  { name: "social_instagram", displayName: "Instagram URL",          description: "The contact's or company's Instagram profile URL", type: "string", required: false },
-  { name: "description",      displayName: "Company Description",    description: "A brief description of what the company does", type: "string", required: false },
-  { name: "office_phone",     displayName: "Office Phone",           description: "The company or contact's office phone number", type: "string", required: false },
-  { name: "mobile_phone",     displayName: "Mobile Phone",           description: "The contact's mobile phone number", type: "string", required: false },
-];
+import { useTranslations } from "next-intl";
+import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
+import { customField } from "@/lib/enrichment/presets/custom-field";
+import { fieldLabelKey, type PresetField } from "@/lib/enrichment/presets/field-label";
 
 interface EnrichFieldSelectorProps {
   onStart: (fields: EnrichmentField[]) => void;
   loading?: boolean;
-  presetFields?: EnrichmentField[];
+  presetFields?: PresetField[];
   defaultSelected?: string[];
 }
 
 export function EnrichFieldSelector({
   onStart,
   loading,
-  presetFields = PRESET_FIELDS,
+  presetFields = CONTACT_PRESET_FIELDS,
   defaultSelected = ["position", "social_linkedin", "website", "description"],
 }: EnrichFieldSelectorProps) {
+  const t = useTranslations("Enrichment");
   const [selected, setSelected] = useState<Set<string>>(new Set(defaultSelected));
   const [customFields, setCustomFields] = useState<EnrichmentField[]>([]);
   const [customName, setCustomName] = useState("");
@@ -48,13 +41,10 @@ export function EnrichFieldSelector({
 
   const addCustom = () => {
     if (!customName.trim()) return;
-    const field: EnrichmentField = {
-      name: customName.toLowerCase().replace(/\s+/g, "_"),
-      displayName: customName.trim(),
-      description: customDesc.trim() || `Find the ${customName.trim()} for this contact`,
-      type: "string",
-      required: false,
-    };
+    const field = customField(
+      customName.trim(),
+      customDesc.trim() || `Find the ${customName.trim()} for this contact`
+    );
     setCustomFields((prev) => [...prev, field]);
     setSelected((prev) => { const next = new Set(prev); next.add(field.name); return next; });
     setCustomName("");
@@ -66,13 +56,14 @@ export function EnrichFieldSelector({
     setSelected((prev) => { const next = new Set(prev); next.delete(name); return next; });
   };
 
-  const allFields = [...presetFields, ...customFields];
-  const selectedFields = allFields.filter((f) => selected.has(f.name));
+  const allFields: PresetField[] = [...presetFields, ...customFields];
+  // The label key stays on the screen; the request carries only what the agent reads.
+  const selectedFields = allFields.filter((f) => selected.has(f.name)).map(({ labelKey, ...field }) => field);
 
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Select the data points to enrich. Firecrawl will search the web to find them.
+        {t("fields.intro")}
       </p>
 
       <div className="space-y-2">
@@ -84,7 +75,7 @@ export function EnrichFieldSelector({
               onCheckedChange={() => toggle(field.name)}
             />
             <Label htmlFor={field.name} className="cursor-pointer font-normal">
-              {field.displayName}
+              {t(`field.${fieldLabelKey(field)}`)}
             </Label>
           </div>
         ))}
@@ -107,21 +98,21 @@ export function EnrichFieldSelector({
       </div>
 
       <div className="border rounded-md p-3 space-y-2 bg-muted/30">
-        <p className="text-xs font-medium text-muted-foreground">Add custom field</p>
+        <p className="text-xs font-medium text-muted-foreground">{t("fields.customTitle")}</p>
         <Input
-          placeholder="Field name (e.g. Number of employees)"
+          placeholder={t("fields.customName")}
           value={customName}
           onChange={(e) => setCustomName(e.target.value)}
           className="h-8 text-sm"
         />
         <Input
-          placeholder="Description (optional)"
+          placeholder={t("fields.customDescription")}
           value={customDesc}
           onChange={(e) => setCustomDesc(e.target.value)}
           className="h-8 text-sm"
         />
         <Button variant="outline" size="sm" onClick={addCustom} disabled={!customName.trim()}>
-          <Plus className="h-3 w-3 me-1" /> Add field
+          <Plus className="h-3 w-3 me-1" /> {t("fields.add")}
         </Button>
       </div>
 
@@ -130,7 +121,7 @@ export function EnrichFieldSelector({
         disabled={selectedFields.length === 0 || loading}
         onClick={() => onStart(selectedFields)}
       >
-        {loading ? "Starting…" : `Start Enrichment (${selectedFields.length} fields)`}
+        {loading ? t("starting") : t("fields.start", { count: selectedFields.length })}
       </Button>
     </div>
   );

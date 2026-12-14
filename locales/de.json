@@ -95,7 +95,8 @@
     "low": "Niedrig",
     "medium": "Mittel",
     "high": "Hoch",
-    "critical": "Kritisch"
+    "critical": "Kritisch",
+    "normal": "Normal"
   },
   "LanguageSelector": {
     "english": "Englisch",
@@ -222,6 +223,14 @@
       "rejectTitle": "Angebot ablehnen – {name}",
       "rejectPlaceholder": "Was muss geändert werden? (wird an den Vertriebsmitarbeiter gesendet)",
       "rejectQuote": "Angebot ablehnen"
+    },
+    "related": {
+      "createTask": "Neue Aufgabe erstellen",
+      "createTaskDescription": "Erstellen Sie für dieses Unternehmen eine neue Aufgabe mit zuständigem Benutzer, Fälligkeitsdatum und Priorität",
+      "noTasks": "Keine zugewiesenen Aufgaben gefunden",
+      "noDocuments": "Keine zugewiesenen Dokumente gefunden",
+      "noInvoices": "Keine zugewiesenen Rechnungen gefunden",
+      "newInvoice": "Neue Rechnung"
     }
   },
   "CrmAccountForm": {
@@ -545,7 +554,22 @@
     "tasks": {
       "title": "Aufgaben",
       "description": "Verwalten Sie Ihre Aufgaben",
-      "newTask": "Neue Aufgabe"
+      "newTask": "Neue Aufgabe",
+      "userTitle": "Aufgaben von {name}",
+      "userDescription": "Alles, was Sie über Aufgaben wissen müssen",
+      "filterPlaceholder": "Aufgaben filtern...",
+      "deleted": "Die Aufgabe wurde gelöscht",
+      "deleteFailed": "Beim Löschen der Aufgabe ist etwas schiefgelaufen",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "PENDING": "Ausstehend",
+        "COMPLETE": "Abgeschlossen"
+      },
+      "label": {
+        "bug": "Fehler",
+        "feature": "Funktion",
+        "documentation": "Dokumentation"
+      }
     },
     "newProject": {
       "trigger": "Neues Projekt",
@@ -591,25 +615,28 @@
     "dataTable": {
       "filterPlaceholder": "Projekte filtern...",
       "visibility": "Sichtbarkeit",
-      "reset": "Zurücksetzen",
-      "view": "Ansicht",
-      "toggleColumns": "Spalten umschalten",
-      "rowsSelected": "{selected} von {total} Zeile(n) ausgewählt.",
-      "rowsPerPage": "Zeilen pro Seite",
-      "goToFirst": "Zur ersten Seite",
-      "goToPrev": "Zur vorherigen Seite",
-      "goToNext": "Zur nächsten Seite",
-      "goToLast": "Zur letzten Seite",
       "viewDetail": "Detail anzeigen",
-      "edit": "Bearbeiten",
       "watchProject": "Projekt beobachten",
       "stopWatching": "Beobachtung beenden",
-      "delete": "Löschen",
-      "openMenu": "Menü öffnen",
       "editProject": "Projekt bearbeiten",
       "editProjectDesc": "Projektdetails bearbeiten",
       "deleteError": "Fehler beim Löschen des Projekts",
-      "watchError": "Fehler beim Aktualisieren des Beobachtungsstatus"
+      "watchError": "Fehler beim Aktualisieren des Beobachtungsstatus",
+      "dateCreated": "Erstellungsdatum",
+      "deleted": "Das Projekt {title} wurde gelöscht",
+      "watched": "Sie beobachten jetzt das Projekt {title}",
+      "unwatched": "Sie beobachten das Projekt {title} nicht mehr"
+    },
+    "taskDocuments": {
+      "filterPlaceholder": "Dokumentname ...",
+      "connect": "Mit Aufgabe verknüpfen",
+      "disconnect": "Von Aufgabe trennen",
+      "connected": "Das Dokument wurde mit der Aufgabe verknüpft",
+      "connectFailed": "Beim Verknüpfen des Dokuments mit der Aufgabe ist etwas schiefgelaufen",
+      "disconnected": "Das Dokument wurde von der Aufgabe getrennt",
+      "disconnectFailed": "Beim Trennen des Dokuments von der Aufgabe ist etwas schiefgelaufen",
+      "title": "Dokumente der Aufgabe ({count})",
+      "available": "Verfügbare Dokumente ({count})"
     }
   },
   "DocumentsPage": {
@@ -620,7 +647,37 @@
     "uploadOther": "Andere hochladen",
     "dataTable": {
       "filterPlaceholder": "Dokumente filtern...",
-      "reset": "Zurücksetzen"
+      "reset": "Zurücksetzen",
+      "searchContent": "Inhalt",
+      "contentPlaceholder": "In Namen und Zusammenfassungen suchen...",
+      "summaryPending": "Zusammenfassung wird erstellt...",
+      "details": "Details",
+      "viewFile": "Datei anzeigen",
+      "fileType": "DATEI",
+      "deleted": "Das Dokument wurde gelöscht",
+      "deleteFailed": "Beim Löschen des Dokuments ist etwas schiefgelaufen."
+    },
+    "type": {
+      "RECEIPT": "Beleg",
+      "CONTRACT": "Vertrag",
+      "OFFER": "Angebot",
+      "OTHER": "Sonstiges"
+    },
+    "status": {
+      "PENDING": "Ausstehend",
+      "PROCESSING": "In Bearbeitung",
+      "READY": "Fertig",
+      "FAILED": "Fehlgeschlagen"
+    },
+    "batch": {
+      "linkAccount": "Mit Unternehmen verknüpfen",
+      "changeType": "Typ ändern",
+      "deleted": "{count, plural, one {{count} Dokument} other {{count} Dokumente}} gelöscht",
+      "deleteFailed": "Die Dokumente konnten nicht gelöscht werden",
+      "typeUpdated": "Typ für {count, plural, one {{count} Dokument} other {{count} Dokumente}} geändert",
+      "typeFailed": "Der Typ konnte nicht geändert werden",
+      "linked": "{count, plural, one {{count} Dokument} other {{count} Dokumente}} mit dem Unternehmen verknüpft",
+      "linkFailed": "Die Dokumente konnten nicht verknüpft werden"
     }
   },
   "EmployeesPage": {
@@ -814,16 +871,17 @@
     },
     "table": {
       "number": "Nummer",
-      "account": "Firma",
+      "account": "Unternehmen",
       "issueDate": "Ausgestellt",
       "dueDate": "Fällig",
       "total": "Gesamt",
       "status": "Status",
       "type": "Typ",
-      "currency": "Währung"
+      "currency": "Währung",
+      "empty": "Keine Rechnungen gefunden"
     },
     "form": {
-      "account": "Firma",
+      "account": "Unternehmen",
       "currency": "Währung",
       "series": "Nummernkreis",
       "dueDate": "Fälligkeitsdatum",
@@ -1237,7 +1295,12 @@
       "status": "Status",
       "surname": "Nachname",
       "title": "Titel",
-      "type": "Typ"
+      "type": "Typ",
+      "date": "Datum",
+      "document": "Dokument",
+      "documentName": "Dokumentname",
+      "dueDate": "Fälligkeitsdatum",
+      "priority": "Priorität"
     },
     "errors": {
       "unauthorized": "Nicht angemeldet",
@@ -1263,7 +1326,27 @@
       "deleteUser": "Der Benutzer konnte nicht gelöscht werden",
       "revokeTokens": "Die API-Tokens konnten nicht widerrufen werden",
       "removeOwnAdminRole": "Sie können sich nicht selbst die Administratorrolle entziehen",
-      "updateRole": "Die Benutzerrolle konnte nicht geändert werden"
+      "updateRole": "Die Benutzerrolle konnte nicht geändert werden",
+      "deleteProject": "Das Projekt konnte nicht gelöscht werden",
+      "watchProject": "Die Beobachtung des Projekts konnte nicht gestartet werden",
+      "unwatchProject": "Die Beobachtung des Projekts konnte nicht beendet werden",
+      "deleteTask": "Die Aufgabe konnte nicht gelöscht werden",
+      "taskNotFound": "Aufgabe nicht gefunden",
+      "crmTaskNotFound": "CRM-Aufgabe nicht gefunden",
+      "assignDocument": "Das Dokument konnte nicht mit der Aufgabe verknüpft werden",
+      "disconnectDocument": "Das Dokument konnte nicht von der Aufgabe getrennt werden",
+      "assignDocumentCrm": "Das Dokument konnte nicht mit der CRM-Aufgabe verknüpft werden",
+      "disconnectDocumentCrm": "Das Dokument konnte nicht von der CRM-Aufgabe getrennt werden",
+      "addTargets": "Die Zielpersonen konnten nicht zur Liste hinzugefügt werden",
+      "removeTarget": "Die Zielperson konnte nicht aus der Liste entfernt werden",
+      "contactNotFound": "Kontakt nicht gefunden",
+      "contactNoEmail": "Der Kontakt hat keine E-Mail-Adresse. Fügen Sie eine hinzu, um die Anreicherung zu ermöglichen.",
+      "maxContacts": "Höchstens 100 Kontakte auf einmal",
+      "maxTargets": "Höchstens 100 Zielpersonen auf einmal",
+      "enrichmentKey": "Auf dem Server ist E2B_API_KEY nicht gesetzt. Ohne diese Variable können Zielpersonen nicht gesammelt angereichert werden.",
+      "noValidFields": "Keines der ausgewählten Felder kann gespeichert werden",
+      "unknownFields": "Unbekannte Felder: {fields}",
+      "nameOrEmail": "Geben Sie einen Namen oder eine E-Mail-Adresse ein"
     }
   },
   "CampaignsPage": {
@@ -1321,10 +1404,139 @@
       "createDescription": "Erstellen Sie eine neue Liste, um Ihre Zielpersonen für Kampagnen oder die Kontaktaufnahme zu gruppieren.",
       "name": "Name *",
       "namePlaceholder": "Kontaktliste Q1",
-      "descriptionPlaceholder": "Eine Liste der Ziele für die Kontaktkampagne im 1. Quartal",
+      "descriptionPlaceholder": "Eine Liste der Zielpersonen für die Kontaktkampagne im 1. Quartal",
       "nameRequired": "Der Name ist erforderlich.",
       "created": "Zielliste erfolgreich erstellt",
-      "creating": "Wird erstellt..."
+      "creating": "Wird erstellt...",
+      "notFound": "Zielliste nicht gefunden",
+      "detailTitle": "Zielliste: {name}",
+      "detailDescription": "Zielpersonen in dieser Liste anzeigen und verwalten",
+      "id": "ID:",
+      "noValue": "k. A.",
+      "createdBy": "Erstellt von",
+      "createdOn": "Erstellt am",
+      "targets": "Zielpersonen ({count})",
+      "addTarget": "+ Zielperson hinzufügen",
+      "noTargets": "Diese Liste enthält noch keine Zielpersonen.",
+      "noContactInfo": "Keine Kontaktdaten",
+      "removed": "Die Zielperson wurde aus der Liste entfernt",
+      "add": {
+        "title": "Zielpersonen zur Liste hinzufügen",
+        "description": "Wählen Sie Zielpersonen für diese Liste aus. Bereits hinzugefügte Zielpersonen werden nicht angezeigt.",
+        "searchPlaceholder": "Nach Name, E-Mail oder Unternehmen suchen...",
+        "selectAll": "Alle auswählen ({count})",
+        "loading": "Zielpersonen werden geladen...",
+        "loadFailed": "Die Zielpersonen konnten nicht geladen werden",
+        "empty": "Keine Zielpersonen verfügbar.",
+        "selected": "{count, plural, one {{count} Zielperson} other {{count} Zielpersonen}} ausgewählt",
+        "submit": "Ausgewählte hinzufügen ({count})",
+        "adding": "Wird hinzugefügt...",
+        "added": "{count, plural, one {{count} Zielperson wurde} other {{count} Zielpersonen wurden}} zur Liste hinzugefügt"
+      }
+    }
+  },
+  "Enrichment": {
+    "withAi": "Mit KI anreichern",
+    "enrich": "Anreichern",
+    "starting": "Wird gestartet…",
+    "started": "Die Anreicherung läuft. Sie werden benachrichtigt, sobald sie fertig ist",
+    "startFailed": "Die Anreicherung konnte nicht gestartet werden",
+    "needsEmail": "Fügen Sie eine E-Mail-Adresse hinzu, um die Anreicherung zu ermöglichen",
+    "status": {
+      "PENDING": "Ausstehend",
+      "RUNNING": "Läuft",
+      "COMPLETED": "Abgeschlossen",
+      "FAILED": "Fehlgeschlagen",
+      "SKIPPED": "Übersprungen"
+    },
+    "bulk": {
+      "description": "Wählen Sie die Felder aus, die angereichert werden sollen. Die Anreicherung läuft im Hintergrund. Nur leere Felder werden ausgefüllt, vorhandene Daten werden nie überschrieben.",
+      "contactsDescription": "Wählen Sie die Felder aus, die angereichert werden sollen. Firecrawl läuft im Hintergrund. Nur leere Felder werden ausgefüllt, vorhandene Daten werden nie überschrieben.",
+      "contactsStarted": "Die Anreicherung wurde für {count, plural, one {{count} Kontakt} other {{count} Kontakte}} gestartet. Den Fortschritt sehen Sie auf der Seite „Anreicherungsaufträge“.",
+      "targetsStarted": "Die Anreicherung wurde für {count, plural, one {{count} Zielperson} other {{count} Zielpersonen}} gestartet. Den Fortschritt sehen Sie auf der Seite „Anreicherungsaufträge“.",
+      "failed": "Die Sammelanreicherung konnte nicht gestartet werden"
+    },
+    "fields": {
+      "intro": "Wählen Sie die Daten aus, die ergänzt werden sollen. Firecrawl sucht sie im Web.",
+      "customTitle": "Eigenes Feld hinzufügen",
+      "customName": "Feldname (z. B. Anzahl der Mitarbeiter)",
+      "customDescription": "Beschreibung (optional)",
+      "add": "Feld hinzufügen",
+      "start": "Anreicherung starten ({count, plural, one {{count} Feld} other {{count} Felder}})"
+    },
+    "field": {
+      "position": "Position / Berufsbezeichnung",
+      "website": "Website des Unternehmens",
+      "company": "Name des Unternehmens",
+      "company_website": "Website des Unternehmens",
+      "personal_website": "Persönliche Website",
+      "social_linkedin": "LinkedIn-URL",
+      "social_twitter": "Twitter-/X-URL",
+      "social_x": "Twitter-/X-URL",
+      "social_facebook": "Facebook-URL",
+      "social_instagram": "Instagram-URL",
+      "company_description": "Beschreibung des Unternehmens",
+      "description": "Beschreibung",
+      "office_phone": "Bürotelefon",
+      "mobile_phone": "Mobiltelefon",
+      "email": "E-Mail",
+      "personal_email": "Private E-Mail",
+      "company_email": "E-Mail des Unternehmens",
+      "company_phone": "Telefon des Unternehmens",
+      "city": "Stadt",
+      "country": "Land",
+      "industry": "Branche",
+      "employees": "Mitarbeiter"
+    },
+    "drawer": {
+      "description": "Firecrawl durchsucht das Web und ergänzt fehlende Kontaktdaten.",
+      "addEmail": "Fügen Sie diesem Kontakt eine E-Mail-Adresse hinzu, um die Anreicherung zu ermöglichen.",
+      "noEmail": "Dieser Kontakt hat keine E-Mail-Adresse.",
+      "review": "Prüfen Sie die gefundenen Daten. Entfernen Sie das Häkchen bei Feldern, die Sie nicht übernehmen möchten.",
+      "field": "Feld",
+      "current": "Aktuell",
+      "enriched": "Gefunden",
+      "confidence": "Konfidenz {percent}",
+      "emptyValue": "leer",
+      "source": "Quelle",
+      "applying": "Wird übernommen…",
+      "apply": "{count, plural, one {{count} Feld} other {{count} Felder}} übernehmen",
+      "discard": "Verwerfen",
+      "applied": "Der Kontakt wurde angereichert",
+      "failed": "Die Anreicherung ist fehlgeschlagen",
+      "applyFailed": "Die gefundenen Daten konnten nicht übernommen werden"
+    },
+    "jobs": {
+      "title": "Anreicherungsaufträge",
+      "targetsTitle": "Anreicherungsaufträge für Zielpersonen",
+      "refresh": "Aktualisieren",
+      "count": "{count, plural, one {{count} Anreicherungsauftrag} other {{count} Anreicherungsaufträge}}",
+      "contact": "Kontakt",
+      "target": "Zielperson",
+      "fields": "Felder",
+      "started": "Gestartet",
+      "by": "Von",
+      "emptyContacts": "Noch keine Anreicherungsaufträge. Starten Sie einen über die Kontaktliste.",
+      "emptyTargets": "Noch keine Anreicherungsaufträge. Starten Sie einen über die Liste der Zielpersonen.",
+      "retry": "Erneut versuchen",
+      "retryQueued": "Der neue Versuch ist eingeplant. Aktualisieren Sie die Seite, um den Status zu sehen.",
+      "retryFailed": "Der neue Versuch konnte nicht gestartet werden"
+    },
+    "noApiKey": {
+      "title": "API-Schlüssel erforderlich",
+      "description": "Für die Anreicherung sind API-Schlüssel nötig. Hinterlegen Sie sie in Ihrem Profil oder bitten Sie Ihren Administrator um einen systemweiten Schlüssel.",
+      "settings": "Zu den Einstellungen"
+    },
+    "targetContacts": {
+      "enriched": "Angereichert",
+      "add": "Kontakt hinzufügen",
+      "adding": "Wird hinzugefügt…",
+      "added": "Der Kontakt wurde hinzugefügt",
+      "addFailed": "Der Kontakt konnte nicht hinzugefügt werden",
+      "empty": "Noch keine Kontakte. Starten Sie die Anreicherung, um Kontakte der Führungsebene zu finden, oder fügen Sie einen manuell hinzu.",
+      "namePlaceholder": "Anna Müller",
+      "jobTitle": "Position",
+      "linkedin": "LinkedIn"
     }
   }
 }

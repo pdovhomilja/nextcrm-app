@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import H2Title from "@/components/typography/h2";
 
 import { ProjectsDataTable } from "../table-components/data-table";
-import { columns } from "../table-components/columns";
 import { getTranslations } from "next-intl/server";
 
 const ProjectsView = async () => {
@@ -41,7 +40,7 @@ const ProjectsView = async () => {
       </div>
       <div className="pt-2 space-y-3">
         <H2Title>{t("projects")}</H2Title>
-        <ProjectsDataTable data={boards} columns={columns} />
+        <ProjectsDataTable data={boards} />
       </div>
     </>
   );

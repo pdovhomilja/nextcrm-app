@@ -95,7 +95,8 @@
     "low": "Lav",
     "medium": "Middels",
     "high": "Høy",
-    "critical": "Kritisk"
+    "critical": "Kritisk",
+    "normal": "Normal"
   },
   "LanguageSelector": {
     "english": "Engelsk",
@@ -222,6 +223,14 @@
       "rejectTitle": "Avvis tilbud – {name}",
       "rejectPlaceholder": "Hva må endres? (sendes til selgeren)",
       "rejectQuote": "Avvis tilbud"
+    },
+    "related": {
+      "createTask": "Opprett ny oppgave",
+      "createTaskDescription": "Opprett en ny oppgave for denne kunden med ansvarlig bruker, frist og prioritet",
+      "noTasks": "Fant ingen tildelte oppgaver",
+      "noDocuments": "Fant ingen tildelte dokumenter",
+      "noInvoices": "Fant ingen tildelte fakturaer",
+      "newInvoice": "Ny faktura"
     }
   },
   "CrmAccountForm": {
@@ -545,7 +554,22 @@
     "tasks": {
       "title": "Oppgaver",
       "description": "Administrer oppgavene dine",
-      "newTask": "Ny oppgave"
+      "newTask": "Ny oppgave",
+      "userTitle": "Oppgavene til {name}",
+      "userDescription": "Alt du trenger å vite om oppgavene",
+      "filterPlaceholder": "Filtrer oppgaver...",
+      "deleted": "Oppgaven er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av oppgaven",
+      "status": {
+        "ACTIVE": "Aktiv",
+        "PENDING": "Venter",
+        "COMPLETE": "Fullført"
+      },
+      "label": {
+        "bug": "Feil",
+        "feature": "Funksjon",
+        "documentation": "Dokumentasjon"
+      }
     },
     "newProject": {
       "trigger": "Nytt prosjekt",
@@ -591,25 +615,28 @@
     "dataTable": {
       "filterPlaceholder": "Filtrer prosjekter...",
       "visibility": "Synlighet",
-      "reset": "Nullstill",
-      "view": "Visning",
-      "toggleColumns": "Vis/skjul kolonner",
-      "rowsSelected": "{selected} av {total} rad(er) valgt.",
-      "rowsPerPage": "Rader per side",
-      "goToFirst": "Gå til første side",
-      "goToPrev": "Gå til forrige side",
-      "goToNext": "Gå til neste side",
-      "goToLast": "Gå til siste side",
       "viewDetail": "Vis detaljer",
-      "edit": "Rediger",
       "watchProject": "Følg prosjekt",
       "stopWatching": "Slutt å følge",
-      "delete": "Slett",
-      "openMenu": "Åpne meny",
       "editProject": "Rediger prosjekt",
       "editProjectDesc": "Rediger prosjektdetaljer",
       "deleteError": "Kunne ikke slette prosjektet",
-      "watchError": "Kunne ikke oppdatere følgestatus"
+      "watchError": "Kunne ikke oppdatere følgestatus",
+      "dateCreated": "Opprettet dato",
+      "deleted": "Prosjektet {title} er slettet",
+      "watched": "Du følger nå prosjektet {title}",
+      "unwatched": "Du følger ikke lenger prosjektet {title}"
+    },
+    "taskDocuments": {
+      "filterPlaceholder": "Dokumentnavn ...",
+      "connect": "Knytt til oppgave",
+      "disconnect": "Koble fra oppgave",
+      "connected": "Dokumentet er knyttet til oppgaven",
+      "connectFailed": "Noe gikk galt da dokumentet skulle knyttes til oppgaven",
+      "disconnected": "Dokumentet er koblet fra oppgaven",
+      "disconnectFailed": "Noe gikk galt da dokumentet skulle kobles fra oppgaven",
+      "title": "Oppgavens dokumenter ({count})",
+      "available": "Tilgjengelige dokumenter ({count})"
     }
   },
   "DocumentsPage": {
@@ -620,7 +647,37 @@
     "uploadOther": "Last opp annet",
     "dataTable": {
       "filterPlaceholder": "Filtrer dokumenter...",
-      "reset": "Nullstill"
+      "reset": "Nullstill",
+      "searchContent": "Innhold",
+      "contentPlaceholder": "Søk i navn og sammendrag...",
+      "summaryPending": "Lager sammendrag...",
+      "details": "Detaljer",
+      "viewFile": "Vis fil",
+      "fileType": "FIL",
+      "deleted": "Dokumentet er slettet",
+      "deleteFailed": "Noe gikk galt under sletting av dokumentet."
+    },
+    "type": {
+      "RECEIPT": "Kvittering",
+      "CONTRACT": "Kontrakt",
+      "OFFER": "Tilbud",
+      "OTHER": "Annet"
+    },
+    "status": {
+      "PENDING": "Venter",
+      "PROCESSING": "Behandles",
+      "READY": "Klar",
+      "FAILED": "Mislyktes"
+    },
+    "batch": {
+      "linkAccount": "Knytt til kunde",
+      "changeType": "Endre type",
+      "deleted": "{count, plural, one {{count} dokument} other {{count} dokumenter}} slettet",
+      "deleteFailed": "Kunne ikke slette dokumentene",
+      "typeUpdated": "Type endret for {count, plural, one {{count} dokument} other {{count} dokumenter}}",
+      "typeFailed": "Kunne ikke endre typen",
+      "linked": "{count, plural, one {{count} dokument} other {{count} dokumenter}} knyttet til kunden",
+      "linkFailed": "Kunne ikke knytte dokumentene"
     }
   },
   "EmployeesPage": {
@@ -820,7 +877,8 @@
       "total": "Totalt",
       "status": "Status",
       "type": "Type",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "empty": "Fant ingen fakturaer"
     },
     "form": {
       "account": "Kunde",
@@ -1237,7 +1295,12 @@
       "status": "Status",
       "surname": "Etternavn",
       "title": "Tittel",
-      "type": "Type"
+      "type": "Type",
+      "date": "Dato",
+      "document": "Dokument",
+      "documentName": "Dokumentnavn",
+      "dueDate": "Frist",
+      "priority": "Prioritet"
     },
     "errors": {
       "unauthorized": "Du er ikke logget inn",
@@ -1263,7 +1326,27 @@
       "deleteUser": "Kunne ikke slette brukeren",
       "revokeTokens": "Kunne ikke trekke tilbake API-tokener",
       "removeOwnAdminRole": "Du kan ikke fjerne din egen administratorrolle",
-      "updateRole": "Kunne ikke endre brukerrollen"
+      "updateRole": "Kunne ikke endre brukerrollen",
+      "deleteProject": "Kunne ikke slette prosjektet",
+      "watchProject": "Kunne ikke følge prosjektet",
+      "unwatchProject": "Kunne ikke slutte å følge prosjektet",
+      "deleteTask": "Kunne ikke slette oppgaven",
+      "taskNotFound": "Fant ikke oppgaven",
+      "crmTaskNotFound": "Fant ikke CRM-oppgaven",
+      "assignDocument": "Kunne ikke knytte dokumentet til oppgaven",
+      "disconnectDocument": "Kunne ikke koble dokumentet fra oppgaven",
+      "assignDocumentCrm": "Kunne ikke knytte dokumentet til CRM-oppgaven",
+      "disconnectDocumentCrm": "Kunne ikke koble dokumentet fra CRM-oppgaven",
+      "addTargets": "Kunne ikke legge målene til i listen",
+      "removeTarget": "Kunne ikke fjerne målet fra listen",
+      "contactNotFound": "Fant ikke kontakten",
+      "contactNoEmail": "Kontakten har ingen e-postadresse. Legg til en for å kunne berike kontakten.",
+      "maxContacts": "Høyst 100 kontakter om gangen",
+      "maxTargets": "Høyst 100 mål om gangen",
+      "enrichmentKey": "Variabelen E2B_API_KEY er ikke satt på serveren, og uten den kan ikke flere mål berikes samtidig.",
+      "noValidFields": "Ingen av de valgte feltene kan lagres",
+      "unknownFields": "Ukjente felt: {fields}",
+      "nameOrEmail": "Fyll inn navn eller e-post"
     }
   },
   "CampaignsPage": {
@@ -1324,7 +1407,136 @@
       "descriptionPlaceholder": "En liste over mål for kampanjen i 1. kvartal",
       "nameRequired": "Navn er påkrevd.",
       "created": "Mållisten er opprettet",
-      "creating": "Oppretter..."
+      "creating": "Oppretter...",
+      "notFound": "Fant ikke mållisten",
+      "detailTitle": "Målliste: {name}",
+      "detailDescription": "Vis og administrer målene i denne listen",
+      "id": "ID:",
+      "noValue": "Ikke angitt",
+      "createdBy": "Opprettet av",
+      "createdOn": "Opprettet",
+      "targets": "Mål ({count})",
+      "addTarget": "+ Legg til mål",
+      "noTargets": "Denne listen har ingen mål ennå.",
+      "noContactInfo": "Ingen kontaktinformasjon",
+      "removed": "Målet er fjernet fra listen",
+      "add": {
+        "title": "Legg til mål i listen",
+        "description": "Velg mål som skal legges til i denne listen. Mål som allerede er lagt til, vises ikke.",
+        "searchPlaceholder": "Søk etter navn, e-post eller bedrift...",
+        "selectAll": "Velg alle ({count})",
+        "loading": "Laster inn mål...",
+        "loadFailed": "Kunne ikke laste inn målene",
+        "empty": "Ingen mål tilgjengelig.",
+        "selected": "{count, plural, one {{count} mål} other {{count} mål}} valgt",
+        "submit": "Legg til valgte ({count})",
+        "adding": "Legger til...",
+        "added": "{count, plural, one {{count} mål} other {{count} mål}} er lagt til i listen"
+      }
+    }
+  },
+  "Enrichment": {
+    "withAi": "Berik med KI",
+    "enrich": "Berik",
+    "starting": "Starter…",
+    "started": "Berikingen er startet. Du får beskjed når den er ferdig",
+    "startFailed": "Kunne ikke starte berikingen",
+    "needsEmail": "Legg til en e-postadresse for å kunne berike",
+    "status": {
+      "PENDING": "Venter",
+      "RUNNING": "Pågår",
+      "COMPLETED": "Fullført",
+      "FAILED": "Mislyktes",
+      "SKIPPED": "Hoppet over"
+    },
+    "bulk": {
+      "description": "Velg feltene som skal berikes. Berikingen kjører i bakgrunnen. Bare tomme felter fylles ut, og eksisterende data overskrives aldri.",
+      "contactsDescription": "Velg feltene som skal berikes. Firecrawl kjører i bakgrunnen. Bare tomme felter fylles ut, og eksisterende data overskrives aldri.",
+      "contactsStarted": "Berikingen er startet for {count, plural, one {{count} kontakt} other {{count} kontakter}}. Følg fremdriften på siden Berikingsjobber.",
+      "targetsStarted": "Berikingen er startet for {count, plural, one {{count} mål} other {{count} mål}}. Følg fremdriften på siden Berikingsjobber.",
+      "failed": "Kunne ikke starte samlet beriking"
+    },
+    "fields": {
+      "intro": "Velg opplysningene som skal fylles ut. Firecrawl finner dem på nettet.",
+      "customTitle": "Legg til eget felt",
+      "customName": "Feltnavn (f.eks. Antall ansatte)",
+      "customDescription": "Beskrivelse (valgfritt)",
+      "add": "Legg til felt",
+      "start": "Start beriking ({count, plural, one {{count} felt} other {{count} felter}})"
+    },
+    "field": {
+      "position": "Stilling",
+      "website": "Bedriftens nettsted",
+      "company": "Bedriftsnavn",
+      "company_website": "Bedriftens nettsted",
+      "personal_website": "Personlig nettsted",
+      "social_linkedin": "LinkedIn-URL",
+      "social_twitter": "Twitter-/X-URL",
+      "social_x": "Twitter-/X-URL",
+      "social_facebook": "Facebook-URL",
+      "social_instagram": "Instagram-URL",
+      "company_description": "Beskrivelse av bedriften",
+      "description": "Beskrivelse",
+      "office_phone": "Kontortelefon",
+      "mobile_phone": "Mobiltelefon",
+      "email": "E-post",
+      "personal_email": "Privat e-post",
+      "company_email": "Bedriftens e-post",
+      "company_phone": "Bedriftens telefon",
+      "city": "By",
+      "country": "Land",
+      "industry": "Bransje",
+      "employees": "Ansatte"
+    },
+    "drawer": {
+      "description": "Firecrawl søker på nettet og fyller ut opplysninger som mangler om kontakten.",
+      "addEmail": "Legg til en e-postadresse på denne kontakten for å kunne berike den.",
+      "noEmail": "Denne kontakten har ingen e-postadresse.",
+      "review": "Se gjennom opplysningene. Fjern haken ved felter du ikke vil bruke.",
+      "field": "Felt",
+      "current": "Nåværende",
+      "enriched": "Funnet",
+      "confidence": "Konfidens {percent}",
+      "emptyValue": "tomt",
+      "source": "Kilde",
+      "applying": "Tar i bruk…",
+      "apply": "Bruk {count, plural, one {{count} felt} other {{count} felter}}",
+      "discard": "Forkast",
+      "applied": "Kontakten er beriket",
+      "failed": "Berikingen mislyktes",
+      "applyFailed": "Kunne ikke ta i bruk opplysningene"
+    },
+    "jobs": {
+      "title": "Berikingsjobber",
+      "targetsTitle": "Berikingsjobber for mål",
+      "refresh": "Oppdater",
+      "count": "{count, plural, one {{count} berikingsjobb} other {{count} berikingsjobber}}",
+      "contact": "Kontakt",
+      "target": "Mål",
+      "fields": "Felter",
+      "started": "Startet",
+      "by": "Av",
+      "emptyContacts": "Ingen berikingsjobber ennå. Start en fra kontaktlisten.",
+      "emptyTargets": "Ingen berikingsjobber ennå. Start en fra oversikten over mål.",
+      "retry": "Prøv igjen",
+      "retryQueued": "Nytt forsøk er lagt i kø. Oppdater siden for å se statusen.",
+      "retryFailed": "Kunne ikke prøve på nytt"
+    },
+    "noApiKey": {
+      "title": "API-nøkler mangler",
+      "description": "Beriking krever API-nøkler. Legg dem inn i profilen din, eller be administratoren om å sette en nøkkel for hele systemet.",
+      "settings": "Gå til innstillinger"
+    },
+    "targetContacts": {
+      "enriched": "Beriket",
+      "add": "Legg til kontakt",
+      "adding": "Legger til…",
+      "added": "Kontakten er lagt til",
+      "addFailed": "Kunne ikke legge til kontakten",
+      "empty": "Ingen kontakter ennå. Kjør beriking for å finne kontakter i ledelsen, eller legg til en manuelt.",
+      "namePlaceholder": "Kari Nordmann",
+      "jobTitle": "Stilling",
+      "linkedin": "LinkedIn"
     }
   }
 }

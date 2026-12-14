@@ -17,6 +17,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface Target {
   id: string;
@@ -40,6 +42,9 @@ const AddTargetToListModal = ({
   onOpenChange,
 }: AddTargetToListModalProps) => {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage.targetLists");
+  const tTable = useTranslations("DataTable");
+  const tCommon = useTranslations("Common");
   const [allTargets, setAllTargets] = useState<Target[]>([]);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
@@ -52,20 +57,20 @@ const AddTargetToListModal = ({
       try {
         setAllTargets(await getTargets());
       } catch {
-        toast.error("Failed to load targets");
+        toast.error(t("add.loadFailed"));
       }
     });
-  }, [open]);
+  }, [open, t]);
 
-  const targets = allTargets.filter((t) => !existingTargetIds.includes(t.id));
+  const targets = allTargets.filter((target) => !existingTargetIds.includes(target.id));
 
-  const filtered = targets.filter((t) => {
+  const filtered = targets.filter((target) => {
     const q = search.toLowerCase();
     return (
-      t.first_name?.toLowerCase().includes(q) ||
-      t.last_name?.toLowerCase().includes(q) ||
-      t.email?.toLowerCase().includes(q) ||
-      t.company?.toLowerCase().includes(q)
+      target.first_name?.toLowerCase().includes(q) ||
+      target.last_name?.toLowerCase().includes(q) ||
+      target.email?.toLowerCase().includes(q) ||
+      target.company?.toLowerCase().includes(q)
     );
   });
 
@@ -76,14 +81,14 @@ const AddTargetToListModal = ({
   };
 
   const allFilteredSelected =
-    filtered.length > 0 && filtered.every((t) => selected.includes(t.id));
-  const someFilteredSelected = filtered.some((t) => selected.includes(t.id));
+    filtered.length > 0 && filtered.every((target) => selected.includes(target.id));
+  const someFilteredSelected = filtered.some((target) => selected.includes(target.id));
 
   const toggleAll = () => {
     if (allFilteredSelected) {
-      setSelected((prev) => prev.filter((id) => !filtered.some((t) => t.id === id)));
+      setSelected((prev) => prev.filter((id) => !filtered.some((target) => target.id === id)));
     } else {
-      const newIds = filtered.map((t) => t.id);
+      const newIds = filtered.map((target) => target.id);
       setSelected((prev) => Array.from(new Set([...prev, ...newIds])));
     }
   };
@@ -94,10 +99,10 @@ const AddTargetToListModal = ({
     const result = await addTargetsToList(targetListId, selected);
     setIsLoading(false);
     if (result.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
       return;
     }
-    toast.success(`Added ${selected.length} target(s) to the list`);
+    toast.success(t("add.added", { count: selected.length }));
     setSelected([]);
     setSearch("");
     onOpenChange(false);
@@ -108,14 +113,14 @@ const AddTargetToListModal = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Add Targets to List</DialogTitle>
+          <DialogTitle>{t("add.title")}</DialogTitle>
           <DialogDescription>
-            Select targets to add to this list. Already-added targets are not shown.
+            {t("add.description")}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <Input
-            placeholder="Search by name, email or company..."
+            placeholder={t("add.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             disabled={isFetching}
@@ -129,36 +134,36 @@ const AddTargetToListModal = ({
                 checked={allFilteredSelected ? true : someFilteredSelected ? "indeterminate" : false}
                 onCheckedChange={toggleAll}
               />
-              <span className="text-sm font-medium">Select all ({filtered.length})</span>
+              <span className="text-sm font-medium">{t("add.selectAll", { count: filtered.length })}</span>
             </div>
           )}
           <ScrollArea className="h-72 rounded-md border p-2">
             {isFetching ? (
-              <p className="text-sm text-muted-foreground p-2">Loading targets...</p>
+              <p className="text-sm text-muted-foreground p-2">{t("add.loading")}</p>
             ) : filtered.length === 0 ? (
-              <p className="text-sm text-muted-foreground p-2">No targets available.</p>
+              <p className="text-sm text-muted-foreground p-2">{t("add.empty")}</p>
             ) : (
               <div className="space-y-1">
-                {filtered.map((t) => (
+                {filtered.map((target) => (
                   <div
-                    key={t.id}
+                    key={target.id}
                     className="flex items-center space-x-3 rounded-md px-2 py-1.5 hover:bg-accent cursor-pointer"
-                    onClick={() => toggle(t.id)}
+                    onClick={() => toggle(target.id)}
                   >
                     <Checkbox
-                      checked={selected.includes(t.id)}
-                      onCheckedChange={() => toggle(t.id)}
+                      checked={selected.includes(target.id)}
+                      onCheckedChange={() => toggle(target.id)}
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">
-                        {t.first_name} {t.last_name}
+                        {target.first_name} {target.last_name}
                       </p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {t.email || t.company || "No contact info"}
+                        {target.email || target.company || t("noContactInfo")}
                       </p>
                     </div>
-                    {t.company && (
-                      <span className="text-xs text-muted-foreground shrink-0">{t.company}</span>
+                    {target.company && (
+                      <span className="text-xs text-muted-foreground shrink-0">{target.company}</span>
                     )}
                   </div>
                 ))}
@@ -166,7 +171,7 @@ const AddTargetToListModal = ({
             )}
           </ScrollArea>
           {selected.length > 0 && (
-            <p className="text-xs text-muted-foreground">{selected.length} target(s) selected</p>
+            <p className="text-xs text-muted-foreground">{t("add.selected", { count: selected.length })}</p>
           )}
         </div>
         <DialogFooter>
@@ -175,13 +180,13 @@ const AddTargetToListModal = ({
             onClick={() => onOpenChange(false)}
             disabled={isLoading}
           >
-            Cancel
+            {tCommon("cancel")}
           </Button>
           <Button
             onClick={handleSubmit}
             disabled={isLoading || selected.length === 0}
           >
-            {isLoading ? "Adding..." : `Add Selected (${selected.length})`}
+            {isLoading ? t("add.adding") : t("add.submit", { count: selected.length })}
           </Button>
         </DialogFooter>
       </DialogContent>

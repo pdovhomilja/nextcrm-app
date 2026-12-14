@@ -11,6 +11,11 @@ import { EnrichFieldSelector } from "../../components/EnrichFieldSelector";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
 import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
+import { isolate } from "@/i18n/isolate";
+import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
+import { fieldLabel } from "@/lib/enrichment/presets/field-label";
 
 type Step = "select" | "progress" | "diff";
 
@@ -49,6 +54,9 @@ export function EnrichContactDrawer({
   onOpenChange,
   onApplied,
 }: EnrichContactDrawerProps) {
+  const t = useTranslations("Enrichment");
+  const tTable = useTranslations("DataTable");
+  const tCommon = useTranslations("Common");
   const [step, setStep] = useState<Step>("select");
   const [messages, setMessages] = useState<AgentMessage[]>([]);
   const [result, setResult] = useState<StoredEnrichmentResult | null>(null);
@@ -90,7 +98,7 @@ export function EnrichContactDrawer({
         setStep("select");
         return;
       }
-      toast.error(err.error ?? "Failed to start enrichment");
+      toast.error(err.error ? listErrorText(tTable, err.error) : t("startFailed"));
       setStep("select");
       return;
     }
@@ -120,7 +128,8 @@ export function EnrichContactDrawer({
         } else if (event.type === "complete") {
           setStep("diff");
         } else if (event.type === "error") {
-          toast.error(event.error);
+          console.error(event.error);
+          toast.error(t("drawer.failed"));
           setStep("select");
         }
       }
@@ -152,12 +161,12 @@ export function EnrichContactDrawer({
     });
 
     if (res.ok) {
-      toast.success("Contact enriched successfully");
+      toast.success(t("drawer.applied"));
       onApplied();
       handleClose(false);
     } else {
       const err = await res.json();
-      toast.error(err.error ?? "Failed to apply enrichment");
+      toast.error(err.error ? listErrorText(tTable, err.error) : t("drawer.applyFailed"));
     }
     setApplying(false);
   };
@@ -171,18 +180,18 @@ export function EnrichContactDrawer({
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-orange-500" />
-            Enrich with AI
+            {t("withAi")}
           </SheetTitle>
           <SheetDescription>
             {noEmail
-              ? "Add an email to this contact to enable enrichment."
-              : "Firecrawl searches the web to fill in missing contact details."}
+              ? t("drawer.addEmail")
+              : t("drawer.description")}
           </SheetDescription>
         </SheetHeader>
 
         {noEmail && (
           <div className="mt-4 text-sm text-muted-foreground">
-            No email address found on this contact.
+            {t("drawer.noEmail")}
           </div>
         )}
 
@@ -214,7 +223,7 @@ export function EnrichContactDrawer({
               <div ref={scrollRef} />
             </ScrollArea>
             <Button variant="outline" size="sm" onClick={handleCancel}>
-              Cancel
+              {tCommon("cancel")}
             </Button>
           </div>
         )}
@@ -222,21 +231,22 @@ export function EnrichContactDrawer({
         {step === "diff" && result && (
           <div className="mt-4 space-y-4">
             <p className="text-sm text-muted-foreground">
-              Review enriched data. Uncheck any fields you don&apos;t want to apply.
+              {t("drawer.review")}
             </p>
             <ScrollArea className="h-[380px]">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="text-muted-foreground text-xs">
                     <th className="text-start pb-2 w-6"></th>
-                    <th className="text-start pb-2">Field</th>
-                    <th className="text-start pb-2 text-muted-foreground">Current</th>
-                    <th className="text-start pb-2">Enriched</th>
+                    <th className="text-start pb-2">{t("drawer.field")}</th>
+                    <th className="text-start pb-2 text-muted-foreground">{t("drawer.current")}</th>
+                    <th className="text-start pb-2">{t("drawer.enriched")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {Object.entries(result.enrichments).map(([fieldName, enrichment]) => {
                     const currentValue = (contactCurrentData as Record<string, string | null | undefined>)[fieldName];
+                    const percent = `${Math.round(enrichment.confidence * 100)}%`;
                     return (
                       <tr key={fieldName} className="border-t">
                         <td className="py-2">
@@ -251,14 +261,14 @@ export function EnrichContactDrawer({
                             }}
                           />
                         </td>
-                        <td className="py-2 pe-2 font-medium capitalize whitespace-nowrap">
-                          {fieldName.replace(/_/g, " ")}
-                          <div className="text-xs text-muted-foreground font-normal">
-                            {Math.round(enrichment.confidence * 100)}% confident
+                        <td className="py-2 pe-2 font-medium">
+                          {fieldLabel(t, CONTACT_PRESET_FIELDS, fieldName)}
+                          <div className="text-xs text-muted-foreground font-normal capitalize">
+                            {isolate(t("drawer.confidence", { percent }), percent)}
                           </div>
                         </td>
                         <td className="py-2 pe-2 text-muted-foreground max-w-[100px] truncate">
-                          {currentValue ?? <span className="italic text-xs">empty</span>}
+                          {currentValue ?? <span className="italic text-xs">{t("drawer.emptyValue")}</span>}
                         </td>
                         <td className="py-2">
                           <div className="font-medium">{String(enrichment.value)}</div>
@@ -266,7 +276,7 @@ export function EnrichContactDrawer({
                             <a href={enrichment.source} target="_blank" rel="noopener noreferrer"
                               className="text-xs text-blue-500 inline-flex items-center gap-0.5 mt-0.5">
                               <ExternalLink className="h-3 w-3 rtl:-scale-x-100" />
-                              Source
+                              {t("drawer.source")}
                             </a>
                           )}
                         </td>
@@ -284,11 +294,11 @@ export function EnrichContactDrawer({
                 onClick={handleApply}
               >
                 <CheckCircle className="h-4 w-4 me-1" />
-                {applying ? "Applying…" : `Apply ${selectedApply.size} fields`}
+                {applying ? t("drawer.applying") : t("drawer.apply", { count: selectedApply.size })}
               </Button>
               <Button variant="outline" onClick={() => handleClose(false)}>
                 <XCircle className="h-4 w-4 me-1" />
-                Discard
+                {t("drawer.discard")}
               </Button>
             </div>
           </div>

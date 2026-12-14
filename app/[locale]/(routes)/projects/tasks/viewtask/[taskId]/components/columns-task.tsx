@@ -11,12 +11,15 @@ import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
 import { DataTableRowActionsTasks } from "./data-table-row-actions-tasks";
+import type { useTranslations } from "next-intl";
 
-export const columnsTask: ColumnDef<Task>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumnsTask = (t: Translate): ColumnDef<Task>[] => [
   {
     accessorKey: "assigned_to_user",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
@@ -24,7 +27,7 @@ export const columnsTask: ColumnDef<Task>[] = [
         {
           //@ts-ignore
           //TODO: fix this - must change schema but problem is if value is null now. You must change db
-          row.original.assigned_to_user.name ?? "Unassigned"
+          row.original.assigned_to_user.name ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -33,8 +36,9 @@ export const columnsTask: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "document_name",
+    meta: { title: t("DataTable.columns.documentName") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Document name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.documentName")} />
     ),
     cell: ({ row }) => {
       const label = labels.find(
@@ -43,7 +47,11 @@ export const columnsTask: ColumnDef<Task>[] = [
 
       return (
         <div className="flex space-x-2">
-          {label && <Badge variant="outline">{label.label}</Badge>}
+          {label && (
+            <Badge variant="outline">
+              {t(`ProjectsPage.tasks.label.${label.value}`)}
+            </Badge>
+          )}
           <span className="max-w-[500px] truncate font-medium">
             {row.original.document_name}
           </span>

@@ -13,30 +13,19 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { InvoicesTable } from "@/app/[locale]/(routes)/invoices/components/invoices-table";
+import { useTranslations } from "next-intl";
 
 interface InvoicesViewProps {
   data: any;
   accountId?: string;
-  statusLabels?: Record<string, string>;
-  tableLabels?: {
-    number?: string;
-    account?: string;
-    issueDate?: string;
-    dueDate?: string;
-    total?: string;
-    status?: string;
-    type?: string;
-    currency?: string;
-  };
 }
 
 const InvoicesView = ({
   data,
   accountId,
-  statusLabels,
-  tableLabels,
 }: InvoicesViewProps) => {
   const router = useRouter();
+  const t = useTranslations();
 
   return (
     <Card>
@@ -47,7 +36,7 @@ const InvoicesView = ({
               onClick={() => router.push("/invoices")}
               className="cursor-pointer"
             >
-              Invoices
+              {t("InvoicesPage.title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -55,7 +44,7 @@ const InvoicesView = ({
             <Link href={`/invoices/new?accountId=${accountId}`}>
               <Button size="sm">
                 <Plus className="me-2 h-4 w-4" />
-                New invoice
+                {t("CrmPage.related.newInvoice")}
               </Button>
             </Link>
           )}
@@ -64,12 +53,10 @@ const InvoicesView = ({
       </CardHeader>
       <CardContent>
         {!data || data.length === 0 ? (
-          "No assigned invoices found"
+          t("CrmPage.related.noInvoices")
         ) : (
           <InvoicesTable
             invoices={data}
-            statusLabels={statusLabels}
-            tableLabels={tableLabels}
           />
         )}
       </CardContent>

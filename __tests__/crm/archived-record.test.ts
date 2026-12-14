@@ -253,7 +253,7 @@ const SCOPED = [
   ["opportunity", getArchivedOpportunity, getOpportunity, restoreOpportunity, OPP, "crm_Opportunities", OpportunityView, "opportunityId", "Opportunity not found"],
   ["contract", getArchivedContract, getContract, restoreContract, CTR, "crm_Contracts", ContractPage, "contractId", "Contract not found"],
   ["target", getArchivedTarget, getTarget, restoreTarget, TGT, "crm_Targets", TargetViewPage, "targetId", "Target not found"],
-  ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "Target list not found"],
+  ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "notFound"],
 ] as const;
 
 describe.each(SCOPED)("archived %s page", (entityType, getArchived, getLive, restore, IDS, model, page, param, notFound) => {

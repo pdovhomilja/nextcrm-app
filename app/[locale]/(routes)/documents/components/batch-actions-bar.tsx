@@ -18,6 +18,8 @@ import { DocumentSystemType } from "@prisma/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { DocumentRow } from "../data/schema";
+import { useTranslations } from "next-intl";
+import { documentSystemTypes } from "../data/data";
 
 interface BatchActionsBarProps {
   table: Table<DocumentRow>;
@@ -28,6 +30,8 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const t = useTranslations("DocumentsPage");
+  const tTable = useTranslations("DataTable");
 
   const selectedRows = table.getFilteredSelectedRowModel().rows;
   const selectedIds = selectedRows.map((r) => r.original.id);
@@ -40,10 +44,10 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
       setLoading(true);
       await bulkDeleteDocuments(selectedIds);
       table.toggleAllRowsSelected(false);
-      toast.success(`${count} document(s) deleted`);
+      toast.success(t("batch.deleted", { count }));
       router.refresh();
     } catch {
-      toast.error("Failed to delete documents");
+      toast.error(t("batch.deleteFailed"));
     } finally {
       setLoading(false);
       setDeleteOpen(false);
@@ -53,20 +57,20 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
   const handleChangeType = async (type: string) => {
     try {
       await bulkChangeType(selectedIds, type as DocumentSystemType);
-      toast.success(`Type updated for ${count} document(s)`);
+      toast.success(t("batch.typeUpdated", { count }));
       router.refresh();
     } catch {
-      toast.error("Failed to update type");
+      toast.error(t("batch.typeFailed"));
     }
   };
 
   const handleLinkAccount = async (accountId: string) => {
     try {
       await bulkLinkToAccount(selectedIds, accountId);
-      toast.success(`${count} document(s) linked to account`);
+      toast.success(t("batch.linked", { count }));
       router.refresh();
     } catch {
-      toast.error("Failed to link documents");
+      toast.error(t("batch.linkFailed"));
     }
   };
 
@@ -79,11 +83,11 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
         loading={loading}
       />
       <div className="flex items-center gap-3 rounded-md border bg-muted/50 px-4 py-2 text-sm">
-        <span className="font-medium">{count} selected</span>
+        <span className="font-medium">{tTable("selectedCount", { count })}</span>
 
         <Select onValueChange={handleLinkAccount}>
-          <SelectTrigger className="h-8 w-[160px]">
-            <SelectValue placeholder="Link to Account" />
+          <SelectTrigger className="h-8 w-auto min-w-[160px]">
+            <SelectValue placeholder={t("batch.linkAccount")} />
           </SelectTrigger>
           <SelectContent>
             {accounts.map((a) => (
@@ -95,14 +99,15 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
         </Select>
 
         <Select onValueChange={handleChangeType}>
-          <SelectTrigger className="h-8 w-[140px]">
-            <SelectValue placeholder="Change Type" />
+          <SelectTrigger className="h-8 w-auto min-w-[140px]">
+            <SelectValue placeholder={t("batch.changeType")} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="RECEIPT">Receipt</SelectItem>
-            <SelectItem value="CONTRACT">Contract</SelectItem>
-            <SelectItem value="OFFER">Offer</SelectItem>
-            <SelectItem value="OTHER">Other</SelectItem>
+            {documentSystemTypes.map(({ value }) => (
+              <SelectItem key={value} value={value}>
+                {t(`type.${value}`)}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
@@ -111,7 +116,7 @@ export function BatchActionsBar({ table, accounts }: BatchActionsBarProps) {
           size="sm"
           onClick={() => setDeleteOpen(true)}
         >
-          Delete
+          {tTable("actions.delete")}
         </Button>
       </div>
     </>
