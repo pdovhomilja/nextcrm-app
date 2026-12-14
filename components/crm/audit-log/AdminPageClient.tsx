@@ -19,6 +19,7 @@ type Props = Omit<React.ComponentProps<typeof AuditAdminTable>, "onRestore">;
 
 export function AdminAuditLogClient(props: Props) {
   const router = useRouter();
+  const t = useTranslations("AuditLog");
   const tTable = useTranslations("DataTable");
   const [, startTransition] = useTransition();
 
@@ -51,12 +52,12 @@ export function AdminAuditLogClient(props: Props) {
           result = await restoreProduct(entityId);
           break;
         default:
-          result = { error: "Unknown entity type" };
+          result = { error: t("unknownEntityType") };
       }
       if (result.error) {
         toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Record restored successfully");
+        toast.success(t("restoreSuccess"));
         router.refresh();
       }
     });

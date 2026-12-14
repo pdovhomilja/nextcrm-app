@@ -27,7 +27,7 @@ export function CrmSettingsTabs({ tabs }: Props) {
       </TabsList>
       {tabs.map((t) => (
         <TabsContent key={t.key} value={t.key} className="mt-6">
-          <ConfigList configType={t.key} label={t.label} values={t.values} />
+          <ConfigList configType={t.key} values={t.values} />
         </TabsContent>
       ))}
       <TabsContent value="productCategories" className="mt-6">

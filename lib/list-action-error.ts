@@ -49,6 +49,18 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["E2B_API_KEY is not set on the server; bulk target enrichment needs it.", "enrichmentKey"],
   ["No valid fields to update", "noValidFields"],
   ["name or email required", "nameOrEmail"],
+  ["Failed to restore account", "restoreAccount"],
+  ["Failed to restore contact", "restoreContact"],
+  ["Failed to restore lead", "restoreLead"],
+  ["Failed to restore opportunity", "restoreOpportunity"],
+  ["Failed to restore contract", "restoreContract"],
+  ["Failed to restore product", "restoreProduct"],
+  ["Failed to restore target", "restoreTarget"],
+  ["Failed to restore target list", "restoreTargetList"],
+  ["User not found", "userNotFound"],
+  ["User is not a partner", "userNotPartner"],
+  ["Account not found", "accountNotFound"],
+  ["Failed to update partner account", "partnerAccount"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;

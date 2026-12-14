@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
+import { listErrorText } from "@/lib/list-action-error";
 import { setPartnerAccount } from "@/actions/admin/users/set-partner-account";
 
 interface Props {
@@ -25,6 +27,9 @@ interface Props {
 
 /** Admin picks the partner's own company account (read-only for him later). */
 export function PartnerAccountDialog({ userId, partnerAccountId, open, onOpenChange }: Props) {
+  const t = useTranslations("AdminPage.partnerAccount");
+  const tAdmin = useTranslations("AdminPage");
+  const tTable = useTranslations("DataTable");
   const router = useRouter();
   const [accountId, setAccountId] = useState(partnerAccountId ?? "");
   const [loading, setLoading] = useState(false);
@@ -34,10 +39,10 @@ export function PartnerAccountDialog({ userId, partnerAccountId, open, onOpenCha
     try {
       const result = await setPartnerAccount(userId, value);
       if (result.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
-      toast.success(value ? "Partner account saved." : "Partner account cleared.");
+      toast.success(value ? t("saved") : t("cleared"));
       onOpenChange(false);
       router.refresh();
     } finally {
@@ -49,16 +54,16 @@ export function PartnerAccountDialog({ userId, partnerAccountId, open, onOpenCha
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Partner account</DialogTitle>
-          <DialogDescription>The partner&apos;s own company. He will see it read-only.</DialogDescription>
+          <DialogTitle>{tAdmin("users.partnerAccount")}</DialogTitle>
+          <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
         <AccountSearchCombobox value={accountId} onChange={setAccountId} disabled={loading} />
         <DialogFooter>
           <Button variant="outline" disabled={loading || !partnerAccountId} onClick={() => save(null)}>
-            Clear
+            {t("clear")}
           </Button>
           <Button disabled={loading || !accountId} onClick={() => save(accountId)}>
-            Save
+            {tAdmin("save")}
           </Button>
         </DialogFooter>
       </DialogContent>

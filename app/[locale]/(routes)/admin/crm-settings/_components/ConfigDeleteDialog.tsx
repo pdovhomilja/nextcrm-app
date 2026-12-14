@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -15,22 +16,25 @@ interface Props {
 }
 
 export function ConfigDeleteDialog({ configType, item, allValues, open, onOpenChange }: Props) {
+  const t = useTranslations("AdminPage.crmSettings");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
   const others = allValues.filter((v) => v.id !== item.id);
   const [replacementId, setReplacementId] = useState<string>("");
   const [loading, setLoading] = useState(false);
 
   async function handleDelete() {
     if (item.usageCount > 0 && !replacementId) {
-      toast.error("Select a replacement before deleting");
+      toast.error(t("replacementRequired"));
       return;
     }
     setLoading(true);
     try {
       await deleteConfigValue(configType, item.id, item.usageCount > 0 ? replacementId : undefined);
-      toast.success("Deleted");
+      toast.success(t("deleted"));
       onOpenChange(false);
-    } catch (err: any) {
-      toast.error(err.message ?? "Failed to delete");
+    } catch {
+      toast.error(t("deleteFailed"));
     } finally {
       setLoading(false);
     }
@@ -40,17 +44,17 @@ export function ConfigDeleteDialog({ configType, item, allValues, open, onOpenCh
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete &quot;{item.name}&quot;</DialogTitle>
+          <DialogTitle>{t("deleteTitle", { name: item.name })}</DialogTitle>
           {item.usageCount > 0 && (
             <DialogDescription>
-              {item.usageCount} record{item.usageCount !== 1 ? "s" : ""} use this value. Choose a replacement before deleting.
+              {t("deleteInUse", { count: item.usageCount })}
             </DialogDescription>
           )}
         </DialogHeader>
         {item.usageCount > 0 && (
           <div className="py-2">
             <Select onValueChange={setReplacementId}>
-              <SelectTrigger><SelectValue placeholder="Select replacement…" /></SelectTrigger>
+              <SelectTrigger><SelectValue placeholder={t("selectReplacement")} /></SelectTrigger>
               <SelectContent>
                 {others.map((o) => (
                   <SelectItem key={o.id} value={o.id}>{o.name}</SelectItem>
@@ -60,13 +64,13 @@ export function ConfigDeleteDialog({ configType, item, allValues, open, onOpenCh
           </div>
         )}
         <div className="flex gap-2 justify-end pt-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{tCommon("cancel")}</Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
             disabled={loading || (item.usageCount > 0 && !replacementId)}
           >
-            {loading ? "Deleting…" : item.usageCount > 0 ? "Reassign & Delete" : "Delete"}
+            {loading ? t("deleting") : item.usageCount > 0 ? t("reassignAndDelete") : tTable("actions.delete")}
           </Button>
         </div>
       </DialogContent>

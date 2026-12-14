@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +38,9 @@ interface TaxRatesTableProps {
 }
 
 export function TaxRatesTable({ rates }: TaxRatesTableProps) {
+  const t = useTranslations("InvoicesAdminPage.taxRates");
+  const tInvoices = useTranslations("InvoicesAdminPage.table");
+  const tCommon = useTranslations("Common");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -75,26 +79,26 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error(await res.text());
-      toast.success(editId ? "Tax rate updated" : "Tax rate created");
+      toast.success(editId ? t("updated") : t("created"));
       setOpen(false);
       resetForm();
       router.refresh();
     } catch {
-      toast.error("Failed to save tax rate");
+      toast.error(t("saveFailed"));
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this tax rate?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     try {
       const res = await fetch(`/api/admin/invoices/tax-rates/${id}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error(await res.text());
-      toast.success("Tax rate deleted");
+      toast.success(t("deleted"));
       router.refresh();
     } catch {
-      toast.error("Failed to delete tax rate");
+      toast.error(t("deleteFailed"));
     }
   };
 
@@ -103,11 +107,11 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Rate %</TableHead>
-            <TableHead>Default</TableHead>
-            <TableHead>Active</TableHead>
-            <TableHead className="w-20">Actions</TableHead>
+            <TableHead>{t("name")}</TableHead>
+            <TableHead>{t("rate")}</TableHead>
+            <TableHead>{t("isDefault")}</TableHead>
+            <TableHead>{t("active")}</TableHead>
+            <TableHead className="w-20">{tInvoices("actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -115,8 +119,8 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
             <TableRow key={r.id} className={!r.active ? "opacity-50" : ""}>
               <TableCell className="font-medium">{r.name}</TableCell>
               <TableCell>{r.rate}%</TableCell>
-              <TableCell>{r.isDefault ? "Yes" : "No"}</TableCell>
-              <TableCell>{r.active ? "Active" : "Inactive"}</TableCell>
+              <TableCell>{r.isDefault ? tInvoices("yes") : tInvoices("no")}</TableCell>
+              <TableCell>{r.active ? t("active") : tInvoices("inactive")}</TableCell>
               <TableCell>
                 <div className="flex gap-1">
                   <Button
@@ -141,7 +145,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
           {rates.length === 0 && (
             <TableRow>
               <TableCell colSpan={5} className="text-center text-muted-foreground">
-                No tax rates configured
+                {t("empty")}
               </TableCell>
             </TableRow>
           )}
@@ -157,47 +161,47 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
       >
         <DialogTrigger asChild>
           <Button variant="outline" size="sm" className="mt-4">
-            + Add Tax Rate
+            + {t("add")}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {editId ? "Edit Tax Rate" : "Add Tax Rate"}
+              {editId ? t("edit") : t("add")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Name</Label>
+              <Label>{t("name")}</Label>
               <Input
-                placeholder="e.g. Standard VAT"
+                placeholder={t("namePlaceholder")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Rate %</Label>
+              <Label>{t("rate")}</Label>
               <Input
                 type="number"
                 step="0.01"
-                placeholder="e.g. 21"
+                placeholder={t("ratePlaceholder")}
                 value={rate}
                 onChange={(e) => setRate(e.target.value)}
               />
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={isDefault} onCheckedChange={setIsDefault} />
-              <Label>Default</Label>
+              <Label>{t("isDefault")}</Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={active} onCheckedChange={setActive} />
-              <Label>Active</Label>
+              <Label>{t("active")}</Label>
             </div>
             <Button
               onClick={handleSave}
               disabled={!name || !rate}
             >
-              {editId ? "Update" : "Create"}
+              {editId ? tCommon("update") : tCommon("create")}
             </Button>
           </div>
         </DialogContent>
