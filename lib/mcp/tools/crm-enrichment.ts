@@ -145,7 +145,7 @@ export const crmEnrichmentTools = [
       const enrichment = await prismadb.crm_Target_Enrichment.create({
         data: {
           targetId: args.targetId,
-          status: "RUNNING",
+          status: "PENDING",
           fields: args.fields.map((f) => f.name),
           triggeredBy: userId,
         },
@@ -161,7 +161,7 @@ export const crmEnrichmentTools = [
         },
       });
 
-      return itemResponse({ enrichmentId: enrichment.id, status: "RUNNING" });
+      return itemResponse({ enrichmentId: enrichment.id, status: "PENDING" });
     },
   },
   {

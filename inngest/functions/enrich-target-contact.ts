@@ -1,13 +1,12 @@
 import { inngest } from "@/inngest/client";
+import { runEnrichmentAgent } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { agentRun } from "@/lib/enrichment/e2b/agent-script";
-import { resolveCompanyDomain, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
-import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
+import { resolveCompanyDomain } from "@/lib/enrichment/e2b/apply-result";
+import { agentAnswer, agentFailed, NO_API_KEY, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-import { Sandbox } from "e2b";
 
-const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const enrichTargetContact = inngest.createFunction(
   {
@@ -52,68 +51,53 @@ export const enrichTargetContact = inngest.createFunction(
       Boolean(await getApiKey("ANTHROPIC", triggeredBy))
     );
 
-    if (!hasApiKey) {
-      await prismadb.crm_Target_Contact.update({
-        where: { id: contactId },
-        data: { enrichStatus: "FAILED" },
+    // Back to pending, or failed: both offer the Enrich button again. A person completed meanwhile stays completed.
+    const stop = async ({ stopped, reason }: AgentStop) => {
+      await prismadb.crm_Target_Contact.updateMany({
+        where: { id: contactId, enrichStatus: { not: "COMPLETED" } },
+        data: { enrichStatus: stopped === "FAILED" ? "FAILED" : "PENDING" },
       });
-      return;
-    }
+      return { [stopped.toLowerCase()]: reason };
+    };
 
-    await step.run("mark-running", () =>
-      prismadb.crm_Target_Contact.update({
-        where: { id: contactId },
+    if (!hasApiKey) return stop({ stopped: "FAILED", reason: NO_API_KEY });
+
+    // Running from here on, also while it waits: only one job at a time takes a person. A row older than a day was left behind.
+    const taken = await step.run("mark-running", async () => {
+      const { count } = await prismadb.crm_Target_Contact.updateMany({
+        where: { id: contactId, OR: [{ enrichStatus: { not: "RUNNING" } }, { updatedAt: { lt: new Date(Date.now() - DAY_MS) } }] },
         data: { enrichStatus: "RUNNING" },
-      })
-    );
-
-    const agentOutput = await step.run("run-e2b-agent", async (): Promise<AgentOutput> => {
-      const knownDomain = resolveCompanyDomain({
-        companyWebsite: contact.target.company_website ?? null,
-        email: contact.email ?? contact.target.email ?? null,
-        companyName: contact.target.company ?? "",
       });
+      return count > 0;
+    });
+    if (!taken) return { skipped: "already waiting or running" };
 
-      const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
-      if (!anthropicKey) throw new Error("NO_API_KEY");
-
-      const { script, envs } = agentRun({
-        ANTHROPIC_API_KEY: anthropicKey,
-        COMPANY_NAME: contact.target.company ?? "",
-        COMPANY_WEBSITE: contact.target.company_website ?? "",
-        TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
-        TARGET_NAME: contact.name ?? "",
-        KNOWN_DOMAIN: knownDomain ?? "",
-        // This job reads only people from the answer.
-        WANTED_FIELDS: "",
-        WANT_CONTACTS: "yes",
-      });
-
-      const sandbox = await Sandbox.create(
-        process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
-        {
-          timeoutMs: SANDBOX_TIMEOUT_MS,
-          apiKey: process.env.E2B_API_KEY,
-        }
-      );
-
-      try {
-        await sandbox.files.write("/home/user/agent.mjs", script);
-        const result = await sandbox.commands.run("node /home/user/agent.mjs", {
-          envs,
-        });
-
-        if (result.exitCode !== 0) {
-          throw new Error(`Agent exited ${result.exitCode}: ${result.stderr}`);
-        }
-
-        return parseAgentOutput(result.stdout);
-      } finally {
-        await sandbox.kill().catch(() => {});
-      }
+    const knownDomain = resolveCompanyDomain({
+      companyWebsite: contact.target.company_website ?? null,
+      email: contact.email ?? contact.target.email ?? null,
+      companyName: contact.target.company ?? "",
     });
 
-    await step.run("apply-contact-fields", async () => {
+    const agentOutput = await step.invoke("run-e2b-agent", {
+      function: runEnrichmentAgent,
+      data: {
+        triggeredBy,
+        contactId,
+        env: {
+          COMPANY_NAME: contact.target.company ?? "",
+          COMPANY_WEBSITE: contact.target.company_website ?? "",
+          TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
+          TARGET_NAME: contact.name ?? "",
+          KNOWN_DOMAIN: knownDomain ?? "",
+          // This job reads only people from the answer.
+          WANTED_FIELDS: "",
+          WANT_CONTACTS: "yes",
+        },
+      } satisfies AgentJob,
+    }).then(agentAnswer, agentFailed);
+    if ("stopped" in agentOutput) return stop(agentOutput);
+
+    const live = await step.run("apply-contact-fields", async () => {
       const personData = (agentOutput.contacts ?? []).find(
         (c) =>
           c.name &&
@@ -123,17 +107,17 @@ export const enrichTargetContact = inngest.createFunction(
           )
       );
 
-      const updates: Record<string, unknown> = {};
-      if (isFieldEmpty(contact.title) && personData?.title) updates.title = personData.title;
-      if (isFieldEmpty(contact.linkedinUrl) && personData?.linkedinUrl) updates.linkedinUrl = personData.linkedinUrl;
-      if (isFieldEmpty(contact.phone) && personData?.phone) updates.phone = personData.phone;
-
-      updates.enrichStatus = "COMPLETED";
-      updates.enrichedAt = new Date();
-
-      await prismadb.crm_Target_Contact.update({ where: { id: contactId }, data: updates });
-      return { applied: Object.keys(updates) };
+      // Only while the target is not archived, and each field only while it still holds the empty value read at the start.
+      const where = { id: contactId, target: { deletedAt: null } };
+      for (const key of ["title", "linkedinUrl", "phone"] as const) {
+        const value = personData?.[key];
+        if (!value || !isFieldEmpty(contact[key])) continue;
+        await prismadb.crm_Target_Contact.updateMany({ where: { ...where, [key]: contact[key] }, data: { [key]: value } });
+      }
+      const { count } = await prismadb.crm_Target_Contact.updateMany({ where, data: { enrichStatus: "COMPLETED", enrichedAt: new Date() } });
+      return count > 0;
     });
+    if (!live) return stop({ stopped: "SKIPPED", reason: "Target was archived" });
 
     return { enriched: true };
   }

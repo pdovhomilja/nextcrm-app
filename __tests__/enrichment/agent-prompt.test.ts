@@ -10,11 +10,11 @@ jest.mock("@/inngest/client", () => ({
 }));
 jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn(async () => "sk-test") }));
 jest.mock("@/lib/prisma", () => ({
-  prismadb: {
+  prismadb: jest.requireActual("./fake-step").letAgentStart({
     crm_Target_Enrichment: { update: jest.fn(), findFirst: jest.fn(async () => null) },
     crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn() },
     crm_Target_Contact: { findUnique: jest.fn(), update: jest.fn() },
-  },
+  }),
 }));
 let dir: string;
 jest.mock("e2b", () => ({
@@ -33,12 +33,13 @@ jest.mock("e2b", () => ({
 }));
 
 import { prismadb } from "@/lib/prisma";
+import { fakeStep } from "./fake-step";
 import { enrichTarget } from "@/inngest/functions/enrich-target";
 import { enrichTargetContact } from "@/inngest/functions/enrich-target-contact";
 
 const db = prismadb as unknown as Record<string, Record<string, jest.Mock>>;
 const start = async (job: unknown, data: Record<string, unknown>) => {
-  await (job as (ctx: unknown) => Promise<unknown>)({ event: { data }, step: { run: (_id: string, fn: () => unknown) => fn(), sendEvent: jest.fn() } });
+  await (job as (ctx: unknown) => Promise<unknown>)({ event: { data: { triggeredBy: "u1", ...data } }, step: fakeStep() });
   return readFileSync(path.join(dir, "prompt.txt"), "utf8");
 };
 const target = (names?: string[]) => start(enrichTarget, { targetId: "t1", enrichmentId: "e1", fields: names?.map((name) => ({ name })) });

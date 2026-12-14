@@ -53,6 +53,8 @@ Enrichment looks up public information about a target on the web and fills in em
   - Tick **Also add contact people** to add people in management found at the company to the target's contacts. It is off at first.
   - A target is skipped when every field you ticked already has a value, or when a completed job looked for the same things in the last 7 days.
 
+Each target, and each contact person, needs its own search. At most 5 of your searches run at once, and at most 200 in an hour: 100 can start right away, and then about 100 more become free each hour. The rest waits and starts on its own; a waiting target shows **Pending** in the job list, a waiting contact person shows **Running**. If you archive a target before its search ends, nothing is added and the job shows **Skipped**. Starting the same search again while the first one waits or runs does not search twice: the second job shows **Skipped**. A search that could not finish shows **Failed**, and you can start it again. Adding contact people to many targets can therefore take hours.
+
 To follow progress, open `/campaigns/targets/enrichment` (the **Target Enrichment Jobs** page). It lists each job with its status, fields, start time, and who started it. Click **Retry** on a job that failed; it looks for the same fields again.
 
 <Callout type="warn">
