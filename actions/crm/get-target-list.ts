@@ -31,7 +31,7 @@ export const getTargetList = async (id: string) => {
     where: { id },
     include: {
       crate_by_user: { select: { name: true } },
-      targets: { include: { target: true } },
+      targets: { where: { target: { deletedAt: null } }, include: { target: true } },
     },
   });
   return targetList;

@@ -335,13 +335,13 @@ model crm_campaigns {
   v            Int       @map("__v")
   name         String
   description  String?
-  status       String?   // draft | scheduled | sending | sent | paused | deleted
+  status       String?   // draft | scheduled | sending | sent | no_recipients | paused | deleted
 
   template_id  String?   @db.Uuid
   from_name    String?
   reply_to     String?
   scheduled_at DateTime?
-  sent_at      DateTime?
+  sent_at      DateTime? // when the first email was finished, also for no_recipients
   created_by   String?   @db.Uuid
   created_on   DateTime? @default(now())
   updatedAt    DateTime? @updatedAt
@@ -415,7 +415,7 @@ model crm_campaign_sends {
   step_id           String    @db.Uuid
   target_id         String    @db.Uuid
   email             String
-  status            String    @default("queued")  // queued | sending | sent | delivered | bounced | failed
+  status            String    @default("queued")  // queued | sending | sent | delivered | bounced | failed | skipped | unknown
   resend_message_id String?
   unsubscribe_token String    @unique @default(uuid())
   opened_at         DateTime?

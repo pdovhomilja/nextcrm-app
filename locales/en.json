@@ -1370,12 +1370,15 @@
     "allStatuses": "All Statuses",
     "scheduledAt": "Scheduled At",
     "recipients": "Recipients",
+    "sendUnknown": "Unknown",
+    "audience": "{recipients, plural, one {# recipient} other {# recipients}} in {lists, plural, one {# selected list} other {# selected lists}}",
     "template": "Template",
     "status": {
       "draft": "draft",
       "scheduled": "scheduled",
       "sending": "sending",
       "sent": "sent",
+      "no_recipients": "no recipients",
       "paused": "paused"
     },
     "templates": {

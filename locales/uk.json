@@ -1370,12 +1370,15 @@
     "allStatuses": "Усі статуси",
     "scheduledAt": "Заплановано на",
     "recipients": "Одержувачі",
+    "sendUnknown": "Невідомо",
+    "audience": "{recipients, plural, one {# одержувач} few {# одержувачі} many {# одержувачів} other {# одержувача}} у {lists, plural, one {# вибраному списку} few {# вибраних списках} many {# вибраних списках} other {# вибраного списку}}",
     "template": "Шаблон",
     "status": {
       "draft": "чернетка",
       "scheduled": "заплановано",
       "sending": "надсилається",
       "sent": "надіслано",
+      "no_recipients": "немає одержувачів",
       "paused": "призупинено"
     },
     "templates": {

@@ -20,7 +20,7 @@ export const getTargetLists = async () => {
     orderBy: { created_on: "desc" },
     include: {
       crate_by_user: { select: { name: true } },
-      _count: { select: { targets: true } },
+      _count: { select: { targets: { where: { target: { deletedAt: null } } } } },
     },
   });
   return targetLists;

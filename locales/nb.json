@@ -1370,12 +1370,15 @@
     "allStatuses": "Alle statuser",
     "scheduledAt": "Planlagt til",
     "recipients": "Mottakere",
+    "sendUnknown": "Ukjent",
+    "audience": "{recipients, plural, one {# mottaker} other {# mottakere}} i {lists, plural, one {# valgt liste} other {# valgte lister}}",
     "template": "Mal",
     "status": {
       "draft": "utkast",
       "scheduled": "planlagt",
       "sending": "sendes",
       "sent": "sendt",
+      "no_recipients": "ingen mottakere",
       "paused": "satt på pause"
     },
     "templates": {

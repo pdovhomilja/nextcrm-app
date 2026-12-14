@@ -4,6 +4,7 @@
 
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
+    $queryRaw: jest.fn(async () => []),
     crm_campaigns: {
       updateMany: jest.fn(),
       findMany: jest.fn(),
