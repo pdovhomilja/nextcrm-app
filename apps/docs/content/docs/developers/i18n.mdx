@@ -85,7 +85,15 @@ Errors from the server or from Better Auth are in English, so do not show their 
 
 The CRM, campaign, project, task and user actions (except the invitation) and the enrichment API routes return English sentences that the MCP server and tests also read, so they cannot switch to codes. Where a list shows such an error, pass it through `listErrorText` from `lib/list-action-error.ts`: it translates the messages it knows and shows any other message as it is, because plugin rules already answer in the user's language. For the response of an API route, `responseErrorText` in the same file reads the error (JSON or plain text) and translates it the same way. Use both only for actions and routes with fixed English messages, and add a new message to its map and to `DataTable.errors`. Give a new action error codes instead.
 
-The audit log stores the names of actions, entity types and model fields. Show them with `auditLabel` from `lib/audit-label.ts`. When you add a model field that the log records, or a new entity type or action, add its label under `AuditLog` in every locale file; `__tests__/i18n/audit-label.test.ts` fails without it. The recorded values are never translated.
+The audit log stores the names of actions, entity types and model fields. Show them with `auditLabel` from `lib/audit-label.ts`. Where the label replaces a field name, keep the stored name as its `title`, because some fields share a label. The recorded values are never translated.
+
+When you add one of these, add its label under `AuditLog` in every locale file:
+
+- a new `AuditEntityType`: the typecheck fails until it is in the list in `__tests__/i18n/audit-label.test.ts`, together with the model it records; the test then asks for the labels of the type and of the fields of that model
+- a new action or a new field in one of those models: the test fails
+- a field name written by hand as `{ field: "name", old: … }` in `actions/`, `app/`, `inngest/` or `lib/`: the test fails
+
+Nothing catches a name that the code puts together at runtime or that a plugin writes. It is shown in plain words.
 
 ## Lint rule for hardcoded text
 
