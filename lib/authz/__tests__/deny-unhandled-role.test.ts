@@ -206,8 +206,8 @@ describe("an unknown role is denied by every helper", () => {
   });
 
   it("report scope: every entity fragment matches nothing, no user directory", () => {
-    const { allowUserDirectory, ...fragments } = getReportScope(user);
-    expect(allowUserDirectory).toBe(false);
+    const { allowUserDirectory, seesOptOuts, ...fragments } = getReportScope(user);
+    expect([allowUserDirectory, seesOptOuts]).toEqual([false, false]);
     for (const [entity, where] of Object.entries(fragments)) {
       expectNoRowsWhere(where, `report.${entity}`);
     }
@@ -249,8 +249,8 @@ describe("partner: his own read scope, everything else denied", () => {
   );
 
   it("report scope: CRM fragments through his accounts; projects tasks, campaigns, target lists, activities, directory: none", () => {
-    const { allowUserDirectory, task, campaign, targetList, activity, ...crmFragments } = getReportScope(user);
-    expect(allowUserDirectory).toBe(false);
+    const { allowUserDirectory, seesOptOuts, task, campaign, targetList, activity, ...crmFragments } = getReportScope(user);
+    expect([allowUserDirectory, seesOptOuts]).toEqual([false, false]);
     expectNoRowsWhere(task, "report.task");
     expectNoRowsWhere(campaign, "report.campaign");
     expectNoRowsWhere(targetList, "report.targetList");

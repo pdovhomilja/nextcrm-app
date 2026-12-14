@@ -1,7 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import { randomUUID } from "crypto";
-import { eligibleFollowUpSendsWhere } from "@/lib/campaigns/recipient-filters";
+import { createSends, followUpRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 
 export const campaignProcessFollowUp = inngest.createFunction(
@@ -42,32 +41,13 @@ export const campaignProcessFollowUp = inngest.createFunction(
     });
     if (!step0) return { skipped: true, reason: "no step 0" };
 
-    const eligibleTargets = await step.run("filter-recipients", async () => {
-      return prismadb.crm_campaign_sends.findMany({
-        where: eligibleFollowUpSendsWhere(step0.id, followUpStep.send_to),
-        select: { target_id: true, email: true },
-      });
-    });
+    const eligibleTargets = await step.run("follow-up-recipients", () =>
+      followUpRecipients(step0.id, followUpStep.send_to)
+    );
 
     if (eligibleTargets.length === 0) return { dispatched: 0, reason: "no eligible recipients" };
 
-    // Create send records
-    const sendRecords = await step.run("create-send-records", async () => {
-      await prismadb.crm_campaign_sends.createMany({
-        data: eligibleTargets.map((t) => ({
-          campaign_id: campaignId,
-          step_id: stepId,
-          target_id: t.target_id,
-          email: t.email,
-          unsubscribe_token: randomUUID(),
-        })),
-        skipDuplicates: true,
-      });
-      return prismadb.crm_campaign_sends.findMany({
-        where: { step_id: stepId },
-        select: { id: true },
-      });
-    });
+    const sendRecords = await step.run("create-send-records", () => createSends(campaignId, stepId, eligibleTargets));
 
     await step.sendEvent(
       "fan-out-follow-up-sends",

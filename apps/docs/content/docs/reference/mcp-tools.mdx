@@ -250,7 +250,7 @@ Soft-delete a campaign template (sets deletedAt timestamp)
 
 ### `campaigns_get`
 
-Get a campaign by ID with steps and stats summary
+Get a campaign by ID with its steps, target lists and number of recipients
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -274,13 +274,13 @@ Get a campaign template by ID
 
 ### `campaigns_list`
 
-List campaigns the caller is allowed to see
+List campaigns the caller is allowed to see, each with the number of people it mails or mailed (recipients)
 
 | Field | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `limit` | `number` | no | `20` |  |
 | `offset` | `number` | no | `0` |  |
-| `status` | <code>{"\"draft\" \u007c \"scheduled\" \u007c \"sending\" \u007c \"sent\" \u007c \"paused\""}</code> | no |  |  |
+| `status` | <code>{"\"draft\" \u007c \"scheduled\" \u007c \"sending\" \u007c \"sent\" \u007c \"no_recipients\" \u007c \"paused\""}</code> | no |  |  |
 
 ### `campaigns_list_templates`
 

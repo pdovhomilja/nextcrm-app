@@ -10,7 +10,7 @@ export default async function NewCampaignPage() {
     prismadb.crm_TargetLists.findMany({
       where: { status: true, ...targetListReadScopeWhere(user) },
       orderBy: { name: "asc" },
-      include: { _count: { select: { targets: true } } },
+      include: { _count: { select: { targets: { where: { target: { deletedAt: null } } } } } },
     }),
   ]);
 

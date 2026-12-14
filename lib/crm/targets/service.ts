@@ -3,7 +3,7 @@ import type { AuthzUser } from "@/lib/authz/session";
 import { SCOPED_ROLES } from "@/lib/authz/roles";
 import { AuthorizationError } from "@/lib/authz/errors";
 import { assertCanWriteTarget } from "@/lib/authz/scopes/crm";
-import { assertTargetEditable } from "@/lib/campaigns/approval-lock";
+import { assertTargetEditable, assertTargetRestorable, CampaignLockedError } from "@/lib/campaigns/approval-lock";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import { TARGET_FIELDS, TargetError, type TargetInput } from "./types";
@@ -70,26 +70,28 @@ export async function deleteTarget(user: AuthzUser, id: string) {
 }
 
 // restoreTarget's permission, also read by the archived-record page: whoever passes may see the archived
-// target and restore it. Refused for a missing id and a live target too.
+// target and restore it. Refused for a missing id and a live target too, and for a user while a scheduled,
+// sending or paused campaign uses a list the target is in: it would get a recipient nobody approved.
 async function assertCanRestoreTarget(user: AuthzUser, id: string) {
   await guard(() => assertCanWriteTarget(user, id));
   const row = await prismadb.crm_Targets.findUnique({ where: { id }, select: { deletedAt: true } });
   if (!row?.deletedAt) throw new TargetError("forbidden");
+  await assertTargetRestorable(user, id);
 }
 
-/** True when restoreTarget would let this user restore this target: it is archived and in the delete's scope. */
+/** True when restoreTarget would let this user restore this target: it is archived, in the delete's scope and not locked. */
 export async function canRestoreTarget(user: AuthzUser, id: string): Promise<boolean> {
   try {
     await assertCanRestoreTarget(user, id);
     return true;
   } catch (e) {
-    if (e instanceof TargetError) return false;
+    if (e instanceof TargetError || e instanceof CampaignLockedError) return false;
     throw e;
   }
 }
 
 /**
- * The same permission as deleteTarget, and only a deleted target: a missing id or a live target is refused and
+ * The same permission as deleteTarget plus the campaign lock, and only a deleted target: a missing id or a live target is refused and
  * writes no audit row. assertCanWriteTarget ignores deletedAt.
  */
 export async function restoreTarget(user: AuthzUser, id: string) {

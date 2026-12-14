@@ -14,9 +14,13 @@ import { runProductAction } from "@/actions/crm/products/run";
 import { runOpportunityAction } from "@/actions/crm/opportunities/run";
 import { runTargetAction } from "@/actions/crm/targets/run";
 import { runTargetListAction } from "@/actions/crm/target-lists/run";
+import ar from "@/locales/ar.json";
 import { intlLocale } from "@/i18n/intl-locale";
 import cz from "@/locales/cz.json";
+import de from "@/locales/de.json";
 import en from "@/locales/en.json";
+import nb from "@/locales/nb.json";
+import uk from "@/locales/uk.json";
 
 const t = (locale: "en" | "cz") => {
   const translate = createTranslator({ locale: intlLocale(locale), messages: { en, cz }[locale] as never, namespace: "DataTable" as never });
@@ -79,6 +83,12 @@ describe("listErrorText", () => {
   });
 
   it("translates the lock message of a campaign in use", () => expectTranslated(CAMPAIGN_LOCKED_MESSAGE));
+
+  it("has the lock message in every locale", () => {
+    const texts = [en, cz, de, nb, uk, ar].map((messages) => messages.DataTable.errors.campaignLocked);
+    expect(new Set(texts).size).toBe(6);
+    expect(texts.every(Boolean)).toBe(true);
+  });
 
   it("shows a message it does not know, such as a plugin rule, as it is", () => {
     expect(listErrorText(t("cz"), "Účet má otevřené faktury")).toBe("Účet má otevřené faktury");

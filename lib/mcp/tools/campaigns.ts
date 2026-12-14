@@ -22,6 +22,7 @@ import {
   assertScopeOrNotFound,
 } from "../helpers";
 import { campaignHasFirstStep, NO_FIRST_STEP_MESSAGE } from "@/lib/campaigns/first-step";
+import { campaignsSeenBy, campaignStatusWhere, sendsSeenBy } from "@/lib/campaigns/recipient-count";
 import { assertCampaignEditable, assertTemplateEditable } from "@/lib/campaigns/approval-lock";
 
 // Sending emails real people, so it is manager/admin-only, matching the server
@@ -60,16 +61,16 @@ export const campaignTools = [
   // ── Campaigns CRUD ────────────────────────────────────
   {
     name: "campaigns_list",
-    description: "List campaigns the caller is allowed to see",
+    description: "List campaigns the caller is allowed to see, each with the number of people it mails or mailed (recipients)",
     schema: z.object({
-      status: z.enum(["draft", "scheduled", "sending", "sent", "paused"]).optional(),
+      status: z.enum(["draft", "scheduled", "sending", "sent", "no_recipients", "paused"]).optional(),
       ...paginationSchema,
     }),
     async handler(args: { status?: string; limit: number; offset: number }, _userId: string, user: AuthzUser) {
       const where: any = {
         deletedAt: null,
         ...campaignReadScopeWhere(user),
-        ...(args.status && { status: args.status }),
+        ...(args.status && campaignStatusWhere(isManagerOrAdmin(user), args.status)),
       };
       const [data, total] = await Promise.all([
         prismadb.crm_campaigns.findMany({
@@ -80,12 +81,12 @@ export const campaignTools = [
         }),
         prismadb.crm_campaigns.count({ where }),
       ]);
-      return listResponse(data, total, args.offset);
+      return listResponse(await campaignsSeenBy(user, data), total, args.offset);
     },
   },
   {
     name: "campaigns_get",
-    description: "Get a campaign by ID with steps and stats summary",
+    description: "Get a campaign by ID with its steps, target lists and number of recipients",
     schema: z.object({ id: z.string().uuid() }),
     async handler(args: { id: string }, _userId: string, user: AuthzUser) {
       const campaign = await prismadb.crm_campaigns.findFirst({
@@ -97,7 +98,7 @@ export const campaignTools = [
         },
       });
       if (!campaign) notFound("Campaign");
-      return itemResponse(campaign);
+      return itemResponse((await campaignsSeenBy(user, [campaign]))[0]);
     },
   },
   {
@@ -152,7 +153,7 @@ export const campaignTools = [
       await assertTemplateInScope(user, args.template_id);
       const { id, ...updateData } = args;
       const campaign = await prismadb.crm_campaigns.update({ where: { id }, data: updateData });
-      return itemResponse(campaign);
+      return itemResponse((await campaignsSeenBy(user, [campaign]))[0]);
     },
   },
   {
@@ -209,7 +210,10 @@ export const campaignTools = [
         where: { id: args.id, ...campaignReadScopeWhere(user) },
       });
       if (!campaign) notFound("Campaign");
-      if (campaign.status !== "sending") conflict(`Cannot pause campaign in status: ${campaign.status}`);
+      if (campaign.status !== "sending") {
+        const [{ status }] = await campaignsSeenBy(user, [campaign]);
+        conflict(`Cannot pause campaign in status: ${status}`);
+      }
       await prismadb.crm_campaigns.update({ where: { id: args.id }, data: { status: "paused" } });
       await inngest.send({ name: "campaigns/paused", data: { campaignId: args.id } });
       return itemResponse({ id: args.id, status: "paused" });
@@ -229,7 +233,13 @@ export const campaignTools = [
       if (!(await campaignHasFirstStep(args.id))) conflict(NO_FIRST_STEP_MESSAGE);
       // A run that died holding a claim (cancelled, so no onFailure) leaves its send
       // in "sending", which would hold the campaign in sending forever. Release it for
-      // the fan-out; if the run is alive after all, the Resend key stops a second mail.
+      // the fan-out, unless its request was already made (sent_at): that one may have
+      // been mailed, so it is not sent again. If the run is alive after all, its own
+      // write still decides.
+      await prismadb.crm_campaign_sends.updateMany({
+        where: { campaign_id: args.id, status: "sending", sent_at: { not: null } },
+        data: { status: "unknown" },
+      });
       await prismadb.crm_campaign_sends.updateMany({
         where: { campaign_id: args.id, status: "sending" },
         data: { status: "queued" },
@@ -455,16 +465,17 @@ export const campaignTools = [
         where: { id: args.id, deletedAt: null, ...campaignReadScopeWhere(user) },
       });
       if (!campaign) notFound("Campaign");
-      const sends = await prismadb.crm_campaign_sends.findMany({
+      const sends = await sendsSeenBy(user, args.id, await prismadb.crm_campaign_sends.findMany({
         where: { campaign_id: args.id },
-        select: { status: true, opened_at: true, clicked_at: true, unsubscribed_at: true },
-      });
+        select: { id: true, status: true, opened_at: true, clicked_at: true, unsubscribed_at: true },
+      }));
       const stats = {
         total: sends.length,
         sent: sends.filter((s) => s.status === "sent" || s.status === "delivered").length,
         delivered: sends.filter((s) => s.status === "delivered").length,
         bounced: sends.filter((s) => s.status === "bounced").length,
         failed: sends.filter((s) => s.status === "failed").length,
+        unknown: sends.filter((s) => s.status === "unknown").length,
         opened: sends.filter((s) => s.opened_at).length,
         clicked: sends.filter((s) => s.clicked_at).length,
         unsubscribed: sends.filter((s) => s.unsubscribed_at).length,

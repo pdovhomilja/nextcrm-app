@@ -1,9 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface RestoreButtonProps {
   recordId: string;
@@ -14,13 +16,14 @@ interface RestoreButtonProps {
 
 export function RestoreButton({ recordId, restore, labels }: RestoreButtonProps) {
   const router = useRouter();
+  const tTable = useTranslations("DataTable");
   const [pending, startTransition] = useTransition();
 
   const onClick = () =>
     startTransition(async () => {
       const result = await restore(recordId);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         return;
       }
       toast.success(labels.restored);

@@ -6,7 +6,8 @@ import type { AuthzUser } from "@/lib/authz/session";
 // Scheduling and sending need a manager or admin, so scheduling is the
 // approval step. While a campaign is scheduled, sending or paused, only a manager or
 // admin may change what it sends: the campaign, its steps, the templates it
-// uses, its target lists and the target fields a send reads. One entry per
+// uses, its target lists, the target fields a send reads and whether an archived
+// target comes back. One entry per
 // locked status.
 export const LOCKED_CAMPAIGN_STATUSES = [
   "scheduled",
@@ -44,6 +45,14 @@ export const assertTemplateEditable = (user: AuthzUser, templateId: string) =>
 export const assertTargetListEditable = (user: AuthzUser, targetListId: string) =>
   assertNoLockedCampaign(user, { target_lists: { some: { target_list_id: targetListId } } });
 
+const usesTarget = (targetId: string): Prisma.crm_campaignsWhereInput => ({
+  target_lists: { some: { target_list: { targets: { some: { target_id: targetId } } } } },
+});
+
+// Restoring a target adds a recipient to every campaign that uses a list it is in.
+export const assertTargetRestorable = (user: AuthzUser, targetId: string) =>
+  assertNoLockedCampaign(user, usesTarget(targetId));
+
 // A change to a field a send reads, on a target in a list of a locked campaign.
 // Fields resent with their stored value are not a change.
 export async function assertTargetEditable(user: AuthzUser, targetId: string, changes: Record<string, unknown>) {
@@ -55,7 +64,5 @@ export async function assertTargetEditable(user: AuthzUser, targetId: string, ch
   if (!current) return;
   const touched = SENT_TARGET_FIELDS.some((f) => changes[f] !== undefined && changes[f] !== current[f]);
   if (!touched) return;
-  await assertNoLockedCampaign(user, {
-    target_lists: { some: { target_list: { targets: { some: { target_id: targetId } } } } },
-  });
+  await assertNoLockedCampaign(user, usesTarget(targetId));
 }

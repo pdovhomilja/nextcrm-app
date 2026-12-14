@@ -7,7 +7,7 @@ jest.mock("@/lib/audit-log", () => ({ writeAuditLog: jest.fn(async () => undefin
 jest.mock("@/lib/authz/scopes/crm", () => ({ assertCanWriteTarget: jest.fn() }));
 jest.mock("@/lib/campaigns/approval-lock", () => {
   const actual = jest.requireActual("@/lib/campaigns/approval-lock");
-  return { ...actual, assertTargetEditable: jest.fn() };
+  return { ...actual, assertTargetEditable: jest.fn(), assertTargetRestorable: jest.fn() };
 });
 jest.mock("@/lib/prisma", () => ({
   prismadb: { crm_Targets: { create: jest.fn(), update: jest.fn(), findUnique: jest.fn() } },

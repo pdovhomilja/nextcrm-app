@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 
 type Send = {
@@ -20,9 +21,13 @@ const STATUS_COLORS: Record<string, string> = {
   delivered: "text-green-600",
   bounced: "text-red-600",
   failed: "text-red-600",
+  unknown: "text-amber-600",
 };
 
-export default function RecipientsTable({ sends }: { sends: Send[] }) {
+// A recipient has a row per email. `total` also counts those a campaign has no send for yet.
+export default function RecipientsTable({ sends, total }: { sends: Send[]; total: number }) {
+  const t = useTranslations("CampaignsPage");
+  const statusLabel = (s: string) => (s === "unknown" ? t("sendUnknown") : s.charAt(0).toUpperCase() + s.slice(1));
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
@@ -52,9 +57,9 @@ export default function RecipientsTable({ sends }: { sends: Send[] }) {
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
-          {["all", "queued", "sending", "sent", "delivered", "bounced", "failed"].map((s) => (
+          {["all", "queued", "sending", "sent", "delivered", "bounced", "failed", "unknown"].map((s) => (
             <option key={s} value={s}>
-              {s === "all" ? "All statuses" : s.charAt(0).toUpperCase() + s.slice(1)}
+              {s === "all" ? "All statuses" : statusLabel(s)}
             </option>
           ))}
         </select>
@@ -83,7 +88,7 @@ export default function RecipientsTable({ sends }: { sends: Send[] }) {
                 </td>
                 <td className="px-3 py-2 text-muted-foreground">{s.email}</td>
                 <td className={`px-3 py-2 font-medium ${STATUS_COLORS[s.status] ?? ""}`}>
-                  {s.status.charAt(0).toUpperCase() + s.status.slice(1)}
+                  {statusLabel(s.status)}
                 </td>
                 <td className="px-3 py-2">{s.opened_at ? "✓" : "–"}</td>
                 <td className="px-3 py-2">{s.clicked_at ? "✓" : "–"}</td>
@@ -104,7 +109,7 @@ export default function RecipientsTable({ sends }: { sends: Send[] }) {
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        {filtered.length} of {sends.length} recipients
+        {new Set(filtered.map((s) => s.email)).size} of {total} recipients
       </p>
     </div>
   );

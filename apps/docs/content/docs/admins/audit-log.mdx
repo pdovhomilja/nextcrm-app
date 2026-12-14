@@ -21,6 +21,8 @@ The table is paginated. With "All entities" selected you also see entries writte
 
 CRM records are soft-deleted: deleting sets a `deletedAt` timestamp and hides the record from normal views, but the row stays in the database. Entries with the action Deleted have a restore button in the admin audit log while the record is still archived. Restoring brings the record back and writes a Restored entry. A restore of a record that is not archived, or no longer exists, is refused and writes nothing. Once the record is back, its Deleted entry shows "Restored" (with the time and the user from the Restored entry) in place of the button.
 
+Restoring a target or a target list that a scheduled, sending or paused campaign uses is open to managers and admins only, since it adds recipients to that campaign.
+
 Adding targets to a target list or removing them writes a Relation added or Relation removed entry on the list, with the target ids in the change `targets`. This is the same from the web app and from MCP.
 
 Product creates, edits and deletes are recorded the same way from the web app and from MCP. A product synced by a plugin cannot be restored here.

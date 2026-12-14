@@ -1362,12 +1362,15 @@
     "allStatuses": "Všechny stavy",
     "scheduledAt": "Naplánováno na",
     "recipients": "Příjemci",
+    "sendUnknown": "Neznámý",
+    "audience": "{recipients, plural, one {# příjemce} few {# příjemci} other {# příjemců}} {lists, plural, one {v # vybraném seznamu} few {ve # vybraných seznamech} other {v # vybraných seznamech}}",
     "template": "Šablona",
     "status": {
       "draft": "koncept",
       "scheduled": "naplánováno",
       "sending": "odesílá se",
       "sent": "odesláno",
+      "no_recipients": "bez příjemců",
       "paused": "pozastaveno"
     },
     "templates": {
