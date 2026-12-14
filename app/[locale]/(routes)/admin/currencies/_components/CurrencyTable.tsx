@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,7 @@ import { toggleCurrency, setDefaultCurrency, createCurrency } from "../_actions/
 import type { CurrencyValue } from "../_actions/currencies";
 
 export function CurrencyTable({ currencies }: { currencies: CurrencyValue[] }) {
+  const t = useTranslations("AdminPage.currencies");
   const [adding, setAdding] = useState(false);
   const [newCode, setNewCode] = useState("");
   const [newName, setNewName] = useState("");
@@ -23,31 +25,31 @@ export function CurrencyTable({ currencies }: { currencies: CurrencyValue[] }) {
   const handleToggle = async (code: string, enabled: boolean) => {
     try {
       await toggleCurrency(code, enabled);
-      toast.success(`Currency ${code} ${enabled ? "enabled" : "disabled"}`);
+      toast.success(enabled ? t("enabled", { code }) : t("disabled", { code }));
     } catch {
-      toast.error("Failed to update currency");
+      toast.error(t("toggleFailed"));
     }
   };
 
   const handleSetDefault = async (code: string) => {
     try {
       await setDefaultCurrency(code);
-      toast.success(`${code} set as default currency`);
+      toast.success(t("defaultSet", { code }));
     } catch {
-      toast.error("Failed to set default currency");
+      toast.error(t("defaultFailed"));
     }
   };
 
   const handleCreate = async () => {
     try {
       await createCurrency({ code: newCode, name: newName, symbol: newSymbol });
-      toast.success(`Currency ${newCode} added`);
+      toast.success(t("added", { code: newCode }));
       setAdding(false);
       setNewCode("");
       setNewName("");
       setNewSymbol("");
-    } catch (e: any) {
-      toast.error(e.message || "Failed to add currency");
+    } catch {
+      toast.error(t("addFailed"));
     }
   };
 
@@ -56,11 +58,11 @@ export function CurrencyTable({ currencies }: { currencies: CurrencyValue[] }) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Code</TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Symbol</TableHead>
-            <TableHead>Enabled</TableHead>
-            <TableHead>Default</TableHead>
+            <TableHead>{t("code")}</TableHead>
+            <TableHead>{t("name")}</TableHead>
+            <TableHead>{t("symbol")}</TableHead>
+            <TableHead>{t("isEnabled")}</TableHead>
+            <TableHead>{t("isDefault")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -91,17 +93,17 @@ export function CurrencyTable({ currencies }: { currencies: CurrencyValue[] }) {
       </Table>
       <Dialog open={adding} onOpenChange={setAdding}>
         <DialogTrigger asChild>
-          <Button variant="outline" size="sm" className="mt-4">+ Add Currency</Button>
+          <Button variant="outline" size="sm" className="mt-4">+ {t("add")}</Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Add Currency</DialogTitle>
+            <DialogTitle>{t("add")}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
-            <Input placeholder="Code (e.g. GBP)" value={newCode} onChange={(e) => setNewCode(e.target.value.toUpperCase())} maxLength={3} />
-            <Input placeholder="Name (e.g. British Pound)" value={newName} onChange={(e) => setNewName(e.target.value)} />
-            <Input placeholder="Symbol (e.g. £)" value={newSymbol} onChange={(e) => setNewSymbol(e.target.value)} maxLength={5} />
-            <Button onClick={handleCreate} disabled={!newCode || !newName || !newSymbol}>Add</Button>
+            <Input placeholder={t("codePlaceholder")} value={newCode} onChange={(e) => setNewCode(e.target.value.toUpperCase())} maxLength={3} />
+            <Input placeholder={t("namePlaceholder")} value={newName} onChange={(e) => setNewName(e.target.value)} />
+            <Input placeholder={t("symbolPlaceholder")} value={newSymbol} onChange={(e) => setNewSymbol(e.target.value)} maxLength={5} />
+            <Button onClick={handleCreate} disabled={!newCode || !newName || !newSymbol}>{t("submitAdd")}</Button>
           </div>
         </DialogContent>
       </Dialog>

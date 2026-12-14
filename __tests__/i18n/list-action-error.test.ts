@@ -38,7 +38,7 @@ const fails = async (): Promise<never> => { throw new Error("db down"); };
 const UNREACHABLE =
   / is required$|^Invalid |^Missing |^Approval is already pending|^This deal is already approved|must be a non-empty array$|^sessionId required$|^Cancelled by user$/;
 const ACTION_FILES = [
-  ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
+  ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-partner-account", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
   "actions/campaigns/delete-campaign.ts",
   "actions/campaigns/templates/delete-template.ts",
   "actions/crm/opportunities/approval.ts",
@@ -66,6 +66,20 @@ describe("listErrorText", () => {
     ["target list (add targets)", () => runTargetListAction({ verb: "add" }, fails)],
     ["target list (create)", () => runTargetListAction({ verb: "create" }, fails)],
   ])("translates the failure of the %s action", async (_name, run) => {
+    jest.spyOn(console, "log").mockImplementation(() => {});
+    expectTranslated((await run()).error as string);
+  });
+
+  it.each([
+    ["account", () => runAccountAction({ verb: "restore" }, fails)],
+    ["contact", () => runContactAction({ verb: "restore" }, fails)],
+    ["lead", () => runLeadAction({ verb: "restore" }, fails)],
+    ["opportunity", () => runOpportunityAction({ verb: "restore" }, fails)],
+    ["contract", () => runContractAction({ verb: "restore" }, fails)],
+    ["product", () => runProductAction({ verb: "restore" }, fails)],
+    ["target", () => runTargetAction({ verb: "restore" }, fails)],
+    ["target list", () => runTargetListAction({ verb: "restore" }, fails)],
+  ])("translates a failed restore of the %s from the audit log", async (_name, run) => {
     jest.spyOn(console, "log").mockImplementation(() => {});
     expectTranslated((await run()).error as string);
   });

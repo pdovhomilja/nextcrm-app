@@ -1,14 +1,14 @@
 "use client";
 import { formatDistanceToNow } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { auditLabel } from "@/lib/audit-label";
 
-const ACTION_LABELS: Record<string, string> = {
-  created: "created",
-  updated: "updated",
-  deleted: "deleted",
-  restored: "restored",
+// The history tab has its own words for relations.
+const RELATION_LABELS: Record<string, "linked" | "unlinked"> = {
   relation_added: "linked",
   relation_removed: "unlinked",
 };
@@ -41,7 +41,9 @@ interface EntryProps {
 }
 
 export function AuditEntry({ entry, showRestore, onRestore }: EntryProps) {
-  const userName = entry.user?.name ?? "System";
+  const t = useTranslations("AuditLog");
+  const locale = useLocale();
+  const userName = entry.user?.name ?? t("system");
   const initials = userName.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2);
 
   return (
@@ -54,27 +56,27 @@ export function AuditEntry({ entry, showRestore, onRestore }: EntryProps) {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-medium text-sm">{userName}</span>
           <Badge variant={ACTION_VARIANTS[entry.action] ?? "secondary"}>
-            {ACTION_LABELS[entry.action] ?? entry.action}
+            {RELATION_LABELS[entry.action] ? t(RELATION_LABELS[entry.action]) : auditLabel(t, "action", entry.action)}
           </Badge>
           <span className="text-xs text-muted-foreground ms-auto">
-            {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true })}
+            {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true, locale: dateFnsLocale(locale) })}
           </span>
         </div>
         {entry.changes && entry.changes.length > 0 && (
           <div className="mt-1 space-y-0.5">
             {entry.changes.map((c: AuditChange, i: number) => (
-              <div key={i} className="text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">{c.field}:</span>{" "}
-                <span className="line-through opacity-60">{String(c.old ?? "—")}</span>
-                {" → "}
-                <span>{String(c.new ?? "—")}</span>
+              <div key={i} className="text-xs text-muted-foreground [unicode-bidi:normal]">
+                <span className="font-medium text-foreground" title={c.field}>{auditLabel(t, "field", String(c.field ?? ""))}:</span>{" "}
+                <bdi className="line-through opacity-60">{String(c.old ?? "—")}</bdi>{" "}
+                <span className="inline-block rtl:rotate-180">→</span>{" "}
+                <bdi>{String(c.new ?? "—")}</bdi>
               </div>
             ))}
           </div>
         )}
         {showRestore && entry.action === "deleted" && onRestore && (
           <Button size="sm" variant="outline" className="mt-2 h-7 text-xs" onClick={onRestore}>
-            Restore
+            {t("restore")}
           </Button>
         )}
       </div>

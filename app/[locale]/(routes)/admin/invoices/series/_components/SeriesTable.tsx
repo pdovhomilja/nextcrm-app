@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -47,6 +48,9 @@ interface SeriesTableProps {
 const RESET_POLICIES = ["YEARLY", "MONTHLY", "NEVER"] as const;
 
 export function SeriesTable({ series }: SeriesTableProps) {
+  const t = useTranslations("InvoicesAdminPage.series");
+  const tInvoices = useTranslations("InvoicesAdminPage.table");
+  const tCommon = useTranslations("Common");
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -88,26 +92,26 @@ export function SeriesTable({ series }: SeriesTableProps) {
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error(await res.text());
-      toast.success(editId ? "Series updated" : "Series created");
+      toast.success(editId ? t("updated") : t("created"));
       setOpen(false);
       resetForm();
       router.refresh();
     } catch {
-      toast.error("Failed to save series");
+      toast.error(t("saveFailed"));
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Delete this series?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     try {
       const res = await fetch(`/api/admin/invoices/series/${id}`, {
         method: "DELETE",
       });
       if (!res.ok) throw new Error(await res.text());
-      toast.success("Series deleted");
+      toast.success(t("deleted"));
       router.refresh();
     } catch {
-      toast.error("Failed to delete series");
+      toast.error(t("deleteFailed"));
     }
   };
 
@@ -116,12 +120,12 @@ export function SeriesTable({ series }: SeriesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Name</TableHead>
-            <TableHead>Prefix Template</TableHead>
-            <TableHead>Reset Policy</TableHead>
-            <TableHead>Default</TableHead>
-            <TableHead>Active</TableHead>
-            <TableHead className="w-20">Actions</TableHead>
+            <TableHead>{t("name")}</TableHead>
+            <TableHead>{t("prefix")}</TableHead>
+            <TableHead>{t("resetPolicy")}</TableHead>
+            <TableHead>{t("isDefault")}</TableHead>
+            <TableHead>{t("active")}</TableHead>
+            <TableHead className="w-20">{tInvoices("actions")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -131,9 +135,9 @@ export function SeriesTable({ series }: SeriesTableProps) {
               <TableCell className="font-mono text-sm">
                 {s.prefixTemplate}
               </TableCell>
-              <TableCell>{s.resetPolicy}</TableCell>
-              <TableCell>{s.isDefault ? "Yes" : "No"}</TableCell>
-              <TableCell>{s.active ? "Active" : "Inactive"}</TableCell>
+              <TableCell>{t(`resetPolicies.${s.resetPolicy}`)}</TableCell>
+              <TableCell>{s.isDefault ? tInvoices("yes") : tInvoices("no")}</TableCell>
+              <TableCell>{s.active ? t("active") : tInvoices("inactive")}</TableCell>
               <TableCell>
                 <div className="flex gap-1">
                   <Button
@@ -161,7 +165,7 @@ export function SeriesTable({ series }: SeriesTableProps) {
                 colSpan={6}
                 className="text-center text-muted-foreground"
               >
-                No series configured
+                {t("empty")}
               </TableCell>
             </TableRow>
           )}
@@ -177,37 +181,37 @@ export function SeriesTable({ series }: SeriesTableProps) {
       >
         <DialogTrigger asChild>
           <Button variant="outline" size="sm" className="mt-4">
-            + Add Series
+            + {t("add")}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {editId ? "Edit Series" : "Add Series"}
+              {editId ? t("edit") : t("add")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Name</Label>
+              <Label>{t("name")}</Label>
               <Input
-                placeholder="e.g. Standard Invoices"
+                placeholder={t("namePlaceholder")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
             </div>
             <div className="space-y-2">
-              <Label>Prefix Template</Label>
+              <Label>{t("prefix")}</Label>
               <Input
-                placeholder="e.g. INV-{YYYY}-"
+                placeholder={t("prefixPlaceholder")}
                 value={prefixTemplate}
                 onChange={(e) => setPrefixTemplate(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                Use {"{YYYY}"} for year, {"{MM}"} for month
+                {t("prefixHint")}
               </p>
             </div>
             <div className="space-y-2">
-              <Label>Reset Policy</Label>
+              <Label>{t("resetPolicy")}</Label>
               <Select value={resetPolicy} onValueChange={setResetPolicy}>
                 <SelectTrigger>
                   <SelectValue />
@@ -215,7 +219,7 @@ export function SeriesTable({ series }: SeriesTableProps) {
                 <SelectContent>
                   {RESET_POLICIES.map((p) => (
                     <SelectItem key={p} value={p}>
-                      {p}
+                      {t(`resetPolicies.${p}`)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -223,17 +227,17 @@ export function SeriesTable({ series }: SeriesTableProps) {
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={isDefault} onCheckedChange={setIsDefault} />
-              <Label>Default</Label>
+              <Label>{t("isDefault")}</Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch checked={active} onCheckedChange={setActive} />
-              <Label>Active</Label>
+              <Label>{t("active")}</Label>
             </div>
             <Button
               onClick={handleSave}
               disabled={!name || !prefixTemplate}
             >
-              {editId ? "Update" : "Create"}
+              {editId ? tCommon("update") : tCommon("create")}
             </Button>
           </div>
         </DialogContent>

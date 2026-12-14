@@ -17,7 +17,8 @@ import { APP_ROLES } from "@/lib/authz/roles";
 import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
 import { fieldLabel, fieldLabelKey } from "@/lib/enrichment/presets/field-label";
 import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
-import { Invoice_Status, crm_Enrichment_Status } from "@prisma/client";
+import { STAGE_KINDS } from "@/lib/crm/stage-kinds";
+import { ExchangeRateSource, Invoice_Status, crm_Enrichment_Status } from "@prisma/client";
 
 const values = (options: { value: string }[]) => options.map((o) => o.value);
 
@@ -41,6 +42,8 @@ it.each<[string, string[], object]>([
   ["document type", values(documentSystemTypes), en.DocumentsPage.type],
   ["document status", values(processingStatuses), en.DocumentsPage.status],
   ["invoice status", Object.values(Invoice_Status), en.InvoicesPage.status],
+  ["sales stage automation", [...STAGE_KINDS], en.AdminPage.crmSettings.stageKinds],
+  ["exchange rate source", Object.values(ExchangeRateSource), en.AdminPage.currencies.rates.sources],
   ["enrichment status", Object.values(crm_Enrichment_Status), en.Enrichment.status],
   ["enrichment field", [...CONTACT_PRESET_FIELDS, ...ALL_TARGET_PRESET_FIELDS].map(fieldLabelKey), en.Enrichment.field],
 ])("every %s has a label", (_name, stored, labels) => {

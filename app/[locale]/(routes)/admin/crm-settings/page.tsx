@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import { getConfigValues } from "./_actions/crm-settings";
 import { CrmSettingsTabs } from "./_components/CrmSettingsTabs";
 
@@ -20,22 +21,25 @@ export default async function CrmSettingsPage() {
     getConfigValues("salesStage"),
   ]);
 
+  const t = await getTranslations("AdminPage.crmSettings");
+  const tMenu = await getTranslations("AppShell.adminMenu");
+
   const tabs = [
-    { key: "industry" as const,        label: "Industries",        values: industries },
-    { key: "contactType" as const,     label: "Contact Types",     values: contactTypes },
-    { key: "leadSource" as const,      label: "Lead Sources",      values: leadSources },
-    { key: "leadStatus" as const,      label: "Lead Statuses",     values: leadStatuses },
-    { key: "leadType" as const,        label: "Lead Types",        values: leadTypes },
-    { key: "opportunityType" as const, label: "Opportunity Types", values: opportunityTypes },
-    { key: "salesStage" as const,      label: "Sales Stages",      values: salesStages },
+    { key: "industry" as const,        label: t("tabs.industry"),        values: industries },
+    { key: "contactType" as const,     label: t("tabs.contactType"),     values: contactTypes },
+    { key: "leadSource" as const,      label: t("tabs.leadSource"),      values: leadSources },
+    { key: "leadStatus" as const,      label: t("tabs.leadStatus"),     values: leadStatuses },
+    { key: "leadType" as const,        label: t("tabs.leadType"),        values: leadTypes },
+    { key: "opportunityType" as const, label: t("tabs.opportunityType"), values: opportunityTypes },
+    { key: "salesStage" as const,      label: t("tabs.salesStage"),      values: salesStages },
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">CRM Settings</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{tMenu("crmSettings")}</h1>
         <p className="text-muted-foreground text-sm mt-1">
-          Manage default values used across CRM modules.
+          {t("description")}
         </p>
       </div>
       <CrmSettingsTabs tabs={tabs} />

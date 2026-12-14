@@ -1,9 +1,12 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatDistanceToNow } from "date-fns";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { auditLabel } from "@/lib/audit-label";
 
 interface AuditEntry {
   id: string;
@@ -34,22 +37,28 @@ export function AuditAdminTable({
   onRestore,
   role,
 }: AdminTableProps) {
+  const t = useTranslations("AuditLog");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const router = useRouter();
   const [expanded, setExpanded] = useState<string | null>(null);
 
+  const timeAgo = (date: Date) =>
+    formatDistanceToNow(new Date(date), { addSuffix: true, locale: dateFnsLocale(locale) });
+
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">{total} total entries</p>
+      <p className="text-sm text-muted-foreground">{t("total", { total })}</p>
       <div className="rounded-md border">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/50">
-              <th className="px-4 py-2 text-start font-medium">Entity</th>
-              <th className="px-4 py-2 text-start font-medium">Action</th>
-              <th className="px-4 py-2 text-start font-medium">User</th>
-              <th className="px-4 py-2 text-start font-medium">Date</th>
+              <th className="px-4 py-2 text-start font-medium">{t("column.entity")}</th>
+              <th className="px-4 py-2 text-start font-medium">{t("column.action")}</th>
+              <th className="px-4 py-2 text-start font-medium">{t("column.user")}</th>
+              <th className="px-4 py-2 text-start font-medium">{tTable("columns.date")}</th>
               {role === "admin" && (
-                <th className="px-4 py-2 text-start font-medium">Actions</th>
+                <th className="px-4 py-2 text-start font-medium">{t("column.actions")}</th>
               )}
             </tr>
           </thead>
@@ -62,29 +71,29 @@ export function AuditAdminTable({
                     setExpanded(expanded === entry.id ? null : entry.id)
                   }
                 >
-                  <td className="px-4 py-2 capitalize">{entry.entityType}</td>
+                  <td className="px-4 py-2">{auditLabel(t, "entity", entry.entityType)}</td>
                   <td className="px-4 py-2">
                     <Badge
                       variant={
                         entry.action === "deleted" ? "destructive" : "secondary"
                       }
                     >
-                      {entry.action}
+                      {auditLabel(t, "action", entry.action)}
                     </Badge>
                   </td>
-                  <td className="px-4 py-2">{entry.user?.name ?? "System"}</td>
+                  <td className="px-4 py-2">{entry.user?.name ?? t("system")}</td>
                   <td className="px-4 py-2 text-muted-foreground">
-                    {formatDistanceToNow(new Date(entry.createdAt), {
-                      addSuffix: true,
-                    })}
+                    {timeAgo(entry.createdAt)}
                   </td>
                   {role === "admin" && (
                     <td className="px-4 py-2">
                       {entry.action === "deleted" && entry.restored && (
                         <span className="text-xs text-muted-foreground">
-                          {entry.restored.at
-                            ? `Restored ${formatDistanceToNow(new Date(entry.restored.at), { addSuffix: true })}${entry.restored.by ? ` by ${entry.restored.by}` : ""}`
-                            : "Restored"}
+                          {!entry.restored.at
+                            ? t("restored")
+                            : entry.restored.by
+                              ? t("restoredAtBy", { time: timeAgo(entry.restored.at), user: entry.restored.by })
+                              : t("restoredAt", { time: timeAgo(entry.restored.at) })}
                         </span>
                       )}
                       {entry.action === "deleted" && !entry.restored && onRestore && (
@@ -97,7 +106,7 @@ export function AuditAdminTable({
                             onRestore(entry.entityType, entry.entityId);
                           }}
                         >
-                          Restore
+                          {t("restore")}
                         </Button>
                       )}
                     </td>
@@ -106,7 +115,7 @@ export function AuditAdminTable({
                 {expanded === entry.id && entry.changes != null ? (
                   <tr className="bg-muted/20">
                     <td colSpan={role === "admin" ? 5 : 4} className="px-4 py-2">
-                      <pre className="text-xs overflow-auto">
+                      <pre className="text-xs [text-align:start] overflow-auto">
                         {JSON.stringify(entry.changes, null, 2)}
                       </pre>
                     </td>
@@ -120,7 +129,7 @@ export function AuditAdminTable({
                   colSpan={role === "admin" ? 5 : 4}
                   className="px-4 py-8 text-center text-muted-foreground"
                 >
-                  No audit entries found.
+                  {t("empty")}
                 </td>
               </tr>
             )}
@@ -134,10 +143,10 @@ export function AuditAdminTable({
           disabled={page <= 1}
           onClick={() => router.push(`?page=${page - 1}`)}
         >
-          Previous
+          {t("previous")}
         </Button>
         <span className="text-sm text-muted-foreground">
-          Page {page} of {totalPages}
+          {tTable("page", { page, total: totalPages })}
         </span>
         <Button
           size="sm"
@@ -145,7 +154,7 @@ export function AuditAdminTable({
           disabled={page >= totalPages}
           onClick={() => router.push(`?page=${page + 1}`)}
         >
-          Next
+          {t("next")}
         </Button>
       </div>
     </div>
