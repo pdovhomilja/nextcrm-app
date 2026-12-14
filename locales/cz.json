@@ -482,6 +482,7 @@
       "deleted": "Uživatel byl smazán",
       "deleteFailed": "Při mazání uživatele se něco pokazilo. Zkuste to prosím znovu.",
       "activated": "Uživatel byl aktivován.",
+      "activatedNoEmail": "Uživatel byl aktivován, ale oznamovací e-mail mu nebyl odeslán. Zkontrolujte nastavení SMTP.",
       "activateFailed": "Při aktivaci uživatele se něco pokazilo. Zkuste to prosím znovu.",
       "deactivated": "Uživatel byl deaktivován.",
       "deactivateFailed": "Při deaktivaci uživatele se něco pokazilo. Zkuste to prosím znovu.",
@@ -512,7 +513,15 @@
       "invited": "Uživatel úspěšně pozván",
       "error": "Chyba",
       "errorDesc": "Něco se pokazilo. Zkuste to prosím znovu.",
-      "notDelivered": "Uživatel byl vytvořen, ale e-mail s pozvánkou nebyl doručen. Zkontrolujte nastavení služby Resend."
+      "errors": {
+        "unauthorized": "Nejste přihlášeni",
+        "forbidden": "K této akci nemáte oprávnění",
+        "required": "Vyplňte jméno, e-mail a jazyk.",
+        "notConfigured": "Není nastaven API klíč služby Resend. Přidejte ho v administraci nebo nastavte proměnnou prostředí RESEND_API_KEY.",
+        "exists": "Uživatel s tímto e-mailem už existuje.",
+        "failed": "Něco se pokazilo. Zkuste to prosím znovu.",
+        "notDelivered": "Uživatel byl vytvořen, ale e-mail s pozvánkou nebyl doručen. Zkontrolujte nastavení služby Resend."
+      }
     },
     "sendMail": {
       "trigger": "Odeslat e-mail všem",
@@ -522,8 +531,9 @@
       "message": "Zpráva",
       "sendButton": "Odeslat",
       "sent": "E-mail úspěšně odeslán",
+      "failed": "E-mail se nepodařilo odeslat. Zkuste to prosím znovu.",
       "notSent": "E-mail nebyl nikomu odeslán. Zkontrolujte nastavení e-mailu a zkuste to znovu.",
-      "partlySent": "Neodesláno: {failed} z {total}. Ostatní uživatelé e-mail dostali, při novém odeslání všem by ho měli dvakrát."
+      "partlySent": "Neodesláno: {failed} z {total}. Ostatní uživatelé e-mail dostali, při opětovném odeslání všem by ho dostali dvakrát."
     }
   },
   "ProjectsPage": {

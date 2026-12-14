@@ -10,6 +10,7 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn() }));
 
 import { getSession } from "@/lib/auth-server";
+import sendEmail from "@/lib/sendmail";
 import { prismadb } from "@/lib/prisma";
 import { activateUser } from "../activate-user";
 import { deactivateUser } from "../deactivate-user";
@@ -89,4 +90,12 @@ describe("deactivateUser self-protection", () => {
     expect(upd).not.toHaveBeenCalled();
     expect(prismadb.session.deleteMany).not.toHaveBeenCalled();
   });
+});
+
+it.each([true, false])("activates the user and says whether the email went out (%s)", async (sent) => {
+  gs.mockResolvedValue({ user: { id: "a" } } as any);
+  fu.mockResolvedValue({ id: "a", role: "admin" } as any);
+  upd.mockResolvedValue({ id: "target" } as any);
+  (sendEmail as jest.Mock).mockResolvedValueOnce(sent);
+  expect(await activateUser("target")).toEqual({ data: { id: "target" }, emailSent: sent });
 });

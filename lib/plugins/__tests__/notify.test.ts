@@ -65,4 +65,13 @@ describe("refused messages", () => {
     expect(send).toHaveBeenCalledTimes(3);
     expect(writePluginLog).not.toHaveBeenCalled();
   });
+
+  it("reads the key once, so a key lost midway does not make a retry mail the others twice", async () => {
+    (resendHelper as jest.Mock).mockClear();
+    (resendHelper as jest.Mock).mockResolvedValueOnce({ emails: { send } }).mockRejectedValue(new Error("database gone"));
+    await notify();
+    (resendHelper as jest.Mock).mockImplementation(async () => ({ emails: { send } }));
+    expect(send.mock.calls.map((c) => c[0].to)).toEqual(["a@x.cz", "b@x.cz", "c@x.cz"]);
+    expect(resendHelper).toHaveBeenCalledTimes(1);
+  });
 });

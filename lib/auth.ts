@@ -70,6 +70,8 @@ export const auth = betterAuth({
   plugins: [
     emailOTP({
       sendVerificationOTP: async ({ email, otp, type }) => {
+        // The app uses sign-in codes only.
+        if (type !== "sign-in") return;
         // Only logged: the sign-in page gets the same answer for every address, whether or not the mail went out.
         await deliver("SIGN_IN_CODE", {
           from: `${process.env.NEXT_PUBLIC_APP_NAME} <${process.env.EMAIL_FROM}>`,

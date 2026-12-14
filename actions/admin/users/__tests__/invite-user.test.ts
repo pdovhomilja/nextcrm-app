@@ -13,8 +13,6 @@ jest.mock("@/lib/resend", () => ({
   default: jest.fn(async () => ({ emails: { send } })),
 }));
 
-jest.mock("next-intl/server", () => ({ getTranslations: jest.fn(async (ns: string) => (key: string) => `${ns}.${key}`) }));
-
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
@@ -46,7 +44,7 @@ describe("inviteUser", () => {
     gs.mockResolvedValue({ user: { id: "u" } } as any);
     fu.mockResolvedValue({ id: "u", role: "user" } as any);
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Forbidden" });
+    expect(res).toEqual({ error: "forbidden" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });
@@ -75,7 +73,7 @@ describe("inviteUser", () => {
     send.mockRejectedValueOnce(new Error("resend down"));
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "AdminPage.inviteForm.notDelivered" });
+    expect(res).toEqual({ error: "notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "user", entityId: "new-1", action: "created", userId: "a" })
     );
@@ -89,7 +87,7 @@ describe("inviteUser", () => {
     const log = jest.spyOn(console, "error").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "AdminPage.inviteForm.notDelivered" });
+    expect(res).toEqual({ error: "notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledTimes(1);
     expect(revalidatePath).toHaveBeenCalled();
     expect(log).toHaveBeenCalledWith("[INVITE_USER] email not sent: validation_error");
@@ -102,7 +100,7 @@ describe("inviteUser", () => {
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Resend API key is not configured" });
+    expect(res).toEqual({ error: "notConfigured" });
     expect(create).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
     log.mockRestore();
@@ -113,7 +111,7 @@ describe("inviteUser", () => {
     ff.mockResolvedValue({ id: "old" } as any);
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "User already exists!" });
+    expect(res).toEqual({ error: "exists" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });

@@ -479,6 +479,7 @@
       "deleted": "Der Benutzer wurde gelöscht",
       "deleteFailed": "Beim Löschen des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
       "activated": "Der Benutzer wurde aktiviert.",
+      "activatedNoEmail": "Der Benutzer wurde aktiviert, aber die Benachrichtigung per E-Mail wurde nicht gesendet. Prüfen Sie die SMTP-Einstellungen.",
       "activateFailed": "Beim Aktivieren des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
       "deactivated": "Der Benutzer wurde deaktiviert.",
       "deactivateFailed": "Beim Deaktivieren des Benutzers ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -509,7 +510,15 @@
       "invited": "Benutzer erfolgreich eingeladen",
       "error": "Fehler",
       "errorDesc": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-      "notDelivered": "Der Benutzer wurde angelegt, aber die Einladungs-E-Mail wurde nicht zugestellt. Prüfen Sie die Resend-Einstellungen."
+      "errors": {
+        "unauthorized": "Nicht angemeldet",
+        "forbidden": "Keine Berechtigung",
+        "required": "Geben Sie Name, E-Mail-Adresse und Sprache an.",
+        "notConfigured": "Der Resend-API-Schlüssel ist nicht konfiguriert. Fügen Sie ihn in den Admin-Einstellungen hinzu oder setzen Sie die Umgebungsvariable RESEND_API_KEY.",
+        "exists": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits.",
+        "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+        "notDelivered": "Der Benutzer wurde angelegt, aber die Einladungs-E-Mail wurde nicht zugestellt. Prüfen Sie die Resend-Einstellungen."
+      }
     },
     "sendMail": {
       "trigger": "E-Mail an alle senden",
@@ -519,6 +528,7 @@
       "message": "Nachricht",
       "sendButton": "Senden",
       "sent": "E-Mail erfolgreich gesendet",
+      "failed": "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
       "notSent": "Die E-Mail wurde an niemanden gesendet. Prüfen Sie die E-Mail-Einstellungen und versuchen Sie es erneut.",
       "partlySent": "Nicht gesendet: {failed} von {total}. Die anderen Benutzer haben die E-Mail erhalten und würden sie bei einem erneuten Versand an alle doppelt bekommen."
     }

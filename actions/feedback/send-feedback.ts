@@ -23,14 +23,13 @@ export async function sendFeedback(data: {
   if (recipients.length === 0)
     return { error: "noAdmin" };
 
-  const failure = await deliver("FEEDBACK_SEND", {
+  const result = await deliver("FEEDBACK_SEND", {
     from:
       process.env.NEXT_PUBLIC_APP_NAME + " <" + process.env.EMAIL_FROM + ">",
     to: recipients,
     subject: "New Feedback from: " + process.env.NEXT_PUBLIC_APP_URL,
     text: feedback,
   });
-  if (failure === "not_configured") return { error: "notConfigured" };
-  if (failure) return { error: "failed" };
-  return { success: true };
+  if (result.sent) return { success: true };
+  return { error: result.reason === "not_configured" ? "notConfigured" : "failed" };
 }

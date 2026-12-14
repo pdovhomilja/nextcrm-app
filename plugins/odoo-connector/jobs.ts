@@ -14,10 +14,13 @@ export async function runQueued(ctx: Ctx, now: Date, client: OdooClient = jsonCl
   const lock = await ctx.store.get<{ until: string }>(K.lock);
   if (lock && Date.parse(lock.until) > now.getTime()) return;
   if (await ctx.store.get(K.job("sync"))) {
-    try { await sync.runSync(ctx, client, now); } finally { await ctx.store.delete(K.job("sync")); }
+    // A job that lost the lock to another run stays queued.
+    let skipped = false;
+    try { skipped = (await sync.runSync(ctx, client, now)).error === ctx.t("admin.running"); } finally { if (!skipped) await ctx.store.delete(K.job("sync")); }
   }
   if (await ctx.store.get(K.job("compare"))) {
-    try { await compare.runCompare(ctx, client, now); } finally { await ctx.store.delete(K.job("compare")); }
+    let skipped = false;
+    try { skipped = !(await compare.runCompare(ctx, client, now)); } finally { if (!skipped) await ctx.store.delete(K.job("compare")); }
   }
 }
 

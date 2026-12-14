@@ -42,10 +42,10 @@ Login codes are sent as `NEXT_PUBLIC_APP_NAME <EMAIL_FROM>` and expire after 5 m
 
 ### When Resend refuses a message
 
-The app log has one line per message that did not go out, with a short reason and no address: `[SIGN_IN_CODE] email not sent: validation_error`. `not_configured` means there is no usable API key, `send_failed` means the message could not be built or sent. Other reasons are the [error names of the Resend API](https://resend.com/docs/api-reference/errors). After a rate limit or a missing answer, the app tries once more.
+The app log has one line per message that did not go out, with a short reason and no address: `[SIGN_IN_CODE] email not sent: validation_error`. `not_configured` means there is no usable API key, `send_failed` means the message could not be built or sent. Other reasons are the [error names of the Resend API](https://resend.com/docs/api-reference/errors). After a rate limit, or when no answer arrives within 10 seconds, the app tries once more.
 
 - **Invoices, invitations, feedback and messages to all users:** the person who sent it sees an error. The invoice keeps its status and history; the invited user stays created.
-- **Scheduled reports:** the schedule stays due and the next run, 15 minutes later, tries again.
+- **Scheduled reports:** the next run, 15 minutes later, tries again, for up to 24 hours after the report was due. Then the log says `gave up after 24 hours` and the report waits for its next date.
 - **Notifications** (tasks, approvals, orders, automation): the action itself is done; only the email is missing.
 
 ### Environment key versus the Services page
@@ -78,4 +78,4 @@ By default the server refuses to connect to mail hosts that resolve to private o
 
 ## In-app feedback
 
-The feedback form inside the app sends its message through Resend to a fixed recipient address in the source code (`actions/feedback/send-feedback.ts`), not to your admins. Change that file if you want feedback to reach you.
+The feedback form inside the app sends its message through Resend to every active admin of your NextCRM.

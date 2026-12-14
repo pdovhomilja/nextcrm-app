@@ -3,27 +3,29 @@ import { prismadb } from "@/lib/prisma";
 import InviteUserEmail from "@/emails/InviteUser";
 import resendHelper from "@/lib/resend";
 import { deliver } from "@/lib/deliver";
-import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 import { writeAuditLog } from "@/lib/audit-log";
-import { Language } from "@prisma/client";
+import { Language, type Users } from "@prisma/client";
+import type en from "@/locales/en.json";
 import {
   requireRole,
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
 
+type InviteError = keyof typeof en.AdminPage.inviteForm.errors;
+
 export const inviteUser = async (data: {
   name: string;
   email: string;
   language: string;
-}) => {
+}): Promise<{ data: Pick<Users, "id">; error?: undefined } | { error: InviteError }> => {
   let actor;
   try {
     actor = await requireRole(["admin"]);
   } catch (e) {
-    if (e instanceof AuthenticationError) return { error: "Unauthorized" };
-    if (e instanceof AuthorizationError) return { error: "Forbidden" };
+    if (e instanceof AuthenticationError) return { error: "unauthorized" };
+    if (e instanceof AuthorizationError) return { error: "forbidden" };
     throw e;
   }
 
@@ -35,14 +37,14 @@ export const inviteUser = async (data: {
   const { name, email, language } = data;
 
   if (!name || !email || !language) {
-    return { error: "Name, Email, and Language is required!" };
+    return { error: "required" };
   }
 
   try {
     await resendHelper();
   } catch {
     // Not the error's text: it can quote a malformed API key.
-    return { error: "Resend API key is not configured" };
+    return { error: "notConfigured" };
   }
 
   const checkexisting = await prismadb.users.findFirst({
@@ -50,7 +52,7 @@ export const inviteUser = async (data: {
   });
 
   if (checkexisting) {
-    return { error: "User already exists!" };
+    return { error: "exists" };
   }
 
   try {
@@ -75,7 +77,7 @@ export const inviteUser = async (data: {
     });
 
     if (!user) {
-      return { error: "User not created" };
+      return { error: "failed" };
     }
 
     // Record who invited the user when the account is created, so an invited
@@ -89,7 +91,7 @@ export const inviteUser = async (data: {
       userId: actor.id,
     });
 
-    const failure = await deliver("INVITE_USER", {
+    const result = await deliver("INVITE_USER", {
       from: `${process.env.NEXT_PUBLIC_APP_NAME} <${process.env.EMAIL_FROM}>`,
       to: user.email,
       subject: `You have been invited to ${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -101,13 +103,10 @@ export const inviteUser = async (data: {
     });
 
     revalidatePath("/[locale]/(routes)/admin", "page");
-    if (failure) {
-      const t = await getTranslations("AdminPage");
-      return { error: t("inviteForm.notDelivered") };
-    }
+    if (!result.sent) return { error: "notDelivered" };
     return { data: user };
   } catch (error) {
     console.log("[INVITE_USER]", error);
-    return { error: "Failed to invite user" };
+    return { error: "failed" };
   }
 };

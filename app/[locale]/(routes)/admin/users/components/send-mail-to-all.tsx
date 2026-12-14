@@ -36,8 +36,8 @@ const SendMailToAll = () => {
       else toast.success(t("sendMail.sent"));
       closeRef.current?.click();
     },
-    onError: (error) => {
-      toast.error(error);
+    onError: () => {
+      toast.error(t("sendMail.failed"));
     },
   });
 

@@ -83,7 +83,7 @@ Run `pnpm i18n:check` before you open the PR. It compares every locale file (and
 
 Errors from the server or from Better Auth are in English, so do not show their text. Have the server action return a short code and translate it in the component (`actions/feedback/send-feedback.ts` with `AppShell.feedback.errors`), or map the library's code to a key (`authErrorKey` on the sign-in page).
 
-The CRM, campaign and user actions return English sentences that the MCP server and tests also read, so they cannot switch to codes. Where a list shows such an error, pass it through `listErrorText` from `lib/list-action-error.ts`: it translates the messages it knows and shows any other message as it is, because plugin rules already answer in the user's language. Use it only for actions with fixed English messages, and add a new message to its map and to `DataTable.errors`. Give a new action error codes instead.
+The CRM, campaign and user actions (except the invitation) return English sentences that the MCP server and tests also read, so they cannot switch to codes. Where a list shows such an error, pass it through `listErrorText` from `lib/list-action-error.ts`: it translates the messages it knows and shows any other message as it is, because plugin rules already answer in the user's language. Use it only for actions with fixed English messages, and add a new message to its map and to `DataTable.errors`. Give a new action error codes instead.
 
 ## Lint rule for hardcoded text
 

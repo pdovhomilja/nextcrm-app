@@ -479,6 +479,7 @@
       "deleted": "User has been deleted",
       "deleteFailed": "Something went wrong while deleting user. Please try again.",
       "activated": "User has been activated.",
+      "activatedNoEmail": "User has been activated, but the email telling them was not sent. Check the SMTP settings.",
       "activateFailed": "Something went wrong while activating user. Please try again.",
       "deactivated": "User has been deactivated.",
       "deactivateFailed": "Something went wrong while deactivating user. Please try again.",
@@ -509,7 +510,15 @@
       "invited": "User invited successfully",
       "error": "Error",
       "errorDesc": "Something went wrong. Please try again.",
-      "notDelivered": "The user was created, but the invitation email was not delivered. Check the Resend settings."
+      "errors": {
+        "unauthorized": "Unauthorized",
+        "forbidden": "Forbidden",
+        "required": "Enter a name, an email address and a language.",
+        "notConfigured": "Resend API key is not configured. Please add it in Admin settings or set RESEND_API_KEY environment variable.",
+        "exists": "A user with this email address already exists.",
+        "failed": "Something went wrong. Please try again.",
+        "notDelivered": "The user was created, but the invitation email was not delivered. Check the Resend settings."
+      }
     },
     "sendMail": {
       "trigger": "Send mail to all",
@@ -519,6 +528,7 @@
       "message": "Message",
       "sendButton": "Send",
       "sent": "Mail sent successfully",
+      "failed": "The email could not be sent. Please try again.",
       "notSent": "The email was not sent to anyone. Check the email settings and try again.",
       "partlySent": "Not sent: {failed} of {total}. The other users got the email, so sending it to everyone again would give it to them twice."
     }

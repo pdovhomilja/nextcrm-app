@@ -479,6 +479,7 @@
       "deleted": "Brukeren er slettet",
       "deleteFailed": "Noe gikk galt under sletting av brukeren. Prøv igjen.",
       "activated": "Brukeren er aktivert.",
+      "activatedNoEmail": "Brukeren er aktivert, men e-posten om dette ble ikke sendt. Sjekk SMTP-innstillingene.",
       "activateFailed": "Noe gikk galt under aktivering av brukeren. Prøv igjen.",
       "deactivated": "Brukeren er deaktivert.",
       "deactivateFailed": "Noe gikk galt under deaktivering av brukeren. Prøv igjen.",
@@ -509,7 +510,15 @@
       "invited": "Brukeren er invitert",
       "error": "Feil",
       "errorDesc": "Noe gikk galt. Prøv igjen.",
-      "notDelivered": "Brukeren ble opprettet, men invitasjonen på e-post ble ikke levert. Sjekk Resend-innstillingene."
+      "errors": {
+        "unauthorized": "Du er ikke logget inn",
+        "forbidden": "Du har ikke tilgang",
+        "required": "Fyll inn navn, e-postadresse og språk.",
+        "notConfigured": "API-nøkkelen for Resend er ikke konfigurert. Legg den til i administrasjonsinnstillingene, eller angi miljøvariabelen RESEND_API_KEY.",
+        "exists": "Det finnes allerede en bruker med denne e-postadressen.",
+        "failed": "Noe gikk galt. Prøv igjen.",
+        "notDelivered": "Brukeren ble opprettet, men invitasjonen på e-post ble ikke levert. Sjekk Resend-innstillingene."
+      }
     },
     "sendMail": {
       "trigger": "Send e-post til alle",
@@ -519,6 +528,7 @@
       "message": "Melding",
       "sendButton": "Send",
       "sent": "E-posten er sendt",
+      "failed": "E-posten kunne ikke sendes. Prøv igjen.",
       "notSent": "E-posten ble ikke sendt til noen. Sjekk e-postinnstillingene og prøv igjen.",
       "partlySent": "Ikke sendt: {failed} av {total}. De andre brukerne har fått e-posten og vil få den to ganger hvis du sender til alle på nytt."
     }

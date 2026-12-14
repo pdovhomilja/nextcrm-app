@@ -138,7 +138,7 @@ Server actions usually send without awaiting (`void`) so the user does not wait.
 - **Event names:** `<area>/<subject>.<verb>`, for example `crm/account.saved` or `enrich/target.run`.
 - **Payloads:** keep them small. Send IDs (`record_id`), not records, and load fresh data in the function.
 - **Function ids:** stable and unique. Renaming an id creates a new function in Inngest.
-- **Idempotency:** functions can run more than once. The embedding functions, for example, compare a content hash and skip unchanged records.
+- **Idempotency:** functions can run more than once. The embedding functions, for example, compare a content hash and skip unchanged records. A function that sends email passes `deliver()` (`lib/deliver.ts`) an idempotency key that stays the same in a later run: `report-send-scheduled` builds it from the schedule, the last send date and the recipients. Resend answers `invalid_idempotent_request` when it already accepted an email with that key and another body, such as a report built again; `deliver()` counts that as sent.
 - **Auth:** functions run without a user session. If the work must respect a user's permissions, pass the user id in the event (the enrichment events use `triggeredBy`) and check it in the function.
 - **The `crm/<entity>.saved` events:** sent after creates and updates of accounts, contacts, leads and opportunities. Embeddings and plugin `on` handlers listen to them. Send the event from any new code path that writes these records.
 

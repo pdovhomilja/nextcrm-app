@@ -39,9 +39,10 @@ async function pool<T>(items: T[], fn: (t: T) => Promise<void>) {
   await Promise.all(Array.from({ length: Math.min(PARALLEL, items.length) }, async () => { while (i < items.length) await fn(items[i++]); }));
 }
 
-export async function runCompare(ctx: Ctx, client: OdooClient, now: Date): Promise<void> {
+/** Returns false when another run holds the lock. */
+export async function runCompare(ctx: Ctx, client: OdooClient, now: Date): Promise<boolean> {
+  if (!(await ctx.store.claim(K.lock, LOCK_MS))) return false;
   const result: CompareResult = { at: now.toISOString(), ok: true, lists: [], mismatches: [] };
-  await ctx.store.set(K.lock, { until: new Date(now.getTime() + LOCK_MS).toISOString() });
   try {
     const products = (await ctx.data.products.findExternal()).filter((p) => p.status === "ACTIVE");
     const rows = await Promise.all(products.map(async (p) => ({ ...p, row: await ctx.data.products.get(p.id) })));
@@ -99,4 +100,5 @@ export async function runCompare(ctx: Ctx, client: OdooClient, now: Date): Promi
     await ctx.store.delete(K.lock);
   }
   await ctx.store.set(K.compareLast, result);
+  return true;
 }

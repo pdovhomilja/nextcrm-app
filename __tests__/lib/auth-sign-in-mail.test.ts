@@ -41,4 +41,10 @@ describe("sign-in code mail", () => {
     await expect(signIn()).resolves.toBeUndefined();
     expect(output).toEqual([[`[SIGN_IN_CODE] email not sent: ${code}`]]);
   });
+
+  it.each(["email-verification", "forget-password", "change-email"])("mails no %s code, the app only uses sign-in codes", async (type) => {
+    send.mockClear();
+    await otpOptions.sendVerificationOTP({ email: "a@x.example", otp: "123456", type });
+    expect(send).not.toHaveBeenCalled();
+  });
 });

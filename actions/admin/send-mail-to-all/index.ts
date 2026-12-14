@@ -74,7 +74,7 @@ const handler = async (data: InputType): Promise<ReturnType> => {
       }
 
       //send via Resend.com
-      const failure = await deliver("SEND_MAIL_TO_ALL", {
+      const result = await deliver("SEND_MAIL_TO_ALL", {
         from:
           process.env.NEXT_PUBLIC_APP_NAME +
           " <" +
@@ -89,7 +89,7 @@ const handler = async (data: InputType): Promise<ReturnType> => {
           username: user?.name!,
         }),
       });
-      if (failure) failed++;
+      if (!result.sent) failed++;
     }
   } catch (error) {
     console.log(error);

@@ -1,35 +1,51 @@
 import { randomUUID } from "node:crypto";
-import type { CreateEmailOptions } from "resend";
+import type { CreateEmailOptions, Resend } from "resend";
 import resendHelper from "@/lib/resend";
 
 const RETRY_DELAY_MS = 1000;
+const TRY_LIMIT_MS = 10_000;
+
+/** `reason` is "not_configured", "send_failed" or the name of Resend's error. */
+export type Delivery = { sent: true } | { sent: false; reason: string };
 
 /**
- * Sends one email through Resend and never throws. Returns null when Resend took it, otherwise a short code:
- * "not_configured", "send_failed" or the name of Resend's error. Resend answers a refused message with { error }
- * instead of throwing, so a bare `emails.send` looks successful. The error's text can hold addresses or quote a
- * malformed API key, so only the code is logged or returned.
+ * Sends one email through Resend and never throws. Resend answers a refused message with { error } instead of
+ * throwing, so a bare `emails.send` looks successful. The error's text can hold addresses or quote a malformed
+ * API key, so only the short reason is logged or returned.
+ *
+ * Pass `resend` to read the key once for many emails, and `idempotencyKey` when a later run may send the same email
+ * again. Resend keeps a key for 24 hours and only for requests it accepted, so a refused email can be retried with it.
  */
-export async function deliver(tag: string, mail: CreateEmailOptions): Promise<string | null> {
-  const failure = await trySend(mail);
-  if (failure) console.error(`[${tag}] email not sent: ${failure}`);
-  return failure;
+export async function deliver(
+  tag: string,
+  mail: CreateEmailOptions,
+  options: { resend?: Resend; idempotencyKey?: string } = {},
+): Promise<Delivery> {
+  const resend = options.resend ?? (await resendHelper().catch(() => null));
+  const result: Delivery = resend
+    ? await trySend(resend, mail, options.idempotencyKey ?? randomUUID())
+    : { sent: false, reason: "not_configured" };
+  if (!result.sent) console.error(`[${tag}] email not sent: ${result.reason}`);
+  return result;
 }
 
-async function trySend(mail: CreateEmailOptions): Promise<string | null> {
-  const resend = await resendHelper().catch(() => null);
-  if (!resend) return "not_configured";
+async function trySend(resend: Resend, mail: CreateEmailOptions, idempotencyKey: string): Promise<Delivery> {
+  // The SDK hands `signal` to fetch, but its types leave it out. A cut-off try comes back as "no answer".
+  const request = () => {
+    const options = { idempotencyKey, signal: AbortSignal.timeout(TRY_LIMIT_MS) };
+    return resend.emails.send(mail, options);
+  };
   try {
-    const idempotencyKey = randomUUID();
-    const first = await resend.emails.send(mail, { idempotencyKey });
-    if (!first.error) return null;
+    let { data, error } = await request();
     // No status code: no answer arrived, so the mail may be out. The same key keeps Resend from sending it twice.
-    const noAnswer = first.error.statusCode === null;
-    if (!noAnswer && first.error.name !== "rate_limit_exceeded") return first.error.name;
-    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
-    const second = await resend.emails.send(mail, { idempotencyKey: noAnswer ? idempotencyKey : randomUUID() });
-    return second.error?.name ?? null;
+    if (!data && (error?.statusCode === null || error?.name === "rate_limit_exceeded")) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+      ({ data, error } = await request());
+    }
+    // The second case: Resend already accepted a mail with this key, with another body (a report built again).
+    if (data || error?.name === "invalid_idempotent_request") return { sent: true };
+    return { sent: false, reason: error?.name || "send_failed" };
   } catch {
-    return "send_failed";
+    return { sent: false, reason: "send_failed" };
   }
 }

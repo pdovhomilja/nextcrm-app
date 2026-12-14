@@ -38,7 +38,7 @@ export const activateUser = async (userId: string) => {
         break;
     }
 
-    await sendEmail({
+    const emailSent = await sendEmail({
       from: process.env.EMAIL_FROM,
       to: user.email,
       subject: `Invitation to ${process.env.NEXT_PUBLIC_APP_NAME}`,
@@ -46,7 +46,7 @@ export const activateUser = async (userId: string) => {
     });
 
     revalidatePath("/[locale]/(routes)/admin", "page");
-    return { data: user };
+    return { data: user, emailSent };
   } catch (error) {
     console.log("[ACTIVATE_USER]", error);
     return { error: "Failed to activate user" };
