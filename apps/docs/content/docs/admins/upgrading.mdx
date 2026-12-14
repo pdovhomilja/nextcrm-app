@@ -46,11 +46,13 @@ If the new build contains newer plugin versions, their upgrade hooks run in the 
 
 The migration `20261214120000_campaign_follow_up_dates` records which follow-ups still wait, so that their campaigns stay locked for users. It runs when the new container starts. If the old container still finishes campaign jobs after that, their dates are missing or out of date: a waiting follow-up is not locked, or a finished one stays locked.
 
-Upgrade when no campaign is sending and no follow-up is due. If that is not possible, run the same statement again after the old container has stopped:
+Upgrade when no campaign is sending and no follow-up is due. If that is not possible, run the same statement again after the old container has stopped.
+
+First check in Inngest that no `campaign-process-follow-up` run is past its date and still waiting or retrying. The statement treats an overdue follow-up as done, and users could then change what it sends. This applies every time you run it:
 
 ```sh
 docker compose exec -e PGTZ=UTC app sh -c \
-  'psql "$DATABASE_URL" -f prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql'
+  'psql "${DATABASE_URL%%\?*}" -f prisma/migrations/20261214120000_campaign_follow_up_dates/migration.sql'
 ```
 
 It corrects those follow-ups and leaves the others as they are, so you can repeat it. Repeat it once more after their planned date if a campaign without follow-up emails to send is still locked.
