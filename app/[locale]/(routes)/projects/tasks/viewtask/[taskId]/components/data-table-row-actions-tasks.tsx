@@ -27,6 +27,8 @@ import DocumentViewModal from "@/components/modals/document-view-modal";
 import { useState } from "react";
 import { toast } from "sonner";
 import { disconnectDocumentFromTask } from "@/actions/projects/assign-document-to-task";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -40,6 +42,8 @@ export function DataTableRowActionsTasks<TData>({
   const document = taskSchema.parse(row.original);
 
   const router = useRouter();
+  const t = useTranslations("ProjectsPage.taskDocuments");
+  const tTable = useTranslations("DataTable");
   const params = useParams();
 
   //console.log(params, "params");
@@ -53,13 +57,13 @@ export function DataTableRowActionsTasks<TData>({
         taskId: params?.taskId as string,
       });
       if (result?.error) {
-        toast.success(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Document was disconnected from task");
+        toast.success(t("disconnected"));
       }
     } catch (error) {
       console.error(error);
-      toast.success("Something went wrong, while disconnecting document from task");
+      toast.error(t("disconnectFailed"));
     } finally {
       router.refresh();
       setLoading(false);
@@ -81,15 +85,15 @@ export function DataTableRowActionsTasks<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[260px]">
           <DropdownMenuItem onClick={onDisconnect}>
-            Disconnect from task
+            {t("disconnect")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            View
+            {tTable("actions.view")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

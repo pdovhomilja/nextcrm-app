@@ -10,12 +10,15 @@ import { Task } from "../data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import moment from "moment";
+import type { useTranslations } from "next-intl";
 
-export const columns: ColumnDef<Task>[] = [
+type Translate = ReturnType<typeof useTranslations>;
+
+export const getColumns = (t: Translate): ColumnDef<Task>[] => [
   {
     accessorKey: "dueDateAt",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Due date" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.dueDate")} />
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
@@ -28,7 +31,7 @@ export const columns: ColumnDef<Task>[] = [
   {
     accessorKey: "assigned_user",
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Assigned to" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.assignedTo")} />
     ),
 
     cell: ({ row }) => (
@@ -36,7 +39,7 @@ export const columns: ColumnDef<Task>[] = [
         {
           //@ts-ignore
           //TODO: fix this
-          row.getValue("assigned_user")?.name ?? "Unassigned"
+          row.getValue("assigned_user")?.name ?? t("DataTable.unassigned")
         }
       </div>
     ),
@@ -45,8 +48,9 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "title",
+    meta: { title: t("DataTable.columns.name") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Name" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.name")} />
     ),
     cell: ({ row }) => {
       const label = labels.find(
@@ -55,7 +59,11 @@ export const columns: ColumnDef<Task>[] = [
 
       return (
         <div className="flex space-x-2">
-          {label && <Badge variant="outline">{label.label}</Badge>}
+          {label && (
+            <Badge variant="outline">
+              {t(`ProjectsPage.tasks.label.${label.value}`)}
+            </Badge>
+          )}
           <span className="max-w-[500px] truncate font-medium">
             {row.getValue("title")}
           </span>
@@ -65,8 +73,9 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "taskStatus",
+    meta: { title: t("DataTable.columns.status") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Status" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.status")} />
     ),
     cell: ({ row }) => {
       const status = statuses.find(
@@ -78,11 +87,11 @@ export const columns: ColumnDef<Task>[] = [
       }
 
       return (
-        <div className="flex w-[100px] items-center">
+        <div className="flex min-w-[100px] items-center">
           {status.icon && (
             <status.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{status.label}</span>
+          <span>{t(`ProjectsPage.tasks.status.${status.value}`)}</span>
         </div>
       );
     },
@@ -92,8 +101,9 @@ export const columns: ColumnDef<Task>[] = [
   },
   {
     accessorKey: "priority",
+    meta: { title: t("DataTable.columns.priority") },
     header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Priority" />
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.priority")} />
     ),
     cell: ({ row }) => {
       const priority = priorities.find(
@@ -109,7 +119,7 @@ export const columns: ColumnDef<Task>[] = [
           {priority.icon && (
             <priority.icon className="me-2 h-4 w-4 text-muted-foreground" />
           )}
-          <span>{priority.label}</span>
+          <span>{t(`Common.${priority.value}`)}</span>
         </div>
       );
     },

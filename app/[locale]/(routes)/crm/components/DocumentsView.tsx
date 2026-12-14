@@ -1,6 +1,5 @@
 "use client";
 
-import { columns } from "@/app/[locale]/(routes)/documents/components/columns";
 import { DocumentsDataTable } from "@/app/[locale]/(routes)/documents/components/data-table";
 import { BulkUploadModal } from "@/app/[locale]/(routes)/documents/components/bulk-upload-modal";
 
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface DocumentsViewProps {
   data: any;
@@ -21,6 +21,7 @@ interface DocumentsViewProps {
 
 const DocumentsView = ({ data, accountId }: DocumentsViewProps) => {
   const router = useRouter();
+  const t = useTranslations();
 
   return (
     <Card>
@@ -31,7 +32,7 @@ const DocumentsView = ({ data, accountId }: DocumentsViewProps) => {
               onClick={() => router.push("/documents")}
               className="cursor-pointer"
             >
-              Documents
+              {t("DocumentsPage.title")}
             </CardTitle>
             <CardDescription></CardDescription>
           </div>
@@ -43,9 +44,9 @@ const DocumentsView = ({ data, accountId }: DocumentsViewProps) => {
       </CardHeader>
       <CardContent>
         {!data || data.length === 0 ? (
-          "No assigned documents found"
+          t("CrmPage.related.noDocuments")
         ) : (
-          <DocumentsDataTable data={data} columns={columns} />
+          <DocumentsDataTable data={data} />
         )}
       </CardContent>
     </Card>

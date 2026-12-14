@@ -29,14 +29,51 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to revoke API tokens", "revokeTokens"],
   ["Cannot remove your own admin role", "removeOwnAdminRole"],
   ["Failed to update user role", "updateRole"],
+  ["Failed to delete project", "deleteProject"],
+  ["Failed to watch project", "watchProject"],
+  ["Failed to unwatch project", "unwatchProject"],
+  ["Failed to delete task", "deleteTask"],
+  ["Task not found", "taskNotFound"],
+  ["CRM task not found", "crmTaskNotFound"],
+  ["Failed to assign document to task", "assignDocument"],
+  ["Failed to disconnect document from task", "disconnectDocument"],
+  ["Failed to assign document to CRM task", "assignDocumentCrm"],
+  ["Failed to disconnect document from CRM task", "disconnectDocumentCrm"],
+  ["Failed to add targets to list", "addTargets"],
+  ["Failed to remove target from list", "removeTarget"],
+  ["Contact not found", "contactNotFound"],
+  ["Contact has no email. Add an email to enable enrichment.", "contactNoEmail"],
+  ["Maximum 100 contacts per batch", "maxContacts"],
+  ["Maximum 100 targets per batch", "maxTargets"],
+  ["E2B_API_KEY is not set on the server; bulk target enrichment needs it.", "enrichmentKey"],
+  ["No valid fields to update", "noValidFields"],
+  ["name or email required", "nameOrEmail"],
 ]);
+
+type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;
+
+// The one message with a variable part: the bulk enrichment route adds the field names.
+const UNKNOWN_FIELDS = "Unknown fields: ";
 
 /**
  * The text to show for an error a list action returned. The actions answer in English; plugin rules answer
  * in the user's language already, so a message that is not in the map is shown as it is.
  * `t` is the translator of the `DataTable` namespace.
  */
-export function listErrorText(t: (key: `errors.${ListErrorKey}`) => string, message: string): string {
+export function listErrorText(t: ListTranslator, message: string): string {
+  if (message.startsWith(UNKNOWN_FIELDS)) return t("errors.unknownFields", { fields: message.slice(UNKNOWN_FIELDS.length) });
   const key = KEY_BY_MESSAGE.get(message);
   return key ? t(`errors.${key}`) : message;
+}
+
+/** The text to show for a failed API response. The routes answer with `{ error }` as JSON or with plain text. */
+export async function responseErrorText(t: ListTranslator, res: Response, fallback: string): Promise<string> {
+  if (res.status >= 500) return fallback;
+  let message = await res.text();
+  try {
+    message = JSON.parse(message).error;
+  } catch {
+    // plain text
+  }
+  return message ? listErrorText(t, message) : fallback;
 }

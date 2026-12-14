@@ -12,6 +12,8 @@ import { toast } from "sonner";
 import { EnrichFieldSelector } from "./EnrichFieldSelector";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import { NoApiKeyDialog } from "@/app/components/NoApiKeyDialog";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface BulkEnrichModalProps {
   contactIds: string[];
@@ -20,6 +22,9 @@ interface BulkEnrichModalProps {
 }
 
 export function BulkEnrichModal({ contactIds, open, onOpenChange }: BulkEnrichModalProps) {
+  const t = useTranslations("Enrichment");
+  const tList = useTranslations("CrmPage.contacts");
+  const tTable = useTranslations("DataTable");
   const [loading, setLoading] = useState(false);
   const [showNoApiKeyDialog, setShowNoApiKeyDialog] = useState(false);
 
@@ -32,14 +37,14 @@ export function BulkEnrichModal({ contactIds, open, onOpenChange }: BulkEnrichMo
         body: JSON.stringify({ contactIds, fields }),
       });
       if (res.ok) {
-        toast.success(`Enrichment started for ${contactIds.length} contacts. Check the Enrichment Jobs page for progress.`);
+        toast.success(t("bulk.contactsStarted", { count: contactIds.length }));
         onOpenChange(false);
       } else {
         const err = await res.json();
         if (res.status === 402 || err.error === "NO_API_KEY") {
           setShowNoApiKeyDialog(true);
         } else {
-          toast.error(err.error ?? "Failed to start bulk enrichment");
+          toast.error(err.error ? listErrorText(tTable, err.error) : t("bulk.failed"));
         }
       }
     } finally {
@@ -52,10 +57,9 @@ export function BulkEnrichModal({ contactIds, open, onOpenChange }: BulkEnrichMo
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[480px]">
         <DialogHeader>
-          <DialogTitle>Enrich {contactIds.length} contacts</DialogTitle>
+          <DialogTitle>{tList("enrichSelected", { count: contactIds.length })}</DialogTitle>
           <DialogDescription>
-            Select fields to enrich. Firecrawl will run in the background.
-            Only empty fields will be filled — existing data is never overwritten.
+            {t("bulk.contactsDescription")}
           </DialogDescription>
         </DialogHeader>
         <EnrichFieldSelector onStart={handleStart} loading={loading} />

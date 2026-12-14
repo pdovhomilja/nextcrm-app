@@ -4,6 +4,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
+import { customField } from "@/lib/enrichment/presets/custom-field";
 
 interface RetryEnrichmentButtonProps {
   targetId: string;
@@ -11,6 +14,8 @@ interface RetryEnrichmentButtonProps {
 }
 
 export function RetryEnrichmentButton({ targetId, fields }: RetryEnrichmentButtonProps) {
+  const t = useTranslations("Enrichment");
+  const tTable = useTranslations("DataTable");
   const [loading, setLoading] = useState(false);
 
   const handleRetry = async () => {
@@ -21,20 +26,14 @@ export function RetryEnrichmentButton({ targetId, fields }: RetryEnrichmentButto
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           targetIds: [targetId],
-          fields: fields.map((name) => ({
-            name,
-            displayName: name,
-            description: `Find ${name}`,
-            type: "string",
-            required: false,
-          })),
+          fields: fields.map((name) => customField(name, `Find ${name}`)),
         }),
       });
       if (res.ok) {
-        toast.success("Retry queued. Refresh to see updated status.");
+        toast.success(t("jobs.retryQueued"));
       } else {
         const err = await res.json();
-        toast.error(err.error ?? "Failed to retry");
+        toast.error(err.error ? listErrorText(tTable, err.error) : t("jobs.retryFailed"));
       }
     } finally {
       setLoading(false);
@@ -44,7 +43,7 @@ export function RetryEnrichmentButton({ targetId, fields }: RetryEnrichmentButto
   return (
     <Button variant="ghost" size="sm" onClick={handleRetry} disabled={loading}>
       <RotateCcw className={`h-3 w-3 me-1 ${loading ? "animate-spin" : ""}`} />
-      Retry
+      {t("jobs.retry")}
     </Button>
   );
 }

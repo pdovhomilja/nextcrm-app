@@ -95,7 +95,8 @@
     "low": "منخفضة",
     "medium": "متوسطة",
     "high": "عالية",
-    "critical": "حرجة"
+    "critical": "حرجة",
+    "normal": "عادية"
   },
   "LanguageSelector": {
     "english": "الإنجليزية",
@@ -222,6 +223,14 @@
       "rejectTitle": "رفض عرض السعر — {name}",
       "rejectPlaceholder": "ما الذي يجب تغييره؟ (يُرسَل إلى مندوب المبيعات)",
       "rejectQuote": "رفض عرض السعر"
+    },
+    "related": {
+      "createTask": "إنشاء مهمة جديدة",
+      "createTaskDescription": "أنشئ مهمة جديدة لهذا الحساب مع تحديد المستخدم المسؤول وتاريخ الاستحقاق والأولوية",
+      "noTasks": "لم يُعثر على مهام مُسندة",
+      "noDocuments": "لم يُعثر على مستندات مُسندة",
+      "noInvoices": "لم يُعثر على فواتير مُسندة",
+      "newInvoice": "فاتورة جديدة"
     }
   },
   "CrmAccountForm": {
@@ -532,7 +541,22 @@
     "tasks": {
       "title": "المهام",
       "description": "أدِر مهامك",
-      "newTask": "مهمة جديدة"
+      "newTask": "مهمة جديدة",
+      "userTitle": "مهام {name}",
+      "userDescription": "كل ما تحتاج معرفته عن المهام",
+      "filterPlaceholder": "تصفية المهام...",
+      "deleted": "تم حذف المهمة",
+      "deleteFailed": "حدث خطأ ما أثناء حذف المهمة",
+      "status": {
+        "ACTIVE": "نشطة",
+        "PENDING": "قيد الانتظار",
+        "COMPLETE": "مكتملة"
+      },
+      "label": {
+        "bug": "خطأ",
+        "feature": "ميزة",
+        "documentation": "توثيق"
+      }
     },
     "newProject": {
       "trigger": "مشروع جديد",
@@ -578,25 +602,28 @@
     "dataTable": {
       "filterPlaceholder": "تصفية المشاريع...",
       "visibility": "الظهور",
-      "reset": "إعادة تعيين",
-      "view": "عرض",
-      "toggleColumns": "إظهار/إخفاء الأعمدة",
-      "rowsSelected": "تم تحديد {selected} من {total} صف.",
-      "rowsPerPage": "الصفوف لكل صفحة",
-      "goToFirst": "الانتقال إلى الصفحة الأولى",
-      "goToPrev": "الانتقال إلى الصفحة السابقة",
-      "goToNext": "الانتقال إلى الصفحة التالية",
-      "goToLast": "الانتقال إلى الصفحة الأخيرة",
       "viewDetail": "عرض التفاصيل",
-      "edit": "تعديل",
       "watchProject": "متابعة المشروع",
       "stopWatching": "إيقاف المتابعة",
-      "delete": "حذف",
-      "openMenu": "فتح القائمة",
       "editProject": "تعديل المشروع",
       "editProjectDesc": "تعديل تفاصيل المشروع",
       "deleteError": "خطأ في حذف المشروع",
-      "watchError": "خطأ في تحديث حالة المتابعة"
+      "watchError": "خطأ في تحديث حالة المتابعة",
+      "dateCreated": "تاريخ الإنشاء",
+      "deleted": "تم حذف المشروع {title}",
+      "watched": "أنت الآن تتابع المشروع {title}",
+      "unwatched": "لم تعد تتابع المشروع {title}"
+    },
+    "taskDocuments": {
+      "filterPlaceholder": "اسم المستند ...",
+      "connect": "ربط بالمهمة",
+      "disconnect": "فصل عن المهمة",
+      "connected": "تم ربط المستند بالمهمة",
+      "connectFailed": "حدث خطأ ما أثناء ربط المستند بالمهمة",
+      "disconnected": "تم فصل المستند عن المهمة",
+      "disconnectFailed": "حدث خطأ ما أثناء فصل المستند عن المهمة",
+      "title": "مستندات المهمة ({count})",
+      "available": "المستندات المتاحة ({count})"
     }
   },
   "DocumentsPage": {
@@ -607,7 +634,37 @@
     "uploadOther": "رفع ملفات أخرى",
     "dataTable": {
       "filterPlaceholder": "تصفية المستندات...",
-      "reset": "إعادة تعيين"
+      "reset": "إعادة تعيين",
+      "searchContent": "المحتوى",
+      "contentPlaceholder": "البحث في الأسماء والملخصات...",
+      "summaryPending": "جارٍ إنشاء الملخص...",
+      "details": "التفاصيل",
+      "viewFile": "عرض الملف",
+      "fileType": "ملف",
+      "deleted": "تم حذف المستند",
+      "deleteFailed": "حدث خطأ ما أثناء حذف المستند."
+    },
+    "type": {
+      "RECEIPT": "إيصال",
+      "CONTRACT": "عقد",
+      "OFFER": "عرض سعر",
+      "OTHER": "أخرى"
+    },
+    "status": {
+      "PENDING": "قيد الانتظار",
+      "PROCESSING": "قيد المعالجة",
+      "READY": "جاهز",
+      "FAILED": "فشل"
+    },
+    "batch": {
+      "linkAccount": "ربط بحساب",
+      "changeType": "تغيير النوع",
+      "deleted": "تم حذف {count, plural, one {مستند واحد} two {مستندين} few {{count} مستندات} many {{count} مستندًا} other {{count} مستند}}",
+      "deleteFailed": "تعذّر حذف المستندات",
+      "typeUpdated": "تم تغيير نوع {count, plural, one {مستند واحد} two {مستندين} few {{count} مستندات} many {{count} مستندًا} other {{count} مستند}}",
+      "typeFailed": "تعذّر تغيير النوع",
+      "linked": "تم ربط {count, plural, one {مستند واحد} two {مستندين} few {{count} مستندات} many {{count} مستندًا} other {{count} مستند}} بالحساب",
+      "linkFailed": "تعذّر ربط المستندات"
     }
   },
   "EmployeesPage": {
@@ -806,7 +863,8 @@
       "total": "الإجمالي",
       "status": "الحالة",
       "type": "النوع",
-      "currency": "العملة"
+      "currency": "العملة",
+      "empty": "لم يُعثر على فواتير"
     },
     "form": {
       "account": "الحساب",
@@ -1327,7 +1385,12 @@
       "status": "الحالة",
       "surname": "اسم العائلة",
       "title": "العنوان",
-      "type": "النوع"
+      "type": "النوع",
+      "date": "التاريخ",
+      "document": "المستند",
+      "documentName": "اسم المستند",
+      "dueDate": "تاريخ الاستحقاق",
+      "priority": "الأولوية"
     },
     "errors": {
       "unauthorized": "لم تسجّل الدخول",
@@ -1353,7 +1416,27 @@
       "deleteUser": "تعذّر حذف المستخدم",
       "revokeTokens": "تعذّر إبطال رموز API",
       "removeOwnAdminRole": "لا يمكنك إزالة دور المسؤول عن نفسك",
-      "updateRole": "تعذّر تغيير دور المستخدم"
+      "updateRole": "تعذّر تغيير دور المستخدم",
+      "deleteProject": "تعذّر حذف المشروع",
+      "watchProject": "تعذّرت متابعة المشروع",
+      "unwatchProject": "تعذّر إيقاف متابعة المشروع",
+      "deleteTask": "تعذّر حذف المهمة",
+      "taskNotFound": "لم يُعثر على المهمة",
+      "crmTaskNotFound": "لم يُعثر على مهمة CRM",
+      "assignDocument": "تعذّر ربط المستند بالمهمة",
+      "disconnectDocument": "تعذّر فصل المستند عن المهمة",
+      "assignDocumentCrm": "تعذّر ربط المستند بمهمة CRM",
+      "disconnectDocumentCrm": "تعذّر فصل المستند عن مهمة CRM",
+      "addTargets": "تعذّرت إضافة الأهداف إلى القائمة",
+      "removeTarget": "تعذّرت إزالة الهدف من القائمة",
+      "contactNotFound": "لم يُعثر على جهة الاتصال",
+      "contactNoEmail": "لا يوجد بريد إلكتروني لجهة الاتصال. أضف بريدًا إلكترونيًا لتفعيل الإثراء.",
+      "maxContacts": "الحد الأقصى 100 جهة اتصال في المرة الواحدة",
+      "maxTargets": "الحد الأقصى 100 هدف في المرة الواحدة",
+      "enrichmentKey": "لم يُضبط المتغير E2B_API_KEY على الخادم، وهو مطلوب لإثراء عدة أهداف معًا.",
+      "noValidFields": "لا يمكن حفظ أي من الحقول المحددة",
+      "unknownFields": "حقول غير معروفة: {fields}",
+      "nameOrEmail": "أدخل الاسم أو البريد الإلكتروني"
     }
   },
   "CampaignsPage": {
@@ -1414,7 +1497,136 @@
       "descriptionPlaceholder": "قائمة أهداف لحملة التواصل في الربع الأول",
       "nameRequired": "الاسم مطلوب.",
       "created": "تم إنشاء قائمة الأهداف بنجاح",
-      "creating": "جارٍ الإنشاء..."
+      "creating": "جارٍ الإنشاء...",
+      "notFound": "لم يُعثر على قائمة الأهداف",
+      "detailTitle": "قائمة الأهداف: {name}",
+      "detailDescription": "اعرض الأهداف في هذه القائمة وأدِرها",
+      "id": "المعرّف:",
+      "noValue": "غير محدد",
+      "createdBy": "أنشأها",
+      "createdOn": "تاريخ الإنشاء",
+      "targets": "الأهداف ({count})",
+      "addTarget": "+ إضافة هدف",
+      "noTargets": "لا توجد أهداف في هذه القائمة بعد.",
+      "noContactInfo": "لا توجد بيانات اتصال",
+      "removed": "تمت إزالة الهدف من القائمة",
+      "add": {
+        "title": "إضافة أهداف إلى القائمة",
+        "description": "حدّد الأهداف التي تريد إضافتها إلى هذه القائمة. لا تظهر الأهداف المضافة سابقًا.",
+        "searchPlaceholder": "البحث بالاسم أو البريد الإلكتروني أو الشركة...",
+        "selectAll": "تحديد الكل ({count})",
+        "loading": "جارٍ تحميل الأهداف...",
+        "loadFailed": "تعذّر تحميل الأهداف",
+        "empty": "لا توجد أهداف متاحة.",
+        "selected": "تم تحديد {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}}",
+        "submit": "إضافة المحدد ({count})",
+        "adding": "جارٍ الإضافة...",
+        "added": "تمت إضافة {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}} إلى القائمة"
+      }
+    }
+  },
+  "Enrichment": {
+    "withAi": "إثراء بالذكاء الاصطناعي",
+    "enrich": "إثراء",
+    "starting": "جارٍ البدء…",
+    "started": "بدأ الإثراء، وسيصلك إشعار عند اكتماله",
+    "startFailed": "تعذّر بدء الإثراء",
+    "needsEmail": "أضف بريدًا إلكترونيًا لتفعيل الإثراء",
+    "status": {
+      "PENDING": "قيد الانتظار",
+      "RUNNING": "قيد التنفيذ",
+      "COMPLETED": "مكتمل",
+      "FAILED": "فشل",
+      "SKIPPED": "تم التخطي"
+    },
+    "bulk": {
+      "description": "حدّد الحقول المطلوب إثراؤها. سيعمل الإثراء في الخلفية. تُملأ الحقول الفارغة فقط، ولا تُستبدل البيانات الموجودة أبدًا.",
+      "contactsDescription": "حدّد الحقول المطلوب إثراؤها. سيعمل Firecrawl في الخلفية. تُملأ الحقول الفارغة فقط، ولا تُستبدل البيانات الموجودة أبدًا.",
+      "contactsStarted": "بدأ إثراء {count, plural, one {جهة اتصال واحدة} two {جهتي اتصال} few {{count} جهات اتصال} many {{count} جهة اتصال} other {{count} جهة اتصال}}. تابع التقدم في صفحة مهام الإثراء.",
+      "targetsStarted": "بدأ إثراء {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}}. تابع التقدم في صفحة مهام الإثراء.",
+      "failed": "تعذّر بدء الإثراء الجماعي"
+    },
+    "fields": {
+      "intro": "حدّد البيانات المطلوب إثراؤها، وسيبحث عنها Firecrawl على الويب.",
+      "customTitle": "إضافة حقل مخصص",
+      "customName": "اسم الحقل (مثل عدد الموظفين)",
+      "customDescription": "الوصف (اختياري)",
+      "add": "إضافة حقل",
+      "start": "بدء الإثراء ({count, plural, one {حقل واحد} two {حقلان} few {{count} حقول} many {{count} حقلًا} other {{count} حقل}})"
+    },
+    "field": {
+      "position": "المنصب / المسمى الوظيفي",
+      "website": "موقع الشركة",
+      "company": "اسم الشركة",
+      "company_website": "موقع الشركة",
+      "personal_website": "الموقع الشخصي",
+      "social_linkedin": "رابط LinkedIn",
+      "social_twitter": "رابط Twitter / X",
+      "social_x": "رابط Twitter / X",
+      "social_facebook": "رابط Facebook",
+      "social_instagram": "رابط Instagram",
+      "company_description": "وصف الشركة",
+      "description": "الوصف",
+      "office_phone": "هاتف المكتب",
+      "mobile_phone": "الهاتف الجوال",
+      "email": "البريد الإلكتروني",
+      "personal_email": "البريد الإلكتروني الشخصي",
+      "company_email": "البريد الإلكتروني للشركة",
+      "company_phone": "هاتف الشركة",
+      "city": "المدينة",
+      "country": "البلد",
+      "industry": "القطاع",
+      "employees": "الموظفون"
+    },
+    "drawer": {
+      "description": "يبحث Firecrawl على الويب لإكمال بيانات جهة الاتصال الناقصة.",
+      "addEmail": "أضف بريدًا إلكترونيًا إلى جهة الاتصال هذه لتفعيل الإثراء.",
+      "noEmail": "لا يوجد بريد إلكتروني لجهة الاتصال هذه.",
+      "review": "راجع البيانات التي عُثر عليها، وألغِ تحديد الحقول التي لا تريد تطبيقها.",
+      "field": "الحقل",
+      "current": "الحالي",
+      "enriched": "الجديد",
+      "confidence": "الثقة {percent}",
+      "emptyValue": "فارغ",
+      "source": "المصدر",
+      "applying": "جارٍ التطبيق…",
+      "apply": "تطبيق {count, plural, one {حقل واحد} two {حقلين} few {{count} حقول} many {{count} حقلًا} other {{count} حقل}}",
+      "discard": "تجاهل",
+      "applied": "تم إثراء جهة الاتصال",
+      "failed": "تعذّر إكمال الإثراء",
+      "applyFailed": "تعذّر تطبيق الإثراء"
+    },
+    "jobs": {
+      "title": "مهام الإثراء",
+      "targetsTitle": "مهام إثراء الأهداف",
+      "refresh": "تحديث",
+      "count": "{count, plural, =0 {لا توجد مهام إثراء} one {مهمة إثراء واحدة} two {مهمتا إثراء} few {{count} مهام إثراء} many {{count} مهمة إثراء} other {{count} مهمة إثراء}}",
+      "contact": "جهة الاتصال",
+      "target": "الهدف",
+      "fields": "الحقول",
+      "started": "وقت البدء",
+      "by": "بواسطة",
+      "emptyContacts": "لا توجد مهام إثراء بعد. ابدأ واحدة من قائمة جهات الاتصال.",
+      "emptyTargets": "لا توجد مهام إثراء بعد. ابدأ واحدة من صفحة الأهداف.",
+      "retry": "إعادة المحاولة",
+      "retryQueued": "تمت جدولة إعادة المحاولة. حدّث الصفحة لرؤية الحالة.",
+      "retryFailed": "تعذّرت إعادة المحاولة"
+    },
+    "noApiKey": {
+      "title": "مفاتيح API مطلوبة",
+      "description": "يتطلب الإثراء مفاتيح API. أضفها في إعدادات ملفك الشخصي، أو اطلب من المسؤول ضبط مفتاح للنظام كله.",
+      "settings": "الانتقال إلى الإعدادات"
+    },
+    "targetContacts": {
+      "enriched": "تم الإثراء",
+      "add": "إضافة جهة اتصال",
+      "adding": "جارٍ الإضافة…",
+      "added": "تمت إضافة جهة الاتصال",
+      "addFailed": "تعذّرت إضافة جهة الاتصال",
+      "empty": "لا توجد جهات اتصال بعد. شغّل الإثراء للعثور على جهات اتصال من الإدارة العليا، أو أضف واحدة يدويًا.",
+      "namePlaceholder": "سارة أحمد",
+      "jobTitle": "المنصب",
+      "linkedin": "LinkedIn"
     }
   }
 }

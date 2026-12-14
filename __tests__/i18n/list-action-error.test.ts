@@ -4,7 +4,7 @@ jest.mock("@/lib/authz", () => ({ requireAuthenticated: async () => ({ id: "u1" 
 
 import fs from "node:fs";
 import { createTranslator } from "next-intl";
-import { listErrorText } from "@/lib/list-action-error";
+import { listErrorText, responseErrorText } from "@/lib/list-action-error";
 import { CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
 import { runAccountAction } from "@/actions/crm/accounts/run";
 import { runContactAction } from "@/actions/crm/contacts/run";
@@ -14,11 +14,12 @@ import { runProductAction } from "@/actions/crm/products/run";
 import { runOpportunityAction } from "@/actions/crm/opportunities/run";
 import { runTargetAction } from "@/actions/crm/targets/run";
 import { runTargetListAction } from "@/actions/crm/target-lists/run";
+import { intlLocale } from "@/i18n/intl-locale";
 import cz from "@/locales/cz.json";
 import en from "@/locales/en.json";
 
 const t = (locale: "en" | "cz") => {
-  const translate = createTranslator({ locale, messages: { en, cz }[locale] as never, namespace: "DataTable" as never });
+  const translate = createTranslator({ locale: intlLocale(locale), messages: { en, cz }[locale] as never, namespace: "DataTable" as never });
   return translate as unknown as Parameters<typeof listErrorText>[0];
 };
 // Known to the map: Czech shows a translation, English keeps the server's own words.
@@ -28,19 +29,25 @@ const expectTranslated = (message: string) => {
 };
 const fails = async (): Promise<never> => { throw new Error("db down"); };
 
-// Messages no list can trigger: they need a call without an id or with an unknown value.
-const UNREACHABLE = / is required$|^Invalid |^Approval is already pending|^This deal is already approved/;
+// Messages no list can show: they need a call without an id or with an unknown value.
+// NO_API_KEY is a code; the dialogs answer it with their own text.
+const UNREACHABLE =
+  / is required$|^Invalid |^Missing |^Approval is already pending|^This deal is already approved|must be a non-empty array$|^sessionId required$|^Cancelled by user$/;
 const ACTION_FILES = [
   ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
   "actions/campaigns/delete-campaign.ts",
   "actions/campaigns/templates/delete-template.ts",
   "actions/crm/opportunities/approval.ts",
+  ...["assign-document-to-task", "delete-project", "delete-task", "watch-project"].map((f) => `actions/projects/${f}.ts`),
+  ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
+  "actions/crm/target-lists/remove-target-from-list.ts",
+  ...["contacts/enrich", "contacts/enrich-bulk", "targets/enrich-bulk", "targets/[id]/contacts"].map((f) => `app/api/crm/${f}/route.ts`),
 ];
 
 describe("listErrorText", () => {
   it.each(ACTION_FILES)("translates every error a list can get from %s", (file) => {
-    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/error: "([^"]+)"/g)).map((m) => m[1]).filter((m) => !UNREACHABLE.test(m));
-    expect(messages.length).toBeGreaterThan(1);
+    const messages = Array.from(fs.readFileSync(file, "utf8").matchAll(/(?:error: |NextResponse\()(?:"([^"]+)"|`([^`]+)`)/g)).map((m) => m[1] ?? m[2].replace(/\$\{[^}]*\}/g, "x")).filter((m) => m !== "NO_API_KEY" && !UNREACHABLE.test(m));
+    expect(messages.length).toBeGreaterThan(0);
     messages.forEach(expectTranslated);
   });
 
@@ -52,6 +59,7 @@ describe("listErrorText", () => {
     ["product", () => runProductAction({ verb: "delete" }, fails)],
     ["target", () => runTargetAction({ verb: "delete" }, fails)],
     ["target list (delete)", () => runTargetListAction({ verb: "delete" }, fails)],
+    ["target list (add targets)", () => runTargetListAction({ verb: "add" }, fails)],
     ["target list (create)", () => runTargetListAction({ verb: "create" }, fails)],
   ])("translates the failure of the %s action", async (_name, run) => {
     jest.spyOn(console, "log").mockImplementation(() => {});
@@ -74,5 +82,23 @@ describe("listErrorText", () => {
 
   it("shows a message it does not know, such as a plugin rule, as it is", () => {
     expect(listErrorText(t("cz"), "Účet má otevřené faktury")).toBe("Účet má otevřené faktury");
+  });
+});
+
+describe("responseErrorText", () => {
+  const text = (body: string, status: number) => responseErrorText(t("cz"), new Response(body, { status }), "fallback");
+
+  it("translates the JSON error of the shared auth responses", async () => {
+    expect(await text('{"error":"Unauthorized"}', 401)).toBe(cz.DataTable.errors.unauthorized);
+    expect(await text('{"error":"Not found"}', 404)).toBe(cz.DataTable.errors.notFound);
+  });
+
+  it("translates a plain text error", async () => {
+    expect(await text("name or email required", 400)).toBe(cz.DataTable.errors.nameOrEmail);
+  });
+
+  it("uses the fallback for a server failure and an empty answer", async () => {
+    expect(await text("Internal Server Error", 500)).toBe("fallback");
+    expect(await text("", 400)).toBe("fallback");
   });
 });

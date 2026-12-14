@@ -10,29 +10,7 @@ export default async function InvoicesPage() {
   const t = await getTranslations("InvoicesPage");
   const invoices = await getInvoices();
 
-  const statusLabels: Record<string, string> = {
-    DRAFT: t("status.DRAFT"),
-    ISSUED: t("status.ISSUED"),
-    SENT: t("status.SENT"),
-    PARTIALLY_PAID: t("status.PARTIALLY_PAID"),
-    PAID: t("status.PAID"),
-    OVERDUE: t("status.OVERDUE"),
-    CANCELLED: t("status.CANCELLED"),
-    DISPUTED: t("status.DISPUTED"),
-    REFUNDED: t("status.REFUNDED"),
-    WRITTEN_OFF: t("status.WRITTEN_OFF"),
-  };
 
-  const tableLabels = {
-    number: t("table.number"),
-    account: t("table.account"),
-    issueDate: t("table.issueDate"),
-    dueDate: t("table.dueDate"),
-    total: t("table.total"),
-    status: t("table.status"),
-    type: t("table.type"),
-    currency: t("table.currency"),
-  };
 
   return (
     <Container title={t("title")} description={t("description")}>
@@ -46,8 +24,7 @@ export default async function InvoicesPage() {
       </div>
       <InvoicesTable
         invoices={JSON.parse(JSON.stringify(invoices))}
-        statusLabels={statusLabels}
-        tableLabels={tableLabels}
+
       />
     </Container>
   );

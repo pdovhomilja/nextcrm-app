@@ -10,6 +10,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useTranslations } from "next-intl";
 
 interface NoApiKeyDialogProps {
   open: boolean;
@@ -18,6 +19,8 @@ interface NoApiKeyDialogProps {
 
 export function NoApiKeyDialog({ open, onClose }: NoApiKeyDialogProps) {
   const router = useRouter();
+  const t = useTranslations("Enrichment.noApiKey");
+  const tCommon = useTranslations("Common");
 
   const handleGoToSettings = () => {
     onClose();
@@ -28,17 +31,17 @@ export function NoApiKeyDialog({ open, onClose }: NoApiKeyDialogProps) {
     <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen) onClose(); }}>
       <DialogContent className="sm:max-w-[420px]">
         <DialogHeader>
-          <DialogTitle>API Keys Required</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            Enrichment requires API keys. Configure them in your profile settings, or ask your admin to set a system-wide key.
+            {t("description")}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Close
+            {tCommon("close")}
           </Button>
           <Button onClick={handleGoToSettings}>
-            Go to Settings
+            {t("settings")}
           </Button>
         </DialogFooter>
       </DialogContent>
