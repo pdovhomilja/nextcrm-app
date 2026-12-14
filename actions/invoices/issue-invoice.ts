@@ -109,9 +109,9 @@ export async function issueInvoice(raw: unknown) {
         invoice.dueDate ??
         new Date(issueDate.getTime() + settings.defaultDueDays * 24 * 60 * 60 * 1000);
 
-      // Only if still a draft: someone may have issued it since it was read above
+      // Only if still the draft read above: someone may have issued or edited it since
       const updated = await tx.invoices.update({
-        where: { id: invoice.id, status: "DRAFT" },
+        where: { id: invoice.id, status: "DRAFT", updatedAt: invoice.updatedAt },
         data: {
           status: "ISSUED",
           number,

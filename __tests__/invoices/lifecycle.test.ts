@@ -351,12 +351,15 @@ describe("Invoice lifecycle", () => {
 
     expect(await updateInvoice(draft.id, { publicNotes: "Should fail" })).toEqual({ error: "NOT_DRAFT" });
     expect(await issueInvoice({ invoiceId: draft.id })).toEqual({ error: "NOT_DRAFT" });
+    expect(await cancelInvoice(draft.id)).toEqual({ error: "NOT_DRAFT" });
 
     // Someone who may not see the invoice does not learn its status
     mockGetUser.mockResolvedValueOnce({ id: TEST_USER_ID_PLACEHOLDER, role: "user" });
     await expect(updateInvoice(draft.id, { publicNotes: "Should fail" })).rejects.toThrow("Cannot edit");
     mockGetUser.mockResolvedValueOnce({ id: TEST_USER_ID_PLACEHOLDER, role: "user" });
     await expect(issueInvoice({ invoiceId: draft.id })).rejects.toThrow("Cannot issue");
+    mockGetUser.mockResolvedValueOnce({ id: TEST_USER_ID_PLACEHOLDER, role: "user" });
+    await expect(cancelInvoice(draft.id)).rejects.toThrow("Cannot cancel");
   });
 });
 
@@ -439,7 +442,24 @@ describe("two people working on the same draft", () => {
     expect(await issuedMeanwhile(lines, () => updateInvoice(lines, payload))).toEqual({ error: "NOT_DRAFT" });
 
     const cancelled = await newDraft();
-    expect(await issuedMeanwhile(cancelled, () => cancelInvoice(cancelled))).toBeInstanceOf(Error);
+    expect(await issuedMeanwhile(cancelled, () => cancelInvoice(cancelled))).toEqual({ error: "NOT_DRAFT" });
+  });
+
+  it("does not issue a draft that was edited while the exchange rate was loading", async () => {
+    const id = await newDraft();
+    const before = await counter();
+    jest.mocked(fetchFxRate).mockImplementationOnce(async () => {
+      await updateInvoice(id, { publicNotes: "edited meanwhile" });
+      return { toString: () => "1" } as never;
+    });
+
+    await expect(issueInvoice({ invoiceId: id })).rejects.toThrow();
+    const draft = await read(id);
+    expect(draft).toMatchObject({ status: "DRAFT", number: null, publicNotes: "edited meanwhile", billingSnapshot: null });
+    expect(draft.lineItems[0].taxRateSnapshot).toBeNull();
+    expect(await counter()).toBe(before);
+
+    expect(await issueInvoice({ invoiceId: id })).toMatchObject({ status: "ISSUED", publicNotes: "edited meanwhile" });
   });
 });
 

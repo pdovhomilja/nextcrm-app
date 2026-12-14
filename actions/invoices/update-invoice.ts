@@ -6,6 +6,7 @@ import { Decimal } from "decimal.js";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { updateInvoiceSchema } from "@/types/invoice";
 import { canEditInvoice } from "@/lib/invoices/permissions";
+import { notDraft } from "@/lib/invoices/not-draft";
 import {
   mapLegacyRole,
   assertCanWriteAccount,
@@ -124,13 +125,6 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
   }).catch(notDraft);
 
   return "error" in updated ? updated : serializeDecimals(updated);
-}
-
-// The writes repeat the draft check in their where, so an invoice issued or cancelled meanwhile
-// stays as it is (P2025)
-function notDraft(e: unknown) {
-  if ((e as { code?: string }).code === "P2025") return { error: "NOT_DRAFT" as const };
-  throw e;
 }
 
 function buildUpdateData(input: Record<string, unknown>) {

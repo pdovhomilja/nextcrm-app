@@ -66,7 +66,12 @@ export function InvoiceActions({
         toast.success("Invoice issued");
         router.refresh();
       } else if (action === "cancel") {
-        await cancelInvoice(invoiceId);
+        const result = await cancelInvoice(invoiceId);
+        if ("error" in result) {
+          toast.error(t("notDraft"));
+          router.refresh();
+          return;
+        }
         toast.success("Invoice cancelled");
         router.refresh();
       } else {

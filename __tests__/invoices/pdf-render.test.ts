@@ -77,3 +77,36 @@ it("labels the company numbers in English", () => {
   const { text } = render({ customer: { name: "Customer", regId: "00000002", vatId: "CZ00000002" } });
   expect(text).toContain("\nID: 00000002\nVAT: CZ00000002\n");
 }, 30_000);
+
+const LARGE: Partial<InvoicePdfData> = {
+  dueDate: "2026-12-28",
+  // Positions are stored from 0, the printed numbers start at 1
+  lineItems: [
+    { position: 0, description: "Chair", quantity: "2", unitPrice: "1250", discountPercent: "12.5", taxRate: "21", lineTotal: "2646.88" },
+    { position: 3, description: "Screw", quantity: "1234.5", unitPrice: "0.1234", discountPercent: "0", taxRate: "0", lineTotal: "152.34" },
+  ],
+  subtotal: "2339.84",
+  vatTotal: "459.38",
+  grandTotal: "12345678.9",
+  vatBreakdown: [{ rate: "21", base: "2187.5", vat: "459.38" }, { rate: "0", base: "152.34", vat: "0" }],
+};
+const lines = (locale: string) =>
+  render({ ...LARGE, locale }).text.split("\n").map((l) => l.replace(/[\s\u00a0]+/g, " ").trim());
+
+it("prints Czech dates and amounts, and numbers the lines from 1", () => {
+  expect(lines("cz")).toEqual(expect.arrayContaining([
+    "14. 12. 2026", "28. 12. 2026",
+    "1 Chair 2 1 250,00 12,5% 21% 2 646,88 EUR",
+    "2 Screw 1 234,5 0,1234 0% 0% 152,34 EUR",
+    "Mezisoučet 2 339,84 EUR", "DPH 21% 459,38 EUR", "DPH 0% 0,00 EUR", "Celkem k úhradě 12 345 678,90 EUR",
+  ]));
+}, 30_000);
+
+it("keeps the English dates and amounts, with two decimals everywhere", () => {
+  expect(lines("en")).toEqual(expect.arrayContaining([
+    "2026-12-14", "2026-12-28",
+    "1 Chair 2 1250.00 12.5% 21% 2646.88 EUR",
+    "2 Screw 1234.5 0.1234 0% 0% 152.34 EUR",
+    "Subtotal 2339.84 EUR", "VAT 21% 459.38 EUR", "VAT 0% 0.00 EUR", "Grand Total 12345678.90 EUR",
+  ]));
+}, 30_000);

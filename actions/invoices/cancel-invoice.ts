@@ -2,7 +2,8 @@
 
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
-import { canCancelInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
+import { canCancelInvoice } from "@/lib/invoices/permissions";
+import { notDraft } from "@/lib/invoices/not-draft";
 import { mapLegacyRole } from "@/lib/authz";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
@@ -16,12 +17,13 @@ export async function cancelInvoice(invoiceId: string) {
 
   if (
     !canCancelInvoice(
-      { status: invoice.status as InvoiceStatus, createdBy: invoice.createdBy },
+      { status: "DRAFT", createdBy: invoice.createdBy },
       { id: user.id, role: mapLegacyRole(user.role) }
     )
   ) {
     throw new Error("Cannot cancel this invoice");
   }
+  if (invoice.status !== "DRAFT") return { error: "NOT_DRAFT" as const };
 
   const updated = await prismadb.invoices.update({
     where: { id: invoiceId, status: "DRAFT" },
@@ -31,7 +33,7 @@ export async function cancelInvoice(invoiceId: string) {
         create: { actorId: user.id, action: "CANCELLED" },
       },
     },
-  });
+  }).catch(notDraft);
 
-  return serializeDecimals(updated);
+  return "error" in updated ? updated : serializeDecimals(updated);
 }

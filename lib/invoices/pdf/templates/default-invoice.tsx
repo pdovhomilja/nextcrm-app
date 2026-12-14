@@ -6,6 +6,7 @@ import {
   StyleSheet,
 } from "@react-pdf/renderer";
 import { PDF_FONTS } from "../fonts";
+import { formatPdfDate, formatPdfMoney, formatPdfNumber } from "../format";
 import { getPdfStrings, type PdfStrings } from "../i18n";
 
 /* ------------------------------------------------------------------ */
@@ -112,6 +113,7 @@ const s = StyleSheet.create({
   totalsValue: { fontSize: 9, fontWeight: 700, textAlign: "right" },
   grandRow: {
     flexDirection: "row",
+    flexWrap: "wrap", // an amount in the billions goes under the label, not over it
     justifyContent: "space-between",
     paddingVertical: 4,
     borderTopWidth: 1,
@@ -119,7 +121,7 @@ const s = StyleSheet.create({
     marginTop: 2,
   },
   grandLabel: { fontSize: 11, fontWeight: 700 },
-  grandValue: { fontSize: 11, fontWeight: 700, textAlign: "right" },
+  grandValue: { fontSize: 11, fontWeight: 700, textAlign: "right", marginLeft: "auto" },
   paymentBox: { marginTop: 16, padding: 8, backgroundColor: "#f5f5f5" },
   paymentTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   paymentLine: { fontSize: 9, marginBottom: 1 },
@@ -167,6 +169,10 @@ function PartyBlock({ party, label, t }: { party: PdfParty; label: string; t: Pd
 
 export function InvoicePdf({ data }: { data: InvoicePdfData }) {
   const t = getPdfStrings(data.locale);
+  const date = (value: string) => formatPdfDate(value, data.locale);
+  const number = (value: string) => formatPdfNumber(value, data.locale);
+  const money = (value: string) => formatPdfMoney(value, data.locale);
+  const total = (value: string) => `${money(value)}\u00a0${data.currency}`;
 
   return (
     <Document>
@@ -179,17 +185,17 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
           </View>
           <View>
             <Text style={s.metaLabel}>{t.issueDate}</Text>
-            <Text style={s.metaValue}>{data.issueDate}</Text>
+            <Text style={s.metaValue}>{date(data.issueDate)}</Text>
             {data.dueDate && (
               <>
                 <Text style={s.metaLabel}>{t.dueDate}</Text>
-                <Text style={s.metaValue}>{data.dueDate}</Text>
+                <Text style={s.metaValue}>{date(data.dueDate)}</Text>
               </>
             )}
             {data.taxableSupplyDate && (
               <>
                 <Text style={s.metaLabel}>{t.taxableSupplyDate}</Text>
-                <Text style={s.metaValue}>{data.taxableSupplyDate}</Text>
+                <Text style={s.metaValue}>{date(data.taxableSupplyDate)}</Text>
               </>
             )}
           </View>
@@ -212,15 +218,15 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
             <Text style={s.colVat}>{t.vat}</Text>
             <Text style={s.colTotal}>{t.lineTotal}</Text>
           </View>
-          {data.lineItems.map((li) => (
+          {data.lineItems.map((li, i) => (
             <View style={s.tableRow} key={li.position}>
-              <Text style={s.colPos}>{li.position}</Text>
+              <Text style={s.colPos}>{i + 1}</Text>
               <Text style={[s.colDesc, textDirection(li.description)]}>{li.description}</Text>
-              <Text style={s.colQty}>{li.quantity}</Text>
-              <Text style={s.colPrice}>{li.unitPrice}</Text>
-              <Text style={s.colDisc}>{li.discountPercent}%</Text>
-              <Text style={s.colVat}>{li.taxRate}%</Text>
-              <Text style={s.colTotal}>{li.lineTotal} {data.currency}</Text>
+              <Text style={s.colQty}>{number(li.quantity)}</Text>
+              <Text style={s.colPrice}>{money(li.unitPrice)}</Text>
+              <Text style={s.colDisc}>{number(li.discountPercent)}%</Text>
+              <Text style={s.colVat}>{number(li.taxRate)}%</Text>
+              <Text style={s.colTotal}>{total(li.lineTotal)}</Text>
             </View>
           ))}
         </View>
@@ -229,21 +235,21 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
         <View style={s.totalsBox}>
           <View style={s.totalsRow}>
             <Text style={s.totalsLabel}>{t.subtotal}</Text>
-            <Text style={s.totalsValue}>{data.subtotal} {data.currency}</Text>
+            <Text style={s.totalsValue}>{total(data.subtotal)}</Text>
           </View>
           {data.vatBreakdown.map((vb) => (
             <View style={s.totalsRow} key={vb.rate}>
-              <Text style={s.totalsLabel}>{t.vat} {vb.rate}%</Text>
-              <Text style={s.totalsValue}>{vb.vat} {data.currency}</Text>
+              <Text style={s.totalsLabel}>{t.vat} {number(vb.rate)}%</Text>
+              <Text style={s.totalsValue}>{total(vb.vat)}</Text>
             </View>
           ))}
           <View style={s.totalsRow}>
             <Text style={s.totalsLabel}>{t.vatTotal}</Text>
-            <Text style={s.totalsValue}>{data.vatTotal} {data.currency}</Text>
+            <Text style={s.totalsValue}>{total(data.vatTotal)}</Text>
           </View>
           <View style={s.grandRow}>
             <Text style={s.grandLabel}>{t.grandTotal}</Text>
-            <Text style={s.grandValue}>{data.grandTotal} {data.currency}</Text>
+            <Text style={s.grandValue}>{total(data.grandTotal)}</Text>
           </View>
         </View>
 

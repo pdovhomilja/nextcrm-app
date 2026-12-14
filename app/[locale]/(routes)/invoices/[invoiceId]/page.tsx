@@ -109,7 +109,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
                 <span>
                   {billing.street}
                   {billing.city ? `, ${billing.city}` : ""}
-                  {billing.postalCode ? ` ${billing.postalCode}` : ""}
+                  {billing.zip ? ` ${billing.zip}` : ""}
                 </span>
               </div>
             )}
