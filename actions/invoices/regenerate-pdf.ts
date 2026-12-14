@@ -5,6 +5,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { mapLegacyRole } from "@/lib/authz";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
+import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
@@ -64,16 +65,33 @@ export async function regenerateInvoicePdf(
     const pdfData = buildInvoicePdfData(
       invoice,
       settings,
-      user.userLanguage ?? "en"
+      invoicePdfLanguage(invoice)
     );
 
     const pdfBuffer = await renderInvoicePdf(pdfData);
     const storageKey = await uploadInvoicePdf(invoice.id, pdfBuffer);
 
     const pdfGeneratedAt = new Date();
-    await prismadb.invoices.update({
-      where: { id: invoice.id },
-      data: { pdfStorageKey: storageKey, pdfGeneratedAt },
+    await prismadb.$transaction(async (tx) => {
+      // The first update locks the row, so two runs at once record the keys in order
+      const { pdfStorageKey: previousKey } = await tx.invoices.update({
+        where: { id: invoice.id },
+        data: { pdfGeneratedAt },
+        select: { pdfStorageKey: true },
+      });
+      await tx.invoices.update({
+        where: { id: invoice.id },
+        data: {
+          pdfStorageKey: storageKey,
+          activity: {
+            create: {
+              actorId: user.id,
+              action: "PDF_REGENERATED",
+              meta: { previousKey, key: storageKey },
+            },
+          },
+        },
+      });
     });
 
     revalidatePath(`/invoices/${invoiceId}`);

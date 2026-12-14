@@ -5,6 +5,8 @@ import {
   View,
   StyleSheet,
 } from "@react-pdf/renderer";
+import { PDF_FONTS } from "../fonts";
+import { formatPdfDate, formatPdfMoney, formatPdfNumber } from "../format";
 import { getPdfStrings, type PdfStrings } from "../i18n";
 
 /* ------------------------------------------------------------------ */
@@ -72,16 +74,17 @@ export interface InvoicePdfData {
 /* ------------------------------------------------------------------ */
 
 const s = StyleSheet.create({
-  page: { padding: 40, fontSize: 9, fontFamily: "Helvetica" },
+  page: { padding: 40, fontSize: 9, fontFamily: PDF_FONTS },
   header: { flexDirection: "row", justifyContent: "space-between", marginBottom: 20 },
-  title: { fontSize: 18, fontFamily: "Helvetica-Bold" },
+  title: { fontSize: 18, fontWeight: 700 },
   metaLabel: { fontSize: 8, color: "#666" },
-  metaValue: { fontSize: 10, fontFamily: "Helvetica-Bold" },
+  metaValue: { fontSize: 10, fontWeight: 700 },
   section: { marginBottom: 12 },
   parties: { flexDirection: "row", justifyContent: "space-between", marginBottom: 20 },
   partyBox: { width: "48%" },
-  partyTitle: { fontSize: 10, fontFamily: "Helvetica-Bold", marginBottom: 4 },
+  partyTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   partyLine: { fontSize: 9, marginBottom: 1 },
+  rtl: { direction: "rtl", textAlign: "left" },
   table: { marginBottom: 12 },
   tableHeader: {
     flexDirection: "row",
@@ -89,7 +92,7 @@ const s = StyleSheet.create({
     borderBottomColor: "#333",
     paddingBottom: 4,
     marginBottom: 4,
-    fontFamily: "Helvetica-Bold",
+    fontWeight: 700,
   },
   tableRow: {
     flexDirection: "row",
@@ -98,28 +101,29 @@ const s = StyleSheet.create({
     borderBottomColor: "#ddd",
   },
   colPos: { width: "5%" },
-  colDesc: { width: "30%" },
+  colDesc: { width: "28%" },
   colQty: { width: "10%", textAlign: "right" },
-  colPrice: { width: "15%", textAlign: "right" },
+  colPrice: { width: "17%", textAlign: "right" },
   colDisc: { width: "10%", textAlign: "right" },
   colVat: { width: "10%", textAlign: "right" },
   colTotal: { width: "20%", textAlign: "right" },
   totalsBox: { alignSelf: "flex-end", width: "40%", marginTop: 8 },
   totalsRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 2 },
   totalsLabel: { fontSize: 9 },
-  totalsValue: { fontSize: 9, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  totalsValue: { fontSize: 9, fontWeight: 700, textAlign: "right" },
   grandRow: {
     flexDirection: "row",
+    flexWrap: "wrap", // an amount in the billions goes under the label, not over it
     justifyContent: "space-between",
     paddingVertical: 4,
     borderTopWidth: 1,
     borderTopColor: "#333",
     marginTop: 2,
   },
-  grandLabel: { fontSize: 11, fontFamily: "Helvetica-Bold" },
-  grandValue: { fontSize: 11, fontFamily: "Helvetica-Bold", textAlign: "right" },
+  grandLabel: { fontSize: 11, fontWeight: 700 },
+  grandValue: { fontSize: 11, fontWeight: 700, textAlign: "right", marginLeft: "auto" },
   paymentBox: { marginTop: 16, padding: 8, backgroundColor: "#f5f5f5" },
-  paymentTitle: { fontSize: 10, fontFamily: "Helvetica-Bold", marginBottom: 4 },
+  paymentTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   paymentLine: { fontSize: 9, marginBottom: 1 },
   notes: { marginTop: 12, fontSize: 8, color: "#555" },
   footer: { position: "absolute", bottom: 20, left: 40, right: 40, fontSize: 7, color: "#999", textAlign: "center" },
@@ -137,20 +141,24 @@ function typeTitle(type: InvoicePdfData["type"], t: PdfStrings): string {
   }
 }
 
-function PartyBlock({ party, label }: { party: PdfParty; label: string }) {
+const STARTS_IN_ARABIC = new RegExp("^\\P{L}*\\p{Script=Arabic}", "u");
+
+/** A text that starts with an Arabic letter reads from the right, as `dir="auto"` does on a page. */
+function textDirection(text: string) {
+  return STARTS_IN_ARABIC.test(text) ? s.rtl : {};
+}
+
+function PartyBlock({ party, label, t }: { party: PdfParty; label: string; t: PdfStrings }) {
+  const town = [party.zip, party.city].filter(Boolean).join(" ");
   return (
     <View style={s.partyBox}>
       <Text style={s.partyTitle}>{label}</Text>
-      <Text style={s.partyLine}>{party.name}</Text>
-      {party.street && <Text style={s.partyLine}>{party.street}</Text>}
-      {(party.zip || party.city) && (
-        <Text style={s.partyLine}>
-          {[party.zip, party.city].filter(Boolean).join(" ")}
-        </Text>
-      )}
-      {party.country && <Text style={s.partyLine}>{party.country}</Text>}
-      {party.regId && <Text style={s.partyLine}>ID: {party.regId}</Text>}
-      {party.vatId && <Text style={s.partyLine}>VAT: {party.vatId}</Text>}
+      <Text style={[s.partyLine, textDirection(party.name)]}>{party.name}</Text>
+      {party.street && <Text style={[s.partyLine, textDirection(party.street)]}>{party.street}</Text>}
+      {town && <Text style={[s.partyLine, textDirection(town)]}>{town}</Text>}
+      {party.country && <Text style={[s.partyLine, textDirection(party.country)]}>{party.country}</Text>}
+      {party.regId && <Text style={s.partyLine}>{t.regId}: {party.regId}</Text>}
+      {party.vatId && <Text style={s.partyLine}>{t.vatId}: {party.vatId}</Text>}
     </View>
   );
 }
@@ -161,6 +169,10 @@ function PartyBlock({ party, label }: { party: PdfParty; label: string }) {
 
 export function InvoicePdf({ data }: { data: InvoicePdfData }) {
   const t = getPdfStrings(data.locale);
+  const date = (value: string) => formatPdfDate(value, data.locale);
+  const number = (value: string) => formatPdfNumber(value, data.locale);
+  const money = (value: string) => formatPdfMoney(value, data.locale);
+  const total = (value: string) => `${money(value)}\u00a0${data.currency}`;
 
   return (
     <Document>
@@ -173,17 +185,17 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
           </View>
           <View>
             <Text style={s.metaLabel}>{t.issueDate}</Text>
-            <Text style={s.metaValue}>{data.issueDate}</Text>
+            <Text style={s.metaValue}>{date(data.issueDate)}</Text>
             {data.dueDate && (
               <>
                 <Text style={s.metaLabel}>{t.dueDate}</Text>
-                <Text style={s.metaValue}>{data.dueDate}</Text>
+                <Text style={s.metaValue}>{date(data.dueDate)}</Text>
               </>
             )}
             {data.taxableSupplyDate && (
               <>
                 <Text style={s.metaLabel}>{t.taxableSupplyDate}</Text>
-                <Text style={s.metaValue}>{data.taxableSupplyDate}</Text>
+                <Text style={s.metaValue}>{date(data.taxableSupplyDate)}</Text>
               </>
             )}
           </View>
@@ -191,8 +203,8 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
 
         {/* Parties */}
         <View style={s.parties}>
-          <PartyBlock party={data.supplier} label={t.supplier} />
-          <PartyBlock party={data.customer} label={t.customer} />
+          <PartyBlock party={data.supplier} label={t.supplier} t={t} />
+          <PartyBlock party={data.customer} label={t.customer} t={t} />
         </View>
 
         {/* Line items table */}
@@ -206,15 +218,15 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
             <Text style={s.colVat}>{t.vat}</Text>
             <Text style={s.colTotal}>{t.lineTotal}</Text>
           </View>
-          {data.lineItems.map((li) => (
+          {data.lineItems.map((li, i) => (
             <View style={s.tableRow} key={li.position}>
-              <Text style={s.colPos}>{li.position}</Text>
-              <Text style={s.colDesc}>{li.description}</Text>
-              <Text style={s.colQty}>{li.quantity}</Text>
-              <Text style={s.colPrice}>{li.unitPrice}</Text>
-              <Text style={s.colDisc}>{li.discountPercent}%</Text>
-              <Text style={s.colVat}>{li.taxRate}%</Text>
-              <Text style={s.colTotal}>{li.lineTotal} {data.currency}</Text>
+              <Text style={s.colPos}>{i + 1}</Text>
+              <Text style={[s.colDesc, textDirection(li.description)]}>{li.description}</Text>
+              <Text style={s.colQty}>{number(li.quantity)}</Text>
+              <Text style={s.colPrice}>{money(li.unitPrice)}</Text>
+              <Text style={s.colDisc}>{number(li.discountPercent)}%</Text>
+              <Text style={s.colVat}>{number(li.taxRate)}%</Text>
+              <Text style={s.colTotal}>{total(li.lineTotal)}</Text>
             </View>
           ))}
         </View>
@@ -223,21 +235,21 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
         <View style={s.totalsBox}>
           <View style={s.totalsRow}>
             <Text style={s.totalsLabel}>{t.subtotal}</Text>
-            <Text style={s.totalsValue}>{data.subtotal} {data.currency}</Text>
+            <Text style={s.totalsValue}>{total(data.subtotal)}</Text>
           </View>
           {data.vatBreakdown.map((vb) => (
             <View style={s.totalsRow} key={vb.rate}>
-              <Text style={s.totalsLabel}>{t.vat} {vb.rate}%</Text>
-              <Text style={s.totalsValue}>{vb.vat} {data.currency}</Text>
+              <Text style={s.totalsLabel}>{t.vat} {number(vb.rate)}%</Text>
+              <Text style={s.totalsValue}>{total(vb.vat)}</Text>
             </View>
           ))}
           <View style={s.totalsRow}>
             <Text style={s.totalsLabel}>{t.vatTotal}</Text>
-            <Text style={s.totalsValue}>{data.vatTotal} {data.currency}</Text>
+            <Text style={s.totalsValue}>{total(data.vatTotal)}</Text>
           </View>
           <View style={s.grandRow}>
             <Text style={s.grandLabel}>{t.grandTotal}</Text>
-            <Text style={s.grandValue}>{data.grandTotal} {data.currency}</Text>
+            <Text style={s.grandValue}>{total(data.grandTotal)}</Text>
           </View>
         </View>
 
@@ -262,7 +274,7 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
 
         {/* Notes */}
         {data.publicNotes && (
-          <Text style={s.notes}>{data.publicNotes}</Text>
+          <Text style={[s.notes, textDirection(data.publicNotes)]}>{data.publicNotes}</Text>
         )}
 
         {/* Footer with page numbers */}

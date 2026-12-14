@@ -1929,6 +1929,7 @@ model Invoices {
   originalInvoice       Invoices?        @relation("CreditNoteOf", fields: [originalInvoiceId], references: [id])
   creditNotes           Invoices[]       @relation("CreditNoteOf")
 
+  pdfLanguage           Language?
   pdfStorageKey         String?
   pdfGeneratedAt        DateTime?
 

@@ -12,6 +12,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getInvoiceById } from "../data/get-invoices";
+import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
 import { PaymentList } from "./components/payment-list";
@@ -95,7 +96,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
                 <span>
                   {billing.street}
                   {billing.city ? `, ${billing.city}` : ""}
-                  {billing.postalCode ? ` ${billing.postalCode}` : ""}
+                  {billing.zip ? ` ${billing.zip}` : ""}
                 </span>
               </div>
             )}
@@ -127,6 +128,12 @@ export default async function InvoiceDetailPage({ params }: Props) {
                 <span>{invoice.series.name}</span>
               </div>
             )}
+            <div className="grid grid-cols-2 gap-2">
+              <span className="text-muted-foreground">
+                {t("form.pdfLanguage")}
+              </span>
+              <span>{t(`pdfLanguages.${invoicePdfLanguage(invoice)}`)}</span>
+            </div>
           </CardContent>
         </Card>
 

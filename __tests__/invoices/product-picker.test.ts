@@ -7,7 +7,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn(async () => ({ user:
 jest.mock("@/lib/auth-client", () => ({}));
 jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({
-  getInvoiceById: jest.fn(async () => ({ id: "inv-1", status: "DRAFT", lineItems: [] })),
+  getInvoiceById: jest.fn(async () => ({ id: "inv-1", status: "DRAFT", account: { billing_country: null }, lineItems: [] })),
 }));
 
 const mockProductQueries: unknown[] = [];

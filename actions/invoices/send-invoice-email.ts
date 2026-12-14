@@ -97,7 +97,7 @@ export async function sendInvoiceEmail(input: SendInvoiceEmailInput) {
         invoiceId: invoice.id,
         actorId: user.id,
         action: count ? "SENT" : "EMAIL_SENT",
-        meta: { to: input.to, subject },
+        meta: { to: input.to, subject, key: invoice.pdfStorageKey },
       },
     });
   });

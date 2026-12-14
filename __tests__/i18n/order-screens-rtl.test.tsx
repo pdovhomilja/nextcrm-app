@@ -64,7 +64,7 @@ describe("order, price list and invoice screens keep dates and numbers whole in 
 
   it("invoice edit title: invoice number", async () => {
     jest.mocked(getTranslations).mockResolvedValue(createTranslator({ locale: "ar", messages: ar as never, namespace: "InvoicesPage" as never }) as never);
-    jest.mocked(getInvoiceById).mockResolvedValue({ id: "i1", status: "DRAFT", number: "2026-0012", lineItems: [] } as never);
+    jest.mocked(getInvoiceById).mockResolvedValue({ id: "i1", status: "DRAFT", number: "2026-0012", account: { billing_country: null }, lineItems: [] } as never);
     const page = await EditInvoicePage({ params: Promise.resolve({ invoiceId: "i1" }) });
     expectIsolated(render((page.props as { title: React.ReactNode }).title), "2026-0012");
   });

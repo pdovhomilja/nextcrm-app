@@ -26,7 +26,7 @@ export async function getAccountById(accountId: string) {
 
   const account = await prismadb.crm_Accounts.findFirst({
     where: { id: accountId, deletedAt: null },
-    select: { id: true, name: true },
+    select: { id: true, name: true, billing_country: true },
   });
 
   return account ?? null;
