@@ -41,6 +41,27 @@ Installed plugins can add their own scheduled and event-driven functions; they a
 
 Records that existed before you set `OPENAI_API_KEY` have no embeddings, so they do not show up in semantic search or "Find similar". To embed them, send the event `crm/backfill.requested` from the Inngest dashboard. With the bundled server, uncomment the `8288` port mapping of the `inngest` service in `docker-compose.yml` (or use an SSH tunnel), open the dashboard and send the event. Close the port again afterwards.
 
+### A campaign stays locked
+
+Users cannot change a campaign until its last follow-up is out (see [Campaigns](/docs/users/campaigns)). Managers and admins always can. When a follow-up job fails for good, the lock ends by itself. If you replay that job in Inngest, it sends the content as it is then, and users may have changed it since: check the steps and templates first. Two things keep the lock longer than needed:
+
+- **A follow-up job was cancelled in Inngest or lost.** Its step keeps the planned date. The same happens when the job of the first email dies before it has planned the follow-ups.
+- **An email is stuck in `queued` or `sending`,** because its job was cancelled or lost. An email whose job fails becomes `failed` or `unknown` by itself.
+
+What ends the lock depends on the status an admin sees on the campaign:
+
+- **sending:** the first email is stuck if Inngest has no `campaign-send-now`, `campaign-schedule-send` or `campaign-send-step` run left for the campaign. A manager or admin pauses the campaign on its page, then either resumes it with the MCP tool `campaigns_resume` or deletes it in the campaign list. A resume sends the emails that are still queued, tries failed ones again and counts the follow-up delays from that moment. The campaign is then locked until its last follow-up is out, as usual.
+- **sent** or **no_recipients:** delete the campaign. To keep it, first check in Inngest that no run for it is waiting or running: the statements below do not stop a run, and what it sends could then be changed without approval. Then run them on the database with the campaign's id. They do not release a campaign in any other status.
+
+```sql
+UPDATE "crm_campaign_steps" SET "scheduled_at" = NULL
+WHERE "campaign_id" = '<campaign id>' AND "order" > 0 AND "sent_at" IS NULL;
+
+UPDATE "crm_campaign_sends"
+SET "status" = CASE WHEN "sent_at" IS NULL THEN 'failed' ELSE 'unknown' END
+WHERE "campaign_id" = '<campaign id>' AND "status" IN ('queued', 'sending');
+```
+
 ## Running Inngest
 
 <Tabs items={["Bundled server", "Inngest Cloud"]}>

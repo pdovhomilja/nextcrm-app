@@ -17,7 +17,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to delete target", "deleteTarget"],
   ["Failed to create target list", "createTargetList"],
   ["Failed to delete target list", "deleteTargetList"],
-  ["Used by a scheduled, sending or paused campaign: only a manager or admin can change it", "campaignLocked"],
+  ["Used by a campaign that is scheduled, sending or paused, or still has follow-ups to send: only a manager or admin can change it", "campaignLocked"],
   ["Cannot delete a campaign that is currently sending", "campaignSending"],
   ["Opportunity not found", "opportunityNotFound"],
   ["This deal has no pending approval request.", "noPendingApproval"],

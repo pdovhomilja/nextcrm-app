@@ -1,5 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
+import { markFollowUpDone } from "@/lib/campaigns/follow-up-dates";
 import { createSends, followUpRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 
@@ -13,6 +14,14 @@ export const campaignProcessFollowUp = inngest.createFunction(
       // Resume goes through campaigns/send-now, which dispatches every follow-up again.
       { event: "campaigns/paused", match: "data.campaignId" },
     ],
+    // A run that failed for good ends the wait. Emails it already created keep the approval
+    // lock themselves, as long as they are queued or sending.
+    onFailure: async ({ event, step }) => {
+      const { stepId } = event.data.event.data as { stepId: string };
+      await step.run("mark-follow-up-failed", () =>
+        prismadb.crm_campaign_steps.updateMany({ where: { id: stepId }, data: { scheduled_at: null } })
+      );
+    },
   },
   async ({ event, step }) => {
     const { campaignId, stepId, scheduledAt } = event.data as {
@@ -45,7 +54,10 @@ export const campaignProcessFollowUp = inngest.createFunction(
       followUpRecipients(step0.id, followUpStep.send_to)
     );
 
-    if (eligibleTargets.length === 0) return { dispatched: 0, reason: "no eligible recipients" };
+    if (eligibleTargets.length === 0) {
+      await step.run("mark-follow-up-done", () => markFollowUpDone(stepId));
+      return { dispatched: 0, reason: "no eligible recipients" };
+    }
 
     const sendRecords = await step.run("create-send-records", () => createSends(campaignId, stepId, eligibleTargets));
 
@@ -56,6 +68,8 @@ export const campaignProcessFollowUp = inngest.createFunction(
         data: { sendId: s.id, campaignId },
       }))
     );
+
+    await step.run("mark-follow-up-done", () => markFollowUpDone(stepId));
 
     return { dispatched: sendRecords.length };
   }

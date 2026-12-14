@@ -1,4 +1,12 @@
+import type { Prisma } from "@prisma/client";
 import { prismadb } from "@/lib/prisma";
+
+/** Sends that can still go out: not those of someone who opted out, which send-step withholds. */
+export const WAITING_SENDS = {
+  status: { in: ["queued", "sending"] },
+  unsubscribed_at: null,
+  target: { do_not_email: false },
+} satisfies Prisma.crm_campaign_sendsWhereInput;
 
 // A campaign is finished once step 0 is finished: no step-0 send is still
 // waiting to go out (queued, or sending: claimed by a run, mail in flight). A
@@ -14,9 +22,7 @@ export async function markCampaignSentIfStep0Done(campaignId: string) {
     where: {
       campaign_id: campaignId,
       step: { order: 0 },
-      status: { in: ["queued", "sending"] },
-      unsubscribed_at: null,
-      target: { do_not_email: false },
+      ...WAITING_SENDS,
     },
   });
   if (waiting > 0) return { marked: false };

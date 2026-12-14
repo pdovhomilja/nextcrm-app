@@ -58,6 +58,10 @@ The app log has one line per message that did not go out, with a short reason an
 
 Resend can report delivery events for campaign emails to `https://<your host>/api/campaigns/webhooks/resend`. Add that URL as a webhook in the Resend dashboard, copy its signing secret (it starts with `whsec_`) and set it as `RESEND_WEBHOOK_SECRET`. Resend signs webhooks with Svix: the endpoint verifies the `svix-id`, `svix-timestamp` and `svix-signature` headers with that secret and rejects requests with a bad signature or a timestamp more than 5 minutes off with 401.
 
+Select these events for the webhook: `email.delivered`, `email.bounced`, `email.opened`, `email.clicked` and `email.complained`. Resend sends only the events that are selected, so do this in the Resend account of each NextCRM instance, and add `email.complained` to a webhook you created earlier.
+
+`email.complained` means that a recipient marked the email as spam. NextCRM then treats the address as unsubscribed: no follow-up and no later campaign mails it. Without this event, complaints change nothing in NextCRM. Resend's dashboard shows which emails were complaints; NextCRM does not tell them apart from unsubscribes.
+
 ## SMTP
 
 Set `EMAIL_HOST`, `EMAIL_USERNAME` and `EMAIL_PASSWORD`. The app connects to `EMAIL_HOST` on port 465 with implicit TLS; the port is fixed in code. The sender is `EMAIL_FROM`.

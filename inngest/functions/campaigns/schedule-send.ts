@@ -1,5 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
+import { markFollowUpsWaiting } from "@/lib/campaigns/follow-up-dates";
 import { createSends, listRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
@@ -64,6 +65,10 @@ export const campaignScheduleSend = inngest.createFunction(
 
     const sendRecords = await step.run("create-send-records", () => createSends(campaignId, step0.id, targets));
 
+    const followUpSteps = await step.run("mark-follow-ups-waiting", () =>
+      markFollowUpsWaiting(campaignId, new Date(scheduledAt))
+    );
+
     // Fan-out send events
     await step.sendEvent(
       "fan-out-sends",
@@ -73,14 +78,6 @@ export const campaignScheduleSend = inngest.createFunction(
       }))
     );
 
-    // Schedule follow-up steps
-    const followUpSteps = await step.run("get-follow-up-steps", async () => {
-      return prismadb.crm_campaign_steps.findMany({
-        where: { campaign_id: campaignId, order: { gt: 0 } },
-        orderBy: { order: "asc" },
-      });
-    });
-
     if (followUpSteps.length > 0) {
       await step.sendEvent(
         "schedule-follow-ups",
@@ -89,7 +86,7 @@ export const campaignScheduleSend = inngest.createFunction(
           data: {
             campaignId,
             stepId: s.id,
-            scheduledAt: new Date(new Date(scheduledAt).getTime() + s.delay_days * 86_400_000).toISOString(),
+            scheduledAt: new Date(s.scheduled_at!).toISOString(),
           },
         }))
       );
