@@ -3,8 +3,9 @@ import { runEnrichmentAgent } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import { getApiKey } from "@/lib/api-keys";
-import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey } from "@/lib/enrichment/e2b/apply-result";
+import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, withoutDuplicateLink } from "@/lib/enrichment/e2b/apply-result";
 import { agentAnswer, agentFailed, NO_API_KEY, planTargetRun, type AgentJob, type AgentStop, type TargetRun } from "@/lib/enrichment/e2b/start-check";
+import { SEARCH_FAILED } from "@/lib/enrichment/runs";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 export const enrichTarget = inngest.createFunction(
@@ -13,6 +14,17 @@ export const enrichTarget = inngest.createFunction(
     name: "Enrich Target",
     triggers: [{ event: "enrich/target.run" }],
     retries: 3,
+    onFailure: async ({ event, step }) => {
+      const { enrichmentId } = event.data.event.data as { enrichmentId?: string };
+      // Only a job queued before its row was created by the caller has no id.
+      if (!enrichmentId) return;
+      await step.run("mark-failed", () =>
+        prismadb.crm_Target_Enrichment.updateMany({
+          where: { id: enrichmentId, status: { in: ["PENDING", "RUNNING"] } },
+          data: { status: "FAILED", error: SEARCH_FAILED },
+        })
+      );
+    },
   },
   async ({ event, step }) => {
     const { targetId, enrichmentId: incomingEnrichmentId, fields, triggeredBy, force } = event.data as {
@@ -108,14 +120,14 @@ export const enrichTarget = inngest.createFunction(
         const whereKey = buildContactUpsertKey(targetId, contact);
         const complete = Boolean(contact.title && contact.linkedinUrl);
         // An existing contact keeps its values; the agent only fills empty fields.
-        const row = await prismadb.crm_Target_Contact.upsert({
+        const row = await withoutDuplicateLink(contact.linkedinUrl, (linkedinUrl) => prismadb.crm_Target_Contact.upsert({
           where: whereKey as Parameters<typeof prismadb.crm_Target_Contact.upsert>[0]["where"],
           create: {
             targetId,
             name: contact.name,
             email: contact.email,
             title: contact.title,
-            linkedinUrl: contact.linkedinUrl,
+            linkedinUrl,
             phone: contact.phone,
             source: "enriched",
             enrichStatus: complete ? "COMPLETED" : "PENDING",
@@ -123,7 +135,7 @@ export const enrichTarget = inngest.createFunction(
           },
           update: {},
           select: { id: true, name: true, title: true, linkedinUrl: true, enrichStatus: true },
-        });
+        }));
 
         const fills: Record<string, string> = {};
         for (const key of ["name", "title", "linkedinUrl"] as const) {
@@ -134,10 +146,10 @@ export const enrichTarget = inngest.createFunction(
         // A person whose own job is waiting stays with that job; a second one stops by itself.
         const status = merged.title && merged.linkedinUrl ? "COMPLETED" : row.enrichStatus === "RUNNING" ? "RUNNING" : "PENDING";
         if (Object.keys(fills).length > 0 || status !== row.enrichStatus) {
-          await prismadb.crm_Target_Contact.update({
+          await withoutDuplicateLink(fills.linkedinUrl, (linkedinUrl) => prismadb.crm_Target_Contact.update({
             where: { id: row.id },
-            data: { ...fills, enrichStatus: status, enrichedAt: status === "COMPLETED" ? new Date() : null },
-          });
+            data: { ...fills, linkedinUrl, enrichStatus: status, enrichedAt: status === "COMPLETED" ? new Date() : null },
+          }));
         }
         if (status !== "COMPLETED") ids.push(row.id);
       }

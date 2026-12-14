@@ -1352,6 +1352,7 @@
       "removeTarget": "Kunne ikke fjerne målet fra listen",
       "contactNotFound": "Fant ikke kontakten",
       "contactNoEmail": "Kontakten har ingen e-postadresse. Legg til en for å kunne berike kontakten.",
+      "enrichmentLimit": "Grensen for beriking er nådd. Prøv igjen senere.",
       "maxContacts": "Høyst 100 kontakter om gangen",
       "maxTargets": "Høyst 100 mål om gangen",
       "enrichmentKey": "Variabelen E2B_API_KEY er ikke satt på serveren, og uten den kan ikke flere mål berikes samtidig.",

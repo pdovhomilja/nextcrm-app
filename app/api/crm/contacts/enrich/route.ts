@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
+import { RUNS_AT_ONCE, RUNS_PER_HOUR, SEARCH_FAILED } from "@/lib/enrichment/runs";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
 import { validateEnrichRequest } from "./validate";
@@ -17,9 +18,9 @@ import {
 
 export const runtime = "nodejs";
 
-// In-memory session map: sessionId → { controller, enrichmentId }
+// In-memory session map: sessionId → { controller, enrichmentId, userId }, kept until the search ends.
 // Works correctly in single-process deployments. For multi-replica, use Redis.
-const activeSessions = new Map<string, { controller: AbortController; enrichmentId: string }>();
+const activeSessions = new Map<string, { controller: AbortController; enrichmentId: string; userId: string }>();
 
 export async function POST(request: NextRequest) {
   let user;
@@ -65,6 +66,24 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // A live request cannot wait like a queued job, so over the limit it is refused. The queued jobs count here too.
+  const usedThisHour = await prismadb.crm_Contact_Enrichment.count({
+    where: {
+      triggeredBy: user.id,
+      status: { in: ["RUNNING", "COMPLETED", "FAILED"] },
+      updatedAt: { gte: new Date(Date.now() - 60 * 60 * 1000) },
+    },
+  });
+  // Nothing is awaited between this count and taking the place, so parallel requests cannot slip through.
+  const searching = Array.from(activeSessions.values()).filter((s) => s.userId === user.id).length;
+  if (usedThisHour >= RUNS_PER_HOUR || searching >= RUNS_AT_ONCE) {
+    return NextResponse.json({ error: "Enrichment limit reached. Try again later." }, { status: 429 });
+  }
+  const sessionId = crypto.randomUUID();
+  const abortController = new AbortController();
+  const session = { controller: abortController, enrichmentId: "", userId: user.id };
+  activeSessions.set(sessionId, session);
+
   const enrichmentRecord = await prismadb.crm_Contact_Enrichment.create({
     data: {
       contactId,
@@ -72,11 +91,11 @@ export async function POST(request: NextRequest) {
       fields: fields.map((f) => f.name),
       triggeredBy: user.id,
     },
+  }).catch((e) => {
+    activeSessions.delete(sessionId);
+    throw e;
   });
-
-  const sessionId = crypto.randomUUID();
-  const abortController = new AbortController();
-  activeSessions.set(sessionId, { controller: abortController, enrichmentId: enrichmentRecord.id });
+  session.enrichmentId = enrichmentRecord.id;
 
   request.signal.addEventListener("abort", () => {
     abortController.abort();
@@ -102,6 +121,8 @@ export async function POST(request: NextRequest) {
             enqueue({ type: "agent_progress", message, messageType: type, sourceUrl });
           }
         );
+
+        if (result.status === "error") throw new Error(SEARCH_FAILED);
 
         const stored: StoredEnrichmentResult = {
           enrichments: result.enrichments,
@@ -167,8 +188,8 @@ export async function DELETE(request: NextRequest) {
     throw e;
   }
 
+  // The search itself runs on and is paid, so its place stays taken until it ends.
   entry.controller.abort();
-  activeSessions.delete(sessionId);
 
   await prismadb.crm_Contact_Enrichment.update({
     where: { id: entry.enrichmentId },

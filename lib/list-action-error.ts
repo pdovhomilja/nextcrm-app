@@ -43,6 +43,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to remove target from list", "removeTarget"],
   ["Contact not found", "contactNotFound"],
   ["Contact has no email. Add an email to enable enrichment.", "contactNoEmail"],
+  ["Enrichment limit reached. Try again later.", "enrichmentLimit"],
   ["Maximum 100 contacts per batch", "maxContacts"],
   ["Maximum 100 targets per batch", "maxTargets"],
   ["E2B_API_KEY is not set on the server; bulk target enrichment needs it.", "enrichmentKey"],

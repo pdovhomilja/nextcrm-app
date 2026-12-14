@@ -1,5 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
+import { SEARCH_FAILED, USER_INACTIVE } from "@/lib/enrichment/runs";
 import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import type { AgentOutput } from "@/lib/enrichment/e2b/apply-result";
@@ -14,8 +15,7 @@ export interface AgentStop {
   reason: string;
 }
 
-/** For any failed run; the real error can hold agent output and stays in Inngest. */
-export const agentFailed = (): AgentStop => ({ stopped: "FAILED", reason: "The search did not finish. Start it again." });
+export const agentFailed = (): AgentStop => ({ stopped: "FAILED", reason: SEARCH_FAILED });
 
 /** A cancelled run reaches the waiting job as a success that carries Inngest's own data instead of an answer. */
 export const agentAnswer = (answer: AgentOutput | AgentStop) => ("stopped" in answer || "target" in answer ? answer : agentFailed());
@@ -97,7 +97,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
  */
 export async function checkAgentStart({ triggeredBy, run, contactId, env }: AgentJob): Promise<AgentStop | AgentEnv> {
   const user = triggeredBy && (await prismadb.users.findFirst({ where: { id: triggeredBy, userStatus: "ACTIVE" }, select: { id: true } }));
-  if (!user) return skip("The user who started this is no longer active");
+  if (!user) return skip(USER_INACTIVE);
 
   const ANTHROPIC_API_KEY = await getApiKey("ANTHROPIC", triggeredBy);
   if (!ANTHROPIC_API_KEY) return { stopped: "FAILED", reason: NO_API_KEY };

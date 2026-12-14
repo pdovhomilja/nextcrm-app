@@ -2,6 +2,7 @@ import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
+import { PAID_RUN_LIMIT, SEARCH_FAILED, USER_INACTIVE } from "@/lib/enrichment/runs";
 import { getApiKey } from "@/lib/api-keys";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
@@ -29,12 +30,22 @@ const contactFieldMap = {
   mobile_phone: "mobile_phone",
 } as const;
 
+const markFailed = (enrichmentId: string) =>
+  prismadb.crm_Contact_Enrichment.updateMany({
+    where: { id: enrichmentId, status: { in: ["PENDING", "RUNNING"] } },
+    data: { status: "FAILED", error: SEARCH_FAILED },
+  });
+
 export const enrichContact = inngest.createFunction(
   {
     id: "enrich-contact",
     name: "Enrich Contact",
     triggers: [{ event: "enrich/contact.run" }],
+    ...PAID_RUN_LIMIT,
     retries: 3,
+    onFailure: async ({ event }) => {
+      await markFailed((event.data.event.data as { enrichmentId: string }).enrichmentId);
+    },
   },
   async ({ event }) => {
     const { contactId, enrichmentId, fields, triggeredBy } = event.data as {
@@ -43,6 +54,16 @@ export const enrichContact = inngest.createFunction(
       fields: EnrichmentField[];
       triggeredBy?: string;
     };
+
+    // The run may have waited for hours.
+    const user = triggeredBy && (await prismadb.users.findFirst({ where: { id: triggeredBy, userStatus: "ACTIVE" }, select: { id: true } }));
+    if (!user) {
+      await prismadb.crm_Contact_Enrichment.update({
+        where: { id: enrichmentId },
+        data: { status: "SKIPPED", error: USER_INACTIVE },
+      });
+      return { skipped: "user inactive" };
+    }
 
     const firecrawlApiKey = await getApiKey("FIRECRAWL", triggeredBy);
     const openaiApiKey = await getApiKey("OPENAI", triggeredBy);
@@ -62,8 +83,8 @@ export const enrichContact = inngest.createFunction(
     });
 
     // Fetch contact
-    const contact = await prismadb.crm_Contacts.findUnique({
-      where: { id: contactId },
+    const contact = await prismadb.crm_Contacts.findFirst({
+      where: { id: contactId, deletedAt: null },
       select: {
         id: true,
         email: true,
@@ -80,11 +101,12 @@ export const enrichContact = inngest.createFunction(
     });
 
     if (!contact?.email) {
+      const reason = contact ? "No email on contact" : "Contact was archived";
       await prismadb.crm_Contact_Enrichment.update({
         where: { id: enrichmentId },
-        data: { status: "SKIPPED", error: "No email on contact" },
+        data: { status: "SKIPPED", error: reason },
       });
-      return { skipped: "no email" };
+      return { skipped: reason };
     }
 
     // 7-day dedup check
@@ -112,6 +134,13 @@ export const enrichContact = inngest.createFunction(
       fields,
       "email"
     );
+
+    // The strategy reports an error instead of throwing it. Not tried again here: each attempt is paid.
+    if (result.status === "error") {
+      console.error("[enrich-contact]", result.error);
+      await markFailed(enrichmentId);
+      return { failed: SEARCH_FAILED };
+    }
 
     const stored: StoredEnrichmentResult = {
       enrichments: result.enrichments,
@@ -143,5 +172,17 @@ export const enrichContact = inngest.createFunction(
     });
 
     return { enriched: true, fieldsApplied: Object.keys(updates) };
+  }
+);
+
+/** `onFailure` does not run for a run cancelled in Inngest. */
+export const enrichContactCancelled = inngest.createFunction(
+  {
+    id: "enrich-contact-cancelled",
+    name: "Enrich Contact Cancelled",
+    triggers: [{ event: "inngest/function.cancelled", if: `event.data.function_id == "${inngest.id}-enrich-contact"` }],
+  },
+  async ({ event }) => {
+    await markFailed(event.data.event.data.enrichmentId);
   }
 );
