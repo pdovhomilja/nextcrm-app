@@ -29,5 +29,7 @@ export const deleteCampaign = async (id: string) => {
 
   const campaign = await prismadb.crm_campaigns.update({ where: { id }, data: { status: "deleted" } });
   await inngest.send({ name: "campaigns/deleted", data: { campaignId: id } });
-  return campaign;
+  // Without sent_at, which would tell a user that nobody was mailed (see campaignsSeenBy).
+  const deleted: typeof campaign = { ...campaign, sent_at: null };
+  return deleted;
 };

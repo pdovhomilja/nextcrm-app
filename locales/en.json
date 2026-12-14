@@ -1262,6 +1262,7 @@
     "allStatuses": "All Statuses",
     "scheduledAt": "Scheduled At",
     "recipients": "Recipients",
+    "audience": "{recipients, plural, one {# recipient} other {# recipients}} in {lists, plural, one {# selected list} other {# selected lists}}",
     "template": "Template",
     "status": {
       "draft": "draft",

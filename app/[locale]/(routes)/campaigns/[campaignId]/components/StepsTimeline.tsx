@@ -16,8 +16,9 @@ export default function StepsTimeline({ steps }: { steps: Step[] }) {
       <h2 className="text-lg font-semibold">Campaign Steps</h2>
       {steps.map((step, i) => {
         const sent = step.sends.filter((s) =>
-          ["sent", "delivered"].includes(s.status)
+          ["processed", "sent", "delivered"].includes(s.status)
         ).length;
+        const isProcessed = step.sends.some((s) => s.status === "processed");
         const opened = step.sends.filter((s) => s.opened_at != null).length;
         const openRate = sent > 0 ? Math.round((opened / sent) * 100) : 0;
 
@@ -53,7 +54,7 @@ export default function StepsTimeline({ steps }: { steps: Step[] }) {
               )}
               {sent > 0 && (
                 <div>
-                  {sent} sent &middot; {openRate}% opens
+                  {sent} {isProcessed ? "processed" : "sent"} &middot; {openRate}% opens
                 </div>
               )}
             </div>

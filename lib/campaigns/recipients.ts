@@ -1,68 +1,110 @@
+import { randomUUID } from "crypto";
 import { Prisma } from "@prisma/client";
 import { prismadb } from "@/lib/prisma";
-import { inLiveListOf, reachableTargetWhere, subscribedTargetsInclude } from "@/lib/campaigns/recipient-filters";
+import { SENDABLE_STATUSES } from "@/lib/campaigns/recipient-filters";
+import { hasUnsubscribed } from "@/lib/campaigns/suppressed-address";
 
-// Who a campaign mails, read when it sends: live (not archived) targets in its
-// live target lists. Used by send-now, schedule-send, process-follow-up and send-step.
+// Who a campaign mails, in one place: the jobs that create and send its emails and the
+// numbers shown (recipient-count.ts) use the SQL below.
+
+/** FROM: the live targets in live target lists `l` that did not opt out. Add which lists. */
+export const LIST_TARGETS = Prisma.sql`"crm_TargetLists" l
+  JOIN "TargetsToTargetLists" m ON m."target_list_id" = l."id" AND l."deletedAt" IS NULL
+  JOIN "crm_Targets" t ON t."id" = m."target_id" AND t."deletedAt" IS NULL AND NOT t."do_not_email" AND t."email" <> ''`;
+
+/** FROM: sends `s` with their step `st` and target `t`. */
+export const SENDS = Prisma.sql`"crm_campaign_sends" s
+  JOIN "crm_campaign_steps" st ON st."id" = s."step_id"
+  JOIN "crm_Targets" t ON t."id" = s."target_id"`;
+
+const inCampaignList = (archived: Prisma.Sql) => Prisma.sql`EXISTS (
+  SELECT 1 FROM "TargetsToTargetLists" m
+  JOIN "CampaignToTargetLists" cl ON cl."target_list_id" = m."target_list_id" AND cl."campaign_id" = s."campaign_id"
+  JOIN "crm_TargetLists" l ON l."id" = m."target_list_id"
+  WHERE m."target_id" = s."target_id" AND l."deletedAt" ${archived})`;
 
 /**
- * The recipients a campaign's first email still needs a send for, one per address.
- * An address that already has one is left out, so a resumed campaign does not mail
- * it again through another target.
+ * WHERE on SENDS: this send may not go out now. Its recipient opted out, or its target is
+ * archived or left with only archived lists of the campaign. Taking a target off a list, or
+ * a list off the campaign, does not stop emails that were already queued.
  */
-export async function resolveRecipients(campaignId: string, step0Id: string) {
-  const [lists, sends] = await Promise.all([
-    prismadb.crm_TargetLists.findMany({
-      where: { deletedAt: null, campaign_lists: { some: { campaign_id: campaignId } } },
-      include: subscribedTargetsInclude(),
-    }),
-    prismadb.crm_campaign_sends.findMany({ where: { step_id: step0Id }, select: { email: true } }),
-  ]);
-  const seen = new Set(sends.map((s) => s.email));
-  const unique: Array<{ id: string; email: string }> = [];
-  for (const list of lists) {
-    for (const t of list.targets) {
-      if (t.target.email && !seen.has(t.target.email)) {
-        seen.add(t.target.email);
-        unique.push({ id: t.target.id, email: t.target.email });
-      }
-    }
-  }
-  return unique;
+export const WITHHELD = Prisma.sql`(s."unsubscribed_at" IS NOT NULL OR t."do_not_email" OR t."deletedAt" IS NOT NULL
+  OR (NOT ${inCampaignList(Prisma.sql`IS NULL`)} AND ${inCampaignList(Prisma.sql`IS NOT NULL`)})
+  OR ${hasUnsubscribed(Prisma.sql`s."email"`)})`;
+
+type Recipient = { id: string; email: string };
+
+/**
+ * The targets of a campaign's first email, one per address. One whose address unsubscribed is
+ * included: its send is withheld, so that a user's numbers do not tell (recipient-count.ts).
+ */
+export const listRecipients = (campaignId: string) =>
+  prismadb.$queryRaw<Recipient[]>(Prisma.sql`
+    SELECT DISTINCT ON (t."email") t."id", t."email"
+    FROM "CampaignToTargetLists" cl, ${LIST_TARGETS}
+    WHERE cl."target_list_id" = l."id" AND cl."campaign_id" = ${campaignId}::uuid
+    ORDER BY t."email", t."id"`);
+
+/** The targets of a follow-up: those whose first email landed and who may still be mailed. */
+export const followUpRecipients = (step0Id: string, sendTo: string | null) =>
+  prismadb.$queryRaw<Recipient[]>(Prisma.sql`
+    SELECT t."id", s."email" FROM ${SENDS}
+    WHERE s."step_id" = ${step0Id}::uuid AND s."status" IN ('sent', 'delivered') AND NOT ${WITHHELD}
+      AND (${sendTo === "non_openers"}::boolean IS FALSE OR s."opened_at" IS NULL)`);
+
+/**
+ * Creates the sends of a step and returns all of them. An address gets one per step, so it
+ * is left out when it has one already, unless that one was withheld.
+ */
+export async function createSends(campaignId: string, stepId: string, recipients: Recipient[]) {
+  const existing = await prismadb.crm_campaign_sends.findMany({
+    where: { step_id: stepId, status: { not: "skipped" } },
+    select: { email: true },
+  });
+  const taken = new Set(existing.map((s) => s.email));
+  await prismadb.crm_campaign_sends.createMany({
+    data: recipients
+      .filter((r) => !taken.has(r.email) && taken.add(r.email))
+      .map((r) => ({
+        campaign_id: campaignId,
+        step_id: stepId,
+        target_id: r.id,
+        email: r.email,
+        unsubscribe_token: randomUUID(),
+      })),
+    skipDuplicates: true,
+  });
+  return prismadb.crm_campaign_sends.findMany({ where: { step_id: stepId }, select: { id: true } });
 }
 
 /**
- * The target each matching send may go to now. That is its own target, or, when that
- * one was archived (or is only in archived lists), another live target with the same
- * address in a live list of the campaign and no send for `stepId` yet. A send with
- * neither is left out, and so is one whose recipient opted out or unsubscribed.
+ * Claims a send for the calling run; count 0 when another run has it, and also when its address
+ * got, or may have got, this step's email through another send: a withheld send can become
+ * sendable again after a restore, next to the one created instead of it. The row locks make
+ * sure that only one of them is claimed.
  */
-export async function liveRecipients(campaignId: string, stepId: string, where: Prisma.crm_campaign_sendsWhereInput) {
-  const reachable = reachableTargetWhere(campaignId);
-  const find = (target: Prisma.crm_TargetsWhereInput) =>
-    prismadb.crm_campaign_sends.findMany({
-      where: { AND: [where, { campaign_id: campaignId, unsubscribed_at: null, target: { do_not_email: false, AND: [target] } }] },
-      select: { target_id: true, email: true },
+export function claimSend({ id, step_id, email }: { id: string; step_id: string; email: string }) {
+  return prismadb.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "crm_campaign_sends"
+      WHERE "step_id" = ${step_id}::uuid AND "email" = ${email} ORDER BY "id" FOR UPDATE`;
+    const duplicate = await tx.crm_campaign_sends.count({
+      where: { step_id, email, id: { not: id }, status: { notIn: SENDABLE_STATUSES } },
     });
-  const [own, lost] = [await find(reachable), await find({ NOT: reachable })];
-  if (lost.length === 0) return own;
-
-  const standIns = await prismadb.crm_Targets.findMany({
-    where: {
-      email: { in: lost.map((s) => s.email) },
-      do_not_email: false,
-      deletedAt: null,
-      target_lists: inLiveListOf(campaignId),
-      campaign_sends: { none: { step_id: stepId } },
-    },
-    select: { id: true, email: true },
+    if (duplicate > 0) {
+      await tx.crm_campaign_sends.updateMany({ where: { id, status: "queued" }, data: { status: "skipped" } });
+      return { count: 0 };
+    }
+    return tx.crm_campaign_sends.updateMany({
+      where: { id, status: { in: SENDABLE_STATUSES } },
+      data: { status: "sending", sent_at: null },
+    });
   });
-  const idByEmail = new Map(standIns.map((t) => [t.email, t.id]));
-  return [
-    ...own,
-    ...lost.flatMap(({ email }) => {
-      const target_id = idByEmail.get(email);
-      return target_id ? [{ target_id, email }] : [];
-    }),
-  ];
+}
+
+/** True when the send may not go out now. */
+export async function isWithheld(sendId: string): Promise<boolean> {
+  const rows = await prismadb.$queryRaw<unknown[]>(
+    Prisma.sql`SELECT 1 FROM ${SENDS} WHERE s."id" = ${sendId}::uuid AND ${WITHHELD}`
+  );
+  return rows.length > 0;
 }

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { countRecipients } from "@/actions/campaigns/count-recipients";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +24,7 @@ export function Step3Audience({
   onNext,
   onBack,
 }: Props) {
+  const t = useTranslations("CampaignsPage");
   const [selected, setSelected] = useState<Set<string>>(
     new Set(initialData.target_list_ids ?? [])
   );
@@ -97,7 +99,7 @@ export function Step3Audience({
       </div>
       {selected.size > 0 && (
         <p className="text-sm text-muted-foreground">
-          {recipients ?? "…"} recipients selected across {selected.size} list(s)
+          {recipients === null ? "…" : t("audience", { recipients, lists: selected.size })}
         </p>
       )}
       {error && <p className="text-sm text-destructive">{error}</p>}

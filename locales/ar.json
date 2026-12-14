@@ -1366,6 +1366,7 @@
     "allStatuses": "كل الحالات",
     "scheduledAt": "موعد الإرسال",
     "recipients": "المستلمون",
+    "audience": "{recipients, plural, zero {لا مستلمين} one {مستلم واحد} two {مستلمان} few {# مستلمين} many {# مستلمًا} other {# مستلم}} في {lists, plural, zero {# قائمة محددة} one {قائمة محددة واحدة} two {قائمتين محددتين} few {# قوائم محددة} many {# قائمة محددة} other {# قائمة محددة}}",
     "template": "القالب",
     "status": {
       "draft": "مسودة",

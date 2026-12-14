@@ -1,5 +1,6 @@
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
+    $queryRaw: jest.fn(async () => []),
     crm_campaigns: { findMany: jest.fn() },
     crm_campaign_sends: { count: jest.fn() },
     crm_TargetLists: { findMany: jest.fn() },
@@ -36,9 +37,10 @@ describe("campaigns report actions", () => {
   describe("getTopTemplates", () => {
     it("returns templates sorted by usage count", async () => {
       (prismadb.crm_campaigns.findMany as jest.Mock).mockResolvedValue([
-        { template: { name: "Welcome" }, _count: { sends: 50 } },
-        { template: { name: "Follow-up" }, _count: { sends: 30 } },
+        { id: "c1", template: { name: "Follow-up" } },
+        { id: "c2", template: { name: "Welcome" } },
       ]);
+      (prismadb.$queryRaw as jest.Mock).mockResolvedValueOnce([{ id: "c1", sends: 30 }, { id: "c2", sends: 50 }]);
       const result = await getTopTemplates(baseFilters);
       expect(result).toEqual([{ name: "Welcome", Number: 50 }, { name: "Follow-up", Number: 30 }]);
     });

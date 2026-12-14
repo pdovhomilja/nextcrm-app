@@ -1,12 +1,9 @@
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
-jest.mock("@/lib/campaigns/recipient-count", () => ({
-  ...jest.requireActual("@/lib/campaigns/recipient-count"),
-  countCampaignRecipients: jest.fn(async () => new Map([["c1", 3]])),
-}));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn() },
     crm_campaigns: { findFirst: jest.fn(), findUnique: jest.fn() },
+    $queryRaw: jest.fn(async () => [{ id: "c1", recipients: 3 }]),
   },
 }));
 
@@ -43,7 +40,7 @@ describe("getCampaign scope", () => {
   it("user in-scope: assert passes, returns detail", async () => {
     mockUser("user", "u1");
     (prismadb.crm_campaigns.findFirst as jest.Mock).mockResolvedValue({ id: "c1" });
-    const detail = { id: "c1", name: "Spring blast" };
+    const detail = { id: "c1", name: "Spring blast", status: "draft", sent_at: null, steps: [], sends: [] };
     (prismadb.crm_campaigns.findUnique as jest.Mock).mockResolvedValue(detail);
     const res = await getCampaign("c1");
     expect(res).toEqual({ ...detail, recipients: 3 });
@@ -56,7 +53,7 @@ describe("getCampaign scope", () => {
   it("manager: assert where has no created_by, detail returned", async () => {
     mockUser("manager", "m1");
     (prismadb.crm_campaigns.findFirst as jest.Mock).mockResolvedValue({ id: "c1" });
-    const detail = { id: "c1" };
+    const detail = { id: "c1", steps: [], sends: [] };
     (prismadb.crm_campaigns.findUnique as jest.Mock).mockResolvedValue(detail);
     const res = await getCampaign("c1");
     expect(res).toEqual({ ...detail, recipients: 3 });

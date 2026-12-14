@@ -1,7 +1,6 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
-import { randomUUID } from "crypto";
-import { resolveRecipients } from "@/lib/campaigns/recipients";
+import { createSends, listRecipients } from "@/lib/campaigns/recipients";
 import { campaignSkipReason } from "@/lib/authz/scopes/campaign-not-deleted";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
 
@@ -61,25 +60,9 @@ export const campaignScheduleSend = inngest.createFunction(
     if (!claimed) return { skipped: true, reason: campaign.status };
 
     // Resolve recipients (deduplicated by email)
-    const targets = await step.run("resolve-recipients", () => resolveRecipients(campaignId, step0.id));
+    const targets = await step.run("resolve-recipients", () => listRecipients(campaignId));
 
-    // Create send records (idempotent via skipDuplicates)
-    const sendRecords = await step.run("create-send-records", async () => {
-      await prismadb.crm_campaign_sends.createMany({
-        data: targets.map((t) => ({
-          campaign_id: campaignId,
-          step_id: step0.id,
-          target_id: t.id,
-          email: t.email,
-          unsubscribe_token: randomUUID(),
-        })),
-        skipDuplicates: true,
-      });
-      return prismadb.crm_campaign_sends.findMany({
-        where: { step_id: step0.id },
-        select: { id: true, target_id: true, email: true, unsubscribe_token: true },
-      });
-    });
+    const sendRecords = await step.run("create-send-records", () => createSends(campaignId, step0.id, targets));
 
     // Fan-out send events
     await step.sendEvent(

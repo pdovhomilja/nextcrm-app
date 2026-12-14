@@ -2,7 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
 import { groupedToChartData, CAMPAIGN_NOT_DELETED } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
-import { NOT_SKIPPED } from "@/lib/campaigns/recipient-count";
+import { campaignStatusWhere, countShownSends, sendsInPeriodWhere } from "@/lib/campaigns/recipient-count";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
 const DEFAULT_SCOPE: ReportScope = getReportScope({ id: "", role: "manager" });
@@ -15,9 +15,8 @@ export async function getCampaignPerformance(
 }> {
   // Sends are scoped through their parent campaign; a deleted campaign's sends drop out.
   const dateFilter = {
-    sent_at: { gte: filters.dateFrom, lte: filters.dateTo },
-    status: "sent",
-    campaign: { AND: [scope.campaign, CAMPAIGN_NOT_DELETED] },
+    ...sendsInPeriodWhere(scope, filters.dateFrom, filters.dateTo),
+    ...(scope.seesOptOuts ? { status: "sent" } : {}),
   };
   const sent = await prismadb.crm_campaign_sends.count({ where: dateFilter });
   const opened = await prismadb.crm_campaign_sends.count({ where: { ...dateFilter, opened_at: { not: null } } });
@@ -34,10 +33,11 @@ export async function getCampaignROI(
   scope: ReportScope = DEFAULT_SCOPE,
 ): Promise<ChartDataPoint[]> {
   const campaigns = await prismadb.crm_campaigns.findMany({
-    where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, AND: [CAMPAIGN_NOT_DELETED], status: { in: ["sent", "sending"] }, ...scope.campaign },
-    select: { name: true, _count: { select: { sends: { where: NOT_SKIPPED } } } },
+    where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, AND: [CAMPAIGN_NOT_DELETED, { OR: ["sent", "sending"].map((s) => campaignStatusWhere(scope.seesOptOuts, s)) }], ...scope.campaign },
+    select: { id: true, name: true },
   });
-  return campaigns.map((c: { name: string; _count: { sends: number } }) => ({ name: c.name, Number: c._count.sends }));
+  const sends = await countShownSends(scope, campaigns.map((c) => c.id));
+  return campaigns.map((c) => ({ name: c.name, Number: sends.get(c.id) ?? 0 }));
 }
 
 export async function getTopTemplates(
@@ -46,15 +46,14 @@ export async function getTopTemplates(
 ): Promise<ChartDataPoint[]> {
   const campaigns = await prismadb.crm_campaigns.findMany({
     where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, AND: [CAMPAIGN_NOT_DELETED], ...scope.campaign },
-    select: { template: { select: { name: true } }, _count: { select: { sends: { where: NOT_SKIPPED } } } },
-    orderBy: { sends: { _count: "desc" } },
-    take: 10,
+    select: { id: true, template: { select: { name: true } } },
   });
-  const result: ChartDataPoint[] = [];
-  for (const c of campaigns) {
-    if (c.template) result.push({ name: c.template.name, Number: c._count.sends });
-  }
-  return result;
+  const sends = await countShownSends(scope, campaigns.map((c) => c.id));
+  return campaigns
+    .map((c) => ({ template: c.template, Number: sends.get(c.id) ?? 0 }))
+    .sort((a, b) => b.Number - a.Number)
+    .slice(0, 10)
+    .flatMap(({ template, Number }) => (template ? [{ name: template.name, Number }] : []));
 }
 
 export async function getTargetListGrowth(

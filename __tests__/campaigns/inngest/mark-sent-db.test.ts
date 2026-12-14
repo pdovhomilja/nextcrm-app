@@ -27,7 +27,7 @@ import { campaignSendNow } from "@/inngest/functions/campaigns/send-now";
 import { campaignScheduleSend } from "@/inngest/functions/campaigns/schedule-send";
 import { campaignProcessFollowUp } from "@/inngest/functions/campaigns/process-follow-up";
 import { markCampaignSentIfStep0Done } from "@/lib/campaigns/mark-campaign-sent";
-import { eligibleFollowUpSendsWhere } from "@/lib/campaigns/recipient-filters";
+import { followUpRecipients } from "@/lib/campaigns/recipients";
 import { campaignTools } from "@/lib/mcp/tools/campaigns";
 
 type Handler = (ctx: { event: { data: Record<string, unknown> }; step: unknown }) => Promise<unknown>;
@@ -154,7 +154,7 @@ describe("send-step marks the campaign sent when step 0 is finished", () => {
 
   it("a failed send counts as finished", async () => {
     const { campaignId, sendIds } = await seed("sending", [{}]);
-    mockResendSend.mockResolvedValue({ data: null, error: { message: "boom" } });
+    mockResendSend.mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 422, message: "boom" } });
 
     await runSendStep(campaignId, sendIds[0]);
 
@@ -180,7 +180,7 @@ describe("send-step run that fails after its retries", () => {
     expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "db down" });
   });
 
-  it("marks the claimed send failed and finishes the campaign when it was the last step-0 send", async () => {
+  it("marks a send whose request got no answer unknown and finishes the campaign when it was the last step-0 send", async () => {
     const { campaignId, sendIds } = await seed("sending", [{}]);
     mockResendSend.mockRejectedValue(new Error("Resend 503"));
     await expect(runSendStep(campaignId, sendIds[0])).rejects.toThrow("Resend 503");
@@ -188,7 +188,7 @@ describe("send-step run that fails after its retries", () => {
 
     await runSendStepFailure(campaignId, sendIds[0], "Resend 503");
 
-    expect(await send(sendIds[0])).toEqual({ status: "failed", error_message: "Resend 503" });
+    expect(await send(sendIds[0])).toEqual({ status: "unknown", error_message: "Resend 503" });
     expect((await campaign(campaignId)).status).toBe("sent");
   });
 
@@ -332,7 +332,7 @@ describe("resuming a paused campaign", () => {
 
   it("a failed send that fails again stays failed and still finishes the campaign", async () => {
     const { campaignId, sendIds } = await seedPaused(["failed"]);
-    mockResendSend.mockResolvedValue({ data: null, error: { message: "still down" } });
+    mockResendSend.mockResolvedValue({ data: null, error: { name: "rate_limit_exceeded", statusCode: 429, message: "still down" } });
 
     await resume(campaignId);
 
@@ -471,11 +471,18 @@ describe("a send claimed by a run, with its mail in flight", () => {
     const { campaignId, stepId, sendIds } = await seed("sending", [{}]);
     await prismadb.crm_campaign_sends.update({ where: { id: sendIds[0] }, data: { status: "sending" } });
 
-    const eligible = await prismadb.crm_campaign_sends.count({
-      where: eligibleFollowUpSendsWhere(stepId, "all"),
-    });
+    expect(await followUpRecipients(stepId, "all")).toEqual([]);
+  });
 
-    expect(eligible).toBe(0);
+  it("non_openers leaves out who opened the first email; unsubscribed and flagged recipients get none", async () => {
+    const { stepId, sendIds } = await seed("sending", [{}, {}, { unsubscribed: true }, { do_not_email: true }]);
+    await prismadb.crm_campaign_sends.updateMany({ where: { step_id: stepId }, data: { status: "sent" } });
+    const opened = await prismadb.crm_campaign_sends.update({ where: { id: sendIds[0] }, data: { status: "delivered", opened_at: new Date() } });
+    const other = await prismadb.crm_campaign_sends.findUniqueOrThrow({ where: { id: sendIds[1] } });
+    const emails = async (sendTo: string) => (await followUpRecipients(stepId, sendTo)).map((r) => r.email).sort();
+
+    expect(await emails("all")).toEqual([opened.email, other.email].sort());
+    expect(await emails("non_openers")).toEqual([other.email]);
   });
 
   it("keeps the campaign sending while another recipient's run finishes", async () => {
@@ -505,7 +512,7 @@ describe("a send claimed by a run, with its mail in flight", () => {
 
     await runSendStep(campaignId, sendIds[0]);
 
-    expect(statusDuringLoserFailure).toBe("failed");
+    expect(statusDuringLoserFailure).toBe("unknown");
     expect(mockResendSend).toHaveBeenCalledTimes(1);
     expect((await send(sendIds[0])).status).toBe("sent");
     expect((await campaign(campaignId)).status).toBe("sent");
@@ -650,24 +657,17 @@ describe("a send stuck in sending: its run died holding the claim (cancelled, no
     expect((await send(other.sendIds[0])).status).toBe("sending");
   });
 
-  it("a resume while the mail is really in flight still sends one mail: the key stops the second", async () => {
+  it("a resume while the mail is really in flight still sends one mail", async () => {
     const { campaignId, sendIds } = await seed("sending", [{}]);
-    let inFlight = false;
-    let mails = 0;
     mockResendSend.mockImplementation(async () => {
-      if (inFlight) {
-        return { data: null, error: { name: "concurrent_idempotent_requests", statusCode: 409, message: "in progress" } };
-      }
-      inFlight = true;
-      mails++;
       await pauseAndResume(campaignId);
-      await expect(runSendStep(campaignId, sendIds[0])).rejects.toThrow("in progress");
+      expect(await runSendStep(campaignId, sendIds[0])).toEqual({ skipped: true, reason: "already unknown" });
       return { data: { id: "resend-first" }, error: null };
     });
 
     await runSendStep(campaignId, sendIds[0]);
 
-    expect(mails).toBe(1);
+    expect(mockResendSend).toHaveBeenCalledTimes(1);
     expect((await send(sendIds[0])).status).toBe("sent");
   });
 });

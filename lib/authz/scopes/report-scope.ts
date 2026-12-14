@@ -14,6 +14,8 @@ export interface ReportScope {
   activity: Record<string, unknown>;
   contract: Record<string, unknown>;
   allowUserDirectory: boolean;
+  // Whether an address that unsubscribed may show in the numbers (lib/campaigns/recipient-count.ts).
+  seesOptOuts: boolean;
 }
 
 const EMPTY: ReportScope = {
@@ -27,6 +29,7 @@ const EMPTY: ReportScope = {
   activity: {},
   contract: {},
   allowUserDirectory: true,
+  seesOptOuts: true,
 };
 
 export function getReportScope(user: AuthzUser): ReportScope {
@@ -48,6 +51,7 @@ export function getReportScope(user: AuthzUser): ReportScope {
       activity: { ...NO_ROWS },
       contract: { assigned_account: account },
       allowUserDirectory: false,
+      seesOptOuts: false,
     };
   }
   if (isUnhandledRole(user)) {
@@ -62,6 +66,7 @@ export function getReportScope(user: AuthzUser): ReportScope {
       activity: { ...NO_ROWS },
       contract: { ...NO_ROWS },
       allowUserDirectory: false,
+      seesOptOuts: false,
     };
   }
   return {
@@ -89,5 +94,6 @@ export function getReportScope(user: AuthzUser): ReportScope {
     activity: { createdBy: user.id },
     contract: { OR: [{ assigned_to: user.id }, { createdBy: user.id }] },
     allowUserDirectory: false,
+    seesOptOuts: false,
   };
 }

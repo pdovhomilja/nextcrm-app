@@ -4,8 +4,8 @@ import { prismadb } from "@/lib/prisma";
 // waiting to go out (queued, or sending: claimed by a run, mail in flight). A
 // queued send to a recipient who unsubscribed or is globally suppressed is not
 // waiting: send-step withholds it (sendStepSkipReason). One to an archived recipient
-// is, until its send-step marks it "skipped" or hands it to another target.
-// sent / delivered / bounced / failed / skipped all count as finished. With nothing
+// is, until its send-step marks it "skipped".
+// sent / delivered / bounced / failed / unknown / skipped all count as finished. With nothing
 // but withheld sends the campaign mailed nobody: "no_recipients", not "sent".
 // Conditional write: only a "sending" campaign moves, so concurrent send-steps
 // are idempotent and a paused or deleted campaign is never overwritten.

@@ -20,9 +20,10 @@ const STATUS_COLORS: Record<string, string> = {
   delivered: "text-green-600",
   bounced: "text-red-600",
   failed: "text-red-600",
+  unknown: "text-amber-600",
 };
 
-// `total` also counts the recipients a campaign that has not started has no send for yet.
+// A recipient has a row per email. `total` also counts those a campaign has no send for yet.
 export default function RecipientsTable({ sends, total }: { sends: Send[]; total: number }) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -53,7 +54,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
         >
-          {["all", "queued", "sending", "sent", "delivered", "bounced", "failed"].map((s) => (
+          {["all", ...Array.from(new Set(sends.map((s) => s.status)))].map((s) => (
             <option key={s} value={s}>
               {s === "all" ? "All statuses" : s.charAt(0).toUpperCase() + s.slice(1)}
             </option>
@@ -105,7 +106,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        {filtered.length} of {total} recipients
+        {new Set(filtered.map((s) => s.email)).size} of {total} recipients
       </p>
     </div>
   );
