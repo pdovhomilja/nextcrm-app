@@ -16,7 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import {
   createEmailAccount,
@@ -33,12 +33,11 @@ import { listErrorText } from "@/lib/list-action-error";
 const GMAIL_LABEL = "Gmail";
 const APP_PASSWORD_SAMPLE = "xxxx xxxx xxxx xxxx";
 
-type Account = Awaited<ReturnType<typeof getEmailAccounts>>[number];
+type Account = Awaited<ReturnType<typeof getEmailAccounts>>[number] & { lastSynced: string | null };
 
 export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
   const t = useTranslations("ProfilePage.emailAccounts");
   const tTable = useTranslations("DataTable");
-  const locale = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -146,11 +145,6 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
     }
   }
 
-  const lastSynced = (at: Date) => {
-    const date = new Date(at).toLocaleString(locale);
-    return isolate(t("lastSynced", { date }), date);
-  };
-
   return (
     <div className="space-y-3">
       {accounts.length === 0 && (
@@ -166,9 +160,9 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
             <p className="text-xs text-muted-foreground">
               <bdi>{acc.username} @ {acc.imapHost}</bdi>
             </p>
-            {acc.lastSyncedAt && (
+            {acc.lastSynced && (
               <p className="text-xs text-muted-foreground">
-                {lastSynced(acc.lastSyncedAt)}
+                {isolate(t("lastSynced", { date: acc.lastSynced }), acc.lastSynced)}
               </p>
             )}
           </div>
