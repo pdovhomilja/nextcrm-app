@@ -32,7 +32,8 @@ Set `INNGEST_DEV=1` in `.env.local` so the SDK uses the dev server. The dev serv
 | --- | --- | --- |
 | `embed-account`, `embed-contact`, `embed-lead`, `embed-opportunity` | `crm/<entity>.saved` | Re-embeds the record if its text changed |
 | `embed-backfill` | `crm/backfill.requested` | Embeds existing records |
-| `enrich-contact` | `enrich/contact.run` | Enriches one contact (Firecrawl + OpenAI) |
+| `enrich-contact` | `enrich/contact.run` | Enriches one contact (Firecrawl + OpenAI), limited per user |
+| `enrich-contact-cancelled` | `inngest/function.cancelled` | Marks the job of a cancelled contact run as failed |
 | `enrich-contacts-bulk` | `enrich/contacts.bulk` | Fans out contact enrichment |
 | `enrich-target` | `enrich/target.run` | Enriches one target in an E2B sandbox |
 | `enrich-targets-bulk` | `enrich/targets.bulk` | Fans out target enrichment |
