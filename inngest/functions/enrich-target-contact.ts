@@ -1,7 +1,7 @@
 import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { getAgentScript } from "@/lib/enrichment/e2b/agent-script";
+import { agentRun } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
@@ -77,7 +77,17 @@ export const enrichTargetContact = inngest.createFunction(
       const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
       if (!anthropicKey) throw new Error("NO_API_KEY");
 
-      const script = getAgentScript();
+      const { script, envs } = agentRun({
+        ANTHROPIC_API_KEY: anthropicKey,
+        COMPANY_NAME: contact.target.company ?? "",
+        COMPANY_WEBSITE: contact.target.company_website ?? "",
+        TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
+        TARGET_NAME: contact.name ?? "",
+        KNOWN_DOMAIN: knownDomain ?? "",
+        // This job reads only people from the answer.
+        WANTED_FIELDS: "",
+        WANT_CONTACTS: "yes",
+      });
 
       const sandbox = await Sandbox.create(
         process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
@@ -90,14 +100,7 @@ export const enrichTargetContact = inngest.createFunction(
       try {
         await sandbox.files.write("/home/user/agent.mjs", script);
         const result = await sandbox.commands.run("node /home/user/agent.mjs", {
-          envs: {
-            ANTHROPIC_API_KEY: anthropicKey,
-            COMPANY_NAME: contact.target.company ?? "",
-            COMPANY_WEBSITE: contact.target.company_website ?? "",
-            TARGET_EMAIL: contact.email ?? contact.target.email ?? "",
-            TARGET_NAME: contact.name ?? "",
-            KNOWN_DOMAIN: knownDomain ?? "",
-          },
+          envs,
         });
 
         if (result.exitCode !== 0) {

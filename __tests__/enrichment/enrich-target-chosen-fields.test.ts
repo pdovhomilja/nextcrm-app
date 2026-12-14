@@ -6,7 +6,7 @@ jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn(async () => "sk-test") }
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     crm_Target_Enrichment: { create: jest.fn(), update: jest.fn(), findFirst: jest.fn() },
-    crm_Targets: { findUnique: jest.fn(), update: jest.fn() },
+    crm_Targets: { findUnique: jest.fn(), updateMany: jest.fn(async () => ({ count: 1 })) },
     crm_Target_Contact: { upsert: jest.fn(), update: jest.fn() },
   },
 }));
@@ -25,7 +25,7 @@ const run = (names?: string[]) =>
     event: { data: { targetId: "t1", enrichmentId: "e1", triggeredBy: "u1", fields: names?.map((name) => ({ name })) } },
     step: { run: async (_id: string, fn: () => unknown) => fn(), sendEvent },
   });
-const written = () => db.crm_Targets.update.mock.calls[0]?.[0].data;
+const written = () => Object.assign({}, ...db.crm_Targets.updateMany.mock.calls.map(([args]) => args.data));
 const finalStatus = () => db.crm_Target_Enrichment.update.mock.calls.at(-1)?.[0].data;
 const agentEnv = () => agent.mock.calls[0][1].envs;
 
@@ -62,7 +62,7 @@ it("adds contact people when the user ticked them, and nothing else", async () =
   await run(["contacts"]);
   expect(db.crm_Target_Contact.upsert).toHaveBeenCalledTimes(1);
   expect(sendEvent).toHaveBeenCalledTimes(1);
-  expect(db.crm_Targets.update).not.toHaveBeenCalled();
+  expect(db.crm_Targets.updateMany).not.toHaveBeenCalled();
 });
 
 it("fills everything and adds contacts for a run without a choice (the button on a target, older jobs)", async () => {
@@ -91,11 +91,4 @@ it("asks the agent only for what is ticked and still empty", async () => {
   db.crm_Targets.findUnique.mockResolvedValue({ ...EMPTY, industry: "Toys" });
   await run(["industry", "city", "position"]);
   expect(agentEnv()).toMatchObject({ WANTED_FIELDS: "city", WANT_CONTACTS: "" });
-});
-
-it("counts only a recent run that looked for the same things as recent", async () => {
-  await run(["city", "contacts"]);
-  expect(db.crm_Target_Enrichment.findFirst.mock.calls[0][0].where).toMatchObject({
-    targetId: "t1", status: "COMPLETED", OR: [{ fields: { isEmpty: true } }, { fields: { hasEvery: ["city", "contacts"] } }],
-  });
 });

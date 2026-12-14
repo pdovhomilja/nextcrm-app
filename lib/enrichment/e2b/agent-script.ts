@@ -1,13 +1,27 @@
-/** Returns the complete Node.js enrichment agent script as a string.
- *  All runtime values are read from process.env inside the script — nothing
- *  is interpolated into the script source, which prevents script-injection
- *  via user-controlled strings (backticks, ${...}, etc.).
- *
- *  Expected env vars (set by the Inngest caller via sandbox.commands.run envs):
- *    COMPANY_NAME, COMPANY_WEBSITE, TARGET_EMAIL, TARGET_NAME, KNOWN_DOMAIN,
- *    WANTED_FIELDS (comma-separated), WANT_CONTACTS (empty = no)
+/** What a job tells the agent. Every key is required, so a job that forgets one does not compile. */
+export interface AgentEnv {
+  ANTHROPIC_API_KEY: string;
+  COMPANY_NAME: string;
+  COMPANY_WEBSITE: string;
+  TARGET_EMAIL: string;
+  TARGET_NAME: string;
+  KNOWN_DOMAIN: string;
+  /** Names of the target's fields to look for, comma-separated; empty = none. */
+  WANTED_FIELDS: string;
+  /** Whether to look for people: the named person and the management. */
+  WANT_CONTACTS: "yes" | "";
+}
+
+/** Returns the complete Node.js enrichment agent script as a string, with the
+ *  environment to run it in. All runtime values are read from process.env
+ *  inside the script — nothing is interpolated into the script source, which
+ *  prevents script-injection via user-controlled strings (backticks, ${...}, etc.).
  */
-export function getAgentScript(): string {
+export function agentRun(env: AgentEnv): { script: string; envs: Record<string, string> } {
+  return { script: agentScript(), envs: { ...env } };
+}
+
+function agentScript(): string {
   return `
 import Anthropic from '@anthropic-ai/sdk';
 import { execFileSync } from 'child_process';
@@ -27,9 +41,28 @@ const domainInstruction = companyWebsite
   ? \`Derive the company domain from the email: \${knownDomain}. Open https://\${knownDomain} directly.\`
   : \`Search for "\${companyName} official website" to discover the company domain.\`;
 
-const contactInstruction = !wantContacts ? '' : \`4. Use web_search to find C-level contacts: query "CEO OR CTO OR CFO OR CMO OR \\"VP Sales\\" \${companyName} site:linkedin.com".
-5. For each C-level person found in search results, record their name, title, and LinkedIn URL.
-\${targetName ? \`Also specifically find \${targetName}'s job title and LinkedIn URL.\` : ''}\`;
+// The research steps name only what is wanted.
+const named = (labels) => wantedFields.length && Object.keys(labels).filter((name) => wantedFields.includes(name)).map((name) => labels[name]).join(', ');
+const companyFacts = named({ description: 'description', industry: 'industry', employees: 'employee count', city: 'HQ city' });
+const wantPhone = wantedFields.includes('company_phone');
+const scanFor = [
+  wantContacts && 'Any email address (look for "mailto:" links, "@" patterns)',
+  wantPhone && 'Any phone number (look for "tel:", "+1", area codes, formatted numbers)',
+  companyFacts && 'Company ' + companyFacts,
+  named({ social_linkedin: 'LinkedIn company URL (linkedin.com/company/...)', social_x: 'Twitter/X URL' }),
+].filter(Boolean);
+const reach = [wantPhone && 'phone', wantContacts && 'email'].filter(Boolean);
+
+const steps = [
+  domainInstruction,
+  scanFor.length
+    ? 'Use browser_open to navigate to the company website, then browser_get_text to read the full page text. Scan carefully for:' + scanFor.map((line) => '\\n   - ' + line).join('')
+    : 'Use browser_open to navigate to the company website and confirm that it belongs to the company.',
+  reach.length && \`If the homepage lacks \${reach.join(' or ')}, open the /contact or /about page with browser_open, then browser_get_text again. These pages almost always have \${reach.join(' and ')}.\`,
+  wantContacts && \`Use web_search to find C-level contacts: query "CEO OR CTO OR CFO OR CMO OR \\"VP Sales\\" \${companyName} site:linkedin.com".\`,
+  wantContacts && 'For each C-level person found in search results, record their name, title, and LinkedIn URL.',
+].filter(Boolean).map((step, i) => (i + 1) + '. ' + step).join('\\n');
+const personInstruction = wantContacts && targetName ? \`Also specifically find \${targetName}'s job title and LinkedIn URL.\` : '';
 
 const outputFormat = JSON.stringify({
   target: Object.fromEntries(wantedFields.map((name) => [name, 'string or null'])),
@@ -146,14 +179,8 @@ Known information:
 - Contact name: \${targetName || 'not known'}
 
 Research strategy (follow this order):
-1. \${domainInstruction}
-2. Use browser_open to navigate to the company website, then browser_get_text to read the full page text. Scan carefully for:
-   - Any email address (look for "mailto:" links, "@" patterns)
-   - Any phone number (look for "tel:", "+1", area codes, formatted numbers)
-   - Company description, industry, employee count, HQ city
-   - LinkedIn company URL (linkedin.com/company/...), Twitter/X URL
-3. If the homepage lacks phone or email, open the /contact or /about page with browser_open, then browser_get_text again. These pages almost always have phone and email.
-\${contactInstruction}
+\${steps}
+\${personInstruction}
 
 When you have gathered sufficient data (or exhausted reasonable research steps), output ONLY a valid JSON object in this exact format and nothing else:
 

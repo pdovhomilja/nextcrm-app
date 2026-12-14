@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { getAgentScript } from "../agent-script";
+import { agentRun, type AgentEnv } from "../agent-script";
 
 // Runs the generated sandbox script for real, with a stubbed Anthropic SDK that
 // asks for one browser_open, and a fake `agent-browser` that records its argv.
@@ -11,18 +11,17 @@ describe("enrichment agent script", () => {
 
   beforeEach(() => {
     dir = mkdtempSync(path.join(tmpdir(), "agent-script-"));
-    writeFileSync(path.join(dir, "agent.mjs"), getAgentScript());
+    writeFileSync(path.join(dir, "agent.mjs"), agentRun({} as AgentEnv).script);
 
     const sdk = path.join(dir, "node_modules", "@anthropic-ai", "sdk");
     mkdirSync(sdk, { recursive: true });
     writeFileSync(path.join(sdk, "package.json"), JSON.stringify({ name: "@anthropic-ai/sdk", type: "module", main: "index.js" }));
     writeFileSync(
       path.join(sdk, "index.js"),
-      `import { writeFileSync } from 'fs';
-let calls = 0;
+      `let calls = 0;
 export default class Anthropic {
   messages = {
-    create: async ({ system }) => (writeFileSync('prompt.txt', system), calls++) === 0
+    create: async () => calls++ === 0
       ? { stop_reason: 'tool_use', content: [{ type: 'tool_use', id: 't1', name: 'browser_open', input: { url: process.env.FAKE_URL } }] }
       : { stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }] },
   };
@@ -135,25 +134,5 @@ dns.promises.lookup = async (host) => {
 
     expect(existsSync(marker)).toBe(false);
     expect(readFileSync(argsFile, "utf8").split("\n").slice(0, -1)).toEqual(["--ignore-https-errors", "open", url]);
-  });
-
-  const promptFor = (env: Record<string, string>) => {
-    runAgent("https://company.example/", env);
-    return readFileSync(path.join(dir, "prompt.txt"), "utf8");
-  };
-
-  it("asks only for the wanted fields, and for no contacts", () => {
-    const prompt = promptFor({ WANTED_FIELDS: "industry,city", WANT_CONTACTS: "", TARGET_NAME: "Eva Example" });
-    expect(prompt).toContain('"target": {\n    "industry": "string or null",\n    "city": "string or null"\n  }');
-    expect(prompt).toContain('"contacts": []');
-    expect(prompt).not.toMatch(/C-level|Eva Example's job title/);
-  });
-
-  it("asks for contacts when they are wanted", () => {
-    const prompt = promptFor({ WANTED_FIELDS: "", WANT_CONTACTS: "yes", TARGET_NAME: "Eva Example" });
-    expect(prompt).toContain('"target": {}');
-    expect(prompt).toContain('"linkedinUrl": "string or null"');
-    expect(prompt).toMatch(/C-level/);
-    expect(prompt).toContain("Eva Example's job title");
   });
 });

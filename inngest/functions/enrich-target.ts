@@ -2,7 +2,7 @@ import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import { getApiKey } from "@/lib/api-keys";
-import { getAgentScript } from "@/lib/enrichment/e2b/agent-script";
+import { agentRun } from "@/lib/enrichment/e2b/agent-script";
 import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, type AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import { Sandbox } from "e2b";
@@ -95,13 +95,13 @@ export const enrichTarget = inngest.createFunction(
       return { skipped: "nothing to fill" };
     }
 
-    // Only a run that looked for the same things counts; one without fields looked for everything.
+    // Only a run that looked for the same things counts; one without fields (NULL or empty) looked for everything.
     const recentEnrichment = await prismadb.crm_Target_Enrichment.findFirst({
       where: {
         targetId,
         status: "COMPLETED",
         createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) },
-        OR: [{ fields: { isEmpty: true } }, { fields: { hasEvery: wanted } }],
+        OR: [{ fields: { equals: null } }, { fields: { isEmpty: true } }, { fields: { hasEvery: wanted } }],
       },
       select: { createdAt: true },
     });
@@ -129,7 +129,16 @@ export const enrichTarget = inngest.createFunction(
       const anthropicKey = await getApiKey("ANTHROPIC", triggeredBy);
       if (!anthropicKey) throw new Error("NO_API_KEY");
 
-      const script = getAgentScript();
+      const { script, envs } = agentRun({
+        ANTHROPIC_API_KEY: anthropicKey,
+        COMPANY_NAME: target.company ?? "",
+        COMPANY_WEBSITE: target.company_website ?? "",
+        TARGET_EMAIL: target.email ?? "",
+        TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
+        KNOWN_DOMAIN: knownDomain ?? "",
+        WANTED_FIELDS: wantedFields.join(","),
+        WANT_CONTACTS: wantsContacts ? "yes" : "",
+      });
 
       const sandbox = await Sandbox.create(
         process.env.E2B_ENRICHMENT_TEMPLATE ?? "nextcrm-enrichment",
@@ -145,16 +154,7 @@ export const enrichTarget = inngest.createFunction(
         try {
           result = await sandbox.commands.run("node /home/user/agent.mjs", {
             timeoutMs: 0, // no per-request timeout; sandbox-level timeout handles the limit
-            envs: {
-              ANTHROPIC_API_KEY: anthropicKey,
-              COMPANY_NAME: target.company ?? "",
-              COMPANY_WEBSITE: target.company_website ?? "",
-              TARGET_EMAIL: target.email ?? "",
-              TARGET_NAME: [target.first_name, target.last_name].filter(Boolean).join(" "),
-              KNOWN_DOMAIN: knownDomain ?? "",
-              WANTED_FIELDS: wantedFields.join(","),
-              WANT_CONTACTS: wantsContacts ? "yes" : "",
-            },
+            envs,
           });
         } catch (cmdErr: unknown) {
           const e = cmdErr as Record<string, unknown>;
@@ -173,17 +173,19 @@ export const enrichTarget = inngest.createFunction(
 
     await step.run("apply-target-fields", async () => {
       const filtered = filterByConfidence(agentOutput.target, agentOutput.confidence);
-      const updates: Record<string, string> = {};
+      const applied: string[] = [];
 
       for (const name of wantedFields) {
         const value = filtered[name];
-        if (value) updates[name] = value;
+        if (!value) continue;
+        // Written only while the field still holds the empty value read at the start: somebody may have typed one in since.
+        const { count } = await prismadb.crm_Targets.updateMany({
+          where: { id: targetId, deletedAt: null, [name]: current[name] },
+          data: { [name]: value },
+        });
+        if (count > 0) applied.push(name);
       }
-
-      if (Object.keys(updates).length > 0) {
-        await prismadb.crm_Targets.update({ where: { id: targetId }, data: updates });
-      }
-      return { applied: Object.keys(updates) };
+      return { applied };
     });
 
     const contactIds = await step.run("upsert-contacts", async () => {
