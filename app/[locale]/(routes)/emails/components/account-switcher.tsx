@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import {
@@ -24,6 +25,7 @@ export function AccountSwitcher({
   accounts,
   activeAccountId,
 }: AccountSwitcherProps) {
+  const t = useTranslations("EmailsPage");
   const router = useRouter();
   const searchParams = useSearchParams();
   const selectedAccount = activeAccountId ?? accounts[0]?.id ?? "";
@@ -42,9 +44,9 @@ export function AccountSwitcher({
           isCollapsed &&
             "flex h-8 w-8 items-center justify-center p-0 [&>span]:w-auto [&>svg]:hidden"
         )}
-        aria-label="Select account"
+        aria-label={t("selectAccount")}
       >
-        <SelectValue placeholder="Select an account">
+        <SelectValue placeholder={t("selectAccountPlaceholder")}>
           <span className={cn("ms-2", isCollapsed && "hidden")}>
             {accounts.find((account) => account.id === selectedAccount)?.label}
           </span>
@@ -54,7 +56,7 @@ export function AccountSwitcher({
         {accounts.map((account) => (
           <SelectItem key={account.id} value={account.id}>
             <div className="flex items-center gap-3">
-              {account.label} ({account.username})
+              <bdi>{account.label} ({account.username})</bdi>
             </div>
           </SelectItem>
         ))}
