@@ -1742,6 +1742,8 @@
     "empty": "No audit entries found.",
     "previous": "Previous",
     "next": "Next",
+    "linked": "Linked",
+    "unlinked": "Unlinked",
     "noHistory": "No history yet.",
     "loading": "Loading...",
     "loadMore": "Load more",

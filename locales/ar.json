@@ -1077,7 +1077,7 @@
       "delete": "حذف السلسلة",
       "empty": "لم تُضبط أي سلاسل",
       "namePlaceholder": "مثل الفواتير العادية",
-      "prefixPlaceholder": "مثل INV-'{YYYY}'-",
+      "prefixPlaceholder": "INV-'{YYYY}'-",
       "prefixHint": "استخدم '{YYYY}' للسنة و'{MM}' للشهر",
       "resetPolicies": {
         "YEARLY": "سنويًا",
@@ -1846,6 +1846,8 @@
     "empty": "لم يُعثر على سجلات.",
     "previous": "السابق",
     "next": "التالي",
+    "linked": "أُضيف ارتباط",
+    "unlinked": "أُزيل ارتباط",
     "noHistory": "لا يوجد سجل بعد.",
     "loading": "جارٍ التحميل...",
     "loadMore": "تحميل المزيد",

@@ -45,11 +45,6 @@ export function AuditAdminTable({
 
   const timeAgo = (date: Date) =>
     formatDistanceToNow(new Date(date), { addSuffix: true, locale: dateFnsLocale(locale) });
-  // Only the field name is translated; the recorded values stay as they are.
-  const withFieldLabels = (changes: unknown) =>
-    Array.isArray(changes)
-      ? changes.map((c) => (typeof c?.field === "string" ? { ...c, field: auditLabel(t, "field", c.field) } : c))
-      : changes;
 
   return (
     <div className="space-y-4">
@@ -121,7 +116,7 @@ export function AuditAdminTable({
                   <tr className="bg-muted/20">
                     <td colSpan={role === "admin" ? 5 : 4} className="px-4 py-2">
                       <pre className="text-xs [text-align:start] overflow-auto">
-                        {JSON.stringify(withFieldLabels(entry.changes), null, 2)}
+                        {JSON.stringify(entry.changes, null, 2)}
                       </pre>
                     </td>
                   </tr>

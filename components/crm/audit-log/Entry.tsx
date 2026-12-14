@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { auditLabel } from "@/lib/audit-label";
 
+// The history tab has its own words for relations.
+const RELATION_LABELS: Record<string, "linked" | "unlinked"> = {
+  relation_added: "linked",
+  relation_removed: "unlinked",
+};
+
 const ACTION_VARIANTS: Record<string, "default" | "destructive" | "secondary" | "outline"> = {
   created: "default",
   updated: "secondary",
@@ -50,7 +56,7 @@ export function AuditEntry({ entry, showRestore, onRestore }: EntryProps) {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-medium text-sm">{userName}</span>
           <Badge variant={ACTION_VARIANTS[entry.action] ?? "secondary"}>
-            {auditLabel(t, "action", entry.action)}
+            {RELATION_LABELS[entry.action] ? t(RELATION_LABELS[entry.action]) : auditLabel(t, "action", entry.action)}
           </Badge>
           <span className="text-xs text-muted-foreground ms-auto">
             {formatDistanceToNow(new Date(entry.createdAt), { addSuffix: true, locale: dateFnsLocale(locale) })}
@@ -60,7 +66,7 @@ export function AuditEntry({ entry, showRestore, onRestore }: EntryProps) {
           <div className="mt-1 space-y-0.5">
             {entry.changes.map((c: AuditChange, i: number) => (
               <div key={i} className="text-xs text-muted-foreground [unicode-bidi:normal]">
-                <span className="font-medium text-foreground">{auditLabel(t, "field", c.field)}:</span>{" "}
+                <span className="font-medium text-foreground" title={c.field}>{auditLabel(t, "field", String(c.field ?? ""))}:</span>{" "}
                 <bdi className="line-through opacity-60">{String(c.old ?? "—")}</bdi>{" "}
                 <span className="inline-block rtl:rotate-180">→</span>{" "}
                 <bdi>{String(c.new ?? "—")}</bdi>

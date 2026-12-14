@@ -84,7 +84,7 @@ export function AdminFilters({
           className="w-36"
           value={dateFrom ?? ""}
           onChange={(e) => apply({ dateFrom: e.target.value })}
-          placeholder={t("from")}
+          aria-label={t("from")}
         />
         <span className="text-muted-foreground text-sm">{t("dateSeparator")}</span>
         <Input
@@ -92,7 +92,7 @@ export function AdminFilters({
           className="w-36"
           value={dateTo ?? ""}
           onChange={(e) => apply({ dateTo: e.target.value })}
-          placeholder={t("to")}
+          aria-label={t("to")}
         />
       </div>
 

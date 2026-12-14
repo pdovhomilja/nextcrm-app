@@ -1742,6 +1742,8 @@
     "empty": "Fant ingen oppføringer.",
     "previous": "Forrige",
     "next": "Neste",
+    "linked": "Kobling lagt til",
+    "unlinked": "Kobling fjernet",
     "noHistory": "Ingen historikk ennå.",
     "loading": "Laster...",
     "loadMore": "Last inn flere",
