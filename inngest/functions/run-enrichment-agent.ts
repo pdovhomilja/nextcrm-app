@@ -3,7 +3,7 @@ import { agentRun } from "@/lib/enrichment/e2b/agent-script";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import type { AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { checkAgentStart, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
-import { PAID_RUN_LIMIT } from "@/lib/enrichment/runs";
+import { AGENT_RUN_LIMIT } from "@/lib/enrichment/runs";
 import { Sandbox } from "e2b";
 
 const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
@@ -16,7 +16,7 @@ export const runEnrichmentAgent = inngest.createFunction(
   {
     id: "run-enrichment-agent",
     name: "Run Enrichment Agent",
-    ...PAID_RUN_LIMIT,
+    ...AGENT_RUN_LIMIT,
     retries: 3,
   },
   async ({ event, step }) => {

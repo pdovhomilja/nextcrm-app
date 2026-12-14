@@ -3,6 +3,7 @@ import { prismadb } from "@/lib/prisma";
 import { inngest } from "@/inngest/client";
 import { getApiKey } from "@/lib/api-keys";
 import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS } from "@/lib/enrichment/presets/target-fields";
+import { searchFields } from "@/lib/enrichment/search-fields";
 import { missingTargetEnrichmentKey } from "@/lib/enrichment/target-enrichment-keys";
 import type { AuthzUser } from "@/lib/authz";
 import {
@@ -20,14 +21,7 @@ export const crmEnrichmentTools = [
       "Enrich a single contact using Firecrawl + AI. Requires FIRECRAWL and OPENAI API keys configured. Returns enrichment record ID for tracking.",
     schema: z.object({
       contactId: z.string().uuid(),
-      fields: z
-        .array(
-          z.object({
-            name: z.string(),
-            description: z.string().optional(),
-          })
-        )
-        .min(1),
+      fields: searchFields,
     }),
     async handler(
       args: { contactId: string; fields: Array<{ name: string; description?: string }> },
@@ -79,14 +73,7 @@ export const crmEnrichmentTools = [
     description: "Enrich multiple contacts in bulk (max 100). Dispatches async jobs.",
     schema: z.object({
       contactIds: z.array(z.string().uuid()).min(1).max(100),
-      fields: z
-        .array(
-          z.object({
-            name: z.string(),
-            description: z.string().optional(),
-          })
-        )
-        .min(1),
+      fields: searchFields,
     }),
     async handler(
       args: { contactIds: string[]; fields: Array<{ name: string; description?: string }> },

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
-import { RUNS_AT_ONCE, RUNS_PER_HOUR, SEARCH_FAILED } from "@/lib/enrichment/runs";
+import { LIVE, LIVE_SEARCHES_PER_HOUR, RUNS_AT_ONCE, SEARCH_FAILED } from "@/lib/enrichment/runs";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
 import { validateEnrichRequest } from "./validate";
@@ -66,17 +66,17 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // A live request cannot wait like a queued job, so over the limit it is refused. The queued jobs count here too.
+  // A live request cannot wait like a queued job, so over the limit it is refused.
   const usedThisHour = await prismadb.crm_Contact_Enrichment.count({
     where: {
       triggeredBy: user.id,
-      status: { in: ["RUNNING", "COMPLETED", "FAILED"] },
-      updatedAt: { gte: new Date(Date.now() - 60 * 60 * 1000) },
+      result: { path: ["live"], equals: true },
+      createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) },
     },
   });
   // Nothing is awaited between this count and taking the place, so parallel requests cannot slip through.
   const searching = Array.from(activeSessions.values()).filter((s) => s.userId === user.id).length;
-  if (usedThisHour >= RUNS_PER_HOUR || searching >= RUNS_AT_ONCE) {
+  if (usedThisHour >= LIVE_SEARCHES_PER_HOUR || searching >= RUNS_AT_ONCE) {
     return NextResponse.json({ error: "Enrichment limit reached. Try again later." }, { status: 429 });
   }
   const sessionId = crypto.randomUUID();
@@ -90,6 +90,7 @@ export async function POST(request: NextRequest) {
       status: "RUNNING",
       fields: fields.map((f) => f.name),
       triggeredBy: user.id,
+      result: LIVE,
     },
   }).catch((e) => {
     activeSessions.delete(sessionId);
@@ -132,7 +133,7 @@ export async function POST(request: NextRequest) {
 
         await prismadb.crm_Contact_Enrichment.update({
           where: { id: enrichmentRecord.id },
-          data: { status: "COMPLETED", result: stored as object },
+          data: { status: "COMPLETED", result: { ...stored, ...LIVE } as object, error: null },
         });
 
         enqueue({ type: "result", result: stored, enrichmentId: enrichmentRecord.id });

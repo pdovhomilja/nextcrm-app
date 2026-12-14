@@ -44,6 +44,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Contact not found", "contactNotFound"],
   ["Contact has no email. Add an email to enable enrichment.", "contactNoEmail"],
   ["Enrichment limit reached. Try again later.", "enrichmentLimit"],
+  ["Maximum 30 fields per request, with names up to 100 and descriptions up to 500 characters", "enrichmentFields"],
   ["Maximum 100 contacts per batch", "maxContacts"],
   ["Maximum 100 targets per batch", "maxTargets"],
   ["E2B_API_KEY is not set on the server; bulk target enrichment needs it.", "enrichmentKey"],

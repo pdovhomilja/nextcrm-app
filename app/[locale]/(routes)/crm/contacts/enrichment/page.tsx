@@ -4,6 +4,7 @@ import {
   contactReadScopeWhere,
   AuthenticationError,
 } from "@/lib/authz";
+import { endedEnrichment } from "@/lib/enrichment/runs";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -101,7 +102,7 @@ export default async function EnrichmentJobsPage() {
                   </TableCell>
                 </TableRow>
               )}
-              {records.map((record) => {
+              {records.map(endedEnrichment).map((record) => {
                 return (
                   <TableRow key={record.id} className={record.status === "RUNNING" ? "bg-muted/30" : ""}>
                     <TableCell>
