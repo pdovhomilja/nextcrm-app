@@ -406,7 +406,7 @@
       "changePassword": "Passwort ändern",
       "language": "Sprache",
       "openai": "OpenAI-Integration",
-      "apiTokens": "API-Token"
+      "apiTokens": "API-Tokens"
     },
     "hero": {
       "roles": {
@@ -456,8 +456,8 @@
       }
     },
     "apiTokens": {
-      "title": "API-Token",
-      "description": "Erstellen Sie Token, um KI-Agenten über MCP zu verbinden. Token-Präfix: <code>nxtc__</code>",
+      "title": "API-Tokens",
+      "description": "Erstellen Sie Tokens, um KI-Agenten über MCP zu verbinden. Token-Präfix: <code>nxtc__</code>",
       "namePlaceholder": "Name des Tokens (z. B. Claude Desktop)",
       "expiryTitle": "Ablaufdatum (optional)",
       "generate": "Erstellen",
@@ -875,7 +875,7 @@
     "filters": "Filter",
     "all": "Alle",
     "salesTitle": "Vertriebsberichte",
-    "salesDescription": "Analyse von Umsatz, Pipeline und Abschlüssen",
+    "salesDescription": "Analyse von Umsatz, Pipeline und Geschäften",
     "leadsTitle": "Berichte zu Leads und Kontakten",
     "leadsDescription": "Analyse von Leadgewinnung und Kontakten",
     "accountsTitle": "Unternehmensberichte",
@@ -888,10 +888,10 @@
     "usersDescription": "Analyse von Benutzerwachstum und -aktivität",
     "sales": {
       "title": "Vertriebsberichte",
-      "description": "Analyse von Umsatz, Pipeline und Abschlüssen",
+      "description": "Analyse von Umsatz, Pipeline und Geschäften",
       "revenue": "Gesamtumsatz",
       "pipeline": "Pipeline-Wert",
-      "avgDeal": "Durchschnittliche Abschlussgröße",
+      "avgDeal": "Durchschnittliche Geschäftsgröße",
       "winRate": "Abschlussquote",
       "cycleLength": "Ø Verkaufszyklus",
       "days": "{count, plural, one {# Tag} other {# Tage}}"
@@ -900,7 +900,7 @@
       "title": "Berichte zu Leads und Kontakten",
       "description": "Analyse von Leadgewinnung und Kontakten",
       "conversionRate": "Konversionsrate",
-      "converted": "{converted} / {leads} konvertiert"
+      "converted": "{converted} / {leads} umgewandelt"
     },
     "accounts": {
       "title": "Unternehmensberichte",
@@ -939,14 +939,14 @@
       "noData": "Keine Daten für diesen Zeitraum",
       "totalRevenue": "Gesamtumsatz",
       "pipelineValue": "Pipeline-Wert",
-      "avgDealSize": "Durchschnittliche Abschlussgröße",
+      "avgDealSize": "Durchschnittliche Geschäftsgröße",
       "winRate": "Abschlussquote",
       "salesCycleLength": "Ø Verkaufszyklus",
       "oppsBySalesStage": "Möglichkeiten nach Verkaufsphase",
       "oppsByMonth": "Möglichkeiten nach Monat",
       "newLeadsByMonth": "Neue Leads nach Monat",
       "leadSources": "Lead-Quellen",
-      "conversionRate": "Konversion von Leads zu Möglichkeiten",
+      "conversionRate": "Umwandlung von Leads in Möglichkeiten",
       "newContactsByMonth": "Neue Kontakte nach Monat",
       "contactsByAccount": "Kontakte nach Unternehmen",
       "newAccountsByMonth": "Neue Unternehmen nach Monat",
@@ -1604,7 +1604,7 @@
       "mailTls": "TLS-Fehler. Prüfen Sie die SSL-Einstellung für diesen Port.",
       "mailConnect": "Verbindung zum Mailserver nicht möglich.",
       "mailIncomplete": "Die Verbindung zum Mailserver konnte nicht abgeschlossen werden.",
-      "maxTokens": "Pro Benutzer sind höchstens 10 aktive Token erlaubt"
+      "maxTokens": "Pro Benutzer sind höchstens 10 aktive Tokens erlaubt"
     }
   },
   "CampaignsPage": {
