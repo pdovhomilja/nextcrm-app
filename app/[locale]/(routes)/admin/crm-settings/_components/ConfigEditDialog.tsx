@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,8 @@ interface Props {
 }
 
 export function ConfigEditDialog({ configType, id, currentName, currentStageKind, open, onOpenChange }: Props) {
+  const t = useTranslations("AdminPage.crmSettings");
+  const tAdmin = useTranslations("AdminPage");
   const [name, setName] = useState(currentName);
   const [stageKind, setStageKind] = useState<string>(currentStageKind ?? KIND_NONE);
   const [loading, setLoading] = useState(false);
@@ -37,10 +40,10 @@ export function ConfigEditDialog({ configType, id, currentName, currentStageKind
           ? (stageKind === KIND_NONE ? null : (stageKind as StageKind))
           : undefined
       );
-      toast.success("Updated");
+      toast.success(t("updated"));
       onOpenChange(false);
-    } catch (err: any) {
-      toast.error(err.message ?? "Failed to update");
+    } catch {
+      toast.error(t("updateFailed"));
     } finally {
       setLoading(false);
     }
@@ -49,30 +52,30 @@ export function ConfigEditDialog({ configType, id, currentName, currentStageKind
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <DialogHeader><DialogTitle>Edit Value</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{t("editTitle")}</DialogTitle></DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           <div className="space-y-1">
-            <Label htmlFor="edit-name">Name</Label>
+            <Label htmlFor="edit-name">{t("name")}</Label>
             <Input id="edit-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required />
           </div>
           {configType === "salesStage" && (
             <div className="space-y-1">
-              <Label>Automation trigger</Label>
+              <Label>{t("stageKind")}</Label>
               <Select value={stageKind} onValueChange={setStageKind}>
                 <SelectTrigger>
-                  <SelectValue placeholder="None" />
+                  <SelectValue placeholder={t("noStageKind")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={KIND_NONE}>None</SelectItem>
+                  <SelectItem value={KIND_NONE}>{t("noStageKind")}</SelectItem>
                   {STAGE_KINDS.map((k) => (
-                    <SelectItem key={k} value={k}>{k}</SelectItem>
+                    <SelectItem key={k} value={k}>{t(`stageKinds.${k}`)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
           )}
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Saving…" : "Save"}
+            {loading ? t("saving") : tAdmin("save")}
           </Button>
         </form>
       </DialogContent>

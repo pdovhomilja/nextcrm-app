@@ -2,21 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
 const tabs = [
-  { label: "Settings", href: "/admin/invoices/settings" },
-  { label: "Series", href: "/admin/invoices/series" },
-  { label: "Tax Rates", href: "/admin/invoices/tax-rates" },
-];
+  { labelKey: "settings", href: "/admin/invoices/settings" },
+  { labelKey: "series", href: "/admin/invoices/series" },
+  { labelKey: "taxRates", href: "/admin/invoices/tax-rates" },
+] as const;
 
 export function InvoicesTabs() {
+  const t = useTranslations("InvoicesAdminPage.tabs");
   const pathname = usePathname();
 
   return (
     <div className="border-b">
-      <nav className="flex gap-1 -mb-px" aria-label="Invoice sections">
-        {tabs.map(({ label, href }) => {
+      <nav className="flex gap-1 -mb-px" aria-label={t("label")}>
+        {tabs.map(({ labelKey, href }) => {
           const isActive = pathname.endsWith(href) || pathname.includes(href + "/");
           return (
             <Link
@@ -29,7 +31,7 @@ export function InvoicesTabs() {
                   : "border-transparent text-muted-foreground hover:text-foreground hover:border-muted"
               )}
             >
-              {label}
+              {t(labelKey)}
             </Link>
           );
         })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,11 @@ export function ExchangeRatesTable({
   rates: ExchangeRateValue[];
   ecbEnabled: boolean;
 }) {
+  const t = useTranslations("AdminPage.currencies.rates");
+  const tAdmin = useTranslations("AdminPage");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const [editing, setEditing] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
 
@@ -28,10 +34,10 @@ export function ExchangeRatesTable({
         toCurrency: rate.toCurrency,
         rate: editValue,
       });
-      toast.success("Rate updated");
+      toast.success(t("saved"));
       setEditing(null);
     } catch {
-      toast.error("Failed to update rate");
+      toast.error(t("saveFailed"));
     }
   };
 
@@ -39,11 +45,11 @@ export function ExchangeRatesTable({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>From</TableHead>
-          <TableHead>To</TableHead>
-          <TableHead>Rate</TableHead>
-          <TableHead>Source</TableHead>
-          <TableHead>Updated</TableHead>
+          <TableHead>{t("from")}</TableHead>
+          <TableHead>{t("to")}</TableHead>
+          <TableHead>{t("rate")}</TableHead>
+          <TableHead>{t("source")}</TableHead>
+          <TableHead>{t("updated")}</TableHead>
           <TableHead></TableHead>
         </TableRow>
       </TableHeader>
@@ -60,16 +66,16 @@ export function ExchangeRatesTable({
               )}
             </TableCell>
             <TableCell>
-              <Badge variant={r.source === "ECB" ? "default" : "secondary"}>{r.source}</Badge>
+              <Badge variant={r.source === "ECB" ? "default" : "secondary"}>{t(`sources.${r.source}`)}</Badge>
             </TableCell>
             <TableCell className="text-muted-foreground text-sm">
-              {new Date(r.updatedAt).toLocaleDateString()}
+              {new Date(r.updatedAt).toLocaleDateString(locale)}
             </TableCell>
             <TableCell>
               {editing === r.id ? (
                 <div className="flex gap-1">
-                  <Button size="sm" onClick={() => handleSave(r)}>Save</Button>
-                  <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>Cancel</Button>
+                  <Button size="sm" onClick={() => handleSave(r)}>{tAdmin("save")}</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>{tCommon("cancel")}</Button>
                 </div>
               ) : (
                 <Button
@@ -78,7 +84,7 @@ export function ExchangeRatesTable({
                   onClick={() => { setEditing(r.id); setEditValue(r.rate); }}
                   disabled={ecbEnabled && r.source === "ECB"}
                 >
-                  Edit
+                  {tTable("actions.edit")}
                 </Button>
               )}
             </TableCell>

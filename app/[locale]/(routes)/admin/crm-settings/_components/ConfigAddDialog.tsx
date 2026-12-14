@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -14,10 +15,10 @@ const KIND_NONE = "__none__";
 
 interface Props {
   configType: CrmConfigType;
-  label: string;
 }
 
-export function ConfigAddDialog({ configType, label }: Props) {
+export function ConfigAddDialog({ configType }: Props) {
+  const t = useTranslations("AdminPage.crmSettings");
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [stageKind, setStageKind] = useState<string>(KIND_NONE);
@@ -34,12 +35,12 @@ export function ConfigAddDialog({ configType, label }: Props) {
           ? (stageKind === KIND_NONE ? null : (stageKind as StageKind))
           : undefined
       );
-      toast.success(`${label} added`);
+      toast.success(t(`added.${configType}`));
       setName("");
       setStageKind(KIND_NONE);
       setOpen(false);
-    } catch (err: any) {
-      toast.error(err.message ?? "Failed to add");
+    } catch {
+      toast.error(t("addFailed"));
     } finally {
       setLoading(false);
     }
@@ -49,36 +50,36 @@ export function ConfigAddDialog({ configType, label }: Props) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <Plus className="h-4 w-4 me-1" /> Add {label}
+          <Plus className="h-4 w-4 me-1" /> {t(`add.${configType}`)}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add {label}</DialogTitle>
+          <DialogTitle>{t(`add.${configType}`)}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 pt-2">
           <div className="space-y-1">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">{t("name")}</Label>
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required />
           </div>
           {configType === "salesStage" && (
             <div className="space-y-1">
-              <Label>Automation trigger</Label>
+              <Label>{t("stageKind")}</Label>
               <Select value={stageKind} onValueChange={setStageKind}>
                 <SelectTrigger>
-                  <SelectValue placeholder="None" />
+                  <SelectValue placeholder={t("noStageKind")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value={KIND_NONE}>None</SelectItem>
+                  <SelectItem value={KIND_NONE}>{t("noStageKind")}</SelectItem>
                   {STAGE_KINDS.map((k) => (
-                    <SelectItem key={k} value={k}>{k}</SelectItem>
+                    <SelectItem key={k} value={k}>{t(`stageKinds.${k}`)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
           )}
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Adding…" : "Add"}
+            {loading ? t("adding") : t("submitAdd")}
           </Button>
         </form>
       </DialogContent>
