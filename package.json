@@ -103,7 +103,7 @@
     "geist": "^1.7.0",
     "googleapis": "^173.0.0",
     "imap": "^0.8.19",
-    "inngest": "^4.0.2",
+    "inngest": "^4.0.5",
     "input-otp": "^1.4.2",
     "ipaddr.js": "^2.4.0",
     "jotai": "^2.18.0",
