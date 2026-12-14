@@ -44,7 +44,7 @@ describe("inviteUser", () => {
     gs.mockResolvedValue({ user: { id: "u" } } as any);
     fu.mockResolvedValue({ id: "u", role: "user" } as any);
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Forbidden" });
+    expect(res).toEqual({ error: "forbidden" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });
@@ -73,7 +73,7 @@ describe("inviteUser", () => {
     send.mockRejectedValueOnce(new Error("resend down"));
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Failed to invite user" });
+    expect(res).toEqual({ error: "notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledWith(
       expect.objectContaining({ entityType: "user", entityId: "new-1", action: "created", userId: "a" })
     );
@@ -83,14 +83,14 @@ describe("inviteUser", () => {
     asAdmin();
     ff.mockResolvedValue(null);
     create.mockResolvedValue({ id: "new-1", name: "New User", email: "new@example.com" } as any);
-    send.mockResolvedValue({ data: null, error: { name: "validation_error", message: "domain not verified" } });
-    const log = jest.spyOn(console, "log").mockImplementation(() => {});
+    send.mockResolvedValue({ data: null, error: { name: "validation_error", statusCode: 403, message: "domain not verified" } });
+    const log = jest.spyOn(console, "error").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "The user was created, but the invitation email was not delivered. Check the Resend settings." });
+    expect(res).toEqual({ error: "notDelivered" });
     expect(writeAuditLog).toHaveBeenCalledTimes(1);
     expect(revalidatePath).toHaveBeenCalled();
-    expect(log).toHaveBeenCalledWith("[INVITE_USER]", "validation_error", "domain not verified");
+    expect(log).toHaveBeenCalledWith("[INVITE_USER] email not sent: validation_error");
     log.mockRestore();
   });
 
@@ -100,7 +100,7 @@ describe("inviteUser", () => {
     const log = jest.spyOn(console, "log").mockImplementation(() => {});
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "Resend API key is not configured" });
+    expect(res).toEqual({ error: "notConfigured" });
     expect(create).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
     log.mockRestore();
@@ -111,7 +111,7 @@ describe("inviteUser", () => {
     ff.mockResolvedValue({ id: "old" } as any);
 
     const res = await inviteUser(input);
-    expect(res).toEqual({ error: "User already exists!" });
+    expect(res).toEqual({ error: "exists" });
     expect(create).not.toHaveBeenCalled();
     expect(writeAuditLog).not.toHaveBeenCalled();
   });

@@ -19,6 +19,8 @@ import AlertModal from "@/components/modals/alert-modal";
 
 import { taskSchema } from "../data/schema";
 import { deleteTask } from "@/actions/crm/tasks/delete-task";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -28,6 +30,8 @@ export function DataTableRowActions<TData>({
   row,
 }: DataTableRowActionsProps<TData>) {
   const router = useRouter();
+  const t = useTranslations("ProjectsPage.tasks");
+  const tTable = useTranslations("DataTable");
   const task = taskSchema.parse(row.original);
 
 
@@ -39,13 +43,13 @@ export function DataTableRowActions<TData>({
     try {
       const result = await deleteTask(task.id);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Task deleted successfully");
+        toast.success(t("deleted"));
       }
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong, during deleting task");
+      toast.error(t("deleteFailed"));
     } finally {
       setOpen(false);
       setIsLoading(false);
@@ -68,14 +72,14 @@ export function DataTableRowActions<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
           <DropdownMenuItem
             onClick={() => router.push(`/crm/tasks/viewtask/${task?.id}`)}
           >
-            View
+            {tTable("actions.view")}
           </DropdownMenuItem>
           {/*           <DropdownMenuItem>Make a copy</DropdownMenuItem>
           <DropdownMenuItem>Favorite</DropdownMenuItem> */}
@@ -94,7 +98,7 @@ export function DataTableRowActions<TData>({
         </DropdownMenuSub> */}
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
-            Delete
+            {tTable("actions.delete")}
             <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
           </DropdownMenuItem>
         </DropdownMenuContent>

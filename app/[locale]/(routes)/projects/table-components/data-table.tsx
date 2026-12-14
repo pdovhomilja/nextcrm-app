@@ -25,18 +25,24 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { getColumns } from "./columns";
 import { DataTablePagination } from "./data-table-pagination";
 import { DataTableToolbar } from "./data-table-toolbar";
+import { useTranslations } from "next-intl";
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
   data: TData[];
 }
 
 export function ProjectsDataTable<TData, TValue>({
-  columns,
   data,
 }: DataTableProps<TData, TValue>) {
+  const t = useTranslations("DataTable");
+  const tAll = useTranslations();
+  const columns = React.useMemo(
+    () => getColumns(tAll) as ColumnDef<TData, TValue>[],
+    [tAll]
+  );
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -113,7 +119,7 @@ export function ProjectsDataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {t("noResults")}
                 </TableCell>
               </TableRow>
             )}

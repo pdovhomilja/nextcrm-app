@@ -2,7 +2,7 @@
 
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import resendHelper from "@/lib/resend";
+import { deliver } from "@/lib/deliver";
 import { writeAuditLog } from "@/lib/audit-log";
 import {
   requireAuthenticated,
@@ -18,12 +18,7 @@ const FROM = () =>
 
 async function notify(to: string[], subject: string, text: string) {
   if (to.length === 0) return;
-  try {
-    const resend = await resendHelper();
-    await resend.emails.send({ from: FROM(), to, subject, text });
-  } catch (error) {
-    console.error("[approval] notification failed:", error);
-  }
+  await deliver("approval", { from: FROM(), to, subject, text });
 }
 
 // Spec §3.5: rep submits the SOW/quote for CSO approval before it goes out.

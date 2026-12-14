@@ -2,7 +2,6 @@ import React from "react";
 import Container from "../../components/ui/Container";
 import { getTasks } from "@/actions/projects/get-tasks";
 import { TasksDataTable } from "./components/data-table";
-import { columns } from "./components/columns";
 
 import { Button } from "@/components/ui/button";
 import { getTranslations } from "next-intl/server";
@@ -20,7 +19,7 @@ const TasksPage = async () => {
         <Button>{t("tasks.newTask")}</Button>
       </div>
       <div>
-        <TasksDataTable data={tasks} columns={columns} />
+        <TasksDataTable data={tasks} />
       </div>
     </Container>
   );

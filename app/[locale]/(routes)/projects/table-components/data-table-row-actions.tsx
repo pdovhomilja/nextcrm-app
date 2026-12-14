@@ -36,6 +36,7 @@ import { useTranslations } from "next-intl";
 import UpdateProjectForm from "../forms/UpdateProject";
 import { deleteProject } from "@/actions/projects/delete-project";
 import { watchProject, unwatchProject } from "@/actions/projects/watch-project";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface DataTableRowActionsProps<TData> {
   row: Row<TData>;
@@ -47,6 +48,7 @@ export function DataTableRowActions<TData>({
   const router = useRouter();
   const project = taskSchema.parse(row.original);
   const t = useTranslations("ProjectsPage");
+  const tTable = useTranslations("DataTable");
 
   const [open, setOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -58,9 +60,9 @@ export function DataTableRowActions<TData>({
     try {
       const result = await deleteProject(project.id);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`Project: ${project.title}, deleted successfully`);
+        toast.success(t("dataTable.deleted", { title: project.title }));
       }
     } catch (error) {
       toast.error(t("dataTable.deleteError"));
@@ -77,9 +79,9 @@ export function DataTableRowActions<TData>({
     try {
       const result = await watchProject(project.id);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`Project: ${project.title}, watched successfully`);
+        toast.success(t("dataTable.watched", { title: project.title }));
       }
     } catch (error) {
       toast.error(t("dataTable.watchError"));
@@ -94,9 +96,9 @@ export function DataTableRowActions<TData>({
     try {
       const result = await unwatchProject(project.id);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`Project: ${project.title}, You stop watching this project successfully`);
+        toast.success(t("dataTable.unwatched", { title: project.title }));
       }
     } catch (error) {
       toast.error(t("dataTable.watchError"));
@@ -134,7 +136,7 @@ export function DataTableRowActions<TData>({
             className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
           >
             <DotsHorizontalIcon className="h-4 w-4" />
-            <span className="sr-only">{t("dataTable.openMenu")}</span>
+            <span className="sr-only">{tTable("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[260px]">
@@ -146,7 +148,7 @@ export function DataTableRowActions<TData>({
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => setEditOpen(true)}>
             <Pencil className="me-2 w-4 h-4" />
-            {t("dataTable.edit")}
+            {tTable("actions.edit")}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={onWatch}>
@@ -160,7 +162,7 @@ export function DataTableRowActions<TData>({
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => setOpen(true)}>
             <Trash className="me-2 w-4 h-4" />
-            {t("dataTable.delete")}
+            {tTable("actions.delete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

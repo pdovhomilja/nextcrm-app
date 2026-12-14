@@ -178,7 +178,7 @@ The plugin registers these Inngest functions. They run only while the plugin is 
 | Function | Schedule | Does |
 |---|---|---|
 | `plugin-account-protection-cron-expire` | Daily at 06:00 UTC | Checks contact deadlines and protection windows, removes owners, emails managers. Re-checks the conflicts list. Clears "freed" entries older than 7 days. |
-| `plugin-account-protection-cron-notices` | Every 5 minutes | Sends queued manager notices. |
+| `plugin-account-protection-cron-notices` | Every 5 minutes | Sends queued manager notices, and the email about removed owners if it did not go out at once. Tries for 24 hours. |
 | `plugin-account-protection-after` | On account create, update and delete; on order create and update | Indexes numbers, starts and ends windows, writes owner history, recomputes protection from confirmed orders. |
 
 The install backfill runs once in `plugin-lifecycle-install`. One account that fails in the daily job is logged and retried in the next run; the others are processed.

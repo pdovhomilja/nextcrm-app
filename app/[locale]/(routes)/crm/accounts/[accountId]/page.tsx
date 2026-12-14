@@ -105,30 +105,7 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const documents: Documents[] = await getDocumentsByAccountId(accountId);
   const tasks: crm_Accounts_Tasks[] = await getAccountsTasks(accountId);
   const invoices = await getInvoicesByAccountId(accountId);
-  const t = await getTranslations("InvoicesPage");
   const to = await getTranslations("OrdersPage");
-  const invoiceStatusLabels: Record<string, string> = {
-    DRAFT: t("status.DRAFT"),
-    ISSUED: t("status.ISSUED"),
-    SENT: t("status.SENT"),
-    PARTIALLY_PAID: t("status.PARTIALLY_PAID"),
-    PAID: t("status.PAID"),
-    OVERDUE: t("status.OVERDUE"),
-    CANCELLED: t("status.CANCELLED"),
-    DISPUTED: t("status.DISPUTED"),
-    REFUNDED: t("status.REFUNDED"),
-    WRITTEN_OFF: t("status.WRITTEN_OFF"),
-  };
-  const invoiceTableLabels = {
-    number: t("table.number"),
-    account: t("table.account"),
-    issueDate: t("table.issueDate"),
-    dueDate: t("table.dueDate"),
-    total: t("table.total"),
-    status: t("table.status"),
-    type: t("table.type"),
-    currency: t("table.currency"),
-  };
   const crmData = await getAllCrmData();
   const accountProducts = serializeDecimalsList(
     await getAccountProducts(accountId)
@@ -201,8 +178,6 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
             <InvoicesView
               data={JSON.parse(JSON.stringify(invoices))}
               accountId={accountId}
-              statusLabels={invoiceStatusLabels}
-              tableLabels={invoiceTableLabels}
             />
           </div>
         </TabsContent>
