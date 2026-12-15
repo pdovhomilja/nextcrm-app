@@ -21,6 +21,7 @@ import { Sparkles, RefreshCw } from "lucide-react";
 import { formatDistanceToNowStrict } from "date-fns";
 import { RetryEnrichmentButton } from "./RetryEnrichmentButton";
 import { getLocale, getTranslations } from "next-intl/server";
+import { enrichmentReason } from "@/lib/enrichment/reason-label";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
 import { fieldLabel } from "@/lib/enrichment/presets/field-label";
@@ -122,7 +123,7 @@ export default async function EnrichmentJobsPage() {
                       </Badge>
                       {record.error && (
                         <div className="text-xs text-muted-foreground mt-1 max-w-[200px] truncate" title={record.error}>
-                          {record.error}
+                          {enrichmentReason(t, record.error)}
                         </div>
                       )}
                     </TableCell>
