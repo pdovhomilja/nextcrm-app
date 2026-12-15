@@ -47,7 +47,7 @@ export function InvoiceActions({
     "PARTIALLY_PAID",
     "OVERDUE",
   ].includes(status);
-  const canSend = ["ISSUED", "SENT"].includes(status);
+  const canSend = ["ISSUED", "SENT", "OVERDUE"].includes(status);
 
   const handleAction = async (action: "issue" | "cancel" | "duplicate") => {
     setLoading(action);

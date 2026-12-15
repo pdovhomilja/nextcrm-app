@@ -21,7 +21,7 @@ export const getTotalRevenue = async (displayCurrency: string) => {
       AND: [
         {
           type: { in: ["INVOICE", "CREDIT_NOTE"] },
-          status: { in: ["ISSUED", "PARTIALLY_PAID", "PAID"] },
+          status: { in: ["ISSUED", "PARTIALLY_PAID", "OVERDUE", "PAID"] },
         },
         invoiceReadScopeWhere(user),
       ],
