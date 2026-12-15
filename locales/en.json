@@ -1584,6 +1584,8 @@
       "removeTarget": "Failed to remove target from list",
       "contactNotFound": "Contact not found",
       "contactNoEmail": "Contact has no email. Add an email to enable enrichment.",
+      "enrichmentLimit": "Enrichment limit reached. Try again later.",
+      "enrichmentFields": "Maximum 30 fields per request, with names up to 100 and descriptions up to 500 characters",
       "maxContacts": "Maximum 100 contacts per batch",
       "maxTargets": "Maximum 100 targets per batch",
       "enrichmentKey": "E2B_API_KEY is not set on the server; bulk target enrichment needs it.",

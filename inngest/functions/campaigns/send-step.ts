@@ -15,6 +15,9 @@ const isRefusal = ({ name, statusCode }: { name: string; statusCode: number | nu
   statusCode !== null && statusCode >= 400 && statusCode < 500 &&
   name !== "concurrent_idempotent_requests" && name !== "invalid_idempotent_request";
 
+/** Marks an answer from Resend among the errors that end a run. */
+const RESEND = "Resend: ";
+
 export const campaignSendStep = inngest.createFunction(
   {
     id: "campaign-send-step",
@@ -23,6 +26,8 @@ export const campaignSendStep = inngest.createFunction(
     // A thrown error (network, Resend 5xx, resendHelper) fails the run after its
     // retries and leaves the send queued or sending, which would keep the campaign sending.
     onFailure: async ({ event, error, step }) => {
+      // Any other error is our own, such as a database error with file paths; it stays in Inngest.
+      const error_message = error.message.startsWith(RESEND) ? error.message.slice(RESEND.length) : "The email could not be sent";
       const { sendId, campaignId } = event.data.event.data as {
         sendId: string;
         campaignId: string;
@@ -34,11 +39,11 @@ export const campaignSendStep = inngest.createFunction(
       await step.run("mark-send-failed", async () => {
         await prismadb.crm_campaign_sends.updateMany({
           where: { id: sendId, status: "sending", sent_at: { not: null } },
-          data: { status: "unknown", error_message: error.message },
+          data: { status: "unknown", error_message },
         });
         await prismadb.crm_campaign_sends.updateMany({
           where: { id: sendId, status: { in: ["queued", "sending"] }, sent_at: null },
-          data: { status: "failed", error_message: error.message },
+          data: { status: "failed", error_message },
         });
       });
       await step.run("mark-campaign-sent", () => markCampaignSentIfStep0Done(campaignId));
@@ -127,7 +132,7 @@ export const campaignSendStep = inngest.createFunction(
         // refused request keeps its key; we assume not, so a refused send is retried with it.
         idempotencyKey: `campaign-send/${sendId}`,
       });
-      if (answer.error && (asked || !isRefusal(answer.error))) throw new Error(answer.error.message);
+      if (answer.error && (asked || !isRefusal(answer.error))) throw new Error(RESEND + answer.error.message);
       return answer;
     });
     if ("released" in result) return { skipped: true, reason: "claimed by another run" };

@@ -3,6 +3,7 @@ jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn() },
     crm_Targets: { findFirst: jest.fn() },
+    crm_Target_Enrichment: { create: jest.fn(async () => ({ id: "e1" })) },
   },
 }));
 jest.mock("@/inngest/client", () => ({
@@ -56,7 +57,7 @@ describe("POST /api/crm/targets/[id]/enrich", () => {
     expect(send).toHaveBeenCalledWith(
       expect.objectContaining({
         name: "enrich/target.run",
-        data: expect.objectContaining({ targetId: "t1", triggeredBy: "u" }),
+        data: expect.objectContaining({ targetId: "t1", enrichmentId: "e1", triggeredBy: "u" }),
       }),
     );
   });

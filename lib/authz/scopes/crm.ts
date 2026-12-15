@@ -229,21 +229,6 @@ export async function assertCanCancelContactEnrichment(
   if (row.triggeredBy !== user.id) throw new AuthorizationError();
 }
 
-export async function assertCanCancelTargetEnrichment(
-  user: AuthzUser,
-  enrichmentId: string,
-): Promise<void> {
-  assertIdString(enrichmentId);
-  assertHandledRole(user);
-  const row = (await prismadb.crm_Target_Enrichment.findUnique({
-    where: { id: enrichmentId },
-    select: { id: true, triggeredBy: true },
-  })) as { id: string; triggeredBy: string | null } | null;
-  if (!row) throw new AuthorizationError();
-  if (isManagerOrAdmin(user)) return;
-  if (row.triggeredBy !== user.id) throw new AuthorizationError();
-}
-
 export async function filterAuthorizedTargetIds(
   user: AuthzUser,
   targetIds: string[],

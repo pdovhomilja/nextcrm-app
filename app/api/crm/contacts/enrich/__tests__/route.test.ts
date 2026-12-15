@@ -9,6 +9,7 @@ jest.mock("@/lib/prisma", () => ({
     crm_Contact_Enrichment: {
       findUnique: jest.fn(),
       create: jest.fn(),
+      count: jest.fn(async () => 0),
       update: jest.fn(),
     },
   },

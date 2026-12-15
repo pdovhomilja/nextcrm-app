@@ -65,3 +65,16 @@ export function buildContactUpsertKey(
   }
   throw new Error("buildContactUpsertKey: contact has neither email nor linkedinUrl");
 }
+
+/**
+ * A target cannot have two contacts with the same LinkedIn link. When another one already has it, `save` runs
+ * again without the link, so that the rest of a paid answer is kept.
+ */
+export async function withoutDuplicateLink<T>(link: string | null | undefined, save: (link: string | null | undefined) => Promise<T>): Promise<T> {
+  try {
+    return await save(link);
+  } catch (e) {
+    if (!link || (e as { code?: string }).code !== "P2002") throw e;
+    return save(undefined);
+  }
+}
