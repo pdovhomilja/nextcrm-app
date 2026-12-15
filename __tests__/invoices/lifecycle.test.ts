@@ -73,6 +73,8 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
  * Imports
  * ------------------------------------------------------------------ */
 
+import { NextRequest } from "next/server";
+import { DELETE } from "@/app/api/admin/invoices/series/[id]/route";
 import { createInvoice } from "@/actions/invoices/create-invoice";
 import { sendInvoiceEmail } from "@/actions/invoices/send-invoice-email";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
@@ -157,26 +159,20 @@ beforeAll(async () => {
   });
   testTaxRateId = taxRate?.id;
 
-  // Find or create a series + settings (required for issuing)
-  let series = await prismadb.invoice_Series.findFirst();
-  if (!series) {
-    series = await prismadb.invoice_Series.create({
-      data: {
-        name: "Test Series",
-        // Must contain a {####} counter placeholder (formatNumber's syntax) —
-        // without it every issued invoice formats to the same number and
-        // collides on the (seriesId, number) unique constraint.
-        prefixTemplate: "INV-{YYYY}-{####}",
-        resetPolicy: "YEARLY",
-        counter: 0,
-        active: true,
-      },
-    });
-  }
+  // Own series, never another suite's: that suite may delete it meanwhile
+  const series = await prismadb.invoice_Series.create({
+    data: {
+      name: "Test Series",
+      prefixTemplate: "INV-{YYYY}-{####}",
+      resetPolicy: "YEARLY",
+    },
+  });
   testSeriesId = series.id;
 
-  let settings = await prismadb.invoice_Settings.findFirst();
-  if (!settings) {
+  const settings = await prismadb.invoice_Settings.findFirst();
+  if (settings) {
+    await prismadb.invoice_Settings.update({ where: { id: settings.id }, data: { defaultSeriesId: series.id } });
+  } else {
     // Find a base currency
     let currency = await prismadb.currency.findFirst({
       where: { isEnabled: true },
@@ -669,5 +665,116 @@ describe("Invoice PDF", () => {
     const second = steps.find((s) => s.previousKey === first?.key);
     expect(steps).toHaveLength(2);
     expect(second?.key).toBe(pdfStorageKey);
+  });
+});
+
+describe("a number that an invoice already has", () => {
+  const seriesIds: string[] = [];
+  const REAL_TIMERS = ["nextTick", "setImmediate", "setTimeout", "setInterval", "clearTimeout", "clearInterval", "clearImmediate", "queueMicrotask", "performance", "hrtime"] as const;
+  const newTag = () => `T${Math.random().toString(36).slice(2, 10)}`;
+
+  beforeAll(() => jest.useFakeTimers({ doNotFake: [...REAL_TIMERS] }));
+  afterAll(async () => {
+    jest.useRealTimers();
+    await prismadb.invoices.deleteMany({ where: { seriesId: { in: seriesIds } } });
+    await prismadb.invoice_Series.deleteMany({ where: { id: { in: seriesIds } } });
+  });
+
+  const addSeries = async (prefixTemplate: string, resetPolicy: string) => {
+    const { id } = await prismadb.invoice_Series.create({ data: { name: "Skip test", prefixTemplate, resetPolicy } });
+    seriesIds.push(id);
+    return id;
+  };
+  const issue = async (seriesId: string, at: string) => {
+    jest.setSystemTime(new Date(at));
+    const draft = await createInvoice(draftPayload({ seriesId }));
+    createdInvoiceIds.push(draft.id);
+    const issued = await issueInvoice({ invoiceId: draft.id });
+    if ("error" in issued) throw new Error(issued.error);
+    return issued.number;
+  };
+
+  it("is skipped after a yearly series was monthly for a while", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}-{YYYY}-{####}`, "YEARLY");
+    const edit = (prefixTemplate: string, resetPolicy: string) => prismadb.invoice_Series.update({ where: { id }, data: { prefixTemplate, resetPolicy } });
+    for (const n of [1, 2, 3]) expect(await issue(id, "2027-05-10T10:00:00Z")).toBe(`${tag}-2027-000${n}`);
+    await edit(`${tag}-{YYYY}-{MM}-{####}`, "MONTHLY");
+    expect(await issue(id, "2027-06-10T10:00:00Z")).toBe(`${tag}-2027-06-0001`);
+    await edit(`${tag}-{YYYY}-{####}`, "YEARLY");
+    expect(await issue(id, "2027-06-11T10:00:00Z")).toBe(`${tag}-2027-0004`);
+    expect(await issue(id, "2027-06-12T10:00:00Z")).toBe(`${tag}-2027-0005`);
+  });
+
+  it("is skipped when another series with the same template gave it", async () => {
+    const tag = newTag();
+    const [first, second] = [await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY"), await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY")];
+    const numbers: (string | null)[] = [];
+    for (const id of [first, first, second, first, second]) numbers.push(await issue(id, "2027-05-10T10:00:00Z"));
+    expect(numbers).toEqual(["01", "02", "03", "04", "05"].map((n) => `${tag}-2027-${n}`));
+  });
+
+  it("is never given twice by two such series at the same moment", async () => {
+    const tag = newTag();
+    const ids = [await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY"), await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY")];
+    for (let round = 0; round < 5; round++) await Promise.allSettled(ids.map((id) => issue(id, "2027-05-10T10:00:00Z")));
+    const issued = await prismadb.invoices.findMany({ where: { seriesId: { in: ids }, number: { not: null } } });
+    expect(issued.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(issued.map((i) => i.number)).size).toBe(issued.length);
+  });
+
+  it("is skipped when the clock steps back over the turn of a month", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}-{YYYY}-{MM}-{#}`, "MONTHLY");
+    const numbers: (string | null)[] = [];
+    for (const at of ["2027-05-31T23:59:00Z", "2027-05-31T23:59:59Z", "2027-06-01T00:00:01Z", "2027-05-31T23:59:58Z", "2027-06-01T00:00:02Z"]) numbers.push(await issue(id, at));
+    expect(numbers).toEqual(["05-1", "05-2", "06-1", "05-3", "06-2"].map((n) => `${tag}-2027-${n}`));
+  });
+
+  it("is skipped also by a series that is thousands behind", async () => {
+    const tag = newTag();
+    const full = await addSeries(`${tag}-{####}`, "NEVER");
+    await prismadb.invoices.createMany({
+      data: Array.from({ length: 2500 }, (_, i) => ({
+        accountId: testAccountId, createdBy: mockSessionUser.id, currency: "USD", seriesId: full, status: "ISSUED" as const, number: `${tag}-${String(i + 1).padStart(4, "0")}`,
+      })),
+    });
+    expect(await issue(await addSeries(`${tag}-{####}`, "NEVER"), "2027-05-10T10:00:00Z")).toBe(`${tag}-2501`);
+  });
+});
+
+describe("deleting an invoice series", () => {
+  const addSeries = () => prismadb.invoice_Series.create({ data: { name: "Delete test", prefixTemplate: `D${Math.random().toString(36).slice(2, 10)}-{YYYY}-{#}`, resetPolicy: "YEARLY" } });
+  const remove = (id: string) => DELETE(new NextRequest("http://localhost/", { method: "DELETE" }), { params: Promise.resolve({ id }) });
+  const draftIn = async (seriesId: string) => {
+    const draft = await createInvoice(draftPayload({ seriesId }));
+    createdInvoiceIds.push(draft.id);
+    return draft.id;
+  };
+
+  it("is refused once an invoice has a number from it, also a cancelled one", async () => {
+    const { id } = await addSeries();
+    const invoiceId = await draftIn(id);
+    await issueInvoice({ invoiceId });
+    await prismadb.invoices.update({ where: { id: invoiceId }, data: { status: "CANCELLED" } });
+    const res = await remove(id);
+    expect([res.status, await res.json()]).toEqual([409, { error: "seriesInUse" }]);
+    expect(await prismadb.invoices.findUniqueOrThrow({ where: { id: invoiceId } })).toMatchObject({ seriesId: id });
+  });
+
+  it("works for a series without numbered invoices and keeps the drafts", async () => {
+    const { id } = await addSeries();
+    const invoiceId = await draftIn(id);
+    expect((await remove(id)).status).toBe(200);
+    expect(await prismadb.invoice_Series.findUnique({ where: { id } })).toBeNull();
+    expect(await prismadb.invoices.findUniqueOrThrow({ where: { id: invoiceId } })).toMatchObject({ status: "DRAFT", seriesId: null });
+  });
+
+  it("never takes the series from an invoice that is being issued", async () => {
+    const { id } = await addSeries();
+    const invoiceId = await draftIn(id);
+    await Promise.allSettled([issueInvoice({ invoiceId }), remove(id)]);
+    const { number, seriesId } = await prismadb.invoices.findUniqueOrThrow({ where: { id: invoiceId } });
+    expect(number === null || seriesId === id).toBe(true);
   });
 });

@@ -31,6 +31,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Pencil, Trash2 } from "lucide-react";
+import { SERIES_TEMPLATE_ERRORS } from "@/lib/invoices/numbering";
 
 interface Series {
   id: string;
@@ -91,6 +92,12 @@ export function SeriesTable({ series }: SeriesTableProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
+      if (res.status === 400) {
+        const { error } = await res.json();
+        const reason = SERIES_TEMPLATE_ERRORS.find((key) => key === error);
+        toast.error(t(reason ?? "saveFailed"));
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
       toast.success(editId ? t("updated") : t("created"));
       setOpen(false);
@@ -107,6 +114,10 @@ export function SeriesTable({ series }: SeriesTableProps) {
       const res = await fetch(`/api/admin/invoices/series/${id}`, {
         method: "DELETE",
       });
+      if (res.status === 409) {
+        toast.error(t("seriesInUse"));
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("deleted"));
       router.refresh();

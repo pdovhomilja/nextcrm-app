@@ -25,7 +25,8 @@ const AuditLogPage = async (props: {
     entityType: sp?.entityType,
     action: sp?.action,
     dateFrom: sp?.dateFrom ? new Date(sp.dateFrom) : undefined,
-    dateTo: sp?.dateTo ? new Date(sp.dateTo) : undefined,
+    // A date alone is midnight UTC; the last day counts to its end
+    dateTo: sp?.dateTo ? new Date(`${sp.dateTo}T23:59:59.999Z`) : undefined,
   };
 
   const result = await getAuditLogAdmin(filters);

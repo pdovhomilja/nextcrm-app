@@ -602,6 +602,7 @@
       "deleteInUse": "{count, plural, one {# Datensatz verwendet} other {# Datensätze verwenden}} diesen Wert. Wählen Sie vor dem Löschen einen Ersatz aus.",
       "selectReplacement": "Ersatz auswählen…",
       "replacementRequired": "Wählen Sie vor dem Löschen einen Ersatz aus",
+      "replacementOtherTrigger": "Die beiden Phasen starten verschiedene Automatisierungen. Wählen Sie eine Phase mit demselben Automatisierungsauslöser oder ändern Sie zuerst den Auslöser.",
       "reassignAndDelete": "Ersetzen und löschen",
       "deleting": "Wird gelöscht…",
       "deleted": "Wert gelöscht",
@@ -1077,8 +1078,11 @@
       "delete": "Nummernkreis löschen",
       "empty": "Keine Nummernkreise eingerichtet",
       "namePlaceholder": "z. B. Standardrechnungen",
-      "prefixPlaceholder": "z. B. RE-'{YYYY}'-",
-      "prefixHint": "'{YYYY}' steht für das Jahr, '{MM}' für den Monat",
+      "prefixPlaceholder": "z. B. RE-'{YYYY}'-'{####}'",
+      "prefixHint": "'{YYYY}' steht für das Jahr, '{MM}' für den Monat, '{####}' für die laufende Nummer",
+      "templateNoNumber": "Die Vorlage braucht eine laufende Nummer, zum Beispiel '{####}'",
+      "templateNoYear": "Bei jährlicher Zurücksetzung braucht die Vorlage '{YYYY}', sonst würden sich Nummern wiederholen",
+      "templateNoMonth": "Bei monatlicher Zurücksetzung braucht die Vorlage '{YYYY}' und '{MM}', sonst würden sich Nummern wiederholen",
       "resetPolicies": {
         "YEARLY": "Jährlich",
         "MONTHLY": "Monatlich",
@@ -1089,6 +1093,7 @@
       "saveFailed": "Der Nummernkreis konnte nicht gespeichert werden",
       "deleteConfirm": "Diesen Nummernkreis löschen?",
       "deleted": "Nummernkreis gelöscht",
+      "seriesInUse": "Aus diesem Nummernkreis wurden bereits Rechnungsnummern vergeben, er kann nicht gelöscht werden. Bearbeiten Sie ihn und schalten Sie stattdessen „Aktiv“ aus.",
       "deleteFailed": "Der Nummernkreis konnte nicht gelöscht werden"
     },
     "settings": {
