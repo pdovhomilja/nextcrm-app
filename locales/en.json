@@ -602,6 +602,7 @@
       "deleteInUse": "{count, plural, one {# record} other {# records}} use this value. Choose a replacement before deleting.",
       "selectReplacement": "Select replacement…",
       "replacementRequired": "Select a replacement before deleting",
+      "replacementOtherTrigger": "The two stages start different automations. Choose a stage with the same automation trigger, or change the trigger first.",
       "reassignAndDelete": "Reassign & Delete",
       "deleting": "Deleting…",
       "deleted": "Deleted",
@@ -1077,8 +1078,11 @@
       "delete": "Delete Series",
       "empty": "No series configured",
       "namePlaceholder": "e.g. Standard Invoices",
-      "prefixPlaceholder": "e.g. INV-'{YYYY}'-",
-      "prefixHint": "Use '{YYYY}' for year, '{MM}' for month",
+      "prefixPlaceholder": "e.g. INV-'{YYYY}'-'{####}'",
+      "prefixHint": "Use '{YYYY}' for the year, '{MM}' for the month and '{####}' for the running number",
+      "templateNoNumber": "The template needs a running number, for example '{####}'",
+      "templateNoYear": "With a yearly reset the template needs '{YYYY}', otherwise numbers would repeat",
+      "templateNoMonth": "With a monthly reset the template needs '{YYYY}' and '{MM}', otherwise numbers would repeat",
       "resetPolicies": {
         "YEARLY": "Yearly",
         "MONTHLY": "Monthly",
@@ -1089,6 +1093,7 @@
       "saveFailed": "Failed to save series",
       "deleteConfirm": "Delete this series?",
       "deleted": "Series deleted",
+      "seriesInUse": "Invoices already have numbers from this series, so it cannot be deleted. Edit it and turn off Active instead.",
       "deleteFailed": "Failed to delete series"
     },
     "settings": {

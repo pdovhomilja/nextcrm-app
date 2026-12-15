@@ -1,3 +1,15 @@
+// Audit entity types that can be restored, and the model that holds each.
+export const RESTORABLE_MODELS: Record<string, string> = {
+  account: "crm_Accounts",
+  contact: "crm_Contacts",
+  lead: "crm_Leads",
+  opportunity: "crm_Opportunities",
+  contract: "crm_Contracts",
+  target: "crm_Targets",
+  target_list: "crm_TargetLists",
+  product: "crm_Products",
+};
+
 // lib/audit-log-restored.ts
 // Pure helper for the admin audit log: marks a `deleted` row whose record is
 // back, so the table shows "Restored" instead of a second Restore button.

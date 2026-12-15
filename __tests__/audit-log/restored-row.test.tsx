@@ -6,7 +6,7 @@ import en from "@/locales/en.json";
 // Jest compiles JSX in classic mode, so the component file needs React in scope.
 (global as unknown as { React: typeof React }).React = React;
 
-jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }) }));
+jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }), useSearchParams: () => new URLSearchParams() }));
 
 const { AuditAdminTable } = require("@/components/crm/audit-log/AdminTable");
 const { withRestoredState } = require("@/lib/audit-log-restored");

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -19,6 +20,7 @@ export function ConfigDeleteDialog({ configType, item, allValues, open, onOpenCh
   const t = useTranslations("AdminPage.crmSettings");
   const tCommon = useTranslations("Common");
   const tTable = useTranslations("DataTable");
+  const router = useRouter();
   const others = allValues.filter((v) => v.id !== item.id);
   const [replacementId, setReplacementId] = useState<string>("");
   const [loading, setLoading] = useState(false);
@@ -30,7 +32,15 @@ export function ConfigDeleteDialog({ configType, item, allValues, open, onOpenCh
     }
     setLoading(true);
     try {
-      await deleteConfigValue(configType, item.id, item.usageCount > 0 ? replacementId : undefined);
+      const { error } = await deleteConfigValue(configType, item.id, item.usageCount > 0 ? replacementId : undefined);
+      if (error) {
+        toast.error(t(error));
+        if (error === "replacementOtherTrigger") return;
+        // The list on the page was out of date
+        onOpenChange(false);
+        router.refresh();
+        return;
+      }
       toast.success(t("deleted"));
       onOpenChange(false);
     } catch {
