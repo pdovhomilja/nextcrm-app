@@ -14,6 +14,9 @@ import { runProductAction } from "@/actions/crm/products/run";
 import { runOpportunityAction } from "@/actions/crm/opportunities/run";
 import { runTargetAction } from "@/actions/crm/targets/run";
 import { runTargetListAction } from "@/actions/crm/target-lists/run";
+import { generateApiToken } from "@/lib/api-tokens";
+import { classifyMailError } from "@/lib/email/imap-safety";
+import { prismadb } from "@/lib/prisma";
 import ar from "@/locales/ar.json";
 import { intlLocale } from "@/i18n/intl-locale";
 import cz from "@/locales/cz.json";
@@ -34,14 +37,16 @@ const expectTranslated = (message: string) => {
 const fails = async (): Promise<never> => { throw new Error("db down"); };
 
 // Messages no list can show: they need a call without an id or with an unknown value.
-// NO_API_KEY is a code; the dialogs answer it with their own text.
+// NO_API_KEY is a code; the dialogs answer it with their own text. The API tokens card ignores a failed load or revoke.
 const UNREACHABLE =
-  / is required$|^Invalid |^Missing |^Approval is already pending|^This deal is already approved|must be a non-empty array$|^sessionId required$|^Cancelled by user$/;
+  / is required$|^Invalid |^Missing |^Approval is already pending|^This deal is already approved|must be a non-empty array$|^sessionId required$|^Cancelled by user$|^Failed to fetch tokens$|^Not found or unauthorized$/;
 const ACTION_FILES = [
   ...["activate-user", "deactivate-user", "delete-user", "revoke-api-tokens", "set-partner-account", "set-role"].map((f) => `actions/admin/users/${f}.ts`),
+  "actions/api-tokens.ts",
   "actions/campaigns/delete-campaign.ts",
   "actions/campaigns/templates/delete-template.ts",
   "actions/crm/opportunities/approval.ts",
+  "actions/emails/accounts.ts",
   ...["assign-document-to-task", "delete-project", "delete-task", "watch-project"].map((f) => `actions/projects/${f}.ts`),
   ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
   "actions/crm/target-lists/remove-target-from-list.ts",
@@ -97,6 +102,17 @@ describe("listErrorText", () => {
   });
 
   it("translates the lock message of a campaign in use", () => expectTranslated(CAMPAIGN_LOCKED_MESSAGE));
+
+  it.each(["auth failed", "timed out", "self-signed certificate", "ECONNREFUSED", "unexpected answer"])(
+    "translates the answer to the mail server error %s",
+    (error) => expectTranslated(classifyMailError(error)),
+  );
+
+  it("translates the limit of API tokens", async () => {
+    jest.spyOn(prismadb.apiToken, "count").mockResolvedValue(10);
+    const error = await generateApiToken("u1", "Demo").catch((e: Error) => e);
+    expectTranslated((error as Error).message);
+  });
 
   it("has the lock message in every locale", () => {
     const texts = [en, cz, de, nb, uk, ar].map((messages) => messages.DataTable.errors.campaignLocked);

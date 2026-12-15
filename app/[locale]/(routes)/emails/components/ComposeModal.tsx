@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { sendEmail } from "@/actions/emails/messages";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 
 type Mode = "new" | "reply" | "forward";
@@ -28,6 +29,8 @@ export function ComposeModal({
   trigger,
 }: Props) {
   const router = useRouter();
+  const t = useTranslations("EmailsPage.composeDialog");
+  const tMail = useTranslations("EmailsPage");
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +45,7 @@ export function ComposeModal({
         : "";
   const defaultBody =
     mode === "reply" || mode === "forward"
-      ? `\n\n--- Original ---\n${replyTo?.bodyText ?? ""}`
+      ? `\n\n--- ${t("original")} ---\n${replyTo?.bodyText ?? ""}`
       : "";
 
   const [to, setTo] = useState(defaultTo);
@@ -66,8 +69,8 @@ export function ComposeModal({
       });
       setOpen(false);
       router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Send failed");
+    } catch {
+      setError(t("failed"));
     } finally {
       setSending(false);
     }
@@ -76,34 +79,34 @@ export function ComposeModal({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        {trigger ?? <Button size="sm">Compose</Button>}
+        {trigger ?? <Button size="sm">{tMail("compose")}</Button>}
       </DialogTrigger>
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {mode === "reply" ? "Reply" : mode === "forward" ? "Forward" : "New Email"}
+            {t(mode)}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-3">
           <div className="space-y-1">
-            <Label>To</Label>
+            <Label>{t("to")}</Label>
             <Input value={to} onChange={(e) => setTo(e.target.value)} placeholder="recipient@example.com" />
           </div>
           <div className="space-y-1">
-            <Label>CC</Label>
+            <Label>{t("cc")}</Label>
             <Input value={cc} onChange={(e) => setCc(e.target.value)} placeholder="cc@example.com" />
           </div>
           <div className="space-y-1">
-            <Label>Subject</Label>
+            <Label>{t("subject")}</Label>
             <Input value={subject} onChange={(e) => setSubject(e.target.value)} />
           </div>
           <div className="space-y-1">
-            <Label>Message</Label>
+            <Label>{t("message")}</Label>
             <Textarea value={body} onChange={(e) => setBody(e.target.value)} rows={8} />
           </div>
           {error && <p className="text-sm text-destructive">{error}</p>}
           <Button onClick={handleSend} disabled={sending} className="w-full">
-            {sending ? "Sending…" : "Send"}
+            {t(sending ? "sending" : "send")}
           </Button>
         </div>
       </DialogContent>

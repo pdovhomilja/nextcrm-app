@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -16,6 +17,7 @@ import { Switch } from "@/components/ui/switch";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import {
   createEmailAccount,
@@ -26,10 +28,18 @@ import {
 } from "@/actions/emails/accounts";
 import type { getEmailAccounts } from "@/actions/emails/accounts";
 import { triggerSync } from "@/actions/emails/sync";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { listErrorText } from "@/lib/list-action-error";
+
+const GMAIL_LABEL = "Gmail";
+const APP_PASSWORD_SAMPLE = "xxxx xxxx xxxx xxxx";
 
 type Account = Awaited<ReturnType<typeof getEmailAccounts>>[number];
 
 export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
+  const t = useTranslations("ProfilePage.emailAccounts");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [testing, setTesting] = useState(false);
@@ -60,7 +70,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
     setProvider("gmail");
     setForm((f) => ({
       ...f,
-      label: f.label || "Gmail",
+      label: f.label || GMAIL_LABEL,
       imapHost: "imap.gmail.com",
       imapPort: "993",
       imapSsl: true,
@@ -85,7 +95,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
     });
     setDiscovering(false);
     if (!result.ok) {
-      setDiscoverError(result.error ?? "Failed to list folders");
+      setDiscoverError(listErrorText(tTable, result.error));
       return;
     }
     setFolders(result.folders);
@@ -103,7 +113,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
       password: form.password,
     });
     setTesting(false);
-    setTestResult(result.ok ? "✓ Connection successful" : `✗ ${result.error}`);
+    setTestResult(result.ok ? `✓ ${t("dialog.testOk")}` : `✗ ${listErrorText(tTable, result.error!)}`);
   }
 
   async function handleCreate() {
@@ -117,7 +127,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm("Delete this email account and all synced emails?")) return;
+    if (!confirm(t("deleteConfirm"))) return;
     await deleteEmailAccount(id);
     refresh();
   }
@@ -140,31 +150,36 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
   return (
     <div className="space-y-3">
       {accounts.length === 0 && (
-        <p className="text-sm text-muted-foreground">No email accounts connected.</p>
+        <p className="text-sm text-muted-foreground">{t("empty")}</p>
       )}
       {accounts.map((acc) => (
         <div
           key={acc.id}
-          className="flex items-center justify-between rounded-md border border-border px-4 py-3"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border px-4 py-3"
         >
           <div className="space-y-0.5">
             <p className="text-sm font-medium">{acc.label}</p>
             <p className="text-xs text-muted-foreground">
-              {acc.username} @ {acc.imapHost}
+              <bdi>{acc.username} @ {acc.imapHost}</bdi>
             </p>
             {acc.lastSyncedAt && (
               <p className="text-xs text-muted-foreground">
-                Last synced: {new Date(acc.lastSyncedAt).toLocaleString()}
+                {t("lastSynced", {
+                  date: formatDistanceToNow(new Date(acc.lastSyncedAt), {
+                    addSuffix: true,
+                    locale: dateFnsLocale(locale),
+                  }),
+                })}
               </p>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant={acc.isActive ? "default" : "secondary"}
               className="cursor-pointer"
               onClick={() => handleToggle(acc.id, acc.isActive)}
             >
-              {acc.isActive ? "Active" : "Inactive"}
+              {t(acc.isActive ? "active" : "inactive")}
             </Badge>
             <Button
               variant="ghost"
@@ -173,7 +188,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
               onClick={() => handleSync(acc.id)}
             >
               <RefreshCw className="me-1 h-3 w-3" />
-              {syncingId === acc.id ? "Syncing…" : "Sync"}
+              {t(syncingId === acc.id ? "syncing" : "sync")}
             </Button>
             <Button
               variant="ghost"
@@ -181,7 +196,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
               className="text-destructive hover:text-destructive"
               onClick={() => handleDelete(acc.id)}
             >
-              Delete
+              {t("delete")}
             </Button>
           </div>
         </div>
@@ -200,13 +215,13 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
       >
         <DialogTrigger asChild>
           <Button variant="outline" size="sm">
-            Add Email Account
+            {t("add")}
           </Button>
         </DialogTrigger>
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {provider === "gmail" ? "Connect Gmail Account" : "Connect IMAP Account"}
+              {t(provider === "gmail" ? "dialog.gmailTitle" : "dialog.imapTitle")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
@@ -225,7 +240,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                   <path fill="#FBBC05" d="M10.7 28.5A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.5l-7-5.4A23.5 23.5 0 0 0 .5 24c0 3.8.9 7.3 2.7 10.4l7-5.9z"/>
                   <path fill="#34A853" d="M24 46.5c5.6 0 10.3-1.8 13.7-5l-7-5.4c-1.9 1.2-4.2 2-6.7 2-6.3 0-11.6-4.5-13.3-10.5l-7 5.4C7 41.8 14.8 46.5 24 46.5z"/>
                 </svg>
-                Connect Gmail
+                {t("dialog.gmail")}
               </Button>
               <Button
                 type="button"
@@ -237,30 +252,30 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                   setDiscoverError(null);
                   setForm((f) => ({
                     ...f,
-                    label: f.label === "Gmail" ? "" : f.label,
+                    label: f.label === GMAIL_LABEL ? "" : f.label,
                     imapHost: f.imapHost === "imap.gmail.com" ? "" : f.imapHost,
                     smtpHost: f.smtpHost === "smtp.gmail.com" ? "" : f.smtpHost,
                     sentFolderName: f.sentFolderName === "[Gmail]/Sent Mail" ? "Sent" : f.sentFolderName,
                   }));
                 }}
               >
-                Other IMAP
+                {t("dialog.other")}
               </Button>
             </div>
 
             {/* All fields except sentFolderName and password */}
             {(
               [
-                { key: "label", label: "Label (e.g. Work Gmail)", type: "text" },
-                { key: "imapHost", label: "IMAP Host", type: "text" },
-                { key: "imapPort", label: "IMAP Port", type: "number" },
-                { key: "smtpHost", label: "SMTP Host", type: "text" },
-                { key: "smtpPort", label: "SMTP Port", type: "number" },
-                { key: "username", label: "Username / Email", type: "email" },
+                { key: "label", type: "text" },
+                { key: "imapHost", type: "text" },
+                { key: "imapPort", type: "number" },
+                { key: "smtpHost", type: "text" },
+                { key: "smtpPort", type: "number" },
+                { key: "username", type: "email" },
               ] as const
-            ).map(({ key, label, type }) => (
+            ).map(({ key, type }) => (
               <div key={key} className="space-y-1">
-                <Label htmlFor={key}>{label}</Label>
+                <Label htmlFor={key}>{t(`dialog.${key}`)}</Label>
                 <Input
                   id={key}
                   type={type}
@@ -275,16 +290,19 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
               <Alert className="border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-100">
                 <Info className="h-4 w-4 shrink-0" />
                 <AlertDescription className="text-xs leading-relaxed">
-                  Gmail requires a <strong>16-character App Password</strong> — your regular Gmail password won&apos;t work.{" "}
-                  <a
-                    href="https://myaccount.google.com/apppasswords"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium underline underline-offset-2"
-                  >
-                    Create one here
-                  </a>{" "}
-                  (Google Account → Security → App Passwords). Enter it below.
+                  {t.rich("dialog.gmailHint", {
+                    b: (chunks) => <strong>{chunks}</strong>,
+                    a: (chunks) => (
+                      <a
+                        href="https://myaccount.google.com/apppasswords"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium underline underline-offset-2"
+                      >
+                        {chunks}
+                      </a>
+                    ),
+                  })}
                 </AlertDescription>
               </Alert>
             )}
@@ -292,21 +310,21 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
             {/* Password field */}
             <div className="space-y-1">
               <Label htmlFor="password">
-                {provider === "gmail" ? "App Password (16 characters)" : "Password"}
+                {t(provider === "gmail" ? "dialog.appPassword" : "dialog.password")}
               </Label>
               <Input
                 id="password"
                 type="password"
                 value={form.password}
                 onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-                placeholder={provider === "gmail" ? "xxxx xxxx xxxx xxxx" : ""}
+                placeholder={provider === "gmail" ? APP_PASSWORD_SAMPLE : ""}
               />
             </div>
 
             {/* Sent Folder Name with Discover */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <Label htmlFor="sentFolderName">Sent Folder Name</Label>
+                <Label htmlFor="sentFolderName">{t("dialog.sentFolder")}</Label>
                 <Button
                   type="button"
                   variant="ghost"
@@ -315,7 +333,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                   disabled={discovering || !form.imapHost || !form.username || !form.password}
                   onClick={handleDiscover}
                 >
-                  {discovering ? "Discovering…" : "Discover folders"}
+                  {t(discovering ? "dialog.discovering" : "dialog.discover")}
                 </Button>
               </div>
               {folders.length > 0 ? (
@@ -335,7 +353,7 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                   type="text"
                   value={form.sentFolderName}
                   onChange={(e) => setForm((f) => ({ ...f, sentFolderName: e.target.value }))}
-                  placeholder='e.g. Sent or [Gmail]/Sent Mail'
+                  placeholder={t("dialog.sentFolderPlaceholder")}
                 />
               )}
               {discoverError && (
@@ -350,14 +368,14 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                 checked={form.imapSsl}
                 onCheckedChange={(v) => setForm((f) => ({ ...f, imapSsl: v }))}
               />
-              <Label htmlFor="imapSsl">IMAP SSL</Label>
+              <Label htmlFor="imapSsl">{t("dialog.imapSsl")}</Label>
               <Switch
                 id="smtpSsl"
                 checked={form.smtpSsl}
                 onCheckedChange={(v) => setForm((f) => ({ ...f, smtpSsl: v }))}
                 className="ms-4"
               />
-              <Label htmlFor="smtpSsl">SMTP SSL</Label>
+              <Label htmlFor="smtpSsl">{t("dialog.smtpSsl")}</Label>
             </div>
 
             {/* Self-signed TLS opt-out */}
@@ -369,12 +387,11 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
                   onCheckedChange={(v) => setForm((f) => ({ ...f, allowSelfSignedTls: v }))}
                 />
                 <Label htmlFor="allowSelfSignedTls">
-                  Allow self-signed TLS certificates
+                  {t("dialog.selfSigned")}
                 </Label>
               </div>
               <p className="text-xs text-muted-foreground">
-                Off by default. Enable only for a mail server you control that uses
-                a self-signed certificate.
+                {t("dialog.selfSignedHint")}
               </p>
             </div>
 
@@ -387,10 +404,10 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
             )}
             <div className="flex gap-2 pt-2">
               <Button variant="outline" size="sm" onClick={handleTest} disabled={testing}>
-                {testing ? "Testing…" : "Test Connection"}
+                {t(testing ? "dialog.testing" : "dialog.test")}
               </Button>
               <Button size="sm" onClick={handleCreate}>
-                Save
+                {t("dialog.save")}
               </Button>
             </div>
           </div>

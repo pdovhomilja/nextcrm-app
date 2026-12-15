@@ -95,9 +95,11 @@ When you add one of these, add its label under `AuditLog` in every locale file:
 
 Nothing catches a name that the code puts together at runtime or that a plugin writes. It is shown in plain words.
 
+The report queries in `actions/reports/` name their rows in English (`2026-01`, `Unassigned`, `Unknown`), because the CSV and PDF exports, the scheduled emails and the MCP server use the same rows. The report pages replace these names for the screen with `withMonthNames` and `withNames` from `lib/reports/shown-names.ts`; translate them there, not in the query.
+
 ## Lint rule for hardcoded text
 
-ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, text props (`placeholder`, `aria-label`, and names that end in `Text`, `Label`, `Title`, `Message` and the like), toasts, the messages of common zod checks, and `message`, `label`, `title`, `description` and `placeholder` in objects. The list holds the sign-in pages, the app shell, the shared table parts, the CRM, campaign and user lists, the project, task, document, invoice and enrichment lists, the audit log, and the CRM settings, currencies, invoice series and tax rates in the administration. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
+ESLint fails on English written into the code in the folders listed in `TRANSLATED_FILES` in `eslint.config.mjs`: text between tags, text props (`placeholder`, `aria-label`, and names that end in `Text`, `Label`, `Title`, `Message` and the like), toasts, the messages of common zod checks, and `message`, `label`, `title`, `description` and `placeholder` in objects. The list holds the sign-in pages, the app shell, the shared table parts, the CRM, campaign and user lists, the project, task, document, invoice and enrichment lists, the audit log, the reports, the e-mail screen, the e-mail accounts and API tokens in the profile, and the CRM settings, currencies, invoice series and tax rates in the administration. When you move the text of another folder to the locale files, add the folder to the list in the same PR.
 
 A clean lint run does not prove that a folder is fully translated. The rule looks only at these places in `.tsx` files, so it misses:
 

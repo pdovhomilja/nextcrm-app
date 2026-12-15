@@ -2,10 +2,12 @@
 
 import { formatDistanceToNow } from "date-fns";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 import { useMail } from "@/app/[locale]/(routes)/emails/use-mail";
 
@@ -16,6 +18,8 @@ interface MailListProps {
 }
 
 export function MailList({ items, page, totalPages }: MailListProps) {
+  const t = useTranslations("EmailsPage");
+  const locale = useLocale();
   const [mail, setMail] = useMail();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -47,7 +51,7 @@ export function MailList({ items, page, totalPages }: MailListProps) {
               <div className="flex items-center">
                 <div className="flex items-center gap-2">
                   <div className="font-semibold">
-                    {item.fromName ?? item.fromEmail ?? "Unknown"}
+                    {item.fromName ?? item.fromEmail ?? t("unknownSender")}
                   </div>
                   {!item.isRead && (
                     <span className="flex h-2 w-2 rounded-full bg-blue-600" />
@@ -64,12 +68,13 @@ export function MailList({ items, page, totalPages }: MailListProps) {
                   {item.sentAt
                     ? formatDistanceToNow(new Date(item.sentAt), {
                         addSuffix: true,
+                        locale: dateFnsLocale(locale),
                       })
                     : ""}
                 </div>
               </div>
               <div className="text-xs font-medium">
-                {item.subject ?? "(no subject)"}
+                {item.subject ?? t("noSubject")}
               </div>
             </div>
           </button>
@@ -83,10 +88,10 @@ export function MailList({ items, page, totalPages }: MailListProps) {
             disabled={page <= 1}
             onClick={() => navigate(page - 1)}
           >
-            Previous
+            {t("previous")}
           </Button>
           <span className="text-xs text-muted-foreground">
-            {page} / {totalPages}
+            <bdi>{page} / {totalPages}</bdi>
           </span>
           <Button
             variant="ghost"
@@ -94,7 +99,7 @@ export function MailList({ items, page, totalPages }: MailListProps) {
             disabled={page >= totalPages}
             onClick={() => navigate(page + 1)}
           >
-            Next
+            {t("next")}
           </Button>
         </div>
       )}

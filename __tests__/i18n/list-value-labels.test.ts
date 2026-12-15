@@ -18,7 +18,9 @@ import { CONTACT_PRESET_FIELDS } from "@/lib/enrichment/presets/contact-fields";
 import { fieldLabel, fieldLabelKey } from "@/lib/enrichment/presets/field-label";
 import { ALL_TARGET_PRESET_FIELDS } from "@/lib/enrichment/presets/target-fields";
 import { STAGE_KINDS } from "@/lib/crm/stage-kinds";
-import { ExchangeRateSource, Invoice_Status, crm_Enrichment_Status } from "@prisma/client";
+import { ExchangeRateSource, Invoice_Status, crm_Activity_Type, crm_Enrichment_Status } from "@prisma/client";
+import { REPORT_CATEGORIES } from "@/actions/reports/types";
+import { CHART_SERIES } from "@/components/reports/ReportChart";
 
 const values = (options: { value: string }[]) => options.map((o) => o.value);
 
@@ -44,6 +46,9 @@ it.each<[string, string[], object]>([
   ["invoice status", Object.values(Invoice_Status), en.InvoicesPage.status],
   ["sales stage automation", [...STAGE_KINDS], en.AdminPage.crmSettings.stageKinds],
   ["exchange rate source", Object.values(ExchangeRateSource), en.AdminPage.currencies.rates.sources],
+  ["activity type in a report", Object.values(crm_Activity_Type), en.ReportsPage.activityTypes],
+  ["report category", REPORT_CATEGORIES, en.ReportsPage.categories],
+  ["chart series", [...CHART_SERIES], en.ReportsPage.charts.series],
   ["enrichment status", Object.values(crm_Enrichment_Status), en.Enrichment.status],
   ["enrichment field", [...CONTACT_PRESET_FIELDS, ...ALL_TARGET_PRESET_FIELDS].map(fieldLabelKey), en.Enrichment.field],
 ])("every %s has a label", (_name, stored, labels) => {
