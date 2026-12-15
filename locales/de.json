@@ -989,7 +989,8 @@
       "exportCSV": "CSV exportieren",
       "exportPDF": "PDF exportieren",
       "saveConfig": "Speichern",
-      "schedule": "Planen"
+      "schedule": "Planen",
+      "exportFailed": "Der Export ist fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "saveDialog": {
       "title": "Berichtseinstellungen speichern",

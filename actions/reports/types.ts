@@ -54,7 +54,8 @@ export function parseSearchParamsToFilters(params: URLSearchParams): ReportFilte
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
   return {
     dateFrom: fromStr ? new Date(fromStr) : thirtyDaysAgo,
-    dateTo: toStr ? new Date(toStr) : now,
+    // `from` and `to` are calendar days (YYYY-MM-DD), read as UTC days; `to` includes its whole day.
+    dateTo: toStr ? new Date(`${toStr}T23:59:59.999Z`) : now,
     assigneeId: params.get("assigneeId") ?? undefined,
     accountId: params.get("accountId") ?? undefined,
     salesStage: params.get("salesStage") ?? undefined,

@@ -989,7 +989,8 @@
       "exportCSV": "Export CSV",
       "exportPDF": "Export PDF",
       "saveConfig": "Save",
-      "schedule": "Schedule"
+      "schedule": "Schedule",
+      "exportFailed": "Export failed. Please try again."
     },
     "saveDialog": {
       "title": "Save Report Configuration",

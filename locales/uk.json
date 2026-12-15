@@ -989,7 +989,8 @@
       "exportCSV": "Експорт CSV",
       "exportPDF": "Експорт PDF",
       "saveConfig": "Зберегти",
-      "schedule": "Запланувати"
+      "schedule": "Запланувати",
+      "exportFailed": "Не вдалося експортувати. Спробуйте ще раз."
     },
     "saveDialog": {
       "title": "Зберегти налаштування звіту",

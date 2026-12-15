@@ -48,7 +48,7 @@ describe("report types and helpers", () => {
       const params = new URLSearchParams("from=2025-01-01&to=2025-03-31");
       const filters = parseSearchParamsToFilters(params);
       expect(filters.dateFrom).toEqual(new Date("2025-01-01"));
-      expect(filters.dateTo).toEqual(new Date("2025-03-31"));
+      expect(filters.dateTo).toEqual(new Date("2025-03-31T23:59:59.999Z"));
     });
 
     it("defaults to last 30 days when no dates provided", () => {

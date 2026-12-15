@@ -8,6 +8,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { CalendarIcon } from "lucide-react";
 import { DATE_PRESETS } from "@/actions/reports/types";
 import { useTranslations } from "next-intl";
+import { format, parseISO } from "date-fns";
 
 export function DateRangePicker() {
   const router = useRouter();
@@ -19,16 +20,17 @@ export function DateRangePicker() {
   const currentTo = searchParams.get("to");
 
   const [dateFrom, setDateFrom] = useState<Date | undefined>(
-    currentFrom ? new Date(currentFrom) : undefined
+    currentFrom ? parseISO(currentFrom) : undefined
   );
   const [dateTo, setDateTo] = useState<Date | undefined>(
-    currentTo ? new Date(currentTo) : undefined
+    currentTo ? parseISO(currentTo) : undefined
   );
 
   function applyDates(from: Date, to: Date) {
     const params = new URLSearchParams(searchParams.toString());
-    params.set("from", from.toISOString().split("T")[0]);
-    params.set("to", to.toISOString().split("T")[0]);
+    // The calendar days as picked, without a time-zone shift (the server reads them as whole days).
+    params.set("from", format(from, "yyyy-MM-dd"));
+    params.set("to", format(to, "yyyy-MM-dd"));
     router.push(`${pathname}?${params.toString()}`);
   }
 
