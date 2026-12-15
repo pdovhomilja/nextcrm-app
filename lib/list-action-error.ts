@@ -62,6 +62,14 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["User is not a partner", "userNotPartner"],
   ["Account not found", "accountNotFound"],
   ["Failed to update partner account", "partnerAccount"],
+  ["Maximum 10 active tokens allowed per user", "maxTokens"],
+  ["Unsupported IMAP port", "unsupportedImapPort"],
+  ["Connection timed out", "mailTimeout"],
+  ["Connection timed out. Check the host and port.", "mailTimeoutCheck"],
+  ["Authentication failed. Check the username and password.", "mailAuth"],
+  ["TLS error. Check the SSL setting for this port.", "mailTls"],
+  ["Could not connect to the mail server.", "mailConnect"],
+  ["Could not complete the connection to the mail server.", "mailIncomplete"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;

@@ -1,9 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
+import { withMonthNames } from "@/lib/reports/shown-names";
 import {
   getCampaignPerformance,
   getCampaignROI,
@@ -23,6 +24,7 @@ export default async function CampaignsReportPage({ searchParams }: Props) {
   const filters = parseSearchParamsToFilters(params);
   const scope = getReportScope(await requireAuthenticated());
   const t = await getTranslations("ReportsPage");
+  const locale = await getLocale();
 
   const [performance, campaignROI, topTemplates, targetGrowth] = await Promise.all([
     getCampaignPerformance(filters, scope),
@@ -41,20 +43,20 @@ export default async function CampaignsReportPage({ searchParams }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("campaigns.sent")}</p>
-          <p className="text-2xl font-bold mt-1">{performance.sent.toLocaleString()}</p>
+          <p className="text-2xl font-bold mt-1">{performance.sent.toLocaleString(locale)}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("campaigns.openRate")}</p>
-          <p className="text-2xl font-bold mt-1">{performance.openRate}%</p>
+          <p className="text-2xl font-bold mt-1">{(performance.openRate / 100).toLocaleString(locale, { style: "percent" })}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("campaigns.clickRate")}</p>
-          <p className="text-2xl font-bold mt-1">{performance.clickRate}%</p>
+          <p className="text-2xl font-bold mt-1">{(performance.clickRate / 100).toLocaleString(locale, { style: "percent" })}</p>
         </CardContent></Card>
       </div>
       <ReportChart data={campaignROI} titleKey="campaignROI" type="bar" />
       <ReportChart data={topTemplates} titleKey="topTemplates" type="bar" layout="horizontal" />
-      <ReportChart data={targetGrowth} titleKey="targetGrowth" type="area" />
+      <ReportChart data={withMonthNames(targetGrowth, locale)} titleKey="targetGrowth" type="area" />
     </ReportPageLayout>
   );
 }

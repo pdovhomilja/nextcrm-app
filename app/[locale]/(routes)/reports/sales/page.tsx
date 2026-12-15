@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { getDefaultCurrency, formatCurrency as formatCurrencyUtil } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -7,6 +7,7 @@ import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
+import { withMonthNames, withNames } from "@/lib/reports/shown-names";
 import {
   getRevenue,
   getPipelineValue,
@@ -29,6 +30,8 @@ export default async function SalesReportPage({ searchParams }: Props) {
   const filters = parseSearchParamsToFilters(params);
   const scope = getReportScope(await requireAuthenticated());
   const t = await getTranslations("ReportsPage");
+  const locale = await getLocale();
+  const tTable = await getTranslations("DataTable");
 
   const cookieStore = await cookies();
   const defaultCurrency = await getDefaultCurrency();
@@ -55,29 +58,29 @@ export default async function SalesReportPage({ searchParams }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.revenue")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(revenue), displayCurrency)}</p>
+          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(revenue), displayCurrency, locale)}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.pipeline")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(pipeline), displayCurrency)}</p>
+          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(pipeline), displayCurrency, locale)}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.avgDeal")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(avgDeal), displayCurrency)}</p>
+          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(avgDeal), displayCurrency, locale)}</p>
         </CardContent></Card>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.winRate")}</p>
-          <p className="text-2xl font-bold mt-1">{winLoss.rate}%</p>
+          <p className="text-2xl font-bold mt-1">{(winLoss.rate / 100).toLocaleString(locale, { style: "percent" })}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.cycleLength")}</p>
-          <p className="text-2xl font-bold mt-1">{cycleLength} {t("sales.days")}</p>
+          <p className="text-2xl font-bold mt-1">{t("sales.days", { count: cycleLength })}</p>
         </CardContent></Card>
       </div>
-      <ReportChart data={oppsByStage} titleKey="oppsByStage" type="bar" />
-      <ReportChart data={oppsByMonth} titleKey="oppsByMonth" type="area" />
+      <ReportChart data={withNames(oppsByStage, { Unassigned: tTable("unassigned") })} titleKey="oppsByStage" type="bar" />
+      <ReportChart data={withMonthNames(oppsByMonth, locale)} titleKey="oppsByMonth" type="area" />
     </ReportPageLayout>
   );
 }

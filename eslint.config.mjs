@@ -51,6 +51,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/documents/page.tsx",
   "app/[[]locale]/(routes)/documents/components/{batch-actions-bar,columns,data-table*,processing-status-badge}.tsx",
   "app/[[]locale]/(routes)/documents/data/*.tsx",
+  "app/[[]locale]/(routes)/emails/**/*.tsx",
   "app/[[]locale]/(routes)/invoices/page.tsx",
   "app/[[]locale]/(routes)/invoices/components/{invoices-table,status-badge}.tsx",
   "app/[[]locale]/(routes)/projects/page.tsx",
@@ -61,8 +62,12 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/projects/tasks/[[]userId]/*.tsx",
   "app/[[]locale]/(routes)/projects/tasks/viewtask/[[]taskId]/components/{columns,columns-task,data-table*}.tsx",
   "app/[[]locale]/(routes)/projects/tasks/viewtask/[[]taskId]/data/*.tsx",
+  "app/[[]locale]/(routes)/profile/components/{ApiTokens,EmailAccountsList}.tsx",
+  "app/[[]locale]/(routes)/profile/components/tabs/EmailAccountsTabContent.tsx",
+  "app/[[]locale]/(routes)/reports/**/*.tsx",
   "app/components/NoApiKeyDialog.tsx",
   "components/campaigns/ExportTargetsButton.tsx",
+  "components/reports/*.tsx",
   "components/modals/{AddTargetToListModal,CreateTargetListModal,alert-modal}.tsx",
 ];
 

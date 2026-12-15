@@ -23,6 +23,7 @@ const EmailRoute = async ({
   }
 
   const t = await getTranslations("ModuleMenu");
+  const tMail = await getTranslations("EmailsPage");
   const params = await searchParams;
 
   const layout = (await cookies()).get("react-resizable-panels:layout");
@@ -56,16 +57,16 @@ const EmailRoute = async ({
 
   if (connectedAccounts.length === 0) {
     return (
-      <Container title={t("emails")} description="Your connected mailboxes">
+      <Container title={t("emails")} description={tMail("description")}>
         <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
           <p className="text-muted-foreground text-sm">
-            You don&apos;t have any mailbox registered yet.
+            {tMail("noMailbox")}
           </p>
           <Link
             href="/profile"
             className="text-sm font-medium underline underline-offset-4"
           >
-            Go to your profile to set up your first mailbox
+            {tMail("setUpMailbox")}
           </Link>
         </div>
       </Container>
@@ -83,7 +84,7 @@ const EmailRoute = async ({
   return (
     <Container
       title={t("emails")}
-      description="Your connected mailboxes"
+      description={tMail("description")}
     >
       <Suspense fallback={<EmailsSkeleton />}>
         <MailComponent

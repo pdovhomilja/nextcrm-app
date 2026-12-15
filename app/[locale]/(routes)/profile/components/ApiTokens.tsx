@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { createApiToken, getApiTokens, deleteApiToken } from "@/actions/api-tokens";
+import { listErrorText } from "@/lib/list-action-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -20,6 +22,8 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 
+const TOKEN_PREFIX = "nxtc__";
+
 type TokenRow = {
   id: string;
   name: string;
@@ -30,6 +34,9 @@ type TokenRow = {
 };
 
 export function ApiTokens() {
+  const t = useTranslations("ProfilePage.apiTokens");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [name, setName] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
@@ -60,7 +67,7 @@ export function ApiTokens() {
       expiresAt: expiresAt ? new Date(expiresAt) : undefined,
     });
     setLoading(false);
-    if (res.error) { setError(res.error); return; }
+    if (res.error) { setError(listErrorText(tTable, res.error)); return; }
     setNewToken(res.data!.rawToken);
     setName("");
     setExpiresAt("");
@@ -68,7 +75,7 @@ export function ApiTokens() {
   }
 
   async function handleRevoke(tokenId: string) {
-    if (!confirm("Revoke this token? This cannot be undone.")) return;
+    if (!confirm(t("revokeConfirm"))) return;
     await deleteApiToken(tokenId);
     await load();
   }
@@ -81,22 +88,22 @@ export function ApiTokens() {
   }
 
   const active = tokens.filter(
-    (t) => !t.revokedAt && (!t.expiresAt || new Date(t.expiresAt) > new Date())
+    (token) => !token.revokedAt && (!token.expiresAt || new Date(token.expiresAt) > new Date())
   );
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>API Tokens</CardTitle>
+        <CardTitle>{t("title")}</CardTitle>
         <CardDescription>
-          Generate tokens to connect AI agents via MCP. Token prefix: <code>nxtc__</code>
+          {t.rich("description", { code: (chunks) => <code>{chunks}</code> })}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Generate form */}
         <div className="flex gap-2">
           <Input
-            placeholder="Token name (e.g. Claude Desktop)"
+            placeholder={t("namePlaceholder")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="max-w-xs"
@@ -106,10 +113,10 @@ export function ApiTokens() {
             value={expiresAt}
             onChange={(e) => setExpiresAt(e.target.value)}
             className="max-w-[160px]"
-            title="Optional expiry date"
+            title={t("expiryTitle")}
           />
           <Button onClick={handleCreate} disabled={loading || !name.trim()}>
-            {loading ? "Generating…" : "Generate"}
+            {t(loading ? "generating" : "generate")}
           </Button>
         </div>
         {error && <p className="text-sm text-destructive">{error}</p>}
@@ -119,27 +126,27 @@ export function ApiTokens() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Prefix</TableHead>
-                <TableHead>Created</TableHead>
-                <TableHead>Expires</TableHead>
+                <TableHead>{t("name")}</TableHead>
+                <TableHead>{t("prefix")}</TableHead>
+                <TableHead>{t("created")}</TableHead>
+                <TableHead>{t("expires")}</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
             <TableBody>
-              {active.map((t) => (
-                <TableRow key={t.id}>
-                  <TableCell>{t.name}</TableCell>
+              {active.map((token) => (
+                <TableRow key={token.id}>
+                  <TableCell>{token.name}</TableCell>
                   <TableCell className="font-mono text-sm">
-                    nxtc__{t.tokenPrefix}…
+                    <bdi>{TOKEN_PREFIX}{token.tokenPrefix}…</bdi>
                   </TableCell>
-                  <TableCell>{new Date(t.createdAt).toLocaleDateString()}</TableCell>
+                  <TableCell>{new Date(token.createdAt).toLocaleDateString(locale)}</TableCell>
                   <TableCell>
-                    {t.expiresAt ? new Date(t.expiresAt).toLocaleDateString() : "Never"}
+                    {token.expiresAt ? new Date(token.expiresAt).toLocaleDateString(locale) : t("never")}
                   </TableCell>
                   <TableCell>
-                    <Button variant="destructive" size="sm" onClick={() => handleRevoke(t.id)}>
-                      Revoke
+                    <Button variant="destructive" size="sm" onClick={() => handleRevoke(token.id)}>
+                      {t("revoke")}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -152,9 +159,9 @@ export function ApiTokens() {
         <Dialog open={!!newToken} onOpenChange={() => setNewToken(null)}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Token Created</DialogTitle>
+              <DialogTitle>{t("createdTitle")}</DialogTitle>
               <DialogDescription>
-                Copy this token now. It will not be shown again.
+                {t("createdDescription")}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-3">
@@ -162,7 +169,7 @@ export function ApiTokens() {
                 {newToken}
               </code>
               <Button onClick={handleCopy} className="w-full">
-                {copied ? "Copied!" : "Copy to clipboard"}
+                {t(copied ? "copied" : "copy")}
               </Button>
             </div>
           </DialogContent>

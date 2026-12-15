@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { addDays, nextSaturday } from "date-fns";
 import { format, addHours } from "date-fns";
 
@@ -41,6 +42,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 import { getEmail, deleteEmail } from "@/actions/emails/messages";
 import { ComposeModal } from "@/app/[locale]/(routes)/emails/components/ComposeModal";
@@ -51,7 +53,11 @@ interface MailDisplayProps {
 }
 
 export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
+  const t = useTranslations("EmailsPage.message");
+  const tMail = useTranslations("EmailsPage");
+  const locale = useLocale();
   const today = new Date();
+  const snoozeTime = (date: Date) => date.toLocaleString(locale, { weekday: "short", hour: "numeric", minute: "2-digit" });
   const router = useRouter();
 
   const [fetchedEmail, setFullEmail] = useState<Awaited<ReturnType<typeof getEmail>> | null>(null);
@@ -91,19 +97,19 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" disabled={!mail}>
                 <Archive className="h-4 w-4" />
-                <span className="sr-only">Archive</span>
+                <span className="sr-only">{t("archive")}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Archive</TooltipContent>
+            <TooltipContent>{t("archive")}</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" disabled={!mail}>
                 <ArchiveX className="h-4 w-4" />
-                <span className="sr-only">Move to junk</span>
+                <span className="sr-only">{t("junk")}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Move to junk</TooltipContent>
+            <TooltipContent>{t("junk")}</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -114,10 +120,10 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 onClick={handleDelete}
               >
                 <Trash2 className="h-4 w-4" />
-                <span className="sr-only">Move to trash</span>
+                <span className="sr-only">{t("trash")}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Move to trash</TooltipContent>
+            <TooltipContent>{t("trash")}</TooltipContent>
           </Tooltip>
           <Separator orientation="vertical" className="mx-1 h-6" />
           <Tooltip>
@@ -126,48 +132,48 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 <TooltipTrigger asChild>
                   <Button variant="ghost" size="icon" disabled={!mail}>
                     <Clock className="h-4 w-4" />
-                    <span className="sr-only">Snooze</span>
+                    <span className="sr-only">{t("snooze")}</span>
                   </Button>
                 </TooltipTrigger>
               </PopoverTrigger>
               <PopoverContent className="flex w-[535px] p-0">
                 <div className="flex flex-col gap-2 border-e px-2 py-4">
-                  <div className="px-4 text-sm font-medium">Snooze until</div>
+                  <div className="px-4 text-sm font-medium">{t("snoozeUntil")}</div>
                   <div className="grid min-w-[250px] gap-1">
                     <Button
                       variant="ghost"
                       className="justify-start font-normal"
                     >
-                      Later today{" "}
+                      {t("laterToday")}{" "}
                       <span className="ms-auto text-muted-foreground">
-                        {format(addHours(today, 4), "E, h:m b")}
+                        {snoozeTime(addHours(today, 4))}
                       </span>
                     </Button>
                     <Button
                       variant="ghost"
                       className="justify-start font-normal"
                     >
-                      Tomorrow
+                      {t("tomorrow")}
                       <span className="ms-auto text-muted-foreground">
-                        {format(addDays(today, 1), "E, h:m b")}
+                        {snoozeTime(addDays(today, 1))}
                       </span>
                     </Button>
                     <Button
                       variant="ghost"
                       className="justify-start font-normal"
                     >
-                      This weekend
+                      {t("thisWeekend")}
                       <span className="ms-auto text-muted-foreground">
-                        {format(nextSaturday(today), "E, h:m b")}
+                        {snoozeTime(nextSaturday(today))}
                       </span>
                     </Button>
                     <Button
                       variant="ghost"
                       className="justify-start font-normal"
                     >
-                      Next week
+                      {t("nextWeek")}
                       <span className="ms-auto text-muted-foreground">
-                        {format(addDays(today, 7), "E, h:m b")}
+                        {snoozeTime(addDays(today, 7))}
                       </span>
                     </Button>
                   </div>
@@ -177,7 +183,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 </div>
               </PopoverContent>
             </Popover>
-            <TooltipContent>Snooze</TooltipContent>
+            <TooltipContent>{t("snooze")}</TooltipContent>
           </Tooltip>
         </div>
         <div className="ms-auto flex items-center gap-2">
@@ -190,21 +196,21 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
                     <Reply className="h-4 w-4 rtl:-scale-x-100" />
-                    <span className="sr-only">Reply</span>
+                    <span className="sr-only">{t("reply")}</span>
                   </Button>
                 }
               />
             </TooltipTrigger>
-            <TooltipContent>Reply</TooltipContent>
+            <TooltipContent>{t("reply")}</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button variant="ghost" size="icon" disabled={!mail}>
                 <ReplyAll className="h-4 w-4 rtl:-scale-x-100" />
-                <span className="sr-only">Reply all</span>
+                <span className="sr-only">{t("replyAll")}</span>
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Reply all</TooltipContent>
+            <TooltipContent>{t("replyAll")}</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -215,12 +221,12 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 trigger={
                   <Button variant="ghost" size="icon" disabled={!mail}>
                     <Forward className="h-4 w-4 rtl:-scale-x-100" />
-                    <span className="sr-only">Forward</span>
+                    <span className="sr-only">{t("forward")}</span>
                   </Button>
                 }
               />
             </TooltipTrigger>
-            <TooltipContent>Forward</TooltipContent>
+            <TooltipContent>{t("forward")}</TooltipContent>
           </Tooltip>
         </div>
         <Separator orientation="vertical" className="mx-2 h-6" />
@@ -228,14 +234,14 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" disabled={!mail}>
               <MoreVertical className="h-4 w-4" />
-              <span className="sr-only">More</span>
+              <span className="sr-only">{t("more")}</span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem>Mark as unread</DropdownMenuItem>
-            <DropdownMenuItem>Star thread</DropdownMenuItem>
-            <DropdownMenuItem>Add label</DropdownMenuItem>
-            <DropdownMenuItem>Mute thread</DropdownMenuItem>
+            <DropdownMenuItem>{t("markUnread")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("star")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("addLabel")}</DropdownMenuItem>
+            <DropdownMenuItem>{t("mute")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -250,25 +256,25 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
               </Avatar>
               <div className="grid gap-1">
                 <div className="font-semibold">
-                  {fullEmail?.fromName ?? fullEmail?.fromEmail ?? "(unknown)"}
+                  {fullEmail?.fromName ?? fullEmail?.fromEmail ?? t("unknown")}
                 </div>
                 <div className="line-clamp-1 text-xs">
-                  {fullEmail?.subject ?? "(no subject)"}
+                  {fullEmail?.subject ?? tMail("noSubject")}
                 </div>
                 <div className="line-clamp-1 text-xs">
-                  <span className="font-medium">From:</span>{" "}
+                  <span className="font-medium">{t("from")}</span>{" "}
                   {fullEmail?.fromEmail ?? ""}
                 </div>
                 {Array.isArray(fullEmail?.toRecipients) && fullEmail.toRecipients.length > 0 && (
                   <div className="line-clamp-1 text-xs">
-                    <span className="font-medium">To:</span>{" "}
+                    <span className="font-medium">{t("to")}</span>{" "}
                     {(fullEmail.toRecipients as { name?: string; email: string }[])
                       .map((r) => r.name ?? r.email).join(", ")}
                   </div>
                 )}
                 {Array.isArray(fullEmail?.ccRecipients) && fullEmail.ccRecipients.length > 0 && (
                   <div className="line-clamp-1 text-xs">
-                    <span className="font-medium">CC:</span>{" "}
+                    <span className="font-medium">{t("cc")}</span>{" "}
                     {(fullEmail.ccRecipients as { name?: string; email: string }[])
                       .map((r) => r.name ?? r.email).join(", ")}
                   </div>
@@ -277,7 +283,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
             </div>
             {fullEmail?.sentAt && (
               <div className="ms-auto text-xs text-muted-foreground">
-                {format(new Date(fullEmail.sentAt), "PPpp")}
+                {format(new Date(fullEmail.sentAt), "PPpp", { locale: dateFnsLocale(locale) })}
               </div>
             )}
           </div>
@@ -290,11 +296,11 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 referrerPolicy="no-referrer"
                 className="w-full border-0"
                 style={{ height: "600px", maxHeight: "600px" }}
-                title="Email body"
+                title={t("body")}
               />
             ) : (
               <pre className="whitespace-pre-wrap p-4 text-sm font-sans">
-                {fullEmail?.bodyText ?? (fullEmail ? "(No content)" : "Loading...")}
+                {fullEmail?.bodyText ?? t(fullEmail ? "noContent" : "loading")}
               </pre>
             )}
           </div>
@@ -304,18 +310,17 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
               <div className="grid gap-4">
                 <Textarea
                   className="p-4"
-                  placeholder={`Reply to ${fullEmail?.fromName ?? fullEmail?.fromEmail ?? "..."}...`}
+                  placeholder={t("replyTo", { name: fullEmail?.fromName ?? fullEmail?.fromEmail ?? "..." })}
                 />
                 <div className="flex items-center">
                   <Label
                     htmlFor="mute"
                     className="flex items-center gap-2 text-xs font-normal"
                   >
-                    <Switch id="mute" aria-label="Mute thread" /> Mute this
-                    thread
+                    <Switch id="mute" aria-label={t("mute")} /> {t("muteThis")}
                   </Label>
                   <Button size="sm" className="ms-auto">
-                    Send
+                    {t("send")}
                   </Button>
                 </div>
               </div>
@@ -324,7 +329,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
         </div>
       ) : (
         <div className="p-8 text-center text-muted-foreground">
-          No message selected
+          {t("none")}
         </div>
       )}
     </div>

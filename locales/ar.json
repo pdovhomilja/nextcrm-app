@@ -415,6 +415,64 @@
         "admin": "مسؤول",
         "partner": "شريك"
       }
+    },
+    "emailAccounts": {
+      "title": "حسابات البريد",
+      "empty": "لا توجد حسابات بريد مرتبطة.",
+      "lastSynced": "آخر مزامنة: {date}",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "sync": "مزامنة",
+      "syncing": "جارٍ المزامنة…",
+      "delete": "حذف",
+      "deleteConfirm": "هل تريد حذف حساب البريد هذا وجميع الرسائل المتزامنة؟",
+      "add": "إضافة حساب بريد",
+      "dialog": {
+        "gmailTitle": "ربط حساب Gmail",
+        "imapTitle": "ربط حساب IMAP",
+        "gmail": "ربط Gmail",
+        "other": "خادم IMAP آخر",
+        "label": "التسمية (مثل: بريد العمل)",
+        "imapHost": "خادم IMAP",
+        "imapPort": "منفذ IMAP",
+        "smtpHost": "خادم SMTP",
+        "smtpPort": "منفذ SMTP",
+        "username": "اسم المستخدم / البريد الإلكتروني",
+        "gmailHint": "يتطلب Gmail <b>كلمة مرور تطبيق من 16 حرفًا</b>، ولن تعمل كلمة مرور Gmail العادية. <a>أنشئ واحدة هنا</a> (حساب Google ← الأمان ← كلمات مرور التطبيقات) ثم أدخلها أدناه.",
+        "appPassword": "كلمة مرور التطبيق (16 حرفًا)",
+        "password": "كلمة المرور",
+        "sentFolder": "اسم مجلد البريد المرسل",
+        "sentFolderPlaceholder": "مثل Sent أو [Gmail]/Sent Mail",
+        "discover": "البحث عن المجلدات",
+        "discovering": "جارٍ البحث…",
+        "selfSigned": "السماح بشهادات TLS الموقعة ذاتيًا",
+        "selfSignedHint": "معطّل افتراضيًا. فعّله فقط لخادم بريد تديره بنفسك ويستخدم شهادة موقعة ذاتيًا.",
+        "test": "اختبار الاتصال",
+        "testing": "جارٍ الاختبار…",
+        "testOk": "تم الاتصال بنجاح",
+        "save": "حفظ",
+        "imapSsl": "تشفير SSL لـ IMAP",
+        "smtpSsl": "تشفير SSL لـ SMTP"
+      }
+    },
+    "apiTokens": {
+      "title": "رموز API",
+      "description": "أنشئ رموزًا لربط وكلاء الذكاء الاصطناعي عبر MCP. بادئة الرمز: <code>nxtc__</code>",
+      "namePlaceholder": "اسم الرمز (مثل Claude Desktop)",
+      "expiryTitle": "تاريخ انتهاء الصلاحية (اختياري)",
+      "generate": "إنشاء",
+      "generating": "جارٍ الإنشاء…",
+      "name": "الاسم",
+      "prefix": "البادئة",
+      "created": "تاريخ الإنشاء",
+      "expires": "تنتهي صلاحيته",
+      "never": "أبدًا",
+      "revoke": "إبطال",
+      "revokeConfirm": "هل تريد إبطال هذا الرمز؟ لا يمكن التراجع عن ذلك.",
+      "createdTitle": "تم إنشاء الرمز",
+      "createdDescription": "انسخ الرمز الآن. لن يظهر مرة أخرى.",
+      "copy": "نسخ إلى الحافظة",
+      "copied": "تم النسخ"
     }
   },
   "ProfileForm": {
@@ -837,13 +895,13 @@
       "avgDeal": "متوسط حجم الصفقة",
       "winRate": "معدل الفوز",
       "cycleLength": "متوسط دورة البيع",
-      "days": "أيام"
+      "days": "{count, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
     },
     "leads": {
       "title": "تقارير العملاء المحتملين وجهات الاتصال",
       "description": "تحليلات توليد العملاء المحتملين وجهات الاتصال",
       "conversionRate": "معدل التحويل",
-      "converted": "محوَّل"
+      "converted": "حُوِّل {converted} من أصل {leads}"
     },
     "accounts": {
       "title": "تقارير الحسابات",
@@ -920,7 +978,12 @@
       "targetGrowth": "نمو قوائم الأهداف",
       "activeByYear": "المستخدمون النشطون حسب السنة",
       "name": "الاسم",
-      "value": "القيمة"
+      "value": "القيمة",
+      "series": {
+        "Number": "العدد",
+        "Created": "المنشأة",
+        "Completed": "المكتملة"
+      }
     },
     "toolbar": {
       "exportCSV": "تصدير CSV",
@@ -959,6 +1022,22 @@
     "savedReports": {
       "placeholder": "التقارير المحفوظة...",
       "shared": "مشترك"
+    },
+    "unknown": "غير محدد",
+    "activityTypes": {
+      "call": "مكالمة",
+      "meeting": "اجتماع",
+      "note": "ملاحظة",
+      "email": "رسالة بريد",
+      "visit": "زيارة"
+    },
+    "categories": {
+      "sales": "المبيعات",
+      "leads": "العملاء المحتملون",
+      "accounts": "الحسابات",
+      "activity": "النشاط",
+      "campaigns": "الحملات",
+      "users": "المستخدمون"
     }
   },
   "InvoicesPage": {
@@ -1628,7 +1707,15 @@
       "userNotFound": "لم يُعثر على المستخدم",
       "accountNotFound": "لم يُعثر على الحساب",
       "userNotPartner": "المستخدم ليس شريكًا",
-      "partnerAccount": "تعذّر تحديث حساب الشريك"
+      "partnerAccount": "تعذّر تحديث حساب الشريك",
+      "unsupportedImapPort": "منفذ IMAP غير مدعوم",
+      "mailTimeout": "انتهت مهلة الاتصال",
+      "mailTimeoutCheck": "انتهت مهلة الاتصال. تحقق من الخادم والمنفذ.",
+      "mailAuth": "فشلت المصادقة. تحقق من اسم المستخدم وكلمة المرور.",
+      "mailTls": "خطأ في TLS. تحقق من إعداد SSL لهذا المنفذ.",
+      "mailConnect": "تعذّر الاتصال بخادم البريد.",
+      "mailIncomplete": "تعذّر إتمام الاتصال بخادم البريد.",
+      "maxTokens": "الحد الأقصى 10 رموز نشطة لكل مستخدم"
     }
   },
   "CampaignsPage": {
@@ -2050,6 +2137,66 @@
       "vat_total": "ضريبة القيمة المضافة",
       "web_form": "نموذج الويب",
       "website": "الموقع الإلكتروني"
+    }
+  },
+  "EmailsPage": {
+    "description": "صناديق بريدك المرتبطة",
+    "noMailbox": "لم تربط أي صندوق بريد بعد.",
+    "setUpMailbox": "انتقل إلى ملفك الشخصي لإعداد أول صندوق بريد",
+    "selectAccount": "اختيار الحساب",
+    "selectAccountPlaceholder": "اختر حسابًا",
+    "compose": "إنشاء رسالة",
+    "inbox": "البريد الوارد",
+    "sent": "البريد المرسل",
+    "allMail": "الكل",
+    "unread": "غير المقروءة",
+    "search": "بحث",
+    "unknownSender": "مرسل غير معروف",
+    "noSubject": "(بلا موضوع)",
+    "previous": "السابق",
+    "next": "التالي",
+    "message": {
+      "archive": "أرشفة",
+      "junk": "نقل إلى البريد غير المرغوب فيه",
+      "trash": "نقل إلى سلة المهملات",
+      "snooze": "تأجيل",
+      "snoozeUntil": "تأجيل حتى",
+      "laterToday": "لاحقًا اليوم",
+      "tomorrow": "غدًا",
+      "thisWeekend": "نهاية هذا الأسبوع",
+      "nextWeek": "الأسبوع القادم",
+      "reply": "رد",
+      "replyAll": "رد على الكل",
+      "forward": "إعادة توجيه",
+      "more": "المزيد",
+      "markUnread": "وضع علامة كغير مقروء",
+      "star": "تمييز المحادثة بنجمة",
+      "addLabel": "إضافة تصنيف",
+      "mute": "كتم المحادثة",
+      "muteThis": "كتم هذه المحادثة",
+      "unknown": "(غير معروف)",
+      "from": "من:",
+      "to": "إلى:",
+      "cc": "نسخة:",
+      "body": "محتوى الرسالة",
+      "noContent": "(بلا محتوى)",
+      "loading": "جارٍ التحميل...",
+      "replyTo": "الرد على {name}...",
+      "send": "إرسال",
+      "none": "لم تُحدَّد أي رسالة"
+    },
+    "composeDialog": {
+      "new": "رسالة جديدة",
+      "reply": "رد",
+      "forward": "إعادة توجيه",
+      "to": "إلى",
+      "cc": "نسخة",
+      "subject": "الموضوع",
+      "message": "الرسالة",
+      "send": "إرسال",
+      "sending": "جارٍ الإرسال…",
+      "failed": "فشل الإرسال",
+      "original": "الرسالة الأصلية"
     }
   }
 }

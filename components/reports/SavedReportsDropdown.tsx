@@ -34,7 +34,7 @@ export function SavedReportsDropdown({ category }: SavedReportsDropdownProps) {
     <Select onValueChange={handleSelect}>
       <SelectTrigger className="w-[200px]"><SelectValue placeholder={t("placeholder")} /></SelectTrigger>
       <SelectContent>
-        {configs.map((c) => (<SelectItem key={c.id} value={c.id}>{c.name} {c.isShared ? `(${t("shared")})` : ""}</SelectItem>))}
+        {configs.map((c) => (<SelectItem key={c.id} value={c.id}><bdi>{c.name}</bdi> {c.isShared ? `(${t("shared")})` : ""}</SelectItem>))}
       </SelectContent>
     </Select>
   );

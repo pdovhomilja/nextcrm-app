@@ -23,6 +23,7 @@ type ScheduleDialogProps = { open: boolean; onOpenChange: (open: boolean) => voi
 
 export function ScheduleDialog({ open, onOpenChange }: ScheduleDialogProps) {
   const t = useTranslations("ReportsPage.scheduleDialog");
+  const tCategory = useTranslations("ReportsPage.categories");
   const [configs, setConfigs] = useState<{ id: string; name: string; category: string }[]>([]);
   const [selectedConfigId, setSelectedConfigId] = useState("");
   const [frequency, setFrequency] = useState("weekly_mon");
@@ -63,7 +64,7 @@ export function ScheduleDialog({ open, onOpenChange }: ScheduleDialogProps) {
             <Select value={selectedConfigId} onValueChange={setSelectedConfigId}>
               <SelectTrigger><SelectValue placeholder={t("selectReport")} /></SelectTrigger>
               <SelectContent>
-                {configs.map((c) => (<SelectItem key={c.id} value={c.id}>{c.name} ({c.category})</SelectItem>))}
+                {configs.map((c) => (<SelectItem key={c.id} value={c.id}><bdi>{c.name}</bdi> ({tCategory(c.category)})</SelectItem>))}
               </SelectContent>
             </Select>
           </div>
@@ -95,8 +96,7 @@ export function ScheduleDialog({ open, onOpenChange }: ScheduleDialogProps) {
             <Select value={format} onValueChange={(v) => setFormat(v as ExportFormat)}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="csv">CSV</SelectItem>
-                <SelectItem value="pdf">PDF</SelectItem>
+                {["csv", "pdf"].map((f) => (<SelectItem key={f} value={f}>{f.toUpperCase()}</SelectItem>))}
                 <SelectItem value="both">{t("both")}</SelectItem>
               </SelectContent>
             </Select>
