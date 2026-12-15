@@ -5,19 +5,7 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
-import { withRestoredState } from "@/lib/audit-log-restored";
-
-// Audit entity types that can be restored, and the model that holds each.
-const RESTORABLE_MODELS: Record<string, string> = {
-  account: "crm_Accounts",
-  contact: "crm_Contacts",
-  lead: "crm_Leads",
-  opportunity: "crm_Opportunities",
-  contract: "crm_Contracts",
-  target: "crm_Targets",
-  target_list: "crm_TargetLists",
-  product: "crm_Products",
-};
+import { RESTORABLE_MODELS, withRestoredState } from "@/lib/audit-log-restored";
 
 interface AuditLogAdminFilters {
   entityType?: string;

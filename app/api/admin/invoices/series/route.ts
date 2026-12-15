@@ -5,6 +5,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { prismadb } from "@/lib/prisma";
+import { seriesTemplateError } from "@/lib/invoices/numbering";
 
 async function ensureAdmin(): Promise<NextResponse | null> {
   try {
@@ -43,6 +44,9 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
+
+  const templateError = seriesTemplateError(prefixTemplate, resetPolicy ?? "YEARLY");
+  if (templateError) return NextResponse.json({ error: templateError }, { status: 400 });
 
   const series = await prismadb.invoice_Series.create({
     data: {

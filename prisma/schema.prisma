@@ -1941,6 +1941,7 @@ model Invoices {
   attachments           Invoice_Attachments[]
 
   @@unique([seriesId, number])
+  @@index([number])
   @@index([accountId])
   @@index([status])
   @@index([issueDate])
@@ -2036,6 +2037,7 @@ model Invoice_Series {
   prefixTemplate  String
   resetPolicy     String   @default("YEARLY")
   currentYear     Int?
+  currentMonth    Int?
   counter         Int      @default(0)
   isDefault       Boolean  @default(false)
   active          Boolean  @default(true)

@@ -48,8 +48,6 @@ jest.mock("@/lib/prisma", () => ({
       update: jest.fn(),
       delete: jest.fn(),
     },
-    crm_Contacts: { updateMany: jest.fn() },
-    crm_Leads: { updateMany: jest.fn() },
     $transaction: jest.fn(),
   },
 }));
@@ -117,29 +115,17 @@ describe("updateConfigValue", () => {
   });
 });
 
+// The rest of deleteConfigValue is tested on Postgres in __tests__/crm/settings-replacement-db.test.ts
 describe("deleteConfigValue", () => {
-  it("deletes directly when no replacement needed", async () => {
-    (mockPrisma.crm_Contact_Types.delete as jest.Mock).mockResolvedValue({});
-    await deleteConfigValue("contactType", "id-1");
-    expect(mockPrisma.crm_Contact_Types.delete).toHaveBeenCalledWith({
-      where: { id: "id-1" },
-    });
-  });
-
-  it("reassigns and deletes in transaction when replacementId provided", async () => {
-    (mockPrisma.$transaction as jest.Mock).mockResolvedValue([]);
-    await deleteConfigValue("contactType", "id-1", "id-2");
-    expect(mockPrisma.$transaction).toHaveBeenCalled();
-  });
-
   it("rejects if replacementId equals id", async () => {
     await expect(deleteConfigValue("contactType", "id-1", "id-1")).rejects.toThrow();
   });
 
-  it("throws when replacementId provided for type without reassignment support", async () => {
-    await expect(deleteConfigValue("industry", "id-1", "id-2")).rejects.toThrow(
-      "Config type does not support reassignment"
-    );
+  it("refuses to delete the last value", async () => {
+    const values = { count: jest.fn().mockResolvedValue(1), delete: jest.fn() };
+    (mockPrisma.$transaction as jest.Mock).mockImplementation((run) => run({ crm_Contact_Types: values }));
+    expect(await deleteConfigValue("contactType", "id-1")).toEqual({ error: "lastValue" });
+    expect(values.delete).not.toHaveBeenCalled();
   });
 });
 

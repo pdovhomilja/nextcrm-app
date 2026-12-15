@@ -663,6 +663,7 @@
       "deleteInUse": "{count, plural, one {Tuto hodnotu používá # záznam.} few {Tuto hodnotu používají # záznamy.} other {Tuto hodnotu používá # záznamů.}} Před smazáním vyberte náhradu.",
       "selectReplacement": "Vyberte náhradu…",
       "replacementRequired": "Před smazáním vyberte náhradu",
+      "replacementOtherTrigger": "Tyto fáze spouštějí různé automatizace. Vyberte fázi se stejným spouštěčem automatizace, nebo spouštěč nejdřív změňte.",
       "reassignAndDelete": "Nahradit a smazat",
       "deleting": "Mažu…",
       "deleted": "Hodnota byla smazána",
@@ -1159,8 +1160,11 @@
       "delete": "Smazat řadu",
       "empty": "Nejsou nastaveny žádné řady",
       "namePlaceholder": "např. Běžné faktury",
-      "prefixPlaceholder": "např. FV-'{YYYY}'-",
-      "prefixHint": "Rok zapište jako '{YYYY}', měsíc jako '{MM}'",
+      "prefixPlaceholder": "např. FV-'{YYYY}'-'{####}'",
+      "prefixHint": "Rok zapište jako '{YYYY}', měsíc jako '{MM}' a pořadové číslo jako '{####}'",
+      "templateNoNumber": "Šablona musí obsahovat pořadové číslo, například '{####}'",
+      "templateNoYear": "Při ročním restartu musí šablona obsahovat '{YYYY}', jinak by se čísla opakovala",
+      "templateNoMonth": "Při měsíčním restartu musí šablona obsahovat '{YYYY}' a '{MM}', jinak by se čísla opakovala",
       "resetPolicies": {
         "YEARLY": "Ročně",
         "MONTHLY": "Měsíčně",
@@ -1171,6 +1175,7 @@
       "saveFailed": "Řadu se nepodařilo uložit",
       "deleteConfirm": "Smazat tuto řadu?",
       "deleted": "Řada byla smazána",
+      "seriesInUse": "Z této řady už mají faktury čísla, proto ji nelze smazat. Místo toho ji upravte a vypněte volbu Aktivní.",
       "deleteFailed": "Řadu se nepodařilo smazat"
     },
     "settings": {

@@ -660,6 +660,7 @@
       "deleteInUse": "{count, plural, one {# post} other {# poster}} bruker denne verdien. Velg en erstatning før du sletter.",
       "selectReplacement": "Velg erstatning…",
       "replacementRequired": "Velg en erstatning før du sletter",
+      "replacementOtherTrigger": "De to fasene starter ulike automatiseringer. Velg en fase med samme automatiseringsutløser, eller endre utløseren først.",
       "reassignAndDelete": "Erstatt og slett",
       "deleting": "Sletter…",
       "deleted": "Verdien er slettet",
@@ -1156,8 +1157,11 @@
       "delete": "Slett serie",
       "empty": "Ingen serier er satt opp",
       "namePlaceholder": "f.eks. Standardfakturaer",
-      "prefixPlaceholder": "f.eks. INV-'{YYYY}'-",
-      "prefixHint": "Bruk '{YYYY}' for år, '{MM}' for måned",
+      "prefixPlaceholder": "f.eks. INV-'{YYYY}'-'{####}'",
+      "prefixHint": "Bruk '{YYYY}' for år, '{MM}' for måned og '{####}' for løpenummer",
+      "templateNoNumber": "Malen må ha et løpenummer, for eksempel '{####}'",
+      "templateNoYear": "Med årlig nullstilling må malen ha '{YYYY}', ellers blir numre gjentatt",
+      "templateNoMonth": "Med månedlig nullstilling må malen ha '{YYYY}' og '{MM}', ellers blir numre gjentatt",
       "resetPolicies": {
         "YEARLY": "Årlig",
         "MONTHLY": "Månedlig",
@@ -1168,6 +1172,7 @@
       "saveFailed": "Kunne ikke lagre serien",
       "deleteConfirm": "Slette denne serien?",
       "deleted": "Serien er slettet",
+      "seriesInUse": "Fakturaer har allerede numre fra denne serien, så den kan ikke slettes. Rediger den og slå av Aktiv i stedet.",
       "deleteFailed": "Kunne ikke slette serien"
     },
     "settings": {

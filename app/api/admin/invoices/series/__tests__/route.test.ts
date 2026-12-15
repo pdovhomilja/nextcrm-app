@@ -69,7 +69,7 @@ describe("GET /api/admin/invoices/series", () => {
 });
 
 describe("POST /api/admin/invoices/series", () => {
-  const body = { name: "S", prefixTemplate: "INV-" };
+  const body = { name: "S", prefixTemplate: "INV-{YYYY}-{####}" };
 
   it("returns 401 when unauthenticated", async () => {
     mockedGetSession.mockResolvedValue(null as any);

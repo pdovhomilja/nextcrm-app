@@ -10,9 +10,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import type { AuditAction, AuditEntityType } from "@/lib/audit-log";
 
-const ENTITY_TYPES = ["account", "contact", "lead", "opportunity", "contract", "target", "target_list", "product"] as const;
-const ACTIONS = ["created", "updated", "deleted", "restored", "relation_added", "relation_removed"] as const;
+// Records, so that the compiler asks for a new type or action here
+const ENTITY_TYPES = Object.keys({
+  account: true, contact: true, lead: true, opportunity: true, contract: true, target: true, target_list: true, product: true,
+  account_product: true, opportunity_line_item: true, contract_line_item: true, order: true, price_list: true,
+  price_list_rule: true, product_category: true, user: true, plugin: true,
+} satisfies Record<AuditEntityType, true>);
+const ACTIONS = Object.keys({
+  created: true, updated: true, deleted: true, restored: true, relation_added: true, relation_removed: true, imported: true,
+  cancelled: true, installed: true, uninstalled: true, enabled: true, disabled: true, settings_changed: true, upgraded: true,
+} satisfies Record<AuditAction, true>);
 
 interface AdminFiltersProps {
   entityType?: string;
