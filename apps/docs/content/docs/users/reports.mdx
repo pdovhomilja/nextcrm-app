@@ -9,6 +9,8 @@ Open **Reports** in the sidebar. It has a dashboard and six detailed reports: **
 
 Every report page has a date range at the top. Choose **Last 7 days**, **Last 30 days**, **Last 90 days**, **Year to date**, or **All time**. For other dates, click **Custom** and pick **From** and **To**. Without a choice, reports cover the last 30 days.
 
+The range covers whole days, the first and the last included. Days are counted in UTC, the same as the months in the charts, so a record created shortly after midnight local time east of Greenwich can fall on the previous day.
+
 The range is kept in the page address, so you can bookmark or share a report with its dates.
 
 Money values use the display currency picked in the header. See [Getting started](/docs/users/getting-started).
@@ -36,7 +38,7 @@ Each card shows the change against the previous period of the same length, as a 
 
 ## Export a report
 
-On any detailed report, click **Export CSV** or **Export PDF**. The file covers the date range you have selected. In the CSV file, a name that a spreadsheet would run as a formula gets an apostrophe in front; the numbers are written as they are. The headings, months, and placeholder names such as "Unassigned" in the files are in English in every language.
+On any detailed report, click **Export CSV** or **Export PDF**. The file covers the date range you have selected. In the CSV file, a name that a spreadsheet would run as a formula gets an apostrophe in front; the numbers are written as they are. The headings, months, and placeholder names such as "Unassigned" in the files are in English in every language. If the export fails, a message says so and no file is saved.
 
 <Callout type="info">
 With the user role you cannot open or export the **Users** report.
