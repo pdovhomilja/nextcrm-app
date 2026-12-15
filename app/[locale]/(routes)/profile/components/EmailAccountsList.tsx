@@ -117,11 +117,18 @@ export function EmailAccountsList({ accounts }: { accounts: Account[] }) {
   }
 
   async function handleCreate() {
-    await createEmailAccount({
-      ...form,
-      imapPort: Number(form.imapPort),
-      smtpPort: Number(form.smtpPort),
-    });
+    setTestResult(null);
+    try {
+      await createEmailAccount({
+        ...form,
+        imapPort: Number(form.imapPort),
+        smtpPort: Number(form.smtpPort),
+      });
+    } catch {
+      // The server's reason can name the host; the form already shows what was entered.
+      setTestResult(`✗ ${t("dialog.saveFailed")}`);
+      return;
+    }
     setOpen(false);
     refresh();
   }

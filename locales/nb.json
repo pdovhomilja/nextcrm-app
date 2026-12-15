@@ -452,7 +452,8 @@
         "testOk": "Tilkoblingen var vellykket",
         "save": "Lagre",
         "imapSsl": "SSL for IMAP",
-        "smtpSsl": "SSL for SMTP"
+        "smtpSsl": "SSL for SMTP",
+        "saveFailed": "Kontoen kunne ikke lagres. Sjekk opplysningene og prøv igjen."
       }
     },
     "apiTokens": {
@@ -2046,30 +2047,14 @@
     "sent": "Sendt",
     "allMail": "Alle",
     "unread": "Uleste",
-    "search": "Søk",
     "unknownSender": "Ukjent avsender",
     "noSubject": "(uten emne)",
     "previous": "Forrige",
     "next": "Neste",
     "message": {
-      "archive": "Arkiver",
-      "junk": "Flytt til søppelpost",
       "trash": "Flytt til papirkurven",
-      "snooze": "Utsett",
-      "snoozeUntil": "Utsett til",
-      "laterToday": "Senere i dag",
-      "tomorrow": "I morgen",
-      "thisWeekend": "I helgen",
-      "nextWeek": "Neste uke",
       "reply": "Svar",
-      "replyAll": "Svar alle",
       "forward": "Videresend",
-      "more": "Mer",
-      "markUnread": "Merk som ulest",
-      "star": "Stjernemerk samtalen",
-      "addLabel": "Legg til etikett",
-      "mute": "Demp samtalen",
-      "muteThis": "Demp denne samtalen",
       "unknown": "(ukjent)",
       "from": "Fra:",
       "to": "Til:",
@@ -2077,8 +2062,6 @@
       "body": "E-postens innhold",
       "noContent": "(Uten innhold)",
       "loading": "Laster...",
-      "replyTo": "Svar til {name}...",
-      "send": "Send",
       "none": "Ingen melding er valgt"
     },
     "composeDialog": {

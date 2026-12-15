@@ -452,7 +452,8 @@
         "testOk": "Verbindung erfolgreich",
         "save": "Speichern",
         "imapSsl": "SSL für IMAP",
-        "smtpSsl": "SSL für SMTP"
+        "smtpSsl": "SSL für SMTP",
+        "saveFailed": "Das Konto konnte nicht gespeichert werden. Prüfen Sie die Angaben und versuchen Sie es erneut."
       }
     },
     "apiTokens": {
@@ -2046,30 +2047,14 @@
     "sent": "Gesendet",
     "allMail": "Alle",
     "unread": "Ungelesen",
-    "search": "Suchen",
     "unknownSender": "Unbekannt",
     "noSubject": "(kein Betreff)",
     "previous": "Zurück",
     "next": "Weiter",
     "message": {
-      "archive": "Archivieren",
-      "junk": "In den Spam-Ordner verschieben",
       "trash": "In den Papierkorb verschieben",
-      "snooze": "Zurückstellen",
-      "snoozeUntil": "Zurückstellen bis",
-      "laterToday": "Später heute",
-      "tomorrow": "Morgen",
-      "thisWeekend": "Dieses Wochenende",
-      "nextWeek": "Nächste Woche",
       "reply": "Antworten",
-      "replyAll": "Allen antworten",
       "forward": "Weiterleiten",
-      "more": "Mehr",
-      "markUnread": "Als ungelesen markieren",
-      "star": "Unterhaltung markieren",
-      "addLabel": "Label hinzufügen",
-      "mute": "Unterhaltung stummschalten",
-      "muteThis": "Diese Unterhaltung stummschalten",
       "unknown": "(unbekannt)",
       "from": "Von:",
       "to": "An:",
@@ -2077,8 +2062,6 @@
       "body": "Inhalt der E-Mail",
       "noContent": "(Kein Inhalt)",
       "loading": "Wird geladen...",
-      "replyTo": "Antwort an {name}...",
-      "send": "Senden",
       "none": "Keine Nachricht ausgewählt"
     },
     "composeDialog": {

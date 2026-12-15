@@ -455,7 +455,8 @@
         "testOk": "Připojení proběhlo úspěšně",
         "save": "Uložit",
         "imapSsl": "SSL pro IMAP",
-        "smtpSsl": "SSL pro SMTP"
+        "smtpSsl": "SSL pro SMTP",
+        "saveFailed": "Účet se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
       }
     },
     "apiTokens": {
@@ -2049,30 +2050,14 @@
     "sent": "Odeslané",
     "allMail": "Vše",
     "unread": "Nepřečtené",
-    "search": "Hledat",
     "unknownSender": "Neznámý odesílatel",
     "noSubject": "(bez předmětu)",
     "previous": "Předchozí",
     "next": "Další",
     "message": {
-      "archive": "Archivovat",
-      "junk": "Přesunout do nevyžádané pošty",
       "trash": "Přesunout do koše",
-      "snooze": "Odložit",
-      "snoozeUntil": "Odložit do",
-      "laterToday": "Dnes později",
-      "tomorrow": "Zítra",
-      "thisWeekend": "O víkendu",
-      "nextWeek": "Příští týden",
       "reply": "Odpovědět",
-      "replyAll": "Odpovědět všem",
       "forward": "Přeposlat",
-      "more": "Další možnosti",
-      "markUnread": "Označit jako nepřečtené",
-      "star": "Označit konverzaci hvězdičkou",
-      "addLabel": "Přidat štítek",
-      "mute": "Ztlumit konverzaci",
-      "muteThis": "Ztlumit tuto konverzaci",
       "unknown": "(neznámý)",
       "from": "Od:",
       "to": "Komu:",
@@ -2080,8 +2065,6 @@
       "body": "Text e-mailu",
       "noContent": "(Bez obsahu)",
       "loading": "Načítám...",
-      "replyTo": "Odpověď pro: {name}...",
-      "send": "Odeslat",
       "none": "Není vybrána žádná zpráva"
     },
     "composeDialog": {
