@@ -74,7 +74,7 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
  * ------------------------------------------------------------------ */
 
 import { NextRequest } from "next/server";
-import { DELETE } from "@/app/api/admin/invoices/series/[id]/route";
+import { DELETE, PATCH } from "@/app/api/admin/invoices/series/[id]/route";
 import { createInvoice } from "@/actions/invoices/create-invoice";
 import { sendInvoiceEmail } from "@/actions/invoices/send-invoice-email";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
@@ -704,6 +704,37 @@ describe("a number that an invoice already has", () => {
     await edit(`${tag}-{YYYY}-{####}`, "YEARLY");
     expect(await issue(id, "2027-06-11T10:00:00Z")).toBe(`${tag}-2027-0004`);
     expect(await issue(id, "2027-06-12T10:00:00Z")).toBe(`${tag}-2027-0005`);
+  });
+
+  it("is the first free one after the template was changed and changed back, without a gap", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}-{YYYY}-{####}`, "YEARLY");
+    const edit = async (prefixTemplate: string, resetPolicy: string) => {
+      const res = await PATCH(new NextRequest("http://localhost/", { method: "PATCH", body: JSON.stringify({ prefixTemplate, resetPolicy }) }), { params: Promise.resolve({ id }) });
+      expect(res.status).toBe(200);
+    };
+    const numbers: (string | null)[] = [];
+    for (let n = 0; n < 3; n++) numbers.push(await issue(id, "2027-05-10T10:00:00Z"));
+    await edit(`${tag}-{YYYY}-{MM}-{####}`, "MONTHLY");
+    for (let n = 0; n < 5; n++) numbers.push(await issue(id, "2027-06-10T10:00:00Z"));
+    await edit(`${tag}-{YYYY}-{####}`, "YEARLY");
+    for (let n = 0; n < 2; n++) numbers.push(await issue(id, "2027-06-11T10:00:00Z"));
+    expect(numbers).toEqual(["0001", "0002", "0003", "06-0001", "06-0002", "06-0003", "06-0004", "06-0005", "0004", "0005"].map((n) => `${tag}-2027-${n}`));
+  });
+
+  it("is given to both invoices of a pair issued at the same moment, one after the other", async () => {
+    const tag = newTag();
+    const one = await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY");
+    const ids = [one, one, await addSeries(`${tag}-B-{YYYY}-{##}`, "YEARLY")];
+    for (let round = 0; round < 4; round++) {
+      const results = await Promise.allSettled(ids.map((id) => issue(id, "2027-05-10T10:00:00Z")));
+      expect(results.filter((r) => r.status === "rejected")).toEqual([]);
+    }
+    const issued = await prismadb.invoices.findMany({ where: { seriesId: { in: ids } }, select: { number: true } });
+    expect(issued.map((i) => i.number).sort()).toEqual([
+      ...["01", "02", "03", "04", "05", "06", "07", "08"].map((n) => `${tag}-2027-${n}`),
+      ...["01", "02", "03", "04"].map((n) => `${tag}-B-2027-${n}`),
+    ].sort());
   });
 
   it("is skipped when another series with the same template gave it", async () => {
