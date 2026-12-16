@@ -70,7 +70,7 @@ export function NewLeadForm({ accounts, leadSources, leadStatuses, leadTypes, ac
 
   const form = useForm<NewLeadFormValues>({
     resolver: zodResolver(formSchema),
-    mode: "onBlur",
+    // Check on submit: an error shown on blur moved the pickers under the mouse and lost the click
     defaultValues: {
       first_name: "",
       last_name: "",
