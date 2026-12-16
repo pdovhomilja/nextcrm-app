@@ -2466,7 +2466,6 @@
     "loading": "Wird geladen...",
     "loadMore": "Mehr laden",
     "deleted": "Aktivität gelöscht",
-    "deleteFailed": "Die Aktivität konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
     "deleteTitle": "Aktivität löschen?",
     "deleteDescription": "Dadurch wird „{title}“ endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
     "cancel": "Abbrechen",

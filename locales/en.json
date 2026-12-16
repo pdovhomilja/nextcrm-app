@@ -2466,7 +2466,6 @@
     "loading": "Loading...",
     "loadMore": "Load more",
     "deleted": "Activity deleted",
-    "deleteFailed": "Could not delete the activity. Please try again.",
     "deleteTitle": "Delete activity?",
     "deleteDescription": "This will permanently delete “{title}”. This action cannot be undone.",
     "cancel": "Cancel",

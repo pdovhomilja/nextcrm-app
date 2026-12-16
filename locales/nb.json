@@ -2466,7 +2466,6 @@
     "loading": "Laster...",
     "loadMore": "Last inn mer",
     "deleted": "Aktiviteten ble slettet",
-    "deleteFailed": "Kunne ikke slette aktiviteten. Prøv igjen.",
     "deleteTitle": "Slette aktiviteten?",
     "deleteDescription": "Dette sletter «{title}» permanent. Handlingen kan ikke angres.",
     "cancel": "Avbryt",
