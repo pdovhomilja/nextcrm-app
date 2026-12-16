@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import {
   setCaseStudyCandidate,
   setCaseStudyApproved,
 } from "@/actions/crm/accounts/case-study";
+import { listErrorText } from "@/lib/list-action-error";
 
 type Props = {
   accountId: string;
@@ -19,6 +21,8 @@ type Props = {
 };
 
 const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) => {
+  const t = useTranslations("CrmAccountDetail");
+  const tTable = useTranslations("DataTable");
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 
@@ -26,7 +30,7 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
     setBusy(true);
     try {
       const res = await fn();
-      if (res.error) toast.error(res.error);
+      if (res.error) toast.error(listErrorText(tTable, res.error));
       else router.refresh();
     } finally {
       setBusy(false);
@@ -37,11 +41,11 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0">
         <CardTitle className="flex items-center gap-2">
-          Case study
+          {t("caseStudy")}
           {approved ? (
-            <Badge>Approved</Badge>
+            <Badge>{t("approved")}</Badge>
           ) : candidate ? (
-            <Badge variant="secondary">Candidate</Badge>
+            <Badge variant="secondary">{t("candidate")}</Badge>
           ) : null}
         </CardTitle>
         <div className="flex gap-2">
@@ -52,7 +56,7 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
               disabled={busy}
               onClick={() => run(() => setCaseStudyCandidate(accountId, false))}
             >
-              Withdraw candidacy
+              {t("withdrawCandidacy")}
             </Button>
           ) : (
             <Button
@@ -61,7 +65,7 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
               disabled={busy}
               onClick={() => run(() => setCaseStudyCandidate(accountId, true))}
             >
-              Flag as candidate
+              {t("flagCandidate")}
             </Button>
           )}
           {canApprove && candidate && !approved && (
@@ -70,7 +74,7 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
               disabled={busy}
               onClick={() => run(() => setCaseStudyApproved(accountId, true))}
             >
-              Approve case study
+              {t("approveCaseStudy")}
             </Button>
           )}
           {canApprove && approved && (
@@ -80,14 +84,13 @@ const CaseStudyCard = ({ accountId, candidate, approved, canApprove }: Props) =>
               disabled={busy}
               onClick={() => run(() => setCaseStudyApproved(accountId, false))}
             >
-              Revoke approval
+              {t("revokeApproval")}
             </Button>
           )}
         </div>
       </CardHeader>
       <CardContent className="text-sm text-muted-foreground">
-        Clients with strong measurable results are flagged here; a manager
-        approves before marketing may reference them.
+        {t("caseStudyHelp")}
       </CardContent>
     </Card>
   );

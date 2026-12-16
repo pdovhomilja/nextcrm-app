@@ -22,7 +22,8 @@ import {
   Text,
   User,
 } from "lucide-react";
-import moment from "moment";
+import { getTranslations } from "next-intl/server";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { Clapperboard, Tags } from "lucide-react";
 import { prismadb } from "@/lib/prisma";
 import Link from "next/link";
@@ -36,8 +37,12 @@ interface OppsViewProps {
 
 export async function BasicView({ data }: OppsViewProps) {
   //console.log(data, "data");
+  const t = await getTranslations("CrmAccountDetail");
+  const td = await getTranslations("CrmDetail");
+  const tf = await getTranslations("CrmAccountForm");
+  const tc = await getTranslations("Common");
   const users = await prismadb.users.findMany();
-  if (!data) return <div>Opportunity not found</div>;
+  if (!data) return <div>{t("notFound")}</div>;
   return (
     <div className="pb-3 space-y-5">
       {/*      <pre>{JSON.stringify(data, null, 2)}</pre> */}
@@ -46,7 +51,7 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="flex w-full justify-between">
             <div>
               <CardTitle>{data.name}</CardTitle>
-              <CardDescription>ID:{data.id}</CardDescription>
+              <CardDescription>{td("idLabel", { id: data.id })}</CardDescription>
             </div>
             <div>
               <AccountDetailActions account={data} />
@@ -59,9 +64,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Annual revenue
-                  </p>
+                  <p className="text-sm font-medium leading-none">{tf("annualRevenue")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.annual_revenue}
                   </p>
@@ -70,7 +73,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Landmark className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Company ID</p>
+                  <p className="text-sm font-medium leading-none">{t("companyId")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.company_id}
                   </p>
@@ -79,27 +82,25 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Percent className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">VAT number</p>
+                  <p className="text-sm font-medium leading-none">{tf("vatNumber")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.vat ? data.vat : "Not assigned"}
+                    {data.vat ? data.vat : td("notAssigned")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Tags className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Price list</p>
+                  <p className="text-sm font-medium leading-none">{tf("priceList")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.pricelist?.name ?? "Default"}
+                    {data.pricelist?.name ?? tf("noPriceList")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <File className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Description
-                  </p>
+                  <p className="text-sm font-medium leading-none">{td("description")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.description}
                   </p>
@@ -109,7 +110,7 @@ export async function BasicView({ data }: OppsViewProps) {
                 <div className="flex mt-px gap-5">
                   <EnvelopeClosedIcon className="mt-px h-5 w-5" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none">Email</p>
+                    <p className="text-sm font-medium leading-none">{td("email")}</p>
 
                     <Link
                       href={`mailto:${data.email}`}
@@ -125,12 +126,12 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Globe2 className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Website</p>
+                  <p className="text-sm font-medium leading-none">{tf("website")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data?.website ? (
                       <Link href={data.website}>{data.website}</Link>
                     ) : (
-                      "N/A"
+                      td("notAvailable")
                     )}
                   </p>
                 </div>
@@ -138,9 +139,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Phone className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Office phone
-                  </p>
+                  <p className="text-sm font-medium leading-none">{tf("officePhone")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.office_phone}
                   </p>
@@ -149,7 +148,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Fax</p>
+                  <p className="text-sm font-medium leading-none">{td("fax")}</p>
                   <p className="text-sm text-muted-foreground">{data.fax}</p>
                 </div>
               </div>
@@ -158,24 +157,22 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Assigned to
-                  </p>
+                  <p className="text-sm font-medium leading-none">{tc("assignedTo")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.assigned_to_user?.name ?? "Unassigned"}
+                    {data.assigned_to_user?.name ?? td("notAssigned")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created</p>
+                  <p className="text-sm font-medium leading-none">{td("created")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {moment(data.created_on).format("MMM DD YYYY")}
+                    {formatInAppTimeZone(data.created_on, "YYYY-MM-DD")}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created by</p>
+                  <p className="text-sm font-medium leading-none">{td("createdBy")}</p>
                   <p className="text-sm text-muted-foreground">
                     {users.find((user) => user.id === data.createdBy)?.name}
                   </p>
@@ -184,17 +181,13 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Last update
-                  </p>
+                  <p className="text-sm font-medium leading-none">{td("lastUpdate")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {moment(data.updatedAt).format("MMM DD YYYY")}
+                    {formatInAppTimeZone(data.updatedAt, "YYYY-MM-DD")}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">
-                    Last update by
-                  </p>
+                  <p className="text-sm font-medium leading-none">{td("lastUpdateBy")}</p>
                   <p className="text-sm text-muted-foreground">
                     {users.find((user) => user.id === data.updatedBy)?.name}
                   </p>
@@ -203,21 +196,21 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <LightningBoltIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Status</p>
+                  <p className="text-sm font-medium leading-none">{td("status")}</p>
                   <p className="text-sm text-muted-foreground">{data.status}</p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Type</p>
+                  <p className="text-sm font-medium leading-none">{td("type")}</p>
                   <p className="text-sm text-muted-foreground">{data.type}</p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Member of</p>
+                  <p className="text-sm font-medium leading-none">{tf("isMemberOf")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.member_of}
                   </p>
@@ -226,7 +219,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Industry</p>
+                  <p className="text-sm font-medium leading-none">{td("industry")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.industry_type?.name}
                   </p>
@@ -239,14 +232,12 @@ export async function BasicView({ data }: OppsViewProps) {
       <div className="grid grid-cols-2 gap-3 w-full">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Billing Address</CardTitle>
+            <CardTitle>{t("billingAddress")}</CardTitle>
           </CardHeader>
           <CardContent className="gap-1">
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Billing street
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("billingStreet")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.billing_street}
                 </p>
@@ -254,9 +245,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Billing postal code
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("billingPostalCode")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.billing_postal_code}
                 </p>
@@ -264,7 +253,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">Billing city</p>
+                <p className="text-sm font-medium leading-none">{tf("billingCity")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.billing_city}
                 </p>
@@ -272,9 +261,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Billing state
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("billingState")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.billing_state}
                 </p>
@@ -282,9 +269,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Billing country
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("billingCountry")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.billing_country}
                 </p>
@@ -294,14 +279,12 @@ export async function BasicView({ data }: OppsViewProps) {
         </Card>
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Shipping Address</CardTitle>
+            <CardTitle>{t("shippingAddress")}</CardTitle>
           </CardHeader>
           <CardContent className="gap-1">
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Shipping street
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("shippingStreet")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.shipping_street}
                 </p>
@@ -309,9 +292,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Shipping postal code
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("shippingPostalCode")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.shipping_postal_code}
                 </p>
@@ -319,9 +300,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Shipping city
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("shippingCity")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.shipping_city}
                 </p>
@@ -329,9 +308,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Shipping state
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("shippingState")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.shipping_state}
                 </p>
@@ -339,9 +316,7 @@ export async function BasicView({ data }: OppsViewProps) {
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">
-                  Shipping country
-                </p>
+                <p className="text-sm font-medium leading-none">{tf("shippingCountry")}</p>
                 <p className="text-sm text-muted-foreground">
                   {data.shipping_country}
                 </p>
