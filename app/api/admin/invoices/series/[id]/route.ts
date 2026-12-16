@@ -5,7 +5,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { prismadb } from "@/lib/prisma";
-import { seriesTemplateError } from "@/lib/invoices/numbering";
+import { highestUsedCounter, seriesTemplateError } from "@/lib/invoices/numbering";
 
 async function ensureAdmin(): Promise<NextResponse | null> {
   try {
@@ -29,6 +29,7 @@ export async function PATCH(
   if (denied) return denied;
 
   const body = await request.json();
+  let continueAt = {};
   if (body.prefixTemplate !== undefined || body.resetPolicy !== undefined) {
     const stored = await prismadb.invoice_Series.findUniqueOrThrow({ where: { id } });
     const prefixTemplate = body.prefixTemplate ?? stored.prefixTemplate;
@@ -37,6 +38,15 @@ export async function PATCH(
     const changed = prefixTemplate !== stored.prefixTemplate || resetPolicy !== stored.resetPolicy;
     const templateError = changed ? seriesTemplateError(prefixTemplate, resetPolicy) : null;
     if (templateError) return NextResponse.json({ error: templateError }, { status: 400 });
+    // Go on after the last number invoices have with the new template this period, never in an older hole
+    if (changed) {
+      const now = new Date();
+      continueAt = {
+        counter: await highestUsedCounter(prismadb, prefixTemplate, now),
+        currentYear: now.getUTCFullYear(),
+        currentMonth: now.getUTCMonth() + 1,
+      };
+    }
   }
 
   const series = await prismadb.invoice_Series.update({
@@ -47,6 +57,7 @@ export async function PATCH(
       ...(body.resetPolicy !== undefined && { resetPolicy: body.resetPolicy }),
       ...(body.isDefault !== undefined && { isDefault: body.isDefault }),
       ...(body.active !== undefined && { active: body.active }),
+      ...continueAt,
     },
   });
 
