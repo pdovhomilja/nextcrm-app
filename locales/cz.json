@@ -1588,6 +1588,8 @@
       "removeTarget": "Cílovou osobu se nepodařilo odebrat ze seznamu",
       "contactNotFound": "Kontakt nebyl nalezen",
       "contactNoEmail": "Kontakt nemá e-mail. Aby šel obohatit, doplňte e-mail.",
+      "enrichmentLimit": "Byl dosažen limit obohacování. Zkuste to znovu později.",
+      "enrichmentFields": "Najednou lze hledat nejvýše 30 polí, s názvem do 100 a popisem do 500 znaků",
       "maxContacts": "Najednou lze obohatit nejvýše 100 kontaktů",
       "maxTargets": "Najednou lze obohatit nejvýše 100 cílových osob",
       "enrichmentKey": "Na serveru není nastavená proměnná E2B_API_KEY, bez ní nelze cílové osoby hromadně obohatit.",

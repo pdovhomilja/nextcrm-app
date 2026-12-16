@@ -44,6 +44,7 @@ export const getTarget = async (targetId: string) => {
           linkedinUrl: true,
           source: true,
           enrichStatus: true,
+          updatedAt: true,
         },
         orderBy: { createdAt: "asc" },
       },

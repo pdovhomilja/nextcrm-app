@@ -35,6 +35,7 @@ interface TargetContact {
   linkedinUrl: string | null;
   source: string;
   enrichStatus: string;
+  updatedAt: Date;
 }
 
 interface TargetBasicViewProps {

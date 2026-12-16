@@ -1585,6 +1585,8 @@
       "removeTarget": "Die Zielperson konnte nicht aus der Liste entfernt werden",
       "contactNotFound": "Kontakt nicht gefunden",
       "contactNoEmail": "Der Kontakt hat keine E-Mail-Adresse. Fügen Sie eine hinzu, um die Anreicherung zu ermöglichen.",
+      "enrichmentLimit": "Das Anreicherungslimit ist erreicht. Versuchen Sie es später erneut.",
+      "enrichmentFields": "Höchstens 30 Felder auf einmal, mit Namen bis 100 und Beschreibungen bis 500 Zeichen",
       "maxContacts": "Höchstens 100 Kontakte auf einmal",
       "maxTargets": "Höchstens 100 Zielpersonen auf einmal",
       "enrichmentKey": "Auf dem Server ist E2B_API_KEY nicht gesetzt. Ohne diese Variable können Zielpersonen nicht gesammelt angereichert werden.",

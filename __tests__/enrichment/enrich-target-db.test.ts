@@ -1,7 +1,7 @@
 // The queued jobs for a target and its contact people against a real database: when they pay for a run, and what they write.
 // Only the agent's answer, the key and Inngest are mocked.
 jest.mock("@/inngest/client", () => ({
-  inngest: { createFunction: jest.fn((_config: unknown, handler: unknown) => handler), send: jest.fn(async () => undefined) },
+  inngest: { createFunction: jest.fn((config: object, handler: object) => Object.assign(handler, { config })), send: jest.fn(async () => undefined) },
 }));
 jest.mock("@/lib/api-keys", () => ({ getApiKey: jest.fn(async () => "sk-test") }));
 const agent = jest.fn();
@@ -302,4 +302,53 @@ it("a contact person completed while the job waits stays completed and costs not
   const { row } = await startContact(waitingStep(() => prismadb.crm_Target_Contact.updateMany({ where: { targetId: ID }, data: { title: "CTO", enrichStatus: "COMPLETED" } })));
   expect(row).toMatchObject({ title: "CTO", enrichStatus: "COMPLETED" });
   expect(agent).not.toHaveBeenCalled();
+});
+
+describe("a LinkedIn link another contact of the target already has", () => {
+  const LINK = "https://www.linkedin.com/in/eva";
+  const found = (contacts: object[]) => ({ exitCode: 0, stderr: "", stdout: JSON.stringify({ target: { industry: "Robotics" }, confidence: {}, contacts }) });
+  const person = (over: object) => ({ name: "Eva Example", email: null, title: null, linkedinUrl: null, phone: null, source: "enriched", ...over });
+  const byEmail = (email: string) => prismadb.crm_Target_Contact.findFirst({ where: { targetId: ID, email } });
+
+  beforeEach(() => prismadb.crm_Target_Contact.create({ data: { targetId: ID, name: "Eva by hand", email: "old@acme.example", linkedinUrl: LINK } }));
+
+  it("costs a contact person only the link", async () => {
+    const eva = await prismadb.crm_Target_Contact.create({ data: { targetId: ID, name: "Eva Example", email: "eva@acme.example" } });
+    agent.mockResolvedValue(found([person({ title: "CEO", linkedinUrl: LINK, phone: "+420 000 000 000" })]));
+    await (enrichTargetContact as unknown as (ctx: unknown) => Promise<unknown>)({ event: { data: { contactId: eva.id, triggeredBy: USER } }, step: fakeStep() });
+    expect(await byEmail("eva@acme.example")).toMatchObject({ title: "CEO", linkedinUrl: null, phone: "+420 000 000 000", enrichStatus: "COMPLETED" });
+  });
+
+  it("costs a run for the target only the link: every person is saved and the follow-up jobs start", async () => {
+    await prismadb.crm_Target_Contact.create({ data: { targetId: ID, name: null, email: "known@acme.example" } });
+    agent.mockResolvedValue(found([
+      person({ email: "new@acme.example", title: "CEO", linkedinUrl: LINK }),
+      person({ name: "Jan Example", email: "known@acme.example", title: "CFO", linkedinUrl: LINK }),
+      person({ name: "Ota Example", email: "ota@acme.example" }),
+    ]));
+    expect((await start(["industry", "contacts"])).status).toBe("COMPLETED");
+    expect(await byEmail("new@acme.example")).toMatchObject({ title: "CEO", linkedinUrl: null });
+    expect(await byEmail("known@acme.example")).toMatchObject({ name: "Jan Example", title: "CFO", linkedinUrl: null });
+    const ota = await byEmail("ota@acme.example");
+    // Only Ota still lacks something that can be looked up.
+    expect(sendEvent.mock.calls[0][1]).toEqual([expect.objectContaining({ data: { contactId: ota!.id, triggeredBy: USER } })]);
+  });
+});
+
+describe("a job that fails outside the paid run", () => {
+  const giveUp = (job: unknown, data: object) =>
+    (job as { config: { onFailure: (ctx: unknown) => Promise<unknown> } }).config.onFailure({ event: { data: { event: { data } } }, error: new Error("sk-secret"), step: fakeStep() });
+
+  it("ends as failed with a fixed text, unless it had already ended", async () => {
+    const [open, done] = await Promise.all((["RUNNING", "COMPLETED"] as const).map((status) => prismadb.crm_Target_Enrichment.create({ data: { targetId: ID, status } })));
+    for (const row of [open, done]) await giveUp(enrichTarget, { targetId: ID, enrichmentId: row.id });
+    expect(await prismadb.crm_Target_Enrichment.findUnique({ where: { id: open.id } })).toMatchObject({ status: "FAILED", error: "The search did not finish. Start it again." });
+    expect(await prismadb.crm_Target_Enrichment.findUnique({ where: { id: done.id } })).toMatchObject({ status: "COMPLETED", error: null });
+  });
+
+  it("ends as failed for a contact person", async () => {
+    const { id } = await prismadb.crm_Target_Contact.create({ data: { targetId: ID, enrichStatus: "RUNNING" } });
+    await giveUp(enrichTargetContact, { contactId: id });
+    expect((await contactRow())!.enrichStatus).toBe("FAILED");
+  });
 });

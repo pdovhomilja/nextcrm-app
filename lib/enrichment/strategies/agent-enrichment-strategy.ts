@@ -28,8 +28,7 @@ export class AgentEnrichmentStrategy {
     fields: EnrichmentField[],
     emailColumn: string,
     onProgress?: (field: string, value: unknown) => void,
-    onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void,
-    identityOverride?: { companyName?: string; companyWebsite?: string }
+    onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void
   ): Promise<RowEnrichmentResult> {
     const email = row[emailColumn];
     console.log(`[AgentEnrichmentStrategy] Starting enrichment for email: ${email}`);
@@ -60,8 +59,7 @@ export class AgentEnrichmentStrategy {
           fields,
           emailColumn,
           onProgress,
-          onAgentProgress,
-          identityOverride
+          onAgentProgress
         ),
         ENRICHMENT_TIMEOUT_MS,
         "Enrichment"

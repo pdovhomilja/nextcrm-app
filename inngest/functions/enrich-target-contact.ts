@@ -2,11 +2,10 @@ import { inngest } from "@/inngest/client";
 import { runEnrichmentAgent } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { resolveCompanyDomain } from "@/lib/enrichment/e2b/apply-result";
+import { resolveCompanyDomain, withoutDuplicateLink } from "@/lib/enrichment/e2b/apply-result";
 import { agentAnswer, agentFailed, NO_API_KEY, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
+import { leftBehindBefore } from "@/lib/enrichment/runs";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const enrichTargetContact = inngest.createFunction(
   {
@@ -14,6 +13,12 @@ export const enrichTargetContact = inngest.createFunction(
     name: "Enrich Target Contact",
     triggers: [{ event: "enrich/target.contact.run" }],
     retries: 2,
+    onFailure: async ({ event, step }) => {
+      const { contactId } = event.data.event.data as { contactId: string };
+      await step.run("mark-failed", () =>
+        prismadb.crm_Target_Contact.updateMany({ where: { id: contactId, enrichStatus: "RUNNING" }, data: { enrichStatus: "FAILED" } })
+      );
+    },
   },
   async ({ event, step }) => {
     const { contactId, triggeredBy } = event.data as {
@@ -62,10 +67,10 @@ export const enrichTargetContact = inngest.createFunction(
 
     if (!hasApiKey) return stop({ stopped: "FAILED", reason: NO_API_KEY });
 
-    // Running from here on, also while it waits: only one job at a time takes a person. A row older than a day was left behind.
+    // Running from here on, also while it waits: only one job at a time takes a person.
     const taken = await step.run("mark-running", async () => {
       const { count } = await prismadb.crm_Target_Contact.updateMany({
-        where: { id: contactId, OR: [{ enrichStatus: { not: "RUNNING" } }, { updatedAt: { lt: new Date(Date.now() - DAY_MS) } }] },
+        where: { id: contactId, OR: [{ enrichStatus: { not: "RUNNING" } }, { updatedAt: { lt: leftBehindBefore() } }] },
         data: { enrichStatus: "RUNNING" },
       });
       return count > 0;
@@ -112,7 +117,9 @@ export const enrichTargetContact = inngest.createFunction(
       for (const key of ["title", "linkedinUrl", "phone"] as const) {
         const value = personData?.[key];
         if (!value || !isFieldEmpty(contact[key])) continue;
-        await prismadb.crm_Target_Contact.updateMany({ where: { ...where, [key]: contact[key] }, data: { [key]: value } });
+        const save = (v: string | null | undefined) =>
+          prismadb.crm_Target_Contact.updateMany({ where: { ...where, [key]: contact[key] }, data: { [key]: v } });
+        await (key === "linkedinUrl" ? withoutDuplicateLink(value, save) : save(value));
       }
       const { count } = await prismadb.crm_Target_Contact.updateMany({ where, data: { enrichStatus: "COMPLETED", enrichedAt: new Date() } });
       return count > 0;
