@@ -813,7 +813,10 @@
       "private": "Soukromý",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Projekt úspěšně vytvořen"
+      "successMsg": "Projekt úspěšně vytvořen",
+      "created": "Projekt {title} byl úspěšně vytvořen.",
+      "updated": "Projekt {title} byl úspěšně aktualizován.",
+      "visibilityPlaceholder": "Vyberte viditelnost"
     },
     "newSection": {
       "trigger": "Nová sekce",
@@ -823,7 +826,8 @@
       "namePlaceholder": "Zadejte název sekce",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Sekce úspěšně vytvořena"
+      "successMsg": "Sekce úspěšně vytvořena",
+      "created": "Sekce {title} byla úspěšně vytvořena."
     },
     "newTask": {
       "trigger": "Nový úkol",
@@ -839,7 +843,13 @@
       "projectPlaceholder": "Vyberte projekt",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Úkol úspěšně vytvořen"
+      "successMsg": "Úkol úspěšně vytvořen",
+      "created": "Úkol {title} byl úspěšně vytvořen.",
+      "updated": "Úkol {title} byl úspěšně aktualizován.",
+      "idLabel": "Úkol – ID: {id}",
+      "inBoardDescription": "Vyplňte formulář níže a vytvořte nový úkol.",
+      "sectionLabel": "Sekce",
+      "sectionPlaceholder": "Vyberte sekci"
     },
     "dataTable": {
       "filterPlaceholder": "Filtrovat projekty...",

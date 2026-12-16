@@ -810,7 +810,10 @@
       "private": "Приватний",
       "cancel": "Скасувати",
       "create": "Створити",
-      "successMsg": "Проект успішно створено"
+      "successMsg": "Проект успішно створено",
+      "created": "Проєкт {title} створено.",
+      "updated": "Проєкт {title} оновлено.",
+      "visibilityPlaceholder": "Виберіть видимість"
     },
     "newSection": {
       "trigger": "Новий розділ",
@@ -820,7 +823,8 @@
       "namePlaceholder": "Введіть назву розділу",
       "cancel": "Скасувати",
       "create": "Створити",
-      "successMsg": "Розділ успішно створено"
+      "successMsg": "Розділ успішно створено",
+      "created": "Розділ {title} створено."
     },
     "newTask": {
       "trigger": "Нове завдання",
@@ -836,7 +840,13 @@
       "projectPlaceholder": "Виберіть проект",
       "cancel": "Скасувати",
       "create": "Створити",
-      "successMsg": "Завдання успішно створено"
+      "successMsg": "Завдання успішно створено",
+      "created": "Завдання {title} створено.",
+      "updated": "Завдання {title} оновлено.",
+      "idLabel": "Завдання – ID: {id}",
+      "inBoardDescription": "Заповніть форму нижче, щоб створити нове завдання.",
+      "sectionLabel": "Розділ",
+      "sectionPlaceholder": "Виберіть розділ"
     },
     "dataTable": {
       "filterPlaceholder": "Фільтрувати проекти...",

@@ -810,7 +810,10 @@
       "private": "Privat",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Projekt erfolgreich erstellt"
+      "successMsg": "Projekt erfolgreich erstellt",
+      "created": "Projekt {title} wurde erstellt.",
+      "updated": "Projekt {title} wurde aktualisiert.",
+      "visibilityPlaceholder": "Sichtbarkeit auswählen"
     },
     "newSection": {
       "trigger": "Neuer Abschnitt",
@@ -820,7 +823,8 @@
       "namePlaceholder": "Abschnittsnamen eingeben",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Abschnitt erfolgreich erstellt"
+      "successMsg": "Abschnitt erfolgreich erstellt",
+      "created": "Abschnitt {title} wurde erstellt."
     },
     "newTask": {
       "trigger": "Neue Aufgabe",
@@ -836,7 +840,13 @@
       "projectPlaceholder": "Projekt auswählen",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Aufgabe erfolgreich erstellt"
+      "successMsg": "Aufgabe erfolgreich erstellt",
+      "created": "Aufgabe {title} wurde erstellt.",
+      "updated": "Aufgabe {title} wurde aktualisiert.",
+      "idLabel": "Aufgabe – ID: {id}",
+      "inBoardDescription": "Füllen Sie das Formular aus, um eine neue Aufgabe zu erstellen.",
+      "sectionLabel": "Abschnitt",
+      "sectionPlaceholder": "Abschnitt auswählen"
     },
     "dataTable": {
       "filterPlaceholder": "Projekte filtern...",

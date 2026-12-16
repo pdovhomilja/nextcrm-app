@@ -78,6 +78,12 @@ const TRANSLATED_FILES = [
   "components/ui/user-search-combobox.tsx",
   "app/[[]locale]/(routes)/invoices/components/{invoice-form,line-items-editor,totals-panel}.tsx",
   "app/[[]locale]/(routes)/invoices/[[]invoiceId]/components/{add-payment-dialog,send-email-dialog}.tsx",
+  "app/[[]locale]/(routes)/projects/{dialogs,forms}/{NewProject,NewTask,UpdateTask,UpdateProject}.tsx",
+  "app/[[]locale]/(routes)/projects/boards/[[]boardId]/{dialogs,forms}/{NewSection,NewTaskInProject}.tsx",
+  "app/[[]locale]/(routes)/documents/components/{bulk-upload-modal,modal-dropzone}.tsx",
+  "app/[[]locale]/(routes)/crm/products/components/ImportProductsDialog.tsx",
+  "components/modals/ImportTargetsModal.tsx",
+  "components/crm/activities/ActivityForm.tsx",
 ];
 
 // Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,

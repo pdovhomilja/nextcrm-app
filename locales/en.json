@@ -810,7 +810,10 @@
       "private": "Private",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Project created successfully"
+      "successMsg": "Project created successfully",
+      "created": "New project: {title}, created successfully",
+      "updated": "Project: {title}, updated successfully",
+      "visibilityPlaceholder": "Select visibility"
     },
     "newSection": {
       "trigger": "New section",
@@ -820,7 +823,8 @@
       "namePlaceholder": "Enter section name",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Section created successfully"
+      "successMsg": "Section created successfully",
+      "created": "New section: {title}, created successfully"
     },
     "newTask": {
       "trigger": "New task",
@@ -836,7 +840,13 @@
       "projectPlaceholder": "Select project",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Task created successfully"
+      "successMsg": "Task created successfully",
+      "created": "New task: {title}, created successfully",
+      "updated": "Task: {title}, updated successfully",
+      "idLabel": "Task - Id: {id}",
+      "inBoardDescription": "Fill out the form below to create a new task.",
+      "sectionLabel": "Choose section",
+      "sectionPlaceholder": "Select a section"
     },
     "dataTable": {
       "filterPlaceholder": "Filter projects...",

@@ -32,6 +32,8 @@ import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -46,6 +48,8 @@ const NewProjectDialog = () => {
 
   const router = useRouter();
   const t = useTranslations("ProjectsPage");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
 
   const formSchema = z.object({
     title: z.string().min(3).max(255),
@@ -56,7 +60,7 @@ const NewProjectDialog = () => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
   });
 
   useEffect(() => {
@@ -75,9 +79,9 @@ const NewProjectDialog = () => {
     try {
       const result = await createProject(data);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New project: ${data.title}, created successfully`);
+        toast.success(t("newProject.created", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);

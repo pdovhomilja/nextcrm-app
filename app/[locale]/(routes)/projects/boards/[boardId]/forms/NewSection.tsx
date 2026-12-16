@@ -18,6 +18,9 @@ import { Input } from "@/components/ui/input";
 import { Icons } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 import { DialogClose } from "@radix-ui/react-dialog";
 import { createSection } from "@/actions/projects/create-section";
 
@@ -27,6 +30,10 @@ type NewSectionFormProps = {
 };
 
 const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
+  const t = useTranslations("ProjectsPage");
+  const c = useTranslations("Common");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
   const [isLoading, setIsLoading] = useState(false);
 
   const [isMounted, setIsMounted] = useState(false);
@@ -40,7 +47,7 @@ const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
   });
 
   useEffect(() => {
@@ -57,9 +64,9 @@ const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
     try {
       const result = await createSection({ boardId, title: data.title });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New section: ${data.title}, created successfully`);
+        toast.success(t("newSection.created", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);
@@ -87,7 +94,7 @@ const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
                 <FormControl>
                   <Input
                     disabled={isLoading}
-                    placeholder="Enter section name"
+                    placeholder={t("newSection.namePlaceholder")}
                     {...field}
                   />
                 </FormControl>
@@ -98,7 +105,7 @@ const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
         </div>
         <div className="flex w-full justify-end space-x-2 pt-2">
           <DialogClose asChild>
-            <Button variant={"destructive"}>Cancel</Button>
+            <Button variant={"destructive"}>{c("cancel")}</Button>
           </DialogClose>
           <Button type="submit" disabled={isLoading}>
             {isLoading ? (
@@ -106,7 +113,7 @@ const NewSectionForm = ({ boardId, onClose }: NewSectionFormProps) => {
                 <Icons.spinner className="animate-spin" />
               </div>
             ) : (
-              <span>Create</span>
+              <span>{c("create")}</span>
             )}
           </Button>
         </div>

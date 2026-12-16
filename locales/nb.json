@@ -810,7 +810,10 @@
       "private": "Privat",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Prosjektet er opprettet"
+      "successMsg": "Prosjektet er opprettet",
+      "created": "Prosjektet {title} er opprettet.",
+      "updated": "Prosjektet {title} er oppdatert.",
+      "visibilityPlaceholder": "Velg synlighet"
     },
     "newSection": {
       "trigger": "Ny seksjon",
@@ -820,7 +823,8 @@
       "namePlaceholder": "Skriv inn seksjonsnavn",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Seksjonen er opprettet"
+      "successMsg": "Seksjonen er opprettet",
+      "created": "Seksjonen {title} er opprettet."
     },
     "newTask": {
       "trigger": "Ny oppgave",
@@ -836,7 +840,13 @@
       "projectPlaceholder": "Velg prosjekt",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Oppgaven er opprettet"
+      "successMsg": "Oppgaven er opprettet",
+      "created": "Oppgaven {title} er opprettet.",
+      "updated": "Oppgaven {title} er oppdatert.",
+      "idLabel": "Oppgave – ID: {id}",
+      "inBoardDescription": "Fyll ut skjemaet nedenfor for å opprette en ny oppgave.",
+      "sectionLabel": "Seksjon",
+      "sectionPlaceholder": "Velg en seksjon"
     },
     "dataTable": {
       "filterPlaceholder": "Filtrer prosjekter...",

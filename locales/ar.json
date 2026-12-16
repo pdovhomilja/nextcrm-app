@@ -810,7 +810,10 @@
       "private": "خاص",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء المشروع بنجاح"
+      "successMsg": "تم إنشاء المشروع بنجاح",
+      "created": "تم إنشاء المشروع {title} بنجاح.",
+      "updated": "تم تحديث المشروع {title} بنجاح.",
+      "visibilityPlaceholder": "اختر مستوى الظهور"
     },
     "newSection": {
       "trigger": "قسم جديد",
@@ -820,7 +823,8 @@
       "namePlaceholder": "أدخل اسم القسم",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء القسم بنجاح"
+      "successMsg": "تم إنشاء القسم بنجاح",
+      "created": "تم إنشاء القسم {title} بنجاح."
     },
     "newTask": {
       "trigger": "مهمة جديدة",
@@ -836,7 +840,13 @@
       "projectPlaceholder": "اختر المشروع",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء المهمة بنجاح"
+      "successMsg": "تم إنشاء المهمة بنجاح",
+      "created": "تم إنشاء المهمة {title} بنجاح.",
+      "updated": "تم تحديث المهمة {title} بنجاح.",
+      "idLabel": "المهمة – المعرّف: {id}",
+      "inBoardDescription": "املأ النموذج أدناه لإنشاء مهمة جديدة.",
+      "sectionLabel": "القسم",
+      "sectionPlaceholder": "اختر قسمًا"
     },
     "dataTable": {
       "filterPlaceholder": "تصفية المشاريع...",
