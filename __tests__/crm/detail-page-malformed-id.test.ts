@@ -8,7 +8,7 @@
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/lib/auth-client", () => ({}));
 jest.mock("next-intl/server", () => ({
-  getTranslations: async () => (key: string) => key,
+  getTranslations: async (namespace: string) => (key: string) => `${namespace}.${key}`,
 }));
 
 const mockCalls: string[] = [];
@@ -85,12 +85,12 @@ describe.each(MALFORMED)("malformed id %p", (id) => {
 
   it("the account page shows not found", async () => {
     const page = (await AccountDetailPage({ params: Promise.resolve({ accountId: id }) })) as Rendered;
-    expect(page.props.children).toBe("notFound");
+    expect(page.props.children).toBe("CrmAccountDetail.notFound");
   });
 
   it("the contact page shows not found", async () => {
     const page = (await ContactViewPage({ params: Promise.resolve({ contactId: id }) })) as Rendered;
-    expect(page.props.children).toBe("notFound");
+    expect(page.props.children).toBe("CrmContactDetail.notFound");
   });
 });
 
@@ -106,7 +106,7 @@ describe("a well-formed id with no record", () => {
   it("both pages show not found", async () => {
     const account = (await AccountDetailPage({ params: Promise.resolve({ accountId: MISSING_UUID }) })) as Rendered;
     const contact = (await ContactViewPage({ params: Promise.resolve({ contactId: MISSING_UUID }) })) as Rendered;
-    expect(account.props.children).toBe("notFound");
-    expect(contact.props.children).toBe("notFound");
+    expect(account.props.children).toBe("CrmAccountDetail.notFound");
+    expect(contact.props.children).toBe("CrmContactDetail.notFound");
   });
 });

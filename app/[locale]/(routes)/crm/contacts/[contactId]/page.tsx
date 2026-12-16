@@ -63,7 +63,7 @@ const ContactViewPage = async (props: any) => {
 
   return (
     <Container
-      title={t("pageTitle", { name: `${contact?.first_name} ${contact?.last_name}` })}
+      title={t("pageTitle", { name: [contact?.first_name, contact?.last_name].filter(Boolean).join(" ") })}
       description={td("pageDescription")}
     >
       <Tabs defaultValue="overview">

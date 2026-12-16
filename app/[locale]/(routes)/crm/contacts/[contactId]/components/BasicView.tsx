@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+import { isolate } from "@/i18n/isolate";
 import {
   CalendarDays,
   CoinsIcon,
@@ -51,7 +52,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <CardTitle>
                 {data.first_name} {data.last_name}
               </CardTitle>
-              <CardDescription>{td("idLabel", { id: data.id })}</CardDescription>
+              <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <EnrichButton

@@ -41,7 +41,7 @@ export function ContactDetailActions({
         <SheetContent className="w-full md:max-w-[771px] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>
-              {t("updateTitle", { name: `${contact?.first_name} ${contact?.last_name}` })}
+              {t("updateTitle", { name: [contact?.first_name, contact?.last_name].filter(Boolean).join(" ") })}
             </SheetTitle>
             <SheetDescription>{t("updateDescription")}</SheetDescription>
           </SheetHeader>

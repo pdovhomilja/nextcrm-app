@@ -56,7 +56,7 @@ const LeadDetailPage = async (props: LeadDetailPageProps) => {
 
   return (
     <Container
-      title={t("pageTitle", { name: `${lead?.firstName} ${lead?.lastName}` })}
+      title={t("pageTitle", { name: [lead?.firstName, lead?.lastName].filter(Boolean).join(" ") })}
       description={td("pageDescription")}
     >
       <Tabs defaultValue="overview">

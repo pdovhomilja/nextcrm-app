@@ -45,7 +45,7 @@ export function LeadDetailActions({
         <SheetContent className="w-full md:max-w-[771px] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>
-              {t("updateTitle", { name: `${lead?.firstName} ${lead?.lastName}` })}
+              {t("updateTitle", { name: [lead?.firstName, lead?.lastName].filter(Boolean).join(" ") })}
             </SheetTitle>
             <SheetDescription>{t("updateDescription")}</SheetDescription>
           </SheetHeader>

@@ -5,6 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { isolate } from "@/i18n/isolate";
 import { crm_Opportunities } from "@prisma/client";
 import {
   CalendarDays,
@@ -57,7 +58,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <CardTitle>
                 {data.firstName} {data.lastName}
               </CardTitle>
-              <CardDescription>{td("idLabel", { id: data.id })}</CardDescription>
+              <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
             <LeadDetailActions
               lead={data}
