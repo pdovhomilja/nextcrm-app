@@ -75,10 +75,7 @@
     "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} ar {Arabština} other {Neznámý}}"
   },
   "CrmModuleMenuComponent": {
-    "menuTitle": "Obchod",
-    "cardDescription": "Vytvořte si účet přihlášením pomocí",
-    "label": "Jazyk",
-    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} other {Neznámý}}"
+    "menuTitle": "Obchod"
   },
   "Common": {
     "success": "Úspěch",
@@ -578,6 +575,21 @@
         "ANNUALLY": "Ročně",
         "ONE_TIME": "Jednorázově"
       }
+    },
+    "importDialog": {
+      "title": "Import produktů z CSV",
+      "description": "Nahrajte soubor CSV a hromadně importujte produkty. Očekávaný formát uvidíte ve stažené šabloně.",
+      "template": "Stáhnout šablonu CSV",
+      "preview": "{count, plural, one {Zobrazen první # řádek} few {Zobrazeny první # řádky} other {Zobrazeno prvních # řádků}} náhledu",
+      "importing": "Importuji…",
+      "confirm": "Potvrdit import",
+      "imported": "{count, plural, one {Úspěšně importován # produkt} few {Úspěšně importovány # produkty} other {Úspěšně importováno # produktů}}",
+      "skipped": "{count, plural, one {Přeskočen # řádek} few {Přeskočeny # řádky} other {Přeskočeno # řádků}}",
+      "errors": "{count, plural, one {# chyba} few {# chyby} other {# chyb}}",
+      "failed": "Import se nezdařil",
+        "failedRows": "Řádky s chybami: {rows}",
+        "tooManyRows": "Najednou lze importovat nejvýše {max} řádků",
+      "done": "Hotovo"
     }
   },
   "AdminPage": {
@@ -813,7 +825,10 @@
       "private": "Soukromý",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Projekt úspěšně vytvořen"
+      "successMsg": "Projekt úspěšně vytvořen",
+      "created": "Projekt {title} byl úspěšně vytvořen.",
+      "updated": "Projekt {title} byl úspěšně aktualizován.",
+      "visibilityPlaceholder": "Vyberte viditelnost"
     },
     "newSection": {
       "trigger": "Nová sekce",
@@ -823,7 +838,8 @@
       "namePlaceholder": "Zadejte název sekce",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Sekce úspěšně vytvořena"
+      "successMsg": "Sekce úspěšně vytvořena",
+      "created": "Sekce {title} byla úspěšně vytvořena."
     },
     "newTask": {
       "trigger": "Nový úkol",
@@ -839,7 +855,13 @@
       "projectPlaceholder": "Vyberte projekt",
       "cancel": "Zrušit",
       "create": "Vytvořit",
-      "successMsg": "Úkol úspěšně vytvořen"
+      "successMsg": "Úkol úspěšně vytvořen",
+      "created": "Úkol {title} byl úspěšně vytvořen.",
+      "updated": "Úkol {title} byl úspěšně aktualizován.",
+      "idLabel": "Úkol – ID: {id}",
+      "inBoardDescription": "Vyplňte formulář níže a vytvořte nový úkol.",
+      "sectionLabel": "Sekce",
+      "sectionPlaceholder": "Vyberte sekci"
     },
     "dataTable": {
       "filterPlaceholder": "Filtrovat projekty...",
@@ -907,6 +929,21 @@
       "typeFailed": "Typ se nepodařilo změnit",
       "linked": "{count, plural, one {K firmě přiřazen {count} dokument} few {K firmě přiřazeny {count} dokumenty} other {K firmě přiřazeno {count} dokumentů}}",
       "linkFailed": "Dokumenty se nepodařilo přiřadit"
+    },
+    "upload": {
+      "title": "Nahrát dokumenty",
+      "drop": "Přetáhněte soubory sem nebo klikněte a vyberte je",
+      "accepted": "PDF, DOCX, DOC, TXT, obrázky – každý nejvýše {size}",
+      "uploadAnyway": "Přesto nahrát",
+      "skip": "Přeskočit",
+      "done": "Nahráno",
+      "skipped": "Přeskočeno",
+      "failed": "Nahrání se nezdařilo",
+      "count": "Nahráno {done}/{total}",
+      "uploading": "Nahrávání…",
+      "uploadAll": "Nahrát vše",
+      "uploaded": "Dokument byl úspěšně nahrán.",
+      "saveFailed": "Dokument se nepodařilo uložit."
     }
   },
   "EmployeesPage": {
@@ -1338,7 +1375,7 @@
     "vatUnavailable": "DIČ teď nejde ověřit. Zkuste to později.",
     "vatNoPrefix": "Zadejte DIČ s kódem země, např. CZ12345678.",
     "vatNoProvider": "Ověření DIČ není k dispozici.",
-    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Log", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
+    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Protokol", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
     "registryCountry": "Země rejstříku"
   },
   "OrdersPage": {
@@ -1687,6 +1724,8 @@
       "removeOwnAdminRole": "Nemůžete sami sobě odebrat roli administrátora",
       "updateRole": "Roli uživatele se nepodařilo změnit",
       "deleteProject": "Projekt se nepodařilo smazat",
+      "deleteActivity": "Aktivitu se nepodařilo smazat",
+      "missingProjectId": "Chybí ID projektu",
       "watchProject": "Sledování projektu se nepodařilo zapnout",
       "unwatchProject": "Sledování projektu se nepodařilo vypnout",
       "deleteTask": "Úkol se nepodařilo smazat",
@@ -1730,7 +1769,15 @@
       "maxTokens": "Každý uživatel může mít nejvýše 10 aktivních tokenů",
       "targetNotFound": "Cílová osoba nebyla nalezena",
       "convertNeedsName": "Pro převod musí mít cílová osoba vyplněnou firmu nebo příjmení",
-      "convertTarget": "Cílovou osobu se nepodařilo převést"
+      "convertTarget": "Cílovou osobu se nepodařilo převést",
+      "createProject": "Projekt se nepodařilo vytvořit.",
+      "updateProject": "Projekt se nepodařilo aktualizovat.",
+      "createSection": "Sekci se nepodařilo vytvořit.",
+      "noSection": "Projekt nemá žádnou sekci. Nejdřív sekci vytvořte.",
+      "createTask": "Úkol se nepodařilo vytvořit.",
+      "updateTask": "Úkol se nepodařilo aktualizovat.",
+      "createActivity": "Aktivitu se nepodařilo zaznamenat.",
+      "updateActivity": "Aktivitu se nepodařilo aktualizovat."
     }
   },
   "CampaignsPage": {
@@ -1817,6 +1864,56 @@
         "convertedAccountOnly": "Převedeno. Firma byla vytvořena.",
         "convertedToAccount": "Převedeno na firmu {date}",
         "convertedToAccountAndContact": "Převedeno na firmu a kontakt {date}"
+      },
+      "importDialog": {
+        "title": "Import cílových osob",
+        "step": "Krok {step} z {total}",
+        "uploadDescription": "Vyberte soubor CSV nebo Excel (.xlsx) s cílovými osobami k importu.",
+        "mappingDescription": "Přiřaďte sloupce souboru k polím cílové osoby. AI předvyplnila návrhy – podle potřeby je upravte.",
+        "previewDescription": "Před pokračováním zkontrolujte souhrn importu.",
+        "selectFile": "Vybrat soubor",
+        "selected": "Vybráno: {name}",
+        "parseFailed": "Vybraný soubor se nepodařilo načíst.",
+        "suggesting": "AI navrhuje přiřazení sloupců…",
+        "crmField": "Pole v CRM",
+        "csvColumn": "Sloupec v souboru",
+        "skip": "— přeskočit —",
+        "requiredHint": "Každý řádek musí mít příjmení nebo firmu.",
+        "rowMissingName": "Řádek {row}: chybí příjmení nebo firma",
+        "ready": "{count, plural, one {Připraven k importu: # řádek.} few {Připraveny k importu: # řádky.} other {Připraveno k importu: # řádků.}}",
+        "willSkip": "{count, plural, one {# řádek bude přeskočen.} few {# řádky budou přeskočeny.} other {# řádků bude přeskočeno.}}",
+        "more": "…a {count} dalších",
+        "noValidRows": "Žádný řádek nelze importovat. Vraťte se a upravte přiřazení sloupců.",
+        "result": "Importováno: {imported}, přeskočeno: {skipped}",
+        "resultErrors": "Řádky s chybami: {rows}",
+        "moreRows": "{count, plural, one {a další # řádek} few {a další # řádky} many {a dalších # řádku} other {a dalších # řádků}}",
+        "back": "Zpět",
+        "next": "Další",
+        "importing": "Importuji…",
+        "import": "Importovat",
+        "fields": {
+          "last_name": "Příjmení",
+          "first_name": "Jméno",
+          "email": "E-mail",
+          "mobile_phone": "Mobilní telefon",
+          "office_phone": "Telefon do kanceláře",
+          "company": "Firma",
+          "position": "Pozice",
+          "company_website": "Web firmy",
+          "personal_website": "Osobní web",
+          "social_linkedin": "LinkedIn",
+          "social_x": "X / Twitter",
+          "social_instagram": "Instagram",
+          "social_facebook": "Facebook",
+          "personal_email": "Osobní e-mail",
+          "company_email": "E-mail firmy",
+          "company_phone": "Telefon firmy",
+          "city": "Město",
+          "country": "Země",
+          "industry": "Obor",
+          "employees": "Počet zaměstnanců",
+          "description": "Popis"
+        }
       }
     },
     "targetLists": {
@@ -2296,5 +2393,97 @@
     "priority": "Priorita úkolu",
     "createSuccess": "Úkol „{title}“ byl úspěšně vytvořen",
     "createFailed": "Při vytváření úkolu se něco pokazilo"
+  },
+  "Validation": {
+    "required": "Toto pole je povinné.",
+    "invalid": "Neplatná hodnota.",
+    "tooShort": "Zadejte alespoň {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "tooLong": "Zadejte nejvýše {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "exactLength": "Zadejte přesně {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "min": "Zadejte alespoň {n, number}.",
+    "greaterThan": "Zadejte číslo větší než {n, number}.",
+    "max": "Zadejte nejvýše {n, number}.",
+    "lessThan": "Zadejte číslo menší než {n, number}.",
+    "email": "Zadejte platnou e-mailovou adresu.",
+    "url": "Zadejte platnou adresu URL.",
+    "option": "Vyberte jednu z možností."
+  },
+  "ActivityForm": {
+    "titleRequired": "Zadejte název.",
+    "dateRequired": "Zadejte datum.",
+    "updated": "Aktivita byla úspěšně aktualizována.",
+    "logged": "Aktivita byla zaznamenána.",
+    "editTitle": "Upravit aktivitu",
+    "logTitle": "Zaznamenat aktivitu",
+    "type": "Typ",
+    "call": "Hovor",
+    "meeting": "Schůzka",
+    "visit": "Návštěva",
+    "note": "Poznámka",
+    "email": "E-mail",
+    "title": "Název *",
+    "titlePlaceholder": "Stručný popis",
+    "date": "Datum a čas *",
+    "status": "Stav",
+    "scheduled": "Naplánováno",
+    "completed": "Dokončeno",
+    "cancelled": "Zrušeno",
+    "duration": "Délka (minuty)",
+    "outcome": "Výsledek",
+    "outcomePlaceholder": "Výsledek hovoru / schůzky",
+    "emailSubject": "Předmět e-mailu",
+    "emailSubjectPlaceholder": "Předmět",
+    "notes": "Poznámky",
+    "notesPlaceholder": "Další poznámky…",
+    "saving": "Ukládání…",
+    "saveChanges": "Uložit změny",
+    "log": "Zaznamenat aktivitu",
+    "durationPlaceholder": "např. 30"
+  },
+  "FileUploader": {
+    "title": "Nahrát soubor",
+    "description": "Vyberte soubor k nahrání",
+    "requesting": "Žádám o adresu pro nahrání...",
+    "uploading": "Nahrávání...",
+    "dragDrop": "Přetáhněte soubor nebo klikněte pro nahrání",
+    "dropHere": "Pusťte soubor sem",
+    "maxSize": "Max. {size} MB",
+    "failed": "Nahrání se nezdařilo. Zkuste to prosím znovu."
+  },
+  "ProjectDelete": {
+    "trigger": "Smazat projekt",
+    "title": "Smazat projekt",
+    "description": "Opravdu chcete tento projekt smazat? Nebude možné jej obnovit. Smažou se také všechny úkoly.",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "deleting": "Mazání...",
+    "deleted": "Projekt {name} byl úspěšně smazán",
+    "failed": "Při mazání projektu se něco pokazilo. Zkuste to prosím znovu."
+  },
+  "ActivityView": {
+    "title": "Aktivity",
+    "empty": "Zatím žádné aktivity. Zaznamenejte hovor, schůzku nebo poznámku.",
+    "loading": "Načítání...",
+    "loadMore": "Načíst další",
+    "deleted": "Aktivita byla smazána",
+    "deleteTitle": "Smazat aktivitu?",
+    "deleteDescription": "Tím trvale smažete „{title}“. Tuto akci nelze vrátit zpět.",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "outcomeLabel": "Výsledek:"
+  },
+  "DocumentDetail": {
+    "retried": "Obohacení bylo spuštěno znovu",
+    "retryFailed": "Opakování obohacení se nezdařilo",
+    "retry": "Zkusit znovu",
+    "summary": "Shrnutí",
+    "type": "Typ",
+    "version": "Verze",
+    "created": "Vytvořeno",
+    "account": "Účet",
+    "versionHistory": "Historie verzí",
+    "current": "Aktuální",
+    "versionN": "Verze {version}",
+    "by": "autor {name}"
   }
 }

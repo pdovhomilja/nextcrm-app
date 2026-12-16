@@ -1,6 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -19,6 +20,8 @@ interface Props {
 }
 
 export function ActivitiesView({ entityType, entityId, initialData }: Props) {
+  const t = useTranslations("ActivityView");
+  const tf = useTranslations("ActivityForm");
   const [activities, setActivities] = useState<ActivityWithLinks[]>(initialData.data);
   const [cursor, setCursor] = useState<ActivityCursor | null>(initialData.nextCursor);
   const [createOpen, setCreateOpen] = useState(false);
@@ -49,16 +52,16 @@ export function ActivitiesView({ entityType, entityId, initialData }: Props) {
     <TooltipProvider>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between py-3">
-          <CardTitle className="text-base">Activities</CardTitle>
+          <CardTitle className="text-base">{t("title")}</CardTitle>
           <Button size="sm" variant="outline" onClick={() => setCreateOpen(true)}>
             <Plus className="h-4 w-4 me-1" />
-            Log activity
+            {tf("log")}
           </Button>
         </CardHeader>
         <CardContent className="pt-0">
           {activities.length === 0 ? (
             <p className="text-sm text-muted-foreground py-4 text-center">
-              No activities yet. Log a call, meeting, or note.
+              {t("empty")}
             </p>
           ) : (
             <>
@@ -80,7 +83,7 @@ export function ActivitiesView({ entityType, entityId, initialData }: Props) {
                     onClick={loadMore}
                     disabled={isPending}
                   >
-                    {isPending ? "Loading..." : "Load more"}
+                    {isPending ? t("loading") : t("loadMore")}
                   </Button>
                 </div>
               )}

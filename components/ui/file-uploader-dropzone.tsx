@@ -1,4 +1,7 @@
+"use client";
+
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { MinioUploader } from "@/components/ui/minio-uploader";
 
 type UploaderEndpoint =
@@ -31,6 +34,7 @@ const UPLOADER_CONFIG: Record<
 };
 
 export const FileUploaderDropzone = ({ uploader, onUploadSuccess }: Props) => {
+  const t = useTranslations("FileUploader");
   const config = UPLOADER_CONFIG[uploader];
   return (
     <MinioUploader
@@ -38,7 +42,7 @@ export const FileUploaderDropzone = ({ uploader, onUploadSuccess }: Props) => {
       accept={config.accept}
       maxSizeMB={config.maxSizeMB}
       onUploadComplete={(url, key) => onUploadSuccess?.(url, key)}
-      onUploadError={(err) => toast.error(`Upload error: ${err}`)}
+      onUploadError={() => toast.error(t("failed"))}
     />
   );
 };

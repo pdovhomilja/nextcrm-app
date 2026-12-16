@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useDropzone } from "react-dropzone";
 import { cn } from "@/lib/utils";
 import { UploadCloud, Loader2 } from "lucide-react";
@@ -10,7 +11,7 @@ interface MinioUploaderProps {
   accept?: Record<string, string[]>;
   maxSizeMB?: number;
   onUploadComplete: (url: string, key: string) => void;
-  onUploadError?: (error: string) => void;
+  onUploadError?: () => void;
 }
 
 export function MinioUploader({
@@ -20,6 +21,7 @@ export function MinioUploader({
   onUploadComplete,
   onUploadError,
 }: MinioUploaderProps) {
+  const t = useTranslations("FileUploader");
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
 
@@ -29,7 +31,7 @@ export function MinioUploader({
       if (!file) return;
 
       setUploading(true);
-      setProgress("Requesting upload URL...");
+      setProgress(t("requesting"));
 
       try {
         // Step 1: Get presigned URL from our server
@@ -46,7 +48,7 @@ export function MinioUploader({
         if (!res.ok) throw new Error("Failed to get upload URL");
         const { presignedUrl, fileUrl, key } = await res.json();
 
-        setProgress("Uploading...");
+        setProgress(t("uploading"));
 
         // Step 2: PUT file directly to MinIO
         const uploadRes = await fetch(presignedUrl, {
@@ -59,15 +61,14 @@ export function MinioUploader({
 
         setProgress(null);
         onUploadComplete(fileUrl, key);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : "Upload failed";
+      } catch {
         setProgress(null);
-        onUploadError?.(msg);
+        onUploadError?.();
       } finally {
         setUploading(false);
       }
     },
-    [folder, onUploadComplete, onUploadError]
+    [folder, onUploadComplete, onUploadError, t]
   );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -97,9 +98,9 @@ export function MinioUploader({
         <>
           <UploadCloud className="h-8 w-8 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
-            {isDragActive ? "Drop file here" : "Drag & drop or click to upload"}
+            {isDragActive ? t("dropHere") : t("dragDrop")}
           </p>
-          <p className="text-xs text-muted-foreground/60">Max {maxSizeMB}MB</p>
+          <p className="text-xs text-muted-foreground/60">{t("maxSize", { size: maxSizeMB })}</p>
         </>
       )}
     </div>

@@ -5,6 +5,7 @@
 
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("@/lib/audit-log", () => ({
   ...jest.requireActual("@/lib/audit-log"),

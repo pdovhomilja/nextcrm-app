@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Sheet,
   SheetContent,
@@ -15,7 +16,8 @@ import { ProcessingStatusBadge } from "./processing-status-badge";
 import { getDocumentVersions } from "@/actions/documents/get-document-versions";
 import { retryEnrichment } from "@/actions/documents/retry-enrichment";
 import { toast } from "sonner";
-import moment from "moment";
+import { format } from "date-fns";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { DocumentRow } from "../data/schema";
 
 interface DocumentDetailPanelProps {
@@ -32,6 +34,9 @@ export function DocumentDetailPanel({
   const [versions, setVersions] = useState<
     { id: string; version: number; createdAt: Date | null; size: number | null; created_by: { name: string | null } | null }[]
   >([]);
+  const locale = useLocale();
+  const t = useTranslations("DocumentDetail");
+  const tType = useTranslations("DocumentsPage.type");
   const router = useRouter();
 
   useEffect(() => {
@@ -45,10 +50,10 @@ export function DocumentDetailPanel({
   const handleRetry = async () => {
     try {
       await retryEnrichment(document.id);
-      toast.success("Enrichment re-triggered");
+      toast.success(t("retried"));
       router.refresh();
     } catch {
-      toast.error("Failed to retry enrichment");
+      toast.error(t("retryFailed"));
     }
   };
 
@@ -65,7 +70,7 @@ export function DocumentDetailPanel({
             <ProcessingStatusBadge status={document.processing_status} />
             {document.processing_status === "FAILED" && (
               <Button variant="outline" size="sm" onClick={handleRetry}>
-                Retry
+                {t("retry")}
               </Button>
             )}
           </div>
@@ -73,7 +78,7 @@ export function DocumentDetailPanel({
           {/* Summary */}
           {document.summary && (
             <div>
-              <h4 className="text-sm font-medium mb-1">Summary</h4>
+              <h4 className="text-sm font-medium mb-1">{t("summary")}</h4>
               <p className="text-sm text-muted-foreground">{document.summary}</p>
             </div>
           )}
@@ -83,21 +88,21 @@ export function DocumentDetailPanel({
           {/* Metadata */}
           <div className="grid grid-cols-2 gap-3 text-sm">
             <div>
-              <span className="text-muted-foreground">Type</span>
+              <span className="text-muted-foreground">{t("type")}</span>
               <div>
-                <Badge variant="outline">{document.document_system_type ?? "OTHER"}</Badge>
+                <Badge variant="outline">{tType(document.document_system_type ?? "OTHER")}</Badge>
               </div>
             </div>
             <div>
-              <span className="text-muted-foreground">Version</span>
+              <span className="text-muted-foreground">{t("version")}</span>
               <div>{document.version}</div>
             </div>
             <div>
-              <span className="text-muted-foreground">Created</span>
-              <div>{document.createdAt ? moment(document.createdAt).format("MMM D, YYYY") : "—"}</div>
+              <span className="text-muted-foreground">{t("created")}</span>
+              <div>{document.createdAt ? format(new Date(document.createdAt), "PP", { locale: dateFnsLocale(locale) }) : "—"}</div>
             </div>
             <div>
-              <span className="text-muted-foreground">Account</span>
+              <span className="text-muted-foreground">{t("account")}</span>
               <div>{document.accounts?.[0]?.account?.name ?? "—"}</div>
             </div>
           </div>
@@ -107,7 +112,7 @@ export function DocumentDetailPanel({
           {/* Version History */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-sm font-medium">Version History</h4>
+              <h4 className="text-sm font-medium">{t("versionHistory")}</h4>
             </div>
             <div className="space-y-2">
               {versions.map((v) => (
@@ -118,14 +123,14 @@ export function DocumentDetailPanel({
                   <div className="flex items-center gap-2">
                     {v.version === document.version && (
                       <Badge variant="default" className="text-xs">
-                        Current
+                        {t("current")}
                       </Badge>
                     )}
-                    <span>Version {v.version}</span>
+                    <span>{t("versionN", { version: v.version })}</span>
                   </div>
                   <span className="text-muted-foreground text-xs">
-                    {v.createdAt ? moment(v.createdAt).format("MMM D, YYYY") : ""}{" "}
-                    {v.created_by?.name ? `by ${v.created_by.name}` : ""}
+                    {v.createdAt ? format(new Date(v.createdAt), "PP", { locale: dateFnsLocale(locale) }) : ""}{" "}
+                    {v.created_by?.name ? t("by", { name: v.created_by.name }) : ""}
                   </span>
                 </div>
               ))}

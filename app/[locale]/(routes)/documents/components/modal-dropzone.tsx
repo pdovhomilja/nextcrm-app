@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FileUploaderDropzone } from "@/components/ui/file-uploader-dropzone";
 import { createDocument } from "@/actions/documents/create-document";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 type Props = {
   buttonLabel: string;
@@ -27,6 +28,7 @@ const MIME_MAP: Record<string, string> = {
 const ModalDropzone = ({ buttonLabel, fileType }: Props) => {
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const t = useTranslations("DocumentsPage.upload");
 
   const handleUploadSuccess = async (url: string, key: string) => {
     try {
@@ -37,11 +39,11 @@ const ModalDropzone = ({ buttonLabel, fileType }: Props) => {
         size: 0, // size not available from presigned URL flow
         mimeType: MIME_MAP[fileType] ?? "application/octet-stream",
       });
-      toast.success("Document uploaded successfully");
+      toast.success(t("uploaded"));
       setOpen(false);
       router.refresh();
     } catch (err) {
-      toast.error("Failed to save document");
+      toast.error(t("saveFailed"));
     }
   };
 

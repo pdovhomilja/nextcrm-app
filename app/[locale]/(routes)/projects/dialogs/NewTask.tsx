@@ -41,7 +41,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -61,6 +64,9 @@ const NewTaskDialog = ({ boards }: Props) => {
   const router = useRouter();
   const t = useTranslations("ProjectsPage");
   const c = useTranslations("Common");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
 
   const formSchema = z.object({
     title: z.string().min(3).max(255),
@@ -74,7 +80,7 @@ const NewTaskDialog = ({ boards }: Props) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: {
       dueDateAt: new Date(),
     },
@@ -96,9 +102,9 @@ const NewTaskDialog = ({ boards }: Props) => {
     try {
       const result = await createTask(data);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New task: ${data.title}, created successfully`);
+        toast.success(t("newTask.created", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);
@@ -192,9 +198,9 @@ const NewTaskDialog = ({ boards }: Props) => {
                               )}
                             >
                               {field.value ? (
-                                format(field.value, "PPP")
+                                format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                               ) : (
-                                <span>Pick a expected close date</span>
+                                <span>{c("pickDate")}</span>
                               )}
                               <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                             </Button>

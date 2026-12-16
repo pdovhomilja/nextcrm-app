@@ -575,6 +575,21 @@
         "ANNUALLY": "سنويًا",
         "ONE_TIME": "مرة واحدة"
       }
+    },
+    "importDialog": {
+      "title": "استيراد المنتجات من CSV",
+      "description": "ارفع ملف CSV لاستيراد المنتجات دفعة واحدة. نزّل القالب لمعرفة التنسيق المطلوب.",
+      "template": "تنزيل قالب CSV",
+      "preview": "{count, plural, zero {لا صفوف} one {عرض الصف الأول} two {عرض أول صفين} few {عرض أول # صفوف} many {عرض أول # صفًا} other {عرض أول # صف}} من المعاينة",
+      "importing": "جارٍ الاستيراد…",
+      "confirm": "تأكيد الاستيراد",
+      "imported": "{count, plural, zero {لم يُستورد أي منتج} one {تم استيراد منتج واحد} two {تم استيراد منتجين} few {تم استيراد # منتجات} many {تم استيراد # منتجًا} other {تم استيراد # منتج}}",
+      "skipped": "{count, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}",
+      "errors": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
+      "failed": "فشل الاستيراد",
+        "failedRows": "الصفوف التي بها أخطاء: {rows}",
+        "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
+      "done": "تم"
     }
   },
   "AdminPage": {
@@ -810,7 +825,10 @@
       "private": "خاص",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء المشروع بنجاح"
+      "successMsg": "تم إنشاء المشروع بنجاح",
+      "created": "تم إنشاء المشروع {title} بنجاح.",
+      "updated": "تم تحديث المشروع {title} بنجاح.",
+      "visibilityPlaceholder": "اختر مستوى الظهور"
     },
     "newSection": {
       "trigger": "قسم جديد",
@@ -820,7 +838,8 @@
       "namePlaceholder": "أدخل اسم القسم",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء القسم بنجاح"
+      "successMsg": "تم إنشاء القسم بنجاح",
+      "created": "تم إنشاء القسم {title} بنجاح."
     },
     "newTask": {
       "trigger": "مهمة جديدة",
@@ -836,7 +855,13 @@
       "projectPlaceholder": "اختر المشروع",
       "cancel": "إلغاء",
       "create": "إنشاء",
-      "successMsg": "تم إنشاء المهمة بنجاح"
+      "successMsg": "تم إنشاء المهمة بنجاح",
+      "created": "تم إنشاء المهمة {title} بنجاح.",
+      "updated": "تم تحديث المهمة {title} بنجاح.",
+      "idLabel": "المهمة – المعرّف: {id}",
+      "inBoardDescription": "املأ النموذج أدناه لإنشاء مهمة جديدة.",
+      "sectionLabel": "القسم",
+      "sectionPlaceholder": "اختر قسمًا"
     },
     "dataTable": {
       "filterPlaceholder": "تصفية المشاريع...",
@@ -904,6 +929,21 @@
       "typeFailed": "تعذّر تغيير النوع",
       "linked": "تم ربط {count, plural, one {مستند واحد} two {مستندين} few {{count} مستندات} many {{count} مستندًا} other {{count} مستند}} بالحساب",
       "linkFailed": "تعذّر ربط المستندات"
+    },
+    "upload": {
+      "title": "رفع المستندات",
+      "drop": "اسحب الملفات إلى هنا أو انقر للاختيار",
+      "accepted": "PDF وDOCX وDOC وTXT والصور – حتى {size} لكل ملف",
+      "uploadAnyway": "ارفعه على أي حال",
+      "skip": "تخطٍّ",
+      "done": "تم الرفع",
+      "skipped": "تم التخطي",
+      "failed": "فشل الرفع",
+      "count": "تم رفع {done}/{total}",
+      "uploading": "جارٍ الرفع…",
+      "uploadAll": "رفع الكل",
+      "uploaded": "تم رفع المستند بنجاح.",
+      "saveFailed": "تعذّر حفظ المستند."
     }
   },
   "EmployeesPage": {
@@ -1788,6 +1828,8 @@
       "removeOwnAdminRole": "لا يمكنك إزالة دور المسؤول عن نفسك",
       "updateRole": "تعذّر تغيير دور المستخدم",
       "deleteProject": "تعذّر حذف المشروع",
+      "deleteActivity": "تعذّر حذف النشاط",
+      "missingProjectId": "معرّف المشروع مفقود",
       "watchProject": "تعذّرت متابعة المشروع",
       "unwatchProject": "تعذّر إيقاف متابعة المشروع",
       "deleteTask": "تعذّر حذف المهمة",
@@ -1831,7 +1873,15 @@
       "maxTokens": "الحد الأقصى 10 رموز نشطة لكل مستخدم",
       "targetNotFound": "لم يتم العثور على الهدف",
       "convertNeedsName": "يحتاج الهدف إلى اسم شركة أو اسم عائلة لتحويله",
-      "convertTarget": "تعذّر تحويل الهدف"
+      "convertTarget": "تعذّر تحويل الهدف",
+      "createProject": "تعذّر إنشاء المشروع.",
+      "updateProject": "تعذّر تحديث المشروع.",
+      "createSection": "تعذّر إنشاء القسم.",
+      "noSection": "لم يُعثر على قسم. أنشئ قسمًا أولًا.",
+      "createTask": "تعذّر إنشاء المهمة.",
+      "updateTask": "تعذّر تحديث المهمة.",
+      "createActivity": "تعذّر تسجيل النشاط.",
+      "updateActivity": "تعذّر تحديث النشاط."
     }
   },
   "CampaignsPage": {
@@ -1918,6 +1968,56 @@
         "convertedAccountOnly": "تم التحويل! أُنشئ الحساب.",
         "convertedToAccount": "حُوِّل إلى حساب في {date}",
         "convertedToAccountAndContact": "حُوِّل إلى حساب وجهة اتصال في {date}"
+      },
+      "importDialog": {
+        "title": "استيراد الأهداف",
+        "step": "الخطوة {step} من {total}",
+        "uploadDescription": "اختر ملف CSV أو Excel ‏(.xlsx) لاستيراد الأهداف.",
+        "mappingDescription": "طابق أعمدة الملف مع حقول الهدف. ملأ الذكاء الاصطناعي اقتراحات مسبقًا – عدّلها حسب الحاجة.",
+        "previewDescription": "راجع ملخص الاستيراد قبل المتابعة.",
+        "selectFile": "اختر ملفًا",
+        "selected": "المحدد: {name}",
+        "parseFailed": "تعذّرت قراءة الملف المحدد.",
+        "suggesting": "يقترح الذكاء الاصطناعي مطابقة الأعمدة…",
+        "crmField": "حقل CRM",
+        "csvColumn": "عمود الملف",
+        "skip": "— تخطٍّ —",
+        "requiredHint": "يجب أن يحتوي كل صف على اسم العائلة أو الشركة.",
+        "rowMissingName": "الصف {row}: اسم العائلة أو الشركة مفقود",
+        "ready": "{count, plural, zero {لا صفوف جاهزة للاستيراد.} one {صف واحد جاهز للاستيراد.} two {صفان جاهزان للاستيراد.} few {# صفوف جاهزة للاستيراد.} many {# صفًا جاهزًا للاستيراد.} other {# صف جاهز للاستيراد.}}",
+        "willSkip": "{count, plural, zero {لن يُتخطى أي صف.} one {سيُتخطى صف واحد.} two {سيُتخطى صفان.} few {ستُتخطى # صفوف.} many {سيُتخطى # صفًا.} other {سيُتخطى # صف.}}",
+        "more": "…و{count} أخرى",
+        "noValidRows": "لا توجد صفوف صالحة للاستيراد. ارجع وعدّل مطابقة الأعمدة.",
+        "result": "تم الاستيراد: {imported}، تم التخطي: {skipped}",
+        "resultErrors": "الصفوف التي بها أخطاء: {rows}",
+        "moreRows": "و{count, plural, zero {# آخر} one {# آخر} two {# آخران} few {# آخرين} many {# آخرًا} other {# آخر}}",
+        "back": "رجوع",
+        "next": "التالي",
+        "importing": "جارٍ الاستيراد…",
+        "import": "استيراد",
+        "fields": {
+          "last_name": "اسم العائلة",
+          "first_name": "الاسم الأول",
+          "email": "البريد الإلكتروني",
+          "mobile_phone": "الهاتف المحمول",
+          "office_phone": "هاتف المكتب",
+          "company": "الشركة",
+          "position": "المنصب",
+          "company_website": "موقع الشركة",
+          "personal_website": "الموقع الشخصي",
+          "social_linkedin": "LinkedIn",
+          "social_x": "X / Twitter",
+          "social_instagram": "Instagram",
+          "social_facebook": "Facebook",
+          "personal_email": "البريد الإلكتروني الشخصي",
+          "company_email": "البريد الإلكتروني للشركة",
+          "company_phone": "هاتف الشركة",
+          "city": "المدينة",
+          "country": "الدولة",
+          "industry": "القطاع",
+          "employees": "الموظفون",
+          "description": "الوصف"
+        }
       }
     },
     "targetLists": {
@@ -2397,5 +2497,97 @@
     "priority": "أولوية المهمة",
     "createSuccess": "تم إنشاء المهمة «{title}» بنجاح",
     "createFailed": "حدث خطأ أثناء إنشاء المهمة"
+  },
+  "Validation": {
+    "required": "هذا الحقل مطلوب.",
+    "invalid": "قيمة غير صالحة.",
+    "tooShort": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأقل.",
+    "tooLong": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأكثر.",
+    "exactLength": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} بالضبط.",
+    "min": "أدخل {n, number} على الأقل.",
+    "greaterThan": "أدخل رقمًا أكبر من {n, number}.",
+    "max": "أدخل {n, number} على الأكثر.",
+    "lessThan": "أدخل رقمًا أصغر من {n, number}.",
+    "email": "أدخل عنوان بريد إلكتروني صالحًا.",
+    "url": "أدخل عنوان URL صالحًا.",
+    "option": "اختر أحد الخيارات."
+  },
+  "ActivityForm": {
+    "titleRequired": "العنوان مطلوب.",
+    "dateRequired": "التاريخ مطلوب.",
+    "updated": "تم تحديث النشاط.",
+    "logged": "تم تسجيل النشاط.",
+    "editTitle": "تعديل النشاط",
+    "logTitle": "تسجيل نشاط",
+    "type": "النوع",
+    "call": "مكالمة",
+    "meeting": "اجتماع",
+    "visit": "زيارة",
+    "note": "ملاحظة",
+    "email": "بريد إلكتروني",
+    "title": "العنوان *",
+    "titlePlaceholder": "وصف موجز",
+    "date": "التاريخ والوقت *",
+    "status": "الحالة",
+    "scheduled": "مجدول",
+    "completed": "مكتمل",
+    "cancelled": "ملغى",
+    "duration": "المدة (بالدقائق)",
+    "outcome": "النتيجة",
+    "outcomePlaceholder": "نتيجة المكالمة / الاجتماع",
+    "emailSubject": "موضوع البريد الإلكتروني",
+    "emailSubjectPlaceholder": "الموضوع",
+    "notes": "ملاحظات",
+    "notesPlaceholder": "ملاحظات إضافية…",
+    "saving": "جارٍ الحفظ…",
+    "saveChanges": "حفظ التغييرات",
+    "log": "تسجيل النشاط",
+    "durationPlaceholder": "مثلًا 30"
+  },
+  "FileUploader": {
+    "title": "رفع ملف",
+    "description": "اختر ملفًا لرفعه",
+    "requesting": "جارٍ طلب رابط الرفع...",
+    "uploading": "جارٍ الرفع...",
+    "dragDrop": "اسحب الملف وأفلته أو انقر للرفع",
+    "dropHere": "أفلت الملف هنا",
+    "maxSize": "الحد الأقصى {size} ميغابايت",
+    "failed": "فشل الرفع. يُرجى المحاولة مرة أخرى."
+  },
+  "ProjectDelete": {
+    "trigger": "حذف المشروع",
+    "title": "حذف المشروع",
+    "description": "هل أنت متأكد من حذف هذا المشروع؟ لن تتمكن من استرجاعه. وسيتم حذف جميع المهام أيضًا.",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "deleting": "جارٍ الحذف...",
+    "deleted": "تم حذف المشروع {name} بنجاح",
+    "failed": "حدث خطأ أثناء حذف المشروع. يُرجى المحاولة مرة أخرى."
+  },
+  "ActivityView": {
+    "title": "الأنشطة",
+    "empty": "لا توجد أنشطة بعد. سجّل مكالمة أو اجتماعًا أو ملاحظة.",
+    "loading": "جارٍ التحميل...",
+    "loadMore": "تحميل المزيد",
+    "deleted": "تم حذف النشاط",
+    "deleteTitle": "حذف النشاط؟",
+    "deleteDescription": "سيؤدي هذا إلى حذف «{title}» نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "outcomeLabel": "النتيجة:"
+  },
+  "DocumentDetail": {
+    "retried": "أُعيد تشغيل الإثراء",
+    "retryFailed": "فشلت إعادة محاولة الإثراء",
+    "retry": "إعادة المحاولة",
+    "summary": "الملخص",
+    "type": "النوع",
+    "version": "الإصدار",
+    "created": "تاريخ الإنشاء",
+    "account": "الحساب",
+    "versionHistory": "سجل الإصدارات",
+    "current": "الحالي",
+    "versionN": "الإصدار {version}",
+    "by": "بواسطة {name}"
   }
 }

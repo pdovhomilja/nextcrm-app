@@ -575,6 +575,21 @@
         "ANNUALLY": "Jährlich",
         "ONE_TIME": "Einmalig"
       }
+    },
+    "importDialog": {
+      "title": "Produkte aus CSV importieren",
+      "description": "Laden Sie eine CSV-Datei hoch, um Produkte gesammelt zu importieren. Das erwartete Format zeigt die Vorlage.",
+      "template": "CSV-Vorlage herunterladen",
+      "preview": "Vorschau der ersten {count, plural, one {# Zeile} other {# Zeilen}}",
+      "importing": "Wird importiert…",
+      "confirm": "Import bestätigen",
+      "imported": "{count, plural, one {# Produkt importiert} other {# Produkte importiert}}",
+      "skipped": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
+      "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
+      "failed": "Import fehlgeschlagen",
+        "failedRows": "Zeilen mit Fehlern: {rows}",
+        "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
+      "done": "Fertig"
     }
   },
   "AdminPage": {
@@ -810,7 +825,10 @@
       "private": "Privat",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Projekt erfolgreich erstellt"
+      "successMsg": "Projekt erfolgreich erstellt",
+      "created": "Projekt {title} wurde erstellt.",
+      "updated": "Projekt {title} wurde aktualisiert.",
+      "visibilityPlaceholder": "Sichtbarkeit auswählen"
     },
     "newSection": {
       "trigger": "Neuer Abschnitt",
@@ -820,7 +838,8 @@
       "namePlaceholder": "Abschnittsnamen eingeben",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Abschnitt erfolgreich erstellt"
+      "successMsg": "Abschnitt erfolgreich erstellt",
+      "created": "Abschnitt {title} wurde erstellt."
     },
     "newTask": {
       "trigger": "Neue Aufgabe",
@@ -836,7 +855,13 @@
       "projectPlaceholder": "Projekt auswählen",
       "cancel": "Abbrechen",
       "create": "Erstellen",
-      "successMsg": "Aufgabe erfolgreich erstellt"
+      "successMsg": "Aufgabe erfolgreich erstellt",
+      "created": "Aufgabe {title} wurde erstellt.",
+      "updated": "Aufgabe {title} wurde aktualisiert.",
+      "idLabel": "Aufgabe – ID: {id}",
+      "inBoardDescription": "Füllen Sie das Formular aus, um eine neue Aufgabe zu erstellen.",
+      "sectionLabel": "Abschnitt",
+      "sectionPlaceholder": "Abschnitt auswählen"
     },
     "dataTable": {
       "filterPlaceholder": "Projekte filtern...",
@@ -904,6 +929,21 @@
       "typeFailed": "Der Typ konnte nicht geändert werden",
       "linked": "{count, plural, one {{count} Dokument} other {{count} Dokumente}} mit dem Unternehmen verknüpft",
       "linkFailed": "Die Dokumente konnten nicht verknüpft werden"
+    },
+    "upload": {
+      "title": "Dokumente hochladen",
+      "drop": "Dateien hierher ziehen oder zum Auswählen klicken",
+      "accepted": "PDF, DOCX, DOC, TXT, Bilder – jeweils bis {size}",
+      "uploadAnyway": "Trotzdem hochladen",
+      "skip": "Überspringen",
+      "done": "Hochgeladen",
+      "skipped": "Übersprungen",
+      "failed": "Hochladen fehlgeschlagen",
+      "count": "{done}/{total} hochgeladen",
+      "uploading": "Wird hochgeladen…",
+      "uploadAll": "Alle hochladen",
+      "uploaded": "Dokument wurde hochgeladen.",
+      "saveFailed": "Das Dokument konnte nicht gespeichert werden."
     }
   },
   "EmployeesPage": {
@@ -1684,6 +1724,8 @@
       "removeOwnAdminRole": "Sie können sich nicht selbst die Administratorrolle entziehen",
       "updateRole": "Die Benutzerrolle konnte nicht geändert werden",
       "deleteProject": "Das Projekt konnte nicht gelöscht werden",
+      "deleteActivity": "Aktivität konnte nicht gelöscht werden",
+      "missingProjectId": "Projekt-ID fehlt",
       "watchProject": "Die Beobachtung des Projekts konnte nicht gestartet werden",
       "unwatchProject": "Die Beobachtung des Projekts konnte nicht beendet werden",
       "deleteTask": "Die Aufgabe konnte nicht gelöscht werden",
@@ -1727,7 +1769,15 @@
       "maxTokens": "Pro Benutzer sind höchstens 10 aktive Tokens erlaubt",
       "targetNotFound": "Zielperson nicht gefunden",
       "convertNeedsName": "Zum Umwandeln braucht die Zielperson einen Unternehmensnamen oder Nachnamen",
-      "convertTarget": "Die Zielperson konnte nicht umgewandelt werden"
+      "convertTarget": "Die Zielperson konnte nicht umgewandelt werden",
+      "createProject": "Das Projekt konnte nicht erstellt werden.",
+      "updateProject": "Das Projekt konnte nicht aktualisiert werden.",
+      "createSection": "Der Abschnitt konnte nicht erstellt werden.",
+      "noSection": "Kein Abschnitt gefunden. Legen Sie zuerst einen Abschnitt an.",
+      "createTask": "Die Aufgabe konnte nicht erstellt werden.",
+      "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
+      "createActivity": "Die Aktivität konnte nicht erfasst werden.",
+      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
     }
   },
   "CampaignsPage": {
@@ -1814,6 +1864,56 @@
         "convertedAccountOnly": "Umgewandelt! Unternehmen wurde erstellt.",
         "convertedToAccount": "Am {date} in ein Unternehmen umgewandelt",
         "convertedToAccountAndContact": "Am {date} in Unternehmen und Kontakt umgewandelt"
+      },
+      "importDialog": {
+        "title": "Zielpersonen importieren",
+        "step": "Schritt {step} von {total}",
+        "uploadDescription": "Wählen Sie eine CSV- oder Excel-Datei (.xlsx) mit den zu importierenden Zielpersonen.",
+        "mappingDescription": "Ordnen Sie die Spalten der Datei den Feldern der Zielperson zu. Die KI hat Vorschläge eingetragen – passen Sie sie bei Bedarf an.",
+        "previewDescription": "Prüfen Sie die Zusammenfassung, bevor Sie fortfahren.",
+        "selectFile": "Datei auswählen",
+        "selected": "Ausgewählt: {name}",
+        "parseFailed": "Die ausgewählte Datei konnte nicht gelesen werden.",
+        "suggesting": "Die KI schlägt Spaltenzuordnungen vor…",
+        "crmField": "CRM-Feld",
+        "csvColumn": "Spalte in der Datei",
+        "skip": "— überspringen —",
+        "requiredHint": "Jede Zeile braucht einen Nachnamen oder ein Unternehmen.",
+        "rowMissingName": "Zeile {row}: Nachname oder Unternehmen fehlt",
+        "ready": "{count, plural, one {Bereit zum Import: # Zeile.} other {Bereit zum Import: # Zeilen.}}",
+        "willSkip": "{count, plural, one {# Zeile wird übersprungen.} other {# Zeilen werden übersprungen.}}",
+        "more": "…und {count} weitere",
+        "noValidRows": "Keine gültigen Zeilen zum Import. Gehen Sie zurück und passen Sie die Zuordnung an.",
+        "result": "Importiert: {imported}, übersprungen: {skipped}",
+        "resultErrors": "Zeilen mit Fehlern: {rows}",
+        "moreRows": "und {count, plural, one {# weitere} other {# weitere}}",
+        "back": "Zurück",
+        "next": "Weiter",
+        "importing": "Wird importiert…",
+        "import": "Importieren",
+        "fields": {
+          "last_name": "Nachname",
+          "first_name": "Vorname",
+          "email": "E-Mail",
+          "mobile_phone": "Mobiltelefon",
+          "office_phone": "Bürotelefon",
+          "company": "Unternehmen",
+          "position": "Position",
+          "company_website": "Website des Unternehmens",
+          "personal_website": "Persönliche Website",
+          "social_linkedin": "LinkedIn",
+          "social_x": "X / Twitter",
+          "social_instagram": "Instagram",
+          "social_facebook": "Facebook",
+          "personal_email": "Persönliche E-Mail",
+          "company_email": "E-Mail des Unternehmens",
+          "company_phone": "Telefon des Unternehmens",
+          "city": "Stadt",
+          "country": "Land",
+          "industry": "Branche",
+          "employees": "Mitarbeiter",
+          "description": "Beschreibung"
+        }
       }
     },
     "targetLists": {
@@ -2293,5 +2393,97 @@
     "priority": "Priorität der Aufgabe",
     "createSuccess": "Aufgabe „{title}“ erfolgreich erstellt",
     "createFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten"
+  },
+  "Validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "invalid": "Ungültiger Wert.",
+    "tooShort": "Geben Sie mindestens {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "tooLong": "Geben Sie höchstens {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "exactLength": "Geben Sie genau {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "min": "Geben Sie mindestens {n, number} ein.",
+    "greaterThan": "Geben Sie eine Zahl größer als {n, number} ein.",
+    "max": "Geben Sie höchstens {n, number} ein.",
+    "lessThan": "Geben Sie eine Zahl kleiner als {n, number} ein.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "url": "Geben Sie eine gültige URL ein.",
+    "option": "Wählen Sie eine der Optionen."
+  },
+  "ActivityForm": {
+    "titleRequired": "Titel ist erforderlich.",
+    "dateRequired": "Datum ist erforderlich.",
+    "updated": "Aktivität aktualisiert.",
+    "logged": "Aktivität erfasst.",
+    "editTitle": "Aktivität bearbeiten",
+    "logTitle": "Aktivität erfassen",
+    "type": "Typ",
+    "call": "Anruf",
+    "meeting": "Besprechung",
+    "visit": "Besuch",
+    "note": "Notiz",
+    "email": "E-Mail",
+    "title": "Titel *",
+    "titlePlaceholder": "Kurze Beschreibung",
+    "date": "Datum und Uhrzeit *",
+    "status": "Status",
+    "scheduled": "Geplant",
+    "completed": "Abgeschlossen",
+    "cancelled": "Abgesagt",
+    "duration": "Dauer (Minuten)",
+    "outcome": "Ergebnis",
+    "outcomePlaceholder": "Ergebnis des Anrufs / der Besprechung",
+    "emailSubject": "E-Mail-Betreff",
+    "emailSubjectPlaceholder": "Betreff",
+    "notes": "Notizen",
+    "notesPlaceholder": "Weitere Notizen…",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "log": "Aktivität erfassen",
+    "durationPlaceholder": "z. B. 30"
+  },
+  "FileUploader": {
+    "title": "Datei hochladen",
+    "description": "Wählen Sie eine Datei zum Hochladen aus",
+    "requesting": "Upload-URL wird angefordert...",
+    "uploading": "Wird hochgeladen...",
+    "dragDrop": "Datei hierher ziehen oder zum Hochladen klicken",
+    "dropHere": "Datei hier ablegen",
+    "maxSize": "Max. {size} MB",
+    "failed": "Hochladen fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
+  "ProjectDelete": {
+    "trigger": "Projekt löschen",
+    "title": "Projekt löschen",
+    "description": "Möchten Sie dieses Projekt wirklich löschen? Es kann nicht wiederhergestellt werden. Alle Aufgaben werden ebenfalls gelöscht.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "deleting": "Wird gelöscht...",
+    "deleted": "Projekt {name} wurde erfolgreich gelöscht",
+    "failed": "Beim Löschen des Projekts ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "ActivityView": {
+    "title": "Aktivitäten",
+    "empty": "Noch keine Aktivitäten. Erfassen Sie einen Anruf, ein Meeting oder eine Notiz.",
+    "loading": "Wird geladen...",
+    "loadMore": "Mehr laden",
+    "deleted": "Aktivität gelöscht",
+    "deleteTitle": "Aktivität löschen?",
+    "deleteDescription": "Dadurch wird „{title}“ endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "outcomeLabel": "Ergebnis:"
+  },
+  "DocumentDetail": {
+    "retried": "Anreicherung erneut gestartet",
+    "retryFailed": "Anreicherung konnte nicht erneut gestartet werden",
+    "retry": "Erneut versuchen",
+    "summary": "Zusammenfassung",
+    "type": "Typ",
+    "version": "Version",
+    "created": "Erstellt",
+    "account": "Konto",
+    "versionHistory": "Versionsverlauf",
+    "current": "Aktuell",
+    "versionN": "Version {version}",
+    "by": "von {name}"
   }
 }

@@ -28,6 +28,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTranslations } from "next-intl";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 import { createSection } from "@/actions/projects/create-section";
 
 type Props = {
@@ -42,6 +44,8 @@ const NewSectionDialog = ({ boardId }: Props) => {
 
   const router = useRouter();
   const t = useTranslations("ProjectsPage");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
 
   const formSchema = z.object({
     title: z.string().min(3).max(255),
@@ -50,7 +54,7 @@ const NewSectionDialog = ({ boardId }: Props) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
   });
 
   useEffect(() => {
@@ -68,9 +72,9 @@ const NewSectionDialog = ({ boardId }: Props) => {
     try {
       const result = await createSection({ boardId, title: data.title });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New section: ${data.title}, created successfully`);
+        toast.success(t("newSection.created", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);

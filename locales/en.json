@@ -575,6 +575,21 @@
         "ANNUALLY": "Annually",
         "ONE_TIME": "One Time"
       }
+    },
+    "importDialog": {
+      "title": "Import Products from CSV",
+      "description": "Upload a CSV file to bulk import products. Download the template to see the expected format.",
+      "template": "Download CSV Template",
+      "preview": "Showing first {count, plural, one {# row} other {# rows}} of preview",
+      "importing": "Importing...",
+      "confirm": "Confirm Import",
+      "imported": "{count, plural, one {# product imported successfully} other {# products imported successfully}}",
+      "skipped": "{count, plural, one {# row skipped} other {# rows skipped}}",
+      "errors": "{count, plural, one {# error} other {# errors}}",
+      "failed": "Import failed",
+        "failedRows": "Rows with errors: {rows}",
+        "tooManyRows": "At most {max} rows per import",
+      "done": "Done"
     }
   },
   "AdminPage": {
@@ -810,7 +825,10 @@
       "private": "Private",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Project created successfully"
+      "successMsg": "Project created successfully",
+      "created": "New project: {title}, created successfully",
+      "updated": "Project: {title}, updated successfully",
+      "visibilityPlaceholder": "Select visibility"
     },
     "newSection": {
       "trigger": "New section",
@@ -820,7 +838,8 @@
       "namePlaceholder": "Enter section name",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Section created successfully"
+      "successMsg": "Section created successfully",
+      "created": "New section: {title}, created successfully"
     },
     "newTask": {
       "trigger": "New task",
@@ -836,7 +855,13 @@
       "projectPlaceholder": "Select project",
       "cancel": "Cancel",
       "create": "Create",
-      "successMsg": "Task created successfully"
+      "successMsg": "Task created successfully",
+      "created": "New task: {title}, created successfully",
+      "updated": "Task: {title}, updated successfully",
+      "idLabel": "Task - Id: {id}",
+      "inBoardDescription": "Fill out the form below to create a new task.",
+      "sectionLabel": "Choose section",
+      "sectionPlaceholder": "Select a section"
     },
     "dataTable": {
       "filterPlaceholder": "Filter projects...",
@@ -904,6 +929,21 @@
       "typeFailed": "Failed to update type",
       "linked": "{count} document(s) linked to account",
       "linkFailed": "Failed to link documents"
+    },
+    "upload": {
+      "title": "Upload Documents",
+      "drop": "Drop files here or click to browse",
+      "accepted": "PDF, DOCX, DOC, TXT, Images — up to {size} each",
+      "uploadAnyway": "Upload anyway",
+      "skip": "Skip",
+      "done": "Uploaded",
+      "skipped": "Skipped",
+      "failed": "Upload failed",
+      "count": "{done}/{total} uploaded",
+      "uploading": "Uploading...",
+      "uploadAll": "Upload All",
+      "uploaded": "Document uploaded successfully",
+      "saveFailed": "Failed to save document"
     }
   },
   "EmployeesPage": {
@@ -1684,6 +1724,8 @@
       "removeOwnAdminRole": "Cannot remove your own admin role",
       "updateRole": "Failed to update user role",
       "deleteProject": "Failed to delete project",
+      "deleteActivity": "Failed to delete activity",
+      "missingProjectId": "Project ID is missing",
       "watchProject": "Failed to watch project",
       "unwatchProject": "Failed to unwatch project",
       "deleteTask": "Failed to delete task",
@@ -1727,7 +1769,15 @@
       "maxTokens": "Maximum 10 active tokens allowed per user",
       "targetNotFound": "Target not found",
       "convertNeedsName": "Target needs a company name or last name to convert",
-      "convertTarget": "Failed to convert target"
+      "convertTarget": "Failed to convert target",
+      "createProject": "Failed to create project",
+      "updateProject": "Failed to update project",
+      "createSection": "Failed to create section",
+      "noSection": "No section found",
+      "createTask": "Failed to create task",
+      "updateTask": "Failed to update task",
+      "createActivity": "Failed to create activity",
+      "updateActivity": "Failed to update activity"
     }
   },
   "CampaignsPage": {
@@ -1814,6 +1864,56 @@
         "convertedAccountOnly": "Converted! Account created.",
         "convertedToAccount": "Converted to Account on {date}",
         "convertedToAccountAndContact": "Converted to Account + Contact on {date}"
+      },
+      "importDialog": {
+        "title": "Import Targets",
+        "step": "Step {step} of {total}",
+        "uploadDescription": "Select a CSV or Excel (.xlsx) file to import targets.",
+        "mappingDescription": "Map your CSV columns to target fields. AI has pre-filled suggestions — adjust as needed.",
+        "previewDescription": "Review the import summary before proceeding.",
+        "selectFile": "Select file",
+        "selected": "Selected: {name}",
+        "parseFailed": "Could not parse the selected file.",
+        "suggesting": "AI is suggesting column mappings…",
+        "crmField": "CRM Field",
+        "csvColumn": "CSV Column",
+        "skip": "— skip —",
+        "requiredHint": "last_name or company is required per row.",
+        "rowMissingName": "Row {row}: missing Last Name or Company",
+        "ready": "Ready to import {count, plural, one {# row} other {# rows}}.",
+        "willSkip": "{count, plural, one {# row will be skipped.} other {# rows will be skipped.}}",
+        "more": "…and {count} more",
+        "noValidRows": "No valid rows to import. Go back and adjust your column mapping.",
+        "result": "Imported: {imported}, Skipped: {skipped}",
+        "resultErrors": "Rows with errors: {rows}",
+        "moreRows": "and {count, plural, one {# more} other {# more}}",
+        "back": "Back",
+        "next": "Next",
+        "importing": "Importing…",
+        "import": "Import",
+        "fields": {
+          "last_name": "Last Name",
+          "first_name": "First Name",
+          "email": "Email",
+          "mobile_phone": "Mobile Phone",
+          "office_phone": "Office Phone",
+          "company": "Company",
+          "position": "Position",
+          "company_website": "Company Website",
+          "personal_website": "Personal Website",
+          "social_linkedin": "LinkedIn",
+          "social_x": "X / Twitter",
+          "social_instagram": "Instagram",
+          "social_facebook": "Facebook",
+          "personal_email": "Personal Email",
+          "company_email": "Company Email",
+          "company_phone": "Company Phone",
+          "city": "City",
+          "country": "Country",
+          "industry": "Industry",
+          "employees": "Employees",
+          "description": "Description"
+        }
       }
     },
     "targetLists": {
@@ -2293,5 +2393,97 @@
     "priority": "Choose task priority",
     "createSuccess": "New task: {title}, created successfully",
     "createFailed": "Something went wrong while creating the task"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "invalid": "Invalid value.",
+    "tooShort": "Enter at least {n, plural, one {# character} other {# characters}}.",
+    "tooLong": "Enter at most {n, plural, one {# character} other {# characters}}.",
+    "exactLength": "Enter exactly {n, plural, one {# character} other {# characters}}.",
+    "min": "Enter at least {n, number}.",
+    "greaterThan": "Enter a number greater than {n, number}.",
+    "max": "Enter at most {n, number}.",
+    "lessThan": "Enter a number less than {n, number}.",
+    "email": "Enter a valid email address.",
+    "url": "Enter a valid URL.",
+    "option": "Choose one of the options."
+  },
+  "ActivityForm": {
+    "titleRequired": "Title is required",
+    "dateRequired": "Date is required",
+    "updated": "Activity updated",
+    "logged": "Activity logged",
+    "editTitle": "Edit Activity",
+    "logTitle": "Log Activity",
+    "type": "Type",
+    "call": "Call",
+    "meeting": "Meeting",
+    "visit": "Visit",
+    "note": "Note",
+    "email": "Email",
+    "title": "Title *",
+    "titlePlaceholder": "Brief description",
+    "date": "Date & Time *",
+    "status": "Status",
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "duration": "Duration (minutes)",
+    "outcome": "Outcome",
+    "outcomePlaceholder": "Result of the call / meeting",
+    "emailSubject": "Email Subject",
+    "emailSubjectPlaceholder": "Subject line",
+    "notes": "Notes",
+    "notesPlaceholder": "Additional notes...",
+    "saving": "Saving...",
+    "saveChanges": "Save changes",
+    "log": "Log activity",
+    "durationPlaceholder": "e.g. 30"
+  },
+  "FileUploader": {
+    "title": "Upload file",
+    "description": "Select a file to upload",
+    "requesting": "Requesting upload URL...",
+    "uploading": "Uploading...",
+    "dragDrop": "Drag & drop or click to upload",
+    "dropHere": "Drop file here",
+    "maxSize": "Max {size} MB",
+    "failed": "Upload failed. Please try again."
+  },
+  "ProjectDelete": {
+    "trigger": "Delete project",
+    "title": "Delete project",
+    "description": "Are you sure you want to delete this project? You will not be able to recover it. All tasks will be deleted as well.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "deleted": "Project {name} deleted successfully",
+    "failed": "Something went wrong while deleting the project. Please try again."
+  },
+  "ActivityView": {
+    "title": "Activities",
+    "empty": "No activities yet. Log a call, meeting, or note.",
+    "loading": "Loading...",
+    "loadMore": "Load more",
+    "deleted": "Activity deleted",
+    "deleteTitle": "Delete activity?",
+    "deleteDescription": "This will permanently delete “{title}”. This action cannot be undone.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "outcomeLabel": "Outcome:"
+  },
+  "DocumentDetail": {
+    "retried": "Enrichment re-triggered",
+    "retryFailed": "Failed to retry enrichment",
+    "retry": "Retry",
+    "summary": "Summary",
+    "type": "Type",
+    "version": "Version",
+    "created": "Created",
+    "account": "Account",
+    "versionHistory": "Version History",
+    "current": "Current",
+    "versionN": "Version {version}",
+    "by": "by {name}"
   }
 }

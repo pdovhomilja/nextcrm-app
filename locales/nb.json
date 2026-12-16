@@ -575,6 +575,21 @@
         "ANNUALLY": "Årlig",
         "ONE_TIME": "Engangs"
       }
+    },
+    "importDialog": {
+      "title": "Importer produkter fra CSV",
+      "description": "Last opp en CSV-fil for å importere produkter. Malen viser formatet som forventes.",
+      "template": "Last ned CSV-mal",
+      "preview": "Viser de første {count, plural, one {# raden} other {# radene}} i forhåndsvisningen",
+      "importing": "Importerer…",
+      "confirm": "Bekreft import",
+      "imported": "{count, plural, one {# produkt importert} other {# produkter importert}}",
+      "skipped": "{count, plural, one {# rad hoppet over} other {# rader hoppet over}}",
+      "errors": "{count, plural, one {# feil} other {# feil}}",
+      "failed": "Importen mislyktes",
+        "failedRows": "Rader med feil: {rows}",
+        "tooManyRows": "Maks {max} rader per import",
+      "done": "Ferdig"
     }
   },
   "AdminPage": {
@@ -810,7 +825,10 @@
       "private": "Privat",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Prosjektet er opprettet"
+      "successMsg": "Prosjektet er opprettet",
+      "created": "Prosjektet {title} er opprettet.",
+      "updated": "Prosjektet {title} er oppdatert.",
+      "visibilityPlaceholder": "Velg synlighet"
     },
     "newSection": {
       "trigger": "Ny seksjon",
@@ -820,7 +838,8 @@
       "namePlaceholder": "Skriv inn seksjonsnavn",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Seksjonen er opprettet"
+      "successMsg": "Seksjonen er opprettet",
+      "created": "Seksjonen {title} er opprettet."
     },
     "newTask": {
       "trigger": "Ny oppgave",
@@ -836,7 +855,13 @@
       "projectPlaceholder": "Velg prosjekt",
       "cancel": "Avbryt",
       "create": "Opprett",
-      "successMsg": "Oppgaven er opprettet"
+      "successMsg": "Oppgaven er opprettet",
+      "created": "Oppgaven {title} er opprettet.",
+      "updated": "Oppgaven {title} er oppdatert.",
+      "idLabel": "Oppgave – ID: {id}",
+      "inBoardDescription": "Fyll ut skjemaet nedenfor for å opprette en ny oppgave.",
+      "sectionLabel": "Seksjon",
+      "sectionPlaceholder": "Velg en seksjon"
     },
     "dataTable": {
       "filterPlaceholder": "Filtrer prosjekter...",
@@ -904,6 +929,21 @@
       "typeFailed": "Kunne ikke endre typen",
       "linked": "{count, plural, one {{count} dokument} other {{count} dokumenter}} knyttet til kunden",
       "linkFailed": "Kunne ikke knytte dokumentene"
+    },
+    "upload": {
+      "title": "Last opp dokumenter",
+      "drop": "Slipp filer her eller klikk for å velge",
+      "accepted": "PDF, DOCX, DOC, TXT, bilder – opptil {size} hver",
+      "uploadAnyway": "Last opp likevel",
+      "skip": "Hopp over",
+      "done": "Lastet opp",
+      "skipped": "Hoppet over",
+      "failed": "Opplastingen mislyktes",
+      "count": "{done}/{total} lastet opp",
+      "uploading": "Laster opp…",
+      "uploadAll": "Last opp alle",
+      "uploaded": "Dokumentet er lastet opp.",
+      "saveFailed": "Kunne ikke lagre dokumentet."
     }
   },
   "EmployeesPage": {
@@ -1684,6 +1724,8 @@
       "removeOwnAdminRole": "Du kan ikke fjerne din egen administratorrolle",
       "updateRole": "Kunne ikke endre brukerrollen",
       "deleteProject": "Kunne ikke slette prosjektet",
+      "deleteActivity": "Kunne ikke slette aktiviteten",
+      "missingProjectId": "Prosjekt-ID mangler",
       "watchProject": "Kunne ikke følge prosjektet",
       "unwatchProject": "Kunne ikke slutte å følge prosjektet",
       "deleteTask": "Kunne ikke slette oppgaven",
@@ -1727,7 +1769,15 @@
       "maxTokens": "Maks. 10 aktive tokener per bruker",
       "targetNotFound": "Fant ikke målet",
       "convertNeedsName": "Målet må ha bedriftsnavn eller etternavn for å kunne konverteres",
-      "convertTarget": "Kunne ikke konvertere målet"
+      "convertTarget": "Kunne ikke konvertere målet",
+      "createProject": "Kunne ikke opprette prosjektet.",
+      "updateProject": "Kunne ikke oppdatere prosjektet.",
+      "createSection": "Kunne ikke opprette seksjonen.",
+      "noSection": "Fant ingen seksjon. Opprett en seksjon først.",
+      "createTask": "Kunne ikke opprette oppgaven.",
+      "updateTask": "Kunne ikke oppdatere oppgaven.",
+      "createActivity": "Kunne ikke registrere aktiviteten.",
+      "updateActivity": "Kunne ikke oppdatere aktiviteten."
     }
   },
   "CampaignsPage": {
@@ -1814,6 +1864,56 @@
         "convertedAccountOnly": "Konvertert! Kunden er opprettet.",
         "convertedToAccount": "Konvertert til kunde {date}",
         "convertedToAccountAndContact": "Konvertert til kunde og kontakt {date}"
+      },
+      "importDialog": {
+        "title": "Importer mål",
+        "step": "Steg {step} av {total}",
+        "uploadDescription": "Velg en CSV- eller Excel-fil (.xlsx) for å importere mål.",
+        "mappingDescription": "Koble kolonnene i filen til feltene for mål. KI har fylt inn forslag – juster ved behov.",
+        "previewDescription": "Se over sammendraget før du fortsetter.",
+        "selectFile": "Velg fil",
+        "selected": "Valgt: {name}",
+        "parseFailed": "Kunne ikke lese den valgte filen.",
+        "suggesting": "KI foreslår kolonnekoblinger…",
+        "crmField": "CRM-felt",
+        "csvColumn": "Kolonne i filen",
+        "skip": "— hopp over —",
+        "requiredHint": "Hver rad må ha etternavn eller selskap.",
+        "rowMissingName": "Rad {row}: mangler etternavn eller selskap",
+        "ready": "{count, plural, one {Klar til import: # rad.} other {Klar til import: # rader.}}",
+        "willSkip": "{count, plural, one {# rad hoppes over.} other {# rader hoppes over.}}",
+        "more": "…og {count} til",
+        "noValidRows": "Ingen gyldige rader å importere. Gå tilbake og juster koblingen av kolonner.",
+        "result": "Importert: {imported}, hoppet over: {skipped}",
+        "resultErrors": "Rader med feil: {rows}",
+        "moreRows": "og {count, plural, one {# til} other {# til}}",
+        "back": "Tilbake",
+        "next": "Neste",
+        "importing": "Importerer…",
+        "import": "Importer",
+        "fields": {
+          "last_name": "Etternavn",
+          "first_name": "Fornavn",
+          "email": "E-post",
+          "mobile_phone": "Mobiltelefon",
+          "office_phone": "Kontortelefon",
+          "company": "Selskap",
+          "position": "Stilling",
+          "company_website": "Selskapets nettsted",
+          "personal_website": "Personlig nettsted",
+          "social_linkedin": "LinkedIn",
+          "social_x": "X / Twitter",
+          "social_instagram": "Instagram",
+          "social_facebook": "Facebook",
+          "personal_email": "Personlig e-post",
+          "company_email": "Selskapets e-post",
+          "company_phone": "Selskapets telefon",
+          "city": "By",
+          "country": "Land",
+          "industry": "Bransje",
+          "employees": "Ansatte",
+          "description": "Beskrivelse"
+        }
       }
     },
     "targetLists": {
@@ -2293,5 +2393,97 @@
     "priority": "Oppgavens prioritet",
     "createSuccess": "Oppgaven «{title}» er opprettet",
     "createFailed": "Noe gikk galt da oppgaven skulle opprettes"
+  },
+  "Validation": {
+    "required": "Dette feltet må fylles ut.",
+    "invalid": "Ugyldig verdi.",
+    "tooShort": "Skriv minst {n, plural, one {# tegn} other {# tegn}}.",
+    "tooLong": "Skriv høyst {n, plural, one {# tegn} other {# tegn}}.",
+    "exactLength": "Skriv nøyaktig {n, plural, one {# tegn} other {# tegn}}.",
+    "min": "Skriv minst {n, number}.",
+    "greaterThan": "Skriv et tall større enn {n, number}.",
+    "max": "Skriv høyst {n, number}.",
+    "lessThan": "Skriv et tall mindre enn {n, number}.",
+    "email": "Skriv en gyldig e-postadresse.",
+    "url": "Skriv en gyldig URL.",
+    "option": "Velg et av alternativene."
+  },
+  "ActivityForm": {
+    "titleRequired": "Tittel må fylles ut.",
+    "dateRequired": "Dato må fylles ut.",
+    "updated": "Aktiviteten er oppdatert.",
+    "logged": "Aktiviteten er registrert.",
+    "editTitle": "Rediger aktivitet",
+    "logTitle": "Registrer aktivitet",
+    "type": "Type",
+    "call": "Samtale",
+    "meeting": "Møte",
+    "visit": "Besøk",
+    "note": "Notat",
+    "email": "E-post",
+    "title": "Tittel *",
+    "titlePlaceholder": "Kort beskrivelse",
+    "date": "Dato og klokkeslett *",
+    "status": "Status",
+    "scheduled": "Planlagt",
+    "completed": "Fullført",
+    "cancelled": "Avlyst",
+    "duration": "Varighet (minutter)",
+    "outcome": "Resultat",
+    "outcomePlaceholder": "Resultat av samtalen / møtet",
+    "emailSubject": "E-postemne",
+    "emailSubjectPlaceholder": "Emne",
+    "notes": "Notater",
+    "notesPlaceholder": "Flere notater…",
+    "saving": "Lagrer…",
+    "saveChanges": "Lagre endringer",
+    "log": "Registrer aktivitet",
+    "durationPlaceholder": "f.eks. 30"
+  },
+  "FileUploader": {
+    "title": "Last opp fil",
+    "description": "Velg en fil å laste opp",
+    "requesting": "Ber om opplastingsadresse...",
+    "uploading": "Laster opp...",
+    "dragDrop": "Dra og slipp, eller klikk for å laste opp",
+    "dropHere": "Slipp filen her",
+    "maxSize": "Maks {size} MB",
+    "failed": "Opplastingen mislyktes. Prøv igjen."
+  },
+  "ProjectDelete": {
+    "trigger": "Slett prosjekt",
+    "title": "Slett prosjekt",
+    "description": "Er du sikker på at du vil slette dette prosjektet? Det kan ikke gjenopprettes. Alle oppgaver slettes også.",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "deleting": "Sletter...",
+    "deleted": "Prosjektet {name} ble slettet",
+    "failed": "Noe gikk galt under sletting av prosjektet. Prøv igjen."
+  },
+  "ActivityView": {
+    "title": "Aktiviteter",
+    "empty": "Ingen aktiviteter ennå. Logg en samtale, et møte eller et notat.",
+    "loading": "Laster...",
+    "loadMore": "Last inn mer",
+    "deleted": "Aktiviteten ble slettet",
+    "deleteTitle": "Slette aktiviteten?",
+    "deleteDescription": "Dette sletter «{title}» permanent. Handlingen kan ikke angres.",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "outcomeLabel": "Utfall:"
+  },
+  "DocumentDetail": {
+    "retried": "Berikelse startet på nytt",
+    "retryFailed": "Kunne ikke starte berikelsen på nytt",
+    "retry": "Prøv igjen",
+    "summary": "Sammendrag",
+    "type": "Type",
+    "version": "Versjon",
+    "created": "Opprettet",
+    "account": "Konto",
+    "versionHistory": "Versjonshistorikk",
+    "current": "Gjeldende",
+    "versionN": "Versjon {version}",
+    "by": "av {name}"
   }
 }

@@ -21,6 +21,9 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 
@@ -37,6 +40,10 @@ type Props = {
 const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslations("ProjectsPage");
+  const c = useTranslations("Common");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
 
   const [isMounted, setIsMounted] = useState(false);
 
@@ -52,7 +59,7 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: initialData,
   });
 
@@ -71,9 +78,9 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
     try {
       const result = await updateProject(data);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`Project: ${data.title}, update successfully`);
+        toast.success(t("newProject.updated", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);
@@ -98,11 +105,11 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Project name</FormLabel>
+                  <FormLabel>{t("newProject.nameLabel")}</FormLabel>
                   <FormControl>
                     <Input
                       disabled={isLoading}
-                      placeholder="Enter project name"
+                      placeholder={t("newProject.namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -115,12 +122,12 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Project description</FormLabel>
+                  <FormLabel>{t("newProject.descLabel")}</FormLabel>
                   <FormControl>
                     <Textarea
                       rows={10}
                       disabled={isLoading}
-                      placeholder="Enter project description"
+                      placeholder={t("newProject.descPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -133,19 +140,19 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
               name="visibility"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Project visibility</FormLabel>
+                  <FormLabel>{t("newProject.visibilityLabel")}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select projects visibility" />
+                        <SelectValue placeholder={t("newProject.visibilityPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value={"public"}>{`Public`}</SelectItem>
-                      <SelectItem value={"private"}>{`Private`}</SelectItem>
+                      <SelectItem value={"public"}>{t("newProject.public")}</SelectItem>
+                      <SelectItem value={"private"}>{t("newProject.private")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -155,13 +162,13 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
           </div>
           <div className="flex w-full justify-end space-x-2 pt-2">
             <DialogTrigger asChild>
-              <Button variant={"destructive"}>Cancel</Button>
+              <Button variant={"destructive"}>{c("cancel")}</Button>
             </DialogTrigger>
             <Button type="submit" disabled={isLoading}>
               {isLoading ? (
                 <Icons.spinner className="animate-spin" />
               ) : (
-                "Update"
+                c("update")
               )}
             </Button>
           </div>

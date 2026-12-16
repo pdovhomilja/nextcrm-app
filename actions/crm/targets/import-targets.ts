@@ -5,7 +5,7 @@ import { requireAuthenticated } from "@/lib/authz";
 
 export async function importTargets(
   formData: FormData
-): Promise<{ imported: number; skipped: number; errors: string[] }> {
+): Promise<{ imported: number; skipped: number; errors: number[] }> {
   // Plain bulk create; rows are owned by the importer. requireAuthenticated
   // throws on no session, matching this function's throw-based contract.
   const user = await requireAuthenticated();
@@ -19,7 +19,8 @@ export async function importTargets(
   const data = await parseSpreadsheetFile(file);
 
   const valid: any[] = [];
-  const errors: string[] = [];
+  // Row numbers of rejected rows; the UI shows a translated summary.
+  const errors: number[] = [];
 
   data.forEach((rawRow, index) => {
     const row: Record<string, string> = {};
@@ -39,7 +40,7 @@ export async function importTargets(
     const company = row.company;
 
     if (!last_name && !company) {
-      errors.push(`Row ${index + 2}: missing last_name or company`);
+      errors.push(index + 2);
       return;
     }
 
