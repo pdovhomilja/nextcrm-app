@@ -989,7 +989,8 @@
       "exportCSV": "تصدير CSV",
       "exportPDF": "تصدير PDF",
       "saveConfig": "حفظ",
-      "schedule": "جدولة"
+      "schedule": "جدولة",
+      "exportFailed": "تعذّر التصدير. يُرجى المحاولة مرة أخرى."
     },
     "saveDialog": {
       "title": "حفظ إعدادات التقرير",

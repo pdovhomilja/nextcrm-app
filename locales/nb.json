@@ -989,7 +989,8 @@
       "exportCSV": "Eksporter CSV",
       "exportPDF": "Eksporter PDF",
       "saveConfig": "Lagre",
-      "schedule": "Planlegg"
+      "schedule": "Planlegg",
+      "exportFailed": "Eksporten mislyktes. Prøv igjen."
     },
     "saveDialog": {
       "title": "Lagre rapportoppsett",

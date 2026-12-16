@@ -992,7 +992,8 @@
       "exportCSV": "Exportovat CSV",
       "exportPDF": "Exportovat PDF",
       "saveConfig": "Uložit",
-      "schedule": "Naplánovat"
+      "schedule": "Naplánovat",
+      "exportFailed": "Export se nepodařil. Zkuste to prosím znovu."
     },
     "saveDialog": {
       "title": "Uložit nastavení reportu",

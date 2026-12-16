@@ -1,6 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
-import { groupedToChartData } from "./types";
+import { groupedToChartData, reportMonth } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
@@ -11,7 +11,7 @@ function groupByMonth(items: { createdAt?: Date | null }[]): ChartDataPoint[] {
   for (const item of items) {
     if (!item.createdAt) continue;
     const d = new Date(item.createdAt);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const key = reportMonth(d);
     grouped[key] = (grouped[key] || 0) + 1;
   }
   return groupedToChartData(grouped, true);

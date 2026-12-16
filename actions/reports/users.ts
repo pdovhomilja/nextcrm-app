@@ -1,7 +1,7 @@
 import { prismadb } from "@/lib/prisma";
 import { requireRole, AuthorizationError } from "@/lib/authz";
 import type { ReportFilters, ChartDataPoint } from "./types";
-import { groupedToChartData } from "./types";
+import { groupedToChartData, reportMonth } from "./types";
 
 async function ensureManagerOrAdmin() {
   try {
@@ -40,7 +40,7 @@ export async function getUserGrowth(filters: ReportFilters): Promise<ChartDataPo
   const grouped: Record<string, number> = {};
   for (const u of users) {
     const d = new Date(u.created_on);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const key = reportMonth(d);
     grouped[key] = (grouped[key] || 0) + 1;
   }
   return groupedToChartData(grouped, true);
