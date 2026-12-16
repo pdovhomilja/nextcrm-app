@@ -10,7 +10,10 @@ const MAX_ROWS = 500;
 
 export async function importProducts(
   formData: FormData
-): Promise<{ imported: number; skipped: number; errors: number[] }> {
+): Promise<
+  | { imported: number; skipped: number; errors: number[] }
+  | { error: "TOO_MANY_ROWS"; max: number }
+> {
   let actor;
   try {
     actor = await requireRole(["manager", "admin"]);
@@ -31,7 +34,7 @@ export async function importProducts(
   });
 
   if (data.length > MAX_ROWS) {
-    throw new Error(`Import limited to ${MAX_ROWS} rows. File contains ${data.length} rows.`);
+    return { error: "TOO_MANY_ROWS", max: MAX_ROWS };
   }
 
   const [categories, currencies, existingSkus] = await Promise.all([

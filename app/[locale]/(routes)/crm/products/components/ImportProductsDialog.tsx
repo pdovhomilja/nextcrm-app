@@ -34,6 +34,7 @@ type ImportResult = {
   skipped: number;
   errors: number[];
   failed?: boolean;
+  maxRows?: number;
 };
 
 export function ImportProductsDialog() {
@@ -125,7 +126,7 @@ export function ImportProductsDialog() {
       const formData = new FormData();
       formData.append("file", file);
       const res = await importProducts(formData);
-      setResult(res);
+      setResult("error" in res ? { imported: 0, skipped: 0, errors: [], maxRows: res.max } : res);
     } catch {
       setResult({ imported: 0, skipped: 0, errors: [], failed: true });
     } finally {
@@ -228,6 +229,12 @@ export function ImportProductsDialog() {
                 <div className="flex items-center gap-2 text-red-600">
                   <XCircle className="h-5 w-5" />
                   <span className="text-sm font-medium">{ti("failed")}</span>
+                </div>
+              )}
+              {result.maxRows && (
+                <div className="flex items-center gap-2 text-red-600">
+                  <XCircle className="h-5 w-5" />
+                  <span className="text-sm font-medium">{ti("tooManyRows", { max: result.maxRows })}</span>
                 </div>
               )}
               {result.errors.length > 0 && (
