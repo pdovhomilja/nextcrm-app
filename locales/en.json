@@ -1707,7 +1707,8 @@
     "reasons": {
       "searchFailed": "The search did not finish. Start it again.",
       "userInactive": "The user who started this is no longer active",
-      "noApiKey": "No Anthropic API key is set. Add one in the administration or in your profile.",
+      "noAnthropicKey": "No Anthropic API key is set. Add one in the administration or in your profile.",
+      "noContactKeys": "The Firecrawl or OpenAI API key is missing. Add it in the administration or in your profile.",
       "targetArchived": "The target was archived",
       "contactArchived": "The contact was archived",
       "targetNoEmailOrCompany": "The target has no email or company",
@@ -1715,8 +1716,7 @@
       "nothingToFill": "Nothing to fill: the chosen fields already have a value or cannot be filled",
       "alreadyRunning": "The same search is already running",
       "enrichedRecently": "Enriched within the last 7 days",
-      "cancelled": "Cancelled by the user",
-      "alreadyEnriched": "Already enriched"
+      "cancelled": "Cancelled by the user"
     },
     "withAi": "Enrich with AI",
     "enrich": "Enrich",

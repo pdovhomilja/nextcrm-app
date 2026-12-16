@@ -1707,7 +1707,8 @@
     "reasons": {
       "searchFailed": "Søket ble ikke fullført. Start det på nytt.",
       "userInactive": "Brukeren som startet dette, er ikke lenger aktiv",
-      "noApiKey": "Ingen API-nøkkel for Anthropic er satt. Legg den til i administrasjonen eller i profilen din.",
+      "noAnthropicKey": "Ingen API-nøkkel for Anthropic er satt. Legg den til i administrasjonen eller i profilen din.",
+      "noContactKeys": "API-nøkkelen for Firecrawl eller OpenAI mangler. Legg den til i administrasjonen eller i profilen din.",
       "targetArchived": "Målpersonen ble arkivert",
       "contactArchived": "Kontakten ble arkivert",
       "targetNoEmailOrCompany": "Målpersonen har verken e-post eller firma",
@@ -1715,8 +1716,7 @@
       "nothingToFill": "Ingenting å fylle ut: de valgte feltene har allerede en verdi eller kan ikke fylles ut",
       "alreadyRunning": "Det samme søket kjører allerede",
       "enrichedRecently": "Beriket de siste 7 dagene",
-      "cancelled": "Avbrutt av brukeren",
-      "alreadyEnriched": "Allerede beriket"
+      "cancelled": "Avbrutt av brukeren"
     },
     "withAi": "Berik med KI",
     "enrich": "Berik",

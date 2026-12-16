@@ -2,7 +2,7 @@ import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-import { CONTACT_RUN_LIMIT, SEARCH_FAILED, USER_INACTIVE } from "@/lib/enrichment/runs";
+import { CONTACT_RUN_LIMIT, REASONS } from "@/lib/enrichment/runs";
 import { getApiKey } from "@/lib/api-keys";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
@@ -18,7 +18,6 @@ export function shouldSkipBulkEnrichment(lastCompletedAt: Date | null): boolean 
   return Date.now() - lastCompletedAt.getTime() < SEVEN_DAYS_MS;
 }
 
-const ARCHIVED = "Contact was archived";
 
 const contactFieldMap = {
   position: "position",
@@ -35,7 +34,7 @@ const contactFieldMap = {
 const markFailed = (enrichmentId: string) =>
   prismadb.crm_Contact_Enrichment.updateMany({
     where: { id: enrichmentId, status: { in: ["PENDING", "RUNNING"] } },
-    data: { status: "FAILED", error: SEARCH_FAILED },
+    data: { status: "FAILED", error: REASONS.searchFailed },
   });
 
 export const enrichContact = inngest.createFunction(
@@ -64,10 +63,10 @@ export const enrichContact = inngest.createFunction(
     // The run may have waited for hours.
     const contact = await step.run("prepare", async () => {
       const user = triggeredBy && (await prismadb.users.findFirst({ where: { id: triggeredBy, userStatus: "ACTIVE" }, select: { id: true } }));
-      if (!user) return end("SKIPPED", USER_INACTIVE);
+      if (!user) return end("SKIPPED", REASONS.userInactive);
 
       if (!(await getApiKey("FIRECRAWL", triggeredBy)) || !(await getApiKey("OPENAI", triggeredBy))) {
-        return end("FAILED", "NO_API_KEY: configure keys in admin or profile settings");
+        return end("FAILED", REASONS.noContactKeys);
       }
 
       await prismadb.crm_Contact_Enrichment.update({ where: { id: enrichmentId }, data: { status: "RUNNING" } });
@@ -87,7 +86,7 @@ export const enrichContact = inngest.createFunction(
           mobile_phone: true,
         },
       });
-      if (!contact?.email) return end("SKIPPED", contact ? "No email on contact" : ARCHIVED);
+      if (!contact?.email) return end("SKIPPED", contact ? REASONS.contactNoEmail : REASONS.contactArchived);
 
       // 7-day dedup check
       const recentEnrichment = await prismadb.crm_Contact_Enrichment.findFirst({
@@ -98,7 +97,7 @@ export const enrichContact = inngest.createFunction(
         },
         select: { createdAt: true },
       });
-      if (shouldSkipBulkEnrichment(recentEnrichment?.createdAt ?? null)) return end("SKIPPED", "Enriched within last 7 days");
+      if (shouldSkipBulkEnrichment(recentEnrichment?.createdAt ?? null)) return end("SKIPPED", REASONS.enrichedRecently);
       return contact;
     });
     if (!contact) return { enriched: false };
@@ -118,7 +117,7 @@ export const enrichContact = inngest.createFunction(
         return { enriched: false };
       }
       if (!(await prismadb.crm_Contacts.findFirst({ where: { id: contactId, deletedAt: null }, select: { id: true } }))) {
-        await end("SKIPPED", ARCHIVED);
+        await end("SKIPPED", REASONS.contactArchived);
         return { enriched: false };
       }
 

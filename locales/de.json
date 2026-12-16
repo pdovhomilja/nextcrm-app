@@ -1707,7 +1707,8 @@
     "reasons": {
       "searchFailed": "Die Suche wurde nicht abgeschlossen. Starten Sie sie erneut.",
       "userInactive": "Der Benutzer, der dies gestartet hat, ist nicht mehr aktiv",
-      "noApiKey": "Es ist kein Anthropic-API-Schlüssel hinterlegt. Fügen Sie ihn in der Administration oder in Ihrem Profil hinzu.",
+      "noAnthropicKey": "Es ist kein Anthropic-API-Schlüssel hinterlegt. Fügen Sie ihn in der Administration oder in Ihrem Profil hinzu.",
+      "noContactKeys": "Der API-Schlüssel für Firecrawl oder OpenAI fehlt. Fügen Sie ihn in der Administration oder in Ihrem Profil hinzu.",
       "targetArchived": "Die Zielperson wurde archiviert",
       "contactArchived": "Der Kontakt wurde archiviert",
       "targetNoEmailOrCompany": "Die Zielperson hat weder E-Mail noch Firma",
@@ -1715,8 +1716,7 @@
       "nothingToFill": "Nichts zu ergänzen: Die gewählten Felder haben schon einen Wert oder können nicht ergänzt werden",
       "alreadyRunning": "Dieselbe Suche läuft bereits",
       "enrichedRecently": "In den letzten 7 Tagen angereichert",
-      "cancelled": "Vom Benutzer abgebrochen",
-      "alreadyEnriched": "Bereits angereichert"
+      "cancelled": "Vom Benutzer abgebrochen"
     },
     "withAi": "Mit KI anreichern",
     "enrich": "Anreichern",

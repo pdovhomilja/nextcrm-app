@@ -1,6 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { SEARCH_FAILED, USER_INACTIVE } from "@/lib/enrichment/runs";
+import { REASONS } from "@/lib/enrichment/runs";
 import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import type { AgentOutput } from "@/lib/enrichment/e2b/apply-result";
@@ -15,12 +15,10 @@ export interface AgentStop {
   reason: string;
 }
 
-export const agentFailed = (): AgentStop => ({ stopped: "FAILED", reason: SEARCH_FAILED });
+export const agentFailed = (): AgentStop => ({ stopped: "FAILED", reason: REASONS.searchFailed });
 
 /** A cancelled run reaches the waiting job as a success that carries Inngest's own data instead of an answer. */
 export const agentAnswer = (answer: AgentOutput | AgentStop) => ("stopped" in answer || "target" in answer ? answer : agentFailed());
-
-export const NO_API_KEY = "NO_API_KEY: configure ANTHROPIC key in admin or profile settings";
 
 const skip = (reason: string): AgentStop => ({ stopped: "SKIPPED", reason });
 
@@ -54,8 +52,8 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
       company_phone: true, social_linkedin: true, social_x: true, description: true,
     },
   });
-  if (!target) return skip("Target was archived");
-  if (!target.company && !target.email) return skip("No email or company on target");
+  if (!target) return skip(REASONS.targetArchived);
+  if (!target.company && !target.email) return skip(REASONS.targetNoEmailOrCompany);
 
   // A run without a choice (the button on a target, older jobs) wants everything.
   const chosen = new Set(fields?.length ? fields : BULK_TARGET_CHOICES);
@@ -63,7 +61,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
   const wantedFields = BULK_TARGET_FIELDS.map((f) => f.name).filter((name) => chosen.has(name) && isFieldEmpty(current[name]));
   const wantsContacts = chosen.has(CONTACTS_OPTION.name);
   const wanted = wantsContacts ? [...wantedFields, CONTACTS_OPTION.name] : wantedFields;
-  if (wanted.length === 0) return skip("Nothing to fill: the chosen fields already have a value or cannot be filled");
+  if (wanted.length === 0) return skip(REASONS.nothingToFill);
 
   const self = await db.crm_Target_Enrichment.findUnique({ where: { id: enrichmentId }, select: { createdAt: true } });
   const same = await db.crm_Target_Enrichment.findFirst({
@@ -86,7 +84,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
     },
     select: { status: true },
   });
-  if (same) return skip(same.status === "RUNNING" ? "The same search is already running" : "Enriched within last 7 days");
+  if (same) return skip(same.status === "RUNNING" ? REASONS.alreadyRunning : REASONS.enrichedRecently);
 
   return { target, wantedFields, wantsContacts };
 }
@@ -97,17 +95,17 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
  */
 export async function checkAgentStart({ triggeredBy, run, contactId, env }: AgentJob): Promise<AgentStop | AgentEnv> {
   const user = triggeredBy && (await prismadb.users.findFirst({ where: { id: triggeredBy, userStatus: "ACTIVE" }, select: { id: true } }));
-  if (!user) return skip(USER_INACTIVE);
+  if (!user) return skip(REASONS.userInactive);
 
   const ANTHROPIC_API_KEY = await getApiKey("ANTHROPIC", triggeredBy);
-  if (!ANTHROPIC_API_KEY) return { stopped: "FAILED", reason: NO_API_KEY };
+  if (!ANTHROPIC_API_KEY) return { stopped: "FAILED", reason: REASONS.noAnthropicKey };
 
   if (!run) {
     const contact = await prismadb.crm_Target_Contact.findFirst({
       where: { id: contactId, target: { deletedAt: null } },
       select: { enrichStatus: true },
     });
-    if (!contact) return skip("Target was archived");
+    if (!contact) return skip(REASONS.targetArchived);
     // A run for the target completed this person meanwhile.
     if (contact.enrichStatus !== "RUNNING") return skip("already enriched");
     return { ...env, ANTHROPIC_API_KEY };
