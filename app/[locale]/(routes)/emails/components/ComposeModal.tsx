@@ -12,6 +12,7 @@ import { sendEmail } from "@/actions/emails/messages";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { decodeHTML } from "entities";
+import sanitizeHtml from "sanitize-html";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 
 type Mode = "new" | "reply" | "forward";
@@ -23,18 +24,11 @@ type Props = {
   trigger?: React.ReactNode;
 };
 
-// The plain text of an HTML body, for quoting it in the message field: scripts and styles dropped,
-// line breaks kept for <br>, </p> and </div>, other tags removed, entities decoded last.
+// The plain text of an HTML body, for quoting it in the message field: sanitize-html drops every tag and the
+// content of scripts and styles; a line break is kept after <br>, </p> and </div>; entities are decoded last.
 function htmlToText(html: string): string {
-  return decodeHTML(
-    html
-      .replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, "")
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<\/(p|div)\s*>/gi, "\n")
-      .replace(/<[^>]*>/g, "")
-  )
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+  const text = sanitizeHtml(html.replace(/<br\s*\/?>|<\/(p|div)\s*>/gi, "$&\n"), { allowedTags: [], allowedAttributes: {} });
+  return decodeHTML(text).replace(/\n{3,}/g, "\n\n").trim();
 }
 
 export function ComposeModal({
