@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { sendEmail } from "@/actions/emails/messages";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { htmlToText } from "@/app/[locale]/(routes)/emails/components/html-to-text";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 
 type Mode = "new" | "reply" | "forward";
@@ -31,27 +32,36 @@ export function ComposeModal({
   const router = useRouter();
   const t = useTranslations("EmailsPage.composeDialog");
   const tMail = useTranslations("EmailsPage");
+  const tMessage = useTranslations("EmailsPage.message");
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const defaultTo =
-    mode === "reply" ? replyTo?.fromEmail ?? "" : "";
-  const defaultSubject =
-    mode === "reply"
-      ? `Re: ${replyTo?.subject ?? ""}`
-      : mode === "forward"
-        ? `Fwd: ${replyTo?.subject ?? ""}`
-        : "";
-  const defaultBody =
-    mode === "reply" || mode === "forward"
-      ? `\n\n--- ${t("original")} ---\n${replyTo?.bodyText ?? ""}`
-      : "";
-
-  const [to, setTo] = useState(defaultTo);
+  const [to, setTo] = useState("");
   const [cc, setCc] = useState("");
-  const [subject, setSubject] = useState(defaultSubject);
-  const [body, setBody] = useState(defaultBody);
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+
+  // Filled when the dialog opens, not on the first render: the message may still be loading then.
+  function fill() {
+    const sender = replyTo?.fromName ? `${replyTo.fromName} <${replyTo.fromEmail ?? ""}>` : replyTo?.fromEmail ?? "";
+    const text = replyTo?.bodyText || (replyTo?.bodyHtml ? htmlToText(replyTo.bodyHtml) : "");
+    // A reply goes to the sender only and quotes the original; a forward copies it with its header.
+    const original =
+      mode === "reply"
+        ? `${tMessage("from")} ${sender}\n${text.split("\n").map((line) => `> ${line}`).join("\n")}`
+        : [
+            `${tMessage("from")} ${sender}`,
+            `${tMessage("to")} ${(replyTo?.toRecipients ?? []).map((r) => r.email).join(", ")}`,
+            `${t("subject")}: ${replyTo?.subject ?? ""}`,
+            "",
+            text,
+          ].join("\n");
+    setTo(mode === "reply" ? replyTo?.fromEmail ?? "" : "");
+    setCc("");
+    setSubject(mode === "reply" ? `Re: ${replyTo?.subject ?? ""}` : mode === "forward" ? `Fwd: ${replyTo?.subject ?? ""}` : "");
+    setBody(mode === "new" ? "" : `\n\n--- ${t("original")} ---\n${original}`);
+  }
 
   async function handleSend() {
     setSending(true);
@@ -77,7 +87,13 @@ export function ComposeModal({
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (next) fill();
+        setOpen(next);
+      }}
+    >
       <DialogTrigger asChild>
         {trigger ?? <Button size="sm">{tMail("compose")}</Button>}
       </DialogTrigger>

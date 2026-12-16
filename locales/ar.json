@@ -485,7 +485,8 @@
         "testOk": "تم الاتصال بنجاح",
         "save": "حفظ",
         "imapSsl": "تشفير SSL لـ IMAP",
-        "smtpSsl": "تشفير SSL لـ SMTP"
+        "smtpSsl": "تشفير SSL لـ SMTP",
+        "saveFailed": "تعذّر حفظ الحساب. تحقّق من البيانات وحاول مرة أخرى."
       }
     },
     "apiTokens": {
@@ -1048,7 +1049,8 @@
       "exportCSV": "تصدير CSV",
       "exportPDF": "تصدير PDF",
       "saveConfig": "حفظ",
-      "schedule": "جدولة"
+      "schedule": "جدولة",
+      "exportFailed": "تعذّر التصدير. يُرجى المحاولة مرة أخرى."
     },
     "saveDialog": {
       "title": "حفظ إعدادات التقرير",
@@ -1909,6 +1911,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "لم يكتمل البحث. ابدأه من جديد.",
+      "userInactive": "المستخدم الذي بدأ هذا لم يعد نشطًا",
+      "noAnthropicKey": "لم يتم تعيين مفتاح API لـ Anthropic. أضفه في الإدارة أو في ملفك الشخصي.",
+      "noContactKeys": "مفتاح API لـ Firecrawl أو OpenAI غير موجود. أضفه في الإدارة أو في ملفك الشخصي.",
+      "targetArchived": "تمت أرشفة الشخص المستهدف",
+      "contactArchived": "تمت أرشفة جهة الاتصال",
+      "targetNoEmailOrCompany": "ليس لدى الشخص المستهدف بريد إلكتروني ولا شركة",
+      "contactNoEmail": "ليس لدى جهة الاتصال بريد إلكتروني",
+      "nothingToFill": "لا شيء لتعبئته: الحقول المختارة لها قيمة بالفعل أو لا يمكن تعبئتها",
+      "alreadyRunning": "البحث نفسه قيد التشغيل بالفعل",
+      "enrichedRecently": "تم الإثراء خلال آخر 7 أيام",
+      "cancelled": "ألغاه المستخدم"
+    },
     "withAi": "إثراء بالذكاء الاصطناعي",
     "enrich": "إثراء",
     "starting": "جارٍ البدء…",
@@ -2251,30 +2267,14 @@
     "sent": "البريد المرسل",
     "allMail": "الكل",
     "unread": "غير المقروءة",
-    "search": "بحث",
     "unknownSender": "مرسل غير معروف",
     "noSubject": "(بلا موضوع)",
     "previous": "السابق",
     "next": "التالي",
     "message": {
-      "archive": "أرشفة",
-      "junk": "نقل إلى البريد غير المرغوب فيه",
       "trash": "نقل إلى سلة المهملات",
-      "snooze": "تأجيل",
-      "snoozeUntil": "تأجيل حتى",
-      "laterToday": "لاحقًا اليوم",
-      "tomorrow": "غدًا",
-      "thisWeekend": "نهاية هذا الأسبوع",
-      "nextWeek": "الأسبوع القادم",
       "reply": "رد",
-      "replyAll": "رد على الكل",
       "forward": "إعادة توجيه",
-      "more": "المزيد",
-      "markUnread": "وضع علامة كغير مقروء",
-      "star": "تمييز المحادثة بنجمة",
-      "addLabel": "إضافة تصنيف",
-      "mute": "كتم المحادثة",
-      "muteThis": "كتم هذه المحادثة",
       "unknown": "(غير معروف)",
       "from": "من:",
       "to": "إلى:",
@@ -2282,8 +2282,6 @@
       "body": "محتوى الرسالة",
       "noContent": "(بلا محتوى)",
       "loading": "جارٍ التحميل...",
-      "replyTo": "الرد على {name}...",
-      "send": "إرسال",
       "none": "لم تُحدَّد أي رسالة"
     },
     "composeDialog": {

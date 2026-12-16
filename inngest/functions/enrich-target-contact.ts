@@ -3,8 +3,8 @@ import { runEnrichmentAgent } from "@/inngest/functions/run-enrichment-agent";
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
 import { resolveCompanyDomain, withoutDuplicateLink } from "@/lib/enrichment/e2b/apply-result";
-import { agentAnswer, agentFailed, NO_API_KEY, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
-import { leftBehindBefore } from "@/lib/enrichment/runs";
+import { agentAnswer, agentFailed, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
+import { leftBehindBefore, REASONS } from "@/lib/enrichment/runs";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 
 export const enrichTargetContact = inngest.createFunction(
@@ -65,7 +65,7 @@ export const enrichTargetContact = inngest.createFunction(
       return { [stopped.toLowerCase()]: reason };
     };
 
-    if (!hasApiKey) return stop({ stopped: "FAILED", reason: NO_API_KEY });
+    if (!hasApiKey) return stop({ stopped: "FAILED", reason: REASONS.noAnthropicKey });
 
     // Running from here on, also while it waits: only one job at a time takes a person.
     const taken = await step.run("mark-running", async () => {
@@ -124,7 +124,7 @@ export const enrichTargetContact = inngest.createFunction(
       const { count } = await prismadb.crm_Target_Contact.updateMany({ where, data: { enrichStatus: "COMPLETED", enrichedAt: new Date() } });
       return count > 0;
     });
-    if (!live) return stop({ stopped: "SKIPPED", reason: "Target was archived" });
+    if (!live) return stop({ stopped: "SKIPPED", reason: REASONS.targetArchived });
 
     return { enriched: true };
   }

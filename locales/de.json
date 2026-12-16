@@ -485,7 +485,8 @@
         "testOk": "Verbindung erfolgreich",
         "save": "Speichern",
         "imapSsl": "SSL für IMAP",
-        "smtpSsl": "SSL für SMTP"
+        "smtpSsl": "SSL für SMTP",
+        "saveFailed": "Das Konto konnte nicht gespeichert werden. Prüfen Sie die Angaben und versuchen Sie es erneut."
       }
     },
     "apiTokens": {
@@ -1048,7 +1049,8 @@
       "exportCSV": "CSV exportieren",
       "exportPDF": "PDF exportieren",
       "saveConfig": "Speichern",
-      "schedule": "Planen"
+      "schedule": "Planen",
+      "exportFailed": "Der Export ist fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "saveDialog": {
       "title": "Berichtseinstellungen speichern",
@@ -1805,6 +1807,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "Die Suche wurde nicht abgeschlossen. Starten Sie sie erneut.",
+      "userInactive": "Der Benutzer, der dies gestartet hat, ist nicht mehr aktiv",
+      "noAnthropicKey": "Es ist kein Anthropic-API-Schlüssel hinterlegt. Fügen Sie ihn in der Administration oder in Ihrem Profil hinzu.",
+      "noContactKeys": "Der API-Schlüssel für Firecrawl oder OpenAI fehlt. Fügen Sie ihn in der Administration oder in Ihrem Profil hinzu.",
+      "targetArchived": "Die Zielperson wurde archiviert",
+      "contactArchived": "Der Kontakt wurde archiviert",
+      "targetNoEmailOrCompany": "Die Zielperson hat weder E-Mail noch Firma",
+      "contactNoEmail": "Der Kontakt hat keine E-Mail",
+      "nothingToFill": "Nichts zu ergänzen: Die gewählten Felder haben schon einen Wert oder können nicht ergänzt werden",
+      "alreadyRunning": "Dieselbe Suche läuft bereits",
+      "enrichedRecently": "In den letzten 7 Tagen angereichert",
+      "cancelled": "Vom Benutzer abgebrochen"
+    },
     "withAi": "Mit KI anreichern",
     "enrich": "Anreichern",
     "starting": "Wird gestartet…",
@@ -2147,30 +2163,14 @@
     "sent": "Gesendet",
     "allMail": "Alle",
     "unread": "Ungelesen",
-    "search": "Suchen",
     "unknownSender": "Unbekannt",
     "noSubject": "(kein Betreff)",
     "previous": "Zurück",
     "next": "Weiter",
     "message": {
-      "archive": "Archivieren",
-      "junk": "In den Spam-Ordner verschieben",
       "trash": "In den Papierkorb verschieben",
-      "snooze": "Zurückstellen",
-      "snoozeUntil": "Zurückstellen bis",
-      "laterToday": "Später heute",
-      "tomorrow": "Morgen",
-      "thisWeekend": "Dieses Wochenende",
-      "nextWeek": "Nächste Woche",
       "reply": "Antworten",
-      "replyAll": "Allen antworten",
       "forward": "Weiterleiten",
-      "more": "Mehr",
-      "markUnread": "Als ungelesen markieren",
-      "star": "Unterhaltung markieren",
-      "addLabel": "Label hinzufügen",
-      "mute": "Unterhaltung stummschalten",
-      "muteThis": "Diese Unterhaltung stummschalten",
       "unknown": "(unbekannt)",
       "from": "Von:",
       "to": "An:",
@@ -2178,8 +2178,6 @@
       "body": "Inhalt der E-Mail",
       "noContent": "(Kein Inhalt)",
       "loading": "Wird geladen...",
-      "replyTo": "Antwort an {name}...",
-      "send": "Senden",
       "none": "Keine Nachricht ausgewählt"
     },
     "composeDialog": {

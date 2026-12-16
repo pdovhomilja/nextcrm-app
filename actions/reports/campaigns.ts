@@ -1,6 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
-import { groupedToChartData, CAMPAIGN_NOT_DELETED } from "./types";
+import { groupedToChartData, CAMPAIGN_NOT_DELETED, reportMonth } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import { campaignStatusWhere, countShownSends } from "@/lib/campaigns/recipient-count";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
@@ -69,7 +69,7 @@ export async function getTargetListGrowth(
   for (const l of lists) {
     if (!l.created_on) continue;
     const d = new Date(l.created_on);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const key = reportMonth(d);
     grouped[key] = (grouped[key] || 0) + l._count.targets;
   }
   return groupedToChartData(grouped, true);

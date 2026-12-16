@@ -485,7 +485,8 @@
         "testOk": "Connection successful",
         "save": "Save",
         "imapSsl": "IMAP SSL",
-        "smtpSsl": "SMTP SSL"
+        "smtpSsl": "SMTP SSL",
+        "saveFailed": "The account could not be saved. Check the details and try again."
       }
     },
     "apiTokens": {
@@ -1048,7 +1049,8 @@
       "exportCSV": "Export CSV",
       "exportPDF": "Export PDF",
       "saveConfig": "Save",
-      "schedule": "Schedule"
+      "schedule": "Schedule",
+      "exportFailed": "Export failed. Please try again."
     },
     "saveDialog": {
       "title": "Save Report Configuration",
@@ -1805,6 +1807,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "The search did not finish. Start it again.",
+      "userInactive": "The user who started this is no longer active",
+      "noAnthropicKey": "No Anthropic API key is set. Add one in the administration or in your profile.",
+      "noContactKeys": "The Firecrawl or OpenAI API key is missing. Add it in the administration or in your profile.",
+      "targetArchived": "The target was archived",
+      "contactArchived": "The contact was archived",
+      "targetNoEmailOrCompany": "The target has no email or company",
+      "contactNoEmail": "The contact has no email",
+      "nothingToFill": "Nothing to fill: the chosen fields already have a value or cannot be filled",
+      "alreadyRunning": "The same search is already running",
+      "enrichedRecently": "Enriched within the last 7 days",
+      "cancelled": "Cancelled by the user"
+    },
     "withAi": "Enrich with AI",
     "enrich": "Enrich",
     "starting": "Starting…",
@@ -2147,30 +2163,14 @@
     "sent": "Sent",
     "allMail": "All mail",
     "unread": "Unread",
-    "search": "Search",
     "unknownSender": "Unknown",
     "noSubject": "(no subject)",
     "previous": "Previous",
     "next": "Next",
     "message": {
-      "archive": "Archive",
-      "junk": "Move to junk",
       "trash": "Move to trash",
-      "snooze": "Snooze",
-      "snoozeUntil": "Snooze until",
-      "laterToday": "Later today",
-      "tomorrow": "Tomorrow",
-      "thisWeekend": "This weekend",
-      "nextWeek": "Next week",
       "reply": "Reply",
-      "replyAll": "Reply all",
       "forward": "Forward",
-      "more": "More",
-      "markUnread": "Mark as unread",
-      "star": "Star thread",
-      "addLabel": "Add label",
-      "mute": "Mute thread",
-      "muteThis": "Mute this thread",
       "unknown": "(unknown)",
       "from": "From:",
       "to": "To:",
@@ -2178,8 +2178,6 @@
       "body": "Email body",
       "noContent": "(No content)",
       "loading": "Loading...",
-      "replyTo": "Reply to {name}...",
-      "send": "Send",
       "none": "No message selected"
     },
     "composeDialog": {

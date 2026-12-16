@@ -3,40 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { addDays, nextSaturday } from "date-fns";
-import { format, addHours } from "date-fns";
+import { format } from "date-fns";
 
-import {
-  Archive,
-  ArchiveX,
-  Clock,
-  Forward,
-  MoreVertical,
-  Reply,
-  ReplyAll,
-  Trash2,
-} from "lucide-react";
+import { Forward, Reply, Trash2 } from "lucide-react";
 
-import {
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Label } from "@/components/ui/label";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
-import { Switch } from "@/components/ui/switch";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Tooltip,
   TooltipContent,
@@ -56,8 +29,6 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
   const t = useTranslations("EmailsPage.message");
   const tMail = useTranslations("EmailsPage");
   const locale = useLocale();
-  const today = new Date();
-  const snoozeTime = (date: Date) => date.toLocaleString(locale, { weekday: "short", hour: "numeric", minute: "2-digit" });
   const router = useRouter();
 
   const [fetchedEmail, setFullEmail] = useState<Awaited<ReturnType<typeof getEmail>> | null>(null);
@@ -95,24 +66,6 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
         <div className="flex items-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" disabled={!mail}>
-                <Archive className="h-4 w-4" />
-                <span className="sr-only">{t("archive")}</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>{t("archive")}</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" disabled={!mail}>
-                <ArchiveX className="h-4 w-4" />
-                <span className="sr-only">{t("junk")}</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>{t("junk")}</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
               <Button
                 variant="ghost"
                 size="icon"
@@ -125,66 +78,6 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
             </TooltipTrigger>
             <TooltipContent>{t("trash")}</TooltipContent>
           </Tooltip>
-          <Separator orientation="vertical" className="mx-1 h-6" />
-          <Tooltip>
-            <Popover>
-              <PopoverTrigger asChild>
-                <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon" disabled={!mail}>
-                    <Clock className="h-4 w-4" />
-                    <span className="sr-only">{t("snooze")}</span>
-                  </Button>
-                </TooltipTrigger>
-              </PopoverTrigger>
-              <PopoverContent className="flex w-[535px] p-0">
-                <div className="flex flex-col gap-2 border-e px-2 py-4">
-                  <div className="px-4 text-sm font-medium">{t("snoozeUntil")}</div>
-                  <div className="grid min-w-[250px] gap-1">
-                    <Button
-                      variant="ghost"
-                      className="justify-start font-normal"
-                    >
-                      {t("laterToday")}{" "}
-                      <span className="ms-auto text-muted-foreground">
-                        {snoozeTime(addHours(today, 4))}
-                      </span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      className="justify-start font-normal"
-                    >
-                      {t("tomorrow")}
-                      <span className="ms-auto text-muted-foreground">
-                        {snoozeTime(addDays(today, 1))}
-                      </span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      className="justify-start font-normal"
-                    >
-                      {t("thisWeekend")}
-                      <span className="ms-auto text-muted-foreground">
-                        {snoozeTime(nextSaturday(today))}
-                      </span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      className="justify-start font-normal"
-                    >
-                      {t("nextWeek")}
-                      <span className="ms-auto text-muted-foreground">
-                        {snoozeTime(addDays(today, 7))}
-                      </span>
-                    </Button>
-                  </div>
-                </div>
-                <div className="p-2">
-                  <Calendar />
-                </div>
-              </PopoverContent>
-            </Popover>
-            <TooltipContent>{t("snooze")}</TooltipContent>
-          </Tooltip>
         </div>
         <div className="ms-auto flex items-center gap-2">
           <Tooltip>
@@ -194,7 +87,7 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 mode="reply"
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
-                  <Button variant="ghost" size="icon" disabled={!mail}>
+                  <Button variant="ghost" size="icon" disabled={!fullEmail}>
                     <Reply className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">{t("reply")}</span>
                   </Button>
@@ -205,21 +98,12 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button variant="ghost" size="icon" disabled={!mail}>
-                <ReplyAll className="h-4 w-4 rtl:-scale-x-100" />
-                <span className="sr-only">{t("replyAll")}</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>{t("replyAll")}</TooltipContent>
-          </Tooltip>
-          <Tooltip>
-            <TooltipTrigger asChild>
               <ComposeModal
                 accountId={activeAccountId ?? ""}
                 mode="forward"
                 replyTo={fullEmail ? (fullEmail as unknown as Mail) : undefined}
                 trigger={
-                  <Button variant="ghost" size="icon" disabled={!mail}>
+                  <Button variant="ghost" size="icon" disabled={!fullEmail}>
                     <Forward className="h-4 w-4 rtl:-scale-x-100" />
                     <span className="sr-only">{t("forward")}</span>
                   </Button>
@@ -229,21 +113,6 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
             <TooltipContent>{t("forward")}</TooltipContent>
           </Tooltip>
         </div>
-        <Separator orientation="vertical" className="mx-2 h-6" />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" disabled={!mail}>
-              <MoreVertical className="h-4 w-4" />
-              <span className="sr-only">{t("more")}</span>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem>{t("markUnread")}</DropdownMenuItem>
-            <DropdownMenuItem>{t("star")}</DropdownMenuItem>
-            <DropdownMenuItem>{t("addLabel")}</DropdownMenuItem>
-            <DropdownMenuItem>{t("mute")}</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
       </div>
       <Separator />
       {mail ? (
@@ -303,28 +172,6 @@ export function MailDisplay({ mail, activeAccountId }: MailDisplayProps) {
                 {fullEmail?.bodyText ?? t(fullEmail ? "noContent" : "loading")}
               </pre>
             )}
-          </div>
-          <Separator className="mt-auto" />
-          <div className="p-4">
-            <form>
-              <div className="grid gap-4">
-                <Textarea
-                  className="p-4"
-                  placeholder={t("replyTo", { name: fullEmail?.fromName ?? fullEmail?.fromEmail ?? "..." })}
-                />
-                <div className="flex items-center">
-                  <Label
-                    htmlFor="mute"
-                    className="flex items-center gap-2 text-xs font-normal"
-                  >
-                    <Switch id="mute" aria-label={t("mute")} /> {t("muteThis")}
-                  </Label>
-                  <Button size="sm" className="ms-auto">
-                    {t("send")}
-                  </Button>
-                </div>
-              </div>
-            </form>
           </div>
         </div>
       ) : (
