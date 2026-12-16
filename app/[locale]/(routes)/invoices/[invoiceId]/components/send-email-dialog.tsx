@@ -37,7 +37,7 @@ export function SendEmailDialog({
 
   const handleSend = async () => {
     if (!to) {
-      toast.error("Email address is required");
+      toast.error(t("email.toRequired"));
       return;
     }
     setSending(true);
@@ -52,11 +52,11 @@ export function SendEmailDialog({
         toast.error(t("emailNotSent"));
         return;
       }
-      toast.success("Invoice sent by email");
+      toast.success(t("email.sent"));
       setOpen(false);
       router.refresh();
     } catch {
-      toast.error("Failed to send email");
+      toast.error(t("email.failed"));
     } finally {
       setSending(false);
     }
@@ -67,16 +67,16 @@ export function SendEmailDialog({
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Send className="me-2 h-4 w-4 rtl:-scale-x-100" />
-          Send by Email
+          {t("actions.send")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Send Invoice by Email</DialogTitle>
+          <DialogTitle>{t("email.title")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>To</Label>
+            <Label>{t("email.to")}</Label>
             <Input
               type="email"
               value={to}
@@ -85,24 +85,24 @@ export function SendEmailDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label>Subject (optional)</Label>
+            <Label>{t("email.subject")}</Label>
             <Input
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              placeholder="Custom subject line"
+              placeholder={t("email.subjectPlaceholder")}
             />
           </div>
           <div className="space-y-2">
-            <Label>Message (optional)</Label>
+            <Label>{t("email.message")}</Label>
             <Textarea
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Optional message to include"
+              placeholder={t("email.messagePlaceholder")}
               rows={3}
             />
           </div>
           <Button onClick={handleSend} disabled={sending || !to}>
-            {sending ? "Sending..." : "Send"}
+            {sending ? t("email.sending") : t("email.send")}
           </Button>
         </div>
       </DialogContent>

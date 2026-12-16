@@ -201,11 +201,11 @@ export function InvoiceForm({
 
   const handleSubmit = async () => {
     if (!accountId) {
-      toast.error("Please select an account");
+      toast.error(t("form.accountRequired"));
       return;
     }
     if (lineItems.length === 0 || !lineItems.some((l) => l.description)) {
-      toast.error("At least one line item is required");
+      toast.error(t("form.lineItemRequired"));
       return;
     }
 
@@ -245,11 +245,11 @@ export function InvoiceForm({
         toast.error(t("notDraft"));
         return;
       }
-      toast.success(isEdit ? "Invoice updated" : "Invoice created");
+      toast.success(isEdit ? t("form.updated") : t("form.created"));
       router.push(`/invoices/${result.id}`);
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "Failed to save invoice"
+        err instanceof Error ? err.message : t("form.saveFailed")
       );
     } finally {
       setSaving(false);
@@ -263,15 +263,15 @@ export function InvoiceForm({
       <div className="space-y-6">
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>{l.type ?? "Type"}</Label>
+            <Label>{l.type ?? t("form.type")}</Label>
             <Select value={type} onValueChange={setType}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {INVOICE_TYPES.map((t) => (
-                  <SelectItem key={t} value={t}>
-                    {t.replace("_", " ")}
+                {INVOICE_TYPES.map((it) => (
+                  <SelectItem key={it} value={it}>
+                    {t(`types.${it}`)}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -279,22 +279,22 @@ export function InvoiceForm({
           </div>
 
           <div className="space-y-2">
-            <Label>{l.account ?? "Account"}</Label>
+            <Label>{l.account ?? t("form.account")}</Label>
             <AccountSearchCombobox
               value={accountId}
               onChange={handleAccountChange}
-              placeholder="Select account..."
+              placeholder={t("form.accountPlaceholder")}
             />
           </div>
 
           <div className="space-y-2">
-            <Label>{l.series ?? "Series"}</Label>
+            <Label>{l.series ?? t("form.series")}</Label>
             <Select
               value={seriesId || "none"}
               onValueChange={(v) => setSeriesId(v === "none" ? "" : v)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select series..." />
+                <SelectValue placeholder={t("form.seriesPlaceholder")} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="none">-</SelectItem>
@@ -310,7 +310,7 @@ export function InvoiceForm({
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>{l.currency ?? "Currency"}</Label>
+            <Label>{l.currency ?? t("form.currency")}</Label>
             <Select value={currency} onValueChange={setCurrency}>
               <SelectTrigger>
                 <SelectValue />
@@ -326,7 +326,7 @@ export function InvoiceForm({
           </div>
 
           <div className="space-y-2">
-            <Label>{l.dueDate ?? "Due Date"}</Label>
+            <Label>{l.dueDate ?? t("form.dueDate")}</Label>
             <Input
               type="date"
               value={dueDate}
@@ -335,11 +335,11 @@ export function InvoiceForm({
           </div>
 
           <div className="space-y-2">
-            <Label>{l.variableSymbol ?? "Variable Symbol"}</Label>
+            <Label>{l.variableSymbol ?? t("form.variableSymbol")}</Label>
             <Input
               value={variableSymbol}
               onChange={(e) => setVariableSymbol(e.target.value)}
-              placeholder="Variable symbol"
+              placeholder={t("form.variableSymbolPlaceholder")}
             />
           </div>
 
@@ -366,21 +366,21 @@ export function InvoiceForm({
 
         <div className="grid grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>{l.bankName ?? "Bank Name"}</Label>
+            <Label>{l.bankName ?? t("form.bankName")}</Label>
             <Input
               value={bankName}
               onChange={(e) => setBankName(e.target.value)}
             />
           </div>
           <div className="space-y-2">
-            <Label>{l.iban ?? "IBAN"}</Label>
+            <Label>{l.iban ?? t("form.iban")}</Label>
             <Input
               value={iban}
               onChange={(e) => setIban(e.target.value)}
             />
           </div>
           <div className="space-y-2">
-            <Label>{l.swift ?? "SWIFT"}</Label>
+            <Label>{l.swift ?? t("form.swift")}</Label>
             <Input
               value={swift}
               onChange={(e) => setSwift(e.target.value)}
@@ -390,7 +390,7 @@ export function InvoiceForm({
 
         <div>
           <Label className="mb-3 block">
-            {l.lineItems ?? "Line Items"}
+            {l.lineItems ?? t("form.lineItems")}
           </Label>
           <LineItemsEditor
             items={lineItems}
@@ -412,7 +412,7 @@ export function InvoiceForm({
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label>{l.publicNotes ?? "Public Notes"}</Label>
+            <Label>{l.publicNotes ?? t("form.publicNotes")}</Label>
             <Textarea
               value={publicNotes}
               onChange={(e) => setPublicNotes(e.target.value)}
@@ -420,7 +420,7 @@ export function InvoiceForm({
             />
           </div>
           <div className="space-y-2">
-            <Label>{l.internalNotes ?? "Internal Notes"}</Label>
+            <Label>{l.internalNotes ?? t("form.internalNotes")}</Label>
             <Textarea
               value={internalNotes}
               onChange={(e) => setInternalNotes(e.target.value)}
@@ -432,17 +432,17 @@ export function InvoiceForm({
         <div className="flex gap-3">
           <Button onClick={handleSubmit} disabled={saving}>
             {saving
-              ? "Saving..."
+              ? t("form.saving")
               : isEdit
-                ? "Update Draft"
-                : (l.save ?? "Save Draft")}
+                ? t("form.updateDraft")
+                : (l.save ?? t("form.save"))}
           </Button>
           <Button
             variant="outline"
             onClick={() => router.back()}
             disabled={saving}
           >
-            Cancel
+            {t("form.cancel")}
           </Button>
         </div>
       </div>
