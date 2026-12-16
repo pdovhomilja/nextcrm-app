@@ -1900,7 +1900,14 @@
           "social_x": "X / Twitter",
           "social_instagram": "Instagram",
           "social_facebook": "Facebook",
-          "personal_email": "Personlig e-post"
+          "personal_email": "Personlig e-post",
+          "company_email": "Selskapets e-post",
+          "company_phone": "Selskapets telefon",
+          "city": "By",
+          "country": "Land",
+          "industry": "Bransje",
+          "employees": "Ansatte",
+          "description": "Beskrivelse"
         }
       }
     },

@@ -2004,7 +2004,14 @@
           "social_x": "X / Twitter",
           "social_instagram": "Instagram",
           "social_facebook": "Facebook",
-          "personal_email": "البريد الإلكتروني الشخصي"
+          "personal_email": "البريد الإلكتروني الشخصي",
+          "company_email": "البريد الإلكتروني للشركة",
+          "company_phone": "هاتف الشركة",
+          "city": "المدينة",
+          "country": "الدولة",
+          "industry": "القطاع",
+          "employees": "الموظفون",
+          "description": "الوصف"
         }
       }
     },

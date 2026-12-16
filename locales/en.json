@@ -1900,7 +1900,14 @@
           "social_x": "X / Twitter",
           "social_instagram": "Instagram",
           "social_facebook": "Facebook",
-          "personal_email": "Personal Email"
+          "personal_email": "Personal Email",
+          "company_email": "Company Email",
+          "company_phone": "Company Phone",
+          "city": "City",
+          "country": "Country",
+          "industry": "Industry",
+          "employees": "Employees",
+          "description": "Description"
         }
       }
     },

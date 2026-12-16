@@ -1900,7 +1900,14 @@
           "social_x": "X / Twitter",
           "social_instagram": "Instagram",
           "social_facebook": "Facebook",
-          "personal_email": "Особиста ел. пошта"
+          "personal_email": "Особиста ел. пошта",
+          "company_email": "Ел. пошта компанії",
+          "company_phone": "Телефон компанії",
+          "city": "Місто",
+          "country": "Країна",
+          "industry": "Галузь",
+          "employees": "Працівники",
+          "description": "Опис"
         }
       }
     },

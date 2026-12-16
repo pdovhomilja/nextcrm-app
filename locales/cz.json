@@ -1903,7 +1903,14 @@
           "social_x": "X / Twitter",
           "social_instagram": "Instagram",
           "social_facebook": "Facebook",
-          "personal_email": "Osobní e-mail"
+          "personal_email": "Osobní e-mail",
+          "company_email": "E-mail firmy",
+          "company_phone": "Telefon firmy",
+          "city": "Město",
+          "country": "Země",
+          "industry": "Obor",
+          "employees": "Počet zaměstnanců",
+          "description": "Popis"
         }
       }
     },
