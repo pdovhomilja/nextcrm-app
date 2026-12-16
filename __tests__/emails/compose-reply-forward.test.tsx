@@ -21,6 +21,10 @@ jest.mock("next-intl", () => {
   return { useTranslations: (namespace: string) => createTranslator({ locale: "en", messages, namespace }) };
 });
 jest.mock("@/actions/emails/messages", () => ({ sendEmail: jest.fn() }));
+// The HTML-to-text step needs the browser's DOMParser; it has its own browser test (tests/e2e/mail-html-to-text.spec.ts).
+jest.mock("@/app/[locale]/(routes)/emails/components/html-to-text", () => ({
+  htmlToText: (html: string) => `text of ${html}`,
+}));
 
 import React, { type ReactElement } from "react";
 import { ComposeModal } from "@/app/[locale]/(routes)/emails/components/ComposeModal";
@@ -81,18 +85,13 @@ it("fills a forward with the original message and no recipient", () => {
 });
 
 describe("a mail with only an HTML body", () => {
-  const html: Mail = {
-    ...mail,
-    bodyText: null,
-    bodyHtml:
-      '<html><head><style>p { color: red }</style><script>alert("x")</script></head><body>' +
-      "<div>Hello&nbsp;Anna,</div><p>Price: 10 &amp; 20 &lt;EUR&gt;</p>Thanks<br>Bob<script>steal()</script></body></html>",
-  };
+  const html: Mail = { ...mail, bodyText: null, bodyHtml: "<p>Hello</p>" };
 
-  it.each(["reply", "forward"] as const)("%s quotes the text without tags, scripts or styles", (mode) => {
-    const { body } = openWith(mode, html);
-    const text = mode === "reply" ? body.replace(/^> /gm, "") : body;
-    expect(text).toContain("Hello\u00a0Anna,\nPrice: 10 & 20 <EUR>\nThanks\nBob");
-    expect(body).not.toMatch(/alert|steal|color: red|<div|<p>|<br/);
+  it("quotes the plain text of the HTML in a reply", () => {
+    expect(openWith("reply", html).body).toContain("> text of <p>Hello</p>");
+  });
+
+  it("copies the plain text of the HTML into a forward", () => {
+    expect(openWith("forward", html).body).toContain("\n\ntext of <p>Hello</p>");
   });
 });

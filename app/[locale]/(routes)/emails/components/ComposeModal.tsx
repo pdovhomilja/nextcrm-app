@@ -11,8 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { sendEmail } from "@/actions/emails/messages";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { decodeHTML } from "entities";
-import sanitizeHtml from "sanitize-html";
+import { htmlToText } from "@/app/[locale]/(routes)/emails/components/html-to-text";
 import type { Mail } from "@/app/[locale]/(routes)/emails/data";
 
 type Mode = "new" | "reply" | "forward";
@@ -23,13 +22,6 @@ type Props = {
   replyTo?: Mail;
   trigger?: React.ReactNode;
 };
-
-// The plain text of an HTML body, for quoting it in the message field: sanitize-html drops every tag and the
-// content of scripts and styles; a line break is kept after <br>, </p> and </div>; entities are decoded last.
-function htmlToText(html: string): string {
-  const text = sanitizeHtml(html.replace(/<br\s*\/?>|<\/(p|div)\s*>/gi, "$&\n"), { allowedTags: [], allowedAttributes: {} });
-  return decodeHTML(text).replace(/\n{3,}/g, "\n\n").trim();
-}
 
 export function ComposeModal({
   accountId,
