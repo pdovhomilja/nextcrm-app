@@ -30,6 +30,11 @@ const settingsSchema = z.object({
     .int()
     .min(1)
     .max(365),
+  // Empty: no reminders
+  reminderDays: z
+    .array(z.number().int().min(1).max(365))
+    .max(10)
+    .transform((days) => Array.from(new Set(days)).sort((a, b) => a - b)),
 
   bankName: optionalStr(200),
   bankAccount: optionalStr(100),

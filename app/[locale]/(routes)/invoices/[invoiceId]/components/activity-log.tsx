@@ -28,6 +28,9 @@ const ACTION_KEYS = {
   DUPLICATED: "duplicated",
   UPDATED: "activityUpdated",
   STATUS_CHANGED: "activityStatusChanged",
+  REMINDER_SENT: "activityReminderSent",
+  REMINDERS_PAUSED: "activityRemindersPaused",
+  REMINDERS_RESUMED: "activityRemindersResumed",
 } as const;
 
 export function ActivityLog({ activities }: ActivityLogProps) {

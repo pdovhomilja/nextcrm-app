@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getInvoiceById } from "../data/get-invoices";
+import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
@@ -20,6 +20,7 @@ import { ActivityLog } from "./components/activity-log";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 interface Props {
   params: Promise<{ invoiceId: string }>;
@@ -43,6 +44,9 @@ export default async function InvoiceDetailPage({ params }: Props) {
     (invoice.billingSnapshot as Record<string, string> | null) ?? {};
   const accountEmail =
     (invoice.account as { email?: string } | null)?.email ?? undefined;
+  const showReminders =
+    invoice.type === "INVOICE" &&
+    (invoice.reminderCount > 0 || invoice.remindersPaused || (await areRemindersOn()));
 
   return (
     <div className="space-y-6">
@@ -61,6 +65,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
           balanceDue={invoice.balanceDue.toString()}
           currency={invoice.currency}
           accountEmail={accountEmail}
+          remindersPaused={showReminders ? invoice.remindersPaused : undefined}
         />
       </div>
 
@@ -126,6 +131,26 @@ export default async function InvoiceDetailPage({ params }: Props) {
               </span>
               <span>{t(`pdfLanguages.${invoicePdfLanguage(invoice)}`)}</span>
             </div>
+            {showReminders && (
+              <div className="grid grid-cols-2 gap-2">
+                <span className="text-muted-foreground">
+                  {t("reminders.title")}
+                </span>
+                <span>
+                  {invoice.reminderCount > 0
+                    ? t("reminders.sent", {
+                        count: invoice.reminderCount,
+                        date: formatInAppTimeZone(invoice.lastReminderAt, "YYYY-MM-DD"),
+                      })
+                    : t("reminders.none")}
+                  {invoice.remindersPaused && (
+                    <Badge variant="secondary" className="ms-2">
+                      {t("reminders.paused")}
+                    </Badge>
+                  )}
+                </span>
+              </div>
+            )}
           </CardContent>
         </Card>
 

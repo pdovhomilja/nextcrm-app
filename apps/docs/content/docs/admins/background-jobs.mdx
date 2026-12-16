@@ -18,6 +18,7 @@ If Inngest is not running, the app still works, but nothing below happens: no em
 | CRM: Recycle exhausted targets | `30 6 * * *` | Moves targets to a "Recycled" list after their sequence ended and sends admins a digest | A Resend key (`RESEND_API_KEY` or the key saved under **Administration → Services**), `RESEND_FROM_EMAIL` |
 | CRM: Renewal reminders | `0 7 * * 1` | Creates tasks for upcoming contract and product renewals | Funnel settings |
 | Invoices: Mark overdue | `0 12 * * *` | Sets unpaid invoices to **Overdue** from the day after their due date. Sends no email | Nothing |
+| Invoices: Payment reminders | `0 13 * * *` | Emails the customers of overdue invoices, up to 300 a day. The run lists how many had no email address; the log names the invoices | Days set under **Administration → Invoices → Settings**; a Resend key, `EMAIL_FROM` |
 | ECB Sync Exchange Rates | `0 17 * * 1-5` | Fetches ECB reference rates | ECB auto-update switched on under **Currencies** |
 
 Inngest evaluates cron expressions in UTC.

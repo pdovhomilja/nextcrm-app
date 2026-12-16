@@ -1360,6 +1360,15 @@
       "previousFile": "Forrige fil: {key}",
       "newFile": "Ny fil: {key}"
     },
+    "reminders": {
+      "title": "Betalingspåminnelser",
+      "none": "Ingen sendt",
+      "sent": "{count} sendt, sist {date}",
+      "paused": "Satt på pause",
+      "pause": "Sett påminnelser på pause",
+      "resume": "Gjenoppta påminnelser",
+      "failed": "Påminnelsene for denne fakturaen kunne ikke endres. Last inn siden på nytt og prøv igjen."
+    },
     "actions": {
       "issue": "Utsted",
       "cancel": "Kanseller",
@@ -1476,6 +1485,9 @@
       "defaultSeries": "Standardserie",
       "defaultTaxRate": "Standard MVA-sats",
       "defaultDueDays": "Standard betalingsfrist (dager)",
+      "reminderDays": "Betalingspåminnelser (dager etter forfall)",
+      "reminderDaysHelp": "Kunder med en forfalt faktura får en påminnelse på e-post disse dagene, for eksempel 3, 7, 14. La feltet stå tomt for ikke å sende noen.",
+      "reminderDaysInvalid": "Skriv inn opptil 10 hele tall fra 1 til 365, atskilt med komma.",
       "bankName": "Banknavn",
       "bankAccount": "Bankkonto",
       "iban": "IBAN",
@@ -3130,7 +3142,10 @@
     "activityPaymentAdded": "Betaling registrert",
     "activityPaymentDeleted": "Betaling slettet",
     "activityUpdated": "Faktura oppdatert",
-    "activityStatusChanged": "Status endret"
+    "activityStatusChanged": "Status endret",
+    "activityReminderSent": "Betalingspåminnelse sendt",
+    "activityRemindersPaused": "Betalingspåminnelser satt på pause",
+    "activityRemindersResumed": "Betalingspåminnelser gjenopptatt"
   },
   "CrmDashboardPage": {
     "title": "CRM-oversikt",

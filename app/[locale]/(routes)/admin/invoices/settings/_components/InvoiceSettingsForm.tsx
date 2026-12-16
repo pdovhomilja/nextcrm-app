@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { saveInvoiceSettings } from "../_actions/invoice-settings";
 import type { InvoiceSettingsInput, FieldErrors } from "../_actions/invoice-settings";
 import { mappedErrorText } from "@/lib/list-action-error";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,6 +42,7 @@ interface Settings {
   defaultSeriesId: string | null;
   defaultTaxRateId: string | null;
   defaultDueDays: number;
+  reminderDays: number[];
   bankName: string | null;
   bankAccount: string | null;
   iban: string | null;
@@ -103,6 +105,9 @@ export function InvoiceSettingsForm({
   const [defaultDueDays, setDefaultDueDays] = useState(
     settings?.defaultDueDays?.toString() ?? "14"
   );
+  const [reminderDays, setReminderDays] = useState(
+    settings?.reminderDays.join(", ") ?? ""
+  );
   const [bankName, setBankName] = useState(settings?.bankName ?? "");
   const [bankAccount, setBankAccount] = useState(
     settings?.bankAccount ?? ""
@@ -122,12 +127,17 @@ export function InvoiceSettingsForm({
   const [companyPhone, setCompanyPhone] = useState(settings?.companyPhone ?? "");
   const [companyWebsite, setCompanyWebsite] = useState(settings?.companyWebsite ?? "");
 
+  // One field for the whole list, so an error of any entry ("reminderDays.1") belongs to it
+  const isReminderField = (field: string) => field.startsWith("reminderDays");
+  const hasReminderError = Object.keys(errors).some(isReminderField);
+
   const handleSave = () => {
     const payload: InvoiceSettingsInput = {
       baseCurrency,
       defaultSeriesId: defaultSeriesId || null,
       defaultTaxRateId: defaultTaxRateId || null,
       defaultDueDays: parseInt(defaultDueDays) || 14,
+      reminderDays: reminderDays.split(/[\s,;،]+/).filter(Boolean).map(Number),
       bankName: bankName || null,
       bankAccount: bankAccount || null,
       iban: iban || null,
@@ -336,6 +346,30 @@ export function InvoiceSettingsForm({
             min={1}
           />
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="reminderDays">{t("reminderDays")}</Label>
+        <Input
+          id="reminderDays"
+          value={reminderDays}
+          onChange={(e) => {
+            setReminderDays(e.target.value);
+            setErrors((prev) =>
+              Object.fromEntries(Object.entries(prev).filter(([field]) => !isReminderField(field)))
+            );
+          }}
+          placeholder="3, 7, 14"
+          dir="ltr"
+          aria-invalid={hasReminderError}
+          aria-describedby="reminderDays-help"
+        />
+        <p
+          id="reminderDays-help"
+          className={cn("text-xs", hasReminderError ? "text-destructive" : "text-muted-foreground")}
+        >
+          {hasReminderError ? t("reminderDaysInvalid") : t("reminderDaysHelp")}
+        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

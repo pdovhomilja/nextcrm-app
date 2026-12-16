@@ -61,3 +61,14 @@ it.each([
 it("shows the date in the app time zone as YYYY-MM-DD HH:mm", () => {
   expect(htmlOf("en", {})).toContain("2026-12-14 10:30");
 });
+
+it.each([
+  ["en", "Payment reminder sent"],
+  ["cz", "Upomínka odeslána"],
+  ["de", "Zahlungserinnerung gesendet"],
+  ["uk", "Нагадування про оплату надіслано"],
+  ["nb", "Betalingspåminnelse sendt"],
+  ["ar", "أُرسل تذكير بالدفع"],
+])("names a payment reminder (%s)", (locale, text) => {
+  expect(htmlOf(locale, { action: "REMINDER_SENT", meta: { day: 3 }, actor: null } as object)).toContain(text);
+});

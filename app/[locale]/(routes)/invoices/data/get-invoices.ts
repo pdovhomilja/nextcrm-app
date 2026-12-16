@@ -35,3 +35,9 @@ export async function getInvoiceById(id: string) {
     },
   });
 }
+
+/** Whether the admin has set up payment reminders. */
+export async function areRemindersOn(): Promise<boolean> {
+  const settings = await prismadb.invoice_Settings.findFirst({ select: { reminderDays: true } });
+  return (settings?.reminderDays.length ?? 0) > 0;
+}

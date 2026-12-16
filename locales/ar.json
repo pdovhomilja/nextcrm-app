@@ -1360,6 +1360,15 @@
       "previousFile": "الملف السابق: {key}",
       "newFile": "الملف الجديد: {key}"
     },
+    "reminders": {
+      "title": "تذكيرات الدفع",
+      "none": "لم يُرسل أي تذكير",
+      "sent": "عدد المرسل: {count}، آخرها في {date}",
+      "paused": "متوقفة مؤقتًا",
+      "pause": "إيقاف التذكيرات مؤقتًا",
+      "resume": "استئناف التذكيرات",
+      "failed": "تعذّر تغيير تذكيرات هذه الفاتورة. أعد تحميل الصفحة وحاول مرة أخرى."
+    },
     "actions": {
       "issue": "إصدار",
       "cancel": "إلغاء",
@@ -1476,6 +1485,9 @@
       "defaultSeries": "السلسلة الافتراضية",
       "defaultTaxRate": "نسبة الضريبة الافتراضية",
       "defaultDueDays": "أيام الاستحقاق الافتراضية",
+      "reminderDays": "تذكيرات الدفع (عدد الأيام بعد تاريخ الاستحقاق)",
+      "reminderDaysHelp": "يتلقى العملاء الذين لديهم فاتورة متأخرة تذكيرًا بالبريد الإلكتروني في هذه الأيام، مثلًا 3, 7, 14. اترك الحقل فارغًا لعدم إرسال أي تذكير.",
+      "reminderDaysInvalid": "أدخل ما لا يزيد عن 10 أعداد صحيحة من 1 إلى 365، مفصولة بفواصل.",
       "bankName": "اسم البنك",
       "bankAccount": "الحساب البنكي",
       "iban": "IBAN",
@@ -3130,7 +3142,10 @@
     "activityPaymentAdded": "تم تسجيل الدفعة",
     "activityPaymentDeleted": "تم حذف الدفعة",
     "activityUpdated": "تم تحديث الفاتورة",
-    "activityStatusChanged": "تغيّرت الحالة"
+    "activityStatusChanged": "تغيّرت الحالة",
+    "activityReminderSent": "أُرسل تذكير بالدفع",
+    "activityRemindersPaused": "أُوقفت تذكيرات الدفع مؤقتًا",
+    "activityRemindersResumed": "استُؤنفت تذكيرات الدفع"
   },
   "CrmDashboardPage": {
     "title": "لوحة CRM",

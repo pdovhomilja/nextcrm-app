@@ -1360,6 +1360,15 @@
       "previousFile": "Vorherige Datei: {key}",
       "newFile": "Neue Datei: {key}"
     },
+    "reminders": {
+      "title": "Zahlungserinnerungen",
+      "none": "Keine gesendet",
+      "sent": "{count} gesendet, zuletzt am {date}",
+      "paused": "Pausiert",
+      "pause": "Erinnerungen pausieren",
+      "resume": "Erinnerungen fortsetzen",
+      "failed": "Die Erinnerungen dieser Rechnung konnten nicht geändert werden. Laden Sie die Seite neu und versuchen Sie es erneut."
+    },
     "actions": {
       "issue": "Ausstellen",
       "cancel": "Stornieren",
@@ -1476,6 +1485,9 @@
       "defaultSeries": "Standard-Nummernkreis",
       "defaultTaxRate": "Standard-Steuersatz",
       "defaultDueDays": "Standard-Zahlungsziel (Tage)",
+      "reminderDays": "Zahlungserinnerungen (Tage nach Fälligkeit)",
+      "reminderDaysHelp": "Kunden mit einer überfälligen Rechnung erhalten an diesen Tagen eine Erinnerung per E-Mail, zum Beispiel 3, 7, 14. Leer lassen, um keine zu senden.",
+      "reminderDaysInvalid": "Geben Sie höchstens 10 ganze Zahlen von 1 bis 365 ein, durch Kommas getrennt.",
       "bankName": "Bankname",
       "bankAccount": "Bankkonto",
       "iban": "IBAN",
@@ -3130,7 +3142,10 @@
     "activityPaymentAdded": "Zahlung erfasst",
     "activityPaymentDeleted": "Zahlung gelöscht",
     "activityUpdated": "Rechnung aktualisiert",
-    "activityStatusChanged": "Status geändert"
+    "activityStatusChanged": "Status geändert",
+    "activityReminderSent": "Zahlungserinnerung gesendet",
+    "activityRemindersPaused": "Zahlungserinnerungen pausiert",
+    "activityRemindersResumed": "Zahlungserinnerungen fortgesetzt"
   },
   "CrmDashboardPage": {
     "title": "CRM-Dashboard",

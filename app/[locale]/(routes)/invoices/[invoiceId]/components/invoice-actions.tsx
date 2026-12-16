@@ -13,12 +13,15 @@ import {
   Copy,
   FileDown,
   Ban,
+  Bell,
+  BellOff,
   CheckCircle,
   RefreshCw,
 } from "lucide-react";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
+import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
 import { regenerateInvoicePdf } from "@/actions/invoices/regenerate-pdf";
 
 interface InvoiceActionsProps {
@@ -27,6 +30,8 @@ interface InvoiceActionsProps {
   balanceDue: string;
   currency: string;
   accountEmail?: string;
+  /** Undefined: payment reminders do not concern this invoice */
+  remindersPaused?: boolean;
 }
 
 export function InvoiceActions({
@@ -35,6 +40,7 @@ export function InvoiceActions({
   balanceDue,
   currency,
   accountEmail,
+  remindersPaused,
 }: InvoiceActionsProps) {
   const router = useRouter();
   const t = useTranslations("InvoicesPage");
@@ -102,6 +108,18 @@ export function InvoiceActions({
     setLoading(null);
   };
 
+  const handleReminders = async () => {
+    setLoading("reminders");
+    try {
+      await setRemindersPaused(invoiceId, !remindersPaused);
+      router.refresh();
+    } catch {
+      toast.error(t("reminders.failed"));
+    } finally {
+      setLoading(null);
+    }
+  };
+
   return (
     <div className="flex flex-wrap gap-2">
       {isDraft && (
@@ -150,6 +168,22 @@ export function InvoiceActions({
           balanceDue={balanceDue}
           currency={currency}
         />
+      )}
+
+      {canPay && remindersPaused !== undefined && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleReminders}
+          disabled={loading === "reminders"}
+        >
+          {remindersPaused ? (
+            <Bell className="me-2 h-4 w-4" />
+          ) : (
+            <BellOff className="me-2 h-4 w-4" />
+          )}
+          {t(remindersPaused ? "reminders.resume" : "reminders.pause")}
+        </Button>
       )}
 
       <Button

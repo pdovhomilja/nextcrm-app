@@ -1360,6 +1360,15 @@
       "previousFile": "Původní soubor: {key}",
       "newFile": "Nový soubor: {key}"
     },
+    "reminders": {
+      "title": "Upomínky",
+      "none": "Žádná neodeslána",
+      "sent": "Odesláno: {count}, naposledy {date}",
+      "paused": "Pozastaveno",
+      "pause": "Pozastavit upomínky",
+      "resume": "Obnovit upomínky",
+      "failed": "Upomínky této faktury se nepodařilo změnit. Obnovte stránku a zkuste to znovu."
+    },
     "actions": {
       "issue": "Vystavit",
       "cancel": "Zrušit",
@@ -1476,6 +1485,9 @@
       "defaultSeries": "Výchozí řada",
       "defaultTaxRate": "Výchozí sazba DPH",
       "defaultDueDays": "Výchozí splatnost (dny)",
+      "reminderDays": "Upomínky (dny po splatnosti)",
+      "reminderDaysHelp": "Zákazníci s fakturou po splatnosti dostanou v tyto dny upomínku e-mailem, například 3, 7, 14. Prázdné pole znamená, že se žádné neposílají.",
+      "reminderDaysInvalid": "Zadejte nejvýše 10 celých čísel od 1 do 365 oddělených čárkami.",
       "bankName": "Název banky",
       "bankAccount": "Číslo účtu",
       "iban": "IBAN",
@@ -3130,7 +3142,10 @@
     "activityPaymentAdded": "Platba zaznamenána",
     "activityPaymentDeleted": "Platba smazána",
     "activityUpdated": "Faktura upravena",
-    "activityStatusChanged": "Stav změněn"
+    "activityStatusChanged": "Stav změněn",
+    "activityReminderSent": "Upomínka odeslána",
+    "activityRemindersPaused": "Upomínky pozastaveny",
+    "activityRemindersResumed": "Upomínky obnoveny"
   },
   "CrmDashboardPage": {
     "title": "CRM přehled",
