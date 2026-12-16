@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { appLocale } from "@/i18n/intl-locale";
 import {
   Drawer,
@@ -20,13 +20,6 @@ import { getSimilarOpportunities } from "@/actions/crm/similarity/get-similar-op
 import type { SimilarityResult, SimilarRecord } from "@/actions/crm/similarity/get-similar-accounts";
 
 type EntityType = "account" | "contact" | "lead" | "opportunity";
-
-const ENTITY_LABELS: Record<EntityType, string> = {
-  account: "Accounts",
-  contact: "Contacts",
-  lead: "Leads",
-  opportunity: "Opportunities",
-};
 
 async function fetchSimilar(entityType: EntityType, recordId: string): Promise<SimilarityResult> {
   switch (entityType) {
@@ -56,6 +49,7 @@ export function SimilarRecordsDrawer({
   open,
   onOpenChange,
 }: SimilarRecordsDrawerProps) {
+  const t = useTranslations("CrmSimilar");
   const router = useRouter();
   const locale = appLocale(useLocale());
   const [result, setResult] = useState<SimilarityResult | null>(null);
@@ -75,13 +69,11 @@ export function SimilarRecordsDrawer({
     router.push(`/${locale}${href}`);
   }
 
-  const label = ENTITY_LABELS[entityType];
-
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>Similar {label}</DrawerTitle>
+          <DrawerTitle>{t(`title.${entityType}`)}</DrawerTitle>
         </DrawerHeader>
 
         <div className="px-4 pb-6 space-y-2">
@@ -95,13 +87,13 @@ export function SimilarRecordsDrawer({
 
           {!isPending && result?.status === "no_embedding" && (
             <p className="text-sm text-muted-foreground py-4 text-center">
-              Still generating similarity data. Check back shortly.
+              {t("generating")}
             </p>
           )}
 
           {!isPending && result?.status === "error" && (
             <div className="text-sm text-destructive py-4 text-center space-y-2">
-              <p>Failed to load similar records.</p>
+              <p>{t("loadFailed")}</p>
               <Button
                 variant="outline"
                 size="sm"
@@ -113,14 +105,14 @@ export function SimilarRecordsDrawer({
                   });
                 }}
               >
-                Retry
+                {t("retry")}
               </Button>
             </div>
           )}
 
           {!isPending && result?.status === "ok" && result.records.length === 0 && (
             <p className="text-sm text-muted-foreground py-4 text-center">
-              No similar {label.toLowerCase()} found yet.
+              {t(`empty.${entityType}`)}
             </p>
           )}
 
@@ -139,7 +131,7 @@ export function SimilarRecordsDrawer({
                   )}
                 </div>
                 <Badge variant={similarityBadgeVariant(record.similarity)}>
-                  {Math.round(record.similarity * 100)}% match
+                  {t("match", { percent: Math.round(record.similarity * 100) })}
                 </Badge>
               </button>
             ))}
