@@ -990,7 +990,8 @@
       "exportCSV": "Export CSV",
       "exportPDF": "Export PDF",
       "saveConfig": "Save",
-      "schedule": "Schedule"
+      "schedule": "Schedule",
+      "exportFailed": "Export failed. Please try again."
     },
     "saveDialog": {
       "title": "Save Report Configuration",
@@ -1705,6 +1706,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "The search did not finish. Start it again.",
+      "userInactive": "The user who started this is no longer active",
+      "noAnthropicKey": "No Anthropic API key is set. Add one in the administration or in your profile.",
+      "noContactKeys": "The Firecrawl or OpenAI API key is missing. Add it in the administration or in your profile.",
+      "targetArchived": "The target was archived",
+      "contactArchived": "The contact was archived",
+      "targetNoEmailOrCompany": "The target has no email or company",
+      "contactNoEmail": "The contact has no email",
+      "nothingToFill": "Nothing to fill: the chosen fields already have a value or cannot be filled",
+      "alreadyRunning": "The same search is already running",
+      "enrichedRecently": "Enriched within the last 7 days",
+      "cancelled": "Cancelled by the user"
+    },
     "withAi": "Enrich with AI",
     "enrich": "Enrich",
     "starting": "Starting…",

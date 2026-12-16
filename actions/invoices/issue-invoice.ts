@@ -15,6 +15,12 @@ import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
+/** Postgres refused the transaction because another one changed what it read: P2034, or at commit straight from the driver. */
+function isWriteConflict(err: unknown): boolean {
+  const e = err as { code?: string; cause?: { kind?: string } } | null;
+  return e?.code === "P2034" || e?.cause?.kind === "TransactionWriteConflict";
+}
+
 export async function issueInvoice(raw: unknown) {
   const user = await getUser();
   const input = issueInvoiceSchema.parse(raw);
@@ -66,7 +72,7 @@ export async function issueInvoice(raw: unknown) {
     };
   }
 
-  const result = await prismadb.$transaction(
+  const issueInTransaction = () => prismadb.$transaction(
     async (tx) => {
       const { number } = await consumeNextNumber(tx, seriesId);
 
@@ -149,6 +155,19 @@ export async function issueInvoice(raw: unknown) {
     if (status === "DRAFT") throw err;
     return null;
   });
+
+  // Two issues at the same moment can meet on the series or on the number lookup. Postgres then refuses one;
+  // it took no number and can run again.
+  let result;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      result = await issueInTransaction();
+      break;
+    } catch (err) {
+      if (attempt >= 5 || !isWriteConflict(err)) throw err;
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 50 * attempt));
+    }
+  }
   if (!result) return { error: "NOT_DRAFT" as const };
 
   // After transaction: generate PDF (non-blocking for the legal issuance)

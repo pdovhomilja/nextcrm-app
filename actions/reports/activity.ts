@@ -1,6 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
-import { groupedToChartData, TASK_NOT_ON_DELETED_BOARD } from "./types";
+import { groupedToChartData, TASK_NOT_ON_DELETED_BOARD, reportMonth } from "./types";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
@@ -18,7 +18,7 @@ export async function getTasksCreatedCompleted(
   for (const task of tasks) {
     if (!task.createdAt) continue;
     const d = new Date(task.createdAt);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const key = reportMonth(d);
     if (!grouped[key]) grouped[key] = { created: 0, completed: 0 };
     grouped[key].created++;
     if (task.taskStatus === "COMPLETE") grouped[key].completed++;

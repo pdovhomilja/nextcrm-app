@@ -99,7 +99,9 @@ The reset policy says when the running number starts again at 1:
 
 The moment of issue decides the year and month, in UTC. In Prague, an invoice issued on 1 January at 00:30 still belongs to December. The number of an issued invoice never changes, also when you edit the series later.
 
-A number that any invoice already has, from this or another series, is skipped. This matters when you change the reset policy and change it back, or when two series have the same template: both go on with the next free number.
+A number that any invoice already has, from this or another series, is skipped. When you change the template or the reset policy of a series, the next invoice gets the number after the highest one invoices already have with the new template in the current period, so numbers stay in date order: change a yearly series to monthly and back, and it goes on right after its last yearly number. Two series with the same template share one run of numbers.
+
+Two invoices issued at the same moment both get a number: NextCRM tries the one that had to wait up to five times.
 
 A series with numbered invoices, cancelled ones included, cannot be deleted. Turn off **Active** instead, and it is no longer offered for new invoices. A series that has given no number can be deleted.
 

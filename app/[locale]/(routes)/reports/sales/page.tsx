@@ -1,7 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
-import { getDefaultCurrency, formatCurrency as formatCurrencyUtil } from "@/lib/currency";
-import { Decimal } from "@prisma/client/runtime/client";
+import { getDefaultCurrency } from "@/lib/currency";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
@@ -36,6 +35,9 @@ export default async function SalesReportPage({ searchParams }: Props) {
   const cookieStore = await cookies();
   const defaultCurrency = await getDefaultCurrency();
   const displayCurrency = cookieStore.get("display_currency")?.value || defaultCurrency;
+  // The currency once, as the overview cards show it (formatCurrency would add the code after the symbol).
+  const money = (value: number) =>
+    new Intl.NumberFormat(locale, { style: "currency", currency: displayCurrency, maximumFractionDigits: 0 }).format(value);
 
   const [revenue, pipeline, oppsByStage, oppsByMonth, winLoss, avgDeal, cycleLength] =
     await Promise.all([
@@ -58,15 +60,15 @@ export default async function SalesReportPage({ searchParams }: Props) {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.revenue")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(revenue), displayCurrency, locale)}</p>
+          <p className="text-2xl font-bold mt-1">{money(revenue)}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.pipeline")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(pipeline), displayCurrency, locale)}</p>
+          <p className="text-2xl font-bold mt-1">{money(pipeline)}</p>
         </CardContent></Card>
         <Card><CardContent className="p-4">
           <p className="text-sm text-muted-foreground">{t("sales.avgDeal")}</p>
-          <p className="text-2xl font-bold mt-1">{formatCurrencyUtil(new Decimal(avgDeal), displayCurrency, locale)}</p>
+          <p className="text-2xl font-bold mt-1">{money(avgDeal)}</p>
         </CardContent></Card>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

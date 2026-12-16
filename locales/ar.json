@@ -990,7 +990,8 @@
       "exportCSV": "تصدير CSV",
       "exportPDF": "تصدير PDF",
       "saveConfig": "حفظ",
-      "schedule": "جدولة"
+      "schedule": "جدولة",
+      "exportFailed": "تعذّر التصدير. يُرجى المحاولة مرة أخرى."
     },
     "saveDialog": {
       "title": "حفظ إعدادات التقرير",
@@ -1809,6 +1810,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "لم يكتمل البحث. ابدأه من جديد.",
+      "userInactive": "المستخدم الذي بدأ هذا لم يعد نشطًا",
+      "noAnthropicKey": "لم يتم تعيين مفتاح API لـ Anthropic. أضفه في الإدارة أو في ملفك الشخصي.",
+      "noContactKeys": "مفتاح API لـ Firecrawl أو OpenAI غير موجود. أضفه في الإدارة أو في ملفك الشخصي.",
+      "targetArchived": "تمت أرشفة الشخص المستهدف",
+      "contactArchived": "تمت أرشفة جهة الاتصال",
+      "targetNoEmailOrCompany": "ليس لدى الشخص المستهدف بريد إلكتروني ولا شركة",
+      "contactNoEmail": "ليس لدى جهة الاتصال بريد إلكتروني",
+      "nothingToFill": "لا شيء لتعبئته: الحقول المختارة لها قيمة بالفعل أو لا يمكن تعبئتها",
+      "alreadyRunning": "البحث نفسه قيد التشغيل بالفعل",
+      "enrichedRecently": "تم الإثراء خلال آخر 7 أيام",
+      "cancelled": "ألغاه المستخدم"
+    },
     "withAi": "إثراء بالذكاء الاصطناعي",
     "enrich": "إثراء",
     "starting": "جارٍ البدء…",
