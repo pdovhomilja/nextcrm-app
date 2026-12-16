@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { inngest } from "@/inngest/client";
 import { getApiKey } from "@/lib/api-keys";
+import { fieldsError } from "@/lib/enrichment/search-fields";
 import {
   requireAuthenticated,
   filterWritableContactIds,
@@ -29,6 +30,8 @@ export async function POST(request: NextRequest) {
   if (!Array.isArray(fields) || fields.length === 0) {
     return NextResponse.json({ error: "fields must be a non-empty array" }, { status: 400 });
   }
+  const tooMuch = fieldsError(fields);
+  if (tooMuch) return NextResponse.json({ error: tooMuch }, { status: 400 });
 
   const firecrawlApiKey = await getApiKey("FIRECRAWL", user.id);
   const openaiApiKey = await getApiKey("OPENAI", user.id);

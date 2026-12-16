@@ -3,23 +3,20 @@ import { agentRun } from "@/lib/enrichment/e2b/agent-script";
 import { parseAgentOutput } from "@/lib/enrichment/e2b/agent-output";
 import type { AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import { checkAgentStart, type AgentJob, type AgentStop } from "@/lib/enrichment/e2b/start-check";
+import { AGENT_RUN_LIMIT } from "@/lib/enrichment/runs";
 import { Sandbox } from "e2b";
 
 const SANDBOX_TIMEOUT_MS = 5 * 60 * 1000;
 
 /**
  * One paid run of the enrichment agent. Both target jobs invoke it, so one limit per user covers them, and a
- * job that is skipped before this point takes nothing from it. Runs over the limit wait.
- *
- * Inngest lets `limit` runs start at once and frees the places evenly over the period, so any hour has at most
- * twice the limit: 200 runs.
+ * job that is skipped before this point takes nothing from it.
  */
 export const runEnrichmentAgent = inngest.createFunction(
   {
     id: "run-enrichment-agent",
     name: "Run Enrichment Agent",
-    throttle: { limit: 100, period: "1h", key: "event.data.triggeredBy" },
-    concurrency: { limit: 5, key: "event.data.triggeredBy" },
+    ...AGENT_RUN_LIMIT,
     retries: 3,
   },
   async ({ event, step }) => {

@@ -21,8 +21,7 @@ export class AgentOrchestrator {
     fields: EnrichmentField[],
     emailColumn: string,
     onProgress?: (field: string, value: unknown) => void,
-    onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void,
-    identityOverride?: { companyName?: string; companyWebsite?: string }
+    onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void
   ): Promise<RowEnrichmentResult> {
     interface OrchestrationContext extends Record<string, unknown> {
       email: string;
@@ -32,37 +31,21 @@ export class AgentOrchestrator {
     }
 
     const email = row[emailColumn] || null;
-    const companyName = identityOverride?.companyName || null;
 
-    if (!email && !companyName) {
+    if (!email) {
       return {
         rowIndex: 0,
         originalData: row,
         enrichments: {},
         status: 'error',
-        error: 'Enrichment requires at least an email or company name',
+        error: 'Enrichment requires an email',
       };
     }
 
-    let emailContext = email
-      ? this.extractEmailContext(email)
-      : this.buildCompanyNameContext(companyName, identityOverride?.companyWebsite);
+    let emailContext = this.extractEmailContext(email);
 
-    // If email is personal (or has no company domain), supplement with the target's
-    // company_website and company name so the orchestrator uses the right domain.
-    if (!emailContext.companyDomain && identityOverride?.companyWebsite) {
-      try {
-        const overrideDomain = new URL(identityOverride.companyWebsite).hostname.replace(/^www\./, '');
-        emailContext = { ...emailContext, companyDomain: overrideDomain, domain: emailContext.domain || overrideDomain };
-        console.log(`[Orchestrator] Supplemented company domain from website override: ${overrideDomain}`);
-      } catch { /* ignore malformed URL */ }
-    }
-    if (!emailContext.companyNameGuess && identityOverride?.companyName) {
-      emailContext = { ...emailContext, companyNameGuess: identityOverride.companyName };
-    }
-
-    const displayIdentity = emailContext.companyNameGuess || emailContext.domain || email || companyName || 'unknown';
-    console.log(`[Orchestrator] Starting enrichment — email: ${email ?? 'none'}, company: ${companyName ?? 'none'}`);
+    const displayIdentity = emailContext.companyNameGuess || emailContext.domain || email;
+    console.log(`[Orchestrator] Starting enrichment — email: ${email}`);
     console.log(`[Orchestrator] Email context: domain=${emailContext.domain}, company=${emailContext.companyNameGuess || 'unknown'}`);
 
     try {
@@ -360,26 +343,6 @@ export class AgentOrchestrator {
     };
   }
   
-  private buildCompanyNameContext(companyName: string | null, companyWebsite?: string): EmailContext {
-    const name = companyName ?? '';
-    let domain = '';
-    if (companyWebsite) {
-      try {
-        domain = new URL(companyWebsite).hostname.replace(/^www\./, '');
-      } catch {
-        // ignore malformed URL
-      }
-    }
-    return {
-      email: '',
-      domain,
-      companyDomain: domain || undefined,
-      personalName: undefined,
-      companyNameGuess: name,
-      isPersonalEmail: false,
-    };
-  }
-
   private categorizeFields(fields: EnrichmentField[]) {
     console.log(`[Orchestrator] Categorizing ${fields.length} fields for agent assignment...`);
     

@@ -13,6 +13,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useTranslations } from "next-intl";
+import { leftBehindBefore } from "@/lib/enrichment/runs";
 import { responseErrorText } from "@/lib/list-action-error";
 
 interface TargetContact {
@@ -24,6 +25,7 @@ interface TargetContact {
   linkedinUrl: string | null;
   source: string;
   enrichStatus: string;
+  updatedAt: Date | string;
 }
 
 interface Props {
@@ -38,6 +40,9 @@ const STATUS_VARIANT: Record<string, "default" | "secondary" | "destructive" | "
   FAILED:    "destructive",
   SKIPPED:   "outline",
 };
+
+const canEnrich = ({ enrichStatus, updatedAt }: TargetContact) =>
+  enrichStatus === "PENDING" || enrichStatus === "FAILED" || (enrichStatus === "RUNNING" && new Date(updatedAt) < leftBehindBefore());
 
 export function TargetContactsTable({ targetId, contacts: initialContacts }: Props) {
   const t = useTranslations("Enrichment");
@@ -80,7 +85,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
       });
       if (!res.ok) throw new Error(await res.text());
       setContacts((prev) =>
-        prev.map((c) => c.id === contactId ? { ...c, enrichStatus: "RUNNING" } : c)
+        prev.map((c) => c.id === contactId ? { ...c, enrichStatus: "RUNNING", updatedAt: new Date() } : c)
       );
       toast.success(t("started"));
     } catch {
@@ -190,7 +195,7 @@ export function TargetContactsTable({ targetId, contacts: initialContacts }: Pro
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    {(contact.enrichStatus === "PENDING" || contact.enrichStatus === "FAILED") && (
+                    {canEnrich(contact) && (
                       <Button
                         variant="ghost"
                         size="sm"

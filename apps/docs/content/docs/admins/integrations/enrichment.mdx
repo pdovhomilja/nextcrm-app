@@ -7,7 +7,7 @@ Enrichment fills in fields on contacts and targets (website, industry, social pr
 
 | Engine | Used by | Needs |
 |---|---|---|
-| Scraping + OpenAI | Contact enrichment (single and bulk), interactive target enrichment, MCP contact enrichment | OpenAI key and Firecrawl key |
+| Scraping + OpenAI | Contact enrichment (single and bulk), MCP contact enrichment | OpenAI key and Firecrawl key |
 | Browser agent in an E2B sandbox | Background target enrichment (the queued "enrich" action on a target, bulk target enrichment, MCP target enrichment), and enrichment of the C-level contacts it discovers | Anthropic key, `E2B_API_KEY`, and the E2B template |
 
 Before queuing, bulk target enrichment and the MCP target tools check for the same keys the queued job uses: an Anthropic key (missing: the UI shows the missing-key dialog) and `E2B_API_KEY` (missing: the request fails with 503). To have every enrichment action work, configure all four keys.
@@ -46,7 +46,13 @@ If you give the template a different name, set `E2B_ENRICHMENT_TEMPLATE` to it. 
 - Sandbox runs are limited per user: at most 5 at once and at most 200 in an hour, counting targets and contact people together. 100 can start right away, then one place frees up every 36 seconds. Further runs wait in Inngest and are not lost; a waiting target shows **Pending**, a waiting contact person **Running**. Jobs skipped before they are queued for the agent do not count. Automatic retries of a failed run are not counted again.
 - Right before the agent starts, the job checks again that the user who started it is active, that the target is not archived, and that nobody has filled or looked up the same fields meanwhile. To stop a user's waiting runs, deactivate the user.
 - A run that fails, is cancelled in Inngest or cannot start ends as **Failed**, after at most 4 starts of the agent. The cause is in the Inngest run.
-- The limit is set in `inngest/functions/run-enrichment-agent.ts`. Contact enrichment through Firecrawl has no such limit.
+- When two contact people of a target would get the same LinkedIn link, the second one is saved without it.
+- Bulk and MCP contact enrichment through Firecrawl is limited apart from the sandbox runs: a user gets at most 200 contact searches per hour, 150 of them through these jobs (75 can start right away, then about 75 more become free each hour) and 50 on the contact page. At most 5 jobs run at once. A waiting contact shows **Pending**. Contacts that are skipped (no email, enriched in the last 7 days, archived, or the user is no longer active) take a place in this limit, because they are checked when their turn comes.
+- The search on a contact's page runs while the user looks at it and cannot wait. It is refused with HTTP 429 when the user has 5 of them running, or started 50 in the last hour. The 5 at once are counted per app process. One that was cut off by a restart of the app shows **Failed** after 10 minutes.
+- One contact search takes at most 30 fields, with names up to 100 and descriptions up to 500 characters, because each custom field costs up to two paid searches. More is refused in the app, the API and MCP.
+- A contact job that fails while saving tries only the saving again, not the paid search. It fills a field only if that is still empty, and adds nothing to a contact archived meanwhile.
+- A contact search that fails or is cancelled in Inngest ends as **Failed**.
+- The numbers are set in `lib/enrichment/runs.ts`.
 - Each sandbox run has a 5-minute limit. A run that hits it is stopped and writes nothing; partial results are not applied. The job then fails and Inngest retries it up to 3 times.
 - Fields the agent reports with a confidence below 0.6 are discarded.
 - Bulk and MCP target enrichment fill only the chosen fields: `company_website`, `social_linkedin`, `social_x`, `industry`, `description`, `employees`, `city`, `company_phone`. Contacts are added only when `contacts` is chosen too. The MCP tools refuse any other name. The button on a target has no choice and looks for everything.

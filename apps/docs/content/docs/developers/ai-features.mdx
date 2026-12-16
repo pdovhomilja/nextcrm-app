@@ -83,6 +83,8 @@ There is also an older `e2b.toml` / `e2b.Dockerfile` pair for the E2B CLI. Jest 
 
 `enrich-contact` (event `enrich/contact.run`) does not use E2B. It resolves `FIRECRAWL` and `OPENAI` keys through `getApiKey` and runs `AgentEnrichmentStrategy` from `lib/enrichment/strategies/`. If either key is missing, the run is marked as failed with a message.
 
+The job takes its limit per user from `CONTACT_RUN_LIMIT` in `lib/enrichment/runs.ts`, next to the limits of the live search and of `run-enrichment-agent`; Inngest counts each function on its own. The search is a step of its own, so that a failed save does not pay for it again. Inngest stores what a step returns (at most 4 MB), so no keys in there. The live search on the contact page (`POST /api/crm/contacts/enrich`) does not run through Inngest: it marks its rows with `live` in `result`, counts those of the last hour, and answers 429 over the limit. Show rows through `endedEnrichment()`: it turns a live search that was cut off by a restart into a failed one. All four entries check the fields with `lib/enrichment/search-fields.ts`. `AgentEnrichmentStrategy` reports an error in `result.status` instead of throwing it, so check that before you store a result.
+
 ### Status
 
 Each run writes a status row (`crm_Contact_Enrichment` or `crm_Target_Enrichment`) so the UI can show progress and errors.

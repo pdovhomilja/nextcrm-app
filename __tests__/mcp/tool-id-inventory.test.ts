@@ -71,7 +71,7 @@ const REVIEWED: Record<string, string> = {
   crm_remove_from_target_list: "list in scope (as removeTargetFromList)",
   crm_enrich_contact: "assertCanWriteContact (as /api/crm/contacts/enrich)",
   crm_enrich_contact_bulk: "filterWritableContactIds, all or nothing (as enrich-bulk route)",
-  crm_enrich_target: "assertCanWriteTarget (as /api/crm/targets/enrich)",
+  crm_enrich_target: "assertCanWriteTarget (as /api/crm/targets/[id]/enrich)",
   crm_enrich_target_bulk: "filterAuthorizedTargetIds, all or nothing (as enrich-bulk route)",
   campaigns_get: "campaignReadScopeWhere",
   campaigns_create: "template_id: assertCanReadTemplate (as createCampaign)",

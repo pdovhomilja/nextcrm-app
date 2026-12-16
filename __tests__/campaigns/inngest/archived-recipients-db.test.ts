@@ -758,19 +758,19 @@ describe("when the mail provider gives no answer", () => {
   });
 
   it.each([
-    ["a lost connection", lost],
-    ["the provider's client reporting no response", async () => unanswered],
-    ["a server error", async () => ({ data: null, error: { ...unanswered.error, statusCode: 502 } })],
-    ["a key already used for another request", async () => ({
+    ["a lost connection", "The email could not be sent", lost],
+    ["the provider's client reporting no response", unanswered.error.message, async () => unanswered],
+    ["a server error", unanswered.error.message, async () => ({ data: null, error: { ...unanswered.error, statusCode: 502 } })],
+    ["a key already used for another request", "key used", async () => ({
       data: null, error: { name: "invalid_idempotent_request", statusCode: 409, message: "key used" },
     })],
-  ])("%s ends as unknown, which a resume does not mail again", async (_name, answer) => {
+  ])("%s ends as unknown, which a resume does not mail again", async (_name, stored, answer) => {
     const { target, campaignId, event } = await queuedSend();
     mockResendSend.mockImplementation(answer);
-    await expect(runSend(event, memoStep())).rejects.toThrow();
-    await giveUp(event);
+    const thrown = await runSend(event, memoStep()).then(() => null, (e: Error) => e);
+    await giveUp(event, thrown!.message);
 
-    expect(await sendsOf(campaignId)).toMatchObject([{ status: "unknown", error_message: "no answer" }]);
+    expect(await sendsOf(campaignId)).toMatchObject([{ status: "unknown", error_message: stored }]);
     expect((await campaignState(campaignId)).status).toBe("sent");
     mockResendSend.mockClear();
     await deleteTarget(boss, target.id);
@@ -813,7 +813,7 @@ describe("when the mail provider gives no answer", () => {
     (renderCampaignEmail as jest.Mock).mockRejectedValueOnce(new Error("render")).mockRejectedValueOnce(new Error("render"));
     await expect(runSend(event, memoStep())).rejects.toThrow("render");
     await giveUp(event, "render");
-    expect(await sendsOf(campaignId)).toMatchObject([{ status: "failed", error_message: "render" }]);
+    expect(await sendsOf(campaignId)).toMatchObject([{ status: "failed", error_message: "The email could not be sent" }]);
 
     await prismadb.crm_campaign_sends.updateMany({ where: { campaign_id: campaignId }, data: { status: "queued" } });
     const step = memoStep();
