@@ -30,6 +30,7 @@ import { Upload, Loader2 } from "lucide-react";
 type Step = "upload" | "mapping" | "preview";
 
 const SKIP_VALUE = "__skip__";
+const MAX_SHOWN_ROWS = 10;
 
 const ImportTargetsModal = () => {
   const router = useRouter();
@@ -154,7 +155,7 @@ const ImportTargetsModal = () => {
     try {
       const { imported, skipped, errors } = await importTargets(formData);
       toast.success(
-        ti("result", { imported, skipped }) + (errors.length > 0 ? ` ${ti("resultErrors", { rows: errors.join(", ") })}` : "")
+        ti("result", { imported, skipped }) + (errors.length > 0 ? ` ${ti("resultErrors", { rows: errors.slice(0, MAX_SHOWN_ROWS).join(", ") })}${errors.length > MAX_SHOWN_ROWS ? ` ${ti("moreRows", { count: errors.length - MAX_SHOWN_ROWS })}` : ""}` : "")
       );
       setOpen(false);
       resetState();

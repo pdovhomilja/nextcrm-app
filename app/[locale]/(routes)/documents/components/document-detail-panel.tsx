@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Sheet,
   SheetContent,
@@ -16,7 +16,8 @@ import { ProcessingStatusBadge } from "./processing-status-badge";
 import { getDocumentVersions } from "@/actions/documents/get-document-versions";
 import { retryEnrichment } from "@/actions/documents/retry-enrichment";
 import { toast } from "sonner";
-import moment from "moment";
+import { format } from "date-fns";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { DocumentRow } from "../data/schema";
 
 interface DocumentDetailPanelProps {
@@ -33,6 +34,7 @@ export function DocumentDetailPanel({
   const [versions, setVersions] = useState<
     { id: string; version: number; createdAt: Date | null; size: number | null; created_by: { name: string | null } | null }[]
   >([]);
+  const locale = useLocale();
   const t = useTranslations("DocumentDetail");
   const tType = useTranslations("DocumentsPage.type");
   const router = useRouter();
@@ -97,7 +99,7 @@ export function DocumentDetailPanel({
             </div>
             <div>
               <span className="text-muted-foreground">{t("created")}</span>
-              <div>{document.createdAt ? moment(document.createdAt).format("MMM D, YYYY") : "—"}</div>
+              <div>{document.createdAt ? format(new Date(document.createdAt), "PP", { locale: dateFnsLocale(locale) }) : "—"}</div>
             </div>
             <div>
               <span className="text-muted-foreground">{t("account")}</span>
@@ -127,7 +129,7 @@ export function DocumentDetailPanel({
                     <span>{t("versionN", { version: v.version })}</span>
                   </div>
                   <span className="text-muted-foreground text-xs">
-                    {v.createdAt ? moment(v.createdAt).format("MMM D, YYYY") : ""}{" "}
+                    {v.createdAt ? format(new Date(v.createdAt), "PP", { locale: dateFnsLocale(locale) }) : ""}{" "}
                     {v.created_by?.name ? t("by", { name: v.created_by.name }) : ""}
                   </span>
                 </div>
