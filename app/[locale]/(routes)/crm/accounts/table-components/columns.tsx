@@ -6,7 +6,7 @@ import { statuses } from "../table-data/data";
 import { Account } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import Link from "next/link";
 import type { useTranslations } from "next-intl";
 
@@ -20,7 +20,7 @@ export const getColumns = (t: Translate): ColumnDef<Account>[] => [
     ),
     cell: ({ row }) => (
       <div className="">
-        {moment(row.getValue("createdAt")).format("YY/MM/DD-HH:mm")}
+        {formatInAppTimeZone(row.getValue("createdAt") as Date | null, "YY/MM/DD-HH:mm")}
       </div>
     ),
     enableSorting: false,

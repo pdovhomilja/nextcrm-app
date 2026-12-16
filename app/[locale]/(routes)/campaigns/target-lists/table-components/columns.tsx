@@ -5,7 +5,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import { TargetList } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { useTranslations } from "next-intl";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -18,7 +18,7 @@ export const getColumns = (t: Translate): ColumnDef<TargetList>[] => [
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
-        {moment(row.getValue("created_on")).format("YY-MM-DD")}
+        {formatInAppTimeZone(row.getValue("created_on") as Date | null, "YY-MM-DD")}
       </div>
     ),
     enableSorting: false,

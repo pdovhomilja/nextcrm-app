@@ -9,7 +9,7 @@ import { statuses } from "../table-data/data";
 import { Opportunity } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import Link from "next/link";
 import { formatCurrency, convertAmount, type Rate } from "@/lib/currency-format";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -59,7 +59,7 @@ export const createColumns = (t: Translate, config: OpportunityConfig): ColumnDe
     cell: ({ row }) => (
       <div className="w-[80px]">
         {row.getValue("close_date")
-          ? moment(row.getValue("close_date")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("close_date") as Date | null, "YY-MM-DD")
           : "—"}
       </div>
     ),
