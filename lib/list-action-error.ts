@@ -30,6 +30,8 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Cannot remove your own admin role", "removeOwnAdminRole"],
   ["Failed to update user role", "updateRole"],
   ["Failed to delete project", "deleteProject"],
+  ["Failed to delete activity", "deleteActivity"],
+  ["Missing project ID", "missingProjectId"],
   ["Failed to watch project", "watchProject"],
   ["Failed to unwatch project", "unwatchProject"],
   ["Failed to delete task", "deleteTask"],

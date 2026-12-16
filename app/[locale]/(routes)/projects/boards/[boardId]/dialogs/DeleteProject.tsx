@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import React, { useEffect, useState } from "react";
+import { listErrorText } from "@/lib/list-action-error";
 import { deleteProject } from "@/actions/projects/delete-project";
 
 type Props = {
@@ -25,6 +26,7 @@ type Props = {
 
 const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
   const t = useTranslations("ProjectDelete");
+  const tTable = useTranslations("DataTable");
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -47,7 +49,7 @@ const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
     try {
       const result = await deleteProject(boardId);
       if (result?.error) {
-        toast.error(t("failed"));
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success(t("deleted", { name: boardName }));
       }

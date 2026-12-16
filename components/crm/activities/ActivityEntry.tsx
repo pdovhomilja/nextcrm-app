@@ -3,7 +3,9 @@ import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { Phone, Users, FileText, Mail, MapPin, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { listErrorText } from "@/lib/list-action-error";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,6 +53,8 @@ interface Props {
 export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, entityId }: Props) {
   const t = useTranslations("ActivityView");
   const tf = useTranslations("ActivityForm");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -61,7 +65,7 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
     const result = await deleteActivity(activity.id);
     setDeleting(false);
     if (result.error) {
-      toast.error(t("deleteFailed"));
+      toast.error(listErrorText(tTable, result.error));
     } else {
       toast.success(t("deleted"));
       onDeleted(activity.id);
@@ -90,7 +94,7 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="text-xs text-muted-foreground cursor-default">
-                  {formatDistanceToNow(new Date(activity.date), { addSuffix: true })}
+                  {formatDistanceToNow(new Date(activity.date), { addSuffix: true, locale: dateFnsLocale(locale) })}
                 </span>
               </TooltipTrigger>
               <TooltipContent>
