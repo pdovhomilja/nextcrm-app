@@ -4,7 +4,8 @@ jest.mock("react", () => ({ ...jest.requireActual("react"), useState: (init: unk
 jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh: jest.fn() }) }));
 jest.mock("next-intl", () => {
   const en = jest.requireActual("@/locales/en.json");
-  return { useTranslations: (ns: string) => (key: string) => en[ns][key] };
+  const get = (path: string) => path.split(".").reduce((o, k) => o[k], en);
+  return { useTranslations: (ns: string) => (key: string) => get(`${ns}.${key}`) };
 });
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 const execute = jest.fn(async () => undefined);

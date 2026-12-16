@@ -103,7 +103,16 @@
       "empty": "Fant ingen kunder.",
       "loading": "Laster...",
       "loadMore": "Last inn flere"
-    }
+    },
+    "sampleFirstName": "Ola",
+    "sampleLastName": "Nordmann",
+    "samplePosition": "Teknisk direktør",
+    "userPicker": {
+      "placeholder": "Velg bruker",
+      "search": "Søk etter brukere...",
+      "empty": "Fant ingen brukere."
+    },
+    "pickDate": "Velg dato"
   },
   "LanguageSelector": {
     "english": "Engelsk",
@@ -270,7 +279,9 @@
     "errorDescription": "Noe gikk galt. Prøv igjen.",
     "nameRequired": "Kundenavn er påkrevd",
     "emailInvalid": "Skriv inn en gyldig e-postadresse",
-    "websiteInvalid": "Nettstedet må være en gyldig URL"
+    "websiteInvalid": "Nettstedet må være en gyldig URL",
+    "cityPlaceholder": "Praha",
+    "countryPlaceholder": "Tsjekkia"
   },
   "CrmContactForm": {
     "firstName": "Fornavn",
@@ -341,7 +352,18 @@
     "createSuccess": "Salgsmuligheten er opprettet",
     "updateSuccess": "Salgsmuligheten er oppdatert",
     "nameRequired": "Navn på salgsmulighet er påkrevd",
-    "createError": "Kunne ikke opprette salgsmuligheten"
+    "createError": "Kunne ikke opprette salgsmuligheten",
+    "closeDateRequired": "Forventet avslutningsdato må fylles ut.",
+    "namePlaceholder": "Ny funksjon i NextCRM",
+    "deliveryDeadline": "Leveringsfrist",
+    "accountPlaceholder": "Velg kunde",
+    "contact": "Tilordnet kontakt",
+    "contactPlaceholder": "Velg kontakt",
+    "searchContact": "Søk etter kontakt...",
+    "contactId": "Kontakt-ID",
+    "fromCampaign": "Fra kampanje",
+    "campaignPlaceholder": "Velg kampanje",
+    "noCampaign": "Ingen kampanje"
   },
   "CrmLeadForm": {
     "firstName": "Fornavn",
@@ -361,7 +383,13 @@
     "createSuccess": "Leadet er opprettet",
     "updateSuccess": "Leadet er oppdatert",
     "lastNameRequired": "Etternavn er påkrevd",
-    "emailInvalid": "Skriv inn en gyldig e-postadresse"
+    "emailInvalid": "Skriv inn en gyldig e-postadresse",
+    "descriptionPlaceholder": "Ny funksjon i NextCRM",
+    "status": "Lead-status",
+    "statusPlaceholder": "Velg status…",
+    "type": "Lead-type",
+    "typePlaceholder": "Velg type…",
+    "campaignPlaceholder": "Sosiale medier"
   },
   "CrmContractForm": {
     "title": "Tittel",
@@ -374,7 +402,12 @@
     "account": "Kunde",
     "currency": "Valuta",
     "createButton": "Opprett kontrakt",
-    "createSuccess": "Kontrakten er opprettet"
+    "createSuccess": "Kontrakten er opprettet",
+    "createDescription": "Opprett en ny kontrakt med vilkår, datoer og tilordnede brukere",
+    "updateTitle": "Oppdater kontrakt",
+    "updateDescription": "Oppdater kontraktens detaljer, datoer, status og tilordninger",
+    "updateSuccess": "Kontrakten er oppdatert",
+    "status": "Status"
   },
   "ProfilePage": {
     "title": "Profil",
@@ -518,6 +551,32 @@
       "DRAFT": "Utkast",
       "ACTIVE": "Aktiv",
       "ARCHIVED": "Arkivert"
+    },
+    "form": {
+      "createTitle": "Opprett produkt",
+      "createDescription": "Legg til et nytt produkt eller en ny tjeneste i katalogen",
+      "createSuccess": "Produktet er opprettet",
+      "updateTitle": "Oppdater produkt",
+      "updateDescription": "Oppdater produktdetaljene",
+      "updateSuccess": "Produktet er oppdatert",
+      "name": "Navn",
+      "sku": "SKU",
+      "type": "Type",
+      "status": "Status",
+      "unitPrice": "Enhetspris",
+      "unitCost": "Enhetskostnad",
+      "currency": "Valuta",
+      "taxRate": "Skattesats (%)",
+      "unit": "Enhet",
+      "category": "Kategori",
+      "recurring": "Gjentakende fakturering",
+      "billingPeriod": "Faktureringsperiode",
+      "period": {
+        "MONTHLY": "Månedlig",
+        "QUARTERLY": "Kvartalsvis",
+        "ANNUALLY": "Årlig",
+        "ONE_TIME": "Engangs"
+      }
     }
   },
   "AdminPage": {
@@ -1223,7 +1282,8 @@
     "vatUnavailable": "MVA-nummeret kan ikke kontrolleres akkurat nå. Prøv igjen senere.",
     "vatNoPrefix": "Skriv inn MVA-nummeret med landkode, f.eks. CZ12345678.",
     "vatNoProvider": "Ingen MVA-kontroll er tilgjengelig.",
-    "admin": { "title": "Programtillegg", "notInstalled": "Ikke installert", "enabled": "Aktivert", "disabled": "Deaktivert", "missing": "Mangler i denne versjonen", "install": "Installer", "enable": "Aktiver", "disable": "Deaktiver", "uninstall": "Avinstaller", "save": "Lagre innstillinger", "saved": "Innstillingene er lagret", "permissions": "Forespurte tillatelser", "confirmPermissions": "Jeg gir disse tillatelsene", "settings": "Innstillinger", "secrets": "Hemmeligheter", "secretSet": "Satt (la stå tomt for å beholde)", "log": "Logg", "export": "Last ned data (JSON)", "uninstallTitle": "Avinstallere {name}?", "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.", "confirmUninstall": "Avinstaller og slett data for programtillegget", "upgradePending": "Oppgradering venter: {from} → {to}" }
+    "admin": { "title": "Programtillegg", "notInstalled": "Ikke installert", "enabled": "Aktivert", "disabled": "Deaktivert", "missing": "Mangler i denne versjonen", "install": "Installer", "enable": "Aktiver", "disable": "Deaktiver", "uninstall": "Avinstaller", "save": "Lagre innstillinger", "saved": "Innstillingene er lagret", "permissions": "Forespurte tillatelser", "confirmPermissions": "Jeg gir disse tillatelsene", "settings": "Innstillinger", "secrets": "Hemmeligheter", "secretSet": "Satt (la stå tomt for å beholde)", "log": "Logg", "export": "Last ned data (JSON)", "uninstallTitle": "Avinstallere {name}?", "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.", "confirmUninstall": "Avinstaller og slett data for programtillegget", "upgradePending": "Oppgradering venter: {from} → {to}" },
+    "registryCountry": "Registerland"
   },
   "OrdersPage": {
     "filter": "Filtrer",
@@ -1609,7 +1669,10 @@
       "mailTls": "TLS-feil. Sjekk SSL-innstillingen for denne porten.",
       "mailConnect": "Kunne ikke koble til e-postserveren.",
       "mailIncomplete": "Kunne ikke fullføre tilkoblingen til e-postserveren.",
-      "maxTokens": "Maks. 10 aktive tokener per bruker"
+      "maxTokens": "Maks. 10 aktive tokener per bruker",
+      "targetNotFound": "Fant ikke målet",
+      "convertNeedsName": "Målet må ha bedriftsnavn eller etternavn for å kunne konverteres",
+      "convertTarget": "Kunne ikke konvertere målet"
     }
   },
   "CampaignsPage": {
@@ -1658,7 +1721,45 @@
       "enrichSelected": "Berik {count, plural, one {{count} mål} other {{count} mål}}",
       "export": "Eksporter",
       "exportCsv": "Eksporter CSV",
-      "exportExcel": "Eksporter Excel"
+      "exportExcel": "Eksporter Excel",
+      "form": {
+        "firstName": "Fornavn",
+        "lastName": "Etternavn",
+        "lastNameRequired": "Etternavn må fylles ut",
+        "nameOrCompany": "Fyll ut etternavn eller bedrift.",
+        "email": "E-post",
+        "mobilePhone": "Mobiltelefon",
+        "officePhone": "Telefon (kontor)",
+        "position": "Stilling",
+        "positionPlaceholder": "Daglig leder",
+        "company": "Bedrift",
+        "companyWebsite": "Bedriftens nettsted",
+        "personalWebsite": "Personlig nettsted",
+        "personalEmail": "Personlig e-post",
+        "companyEmail": "Bedriftens e-post",
+        "companyPhone": "Bedriftens telefon",
+        "city": "By",
+        "cityPlaceholder": "Praha",
+        "country": "Land",
+        "countryPlaceholder": "Tsjekkia",
+        "industry": "Bransje",
+        "employees": "Ansatte",
+        "descriptionPlaceholder": "Kort beskrivelse av bedriften",
+        "isActive": "Er målet aktivt?",
+        "create": "Opprett mål",
+        "createSuccess": "Målet er opprettet",
+        "update": "Oppdater mål",
+        "updateSuccess": "Målet er oppdatert",
+        "convertButton": "Konverter til kunde",
+        "convertTitle": "Konvertere til kunde og kontakt?",
+        "convertDescription": "Dette oppretter en ny kunde «{account}» og en ny kontakt «{contact}». Målet merkes som konvertert.",
+        "convert": "Konverter",
+        "converting": "Konverterer...",
+        "convertedWithContact": "Konvertert! Kunde og kontakt er opprettet.",
+        "convertedAccountOnly": "Konvertert! Kunden er opprettet.",
+        "convertedToAccount": "Konvertert til kunde {date}",
+        "convertedToAccountAndContact": "Konvertert til kunde og kontakt {date}"
+      }
     },
     "targetLists": {
       "title": "Mållister",
@@ -2092,5 +2193,54 @@
       "failed": "Sendingen mislyktes",
       "original": "Opprinnelig melding"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "Tilordne produkt",
+    "description": "Tilordne et produkt eller en tjeneste til denne kunden",
+    "success": "Produktet er tilordnet",
+    "product": "Produkt",
+    "quantity": "Antall",
+    "customPrice": "Egen pris (valgfritt)",
+    "currency": "Valuta",
+    "status": "Status",
+    "statusACTIVE": "Aktiv",
+    "statusPENDING": "Venter",
+    "startDate": "Startdato",
+    "endDate": "Sluttdato (valgfritt)",
+    "renewalDate": "Fornyelsesdato (valgfritt)",
+    "notes": "Notater",
+    "submit": "Tilordne"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "Legg til linje",
+    "addDescription": "Legg til et produkt eller en egen linje",
+    "addSuccess": "Linjen er lagt til",
+    "editTitle": "Rediger linje",
+    "editDescription": "Oppdater linjens detaljer",
+    "updateSuccess": "Linjen er oppdatert",
+    "save": "Lagre endringer",
+    "product": "Produkt (valgfritt)",
+    "productPlaceholder": "-- Velg et produkt --",
+    "name": "Navn",
+    "sku": "SKU",
+    "quantity": "Antall",
+    "unitPrice": "Enhetspris",
+    "discountType": "Rabattype",
+    "discountNONE": "Ingen",
+    "discountPERCENTAGE": "Prosent (%)",
+    "discountFIXED": "Fast beløp",
+    "discountPercent": "Rabatt (%)",
+    "discountAmount": "Rabattbeløp",
+    "description": "Beskrivelse"
+  },
+  "CrmTaskForm": {
+    "name": "Navn på ny oppgave",
+    "namePlaceholder": "Skriv inn oppgavenavn",
+    "description": "Oppgavebeskrivelse",
+    "descriptionPlaceholder": "Skriv inn oppgavebeskrivelse",
+    "dueDate": "Forfallsdato for oppgaven",
+    "priority": "Oppgavens prioritet",
+    "createSuccess": "Oppgaven «{title}» er opprettet",
+    "createFailed": "Noe gikk galt da oppgaven skulle opprettes"
   }
 }

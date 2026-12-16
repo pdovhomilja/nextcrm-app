@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { format } from "date-fns";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +41,14 @@ type UpdateTargetFormProps = {
   setOpen: (value: boolean) => void;
 };
 
+// Sample values shown as placeholders; they are data, not text to translate.
+const SAMPLE_COMPANY = "Acme Corp";
+const SAMPLE_INDUSTRY = "SaaS";
+
 export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps) {
+  const tf = useTranslations("CampaignsPage.targets.form");
+  const c = useTranslations("Common");
+  const locale = useLocale();
   const router = useRouter();
   const tTable = useTranslations("DataTable");
   const [converting, setConverting] = useState(false);
@@ -49,16 +58,16 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
     const result = await convertTarget(initialData.id);
     setConverting(false);
     if ("error" in result) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
     } else {
-      toast.success(result.contactId ? "Converted! Account and Contact created." : "Converted! Account created.");
+      toast.success(result.contactId ? tf("convertedWithContact") : tf("convertedAccountOnly"));
       router.refresh();
     }
   };
 
   const formSchema = z.object({
     first_name: z.string().optional(),
-    last_name: z.string().min(1, "Last name is required"),
+    last_name: z.string().min(1, tf("lastNameRequired")),
     email: z.string().optional(),
     mobile_phone: z.string().optional(),
     office_phone: z.string().optional(),
@@ -117,7 +126,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
     if (result?.error) {
       form.setError("root.serverError", { message: listErrorText(tTable, result.error) });
     } else {
-      toast.success("Target updated successfully");
+      toast.success(tf("updateSuccess"));
       setOpen(false);
     }
   };
@@ -131,9 +140,9 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="first_name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>First name</FormLabel>
+                <FormLabel>{tf("firstName")}</FormLabel>
                 <FormControl>
-                  <Input disabled={form.formState.isSubmitting} placeholder="John" {...field} />
+                  <Input disabled={form.formState.isSubmitting} placeholder={c("sampleFirstName")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -144,9 +153,9 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="last_name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Last name *</FormLabel>
+                <FormLabel>{tf("lastName")} *</FormLabel>
                 <FormControl>
-                  <Input disabled={form.formState.isSubmitting} placeholder="Doe" {...field} />
+                  <Input disabled={form.formState.isSubmitting} placeholder={c("sampleLastName")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -159,7 +168,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{tf("email")}</FormLabel>
                 <FormControl>
                   <Input disabled={form.formState.isSubmitting} placeholder="john@example.com" {...field} />
                 </FormControl>
@@ -172,7 +181,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="mobile_phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Mobile phone</FormLabel>
+                <FormLabel>{tf("mobilePhone")}</FormLabel>
                 <FormControl>
                   <Input disabled={form.formState.isSubmitting} placeholder="+1 234 567 890" {...field} />
                 </FormControl>
@@ -187,7 +196,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="office_phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Office phone</FormLabel>
+                <FormLabel>{tf("officePhone")}</FormLabel>
                 <FormControl>
                   <Input disabled={form.formState.isSubmitting} placeholder="+1 234 567 891" {...field} />
                 </FormControl>
@@ -200,9 +209,9 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="position"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Position</FormLabel>
+                <FormLabel>{tf("position")}</FormLabel>
                 <FormControl>
-                  <Input disabled={form.formState.isSubmitting} placeholder="CEO" {...field} />
+                  <Input disabled={form.formState.isSubmitting} placeholder={tf("positionPlaceholder")} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -215,9 +224,9 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="company"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Company</FormLabel>
+                <FormLabel>{tf("company")}</FormLabel>
                 <FormControl>
-                  <Input disabled={form.formState.isSubmitting} placeholder="Acme Corp" {...field} />
+                  <Input disabled={form.formState.isSubmitting} placeholder={SAMPLE_COMPANY} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -228,7 +237,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
             name="company_website"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Company website</FormLabel>
+                <FormLabel>{tf("companyWebsite")}</FormLabel>
                 <FormControl>
                   <Input disabled={form.formState.isSubmitting} placeholder="https://acme.com" {...field} />
                 </FormControl>
@@ -242,7 +251,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
           name="personal_website"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Personal website</FormLabel>
+              <FormLabel>{tf("personalWebsite")}</FormLabel>
               <FormControl>
                 <Input disabled={form.formState.isSubmitting} placeholder="https://johndoe.com" {...field} />
               </FormControl>
@@ -308,55 +317,55 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
         </div>
         <div className="grid grid-cols-2 gap-4">
           <FormField control={form.control} name="personal_email" render={({ field }) => (
-            <FormItem><FormLabel>Personal Email</FormLabel>
+            <FormItem><FormLabel>{tf("personalEmail")}</FormLabel>
               <FormControl><Input placeholder="john@personal.com" {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="company_email" render={({ field }) => (
-            <FormItem><FormLabel>Company Email</FormLabel>
+            <FormItem><FormLabel>{tf("companyEmail")}</FormLabel>
               <FormControl><Input placeholder="info@company.com" {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
         </div>
         <FormField control={form.control} name="company_phone" render={({ field }) => (
-          <FormItem><FormLabel>Company Phone</FormLabel>
+          <FormItem><FormLabel>{tf("companyPhone")}</FormLabel>
             <FormControl><Input placeholder="+1 800 000 0000" {...field} value={field.value ?? ''} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
         <div className="grid grid-cols-2 gap-4">
           <FormField control={form.control} name="city" render={({ field }) => (
-            <FormItem><FormLabel>City</FormLabel>
-              <FormControl><Input placeholder="Prague" {...field} value={field.value ?? ''} /></FormControl>
+            <FormItem><FormLabel>{tf("city")}</FormLabel>
+              <FormControl><Input placeholder={tf("cityPlaceholder")} {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="country" render={({ field }) => (
-            <FormItem><FormLabel>Country</FormLabel>
-              <FormControl><Input placeholder="Czech Republic" {...field} value={field.value ?? ''} /></FormControl>
+            <FormItem><FormLabel>{tf("country")}</FormLabel>
+              <FormControl><Input placeholder={tf("countryPlaceholder")} {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
         </div>
         <div className="grid grid-cols-2 gap-4">
           <FormField control={form.control} name="industry" render={({ field }) => (
-            <FormItem><FormLabel>Industry</FormLabel>
-              <FormControl><Input placeholder="SaaS" {...field} value={field.value ?? ''} /></FormControl>
+            <FormItem><FormLabel>{tf("industry")}</FormLabel>
+              <FormControl><Input placeholder={SAMPLE_INDUSTRY} {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
           <FormField control={form.control} name="employees" render={({ field }) => (
-            <FormItem><FormLabel>Employees</FormLabel>
+            <FormItem><FormLabel>{tf("employees")}</FormLabel>
               <FormControl><Input placeholder="50-200" {...field} value={field.value ?? ''} /></FormControl>
               <FormMessage />
             </FormItem>
           )} />
         </div>
         <FormField control={form.control} name="description" render={({ field }) => (
-          <FormItem><FormLabel>Description</FormLabel>
-            <FormControl><Input placeholder="Short company description" {...field} value={field.value ?? ''} /></FormControl>
+          <FormItem><FormLabel>{c("description")}</FormLabel>
+            <FormControl><Input placeholder={tf("descriptionPlaceholder")} {...field} value={field.value ?? ''} /></FormControl>
             <FormMessage />
           </FormItem>
         )} />
@@ -366,7 +375,7 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
           render={({ field }) => (
             <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
               <div className="space-y-0.5">
-                <FormLabel className="text-base">Is target active?</FormLabel>
+                <FormLabel className="text-base">{tf("isActive")}</FormLabel>
               </div>
               <FormControl>
                 <Switch
@@ -384,28 +393,31 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
         )}
         {initialData?.converted_at ? (
           <div className="rounded-md border p-3 bg-muted text-sm text-muted-foreground">
-            Converted to Account{initialData.converted_contact_id ? " + Contact" : ""} on {new Date(initialData.converted_at).toLocaleDateString()}
+            {tf(initialData.converted_contact_id ? "convertedToAccountAndContact" : "convertedToAccount", {
+              date: format(new Date(initialData.converted_at), "PPP", { locale: dateFnsLocale(locale) }),
+            })}
           </div>
         ) : (
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button type="button" variant="outline" disabled={converting}>
-                Convert to Account
+                {tf("convertButton")}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Convert to Account + Contact?</AlertDialogTitle>
+                <AlertDialogTitle>{tf("convertTitle")}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This creates a new Account from &quot;{initialData?.company || initialData?.last_name}&quot;
-                  and a new Contact for &quot;{initialData?.first_name} {initialData?.last_name}&quot;.
-                  The target will be marked as converted.
+                  {tf("convertDescription", {
+                    account: initialData?.company || initialData?.last_name,
+                    contact: [initialData?.first_name, initialData?.last_name].filter(Boolean).join(" "),
+                  })}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>{c("cancel")}</AlertDialogCancel>
                 <AlertDialogAction onClick={handleConvert} disabled={converting}>
-                  {converting ? "Converting..." : "Convert"}
+                  {converting ? tf("converting") : tf("convert")}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -413,9 +425,9 @@ export function UpdateTargetForm({ initialData, setOpen }: UpdateTargetFormProps
         )}
         <Button disabled={form.formState.isSubmitting} type="submit" className="w-full">
           {form.formState.isSubmitting ? (
-            <span className="flex items-center animate-pulse">Saving data ...</span>
+            <span className="flex items-center animate-pulse">{c("savingData")}</span>
           ) : (
-            "Update target"
+            tf("update")
           )}
         </Button>
       </form>

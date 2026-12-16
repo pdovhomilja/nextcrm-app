@@ -5,7 +5,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -59,12 +60,13 @@ export function UpdateOpportunityForm({
 }: UpdateOpportunityFormProps) {
   const t = useTranslations("CrmOpportunityForm");
   const c = useTranslations("Common");
+  const locale = useLocale();
 
   const formSchema = z.object({
     id: z.uuid(),
     name: z.string().min(1, t("nameRequired")),
     close_date: z.date({
-      message: "A expected close date is required.",
+      message: t("closeDateRequired"),
     }),
     delivery_deadline: z.date().optional(),
     description: z.string().nullable().optional(),
@@ -132,7 +134,7 @@ export function UpdateOpportunityForm({
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="New NextCRM functionality"
+                      placeholder={t("namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -157,7 +159,7 @@ export function UpdateOpportunityForm({
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                           ) : (
                             <span>{t("closeDatePlaceholder")}</span>
                           )}
@@ -186,7 +188,7 @@ export function UpdateOpportunityForm({
               name="delivery_deadline"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Delivery deadline</FormLabel>
+                  <FormLabel>{t("deliveryDeadline")}</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -198,7 +200,7 @@ export function UpdateOpportunityForm({
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                           ) : (
                             <span>{t("deliveryDeadlinePlaceholder")}</span>
                           )}
@@ -231,7 +233,7 @@ export function UpdateOpportunityForm({
                   <FormControl>
                     <Textarea
                       disabled={form.formState.isSubmitting}
-                      placeholder="New NextCRM functionality"
+                      placeholder={t("namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -402,7 +404,7 @@ export function UpdateOpportunityForm({
                         <AccountSearchCombobox
                           value={field.value ?? ""}
                           onChange={field.onChange}
-                          placeholder="Choose account"
+                          placeholder={t("accountPlaceholder")}
                           disabled={form.formState.isSubmitting}
                         />
                       </FormControl>
@@ -415,11 +417,11 @@ export function UpdateOpportunityForm({
                   name="contact"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Assigned Contact</FormLabel>
+                      <FormLabel>{t("contact")}</FormLabel>
                       <FormControl>
                         <Input
                           disabled={form.formState.isSubmitting}
-                          placeholder="Contact ID"
+                          placeholder={t("contactId")}
                           {...field}
                         />
                       </FormControl>
@@ -432,18 +434,18 @@ export function UpdateOpportunityForm({
                   name="campaign"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>From campaign</FormLabel>
+                      <FormLabel>{t("fromCampaign")}</FormLabel>
                       <Select
                         onValueChange={(v) => field.onChange(v === "__none__" ? "" : v)}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a campaign" />
+                            <SelectValue placeholder={t("campaignPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">
-                          <SelectItem value="__none__">No campaign</SelectItem>
+                          <SelectItem value="__none__">{t("noCampaign")}</SelectItem>
                           {campaigns.map((campaign: any) => (
                             <SelectItem key={campaign.id} value={campaign.id}>
                               {campaign.name}

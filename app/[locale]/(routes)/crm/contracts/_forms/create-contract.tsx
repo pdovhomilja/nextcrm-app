@@ -93,7 +93,7 @@ const CreateContractForm = ({
     <FormSheet
       trigger={"+"}
       title={t("createButton")}
-      description="Create a new contract with specified terms, dates, and assigned users"
+      description={t("createDescription")}
       onClose={closeRef}
     >
       <form action={onAction} className="space-y-4">

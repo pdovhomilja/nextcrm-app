@@ -12,6 +12,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { Calendar } from "../ui/calendar";
 
 interface FormDatePickerProps {
@@ -44,6 +46,8 @@ export const FormDatePicker = forwardRef<HTMLInputElement, FormDatePickerProps>(
     ref
   ) => {
     const { pending } = useFormStatus();
+    const t = useTranslations("Common");
+    const locale = useLocale();
 
     // Convert defaultValue to Date object
     const defaultDate = defaultValue ? new Date(defaultValue) : undefined;
@@ -85,7 +89,7 @@ export const FormDatePicker = forwardRef<HTMLInputElement, FormDatePickerProps>(
                 )}
               >
                 <CalendarIcon className="me-2 h-4 w-4" />
-                {date ? format(date, "PPP") : <span>Pick a date</span>}
+                {date ? format(date, "PPP", { locale: dateFnsLocale(locale) }) : <span>{t("pickDate")}</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">

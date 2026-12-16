@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -32,13 +33,14 @@ const AddLineItemForm = ({
   parentIdField,
 }: AddLineItemFormProps) => {
   const router = useRouter();
+  const t = useTranslations("CrmLineItemForm");
   const closeRef = useRef<HTMLButtonElement>(null);
   const [discountType, setDiscountType] = useState<string>("NONE");
   const [selectedProductId, setSelectedProductId] = useState<string>("");
 
   const { execute, fieldErrors, isLoading } = useAction(action, {
     onSuccess: () => {
-      toast.success("Line item added");
+      toast.success(t("addSuccess"));
       closeRef.current?.click();
       router.refresh();
       setDiscountType("NONE");
@@ -80,21 +82,21 @@ const AddLineItemForm = ({
   return (
     <FormSheet
       trigger={"+"}
-      title="Add Line Item"
-      description="Add a product or custom line item"
+      title={t("addTitle")}
+      description={t("addDescription")}
       onClose={closeRef}
     >
       <form action={onAction} className="space-y-4">
         <div className="space-y-2">
           <label className="text-xs font-semibold text-neutral-700">
-            Product (optional)
+            {t("product")}
           </label>
           <select
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             value={selectedProductId}
             onChange={(e) => setSelectedProductId(e.target.value)}
           >
-            <option value="">-- Select a product --</option>
+            <option value="">{t("productPlaceholder")}</option>
             {products.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -106,7 +108,7 @@ const AddLineItemForm = ({
 
         <FormInput
           id="name"
-          label="Name"
+          label={t("name")}
           type="text"
           errors={fieldErrors}
           defaultValue={selectedProduct?.name || ""}
@@ -114,7 +116,7 @@ const AddLineItemForm = ({
         />
         <FormInput
           id="sku"
-          label="SKU"
+          label={t("sku")}
           type="text"
           errors={fieldErrors}
           defaultValue={selectedProduct?.sku || ""}
@@ -123,14 +125,14 @@ const AddLineItemForm = ({
         <div className="grid grid-cols-2 gap-4">
           <FormInput
             id="quantity"
-            label="Quantity"
+            label={t("quantity")}
             type="number"
             errors={fieldErrors}
             defaultValue="1"
           />
           <FormInput
             id="unit_price"
-            label="Unit Price"
+            label={t("unitPrice")}
             type="text"
             errors={fieldErrors}
             defaultValue={
@@ -142,16 +144,16 @@ const AddLineItemForm = ({
 
         <div className="space-y-2">
           <label className="text-xs font-semibold text-neutral-700">
-            Discount Type
+            {t("discountType")}
           </label>
           <select
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             value={discountType}
             onChange={(e) => setDiscountType(e.target.value)}
           >
-            <option value="NONE">None</option>
-            <option value="PERCENTAGE">Percentage (%)</option>
-            <option value="FIXED">Fixed Amount</option>
+            <option value="NONE">{t("discountNONE")}</option>
+            <option value="PERCENTAGE">{t("discountPERCENTAGE")}</option>
+            <option value="FIXED">{t("discountFIXED")}</option>
           </select>
         </div>
 
@@ -160,8 +162,8 @@ const AddLineItemForm = ({
             id="discount_value"
             label={
               discountType === "PERCENTAGE"
-                ? "Discount (%)"
-                : "Discount Amount"
+                ? t("discountPercent")
+                : t("discountAmount")
             }
             type="text"
             errors={fieldErrors}
@@ -171,7 +173,7 @@ const AddLineItemForm = ({
 
         <FormTextarea
           id="description"
-          label="Description"
+          label={t("description")}
           errors={fieldErrors}
         />
 
@@ -179,7 +181,7 @@ const AddLineItemForm = ({
           {isLoading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
-            "Add Line Item"
+            t("addTitle")
           )}
         </FormSubmit>
       </form>

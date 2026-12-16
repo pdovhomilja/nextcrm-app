@@ -55,11 +55,13 @@ const UpdateProductForm = ({
 }: UpdateProductFormProps) => {
   const router = useRouter();
   const t = useTranslations("ProductsPage");
+  const f = useTranslations("ProductsPage.form");
+  const c = useTranslations("Common");
   const [isRecurring, setIsRecurring] = useState(product.is_recurring);
 
   const { execute, fieldErrors, isLoading } = useAction(updateProduct, {
     onSuccess: () => {
-      toast.success("Product updated successfully");
+      toast.success(f("updateSuccess"));
       setOpen(false);
       router.refresh();
     },
@@ -117,45 +119,45 @@ const UpdateProductForm = ({
 
   return (
     <FormSheetNoTrigger
-      title="Update Product"
-      description="Update the product details"
+      title={f("updateTitle")}
+      description={f("updateDescription")}
       open={onOpen}
       setOpen={setOpen}
     >
       <form action={onAction} className="space-y-4">
         <FormInput
           id="name"
-          label="Name"
+          label={f("name")}
           type="text"
           errors={fieldErrors}
           defaultValue={product.name}
         />
         <FormInput
           id="sku"
-          label="SKU"
+          label={f("sku")}
           type="text"
           errors={fieldErrors}
           defaultValue={product.sku ?? ""}
         />
         <FormSelect
           id="type"
-          label="Type"
+          label={f("type")}
           type="hidden"
           data={[
-            { id: "PRODUCT", name: "Product" },
-            { id: "SERVICE", name: "Service" },
+            { id: "PRODUCT", name: t("type.PRODUCT") },
+            { id: "SERVICE", name: t("type.SERVICE") },
           ]}
           errors={fieldErrors}
           defaultValue={product.type}
         />
         <FormSelect
           id="status"
-          label="Status"
+          label={f("status")}
           type="hidden"
           data={[
-            { id: "DRAFT", name: "Draft" },
-            { id: "ACTIVE", name: "Active" },
-            { id: "ARCHIVED", name: "Archived" },
+            { id: "DRAFT", name: t("status.DRAFT") },
+            { id: "ACTIVE", name: t("status.ACTIVE") },
+            { id: "ARCHIVED", name: t("status.ARCHIVED") },
           ]}
           errors={fieldErrors}
           defaultValue={product.status}
@@ -163,14 +165,14 @@ const UpdateProductForm = ({
         <div className="grid grid-cols-2 gap-4">
           <FormInput
             id="unit_price"
-            label="Unit Price"
+            label={f("unitPrice")}
             type="text"
             errors={fieldErrors}
             defaultValue={String(product.unit_price)}
           />
           <FormInput
             id="unit_cost"
-            label="Unit Cost"
+            label={f("unitCost")}
             type="text"
             errors={fieldErrors}
             defaultValue={product.unit_cost != null ? String(product.unit_cost) : ""}
@@ -178,7 +180,7 @@ const UpdateProductForm = ({
         </div>
         <FormSelect
           id="currency"
-          label="Currency"
+          label={f("currency")}
           type="hidden"
           data={currencies.map((c) => ({
             id: c.code,
@@ -190,14 +192,14 @@ const UpdateProductForm = ({
         <div className="grid grid-cols-2 gap-4">
           <FormInput
             id="tax_rate"
-            label="Tax Rate (%)"
+            label={f("taxRate")}
             type="text"
             errors={fieldErrors}
             defaultValue={product.tax_rate != null ? String(product.tax_rate) : ""}
           />
           <FormInput
             id="unit"
-            label="Unit"
+            label={f("unit")}
             type="text"
             errors={fieldErrors}
             defaultValue={product.unit ?? ""}
@@ -205,7 +207,7 @@ const UpdateProductForm = ({
         </div>
         <FormSelect
           id="categoryId"
-          label="Category"
+          label={f("category")}
           type="hidden"
           data={[{ id: NO_CATEGORY, name: t("noCategory") }, ...categories.map((c) => ({ id: c.id, name: c.name }))]}
           errors={fieldErrors}
@@ -217,18 +219,18 @@ const UpdateProductForm = ({
             checked={isRecurring}
             onCheckedChange={(checked) => setIsRecurring(checked === true)}
           />
-          <Label htmlFor="is_recurring">Recurring billing</Label>
+          <Label htmlFor="is_recurring">{f("recurring")}</Label>
         </div>
         {isRecurring && (
           <FormSelect
             id="billing_period"
-            label="Billing Period"
+            label={f("billingPeriod")}
             type="hidden"
             data={[
-              { id: "MONTHLY", name: "Monthly" },
-              { id: "QUARTERLY", name: "Quarterly" },
-              { id: "ANNUALLY", name: "Annually" },
-              { id: "ONE_TIME", name: "One Time" },
+              { id: "MONTHLY", name: f("period.MONTHLY") },
+              { id: "QUARTERLY", name: f("period.QUARTERLY") },
+              { id: "ANNUALLY", name: f("period.ANNUALLY") },
+              { id: "ONE_TIME", name: f("period.ONE_TIME") },
             ]}
             errors={fieldErrors}
             defaultValue={product.billing_period ?? ""}
@@ -236,7 +238,7 @@ const UpdateProductForm = ({
         )}
         <FormTextarea
           id="description"
-          label="Description"
+          label={c("description")}
           errors={fieldErrors}
           defaultValue={product.description ?? ""}
         />
@@ -244,7 +246,7 @@ const UpdateProductForm = ({
           {isLoading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
-            "Update"
+            c("update")
           )}
         </FormSubmit>
       </form>

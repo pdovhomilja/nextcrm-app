@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useTransition } from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -37,10 +38,11 @@ const PAGE_SIZE = 50;
 export function UserSearchCombobox({
   value,
   onChange,
-  placeholder = "Select user",
+  placeholder,
   disabled,
   name,
 }: UserSearchComboboxProps) {
+  const t = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [skip, setSkip] = useState(0);
@@ -120,7 +122,7 @@ export function UserSearchCombobox({
           >
             <span className="truncate text-sm">
               {displayUser?.name ?? (
-                <span className="text-muted-foreground">{placeholder}</span>
+                <span className="text-muted-foreground">{placeholder ?? t("userPicker.placeholder")}</span>
               )}
             </span>
             <ChevronsUpDown className="ms-2 h-4 w-4 shrink-0 opacity-50" />
@@ -129,18 +131,18 @@ export function UserSearchCombobox({
         <PopoverContent className="w-[300px] p-0" align="start">
           <Command shouldFilter={false}>
             <CommandInput
-              placeholder="Search users..."
+              placeholder={t("userPicker.search")}
               value={search}
               onValueChange={setSearch}
             />
             <CommandList onWheelCapture={(e) => e.stopPropagation()}>
               {isLoading ? (
                 <div className="py-6 text-center text-sm text-muted-foreground">
-                  Loading...
+                  {t("accountPicker.loading")}
                 </div>
               ) : (
                 <>
-                  <CommandEmpty>No users found.</CommandEmpty>
+                  <CommandEmpty>{t("userPicker.empty")}</CommandEmpty>
                   <CommandGroup>
                     {accumulatedUsers.map((user) => (
                       <CommandItem
@@ -167,7 +169,7 @@ export function UserSearchCombobox({
                         onClick={() => setSkip((prev) => prev + PAGE_SIZE)}
                         disabled={isPending}
                       >
-                        Load more
+                        {t("accountPicker.loadMore")}
                       </Button>
                     </div>
                   )}

@@ -103,7 +103,16 @@
       "empty": "Keine Unternehmen gefunden.",
       "loading": "Wird geladen...",
       "loadMore": "Mehr laden"
-    }
+    },
+    "sampleFirstName": "Max",
+    "sampleLastName": "Mustermann",
+    "samplePosition": "Technischer Leiter",
+    "userPicker": {
+      "placeholder": "Benutzer auswählen",
+      "search": "Benutzer suchen...",
+      "empty": "Keine Benutzer gefunden."
+    },
+    "pickDate": "Datum auswählen"
   },
   "LanguageSelector": {
     "english": "Englisch",
@@ -270,7 +279,9 @@
     "errorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "nameRequired": "Unternehmensname ist erforderlich",
     "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-    "websiteInvalid": "Webseite muss eine gültige URL sein"
+    "websiteInvalid": "Webseite muss eine gültige URL sein",
+    "cityPlaceholder": "Prag",
+    "countryPlaceholder": "Tschechien"
   },
   "CrmContactForm": {
     "firstName": "Vorname",
@@ -341,7 +352,18 @@
     "createSuccess": "Möglichkeit erfolgreich erstellt",
     "updateSuccess": "Möglichkeit erfolgreich aktualisiert",
     "nameRequired": "Name der Möglichkeit ist erforderlich",
-    "createError": "Möglichkeit konnte nicht erstellt werden"
+    "createError": "Möglichkeit konnte nicht erstellt werden",
+    "closeDateRequired": "Ein erwartetes Abschlussdatum ist erforderlich.",
+    "namePlaceholder": "Neue NextCRM-Funktion",
+    "deliveryDeadline": "Liefertermin",
+    "accountPlaceholder": "Unternehmen auswählen",
+    "contact": "Zugewiesener Kontakt",
+    "contactPlaceholder": "Kontakt auswählen",
+    "searchContact": "Kontakt suchen...",
+    "contactId": "Kontakt-ID",
+    "fromCampaign": "Aus Kampagne",
+    "campaignPlaceholder": "Kampagne auswählen",
+    "noCampaign": "Keine Kampagne"
   },
   "CrmLeadForm": {
     "firstName": "Vorname",
@@ -361,7 +383,13 @@
     "createSuccess": "Lead erfolgreich erstellt",
     "updateSuccess": "Lead erfolgreich aktualisiert",
     "lastNameRequired": "Nachname ist erforderlich",
-    "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein"
+    "emailInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "descriptionPlaceholder": "Neue NextCRM-Funktion",
+    "status": "Lead-Status",
+    "statusPlaceholder": "Status auswählen…",
+    "type": "Lead-Typ",
+    "typePlaceholder": "Typ auswählen…",
+    "campaignPlaceholder": "Soziale Netzwerke"
   },
   "CrmContractForm": {
     "title": "Titel",
@@ -374,7 +402,12 @@
     "account": "Unternehmen",
     "currency": "Währung",
     "createButton": "Vertrag erstellen",
-    "createSuccess": "Vertrag erfolgreich erstellt"
+    "createSuccess": "Vertrag erfolgreich erstellt",
+    "createDescription": "Erstellen Sie einen neuen Vertrag mit Bedingungen, Terminen und zugewiesenen Benutzern",
+    "updateTitle": "Vertrag bearbeiten",
+    "updateDescription": "Bearbeiten Sie Angaben, Termine, Status und Zuweisungen des Vertrags",
+    "updateSuccess": "Vertrag erfolgreich aktualisiert",
+    "status": "Status"
   },
   "ProfilePage": {
     "title": "Profil",
@@ -518,6 +551,32 @@
       "DRAFT": "Entwurf",
       "ACTIVE": "Aktiv",
       "ARCHIVED": "Archiviert"
+    },
+    "form": {
+      "createTitle": "Produkt erstellen",
+      "createDescription": "Fügen Sie Ihrem Katalog ein neues Produkt oder eine Dienstleistung hinzu",
+      "createSuccess": "Produkt erfolgreich erstellt",
+      "updateTitle": "Produkt bearbeiten",
+      "updateDescription": "Bearbeiten Sie die Produktdaten",
+      "updateSuccess": "Produkt erfolgreich aktualisiert",
+      "name": "Name",
+      "sku": "Artikelnummer (SKU)",
+      "type": "Typ",
+      "status": "Status",
+      "unitPrice": "Stückpreis",
+      "unitCost": "Stückkosten",
+      "currency": "Währung",
+      "taxRate": "Steuersatz (%)",
+      "unit": "Einheit",
+      "category": "Kategorie",
+      "recurring": "Wiederkehrende Abrechnung",
+      "billingPeriod": "Abrechnungszeitraum",
+      "period": {
+        "MONTHLY": "Monatlich",
+        "QUARTERLY": "Vierteljährlich",
+        "ANNUALLY": "Jährlich",
+        "ONE_TIME": "Einmalig"
+      }
     }
   },
   "AdminPage": {
@@ -1223,7 +1282,8 @@
     "vatUnavailable": "USt-IdNr. kann gerade nicht geprüft werden. Bitte später erneut versuchen.",
     "vatNoPrefix": "Geben Sie die USt-IdNr. mit Ländercode ein, z. B. CZ12345678.",
     "vatNoProvider": "Keine USt-IdNr.-Prüfung verfügbar.",
-    "admin": { "title": "Plugins", "notInstalled": "Nicht installiert", "enabled": "Aktiviert", "disabled": "Deaktiviert", "missing": "Fehlt in dieser Version", "install": "Installieren", "enable": "Aktivieren", "disable": "Deaktivieren", "uninstall": "Deinstallieren", "save": "Einstellungen speichern", "saved": "Einstellungen gespeichert", "permissions": "Angeforderte Berechtigungen", "confirmPermissions": "Ich erteile diese Berechtigungen", "settings": "Einstellungen", "secrets": "Geheimnisse", "secretSet": "Gesetzt (leer lassen zum Beibehalten)", "log": "Protokoll", "export": "Daten herunterladen (JSON)", "uninstallTitle": "{name} deinstallieren?", "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.", "confirmUninstall": "Deinstallieren und Plugin-Daten löschen", "upgradePending": "Update ausstehend: {from} → {to}" }
+    "admin": { "title": "Plugins", "notInstalled": "Nicht installiert", "enabled": "Aktiviert", "disabled": "Deaktiviert", "missing": "Fehlt in dieser Version", "install": "Installieren", "enable": "Aktivieren", "disable": "Deaktivieren", "uninstall": "Deinstallieren", "save": "Einstellungen speichern", "saved": "Einstellungen gespeichert", "permissions": "Angeforderte Berechtigungen", "confirmPermissions": "Ich erteile diese Berechtigungen", "settings": "Einstellungen", "secrets": "Geheimnisse", "secretSet": "Gesetzt (leer lassen zum Beibehalten)", "log": "Protokoll", "export": "Daten herunterladen (JSON)", "uninstallTitle": "{name} deinstallieren?", "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.", "confirmUninstall": "Deinstallieren und Plugin-Daten löschen", "upgradePending": "Update ausstehend: {from} → {to}" },
+    "registryCountry": "Land des Registers"
   },
   "OrdersPage": {
     "filter": "Filtern",
@@ -1609,7 +1669,10 @@
       "mailTls": "TLS-Fehler. Prüfen Sie die SSL-Einstellung für diesen Port.",
       "mailConnect": "Verbindung zum Mailserver nicht möglich.",
       "mailIncomplete": "Die Verbindung zum Mailserver konnte nicht abgeschlossen werden.",
-      "maxTokens": "Pro Benutzer sind höchstens 10 aktive Tokens erlaubt"
+      "maxTokens": "Pro Benutzer sind höchstens 10 aktive Tokens erlaubt",
+      "targetNotFound": "Zielperson nicht gefunden",
+      "convertNeedsName": "Zum Umwandeln braucht die Zielperson einen Unternehmensnamen oder Nachnamen",
+      "convertTarget": "Die Zielperson konnte nicht umgewandelt werden"
     }
   },
   "CampaignsPage": {
@@ -1658,7 +1721,45 @@
       "enrichSelected": "{count, plural, one {{count} Zielperson} other {{count} Zielpersonen}} anreichern",
       "export": "Exportieren",
       "exportCsv": "CSV exportieren",
-      "exportExcel": "Excel exportieren"
+      "exportExcel": "Excel exportieren",
+      "form": {
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "lastNameRequired": "Nachname ist erforderlich",
+        "nameOrCompany": "Bitte geben Sie einen Nachnamen oder ein Unternehmen an.",
+        "email": "E-Mail",
+        "mobilePhone": "Mobiltelefon",
+        "officePhone": "Bürotelefon",
+        "position": "Position",
+        "positionPlaceholder": "Geschäftsführer",
+        "company": "Unternehmen",
+        "companyWebsite": "Website des Unternehmens",
+        "personalWebsite": "Persönliche Website",
+        "personalEmail": "Private E-Mail",
+        "companyEmail": "E-Mail des Unternehmens",
+        "companyPhone": "Telefon des Unternehmens",
+        "city": "Stadt",
+        "cityPlaceholder": "Prag",
+        "country": "Land",
+        "countryPlaceholder": "Tschechien",
+        "industry": "Branche",
+        "employees": "Mitarbeitende",
+        "descriptionPlaceholder": "Kurze Beschreibung des Unternehmens",
+        "isActive": "Ist die Zielperson aktiv?",
+        "create": "Zielperson erstellen",
+        "createSuccess": "Zielperson erfolgreich erstellt",
+        "update": "Zielperson aktualisieren",
+        "updateSuccess": "Zielperson erfolgreich aktualisiert",
+        "convertButton": "In Unternehmen umwandeln",
+        "convertTitle": "In Unternehmen und Kontakt umwandeln?",
+        "convertDescription": "Dadurch werden ein neues Unternehmen „{account}“ und ein neuer Kontakt „{contact}“ erstellt. Die Zielperson wird als umgewandelt markiert.",
+        "convert": "Umwandeln",
+        "converting": "Wird umgewandelt...",
+        "convertedWithContact": "Umgewandelt! Unternehmen und Kontakt wurden erstellt.",
+        "convertedAccountOnly": "Umgewandelt! Unternehmen wurde erstellt.",
+        "convertedToAccount": "Am {date} in ein Unternehmen umgewandelt",
+        "convertedToAccountAndContact": "Am {date} in Unternehmen und Kontakt umgewandelt"
+      }
     },
     "targetLists": {
       "title": "Ziellisten",
@@ -2092,5 +2193,54 @@
       "failed": "Senden fehlgeschlagen",
       "original": "Ursprüngliche Nachricht"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "Produkt zuweisen",
+    "description": "Weisen Sie diesem Unternehmen ein Produkt oder eine Dienstleistung zu",
+    "success": "Produkt erfolgreich zugewiesen",
+    "product": "Produkt",
+    "quantity": "Menge",
+    "customPrice": "Individueller Preis (optional)",
+    "currency": "Währung",
+    "status": "Status",
+    "statusACTIVE": "Aktiv",
+    "statusPENDING": "Ausstehend",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum (optional)",
+    "renewalDate": "Verlängerungsdatum (optional)",
+    "notes": "Notizen",
+    "submit": "Zuweisen"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "Position hinzufügen",
+    "addDescription": "Fügen Sie ein Produkt oder eine eigene Position hinzu",
+    "addSuccess": "Position hinzugefügt",
+    "editTitle": "Position bearbeiten",
+    "editDescription": "Bearbeiten Sie die Angaben der Position",
+    "updateSuccess": "Position aktualisiert",
+    "save": "Änderungen speichern",
+    "product": "Produkt (optional)",
+    "productPlaceholder": "-- Produkt auswählen --",
+    "name": "Name",
+    "sku": "Artikelnummer (SKU)",
+    "quantity": "Menge",
+    "unitPrice": "Stückpreis",
+    "discountType": "Rabattart",
+    "discountNONE": "Kein Rabatt",
+    "discountPERCENTAGE": "Prozentual (%)",
+    "discountFIXED": "Fester Betrag",
+    "discountPercent": "Rabatt (%)",
+    "discountAmount": "Rabattbetrag",
+    "description": "Beschreibung"
+  },
+  "CrmTaskForm": {
+    "name": "Name der neuen Aufgabe",
+    "namePlaceholder": "Aufgabennamen eingeben",
+    "description": "Aufgabenbeschreibung",
+    "descriptionPlaceholder": "Aufgabenbeschreibung eingeben",
+    "dueDate": "Fälligkeitsdatum der Aufgabe",
+    "priority": "Priorität der Aufgabe",
+    "createSuccess": "Aufgabe „{title}“ erfolgreich erstellt",
+    "createFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten"
   }
 }

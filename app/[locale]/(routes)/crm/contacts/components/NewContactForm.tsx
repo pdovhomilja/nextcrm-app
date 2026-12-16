@@ -146,7 +146,7 @@ export function NewContactForm({
                 <FormItem>
                   <FormLabel>{t("firstName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="John" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleFirstName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -159,7 +159,7 @@ export function NewContactForm({
                 <FormItem>
                   <FormLabel>{t("lastName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="Doe" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleLastName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -413,7 +413,7 @@ export function NewContactForm({
                       <FormControl>
                         <Input
                           disabled={form.formState.isSubmitting}
-                          placeholder="CTO"
+                          placeholder={c("samplePosition")}
                           {...field}
                         />
                       </FormControl>

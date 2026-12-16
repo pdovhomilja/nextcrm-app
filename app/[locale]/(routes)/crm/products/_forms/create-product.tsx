@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { crm_ProductCategories } from "@prisma/client";
 
@@ -27,12 +28,15 @@ const CreateProductForm = ({
   currencies?: { code: string; name: string; symbol: string }[];
 }) => {
   const router = useRouter();
+  const t = useTranslations("ProductsPage");
+  const f = useTranslations("ProductsPage.form");
+  const c = useTranslations("Common");
   const closeRef = useRef<HTMLButtonElement>(null);
   const [isRecurring, setIsRecurring] = useState(false);
 
   const { execute, fieldErrors, isLoading } = useAction(createProduct, {
     onSuccess: () => {
-      toast.success("Product created successfully");
+      toast.success(f("createSuccess"));
       closeRef.current?.click();
       router.refresh();
     },
@@ -82,41 +86,41 @@ const CreateProductForm = ({
   return (
     <FormSheet
       trigger={"+"}
-      title="Create Product"
-      description="Add a new product or service to your catalog"
+      title={f("createTitle")}
+      description={f("createDescription")}
       onClose={closeRef}
     >
       <form action={onAction} className="space-y-4">
         <FormInput
           id="name"
-          label="Name"
+          label={f("name")}
           type="text"
           errors={fieldErrors}
         />
         <FormInput
           id="sku"
-          label="SKU"
+          label={f("sku")}
           type="text"
           errors={fieldErrors}
         />
         <FormSelect
           id="type"
-          label="Type"
+          label={f("type")}
           type="hidden"
           data={[
-            { id: "PRODUCT", name: "Product" },
-            { id: "SERVICE", name: "Service" },
+            { id: "PRODUCT", name: t("type.PRODUCT") },
+            { id: "SERVICE", name: t("type.SERVICE") },
           ]}
           errors={fieldErrors}
         />
         <FormSelect
           id="status"
-          label="Status"
+          label={f("status")}
           type="hidden"
           data={[
-            { id: "DRAFT", name: "Draft" },
-            { id: "ACTIVE", name: "Active" },
-            { id: "ARCHIVED", name: "Archived" },
+            { id: "DRAFT", name: t("status.DRAFT") },
+            { id: "ACTIVE", name: t("status.ACTIVE") },
+            { id: "ARCHIVED", name: t("status.ARCHIVED") },
           ]}
           errors={fieldErrors}
           defaultValue="DRAFT"
@@ -124,20 +128,20 @@ const CreateProductForm = ({
         <div className="grid grid-cols-2 gap-4">
           <FormInput
             id="unit_price"
-            label="Unit Price"
+            label={f("unitPrice")}
             type="text"
             errors={fieldErrors}
           />
           <FormInput
             id="unit_cost"
-            label="Unit Cost"
+            label={f("unitCost")}
             type="text"
             errors={fieldErrors}
           />
         </div>
         <FormSelect
           id="currency"
-          label="Currency"
+          label={f("currency")}
           type="hidden"
           data={currencies.map((c) => ({
             id: c.code,
@@ -148,20 +152,20 @@ const CreateProductForm = ({
         <div className="grid grid-cols-2 gap-4">
           <FormInput
             id="tax_rate"
-            label="Tax Rate (%)"
+            label={f("taxRate")}
             type="text"
             errors={fieldErrors}
           />
           <FormInput
             id="unit"
-            label="Unit"
+            label={f("unit")}
             type="text"
             errors={fieldErrors}
           />
         </div>
         <FormSelect
           id="categoryId"
-          label="Category"
+          label={f("category")}
           type="hidden"
           data={categories.map((c) => ({ id: c.id, name: c.name }))}
           errors={fieldErrors}
@@ -172,32 +176,32 @@ const CreateProductForm = ({
             checked={isRecurring}
             onCheckedChange={(checked) => setIsRecurring(checked === true)}
           />
-          <Label htmlFor="is_recurring">Recurring billing</Label>
+          <Label htmlFor="is_recurring">{f("recurring")}</Label>
         </div>
         {isRecurring && (
           <FormSelect
             id="billing_period"
-            label="Billing Period"
+            label={f("billingPeriod")}
             type="hidden"
             data={[
-              { id: "MONTHLY", name: "Monthly" },
-              { id: "QUARTERLY", name: "Quarterly" },
-              { id: "ANNUALLY", name: "Annually" },
-              { id: "ONE_TIME", name: "One Time" },
+              { id: "MONTHLY", name: f("period.MONTHLY") },
+              { id: "QUARTERLY", name: f("period.QUARTERLY") },
+              { id: "ANNUALLY", name: f("period.ANNUALLY") },
+              { id: "ONE_TIME", name: f("period.ONE_TIME") },
             ]}
             errors={fieldErrors}
           />
         )}
         <FormTextarea
           id="description"
-          label="Description"
+          label={c("description")}
           errors={fieldErrors}
         />
         <FormSubmit className="w-full">
           {isLoading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
-            "Create"
+            c("create")
           )}
         </FormSubmit>
       </form>
