@@ -1778,6 +1778,12 @@
       "createSection": "Failed to create section",
       "noSection": "No section found",
       "createTask": "Failed to create task",
+      "taskMissingData": "Missing one of the task data",
+      "productNotActive": "Only active products can be assigned to accounts",
+      "productAlreadyAssigned": "This product is already assigned to this account with an active or pending status",
+      "endBeforeStart": "End date must be after start date",
+      "renewalBeforeStart": "Renewal date must be after start date",
+      "assignProduct": "Failed to assign product to account",
       "updateTask": "Failed to update task",
       "createActivity": "Failed to create activity",
       "updateActivity": "Failed to update activity"

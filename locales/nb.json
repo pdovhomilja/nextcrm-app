@@ -1778,6 +1778,12 @@
       "createSection": "Kunne ikke opprette seksjonen.",
       "noSection": "Fant ingen seksjon. Opprett en seksjon først.",
       "createTask": "Kunne ikke opprette oppgaven.",
+      "taskMissingData": "En av oppgaveopplysningene mangler",
+      "productNotActive": "Bare aktive produkter kan tildeles kontoer",
+      "productAlreadyAssigned": "Dette produktet er allerede tildelt denne kontoen med status aktiv eller venter",
+      "endBeforeStart": "Sluttdatoen må være etter startdatoen",
+      "renewalBeforeStart": "Fornyelsesdatoen må være etter startdatoen",
+      "assignProduct": "Kunne ikke tildele produktet til kontoen",
       "updateTask": "Kunne ikke oppdatere oppgaven.",
       "createActivity": "Kunne ikke registrere aktiviteten.",
       "updateActivity": "Kunne ikke oppdatere aktiviteten."
@@ -2507,7 +2513,7 @@
     "website": "Nettsted",
     "industry": "Bransje",
     "notAssigned": "Ikke tildelt",
-    "notAvailable": "I/T",
+    "notAvailable": "Ikke oppgitt",
     "active": "Aktiv",
     "inactive": "Inaktiv"
   },

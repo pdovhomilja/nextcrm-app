@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
+import { listErrorText } from "@/lib/list-action-error";
 import { useAction } from "@/hooks/use-action";
 import { assignProduct } from "@/actions/crm/account-products/assign-product";
 
@@ -29,6 +30,7 @@ const AssignProductForm = ({
 }: AssignProductFormProps) => {
   const router = useRouter();
   const t = useTranslations("CrmAccountProductForm");
+  const tTable = useTranslations("DataTable");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const { execute, fieldErrors, isLoading } = useAction(assignProduct, {
@@ -38,7 +40,7 @@ const AssignProductForm = ({
       router.refresh();
     },
     onError: (error) => {
-      toast.error(error);
+      toast.error(listErrorText(tTable, error));
     },
   });
 

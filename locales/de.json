@@ -1778,6 +1778,12 @@
       "createSection": "Der Abschnitt konnte nicht erstellt werden.",
       "noSection": "Kein Abschnitt gefunden. Legen Sie zuerst einen Abschnitt an.",
       "createTask": "Die Aufgabe konnte nicht erstellt werden.",
+      "taskMissingData": "Eine der Aufgabenangaben fehlt",
+      "productNotActive": "Nur aktive Produkte können Konten zugewiesen werden",
+      "productAlreadyAssigned": "Dieses Produkt ist diesem Konto bereits mit dem Status aktiv oder ausstehend zugewiesen",
+      "endBeforeStart": "Das Enddatum muss nach dem Startdatum liegen",
+      "renewalBeforeStart": "Das Verlängerungsdatum muss nach dem Startdatum liegen",
+      "assignProduct": "Das Produkt konnte dem Konto nicht zugewiesen werden",
       "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
       "createActivity": "Die Aktivität konnte nicht erfasst werden.",
       "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
