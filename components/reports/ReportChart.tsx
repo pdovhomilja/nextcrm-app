@@ -71,10 +71,11 @@ export function ReportChart({
   const t = useTranslations("ReportsPage.charts");
   const locale = useLocale();
   const formatTick = (value: number) => value.toLocaleString(locale);
-  // The pie legend names its slices from the config, so the pie gets one entry per row.
+  // The pie legend names its slices from the config, so the pie gets one entry per row. No `color`: ChartStyle
+  // writes coloured keys into a <style> tag, and the slices get their colour from <Cell fill> anyway.
   const chartConfig: ChartConfig =
     type === "pie"
-      ? Object.fromEntries((data ?? []).map((d, i) => [d.name, { label: d.name, color: CHART_COLORS[i % CHART_COLORS.length] }]))
+      ? Object.fromEntries((data ?? []).map((d) => [d.name, { label: d.name }]))
       : buildChartConfig(categories, (series) => t(`series.${series}`));
   const showLegend = categories.length > 1;
 
@@ -114,9 +115,9 @@ export function ReportChart({
                 <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
               )}
               {layout === "horizontal" ? (
-                <XAxis type="number" tickLine={false} axisLine={false} tickFormatter={formatTick} />
+                <XAxis type="number" tickLine={false} axisLine={false} tickFormatter={formatTick} allowDecimals={false} />
               ) : (
-                <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={formatTick} />
+                <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={formatTick} allowDecimals={false} />
               )}
               <ChartTooltip content={<ChartTooltipContent />} />
               {showLegend && <ChartLegend content={<ChartLegendContent />} />}
@@ -137,7 +138,7 @@ export function ReportChart({
                 tickLine={false}
                 axisLine={false}
                 width={48}
-                tickFormatter={formatTick}
+                tickFormatter={formatTick} allowDecimals={false}
               />
               <ChartTooltip content={<ChartTooltipContent />} />
               {showLegend && <ChartLegend content={<ChartLegendContent />} />}

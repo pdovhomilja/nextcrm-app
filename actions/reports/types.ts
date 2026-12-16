@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { APP_TIME_ZONE } from "@/i18n/time-zone";
 
 export type { ReportScope } from "@/lib/authz/scopes/report-scope";
 
@@ -46,6 +47,29 @@ export const DATE_PRESETS: DatePreset[] = [
   { key: "all", labelKey: "allTime", getRange: () => { const to = new Date(); const from = new Date(2020, 0, 1); return { from, to }; } },
 ];
 
+// The parts of `instant` as a wall clock in the app's time zone, read back as if they were UTC.
+function wallClock(instant: number): number {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: APP_TIME_ZONE, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    }).formatToParts(instant).map((x) => [x.type, x.value])
+  );
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+}
+
+/** The instant a calendar day (YYYY-MM-DD) plus `days` starts in the app's time zone (summer time included). */
+function dayStart(day: string, days = 0): Date {
+  const [y, m, d] = day.split("-").map(Number);
+  const midnight = Date.UTC(y, m - 1, d + days);
+  const guess = midnight - (wallClock(midnight) - midnight);
+  return new Date(midnight - (wallClock(guess) - guess));
+}
+
+/** The month (YYYY-MM) of a date in the app's time zone: the key report charts group by. */
+export function reportMonth(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE, year: "numeric", month: "2-digit" }).format(date);
+}
+
 export function parseSearchParamsToFilters(params: URLSearchParams): ReportFilters {
   const fromStr = params.get("from");
   const toStr = params.get("to");
@@ -53,9 +77,9 @@ export function parseSearchParamsToFilters(params: URLSearchParams): ReportFilte
   const thirtyDaysAgo = new Date();
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
   return {
-    dateFrom: fromStr ? new Date(fromStr) : thirtyDaysAgo,
-    // `from` and `to` are calendar days (YYYY-MM-DD), read as UTC days; `to` includes its whole day.
-    dateTo: toStr ? new Date(`${toStr}T23:59:59.999Z`) : now,
+    // `from` and `to` are calendar days (YYYY-MM-DD) in the app's time zone; `to` includes its whole day.
+    dateFrom: fromStr ? dayStart(fromStr) : thirtyDaysAgo,
+    dateTo: toStr ? new Date(dayStart(toStr, 1).getTime() - 1) : now,
     assigneeId: params.get("assigneeId") ?? undefined,
     accountId: params.get("accountId") ?? undefined,
     salesStage: params.get("salesStage") ?? undefined,
@@ -76,8 +100,8 @@ export function groupedToChartData(
 
 export function filtersToSearchParams(filters: ReportFilters): string {
   const params = new URLSearchParams();
-  params.set("from", filters.dateFrom.toISOString().split("T")[0]);
-  params.set("to", filters.dateTo.toISOString().split("T")[0]);
+  params.set("from", new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE }).format(filters.dateFrom));
+  params.set("to", new Intl.DateTimeFormat("en-CA", { timeZone: APP_TIME_ZONE }).format(filters.dateTo));
   if (filters.assigneeId) params.set("assigneeId", filters.assigneeId);
   if (filters.accountId) params.set("accountId", filters.accountId);
   if (filters.salesStage) params.set("salesStage", filters.salesStage);

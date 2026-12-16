@@ -48,4 +48,15 @@ describe("ReportChart", () => {
     expect(legend).toContain("Admin");
     expect(legend).toContain("Member");
   });
+
+  it.each([["bar"], ["area"]] as const)("counts in whole numbers on a %s chart", (type) => {
+    const shown = ticks(render(<ReportChart data={[{ name: "A", Number: 1 }, { name: "B", Number: 2 }]} titleKey="oppsByStage" type={type} />));
+    expect(shown).toContain("1");
+    expect(shown.filter((t) => /[.,]\d/.test(t))).toEqual([]);
+  });
+
+  it("never writes a slice name into the style tag", () => {
+    const html = render(<ReportChart data={[{ name: "</style><img src=x onerror=alert(1)>", Number: 2 }]} titleKey="usersByRole" type="pie" />);
+    expect(html).not.toContain("<img");
+  });
 });

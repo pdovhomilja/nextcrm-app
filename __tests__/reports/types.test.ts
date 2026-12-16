@@ -47,8 +47,9 @@ describe("report types and helpers", () => {
     it("parses from and to dates", () => {
       const params = new URLSearchParams("from=2025-01-01&to=2025-03-31");
       const filters = parseSearchParamsToFilters(params);
-      expect(filters.dateFrom).toEqual(new Date("2025-01-01"));
-      expect(filters.dateTo).toEqual(new Date("2025-03-31T23:59:59.999Z"));
+      // Whole days in the app's time zone (Europe/Prague): UTC+1 on 1 Jan, UTC+2 (summer time) on 31 Mar.
+      expect(filters.dateFrom).toEqual(new Date("2024-12-31T23:00:00.000Z"));
+      expect(filters.dateTo).toEqual(new Date("2025-03-31T21:59:59.999Z"));
     });
 
     it("defaults to last 30 days when no dates provided", () => {
