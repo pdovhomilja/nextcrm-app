@@ -21,18 +21,20 @@ interface LeadDetailPageProps {
 const LeadDetailPage = async (props: LeadDetailPageProps) => {
   const params = await props.params;
   const { leadId } = params;
+  const t = await getTranslations("CrmLeadDetail");
+  const td = await getTranslations("CrmDetail");
   const lead: any = await getLead(leadId);
 
   if (!lead) {
     // An archived lead, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedLead(leadId);
-    if (!archived) return <div>Lead not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const tf = await getTranslations("CrmLeadForm");
     const tc = await getTranslations("Common");
     const l = archived.record;
     const name = [l.firstName, l.lastName].filter(Boolean).join(" ");
     return (
-      <Container title={`Lead: ${name}`} description={"Everything you need to know about sales potential"}>
+      <Container title={t("pageTitle", { name })} description={td("pageDescription")}>
         <ArchivedRecordView
           archived={archived}
           recordId={l.id}
@@ -54,13 +56,13 @@ const LeadDetailPage = async (props: LeadDetailPageProps) => {
 
   return (
     <Container
-      title={`Lead: ${lead?.firstName} ${lead?.lastName}`}
-      description={"Everything you need to know about sales potential"}
+      title={t("pageTitle", { name: `${lead?.firstName} ${lead?.lastName}` })}
+      description={td("pageDescription")}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <div className="space-y-5">

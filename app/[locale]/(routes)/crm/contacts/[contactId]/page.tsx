@@ -23,18 +23,20 @@ import { ActivitiesSection } from "./components/ActivitiesSection";
 const ContactViewPage = async (props: any) => {
   const params = await props.params;
   const { contactId } = params;
+  const t = await getTranslations("CrmContactDetail");
+  const td = await getTranslations("CrmDetail");
   const contact: any = await getContact(contactId);
   // Before the other reads, which would query with an id that may not exist or be malformed.
   if (!contact) {
     // An archived contact, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedContact(contactId);
-    if (!archived) return <div>Contact not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const tf = await getTranslations("CrmContactForm");
     const tc = await getTranslations("Common");
     const c = archived.record;
     const name = [c.first_name, c.last_name].filter(Boolean).join(" ");
     return (
-      <Container title={`Contact detail view: ${name}`} description={"Everything you need to know about sales potential"}>
+      <Container title={t("pageTitle", { name })} description={td("pageDescription")}>
         <ArchivedRecordView
           archived={archived}
           recordId={c.id}
@@ -61,13 +63,13 @@ const ContactViewPage = async (props: any) => {
 
   return (
     <Container
-      title={`Contact detail view: ${contact?.first_name} ${contact?.last_name}`}
-      description={"Everything you need to know about sales potential"}
+      title={t("pageTitle", { name: `${contact?.first_name} ${contact?.last_name}` })}
+      description={td("pageDescription")}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <div className="space-y-5">
