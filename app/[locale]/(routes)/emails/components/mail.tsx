@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Inbox, PenBox, Search, Send } from "lucide-react";
+import { Inbox, Send } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -13,7 +13,6 @@ import type { ConnectedAccount, Mail } from "@/app/[locale]/(routes)/emails/data
 import { useMail } from "@/app/[locale]/(routes)/emails/use-mail";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
-import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import {
@@ -107,19 +106,6 @@ export function MailComponent({
               <ComposeModal accountId={activeAccountId} />
             </div>
           )}
-          <div className={cn(isCollapsed ? "block" : "hidden")}>
-            <Nav
-              isCollapsed={isCollapsed}
-              links={[
-                {
-                  title: t("compose"),
-                  icon: PenBox,
-                  variant: "ghost",
-                  href: "#",
-                },
-              ]}
-            />
-          </div>
           <Nav
             isCollapsed={isCollapsed}
             links={[
@@ -161,14 +147,6 @@ export function MailComponent({
               </TabsList>
             </div>
             <Separator />
-            <div className="bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-              <form>
-                <div className="relative">
-                  <Search className="absolute start-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder={t("search")} className="ps-8" />
-                </div>
-              </form>
-            </div>
             <TabsContent value="all" className="m-0">
               <MailList items={mails} page={page} totalPages={totalPages} />
             </TabsContent>
