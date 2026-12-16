@@ -1831,7 +1831,13 @@
       "maxTokens": "الحد الأقصى 10 رموز نشطة لكل مستخدم",
       "targetNotFound": "لم يتم العثور على الهدف",
       "convertNeedsName": "يحتاج الهدف إلى اسم شركة أو اسم عائلة لتحويله",
-      "convertTarget": "تعذّر تحويل الهدف"
+      "convertTarget": "تعذّر تحويل الهدف",
+      "createProject": "تعذّر إنشاء المشروع.",
+      "updateProject": "تعذّر تحديث المشروع.",
+      "createSection": "تعذّر إنشاء القسم.",
+      "noSection": "لم يُعثر على قسم. أنشئ قسمًا أولًا.",
+      "createTask": "تعذّر إنشاء المهمة.",
+      "updateTask": "تعذّر تحديث المهمة."
     }
   },
   "CampaignsPage": {
@@ -2397,5 +2403,19 @@
     "priority": "أولوية المهمة",
     "createSuccess": "تم إنشاء المهمة «{title}» بنجاح",
     "createFailed": "حدث خطأ أثناء إنشاء المهمة"
+  },
+  "Validation": {
+    "required": "هذا الحقل مطلوب.",
+    "invalid": "قيمة غير صالحة.",
+    "tooShort": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأقل.",
+    "tooLong": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} على الأكثر.",
+    "exactLength": "أدخل {n, plural, one {حرفًا واحدًا} two {حرفين} few {# أحرف} many {# حرفًا} other {# حرف}} بالضبط.",
+    "min": "أدخل {n, number} على الأقل.",
+    "greaterThan": "أدخل رقمًا أكبر من {n, number}.",
+    "max": "أدخل {n, number} على الأكثر.",
+    "lessThan": "أدخل رقمًا أصغر من {n, number}.",
+    "email": "أدخل عنوان بريد إلكتروني صالحًا.",
+    "url": "أدخل عنوان URL صالحًا.",
+    "option": "اختر أحد الخيارات."
   }
 }

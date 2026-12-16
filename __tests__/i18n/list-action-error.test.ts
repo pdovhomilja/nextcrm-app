@@ -47,7 +47,7 @@ const ACTION_FILES = [
   "actions/campaigns/templates/delete-template.ts",
   "actions/crm/opportunities/approval.ts",
   "actions/emails/accounts.ts",
-  ...["assign-document-to-task", "delete-project", "delete-task", "watch-project"].map((f) => `actions/projects/${f}.ts`),
+  ...["assign-document-to-task", "delete-project", "delete-task", "watch-project", "create-project", "update-project", "create-section", "create-task", "create-task-in-board", "update-task"].map((f) => `actions/projects/${f}.ts`),
   ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
   "actions/crm/target-lists/remove-target-from-list.ts",
   "actions/crm/targets/convert-target.ts",

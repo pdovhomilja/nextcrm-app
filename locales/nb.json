@@ -1727,7 +1727,13 @@
       "maxTokens": "Maks. 10 aktive tokener per bruker",
       "targetNotFound": "Fant ikke målet",
       "convertNeedsName": "Målet må ha bedriftsnavn eller etternavn for å kunne konverteres",
-      "convertTarget": "Kunne ikke konvertere målet"
+      "convertTarget": "Kunne ikke konvertere målet",
+      "createProject": "Kunne ikke opprette prosjektet.",
+      "updateProject": "Kunne ikke oppdatere prosjektet.",
+      "createSection": "Kunne ikke opprette seksjonen.",
+      "noSection": "Fant ingen seksjon. Opprett en seksjon først.",
+      "createTask": "Kunne ikke opprette oppgaven.",
+      "updateTask": "Kunne ikke oppdatere oppgaven."
     }
   },
   "CampaignsPage": {
@@ -2293,5 +2299,19 @@
     "priority": "Oppgavens prioritet",
     "createSuccess": "Oppgaven «{title}» er opprettet",
     "createFailed": "Noe gikk galt da oppgaven skulle opprettes"
+  },
+  "Validation": {
+    "required": "Dette feltet må fylles ut.",
+    "invalid": "Ugyldig verdi.",
+    "tooShort": "Skriv minst {n, plural, one {# tegn} other {# tegn}}.",
+    "tooLong": "Skriv høyst {n, plural, one {# tegn} other {# tegn}}.",
+    "exactLength": "Skriv nøyaktig {n, plural, one {# tegn} other {# tegn}}.",
+    "min": "Skriv minst {n, number}.",
+    "greaterThan": "Skriv et tall større enn {n, number}.",
+    "max": "Skriv høyst {n, number}.",
+    "lessThan": "Skriv et tall mindre enn {n, number}.",
+    "email": "Skriv en gyldig e-postadresse.",
+    "url": "Skriv en gyldig URL.",
+    "option": "Velg et av alternativene."
   }
 }

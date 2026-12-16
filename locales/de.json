@@ -1727,7 +1727,13 @@
       "maxTokens": "Pro Benutzer sind höchstens 10 aktive Tokens erlaubt",
       "targetNotFound": "Zielperson nicht gefunden",
       "convertNeedsName": "Zum Umwandeln braucht die Zielperson einen Unternehmensnamen oder Nachnamen",
-      "convertTarget": "Die Zielperson konnte nicht umgewandelt werden"
+      "convertTarget": "Die Zielperson konnte nicht umgewandelt werden",
+      "createProject": "Das Projekt konnte nicht erstellt werden.",
+      "updateProject": "Das Projekt konnte nicht aktualisiert werden.",
+      "createSection": "Der Abschnitt konnte nicht erstellt werden.",
+      "noSection": "Kein Abschnitt gefunden. Legen Sie zuerst einen Abschnitt an.",
+      "createTask": "Die Aufgabe konnte nicht erstellt werden.",
+      "updateTask": "Die Aufgabe konnte nicht aktualisiert werden."
     }
   },
   "CampaignsPage": {
@@ -2293,5 +2299,19 @@
     "priority": "Priorität der Aufgabe",
     "createSuccess": "Aufgabe „{title}“ erfolgreich erstellt",
     "createFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten"
+  },
+  "Validation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "invalid": "Ungültiger Wert.",
+    "tooShort": "Geben Sie mindestens {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "tooLong": "Geben Sie höchstens {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "exactLength": "Geben Sie genau {n, plural, one {# Zeichen} other {# Zeichen}} ein.",
+    "min": "Geben Sie mindestens {n, number} ein.",
+    "greaterThan": "Geben Sie eine Zahl größer als {n, number} ein.",
+    "max": "Geben Sie höchstens {n, number} ein.",
+    "lessThan": "Geben Sie eine Zahl kleiner als {n, number} ein.",
+    "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "url": "Geben Sie eine gültige URL ein.",
+    "option": "Wählen Sie eine der Optionen."
   }
 }

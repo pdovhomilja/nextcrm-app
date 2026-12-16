@@ -1730,7 +1730,13 @@
       "maxTokens": "Každý uživatel může mít nejvýše 10 aktivních tokenů",
       "targetNotFound": "Cílová osoba nebyla nalezena",
       "convertNeedsName": "Pro převod musí mít cílová osoba vyplněnou firmu nebo příjmení",
-      "convertTarget": "Cílovou osobu se nepodařilo převést"
+      "convertTarget": "Cílovou osobu se nepodařilo převést",
+      "createProject": "Projekt se nepodařilo vytvořit.",
+      "updateProject": "Projekt se nepodařilo aktualizovat.",
+      "createSection": "Sekci se nepodařilo vytvořit.",
+      "noSection": "Projekt nemá žádnou sekci. Nejdřív sekci vytvořte.",
+      "createTask": "Úkol se nepodařilo vytvořit.",
+      "updateTask": "Úkol se nepodařilo aktualizovat."
     }
   },
   "CampaignsPage": {
@@ -2296,5 +2302,19 @@
     "priority": "Priorita úkolu",
     "createSuccess": "Úkol „{title}“ byl úspěšně vytvořen",
     "createFailed": "Při vytváření úkolu se něco pokazilo"
+  },
+  "Validation": {
+    "required": "Toto pole je povinné.",
+    "invalid": "Neplatná hodnota.",
+    "tooShort": "Zadejte alespoň {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "tooLong": "Zadejte nejvýše {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "exactLength": "Zadejte přesně {n, plural, one {# znak} few {# znaky} other {# znaků}}.",
+    "min": "Zadejte alespoň {n, number}.",
+    "greaterThan": "Zadejte číslo větší než {n, number}.",
+    "max": "Zadejte nejvýše {n, number}.",
+    "lessThan": "Zadejte číslo menší než {n, number}.",
+    "email": "Zadejte platnou e-mailovou adresu.",
+    "url": "Zadejte platnou adresu URL.",
+    "option": "Vyberte jednu z možností."
   }
 }

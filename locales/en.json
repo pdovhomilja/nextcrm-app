@@ -1727,7 +1727,13 @@
       "maxTokens": "Maximum 10 active tokens allowed per user",
       "targetNotFound": "Target not found",
       "convertNeedsName": "Target needs a company name or last name to convert",
-      "convertTarget": "Failed to convert target"
+      "convertTarget": "Failed to convert target",
+      "createProject": "Failed to create project",
+      "updateProject": "Failed to update project",
+      "createSection": "Failed to create section",
+      "noSection": "No section found",
+      "createTask": "Failed to create task",
+      "updateTask": "Failed to update task"
     }
   },
   "CampaignsPage": {
@@ -2293,5 +2299,19 @@
     "priority": "Choose task priority",
     "createSuccess": "New task: {title}, created successfully",
     "createFailed": "Something went wrong while creating the task"
+  },
+  "Validation": {
+    "required": "This field is required.",
+    "invalid": "Invalid value.",
+    "tooShort": "Enter at least {n, plural, one {# character} other {# characters}}.",
+    "tooLong": "Enter at most {n, plural, one {# character} other {# characters}}.",
+    "exactLength": "Enter exactly {n, plural, one {# character} other {# characters}}.",
+    "min": "Enter at least {n, number}.",
+    "greaterThan": "Enter a number greater than {n, number}.",
+    "max": "Enter at most {n, number}.",
+    "lessThan": "Enter a number less than {n, number}.",
+    "email": "Enter a valid email address.",
+    "url": "Enter a valid URL.",
+    "option": "Choose one of the options."
   }
 }
