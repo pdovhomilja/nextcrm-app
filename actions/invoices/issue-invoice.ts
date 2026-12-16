@@ -148,10 +148,12 @@ export async function issueInvoice(raw: unknown) {
     { isolationLevel: "Serializable" }
   ).catch(async (err) => {
     // Rolled back, with the number. The other run may have won the invoice, or only the series.
-    const { status } = await prismadb.invoices.findUniqueOrThrow({
+    const { status, updatedAt } = await prismadb.invoices.findUniqueOrThrow({
       where: { id: invoice.id },
-      select: { status: true },
+      select: { status: true, updatedAt: true },
     });
+    // Still a draft, but edited since it was read: nothing was issued, and another try would fail the same way
+    if (status === "DRAFT" && updatedAt.getTime() !== invoice.updatedAt.getTime()) return "CHANGED_MEANWHILE" as const;
     if (status === "DRAFT") throw err;
     return null;
   });
@@ -168,6 +170,7 @@ export async function issueInvoice(raw: unknown) {
       await new Promise((resolve) => setTimeout(resolve, Math.random() * 50 * attempt));
     }
   }
+  if (result === "CHANGED_MEANWHILE") return { error: "CHANGED_MEANWHILE" as const };
   if (!result) return { error: "NOT_DRAFT" as const };
 
   // After transaction: generate PDF (non-blocking for the legal issuance)

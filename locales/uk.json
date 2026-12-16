@@ -1155,7 +1155,21 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "variableSymbol": "Варіабельний символ",
-      "pdfLanguage": "Мова PDF"
+      "pdfLanguage": "Мова PDF",
+      "accountRequired": "Виберіть компанію.",
+      "lineItemRequired": "Потрібна щонайменше одна позиція.",
+      "created": "Рахунок створено.",
+      "updated": "Рахунок оновлено.",
+      "saveFailed": "Не вдалося зберегти рахунок.",
+      "accountPlaceholder": "Виберіть компанію…",
+      "seriesPlaceholder": "Виберіть серію…",
+      "variableSymbolPlaceholder": "Варіабельний символ",
+      "saving": "Збереження…",
+      "updateDraft": "Оновити чернетку",
+      "cancel": "Скасувати",
+      "productPlaceholder": "Виберіть…",
+      "taxPlaceholder": "ПДВ…",
+      "noTax": "Без ПДВ"
     },
     "pdfLanguages": {
       "en": "Англійська",
@@ -1181,7 +1195,47 @@
       "date": "Дата",
       "method": "Спосіб оплати",
       "reference": "Референс",
-      "note": "Примітка"
+      "note": "Примітка",
+      "title": "Додати платіж (до сплати {due})",
+      "referencePlaceholder": "Посилання на транзакцію",
+      "notePlaceholder": "Необов'язкова примітка",
+      "record": "Зареєструвати платіж",
+      "recorded": "Платіж зареєстровано.",
+      "failed": "Не вдалося додати платіж.",
+      "methods": {
+        "bankTransfer": "Банківський переказ",
+        "cash": "Готівка",
+        "card": "Картка",
+        "check": "Чек",
+        "payPal": "PayPal",
+        "other": "Інше"
+      }
+    },
+    "changedMeanwhile": "Рахунок змінився під час виставлення, тому його не виставлено. Оновіть сторінку й виставте його знову.",
+    "types": {
+      "INVOICE": "Рахунок",
+      "CREDIT_NOTE": "Кредит-нота",
+      "PROFORMA": "Проформа"
+    },
+    "totals": {
+      "title": "Підсумки",
+      "subtotal": "Проміжний підсумок",
+      "discount": "Знижка",
+      "vat": "ПДВ {rate}",
+      "total": "Разом"
+    },
+    "email": {
+      "title": "Надіслати рахунок ел. поштою",
+      "to": "Кому",
+      "subject": "Тема (необов'язково)",
+      "subjectPlaceholder": "Власна тема",
+      "message": "Повідомлення (необов'язково)",
+      "messagePlaceholder": "Повідомлення до листа",
+      "send": "Надіслати",
+      "sending": "Надсилання…",
+      "toRequired": "Введіть адресу ел. пошти.",
+      "sent": "Рахунок надіслано ел. поштою.",
+      "failed": "Не вдалося надіслати лист."
     }
   },
   "InvoicesAdminPage": {

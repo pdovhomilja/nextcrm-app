@@ -76,6 +76,8 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/crm/components/line-items/{AddLineItemForm,EditLineItemForm}.tsx",
   "components/form/form-datepicker.tsx",
   "components/ui/user-search-combobox.tsx",
+  "app/[[]locale]/(routes)/invoices/components/{invoice-form,line-items-editor,totals-panel}.tsx",
+  "app/[[]locale]/(routes)/invoices/[[]invoiceId]/components/{add-payment-dialog,send-email-dialog}.tsx",
 ];
 
 // Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,14 +23,15 @@ import {
 } from "@/components/ui/select";
 import { addPayment } from "@/actions/invoices/add-payment";
 
-const PAYMENT_METHODS = [
-  "Bank Transfer",
-  "Cash",
-  "Card",
-  "Check",
-  "PayPal",
-  "Other",
-];
+// Stored as written; the keys only pick the label shown
+const PAYMENT_METHODS = {
+  "Bank Transfer": "bankTransfer",
+  Cash: "cash",
+  Card: "card",
+  Check: "check",
+  PayPal: "payPal",
+  Other: "other",
+} as const;
 
 interface AddPaymentDialogProps {
   invoiceId: string;
@@ -43,6 +45,8 @@ export function AddPaymentDialog({
   currency,
 }: AddPaymentDialogProps) {
   const router = useRouter();
+  const t = useTranslations("InvoicesPage");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [amount, setAmount] = useState(balanceDue);
@@ -64,11 +68,11 @@ export function AddPaymentDialog({
         reference: reference || null,
         note: note || null,
       });
-      toast.success("Payment recorded");
+      toast.success(t("payment.recorded"));
       setOpen(false);
       router.refresh();
     } catch {
-      toast.error("Failed to add payment");
+      toast.error(t("payment.failed"));
     } finally {
       setSaving(false);
     }
@@ -78,18 +82,20 @@ export function AddPaymentDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          Add Payment
+          {t("actions.addPayment")}
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            Add Payment ({currency} {balanceDue} due)
+            {t("payment.title", {
+              due: Number(balanceDue).toLocaleString(locale, { style: "currency", currency }),
+            })}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>Amount</Label>
+            <Label>{t("payment.amount")}</Label>
             <Input
               type="number"
               step="0.01"
@@ -98,7 +104,7 @@ export function AddPaymentDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label>Date</Label>
+            <Label>{t("payment.date")}</Label>
             <Input
               type="date"
               value={paidAt}
@@ -106,41 +112,41 @@ export function AddPaymentDialog({
             />
           </div>
           <div className="space-y-2">
-            <Label>Method</Label>
+            <Label>{t("payment.method")}</Label>
             <Select value={method} onValueChange={setMethod}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {PAYMENT_METHODS.map((m) => (
+                {Object.entries(PAYMENT_METHODS).map(([m, key]) => (
                   <SelectItem key={m} value={m}>
-                    {m}
+                    {t(`payment.methods.${key}`)}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Reference</Label>
+            <Label>{t("payment.reference")}</Label>
             <Input
               value={reference}
               onChange={(e) => setReference(e.target.value)}
-              placeholder="Transaction reference"
+              placeholder={t("payment.referencePlaceholder")}
             />
           </div>
           <div className="space-y-2">
-            <Label>Note</Label>
+            <Label>{t("payment.note")}</Label>
             <Input
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Optional note"
+              placeholder={t("payment.notePlaceholder")}
             />
           </div>
           <Button
             onClick={handleSubmit}
             disabled={saving || !amount || parseFloat(amount) <= 0}
           >
-            {saving ? "Saving..." : "Record Payment"}
+            {saving ? t("form.saving") : t("payment.record")}
           </Button>
         </div>
       </DialogContent>
