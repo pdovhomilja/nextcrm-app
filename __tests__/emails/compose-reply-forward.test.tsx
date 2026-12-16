@@ -53,13 +53,13 @@ const mail: Mail = {
 };
 
 /** Render while the message loads, then with it, open the dialog and read the fields. */
-const openWith = (mode: "reply" | "forward") => {
+const openWith = (mode: "reply" | "forward", message: Mail = mail) => {
   slots.length = 0;
   const render = (replyTo?: Mail) => { slot = 0; return ComposeModal({ accountId: "a1", mode, replyTo, trigger: null }); };
   render(undefined);
-  const dialog = findAll(render(mail), (p) => typeof p.onOpenChange === "function")[0];
+  const dialog = findAll(render(message), (p) => typeof p.onOpenChange === "function")[0];
   (dialog.props.onOpenChange as (o: boolean) => void)(true);
-  const fields = findAll(render(mail), (p) => "value" in p && typeof p.onChange === "function").map((e) => e.props.value as string);
+  const fields = findAll(render(message), (p) => "value" in p && typeof p.onChange === "function").map((e) => e.props.value as string);
   const [to, cc, subject, body] = fields;
   return { to, cc, subject, body };
 };
@@ -78,4 +78,21 @@ it("fills a forward with the original message and no recipient", () => {
   expect(subject).toBe("Fwd: Quote");
   expect(body).toContain("Anna Novak <anna@example.com>");
   expect(body).toContain("Hello,\nthe price is 10.");
+});
+
+describe("a mail with only an HTML body", () => {
+  const html: Mail = {
+    ...mail,
+    bodyText: null,
+    bodyHtml:
+      '<html><head><style>p { color: red }</style><script>alert("x")</script></head><body>' +
+      "<div>Hello&nbsp;Anna,</div><p>Price: 10 &amp; 20 &lt;EUR&gt;</p>Thanks<br>Bob<script>steal()</script></body></html>",
+  };
+
+  it.each(["reply", "forward"] as const)("%s quotes the text without tags, scripts or styles", (mode) => {
+    const { body } = openWith(mode, html);
+    const text = mode === "reply" ? body.replace(/^> /gm, "") : body;
+    expect(text).toContain("Hello\u00a0Anna,\nPrice: 10 & 20 <EUR>\nThanks\nBob");
+    expect(body).not.toMatch(/alert|steal|color: red|<div|<p>|<br/);
+  });
 });
