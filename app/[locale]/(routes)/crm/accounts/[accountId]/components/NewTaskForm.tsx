@@ -42,6 +42,7 @@ import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { zodErrorMap } from "@/i18n/zod-error-map";
 import { UserSearchCombobox } from "@/components/ui/user-search-combobox";
 import { createTask } from "@/actions/crm/accounts/create-task";
 
@@ -57,6 +58,7 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
   const router = useRouter();
   const t = useTranslations("CrmTaskForm");
   const c = useTranslations("Common");
+  const v = useTranslations("Validation");
   const locale = useLocale();
 
 
@@ -72,7 +74,7 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: {
       account: account?.id || "",
     },
