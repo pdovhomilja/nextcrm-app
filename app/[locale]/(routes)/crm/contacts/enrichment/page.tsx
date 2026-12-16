@@ -122,7 +122,7 @@ export default async function EnrichmentJobsPage() {
                         {t(`status.${record.status}`)}
                       </Badge>
                       {record.error && (
-                        <div className="text-xs text-muted-foreground mt-1 max-w-[200px] truncate" title={record.error}>
+                        <div className="text-xs text-muted-foreground mt-1 max-w-[200px] truncate" title={enrichmentReason(t, record.error)}>
                           {enrichmentReason(t, record.error)}
                         </div>
                       )}
