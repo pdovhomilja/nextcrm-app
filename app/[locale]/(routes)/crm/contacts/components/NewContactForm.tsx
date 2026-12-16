@@ -37,12 +37,15 @@ type AccountOption = {
 
 type NewContactFormProps = {
   accounts: AccountOption[];
+  /** Rows of crm_Contact_Types (CRM settings); the contact stores the id. */
+  contactTypes: { id: string; name: string }[];
   accountId?: string;
   onFinish: () => void;
 };
 
 export function NewContactForm({
   accounts,
+  contactTypes,
   accountId,
   onFinish,
 }: NewContactFormProps) {
@@ -110,12 +113,6 @@ export function NewContactForm({
     const uid = session?.user?.id;
     if (uid && !form.getValues("assigned_to")) form.setValue("assigned_to", uid);
   }, [session, form]);
-
-  const contactType = [
-    { name: t("customer"), id: "Customer" },
-    { name: t("partner"), id: "Partner" },
-    { name: t("vendor"), id: "Vendor" },
-  ];
 
   const onSubmit = async (data: NewAccountFormValues) => {
     const { type, assigned_to, assigned_account, ...rest } = data;
@@ -456,7 +453,7 @@ export function NewContactForm({
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">
-                          {contactType.map((type) => (
+                          {contactTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}
                             </SelectItem>

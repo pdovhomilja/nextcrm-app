@@ -68,6 +68,7 @@ const ContactsView = ({ data, crmData, accountId }: ContactsViewProps) => {
                 <div className="mt-6 space-y-4">
                   <NewContactForm
                     accounts={accounts}
+                    contactTypes={contactTypes}
                     accountId={accountId}
                     onFinish={() => setOpen(false)}
                   />
