@@ -575,6 +575,19 @@
         "ANNUALLY": "سنويًا",
         "ONE_TIME": "مرة واحدة"
       }
+    },
+    "importDialog": {
+      "title": "استيراد المنتجات من CSV",
+      "description": "ارفع ملف CSV لاستيراد المنتجات دفعة واحدة. نزّل القالب لمعرفة التنسيق المطلوب.",
+      "template": "تنزيل قالب CSV",
+      "preview": "{count, plural, zero {لا صفوف} one {عرض الصف الأول} two {عرض أول صفين} few {عرض أول # صفوف} many {عرض أول # صفًا} other {عرض أول # صف}} من المعاينة",
+      "importing": "جارٍ الاستيراد…",
+      "confirm": "تأكيد الاستيراد",
+      "imported": "{count, plural, zero {لم يُستورد أي منتج} one {تم استيراد منتج واحد} two {تم استيراد منتجين} few {تم استيراد # منتجات} many {تم استيراد # منتجًا} other {تم استيراد # منتج}}",
+      "skipped": "{count, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}",
+      "errors": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
+      "failed": "فشل الاستيراد",
+      "done": "تم"
     }
   },
   "AdminPage": {

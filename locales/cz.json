@@ -578,6 +578,19 @@
         "ANNUALLY": "Ročně",
         "ONE_TIME": "Jednorázově"
       }
+    },
+    "importDialog": {
+      "title": "Import produktů z CSV",
+      "description": "Nahrajte soubor CSV a hromadně importujte produkty. Očekávaný formát uvidíte ve stažené šabloně.",
+      "template": "Stáhnout šablonu CSV",
+      "preview": "{count, plural, one {Zobrazen první # řádek} few {Zobrazeny první # řádky} other {Zobrazeno prvních # řádků}} náhledu",
+      "importing": "Importuji…",
+      "confirm": "Potvrdit import",
+      "imported": "{count, plural, one {Úspěšně importován # produkt} few {Úspěšně importovány # produkty} other {Úspěšně importováno # produktů}}",
+      "skipped": "{count, plural, one {Přeskočen # řádek} few {Přeskočeny # řádky} other {Přeskočeno # řádků}}",
+      "errors": "{count, plural, one {# chyba} few {# chyby} other {# chyb}}",
+      "failed": "Import se nezdařil",
+      "done": "Hotovo"
     }
   },
   "AdminPage": {

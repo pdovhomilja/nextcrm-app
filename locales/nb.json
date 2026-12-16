@@ -575,6 +575,19 @@
         "ANNUALLY": "Årlig",
         "ONE_TIME": "Engangs"
       }
+    },
+    "importDialog": {
+      "title": "Importer produkter fra CSV",
+      "description": "Last opp en CSV-fil for å importere produkter. Malen viser formatet som forventes.",
+      "template": "Last ned CSV-mal",
+      "preview": "Viser de første {count, plural, one {# raden} other {# radene}} i forhåndsvisningen",
+      "importing": "Importerer…",
+      "confirm": "Bekreft import",
+      "imported": "{count, plural, one {# produkt importert} other {# produkter importert}}",
+      "skipped": "{count, plural, one {# rad hoppet over} other {# rader hoppet over}}",
+      "errors": "{count, plural, one {# feil} other {# feil}}",
+      "failed": "Importen mislyktes",
+      "done": "Ferdig"
     }
   },
   "AdminPage": {

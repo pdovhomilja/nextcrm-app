@@ -575,6 +575,19 @@
         "ANNUALLY": "Annually",
         "ONE_TIME": "One Time"
       }
+    },
+    "importDialog": {
+      "title": "Import Products from CSV",
+      "description": "Upload a CSV file to bulk import products. Download the template to see the expected format.",
+      "template": "Download CSV Template",
+      "preview": "Showing first {count, plural, one {# row} other {# rows}} of preview",
+      "importing": "Importing...",
+      "confirm": "Confirm Import",
+      "imported": "{count, plural, one {# product imported successfully} other {# products imported successfully}}",
+      "skipped": "{count, plural, one {# row skipped} other {# rows skipped}}",
+      "errors": "{count, plural, one {# error} other {# errors}}",
+      "failed": "Import failed",
+      "done": "Done"
     }
   },
   "AdminPage": {

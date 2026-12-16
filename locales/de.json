@@ -575,6 +575,19 @@
         "ANNUALLY": "Jährlich",
         "ONE_TIME": "Einmalig"
       }
+    },
+    "importDialog": {
+      "title": "Produkte aus CSV importieren",
+      "description": "Laden Sie eine CSV-Datei hoch, um Produkte gesammelt zu importieren. Das erwartete Format zeigt die Vorlage.",
+      "template": "CSV-Vorlage herunterladen",
+      "preview": "Vorschau der ersten {count, plural, one {# Zeile} other {# Zeilen}}",
+      "importing": "Wird importiert…",
+      "confirm": "Import bestätigen",
+      "imported": "{count, plural, one {# Produkt importiert} other {# Produkte importiert}}",
+      "skipped": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
+      "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
+      "failed": "Import fehlgeschlagen",
+      "done": "Fertig"
     }
   },
   "AdminPage": {
