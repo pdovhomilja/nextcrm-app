@@ -4,8 +4,8 @@ import { prismadb } from "@/lib/prisma";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import { getApiKey } from "@/lib/api-keys";
 import { resolveCompanyDomain, filterByConfidence, buildContactUpsertKey, withoutDuplicateLink } from "@/lib/enrichment/e2b/apply-result";
-import { agentAnswer, agentFailed, NO_API_KEY, planTargetRun, type AgentJob, type AgentStop, type TargetRun } from "@/lib/enrichment/e2b/start-check";
-import { SEARCH_FAILED } from "@/lib/enrichment/runs";
+import { agentAnswer, agentFailed, planTargetRun, type AgentJob, type AgentStop, type TargetRun } from "@/lib/enrichment/e2b/start-check";
+import { REASONS } from "@/lib/enrichment/runs";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 
 export const enrichTarget = inngest.createFunction(
@@ -21,7 +21,7 @@ export const enrichTarget = inngest.createFunction(
       await step.run("mark-failed", () =>
         prismadb.crm_Target_Enrichment.updateMany({
           where: { id: enrichmentId, status: { in: ["PENDING", "RUNNING"] } },
-          data: { status: "FAILED", error: SEARCH_FAILED },
+          data: { status: "FAILED", error: REASONS.searchFailed },
         })
       );
     },
@@ -56,7 +56,7 @@ export const enrichTarget = inngest.createFunction(
       return { [stopped.toLowerCase()]: reason };
     };
 
-    if (!hasApiKey) return stop({ stopped: "FAILED", reason: NO_API_KEY });
+    if (!hasApiKey) return stop({ stopped: "FAILED", reason: REASONS.noAnthropicKey });
 
     // Asked again right before the agent starts. Here it keeps a run without work from taking a place in the limit.
     const run: TargetRun = { targetId, enrichmentId, fields: fields?.map((f) => f.name), force };
@@ -93,7 +93,7 @@ export const enrichTarget = inngest.createFunction(
     const live = await step.run("check-archived", () =>
       prismadb.crm_Targets.findFirst({ where: { id: targetId, deletedAt: null }, select: { id: true } })
     );
-    if (!live) return stop({ stopped: "SKIPPED", reason: "Target was archived" });
+    if (!live) return stop({ stopped: "SKIPPED", reason: REASONS.targetArchived });
 
     await step.run("apply-target-fields", async () => {
       const filtered = filterByConfidence(agentOutput.target, agentOutput.confidence);

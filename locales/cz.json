@@ -1707,6 +1707,20 @@
     }
   },
   "Enrichment": {
+    "reasons": {
+      "searchFailed": "Hledání se nedokončilo. Spusťte ho znovu.",
+      "userInactive": "Uživatel, který hledání spustil, už není aktivní",
+      "noAnthropicKey": "Není nastaven klíč API pro Anthropic. Přidejte ho v administraci nebo ve svém profilu.",
+      "noContactKeys": "Chybí klíč API pro Firecrawl nebo OpenAI. Přidejte ho v administraci nebo ve svém profilu.",
+      "targetArchived": "Cílová osoba byla archivována",
+      "contactArchived": "Kontakt byl archivován",
+      "targetNoEmailOrCompany": "Cílová osoba nemá e-mail ani firmu",
+      "contactNoEmail": "Kontakt nemá e-mail",
+      "nothingToFill": "Není co doplnit: vybraná pole už mají hodnotu nebo je nelze doplnit",
+      "alreadyRunning": "Stejné hledání už běží",
+      "enrichedRecently": "Obohaceno v posledních 7 dnech",
+      "cancelled": "Zrušeno uživatelem"
+    },
     "withAi": "Obohatit pomocí AI",
     "enrich": "Obohatit",
     "starting": "Spouštím…",

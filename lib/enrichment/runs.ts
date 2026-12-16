@@ -16,9 +16,25 @@ export const AGENT_RUN_LIMIT = perUser(100);
 export const CONTACT_RUN_LIMIT = perUser(75);
 export const LIVE_SEARCHES_PER_HOUR = 50;
 
-/** Shown for any failed run; the real error can hold text from outside and stays in Inngest. */
-export const SEARCH_FAILED = "The search did not finish. Start it again.";
-export const USER_INACTIVE = "The user who started this is no longer active";
+/**
+ * The fixed reasons the jobs store with a skipped or failed run, in English (the API and MCP return them as stored).
+ * Pages show Enrichment.reasons.<key> instead. `searchFailed` is shown for any failed run; the real error can hold
+ * text from outside and stays in Inngest.
+ */
+export const REASONS = {
+  searchFailed: "The search did not finish. Start it again.",
+  userInactive: "The user who started this is no longer active",
+  noAnthropicKey: "NO_API_KEY: configure ANTHROPIC key in admin or profile settings",
+  noContactKeys: "NO_API_KEY: configure keys in admin or profile settings",
+  targetArchived: "Target was archived",
+  contactArchived: "Contact was archived",
+  targetNoEmailOrCompany: "No email or company on target",
+  contactNoEmail: "No email on contact",
+  nothingToFill: "Nothing to fill: the chosen fields already have a value or cannot be filled",
+  alreadyRunning: "The same search is already running",
+  enrichedRecently: "Enriched within last 7 days",
+  cancelled: "Cancelled by user",
+} as const;
 
 /** A contact person of a target who is on running since before this was left behind by a job that died, and may be started again. */
 export const leftBehindBefore = () => new Date(Date.now() - 24 * 60 * 60 * 1000);
@@ -32,5 +48,5 @@ export const LIVE = { live: true };
  */
 export function endedEnrichment<T extends { status: string; error: string | null; result: unknown; createdAt: Date }>(row: T): T {
   const cutOff = row.status === "RUNNING" && (row.result as { live?: boolean } | null)?.live && Date.now() - row.createdAt.getTime() > 10 * 60 * 1000;
-  return cutOff ? { ...row, status: "FAILED", error: SEARCH_FAILED } : row;
+  return cutOff ? { ...row, status: "FAILED", error: REASONS.searchFailed } : row;
 }
