@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { useAction } from "@/hooks/use-action";
 
@@ -32,6 +33,9 @@ const UpdateContractForm = ({
   data: any;
 }) => {
   const router = useRouter();
+  const t = useTranslations("CrmContractForm");
+  const c = useTranslations("Common");
+  const s = useTranslations("CrmPage.contracts.status");
   const [assignedTo, setAssignedTo] = useState<string>(data.assigned_to ?? "");
   const [accounts, setAccounts] = useState<{ id: string; name: string }[]>([]);
   const [currencies, setCurrencies] = useState<{ code: string; name: string; symbol: string }[]>([]);
@@ -51,16 +55,16 @@ const UpdateContractForm = ({
   }, []);
 
   const contractStatuses = [
-    { id: "NOTSTARTED", name: "Not started" },
-    { id: "INPROGRESS", name: "In progress" },
-    { id: "SIGNED", name: "Signed" },
+    { id: "NOTSTARTED", name: s("NOTSTARTED") },
+    { id: "INPROGRESS", name: s("INPROGRESS") },
+    { id: "SIGNED", name: s("SIGNED") },
   ];
 
   const valueString = data && data.value ? data.value.toString() : "";
 
   const { execute, fieldErrors, isLoading } = useAction(updateContract, {
     onSuccess: () => {
-      toast.success("Contract updated successfully!");
+      toast.success(t("updateSuccess"));
       setOpen(false);
       router.refresh();
     },
@@ -109,8 +113,8 @@ const UpdateContractForm = ({
 
   return (
     <FormSheetNoTrigger
-      title="Update contract"
-      description="Update contract details, dates, status, and assignments"
+      title={t("updateTitle")}
+      description={t("updateDescription")}
       open={onOpen}
       setOpen={setOpen}
     >
@@ -122,21 +126,21 @@ const UpdateContractForm = ({
         <form action={onAction} className="space-y-4">
           <FormInput
             id="title"
-            label="Title"
+            label={t("title")}
             type="text"
             errors={fieldErrors}
             defaultValue={data.title}
           />
           <FormInput
             id="value"
-            label="Value"
+            label={t("value")}
             type="text"
             errors={fieldErrors}
             defaultValue={valueString}
           />
           <FormSelect
             id="currency"
-            label="Currency"
+            label={t("currency")}
             type="hidden"
             data={currencies.map((c) => ({
               id: c.code,
@@ -147,48 +151,48 @@ const UpdateContractForm = ({
           />
           <FormDatePicker
             id="startDate"
-            label="Start Date"
+            label={t("startDate")}
             type="hidden"
             errors={fieldErrors}
             defaultValue={data.startDate}
           />
           <FormDatePicker
             id="endDate"
-            label="End Date"
+            label={t("endDate")}
             type="hidden"
             errors={fieldErrors}
             defaultValue={data.endDate}
           />
           <FormDatePicker
             id="renewalReminderDate"
-            label="Renewal Reminder Date"
+            label={t("renewalReminderDate")}
             type="hidden"
             errors={fieldErrors}
             defaultValue={data.renewalReminderDate}
           />
           <FormDatePicker
             id="customerSignedDate"
-            label="Customer Signed Date"
+            label={t("customerSignedDate")}
             type="hidden"
             errors={fieldErrors}
             defaultValue={data.customerSignedDate}
           />
           <FormDatePicker
             id="companySignedDate"
-            label="Company Signed Date"
+            label={t("companySignedDate")}
             type="hidden"
             errors={fieldErrors}
             defaultValue={data.companySignedDate}
           />
           <FormTextarea
             id="description"
-            label="Description"
+            label={c("description")}
             errors={fieldErrors}
             defaultValue={data.description}
           />
           <FormSelect
             id="status"
-            label="Status"
+            label={t("status")}
             type="hidden"
             data={contractStatuses}
             errors={fieldErrors}
@@ -196,7 +200,7 @@ const UpdateContractForm = ({
           />
           <FormSelect
             id="account"
-            label="Account"
+            label={t("account")}
             type="hidden"
             data={accounts}
             errors={fieldErrors}
@@ -204,12 +208,12 @@ const UpdateContractForm = ({
           />
           <div className="space-y-2">
             <label className="text-xs font-semibold text-neutral-700">
-              Assigned To
+              {c("assignedTo")}
             </label>
             <UserSearchCombobox
               value={assignedTo}
               onChange={setAssignedTo}
-              placeholder="Select assigned user"
+              placeholder={c("selectUser")}
               name="assigned_to"
             />
           </div>
@@ -217,7 +221,7 @@ const UpdateContractForm = ({
             {isLoading ? (
               <Loader2 className="h-6 w-6 animate-spin" />
             ) : (
-              "Update"
+              c("update")
             )}
           </FormSubmit>
         </form>

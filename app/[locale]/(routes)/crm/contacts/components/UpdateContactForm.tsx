@@ -141,7 +141,7 @@ export function UpdateContactForm({
                 <FormItem>
                   <FormLabel>{t("firstName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="John" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleFirstName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -154,7 +154,7 @@ export function UpdateContactForm({
                 <FormItem>
                   <FormLabel>{t("lastName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="Doe" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleLastName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -400,7 +400,7 @@ export function UpdateContactForm({
                       <FormControl>
                         <Input
                           disabled={form.formState.isSubmitting}
-                          placeholder="CTO"
+                          placeholder={c("samplePosition")}
                           {...field}
                         />
                       </FormControl>

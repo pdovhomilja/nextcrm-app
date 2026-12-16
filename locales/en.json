@@ -103,7 +103,16 @@
       "empty": "No accounts found.",
       "loading": "Loading...",
       "loadMore": "Load more"
-    }
+    },
+    "sampleFirstName": "John",
+    "sampleLastName": "Doe",
+    "samplePosition": "CTO",
+    "userPicker": {
+      "placeholder": "Select user",
+      "search": "Search users...",
+      "empty": "No users found."
+    },
+    "pickDate": "Pick a date"
   },
   "LanguageSelector": {
     "english": "English",
@@ -270,7 +279,9 @@
     "errorDescription": "Something went wrong. Please try again.",
     "nameRequired": "Account name is required",
     "emailInvalid": "Please enter a valid email address",
-    "websiteInvalid": "Website must be a valid URL"
+    "websiteInvalid": "Website must be a valid URL",
+    "cityPlaceholder": "Prague",
+    "countryPlaceholder": "Czechia"
   },
   "CrmContactForm": {
     "firstName": "First name",
@@ -325,7 +336,7 @@
   "CrmOpportunityForm": {
     "name": "Opportunity name",
     "closeDate": "Expected close date",
-    "closeDatePlaceholder": "Pick a expected close date",
+    "closeDatePlaceholder": "Pick an expected close date",
     "deliveryDeadlinePlaceholder": "Pick a delivery deadline",
     "salesType": "Sales type",
     "salesTypePlaceholder": "Choose type",
@@ -341,7 +352,18 @@
     "createSuccess": "Opportunity created successfully",
     "updateSuccess": "Opportunity updated successfully",
     "nameRequired": "Opportunity name is required",
-    "createError": "Failed to create opportunity"
+    "createError": "Failed to create opportunity",
+    "closeDateRequired": "An expected close date is required.",
+    "namePlaceholder": "New NextCRM functionality",
+    "deliveryDeadline": "Delivery deadline",
+    "accountPlaceholder": "Choose account",
+    "contact": "Assigned Contact",
+    "contactPlaceholder": "Select a contact",
+    "searchContact": "Search contact...",
+    "contactId": "Contact ID",
+    "fromCampaign": "From campaign",
+    "campaignPlaceholder": "Select a campaign",
+    "noCampaign": "No campaign"
   },
   "CrmLeadForm": {
     "firstName": "First name",
@@ -361,7 +383,13 @@
     "createSuccess": "Lead created successfully",
     "updateSuccess": "Lead updated successfully",
     "lastNameRequired": "Last name is required",
-    "emailInvalid": "Please enter a valid email address"
+    "emailInvalid": "Please enter a valid email address",
+    "descriptionPlaceholder": "New NextCRM functionality",
+    "status": "Lead Status",
+    "statusPlaceholder": "Select status…",
+    "type": "Lead Type",
+    "typePlaceholder": "Select type…",
+    "campaignPlaceholder": "Social networks"
   },
   "CrmContractForm": {
     "title": "Title",
@@ -374,7 +402,12 @@
     "account": "Account",
     "currency": "Currency",
     "createButton": "Create contract",
-    "createSuccess": "Contract created successfully"
+    "createSuccess": "Contract created successfully",
+    "createDescription": "Create a new contract with specified terms, dates, and assigned users",
+    "updateTitle": "Update contract",
+    "updateDescription": "Update contract details, dates, status, and assignments",
+    "updateSuccess": "Contract updated successfully!",
+    "status": "Status"
   },
   "ProfilePage": {
     "title": "Profile",
@@ -519,6 +552,32 @@
       "DRAFT": "Draft",
       "ACTIVE": "Active",
       "ARCHIVED": "Archived"
+    },
+    "form": {
+      "createTitle": "Create Product",
+      "createDescription": "Add a new product or service to your catalog",
+      "createSuccess": "Product created successfully",
+      "updateTitle": "Update Product",
+      "updateDescription": "Update the product details",
+      "updateSuccess": "Product updated successfully",
+      "name": "Name",
+      "sku": "SKU",
+      "type": "Type",
+      "status": "Status",
+      "unitPrice": "Unit Price",
+      "unitCost": "Unit Cost",
+      "currency": "Currency",
+      "taxRate": "Tax Rate (%)",
+      "unit": "Unit",
+      "category": "Category",
+      "recurring": "Recurring billing",
+      "billingPeriod": "Billing Period",
+      "period": {
+        "MONTHLY": "Monthly",
+        "QUARTERLY": "Quarterly",
+        "ANNUALLY": "Annually",
+        "ONE_TIME": "One Time"
+      }
     }
   },
   "AdminPage": {
@@ -1225,7 +1284,8 @@
     "vatUnavailable": "VAT number cannot be verified right now. Try again later.",
     "vatNoPrefix": "Enter the VAT number with its country code, e.g. CZ12345678.",
     "vatNoProvider": "No VAT check is available.",
-    "admin": { "title": "Plugins", "notInstalled": "Not installed", "enabled": "Enabled", "disabled": "Disabled", "missing": "Missing from this version", "install": "Install", "enable": "Enable", "disable": "Disable", "uninstall": "Uninstall", "save": "Save settings", "saved": "Settings saved", "permissions": "Requested permissions", "confirmPermissions": "I grant these permissions", "settings": "Settings", "secrets": "Secrets", "secretSet": "Set (leave empty to keep)", "log": "Log", "export": "Download data (JSON)", "uninstallTitle": "Uninstall {name}?", "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.", "confirmUninstall": "Uninstall and delete plugin data", "upgradePending": "Upgrade pending: {from} → {to}" }
+    "admin": { "title": "Plugins", "notInstalled": "Not installed", "enabled": "Enabled", "disabled": "Disabled", "missing": "Missing from this version", "install": "Install", "enable": "Enable", "disable": "Disable", "uninstall": "Uninstall", "save": "Save settings", "saved": "Settings saved", "permissions": "Requested permissions", "confirmPermissions": "I grant these permissions", "settings": "Settings", "secrets": "Secrets", "secretSet": "Set (leave empty to keep)", "log": "Log", "export": "Download data (JSON)", "uninstallTitle": "Uninstall {name}?", "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.", "confirmUninstall": "Uninstall and delete plugin data", "upgradePending": "Upgrade pending: {from} → {to}" },
+    "registryCountry": "Registry country"
   },
   "OrdersPage": {
     "filter": "Filter",
@@ -1613,7 +1673,10 @@
       "mailTls": "TLS error. Check the SSL setting for this port.",
       "mailConnect": "Could not connect to the mail server.",
       "mailIncomplete": "Could not complete the connection to the mail server.",
-      "maxTokens": "Maximum 10 active tokens allowed per user"
+      "maxTokens": "Maximum 10 active tokens allowed per user",
+      "targetNotFound": "Target not found",
+      "convertNeedsName": "Target needs a company name or last name to convert",
+      "convertTarget": "Failed to convert target"
     }
   },
   "CampaignsPage": {
@@ -1662,7 +1725,45 @@
       "enrichSelected": "Enrich {count} targets",
       "export": "Export",
       "exportCsv": "Export CSV",
-      "exportExcel": "Export Excel"
+      "exportExcel": "Export Excel",
+      "form": {
+        "firstName": "First name",
+        "lastName": "Last name",
+        "lastNameRequired": "Last name is required",
+        "nameOrCompany": "Please provide either last name or company.",
+        "email": "Email",
+        "mobilePhone": "Mobile phone",
+        "officePhone": "Office phone",
+        "position": "Position",
+        "positionPlaceholder": "CEO",
+        "company": "Company",
+        "companyWebsite": "Company website",
+        "personalWebsite": "Personal website",
+        "personalEmail": "Personal Email",
+        "companyEmail": "Company Email",
+        "companyPhone": "Company Phone",
+        "city": "City",
+        "cityPlaceholder": "Prague",
+        "country": "Country",
+        "countryPlaceholder": "Czechia",
+        "industry": "Industry",
+        "employees": "Employees",
+        "descriptionPlaceholder": "Short company description",
+        "isActive": "Is target active?",
+        "create": "Create target",
+        "createSuccess": "Target created successfully",
+        "update": "Update target",
+        "updateSuccess": "Target updated successfully",
+        "convertButton": "Convert to Account",
+        "convertTitle": "Convert to Account + Contact?",
+        "convertDescription": "This creates a new Account from \"{account}\" and a new Contact for \"{contact}\". The target will be marked as converted.",
+        "convert": "Convert",
+        "converting": "Converting...",
+        "convertedWithContact": "Converted! Account and Contact created.",
+        "convertedAccountOnly": "Converted! Account created.",
+        "convertedToAccount": "Converted to Account on {date}",
+        "convertedToAccountAndContact": "Converted to Account + Contact on {date}"
+      }
     },
     "targetLists": {
       "title": "Target Lists",
@@ -2092,5 +2193,54 @@
       "failed": "Send failed",
       "original": "Original"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "Assign Product",
+    "description": "Assign a product or service to this account",
+    "success": "Product assigned successfully",
+    "product": "Product",
+    "quantity": "Quantity",
+    "customPrice": "Custom Price (optional)",
+    "currency": "Currency",
+    "status": "Status",
+    "statusACTIVE": "Active",
+    "statusPENDING": "Pending",
+    "startDate": "Start Date",
+    "endDate": "End Date (optional)",
+    "renewalDate": "Renewal Date (optional)",
+    "notes": "Notes",
+    "submit": "Assign"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "Add Line Item",
+    "addDescription": "Add a product or custom line item",
+    "addSuccess": "Line item added",
+    "editTitle": "Edit Line Item",
+    "editDescription": "Update the line item details",
+    "updateSuccess": "Line item updated",
+    "save": "Save Changes",
+    "product": "Product (optional)",
+    "productPlaceholder": "-- Select a product --",
+    "name": "Name",
+    "sku": "SKU",
+    "quantity": "Quantity",
+    "unitPrice": "Unit Price",
+    "discountType": "Discount Type",
+    "discountNONE": "None",
+    "discountPERCENTAGE": "Percentage (%)",
+    "discountFIXED": "Fixed Amount",
+    "discountPercent": "Discount (%)",
+    "discountAmount": "Discount Amount",
+    "description": "Description"
+  },
+  "CrmTaskForm": {
+    "name": "New task name",
+    "namePlaceholder": "Enter task name",
+    "description": "Task description",
+    "descriptionPlaceholder": "Enter task description",
+    "dueDate": "Task due date",
+    "priority": "Choose task priority",
+    "createSuccess": "New task: {title}, created successfully",
+    "createFailed": "Something went wrong while creating the task"
   }
 }

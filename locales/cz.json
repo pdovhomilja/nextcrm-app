@@ -106,7 +106,16 @@
       "empty": "Nebyly nalezeny žádné firmy.",
       "loading": "Načítám...",
       "loadMore": "Načíst další"
-    }
+    },
+    "sampleFirstName": "Jan",
+    "sampleLastName": "Novák",
+    "samplePosition": "Technický ředitel",
+    "userPicker": {
+      "placeholder": "Vyberte uživatele",
+      "search": "Hledat uživatele...",
+      "empty": "Žádní uživatelé nenalezeni."
+    },
+    "pickDate": "Vyberte datum"
   },
   "LanguageSelector": {
     "english": "Angličtina",
@@ -273,7 +282,9 @@
     "errorDescription": "Něco se pokazilo. Zkuste to prosím znovu.",
     "nameRequired": "Název firmy je povinný",
     "emailInvalid": "Zadejte platnou e-mailovou adresu",
-    "websiteInvalid": "Webová stránka musí být platná URL"
+    "websiteInvalid": "Webová stránka musí být platná URL",
+    "cityPlaceholder": "Praha",
+    "countryPlaceholder": "Česko"
   },
   "CrmContactForm": {
     "firstName": "Jméno",
@@ -328,7 +339,7 @@
   "CrmOpportunityForm": {
     "name": "Název příležitosti",
     "closeDate": "Očekávané datum uzavření",
-    "closeDatePlaceholder": "Vyberte očekávané datum uzavření",
+    "closeDatePlaceholder": "Vyberte datum uzavření",
     "deliveryDeadlinePlaceholder": "Vyberte termín dodání",
     "salesType": "Typ prodeje",
     "salesTypePlaceholder": "Vyberte typ",
@@ -344,7 +355,18 @@
     "createSuccess": "Příležitost úspěšně vytvořena",
     "updateSuccess": "Příležitost úspěšně aktualizována",
     "nameRequired": "Název příležitosti je povinný",
-    "createError": "Nepodařilo se vytvořit příležitost"
+    "createError": "Nepodařilo se vytvořit příležitost",
+    "closeDateRequired": "Vyplňte očekávané datum uzavření.",
+    "namePlaceholder": "Nová funkce NextCRM",
+    "deliveryDeadline": "Termín dodání",
+    "accountPlaceholder": "Vyberte firmu",
+    "contact": "Přiřazený kontakt",
+    "contactPlaceholder": "Vyberte kontakt",
+    "searchContact": "Hledat kontakt...",
+    "contactId": "ID kontaktu",
+    "fromCampaign": "Z kampaně",
+    "campaignPlaceholder": "Vyberte kampaň",
+    "noCampaign": "Bez kampaně"
   },
   "CrmLeadForm": {
     "firstName": "Jméno",
@@ -364,7 +386,13 @@
     "createSuccess": "Lead úspěšně vytvořen",
     "updateSuccess": "Lead úspěšně aktualizován",
     "lastNameRequired": "Příjmení je povinné",
-    "emailInvalid": "Zadejte platnou e-mailovou adresu"
+    "emailInvalid": "Zadejte platnou e-mailovou adresu",
+    "descriptionPlaceholder": "Nová funkce NextCRM",
+    "status": "Stav leadu",
+    "statusPlaceholder": "Vyberte stav…",
+    "type": "Typ leadu",
+    "typePlaceholder": "Vyberte typ…",
+    "campaignPlaceholder": "Sociální sítě"
   },
   "CrmContractForm": {
     "title": "Název",
@@ -377,7 +405,12 @@
     "account": "Firma",
     "currency": "Měna",
     "createButton": "Vytvořit smlouvu",
-    "createSuccess": "Smlouva úspěšně vytvořena"
+    "createSuccess": "Smlouva úspěšně vytvořena",
+    "createDescription": "Vytvořte novou smlouvu s podmínkami, daty a přiřazenými uživateli",
+    "updateTitle": "Upravit smlouvu",
+    "updateDescription": "Upravte údaje, data, stav a přiřazení smlouvy",
+    "updateSuccess": "Smlouva úspěšně aktualizována",
+    "status": "Stav"
   },
   "ProfilePage": {
     "title": "Profil",
@@ -522,6 +555,32 @@
       "DRAFT": "Koncept",
       "ACTIVE": "Aktivní",
       "ARCHIVED": "Archivovaný"
+    },
+    "form": {
+      "createTitle": "Nový produkt",
+      "createDescription": "Přidejte do katalogu nový produkt nebo službu",
+      "createSuccess": "Produkt úspěšně vytvořen",
+      "updateTitle": "Upravit produkt",
+      "updateDescription": "Upravte údaje produktu",
+      "updateSuccess": "Produkt úspěšně aktualizován",
+      "name": "Název",
+      "sku": "SKU",
+      "type": "Typ",
+      "status": "Stav",
+      "unitPrice": "Jednotková cena",
+      "unitCost": "Náklady na jednotku",
+      "currency": "Měna",
+      "taxRate": "Sazba DPH (%)",
+      "unit": "Jednotka",
+      "category": "Kategorie",
+      "recurring": "Opakovaná fakturace",
+      "billingPeriod": "Fakturační období",
+      "period": {
+        "MONTHLY": "Měsíčně",
+        "QUARTERLY": "Čtvrtletně",
+        "ANNUALLY": "Ročně",
+        "ONE_TIME": "Jednorázově"
+      }
     }
   },
   "AdminPage": {
@@ -1228,7 +1287,8 @@
     "vatUnavailable": "DIČ teď nejde ověřit. Zkuste to později.",
     "vatNoPrefix": "Zadejte DIČ s kódem země, např. CZ12345678.",
     "vatNoProvider": "Ověření DIČ není k dispozici.",
-    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Log", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" }
+    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Log", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
+    "registryCountry": "Země rejstříku"
   },
   "OrdersPage": {
     "filter": "Filtrovat",
@@ -1616,7 +1676,10 @@
       "mailTls": "Chyba TLS. Zkontrolujte nastavení SSL pro tento port.",
       "mailConnect": "K poštovnímu serveru se nepodařilo připojit.",
       "mailIncomplete": "Připojení k poštovnímu serveru se nepodařilo dokončit.",
-      "maxTokens": "Každý uživatel může mít nejvýše 10 aktivních tokenů"
+      "maxTokens": "Každý uživatel může mít nejvýše 10 aktivních tokenů",
+      "targetNotFound": "Cílová osoba nebyla nalezena",
+      "convertNeedsName": "Pro převod musí mít cílová osoba vyplněnou firmu nebo příjmení",
+      "convertTarget": "Cílovou osobu se nepodařilo převést"
     }
   },
   "CampaignsPage": {
@@ -1665,7 +1728,45 @@
       "enrichSelected": "Obohatit {count, plural, one {{count} cílovou osobu} few {{count} cílové osoby} other {{count} cílových osob}}",
       "export": "Exportovat",
       "exportCsv": "Exportovat CSV",
-      "exportExcel": "Exportovat Excel"
+      "exportExcel": "Exportovat Excel",
+      "form": {
+        "firstName": "Jméno",
+        "lastName": "Příjmení",
+        "lastNameRequired": "Vyplňte příjmení",
+        "nameOrCompany": "Vyplňte příjmení nebo firmu.",
+        "email": "E-mail",
+        "mobilePhone": "Mobilní telefon",
+        "officePhone": "Telefon do kanceláře",
+        "position": "Pozice",
+        "positionPlaceholder": "Generální ředitel",
+        "company": "Firma",
+        "companyWebsite": "Web firmy",
+        "personalWebsite": "Osobní web",
+        "personalEmail": "Osobní e-mail",
+        "companyEmail": "E-mail firmy",
+        "companyPhone": "Telefon firmy",
+        "city": "Město",
+        "cityPlaceholder": "Praha",
+        "country": "Země",
+        "countryPlaceholder": "Česko",
+        "industry": "Obor",
+        "employees": "Zaměstnanci",
+        "descriptionPlaceholder": "Krátký popis firmy",
+        "isActive": "Je cílová osoba aktivní?",
+        "create": "Vytvořit cílovou osobu",
+        "createSuccess": "Cílová osoba úspěšně vytvořena",
+        "update": "Upravit cílovou osobu",
+        "updateSuccess": "Cílová osoba úspěšně aktualizována",
+        "convertButton": "Převést na firmu",
+        "convertTitle": "Převést na firmu a kontakt?",
+        "convertDescription": "Vytvoří se nová firma „{account}“ a nový kontakt „{contact}“. Cílová osoba se označí jako převedená.",
+        "convert": "Převést",
+        "converting": "Převádím...",
+        "convertedWithContact": "Převedeno. Firma a kontakt byly vytvořeny.",
+        "convertedAccountOnly": "Převedeno. Firma byla vytvořena.",
+        "convertedToAccount": "Převedeno na firmu {date}",
+        "convertedToAccountAndContact": "Převedeno na firmu a kontakt {date}"
+      }
     },
     "targetLists": {
       "title": "Seznamy cílových osob",
@@ -2095,5 +2196,54 @@
       "failed": "Odeslání se nezdařilo",
       "original": "Původní zpráva"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "Přiřadit produkt",
+    "description": "Přiřaďte této firmě produkt nebo službu",
+    "success": "Produkt úspěšně přiřazen",
+    "product": "Produkt",
+    "quantity": "Množství",
+    "customPrice": "Vlastní cena (nepovinné)",
+    "currency": "Měna",
+    "status": "Stav",
+    "statusACTIVE": "Aktivní",
+    "statusPENDING": "Čeká",
+    "startDate": "Datum zahájení",
+    "endDate": "Datum ukončení (nepovinné)",
+    "renewalDate": "Datum obnovení (nepovinné)",
+    "notes": "Poznámky",
+    "submit": "Přiřadit"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "Přidat položku",
+    "addDescription": "Přidejte produkt nebo vlastní položku",
+    "addSuccess": "Položka přidána",
+    "editTitle": "Upravit položku",
+    "editDescription": "Upravte údaje položky",
+    "updateSuccess": "Položka úspěšně aktualizována",
+    "save": "Uložit změny",
+    "product": "Produkt (nepovinné)",
+    "productPlaceholder": "-- Vyberte produkt --",
+    "name": "Název",
+    "sku": "SKU",
+    "quantity": "Množství",
+    "unitPrice": "Jednotková cena",
+    "discountType": "Typ slevy",
+    "discountNONE": "Bez slevy",
+    "discountPERCENTAGE": "Procentní (%)",
+    "discountFIXED": "Pevná částka",
+    "discountPercent": "Sleva (%)",
+    "discountAmount": "Výše slevy",
+    "description": "Popis"
+  },
+  "CrmTaskForm": {
+    "name": "Název nového úkolu",
+    "namePlaceholder": "Zadejte název úkolu",
+    "description": "Popis úkolu",
+    "descriptionPlaceholder": "Zadejte popis úkolu",
+    "dueDate": "Termín úkolu",
+    "priority": "Priorita úkolu",
+    "createSuccess": "Úkol „{title}“ byl úspěšně vytvořen",
+    "createFailed": "Při vytváření úkolu se něco pokazilo"
   }
 }

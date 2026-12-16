@@ -69,6 +69,13 @@ const TRANSLATED_FILES = [
   "components/campaigns/ExportTargetsButton.tsx",
   "components/reports/*.tsx",
   "components/modals/{AddTargetToListModal,CreateTargetListModal,alert-modal}.tsx",
+  "app/[[]locale]/(routes)/campaigns/targets/components/{NewTargetForm,UpdateTargetForm}.tsx",
+  "app/[[]locale]/(routes)/crm/{accounts,contacts,leads,opportunities}/components/{New,Update}*Form.tsx",
+  "app/[[]locale]/(routes)/crm/{contracts,products}/_forms/{create,update}-*.tsx",
+  "app/[[]locale]/(routes)/crm/accounts/[[]accountId]/components/{AssignProductForm,NewTaskForm}.tsx",
+  "app/[[]locale]/(routes)/crm/components/line-items/{AddLineItemForm,EditLineItemForm}.tsx",
+  "components/form/form-datepicker.tsx",
+  "components/ui/user-search-combobox.tsx",
 ];
 
 // Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,
@@ -78,7 +85,7 @@ const WORD = "/[A-Za-z]{2}/";
 const TEXT_PROPS = 
   "/^(alt|aria-label|description|heading|label|placeholder|title|tooltip)$|(Text|Label|Title|Description|Message|Heading|Placeholder|Tooltip)$/";
 const hardcodedText = [
-  `JSXElement[openingElement.name.name!=/^(CommandShortcut|kbd)$/] > JSXText[value=${WORD}][value!=/^\\s*(Vercel|shadcnUI)\\s*$/]`,
+  `JSXElement[openingElement.name.name!=/^(CommandShortcut|kbd)$/] > JSXText[value=${WORD}][value!=/^\\s*(Vercel|shadcnUI|LinkedIn|Instagram|Facebook|X \\(Twitter\\))\\s*$/]`,
   `JSXFragment > JSXText[value=${WORD}]`,
   ...[
     ":matches(JSXElement, JSXFragment) > JSXExpressionContainer",

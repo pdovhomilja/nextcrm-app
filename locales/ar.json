@@ -103,7 +103,16 @@
       "empty": "لم يُعثر على حسابات.",
       "loading": "جارٍ التحميل...",
       "loadMore": "تحميل المزيد"
-    }
+    },
+    "sampleFirstName": "محمد",
+    "sampleLastName": "أحمد",
+    "samplePosition": "المدير التقني",
+    "userPicker": {
+      "placeholder": "اختر مستخدمًا",
+      "search": "ابحث عن مستخدمين...",
+      "empty": "لم يتم العثور على مستخدمين."
+    },
+    "pickDate": "اختر تاريخًا"
   },
   "LanguageSelector": {
     "english": "الإنجليزية",
@@ -270,7 +279,9 @@
     "errorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
     "nameRequired": "اسم الحساب مطلوب",
     "emailInvalid": "يُرجى إدخال عنوان بريد إلكتروني صالح",
-    "websiteInvalid": "يجب أن يكون الموقع الإلكتروني رابطًا صالحًا"
+    "websiteInvalid": "يجب أن يكون الموقع الإلكتروني رابطًا صالحًا",
+    "cityPlaceholder": "براغ",
+    "countryPlaceholder": "التشيك"
   },
   "CrmContactForm": {
     "firstName": "الاسم الأول",
@@ -341,7 +352,18 @@
     "createSuccess": "تم إنشاء الفرصة بنجاح",
     "updateSuccess": "تم تحديث الفرصة بنجاح",
     "nameRequired": "اسم الفرصة مطلوب",
-    "createError": "فشل إنشاء الفرصة"
+    "createError": "فشل إنشاء الفرصة",
+    "closeDateRequired": "تاريخ الإغلاق المتوقع مطلوب.",
+    "namePlaceholder": "ميزة جديدة في NextCRM",
+    "deliveryDeadline": "الموعد النهائي للتسليم",
+    "accountPlaceholder": "اختر الحساب",
+    "contact": "جهة الاتصال المعيّنة",
+    "contactPlaceholder": "اختر جهة اتصال",
+    "searchContact": "ابحث عن جهة اتصال...",
+    "contactId": "معرّف جهة الاتصال",
+    "fromCampaign": "من الحملة",
+    "campaignPlaceholder": "اختر حملة",
+    "noCampaign": "بدون حملة"
   },
   "CrmLeadForm": {
     "firstName": "الاسم الأول",
@@ -361,7 +383,13 @@
     "createSuccess": "تم إنشاء العميل المحتمل بنجاح",
     "updateSuccess": "تم تحديث العميل المحتمل بنجاح",
     "lastNameRequired": "اسم العائلة مطلوب",
-    "emailInvalid": "يُرجى إدخال عنوان بريد إلكتروني صالح"
+    "emailInvalid": "يُرجى إدخال عنوان بريد إلكتروني صالح",
+    "descriptionPlaceholder": "ميزة جديدة في NextCRM",
+    "status": "حالة العميل المحتمل",
+    "statusPlaceholder": "اختر الحالة…",
+    "type": "نوع العميل المحتمل",
+    "typePlaceholder": "اختر النوع…",
+    "campaignPlaceholder": "الشبكات الاجتماعية"
   },
   "CrmContractForm": {
     "title": "العنوان",
@@ -374,7 +402,12 @@
     "account": "الحساب",
     "currency": "العملة",
     "createButton": "إنشاء العقد",
-    "createSuccess": "تم إنشاء العقد بنجاح"
+    "createSuccess": "تم إنشاء العقد بنجاح",
+    "createDescription": "أنشئ عقدًا جديدًا بشروطه وتواريخه والمستخدمين المعيّنين له",
+    "updateTitle": "تحديث العقد",
+    "updateDescription": "حدّث تفاصيل العقد وتواريخه وحالته والمستخدمين المعيّنين",
+    "updateSuccess": "تم تحديث العقد بنجاح",
+    "status": "الحالة"
   },
   "ProfilePage": {
     "title": "الملف الشخصي",
@@ -519,6 +552,32 @@
       "DRAFT": "مسودة",
       "ACTIVE": "نشط",
       "ARCHIVED": "مؤرشف"
+    },
+    "form": {
+      "createTitle": "إنشاء منتج",
+      "createDescription": "أضف منتجًا أو خدمة جديدة إلى الكتالوج",
+      "createSuccess": "تم إنشاء المنتج بنجاح",
+      "updateTitle": "تحديث المنتج",
+      "updateDescription": "حدّث تفاصيل المنتج",
+      "updateSuccess": "تم تحديث المنتج بنجاح",
+      "name": "الاسم",
+      "sku": "رمز المنتج (SKU)",
+      "type": "النوع",
+      "status": "الحالة",
+      "unitPrice": "سعر الوحدة",
+      "unitCost": "تكلفة الوحدة",
+      "currency": "العملة",
+      "taxRate": "نسبة الضريبة (%)",
+      "unit": "الوحدة",
+      "category": "الفئة",
+      "recurring": "فوترة متكررة",
+      "billingPeriod": "فترة الفوترة",
+      "period": {
+        "MONTHLY": "شهريًا",
+        "QUARTERLY": "ربع سنوي",
+        "ANNUALLY": "سنويًا",
+        "ONE_TIME": "مرة واحدة"
+      }
     }
   },
   "AdminPage": {
@@ -1248,7 +1307,8 @@
       "uninstallBody": "ستُحذف {entries} قيمة مخزنة على {records} سجل وسجل الإضافة. تبقى البيانات التي كتبتها الإضافة في سجلات CRM.",
       "confirmUninstall": "إلغاء التثبيت وحذف بيانات الإضافة",
       "upgradePending": "ترقية معلّقة: {from} ← {to}"
-    }
+    },
+    "registryCountry": "بلد السجل"
   },
   "OrdersPage": {
     "filter": "تصفية",
@@ -1717,7 +1777,10 @@
       "mailTls": "خطأ في TLS. تحقق من إعداد SSL لهذا المنفذ.",
       "mailConnect": "تعذّر الاتصال بخادم البريد.",
       "mailIncomplete": "تعذّر إتمام الاتصال بخادم البريد.",
-      "maxTokens": "الحد الأقصى 10 رموز نشطة لكل مستخدم"
+      "maxTokens": "الحد الأقصى 10 رموز نشطة لكل مستخدم",
+      "targetNotFound": "لم يتم العثور على الهدف",
+      "convertNeedsName": "يحتاج الهدف إلى اسم شركة أو اسم عائلة لتحويله",
+      "convertTarget": "تعذّر تحويل الهدف"
     }
   },
   "CampaignsPage": {
@@ -1766,7 +1829,45 @@
       "enrichSelected": "إثراء الأهداف المحددة ({count})",
       "export": "تصدير",
       "exportCsv": "تصدير CSV",
-      "exportExcel": "تصدير Excel"
+      "exportExcel": "تصدير Excel",
+      "form": {
+        "firstName": "الاسم الأول",
+        "lastName": "اسم العائلة",
+        "lastNameRequired": "اسم العائلة مطلوب",
+        "nameOrCompany": "يرجى إدخال اسم العائلة أو الشركة.",
+        "email": "البريد الإلكتروني",
+        "mobilePhone": "الهاتف المحمول",
+        "officePhone": "هاتف المكتب",
+        "position": "المنصب",
+        "positionPlaceholder": "الرئيس التنفيذي",
+        "company": "الشركة",
+        "companyWebsite": "موقع الشركة",
+        "personalWebsite": "الموقع الشخصي",
+        "personalEmail": "البريد الإلكتروني الشخصي",
+        "companyEmail": "بريد الشركة الإلكتروني",
+        "companyPhone": "هاتف الشركة",
+        "city": "المدينة",
+        "cityPlaceholder": "براغ",
+        "country": "البلد",
+        "countryPlaceholder": "التشيك",
+        "industry": "القطاع",
+        "employees": "الموظفون",
+        "descriptionPlaceholder": "وصف موجز للشركة",
+        "isActive": "هل الهدف نشط؟",
+        "create": "إنشاء هدف",
+        "createSuccess": "تم إنشاء الهدف بنجاح",
+        "update": "تحديث الهدف",
+        "updateSuccess": "تم تحديث الهدف بنجاح",
+        "convertButton": "تحويل إلى حساب",
+        "convertTitle": "تحويل إلى حساب وجهة اتصال؟",
+        "convertDescription": "سيؤدي هذا إلى إنشاء حساب جديد «{account}» وجهة اتصال جديدة «{contact}». سيُعلَّم الهدف على أنه محوَّل.",
+        "convert": "تحويل",
+        "converting": "جارٍ التحويل...",
+        "convertedWithContact": "تم التحويل! أُنشئ الحساب وجهة الاتصال.",
+        "convertedAccountOnly": "تم التحويل! أُنشئ الحساب.",
+        "convertedToAccount": "حُوِّل إلى حساب في {date}",
+        "convertedToAccountAndContact": "حُوِّل إلى حساب وجهة اتصال في {date}"
+      }
     },
     "targetLists": {
       "title": "قوائم الأهداف",
@@ -2196,5 +2297,54 @@
       "failed": "فشل الإرسال",
       "original": "الرسالة الأصلية"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "تعيين منتج",
+    "description": "عيّن منتجًا أو خدمة لهذا الحساب",
+    "success": "تم تعيين المنتج بنجاح",
+    "product": "المنتج",
+    "quantity": "الكمية",
+    "customPrice": "سعر مخصص (اختياري)",
+    "currency": "العملة",
+    "status": "الحالة",
+    "statusACTIVE": "نشط",
+    "statusPENDING": "قيد الانتظار",
+    "startDate": "تاريخ البدء",
+    "endDate": "تاريخ الانتهاء (اختياري)",
+    "renewalDate": "تاريخ التجديد (اختياري)",
+    "notes": "ملاحظات",
+    "submit": "تعيين"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "إضافة بند",
+    "addDescription": "أضف منتجًا أو بندًا مخصصًا",
+    "addSuccess": "تمت إضافة البند",
+    "editTitle": "تعديل البند",
+    "editDescription": "حدّث تفاصيل البند",
+    "updateSuccess": "تم تحديث البند",
+    "save": "حفظ التغييرات",
+    "product": "المنتج (اختياري)",
+    "productPlaceholder": "-- اختر منتجًا --",
+    "name": "الاسم",
+    "sku": "رمز المنتج (SKU)",
+    "quantity": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "discountType": "نوع الخصم",
+    "discountNONE": "بدون",
+    "discountPERCENTAGE": "نسبة مئوية (%)",
+    "discountFIXED": "مبلغ ثابت",
+    "discountPercent": "الخصم (%)",
+    "discountAmount": "قيمة الخصم",
+    "description": "الوصف"
+  },
+  "CrmTaskForm": {
+    "name": "اسم المهمة الجديدة",
+    "namePlaceholder": "أدخل اسم المهمة",
+    "description": "وصف المهمة",
+    "descriptionPlaceholder": "أدخل وصف المهمة",
+    "dueDate": "تاريخ استحقاق المهمة",
+    "priority": "أولوية المهمة",
+    "createSuccess": "تم إنشاء المهمة «{title}» بنجاح",
+    "createFailed": "حدث خطأ أثناء إنشاء المهمة"
   }
 }

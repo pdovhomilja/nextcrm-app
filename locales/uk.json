@@ -103,7 +103,16 @@
       "empty": "Компаній не знайдено.",
       "loading": "Завантаження...",
       "loadMore": "Завантажити ще"
-    }
+    },
+    "sampleFirstName": "Іван",
+    "sampleLastName": "Петренко",
+    "samplePosition": "Технічний директор",
+    "userPicker": {
+      "placeholder": "Виберіть користувача",
+      "search": "Шукати користувачів...",
+      "empty": "Користувачів не знайдено."
+    },
+    "pickDate": "Виберіть дату"
   },
   "LanguageSelector": {
     "english": "Англійська",
@@ -270,7 +279,9 @@
     "errorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
     "nameRequired": "Назва компанії є обов'язковою",
     "emailInvalid": "Введіть дійсну адресу електронної пошти",
-    "websiteInvalid": "Веб-сайт повинен бути дійсною URL-адресою"
+    "websiteInvalid": "Веб-сайт повинен бути дійсною URL-адресою",
+    "cityPlaceholder": "Прага",
+    "countryPlaceholder": "Чехія"
   },
   "CrmContactForm": {
     "firstName": "Ім'я",
@@ -325,7 +336,7 @@
   "CrmOpportunityForm": {
     "name": "Назва можливості",
     "closeDate": "Очікувана дата закриття",
-    "closeDatePlaceholder": "Виберіть очікувану дату закриття",
+    "closeDatePlaceholder": "Виберіть дату закриття",
     "deliveryDeadlinePlaceholder": "Виберіть термін доставки",
     "salesType": "Тип продажу",
     "salesTypePlaceholder": "Виберіть тип",
@@ -341,7 +352,18 @@
     "createSuccess": "Можливість успішно створено",
     "updateSuccess": "Можливість успішно оновлено",
     "nameRequired": "Назва можливості є обов'язковою",
-    "createError": "Не вдалося створити можливість"
+    "createError": "Не вдалося створити можливість",
+    "closeDateRequired": "Вкажіть очікувану дату закриття.",
+    "namePlaceholder": "Нова функція NextCRM",
+    "deliveryDeadline": "Термін постачання",
+    "accountPlaceholder": "Виберіть компанію",
+    "contact": "Призначений контакт",
+    "contactPlaceholder": "Виберіть контакт",
+    "searchContact": "Шукати контакт...",
+    "contactId": "ID контакту",
+    "fromCampaign": "З кампанії",
+    "campaignPlaceholder": "Виберіть кампанію",
+    "noCampaign": "Без кампанії"
   },
   "CrmLeadForm": {
     "firstName": "Ім'я",
@@ -361,7 +383,13 @@
     "createSuccess": "Лід успішно створено",
     "updateSuccess": "Лід успішно оновлено",
     "lastNameRequired": "Прізвище є обов'язковим",
-    "emailInvalid": "Введіть дійсну адресу електронної пошти"
+    "emailInvalid": "Введіть дійсну адресу електронної пошти",
+    "descriptionPlaceholder": "Нова функція NextCRM",
+    "status": "Статус ліда",
+    "statusPlaceholder": "Виберіть статус…",
+    "type": "Тип ліда",
+    "typePlaceholder": "Виберіть тип…",
+    "campaignPlaceholder": "Соціальні мережі"
   },
   "CrmContractForm": {
     "title": "Назва",
@@ -374,7 +402,12 @@
     "account": "Компанія",
     "currency": "Валюта",
     "createButton": "Створити договір",
-    "createSuccess": "Договір успішно створено"
+    "createSuccess": "Договір успішно створено",
+    "createDescription": "Створіть новий договір з умовами, датами та призначеними користувачами",
+    "updateTitle": "Редагувати договір",
+    "updateDescription": "Змініть дані, дати, статус і призначення договору",
+    "updateSuccess": "Договір успішно оновлено",
+    "status": "Статус"
   },
   "ProfilePage": {
     "title": "Профіль",
@@ -519,6 +552,32 @@
       "DRAFT": "Чернетка",
       "ACTIVE": "Активний",
       "ARCHIVED": "Архівний"
+    },
+    "form": {
+      "createTitle": "Створити продукт",
+      "createDescription": "Додайте до каталогу новий продукт або послугу",
+      "createSuccess": "Продукт успішно створено",
+      "updateTitle": "Редагувати продукт",
+      "updateDescription": "Змініть дані продукту",
+      "updateSuccess": "Продукт успішно оновлено",
+      "name": "Назва",
+      "sku": "Артикул (SKU)",
+      "type": "Тип",
+      "status": "Статус",
+      "unitPrice": "Ціна за одиницю",
+      "unitCost": "Собівартість одиниці",
+      "currency": "Валюта",
+      "taxRate": "Ставка податку (%)",
+      "unit": "Одиниця",
+      "category": "Категорія",
+      "recurring": "Регулярне виставлення рахунків",
+      "billingPeriod": "Період виставлення рахунків",
+      "period": {
+        "MONTHLY": "Щомісяця",
+        "QUARTERLY": "Щокварталу",
+        "ANNUALLY": "Щороку",
+        "ONE_TIME": "Одноразово"
+      }
     }
   },
   "AdminPage": {
@@ -1225,7 +1284,8 @@
     "vatUnavailable": "ПДВ-номер зараз неможливо перевірити. Спробуйте пізніше.",
     "vatNoPrefix": "Введіть ПДВ-номер з кодом країни, напр. CZ12345678.",
     "vatNoProvider": "Перевірка ПДВ-номера недоступна.",
-    "admin": { "title": "Плагіни", "notInstalled": "Не встановлено", "enabled": "Увімкнено", "disabled": "Вимкнено", "missing": "Відсутній у цій версії", "install": "Встановити", "enable": "Увімкнути", "disable": "Вимкнути", "uninstall": "Видалити", "save": "Зберегти налаштування", "saved": "Налаштування збережено", "permissions": "Запитані дозволи", "confirmPermissions": "Надаю ці дозволи", "settings": "Налаштування", "secrets": "Секрети", "secretSet": "Задано (залиште порожнім, щоб зберегти)", "log": "Журнал", "export": "Завантажити дані (JSON)", "uninstallTitle": "Видалити {name}?", "uninstallBody": "Буде видалено {entries} збережених значень для {records} записів і журнал плагіна. Дані, які плагін записав у записи CRM, залишаться.", "confirmUninstall": "Видалити та стерти дані плагіна", "upgradePending": "Очікує оновлення: {from} → {to}" }
+    "admin": { "title": "Плагіни", "notInstalled": "Не встановлено", "enabled": "Увімкнено", "disabled": "Вимкнено", "missing": "Відсутній у цій версії", "install": "Встановити", "enable": "Увімкнути", "disable": "Вимкнути", "uninstall": "Видалити", "save": "Зберегти налаштування", "saved": "Налаштування збережено", "permissions": "Запитані дозволи", "confirmPermissions": "Надаю ці дозволи", "settings": "Налаштування", "secrets": "Секрети", "secretSet": "Задано (залиште порожнім, щоб зберегти)", "log": "Журнал", "export": "Завантажити дані (JSON)", "uninstallTitle": "Видалити {name}?", "uninstallBody": "Буде видалено {entries} збережених значень для {records} записів і журнал плагіна. Дані, які плагін записав у записи CRM, залишаться.", "confirmUninstall": "Видалити та стерти дані плагіна", "upgradePending": "Очікує оновлення: {from} → {to}" },
+    "registryCountry": "Країна реєстру"
   },
   "OrdersPage": {
     "filter": "Фільтрувати",
@@ -1613,7 +1673,10 @@
       "mailTls": "Помилка TLS. Перевірте налаштування SSL для цього порту.",
       "mailConnect": "Не вдалося підключитися до поштового сервера.",
       "mailIncomplete": "Не вдалося завершити з'єднання з поштовим сервером.",
-      "maxTokens": "Користувач може мати не більше 10 активних токенів"
+      "maxTokens": "Користувач може мати не більше 10 активних токенів",
+      "targetNotFound": "Цільову особу не знайдено",
+      "convertNeedsName": "Для перетворення цільова особа має містити назву компанії або прізвище",
+      "convertTarget": "Не вдалося перетворити цільову особу"
     }
   },
   "CampaignsPage": {
@@ -1662,7 +1725,45 @@
       "enrichSelected": "Збагатити {count, plural, one {{count} цільову особу} few {{count} цільові особи} many {{count} цільових осіб} other {{count} цільової особи}}",
       "export": "Експортувати",
       "exportCsv": "Експортувати CSV",
-      "exportExcel": "Експортувати Excel"
+      "exportExcel": "Експортувати Excel",
+      "form": {
+        "firstName": "Ім'я",
+        "lastName": "Прізвище",
+        "lastNameRequired": "Вкажіть прізвище",
+        "nameOrCompany": "Вкажіть прізвище або компанію.",
+        "email": "Ел. пошта",
+        "mobilePhone": "Мобільний телефон",
+        "officePhone": "Офісний телефон",
+        "position": "Посада",
+        "positionPlaceholder": "Генеральний директор",
+        "company": "Компанія",
+        "companyWebsite": "Сайт компанії",
+        "personalWebsite": "Особистий сайт",
+        "personalEmail": "Особиста ел. пошта",
+        "companyEmail": "Ел. пошта компанії",
+        "companyPhone": "Телефон компанії",
+        "city": "Місто",
+        "cityPlaceholder": "Прага",
+        "country": "Країна",
+        "countryPlaceholder": "Чехія",
+        "industry": "Галузь",
+        "employees": "Працівники",
+        "descriptionPlaceholder": "Короткий опис компанії",
+        "isActive": "Цільова особа активна?",
+        "create": "Створити цільову особу",
+        "createSuccess": "Цільову особу успішно створено",
+        "update": "Оновити цільову особу",
+        "updateSuccess": "Цільову особу успішно оновлено",
+        "convertButton": "Перетворити на компанію",
+        "convertTitle": "Перетворити на компанію та контакт?",
+        "convertDescription": "Буде створено нову компанію «{account}» і новий контакт «{contact}». Цільову особу буде позначено як перетворену.",
+        "convert": "Перетворити",
+        "converting": "Перетворення...",
+        "convertedWithContact": "Перетворено! Компанію та контакт створено.",
+        "convertedAccountOnly": "Перетворено! Компанію створено.",
+        "convertedToAccount": "Перетворено на компанію {date}",
+        "convertedToAccountAndContact": "Перетворено на компанію та контакт {date}"
+      }
     },
     "targetLists": {
       "title": "Списки цільових осіб",
@@ -2092,5 +2193,54 @@
       "failed": "Не вдалося надіслати",
       "original": "Оригінальне повідомлення"
     }
+  },
+  "CrmAccountProductForm": {
+    "title": "Призначити продукт",
+    "description": "Призначте цій компанії продукт або послугу",
+    "success": "Продукт успішно призначено",
+    "product": "Продукт",
+    "quantity": "Кількість",
+    "customPrice": "Власна ціна (необов'язково)",
+    "currency": "Валюта",
+    "status": "Статус",
+    "statusACTIVE": "Активний",
+    "statusPENDING": "Очікує",
+    "startDate": "Дата початку",
+    "endDate": "Дата завершення (необов'язково)",
+    "renewalDate": "Дата продовження (необов'язково)",
+    "notes": "Нотатки",
+    "submit": "Призначити"
+  },
+  "CrmLineItemForm": {
+    "addTitle": "Додати позицію",
+    "addDescription": "Додайте продукт або власну позицію",
+    "addSuccess": "Позицію додано",
+    "editTitle": "Редагувати позицію",
+    "editDescription": "Змініть дані позиції",
+    "updateSuccess": "Позицію оновлено",
+    "save": "Зберегти зміни",
+    "product": "Продукт (необов'язково)",
+    "productPlaceholder": "-- Виберіть продукт --",
+    "name": "Назва",
+    "sku": "Артикул (SKU)",
+    "quantity": "Кількість",
+    "unitPrice": "Ціна за одиницю",
+    "discountType": "Тип знижки",
+    "discountNONE": "Без знижки",
+    "discountPERCENTAGE": "Відсоток (%)",
+    "discountFIXED": "Фіксована сума",
+    "discountPercent": "Знижка (%)",
+    "discountAmount": "Сума знижки",
+    "description": "Опис"
+  },
+  "CrmTaskForm": {
+    "name": "Назва нового завдання",
+    "namePlaceholder": "Введіть назву завдання",
+    "description": "Опис завдання",
+    "descriptionPlaceholder": "Введіть опис завдання",
+    "dueDate": "Термін виконання завдання",
+    "priority": "Пріоритет завдання",
+    "createSuccess": "Завдання «{title}» успішно створено",
+    "createFailed": "Під час створення завдання сталася помилка"
   }
 }
