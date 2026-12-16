@@ -447,7 +447,8 @@ describe("two people working on the same draft", () => {
       return { toString: () => "1" } as never;
     });
 
-    await expect(issueInvoice({ invoiceId: id })).rejects.toThrow();
+    // Returned, not thrown: the page can say what happened in the user's language
+    expect(await issueInvoice({ invoiceId: id })).toEqual({ error: "CHANGED_MEANWHILE" });
     const draft = await read(id);
     expect(draft).toMatchObject({ status: "DRAFT", number: null, publicNotes: "edited meanwhile", billingSnapshot: null });
     expect(draft.lineItems[0].taxRateSnapshot).toBeNull();

@@ -1152,7 +1152,21 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "variableSymbol": "Variabelt symbol",
-      "pdfLanguage": "PDF-språk"
+      "pdfLanguage": "PDF-språk",
+      "accountRequired": "Velg et selskap.",
+      "lineItemRequired": "Minst én linje er påkrevd.",
+      "created": "Faktura opprettet.",
+      "updated": "Faktura oppdatert.",
+      "saveFailed": "Kunne ikke lagre fakturaen.",
+      "accountPlaceholder": "Velg selskap…",
+      "seriesPlaceholder": "Velg serie…",
+      "variableSymbolPlaceholder": "Variabelt symbol",
+      "saving": "Lagrer…",
+      "updateDraft": "Oppdater utkast",
+      "cancel": "Avbryt",
+      "productPlaceholder": "Velg…",
+      "taxPlaceholder": "MVA…",
+      "noTax": "Ingen"
     },
     "pdfLanguages": {
       "en": "Engelsk",
@@ -1178,7 +1192,47 @@
       "date": "Dato",
       "method": "Betalingsmåte",
       "reference": "Referanse",
-      "note": "Merknad"
+      "note": "Merknad",
+      "title": "Legg til betaling ({due} utestående)",
+      "referencePlaceholder": "Transaksjonsreferanse",
+      "notePlaceholder": "Valgfritt notat",
+      "record": "Registrer betaling",
+      "recorded": "Betaling registrert.",
+      "failed": "Kunne ikke legge til betalingen.",
+      "methods": {
+        "bankTransfer": "Bankoverføring",
+        "cash": "Kontant",
+        "card": "Kort",
+        "check": "Sjekk",
+        "payPal": "PayPal",
+        "other": "Annet"
+      }
+    },
+    "changedMeanwhile": "Fakturaen ble endret mens den ble utstedt, og ble derfor ikke utstedt. Last inn siden på nytt og utsted den igjen.",
+    "types": {
+      "INVOICE": "Faktura",
+      "CREDIT_NOTE": "Kreditnota",
+      "PROFORMA": "Proforma"
+    },
+    "totals": {
+      "title": "Summer",
+      "subtotal": "Delsum",
+      "discount": "Rabatt",
+      "vat": "MVA {rate}",
+      "total": "Totalt"
+    },
+    "email": {
+      "title": "Send faktura på e-post",
+      "to": "Til",
+      "subject": "Emne (valgfritt)",
+      "subjectPlaceholder": "Eget emne",
+      "message": "Melding (valgfritt)",
+      "messagePlaceholder": "Melding som skal være med",
+      "send": "Send",
+      "sending": "Sender…",
+      "toRequired": "E-postadresse må fylles ut.",
+      "sent": "Fakturaen ble sendt på e-post.",
+      "failed": "Kunne ikke sende e-posten."
     }
   },
   "InvoicesAdminPage": {

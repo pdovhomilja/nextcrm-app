@@ -1152,7 +1152,21 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "variableSymbol": "Variable Symbol",
-      "pdfLanguage": "PDF language"
+      "pdfLanguage": "PDF language",
+      "accountRequired": "Please select an account",
+      "lineItemRequired": "At least one line item is required",
+      "created": "Invoice created",
+      "updated": "Invoice updated",
+      "saveFailed": "Failed to save invoice",
+      "accountPlaceholder": "Select account...",
+      "seriesPlaceholder": "Select series...",
+      "variableSymbolPlaceholder": "Variable symbol",
+      "saving": "Saving...",
+      "updateDraft": "Update Draft",
+      "cancel": "Cancel",
+      "productPlaceholder": "Select...",
+      "taxPlaceholder": "Tax...",
+      "noTax": "None"
     },
     "pdfLanguages": {
       "en": "English",
@@ -1178,7 +1192,47 @@
       "date": "Date",
       "method": "Method",
       "reference": "Reference",
-      "note": "Note"
+      "note": "Note",
+      "title": "Add Payment ({due} due)",
+      "referencePlaceholder": "Transaction reference",
+      "notePlaceholder": "Optional note",
+      "record": "Record Payment",
+      "recorded": "Payment recorded",
+      "failed": "Failed to add payment",
+      "methods": {
+        "bankTransfer": "Bank Transfer",
+        "cash": "Cash",
+        "card": "Card",
+        "check": "Check",
+        "payPal": "PayPal",
+        "other": "Other"
+      }
+    },
+    "changedMeanwhile": "This invoice was changed while it was being issued, so it was not issued. Reload the page and issue it again.",
+    "types": {
+      "INVOICE": "Invoice",
+      "CREDIT_NOTE": "Credit note",
+      "PROFORMA": "Proforma"
+    },
+    "totals": {
+      "title": "Totals",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "vat": "VAT {rate}",
+      "total": "Total"
+    },
+    "email": {
+      "title": "Send Invoice by Email",
+      "to": "To",
+      "subject": "Subject (optional)",
+      "subjectPlaceholder": "Custom subject line",
+      "message": "Message (optional)",
+      "messagePlaceholder": "Optional message to include",
+      "send": "Send",
+      "sending": "Sending...",
+      "toRequired": "Email address is required",
+      "sent": "Invoice sent by email",
+      "failed": "Failed to send email"
     }
   },
   "InvoicesAdminPage": {

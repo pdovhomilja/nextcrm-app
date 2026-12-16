@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 
@@ -27,6 +28,7 @@ function computeLineTotals(line: LineItemValues) {
 }
 
 export function TotalsPanel({ lineItems, currency, locale }: TotalsPanelProps) {
+  const t = useTranslations("InvoicesPage.totals");
   const totals = useMemo(() => {
     let subtotal = 0;
     let vatTotal = 0;
@@ -72,16 +74,16 @@ export function TotalsPanel({ lineItems, currency, locale }: TotalsPanelProps) {
   return (
     <Card>
       <CardHeader className="pb-3">
-        <CardTitle className="text-base">Totals</CardTitle>
+        <CardTitle className="text-base">{t("title")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-2 text-sm">
         <div className="flex justify-between">
-          <span className="text-muted-foreground">Subtotal</span>
+          <span className="text-muted-foreground">{t("subtotal")}</span>
           <span className="font-mono">{fmt(totals.subtotal)}</span>
         </div>
         {totals.discountTotal > 0 && (
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Discount</span>
+            <span className="text-muted-foreground">{t("discount")}</span>
             <span className="font-mono text-red-600">
               -{fmt(totals.discountTotal)}
             </span>
@@ -89,13 +91,15 @@ export function TotalsPanel({ lineItems, currency, locale }: TotalsPanelProps) {
         )}
         {totals.vatBreakdown.map((b) => (
           <div key={b.rate} className="flex justify-between">
-            <span className="text-muted-foreground">VAT {b.rate}%</span>
+            <span className="text-muted-foreground">
+              {t("vat", { rate: (b.rate / 100).toLocaleString(locale, { style: "percent", maximumFractionDigits: 2 }) })}
+            </span>
             <span className="font-mono">{fmt(b.vat)}</span>
           </div>
         ))}
         <Separator />
         <div className="flex justify-between font-semibold text-base">
-          <span>Total</span>
+          <span>{t("total")}</span>
           <span className="font-mono">{fmt(totals.grandTotal)}</span>
         </div>
       </CardContent>

@@ -1155,7 +1155,21 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "variableSymbol": "Variabilní symbol",
-      "pdfLanguage": "Jazyk PDF"
+      "pdfLanguage": "Jazyk PDF",
+      "accountRequired": "Vyberte firmu.",
+      "lineItemRequired": "Je potřeba alespoň jedna položka.",
+      "created": "Faktura byla vytvořena.",
+      "updated": "Faktura byla úspěšně aktualizována.",
+      "saveFailed": "Fakturu se nepodařilo uložit.",
+      "accountPlaceholder": "Vyberte firmu…",
+      "seriesPlaceholder": "Vyberte řadu…",
+      "variableSymbolPlaceholder": "Variabilní symbol",
+      "saving": "Ukládání…",
+      "updateDraft": "Aktualizovat koncept",
+      "cancel": "Zrušit",
+      "productPlaceholder": "Vyberte…",
+      "taxPlaceholder": "DPH…",
+      "noTax": "Bez DPH"
     },
     "pdfLanguages": {
       "en": "Angličtina",
@@ -1181,7 +1195,47 @@
       "date": "Datum",
       "method": "Způsob platby",
       "reference": "Reference",
-      "note": "Poznámka"
+      "note": "Poznámka",
+      "title": "Přidat platbu (k úhradě {due})",
+      "referencePlaceholder": "Reference transakce",
+      "notePlaceholder": "Nepovinná poznámka",
+      "record": "Zaznamenat platbu",
+      "recorded": "Platba byla zaznamenána.",
+      "failed": "Platbu se nepodařilo přidat.",
+      "methods": {
+        "bankTransfer": "Bankovní převod",
+        "cash": "Hotově",
+        "card": "Kartou",
+        "check": "Šekem",
+        "payPal": "PayPal",
+        "other": "Jiný"
+      }
+    },
+    "changedMeanwhile": "Faktura se během vystavování změnila, a proto nebyla vystavena. Obnovte stránku a vystavte ji znovu.",
+    "types": {
+      "INVOICE": "Faktura",
+      "CREDIT_NOTE": "Dobropis",
+      "PROFORMA": "Zálohová faktura"
+    },
+    "totals": {
+      "title": "Součty",
+      "subtotal": "Mezisoučet",
+      "discount": "Sleva",
+      "vat": "DPH {rate}",
+      "total": "Celkem"
+    },
+    "email": {
+      "title": "Odeslat fakturu e-mailem",
+      "to": "Komu",
+      "subject": "Předmět (nepovinné)",
+      "subjectPlaceholder": "Vlastní předmět",
+      "message": "Zpráva (nepovinné)",
+      "messagePlaceholder": "Zpráva, kterou chcete připojit",
+      "send": "Odeslat",
+      "sending": "Odesílání…",
+      "toRequired": "Zadejte e-mailovou adresu.",
+      "sent": "Faktura byla odeslána e-mailem.",
+      "failed": "E-mail se nepodařilo odeslat."
     }
   },
   "InvoicesAdminPage": {

@@ -1152,7 +1152,21 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "variableSymbol": "الرمز المتغير",
-      "pdfLanguage": "لغة ملف PDF"
+      "pdfLanguage": "لغة ملف PDF",
+      "accountRequired": "يرجى اختيار شركة.",
+      "lineItemRequired": "يلزم بند واحد على الأقل.",
+      "created": "تم إنشاء الفاتورة.",
+      "updated": "تم تحديث الفاتورة.",
+      "saveFailed": "تعذّر حفظ الفاتورة.",
+      "accountPlaceholder": "اختر شركة…",
+      "seriesPlaceholder": "اختر السلسلة…",
+      "variableSymbolPlaceholder": "الرمز المتغير",
+      "saving": "جارٍ الحفظ…",
+      "updateDraft": "تحديث المسودة",
+      "cancel": "إلغاء",
+      "productPlaceholder": "اختر…",
+      "taxPlaceholder": "الضريبة…",
+      "noTax": "بدون"
     },
     "pdfLanguages": {
       "en": "الإنجليزية",
@@ -1178,7 +1192,47 @@
       "date": "التاريخ",
       "method": "الطريقة",
       "reference": "المرجع",
-      "note": "ملاحظة"
+      "note": "ملاحظة",
+      "title": "إضافة دفعة (المستحق {due})",
+      "referencePlaceholder": "مرجع المعاملة",
+      "notePlaceholder": "ملاحظة اختيارية",
+      "record": "تسجيل الدفعة",
+      "recorded": "تم تسجيل الدفعة.",
+      "failed": "تعذّرت إضافة الدفعة.",
+      "methods": {
+        "bankTransfer": "تحويل بنكي",
+        "cash": "نقدًا",
+        "card": "بطاقة",
+        "check": "شيك",
+        "payPal": "PayPal",
+        "other": "أخرى"
+      }
+    },
+    "changedMeanwhile": "تغيّرت الفاتورة أثناء إصدارها، لذلك لم تُصدر. أعد تحميل الصفحة وأصدرها مرة أخرى.",
+    "types": {
+      "INVOICE": "فاتورة",
+      "CREDIT_NOTE": "إشعار دائن",
+      "PROFORMA": "فاتورة مبدئية"
+    },
+    "totals": {
+      "title": "الإجماليات",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "vat": "ضريبة القيمة المضافة {rate}",
+      "total": "الإجمالي"
+    },
+    "email": {
+      "title": "إرسال الفاتورة بالبريد الإلكتروني",
+      "to": "إلى",
+      "subject": "الموضوع (اختياري)",
+      "subjectPlaceholder": "موضوع مخصص",
+      "message": "الرسالة (اختياري)",
+      "messagePlaceholder": "رسالة تُرفق بالبريد",
+      "send": "إرسال",
+      "sending": "جارٍ الإرسال…",
+      "toRequired": "عنوان البريد الإلكتروني مطلوب.",
+      "sent": "تم إرسال الفاتورة بالبريد الإلكتروني.",
+      "failed": "تعذّر إرسال البريد الإلكتروني."
     }
   },
   "InvoicesAdminPage": {
