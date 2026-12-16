@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { listErrorText } from "@/lib/list-action-error";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -98,7 +99,7 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                {new Date(activity.date).toLocaleString()}
+                {formatInAppTimeZone(activity.date, "YYYY-MM-DD HH:mm")}
               </TooltipContent>
             </Tooltip>
             <Button

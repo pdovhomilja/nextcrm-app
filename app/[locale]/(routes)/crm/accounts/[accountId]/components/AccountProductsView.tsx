@@ -27,6 +27,9 @@ import AssignProductForm from "./AssignProductForm";
 import { removeAssignment } from "@/actions/crm/account-products/remove-assignment";
 import { listErrorText } from "@/lib/list-action-error";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { Decimal } from "@prisma/client/runtime/client";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
 
 import type { getAllCrmData } from "@/actions/crm/get-crm-data";
 
@@ -76,7 +79,7 @@ const AccountProductsView = ({
     if (price == null) return "-";
     const num = typeof price === "number" ? price : Number(price);
     const curr = item.currency || item.product?.currency || "EUR";
-    return `${num.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${curr}`;
+    return formatCurrency(new Decimal(num), curr, intlLocale(appLocale(locale)));
   };
 
   const formatDate = (date: string | Date | null | undefined) => {
