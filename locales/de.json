@@ -587,6 +587,7 @@
       "skipped": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
       "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
       "failed": "Import fehlgeschlagen",
+        "failedRows": "Zeilen mit Fehlern: {rows}",
       "done": "Fertig"
     }
   },
@@ -1881,7 +1882,7 @@
         "more": "…und {count} weitere",
         "noValidRows": "Keine gültigen Zeilen zum Import. Gehen Sie zurück und passen Sie die Zuordnung an.",
         "result": "Importiert: {imported}, übersprungen: {skipped}",
-        "resultErrors": "Fehler: {errors}",
+        "resultErrors": "Zeilen mit Fehlern: {rows}",
         "back": "Zurück",
         "next": "Weiter",
         "importing": "Wird importiert…",
@@ -2434,5 +2435,52 @@
     "saveChanges": "Änderungen speichern",
     "log": "Aktivität erfassen",
     "durationPlaceholder": "z. B. 30"
+  },
+  "FileUploader": {
+    "title": "Datei hochladen",
+    "description": "Wählen Sie eine Datei zum Hochladen aus",
+    "requesting": "Upload-URL wird angefordert...",
+    "uploading": "Wird hochgeladen...",
+    "dragDrop": "Datei hierher ziehen oder zum Hochladen klicken",
+    "dropHere": "Datei hier ablegen",
+    "maxSize": "Max. {size} MB",
+    "failed": "Hochladen fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
+  "ProjectDelete": {
+    "trigger": "Projekt löschen",
+    "title": "Projekt löschen",
+    "description": "Möchten Sie dieses Projekt wirklich löschen? Es kann nicht wiederhergestellt werden. Alle Aufgaben werden ebenfalls gelöscht.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "deleting": "Wird gelöscht...",
+    "deleted": "Projekt {name} wurde erfolgreich gelöscht",
+    "failed": "Beim Löschen des Projekts ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "ActivityView": {
+    "title": "Aktivitäten",
+    "empty": "Noch keine Aktivitäten. Erfassen Sie einen Anruf, ein Meeting oder eine Notiz.",
+    "loading": "Wird geladen...",
+    "loadMore": "Mehr laden",
+    "deleted": "Aktivität gelöscht",
+    "deleteFailed": "Die Aktivität konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+    "deleteTitle": "Aktivität löschen?",
+    "deleteDescription": "Dadurch wird „{title}“ endgültig gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "outcomeLabel": "Ergebnis:"
+  },
+  "DocumentDetail": {
+    "retried": "Anreicherung erneut gestartet",
+    "retryFailed": "Anreicherung konnte nicht erneut gestartet werden",
+    "retry": "Erneut versuchen",
+    "summary": "Zusammenfassung",
+    "type": "Typ",
+    "version": "Version",
+    "created": "Erstellt",
+    "account": "Konto",
+    "versionHistory": "Versionsverlauf",
+    "current": "Aktuell",
+    "versionN": "Version {version}",
+    "by": "von {name}"
   }
 }

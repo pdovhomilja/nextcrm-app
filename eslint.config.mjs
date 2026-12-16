@@ -83,7 +83,11 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/documents/components/{bulk-upload-modal,modal-dropzone}.tsx",
   "app/[[]locale]/(routes)/crm/products/components/ImportProductsDialog.tsx",
   "components/modals/ImportTargetsModal.tsx",
-  "components/crm/activities/ActivityForm.tsx",
+  "components/crm/activities/{ActivityForm,ActivityEntry,ActivitiesView}.tsx",
+  "components/modals/upload-file-modal.tsx",
+  "components/ui/{minio-uploader,file-uploader-dropzone}.tsx",
+  "app/[[]locale]/(routes)/projects/boards/[[]boardId]/dialogs/DeleteProject.tsx",
+  "app/[[]locale]/(routes)/documents/components/document-detail-panel.tsx",
 ];
 
 // Text between tags, text props (placeholder, title, emptyText, ...), toasts, zod messages,

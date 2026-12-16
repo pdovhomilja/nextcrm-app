@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner";
 import { TrashIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import React, { useEffect, useState } from "react";
 import { deleteProject } from "@/actions/projects/delete-project";
@@ -23,6 +24,7 @@ type Props = {
 };
 
 const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
+  const t = useTranslations("ProjectDelete");
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -45,12 +47,12 @@ const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
     try {
       const result = await deleteProject(boardId);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(t("failed"));
       } else {
-        toast.success(`Project: ${boardName} deleted successfully`);
+        toast.success(t("deleted", { name: boardName }));
       }
     } catch (error) {
-      toast.error("Something went wrong while deleting project. Please try again.");
+      toast.error(t("failed"));
     } finally {
       setOpen(false);
       setIsLoading(false);
@@ -64,17 +66,16 @@ const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
       <DialogTrigger>
         <Button className="px-2" variant={"destructive"} asChild>
           <div className="px-3 gap-2">
-            Delete project
+            {t("trigger")}
             <TrashIcon size={15} />
           </div>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Delete project</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete this project? You will not be able
-            to recover it. All tasks will be deleted as well.
+            {t("description")}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
@@ -82,10 +83,10 @@ const DeleteProjectDialog = ({ boardId, boardName }: Props) => {
             variant="outline"
             onClick={() => setOpen(false)}
           >
-            Cancel
+            {t("cancel")}
           </Button>
           <Button variant="destructive" onClick={onDelete}>
-            {isLoading ? "Deleting..." : "Delete"}
+            {isLoading ? t("deleting") : t("delete")}
           </Button>
         </DialogFooter>
       </DialogContent>

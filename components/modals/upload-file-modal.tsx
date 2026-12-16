@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Dialog,
   DialogContent,
@@ -20,9 +21,10 @@ export default function UploadFileModal({
   isOpen,
   onClose,
   children,
-  title = "Upload File",
-  description = "Select a file to upload",
+  title,
+  description,
 }: ModalProps) {
+  const t = useTranslations("FileUploader");
   const onChange = (open: boolean) => {
     if (!open) {
       onClose();
@@ -33,8 +35,8 @@ export default function UploadFileModal({
     <Dialog open={isOpen} onOpenChange={onChange}>
       <DialogContent className="max-w-3xl overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>{description}</DialogDescription>
+          <DialogTitle>{title ?? t("title")}</DialogTitle>
+          <DialogDescription>{description ?? t("description")}</DialogDescription>
         </DialogHeader>
         <div className="mt-6">{children}</div>
       </DialogContent>

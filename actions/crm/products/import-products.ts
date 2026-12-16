@@ -10,7 +10,7 @@ const MAX_ROWS = 500;
 
 export async function importProducts(
   formData: FormData
-): Promise<{ imported: number; skipped: number; errors: string[] }> {
+): Promise<{ imported: number; skipped: number; errors: number[] }> {
   let actor;
   try {
     actor = await requireRole(["manager", "admin"]);
@@ -49,32 +49,33 @@ export async function importProducts(
   const seenSkus = new Set<string>();
 
   const valid: any[] = [];
-  const errors: string[] = [];
+  // Row numbers of rejected rows; the UI shows a translated summary.
+  const errors: number[] = [];
 
   data.forEach((row, index) => {
     const rowNum = index + 2;
 
     const missing = REQUIRED_FIELDS.filter((f) => !row[f]?.trim());
     if (missing.length > 0) {
-      errors.push(`Row ${rowNum}: missing required fields: ${missing.join(", ")}`);
+      errors.push(rowNum);
       return;
     }
 
     const type = row.type?.trim().toUpperCase();
     if (type !== "PRODUCT" && type !== "SERVICE") {
-      errors.push(`Row ${rowNum}: invalid type "${row.type}" (must be PRODUCT or SERVICE)`);
+      errors.push(rowNum);
       return;
     }
 
     const currency = row.currency?.trim().toUpperCase();
     if (!currencyCodes.has(currency)) {
-      errors.push(`Row ${rowNum}: unknown currency "${row.currency}"`);
+      errors.push(rowNum);
       return;
     }
 
     const unitPrice = parseFloat(row.unit_price);
     if (isNaN(unitPrice) || unitPrice < 0) {
-      errors.push(`Row ${rowNum}: invalid unit_price "${row.unit_price}"`);
+      errors.push(rowNum);
       return;
     }
 
@@ -82,7 +83,7 @@ export async function importProducts(
     if (row.unit_cost?.trim()) {
       unitCost = parseFloat(row.unit_cost);
       if (isNaN(unitCost) || unitCost < 0) {
-        errors.push(`Row ${rowNum}: invalid unit_cost "${row.unit_cost}"`);
+        errors.push(rowNum);
         return;
       }
     }
@@ -91,7 +92,7 @@ export async function importProducts(
     if (row.tax_rate?.trim()) {
       taxRate = parseFloat(row.tax_rate);
       if (isNaN(taxRate) || taxRate < 0 || taxRate > 100) {
-        errors.push(`Row ${rowNum}: invalid tax_rate "${row.tax_rate}" (must be 0-100)`);
+        errors.push(rowNum);
         return;
       }
     }
@@ -100,11 +101,11 @@ export async function importProducts(
     if (sku) {
       const skuLower = sku.toLowerCase();
       if (existingSkuSet.has(skuLower)) {
-        errors.push(`Row ${rowNum}: SKU "${sku}" already exists`);
+        errors.push(rowNum);
         return;
       }
       if (seenSkus.has(skuLower)) {
-        errors.push(`Row ${rowNum}: duplicate SKU "${sku}" in file`);
+        errors.push(rowNum);
         return;
       }
       seenSkus.add(skuLower);
@@ -114,7 +115,7 @@ export async function importProducts(
     if (row.category?.trim()) {
       categoryId = categoryMap.get(row.category.trim().toLowerCase());
       if (!categoryId) {
-        errors.push(`Row ${rowNum}: unknown category "${row.category}"`);
+        errors.push(rowNum);
         return;
       }
     }
@@ -124,7 +125,7 @@ export async function importProducts(
     if (isRecurring) {
       billingPeriod = row.billing_period?.trim().toUpperCase();
       if (!["MONTHLY", "QUARTERLY", "ANNUALLY", "ONE_TIME"].includes(billingPeriod || "")) {
-        errors.push(`Row ${rowNum}: recurring product requires valid billing_period (MONTHLY, QUARTERLY, ANNUALLY, ONE_TIME)`);
+        errors.push(rowNum);
         return;
       }
     }

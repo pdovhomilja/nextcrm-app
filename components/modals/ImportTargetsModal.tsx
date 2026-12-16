@@ -154,13 +154,13 @@ const ImportTargetsModal = () => {
     try {
       const { imported, skipped, errors } = await importTargets(formData);
       toast.success(
-        ti("result", { imported, skipped }) + (errors.length > 0 ? ` ${ti("resultErrors", { errors: errors.slice(0, 3).join("; ") })}` : "")
+        ti("result", { imported, skipped }) + (errors.length > 0 ? ` ${ti("resultErrors", { rows: errors.join(", ") })}` : "")
       );
       setOpen(false);
       resetState();
       router.refresh();
-    } catch (error: any) {
-      toast.error(error?.message || c("somethingWentWrong"));
+    } catch {
+      toast.error(c("somethingWentWrong"));
     } finally {
       setIsLoading(false);
     }

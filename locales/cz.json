@@ -587,6 +587,7 @@
       "skipped": "{count, plural, one {Přeskočen # řádek} few {Přeskočeny # řádky} other {Přeskočeno # řádků}}",
       "errors": "{count, plural, one {# chyba} few {# chyby} other {# chyb}}",
       "failed": "Import se nezdařil",
+        "failedRows": "Řádky s chybami: {rows}",
       "done": "Hotovo"
     }
   },
@@ -1881,7 +1882,7 @@
         "more": "…a {count} dalších",
         "noValidRows": "Žádný řádek nelze importovat. Vraťte se a upravte přiřazení sloupců.",
         "result": "Importováno: {imported}, přeskočeno: {skipped}",
-        "resultErrors": "Chyby: {errors}",
+        "resultErrors": "Řádky s chybami: {rows}",
         "back": "Zpět",
         "next": "Další",
         "importing": "Importuji…",
@@ -2434,5 +2435,52 @@
     "saveChanges": "Uložit změny",
     "log": "Zaznamenat aktivitu",
     "durationPlaceholder": "např. 30"
+  },
+  "FileUploader": {
+    "title": "Nahrát soubor",
+    "description": "Vyberte soubor k nahrání",
+    "requesting": "Žádám o adresu pro nahrání...",
+    "uploading": "Nahrávání...",
+    "dragDrop": "Přetáhněte soubor nebo klikněte pro nahrání",
+    "dropHere": "Pusťte soubor sem",
+    "maxSize": "Max. {size} MB",
+    "failed": "Nahrání se nezdařilo. Zkuste to prosím znovu."
+  },
+  "ProjectDelete": {
+    "trigger": "Smazat projekt",
+    "title": "Smazat projekt",
+    "description": "Opravdu chcete tento projekt smazat? Nebude možné jej obnovit. Smažou se také všechny úkoly.",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "deleting": "Mazání...",
+    "deleted": "Projekt {name} byl úspěšně smazán",
+    "failed": "Při mazání projektu se něco pokazilo. Zkuste to prosím znovu."
+  },
+  "ActivityView": {
+    "title": "Aktivity",
+    "empty": "Zatím žádné aktivity. Zaznamenejte hovor, schůzku nebo poznámku.",
+    "loading": "Načítání...",
+    "loadMore": "Načíst další",
+    "deleted": "Aktivita byla smazána",
+    "deleteFailed": "Aktivitu se nepodařilo smazat. Zkuste to prosím znovu.",
+    "deleteTitle": "Smazat aktivitu?",
+    "deleteDescription": "Tím trvale smažete „{title}“. Tuto akci nelze vrátit zpět.",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "outcomeLabel": "Výsledek:"
+  },
+  "DocumentDetail": {
+    "retried": "Obohacení bylo spuštěno znovu",
+    "retryFailed": "Opakování obohacení se nezdařilo",
+    "retry": "Zkusit znovu",
+    "summary": "Shrnutí",
+    "type": "Typ",
+    "version": "Verze",
+    "created": "Vytvořeno",
+    "account": "Účet",
+    "versionHistory": "Historie verzí",
+    "current": "Aktuální",
+    "versionN": "Verze {version}",
+    "by": "autor {name}"
   }
 }

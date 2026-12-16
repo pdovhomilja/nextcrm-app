@@ -587,6 +587,7 @@
       "skipped": "{count, plural, one {# rad hoppet over} other {# rader hoppet over}}",
       "errors": "{count, plural, one {# feil} other {# feil}}",
       "failed": "Importen mislyktes",
+        "failedRows": "Rader med feil: {rows}",
       "done": "Ferdig"
     }
   },
@@ -1881,7 +1882,7 @@
         "more": "…og {count} til",
         "noValidRows": "Ingen gyldige rader å importere. Gå tilbake og juster koblingen av kolonner.",
         "result": "Importert: {imported}, hoppet over: {skipped}",
-        "resultErrors": "Feil: {errors}",
+        "resultErrors": "Rader med feil: {rows}",
         "back": "Tilbake",
         "next": "Neste",
         "importing": "Importerer…",
@@ -2434,5 +2435,52 @@
     "saveChanges": "Lagre endringer",
     "log": "Registrer aktivitet",
     "durationPlaceholder": "f.eks. 30"
+  },
+  "FileUploader": {
+    "title": "Last opp fil",
+    "description": "Velg en fil å laste opp",
+    "requesting": "Ber om opplastingsadresse...",
+    "uploading": "Laster opp...",
+    "dragDrop": "Dra og slipp, eller klikk for å laste opp",
+    "dropHere": "Slipp filen her",
+    "maxSize": "Maks {size} MB",
+    "failed": "Opplastingen mislyktes. Prøv igjen."
+  },
+  "ProjectDelete": {
+    "trigger": "Slett prosjekt",
+    "title": "Slett prosjekt",
+    "description": "Er du sikker på at du vil slette dette prosjektet? Det kan ikke gjenopprettes. Alle oppgaver slettes også.",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "deleting": "Sletter...",
+    "deleted": "Prosjektet {name} ble slettet",
+    "failed": "Noe gikk galt under sletting av prosjektet. Prøv igjen."
+  },
+  "ActivityView": {
+    "title": "Aktiviteter",
+    "empty": "Ingen aktiviteter ennå. Logg en samtale, et møte eller et notat.",
+    "loading": "Laster...",
+    "loadMore": "Last inn mer",
+    "deleted": "Aktiviteten ble slettet",
+    "deleteFailed": "Kunne ikke slette aktiviteten. Prøv igjen.",
+    "deleteTitle": "Slette aktiviteten?",
+    "deleteDescription": "Dette sletter «{title}» permanent. Handlingen kan ikke angres.",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "outcomeLabel": "Utfall:"
+  },
+  "DocumentDetail": {
+    "retried": "Berikelse startet på nytt",
+    "retryFailed": "Kunne ikke starte berikelsen på nytt",
+    "retry": "Prøv igjen",
+    "summary": "Sammendrag",
+    "type": "Type",
+    "version": "Versjon",
+    "created": "Opprettet",
+    "account": "Konto",
+    "versionHistory": "Versjonshistorikk",
+    "current": "Gjeldende",
+    "versionN": "Versjon {version}",
+    "by": "av {name}"
   }
 }

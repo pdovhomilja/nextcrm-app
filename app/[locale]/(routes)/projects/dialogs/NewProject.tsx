@@ -50,6 +50,7 @@ const NewProjectDialog = () => {
   const t = useTranslations("ProjectsPage");
   const v = useTranslations("Validation");
   const tTable = useTranslations("DataTable");
+  const tCommon = useTranslations("Common");
 
   const formSchema = z.object({
     title: z.string().min(3).max(255),
@@ -83,8 +84,8 @@ const NewProjectDialog = () => {
       } else {
         toast.success(t("newProject.created", { title: data.title }));
       }
-    } catch (error: any) {
-      toast.error(error?.message);
+    } catch {
+      toast.error(tCommon("somethingWentWrong"));
     } finally {
       setIsLoading(false);
       setOpen(false);

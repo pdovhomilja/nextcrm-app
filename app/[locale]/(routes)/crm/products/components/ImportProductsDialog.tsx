@@ -32,7 +32,8 @@ const CSV_TEMPLATE = `name,sku,type,category,description,unit_price,unit_cost,cu
 type ImportResult = {
   imported: number;
   skipped: number;
-  errors: string[];
+  errors: number[];
+  failed?: boolean;
 };
 
 export function ImportProductsDialog() {
@@ -125,9 +126,8 @@ export function ImportProductsDialog() {
       formData.append("file", file);
       const res = await importProducts(formData);
       setResult(res);
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : ti("failed");
-      setResult({ imported: 0, skipped: 0, errors: [message] });
+    } catch {
+      setResult({ imported: 0, skipped: 0, errors: [], failed: true });
     } finally {
       setIsImporting(false);
     }
@@ -224,6 +224,12 @@ export function ImportProductsDialog() {
                   </span>
                 </div>
               )}
+              {result.failed && (
+                <div className="flex items-center gap-2 text-red-600">
+                  <XCircle className="h-5 w-5" />
+                  <span className="text-sm font-medium">{ti("failed")}</span>
+                </div>
+              )}
               {result.errors.length > 0 && (
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-red-600">
@@ -233,11 +239,9 @@ export function ImportProductsDialog() {
                     </span>
                   </div>
                   <div className="max-h-40 overflow-y-auto rounded-md border bg-red-50 p-3 dark:bg-red-950/20">
-                    {result.errors.map((err, i) => (
-                      <p key={i} className="text-xs text-red-700 dark:text-red-400">
-                        {err}
-                      </p>
-                    ))}
+                    <p className="text-xs text-red-700 dark:text-red-400">
+                      {ti("failedRows", { rows: result.errors.join(", ") })}
+                    </p>
                   </div>
                 </div>
               )}
