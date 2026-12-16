@@ -722,6 +722,21 @@ describe("a number that an invoice already has", () => {
     expect(numbers).toEqual(["0001", "0002", "0003", "06-0001", "06-0002", "06-0003", "06-0004", "06-0005", "0004", "0005"].map((n) => `${tag}-2027-${n}`));
   });
 
+  it("is after the highest one of the new template after an edit, not in an older hole", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}-{YYYY}-{MM}-{####}`, "MONTHLY");
+    // 0005 was skipped once; 0040 is the last one issued this year
+    await prismadb.invoices.createMany({
+      data: [1, 2, 3, 4, ...Array.from({ length: 35 }, (_, i) => i + 6)].map((n) => ({
+        accountId: testAccountId, createdBy: mockSessionUser.id, currency: "USD", seriesId: id, status: "ISSUED" as const, number: `${tag}-2027-${String(n).padStart(4, "0")}`,
+      })),
+    });
+    jest.setSystemTime(new Date("2027-06-10T10:00:00Z"));
+    const res = await PATCH(new NextRequest("http://localhost/", { method: "PATCH", body: JSON.stringify({ prefixTemplate: `${tag}-{YYYY}-{####}`, resetPolicy: "YEARLY" }) }), { params: Promise.resolve({ id }) });
+    expect(res.status).toBe(200);
+    expect(await issue(id, "2027-06-10T11:00:00Z")).toBe(`${tag}-2027-0041`);
+  });
+
   it("is given to both invoices of a pair issued at the same moment, one after the other", async () => {
     const tag = newTag();
     const one = await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY");

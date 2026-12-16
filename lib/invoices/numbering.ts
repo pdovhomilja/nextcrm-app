@@ -38,6 +38,20 @@ async function firstFreeCounter(tx: TxClient, counter: number, numberFor: (count
   }
 }
 
+/** The highest running number an invoice already has with this template in the month and year of `date` (UTC), or 0. */
+export async function highestUsedCounter(tx: TxClient, template: string, date: Date): Promise<number> {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const [before, after] = template
+    .replace(/\{MM\}/g, month)
+    .split(/\{#+\}/)
+    .map((part) => formatNumber(part, date.getUTCFullYear(), 0));
+  const used = await tx.invoices.findMany({ where: { number: { startsWith: before, endsWith: after } }, select: { number: true } });
+  const counters = used
+    .map(({ number }) => (number ?? "").slice(before.length, (number ?? "").length - after.length))
+    .filter((counter) => /^\d+$/.test(counter));
+  return Math.max(0, ...counters.map(Number));
+}
+
 /**
  * The next number of the series; call it in a Serializable transaction. The UTC date decides the month and year.
  * A series saved before templates were checked keeps working: without a running number it gets one at the end,
