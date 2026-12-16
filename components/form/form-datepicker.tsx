@@ -84,7 +84,7 @@ export const FormDatePicker = forwardRef<HTMLInputElement, FormDatePickerProps>(
                 disabled={pending || disabled}
                 variant={"outline"}
                 className={cn(
-                  "w-[280px] justify-start text-start font-normal",
+                  "w-full max-w-[280px] justify-start text-start font-normal",
                   !date && "text-muted-foreground"
                 )}
               >
