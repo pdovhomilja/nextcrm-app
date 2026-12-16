@@ -917,6 +917,21 @@
       "typeFailed": "Typ se nepodařilo změnit",
       "linked": "{count, plural, one {K firmě přiřazen {count} dokument} few {K firmě přiřazeny {count} dokumenty} other {K firmě přiřazeno {count} dokumentů}}",
       "linkFailed": "Dokumenty se nepodařilo přiřadit"
+    },
+    "upload": {
+      "title": "Nahrát dokumenty",
+      "drop": "Přetáhněte soubory sem nebo klikněte a vyberte je",
+      "accepted": "PDF, DOCX, DOC, TXT, obrázky – každý nejvýše {size}",
+      "uploadAnyway": "Přesto nahrát",
+      "skip": "Přeskočit",
+      "done": "Nahráno",
+      "skipped": "Přeskočeno",
+      "failed": "Nahrání se nezdařilo",
+      "count": "Nahráno {done}/{total}",
+      "uploading": "Nahrávání…",
+      "uploadAll": "Nahrát vše",
+      "uploaded": "Dokument byl úspěšně nahrán.",
+      "saveFailed": "Dokument se nepodařilo uložit."
     }
   },
   "EmployeesPage": {

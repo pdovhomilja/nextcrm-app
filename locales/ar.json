@@ -914,6 +914,21 @@
       "typeFailed": "تعذّر تغيير النوع",
       "linked": "تم ربط {count, plural, one {مستند واحد} two {مستندين} few {{count} مستندات} many {{count} مستندًا} other {{count} مستند}} بالحساب",
       "linkFailed": "تعذّر ربط المستندات"
+    },
+    "upload": {
+      "title": "رفع المستندات",
+      "drop": "اسحب الملفات إلى هنا أو انقر للاختيار",
+      "accepted": "PDF وDOCX وDOC وTXT والصور – حتى {size} لكل ملف",
+      "uploadAnyway": "ارفعه على أي حال",
+      "skip": "تخطٍّ",
+      "done": "تم الرفع",
+      "skipped": "تم التخطي",
+      "failed": "فشل الرفع",
+      "count": "تم رفع {done}/{total}",
+      "uploading": "جارٍ الرفع…",
+      "uploadAll": "رفع الكل",
+      "uploaded": "تم رفع المستند بنجاح.",
+      "saveFailed": "تعذّر حفظ المستند."
     }
   },
   "EmployeesPage": {

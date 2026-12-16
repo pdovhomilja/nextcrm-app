@@ -914,6 +914,21 @@
       "typeFailed": "Kunne ikke endre typen",
       "linked": "{count, plural, one {{count} dokument} other {{count} dokumenter}} knyttet til kunden",
       "linkFailed": "Kunne ikke knytte dokumentene"
+    },
+    "upload": {
+      "title": "Last opp dokumenter",
+      "drop": "Slipp filer her eller klikk for å velge",
+      "accepted": "PDF, DOCX, DOC, TXT, bilder – opptil {size} hver",
+      "uploadAnyway": "Last opp likevel",
+      "skip": "Hopp over",
+      "done": "Lastet opp",
+      "skipped": "Hoppet over",
+      "failed": "Opplastingen mislyktes",
+      "count": "{done}/{total} lastet opp",
+      "uploading": "Laster opp…",
+      "uploadAll": "Last opp alle",
+      "uploaded": "Dokumentet er lastet opp.",
+      "saveFailed": "Kunne ikke lagre dokumentet."
     }
   },
   "EmployeesPage": {

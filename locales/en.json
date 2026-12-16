@@ -914,6 +914,21 @@
       "typeFailed": "Failed to update type",
       "linked": "{count} document(s) linked to account",
       "linkFailed": "Failed to link documents"
+    },
+    "upload": {
+      "title": "Upload Documents",
+      "drop": "Drop files here or click to browse",
+      "accepted": "PDF, DOCX, DOC, TXT, Images — up to {size} each",
+      "uploadAnyway": "Upload anyway",
+      "skip": "Skip",
+      "done": "Uploaded",
+      "skipped": "Skipped",
+      "failed": "Upload failed",
+      "count": "{done}/{total} uploaded",
+      "uploading": "Uploading...",
+      "uploadAll": "Upload All",
+      "uploaded": "Document uploaded successfully",
+      "saveFailed": "Failed to save document"
     }
   },
   "EmployeesPage": {

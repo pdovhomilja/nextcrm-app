@@ -914,6 +914,21 @@
       "typeFailed": "Der Typ konnte nicht geändert werden",
       "linked": "{count, plural, one {{count} Dokument} other {{count} Dokumente}} mit dem Unternehmen verknüpft",
       "linkFailed": "Die Dokumente konnten nicht verknüpft werden"
+    },
+    "upload": {
+      "title": "Dokumente hochladen",
+      "drop": "Dateien hierher ziehen oder zum Auswählen klicken",
+      "accepted": "PDF, DOCX, DOC, TXT, Bilder – jeweils bis {size}",
+      "uploadAnyway": "Trotzdem hochladen",
+      "skip": "Überspringen",
+      "done": "Hochgeladen",
+      "skipped": "Übersprungen",
+      "failed": "Hochladen fehlgeschlagen",
+      "count": "{done}/{total} hochgeladen",
+      "uploading": "Wird hochgeladen…",
+      "uploadAll": "Alle hochladen",
+      "uploaded": "Dokument wurde hochgeladen.",
+      "saveFailed": "Das Dokument konnte nicht gespeichert werden."
     }
   },
   "EmployeesPage": {
