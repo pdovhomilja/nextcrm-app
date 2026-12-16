@@ -9,7 +9,7 @@ import { labels, priorities, statuses } from "../data/data";
 import { Task } from "../data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { useTranslations } from "next-intl";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -43,7 +43,7 @@ export const getColumns = (t: Translate): ColumnDef<Task>[] => [
     ),
     cell: ({ row }) => (
       <div className="w-[80px]">
-        {moment(row.getValue("dueDateAt")).format("YY-MM-DD")}
+        {formatInAppTimeZone(row.getValue("dueDateAt") as Date | null, "YY-MM-DD")}
       </div>
     ),
     enableSorting: false,

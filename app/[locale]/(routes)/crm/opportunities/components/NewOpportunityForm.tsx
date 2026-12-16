@@ -126,7 +126,7 @@ export function NewOpportunityForm({
 
   const form = useForm<NewAccountFormValues>({
     resolver: zodResolver(formSchema),
-    mode: "onBlur",
+    // Check on submit: an error shown on blur moved the date buttons under the mouse and lost the click
     defaultValues: {
       sales_stage: selectedStage ? selectedStage : "",
       account: accountId ? accountId : "",

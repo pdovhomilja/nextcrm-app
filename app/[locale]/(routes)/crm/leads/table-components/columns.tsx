@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Lead } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { useTranslations } from "next-intl";
 
 type ConfigItem = { id: string; name: string };
@@ -30,7 +30,7 @@ export const createColumns = (
     cell: ({ row }) => (
       <div className="w-[80px]">
         {row.getValue("createdAt")
-          ? moment(row.getValue("createdAt")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("createdAt") as Date | null, "YY-MM-DD")
           : "—"}
       </div>
     ),
@@ -45,7 +45,7 @@ export const createColumns = (
     cell: ({ row }) => (
       <div className="w-[80px]">
         {row.getValue("updatedAt")
-          ? moment(row.getValue("updatedAt")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("updatedAt") as Date | null, "YY-MM-DD")
           : "—"}
       </div>
     ),

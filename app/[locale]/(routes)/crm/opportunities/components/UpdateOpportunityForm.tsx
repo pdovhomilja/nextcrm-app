@@ -86,7 +86,7 @@ export function UpdateOpportunityForm({
 
   const form = useForm<any>({
     resolver: zodResolver(formSchema),
-    mode: "onBlur",
+    // Check on submit: an error shown on blur moved the date buttons under the mouse and lost the click
     defaultValues: {
       ...initialData,
       delivery_deadline: initialData.delivery_deadline ?? undefined,
