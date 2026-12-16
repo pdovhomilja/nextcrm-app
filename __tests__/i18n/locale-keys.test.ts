@@ -4,7 +4,6 @@ import de from "../../locales/de.json";
 import nb from "../../locales/nb.json";
 import uk from "../../locales/uk.json";
 import ar from "../../locales/ar.json";
-import slice3cKeys from "./slice-3c-keys.json";
 
 type Tree = { [key: string]: string | Tree };
 
@@ -27,15 +26,11 @@ const others: Record<string, Record<string, string>> = {
   ar: flatten(ar as Tree),
 };
 
-// Values that are the same word or a brand name in that language.
-const SAME_AS_ENGLISH: Record<string, string[]> = {
-  cz: [],
-  de: ["CampaignsPage.targets.importDialog.fields.position", "ActivityForm.status"],
-  nb: ["ActivityForm.type", "ActivityForm.status"],
-  uk: [],
-  ar: [],
-};
-const BRANDS = /\.importDialog\.fields\.social_(linkedin|x|instagram|facebook)$/;
+// Keys whose value is legitimately the same as English in that language: brand names, codes
+// (SKU, IBAN), loanwords that are the normal word there (de "Status", "Dashboard"). Reviewed by hand;
+// a missing translation must be translated in the locale file, not added here.
+import sameAsEnglish from "./same-as-english.json";
+const SAME_AS_ENGLISH: Record<string, string[]> = sameAsEnglish;
 
 describe("locale files", () => {
   test.each(Object.keys(others))("%s has exactly the keys of en.json", (locale) => {
@@ -49,16 +44,15 @@ describe("locale files", () => {
     expect(Object.keys(values).filter((k) => values[k].trim() === "")).toEqual([]);
   });
 
-  test.each(Object.keys(others))(
-    "%s translates every slice 3c key (differs from English)",
-    (locale) => {
-      const untranslated = slice3cKeys.filter(
-        (k) =>
-          others[locale][k] === english[k] &&
-          !BRANDS.test(k) &&
-          !SAME_AS_ENGLISH[locale].includes(k),
-      );
-      expect(untranslated).toEqual([]);
-    },
-  );
+  test.each(Object.keys(others))("%s translates every key (differs from English)", (locale) => {
+    const untranslated = Object.keys(english).filter(
+      (k) => others[locale][k] === english[k] && !SAME_AS_ENGLISH[locale].includes(k),
+    );
+    expect(untranslated).toEqual([]);
+  });
+
+  test.each(Object.keys(others))("%s allowlist has no stale entries", (locale) => {
+    const stale = SAME_AS_ENGLISH[locale].filter((k) => others[locale][k] !== english[k]);
+    expect(stale).toEqual([]);
+  });
 });
