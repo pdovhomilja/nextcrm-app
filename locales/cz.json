@@ -75,10 +75,7 @@
     "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} ar {Arabština} other {Neznámý}}"
   },
   "CrmModuleMenuComponent": {
-    "menuTitle": "Obchod",
-    "cardDescription": "Vytvořte si účet přihlášením pomocí",
-    "label": "Jazyk",
-    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} other {Neznámý}}"
+    "menuTitle": "Obchod"
   },
   "Common": {
     "success": "Úspěch",
