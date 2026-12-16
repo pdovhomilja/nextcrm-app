@@ -737,6 +737,32 @@ describe("a number that an invoice already has", () => {
     expect(await issue(id, "2027-06-10T11:00:00Z")).toBe(`${tag}-2027-0041`);
   });
 
+  const editTo = async (id: string, prefixTemplate: string, resetPolicy: string) => {
+    jest.setSystemTime(new Date("2027-06-10T10:00:00Z"));
+    const res = await PATCH(new NextRequest("http://localhost/", { method: "PATCH", body: JSON.stringify({ prefixTemplate, resetPolicy }) }), { params: Promise.resolve({ id }) });
+    expect(res.status).toBe(200);
+  };
+  const addNumbers = (seriesId: string, numbers: string[]) =>
+    prismadb.invoices.createMany({
+      data: numbers.map((number) => ({ accountId: testAccountId, createdBy: mockSessionUser.id, currency: "USD", seriesId, status: "ISSUED" as const, number })),
+    });
+
+  it("leaves out a number too long for the counter when it goes on after an edit", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}-{YYYY}-{MM}-{####}`, "MONTHLY");
+    await addNumbers(id, [`${tag}-2027-0001`, `${tag}-2027-0002`, `${tag}-2027-0003`, `${tag}-2027-9999999999`]);
+    await editTo(id, `${tag}-{YYYY}-{####}`, "YEARLY");
+    expect(await issue(id, "2027-06-10T11:00:00Z")).toBe(`${tag}-2027-0004`);
+  });
+
+  it("reads _ in a template as itself when it goes on after an edit", async () => {
+    const tag = newTag();
+    const id = await addSeries(`${tag}_{YYYY}-{MM}-{####}`, "MONTHLY");
+    await addNumbers(id, [`${tag}_2027-0001`, `${tag}_2027-0002`, `${tag}_2027-0003`, `${tag}X2027-0050`]);
+    await editTo(id, `${tag}_{YYYY}-{####}`, "YEARLY");
+    expect(await issue(id, "2027-06-10T11:00:00Z")).toBe(`${tag}_2027-0004`);
+  });
+
   it("is given to both invoices of a pair issued at the same moment, one after the other", async () => {
     const tag = newTag();
     const one = await addSeries(`${tag}-{YYYY}-{##}`, "YEARLY");

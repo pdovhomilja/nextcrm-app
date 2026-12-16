@@ -38,18 +38,34 @@ async function firstFreeCounter(tx: TxClient, counter: number, numberFor: (count
   }
 }
 
+const MAX_COUNTER = 2147483647; // Invoice_Series.counter is a 4-byte integer
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 /** The highest running number an invoice already has with this template in the month and year of `date` (UTC), or 0. */
 export async function highestUsedCounter(tx: TxClient, template: string, date: Date): Promise<number> {
-  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const [before, after] = template
-    .replace(/\{MM\}/g, month)
-    .split(/\{#+\}/)
-    .map((part) => formatNumber(part, date.getUTCFullYear(), 0));
-  const used = await tx.invoices.findMany({ where: { number: { startsWith: before, endsWith: after } }, select: { number: true } });
-  const counters = used
-    .map(({ number }) => (number ?? "").slice(before.length, (number ?? "").length - after.length))
-    .filter((counter) => /^\d+$/.test(counter));
-  return Math.max(0, ...counters.map(Number));
+  const year = date.getUTCFullYear();
+  const withMonth = template.replace(/\{MM\}/g, String(date.getUTCMonth() + 1).padStart(2, "0"));
+  // The template as an exact pattern; the running number is read from its first placeholder
+  let counter: string | undefined;
+  const source = withMonth.split(/(\{YYYY\}|\{#+\})/).map((part, i) => {
+    if (i % 2 === 0) return escapeRegExp(part);
+    if (part === "{YYYY}") return String(year);
+    if (counter === undefined) {
+      counter = part;
+      return "(\\d+)";
+    }
+    return part === counter ? "\\1" : "\\d+";
+  });
+  const pattern = new RegExp(`^${source.join("")}$`);
+  // Rows narrowed by the text before the first placeholder, up to a backslash: LIKE wildcards in it only let more through
+  const prefix = withMonth.split(/\{YYYY\}|\{#+\}/)[0].split("\\")[0];
+  const used = await tx.invoices.findMany({ where: { number: { startsWith: prefix } }, select: { number: true } });
+  let highest = 0;
+  for (const { number } of used) {
+    const found = Number(pattern.exec(number ?? "")?.[1]);
+    if (found > highest && found <= MAX_COUNTER && formatNumber(withMonth, year, found) === number) highest = found;
+  }
+  return highest;
 }
 
 /**
