@@ -588,6 +588,7 @@
       "errors": "{count, plural, one {# error} other {# errors}}",
       "failed": "Import failed",
         "failedRows": "Rows with errors: {rows}",
+        "tooManyRows": "At most {max} rows per import",
       "done": "Done"
     }
   },
@@ -1723,6 +1724,8 @@
       "removeOwnAdminRole": "Cannot remove your own admin role",
       "updateRole": "Failed to update user role",
       "deleteProject": "Failed to delete project",
+      "deleteActivity": "Failed to delete activity",
+      "missingProjectId": "Project ID is missing",
       "watchProject": "Failed to watch project",
       "unwatchProject": "Failed to unwatch project",
       "deleteTask": "Failed to delete task",
@@ -1883,6 +1886,7 @@
         "noValidRows": "No valid rows to import. Go back and adjust your column mapping.",
         "result": "Imported: {imported}, Skipped: {skipped}",
         "resultErrors": "Rows with errors: {rows}",
+        "moreRows": "and {count, plural, one {# more} other {# more}}",
         "back": "Back",
         "next": "Next",
         "importing": "Importing…",

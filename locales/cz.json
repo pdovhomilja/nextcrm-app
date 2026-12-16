@@ -588,6 +588,7 @@
       "errors": "{count, plural, one {# chyba} few {# chyby} other {# chyb}}",
       "failed": "Import se nezdařil",
         "failedRows": "Řádky s chybami: {rows}",
+        "tooManyRows": "Najednou lze importovat nejvýše {max} řádků",
       "done": "Hotovo"
     }
   },
@@ -1374,7 +1375,7 @@
     "vatUnavailable": "DIČ teď nejde ověřit. Zkuste to později.",
     "vatNoPrefix": "Zadejte DIČ s kódem země, např. CZ12345678.",
     "vatNoProvider": "Ověření DIČ není k dispozici.",
-    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Log", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
+    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Protokol", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
     "registryCountry": "Země rejstříku"
   },
   "OrdersPage": {
@@ -1723,6 +1724,8 @@
       "removeOwnAdminRole": "Nemůžete sami sobě odebrat roli administrátora",
       "updateRole": "Roli uživatele se nepodařilo změnit",
       "deleteProject": "Projekt se nepodařilo smazat",
+      "deleteActivity": "Aktivitu se nepodařilo smazat",
+      "missingProjectId": "Chybí ID projektu",
       "watchProject": "Sledování projektu se nepodařilo zapnout",
       "unwatchProject": "Sledování projektu se nepodařilo vypnout",
       "deleteTask": "Úkol se nepodařilo smazat",
@@ -1883,6 +1886,7 @@
         "noValidRows": "Žádný řádek nelze importovat. Vraťte se a upravte přiřazení sloupců.",
         "result": "Importováno: {imported}, přeskočeno: {skipped}",
         "resultErrors": "Řádky s chybami: {rows}",
+        "moreRows": "a dalších {count, plural, one {# řádek} few {# řádky} many {# řádku} other {# řádků}}",
         "back": "Zpět",
         "next": "Další",
         "importing": "Importuji…",

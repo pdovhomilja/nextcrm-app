@@ -588,6 +588,7 @@
       "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
       "failed": "Import fehlgeschlagen",
         "failedRows": "Zeilen mit Fehlern: {rows}",
+        "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
       "done": "Fertig"
     }
   },
@@ -1723,6 +1724,8 @@
       "removeOwnAdminRole": "Sie können sich nicht selbst die Administratorrolle entziehen",
       "updateRole": "Die Benutzerrolle konnte nicht geändert werden",
       "deleteProject": "Das Projekt konnte nicht gelöscht werden",
+      "deleteActivity": "Aktivität konnte nicht gelöscht werden",
+      "missingProjectId": "Projekt-ID fehlt",
       "watchProject": "Die Beobachtung des Projekts konnte nicht gestartet werden",
       "unwatchProject": "Die Beobachtung des Projekts konnte nicht beendet werden",
       "deleteTask": "Die Aufgabe konnte nicht gelöscht werden",
@@ -1883,6 +1886,7 @@
         "noValidRows": "Keine gültigen Zeilen zum Import. Gehen Sie zurück und passen Sie die Zuordnung an.",
         "result": "Importiert: {imported}, übersprungen: {skipped}",
         "resultErrors": "Zeilen mit Fehlern: {rows}",
+        "moreRows": "und {count, plural, one {# weitere} other {# weitere}}",
         "back": "Zurück",
         "next": "Weiter",
         "importing": "Wird importiert…",

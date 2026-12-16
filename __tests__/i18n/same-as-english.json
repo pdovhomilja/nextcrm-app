@@ -21,7 +21,6 @@
     "InvoicesPage.payment.methods.payPal",
     "InvoicesAdminPage.settings.iban",
     "InvoicesAdminPage.settings.swift",
-    "Plugins.admin.log",
     "OrdersPage.sourceCRM",
     "PriceListsPage.sourceCrm",
     "PriceListsPage.priceFixed",

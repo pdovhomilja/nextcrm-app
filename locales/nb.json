@@ -588,6 +588,7 @@
       "errors": "{count, plural, one {# feil} other {# feil}}",
       "failed": "Importen mislyktes",
         "failedRows": "Rader med feil: {rows}",
+        "tooManyRows": "Maks {max} rader per import",
       "done": "Ferdig"
     }
   },
@@ -1723,6 +1724,8 @@
       "removeOwnAdminRole": "Du kan ikke fjerne din egen administratorrolle",
       "updateRole": "Kunne ikke endre brukerrollen",
       "deleteProject": "Kunne ikke slette prosjektet",
+      "deleteActivity": "Kunne ikke slette aktiviteten",
+      "missingProjectId": "Prosjekt-ID mangler",
       "watchProject": "Kunne ikke følge prosjektet",
       "unwatchProject": "Kunne ikke slutte å følge prosjektet",
       "deleteTask": "Kunne ikke slette oppgaven",
@@ -1883,6 +1886,7 @@
         "noValidRows": "Ingen gyldige rader å importere. Gå tilbake og juster koblingen av kolonner.",
         "result": "Importert: {imported}, hoppet over: {skipped}",
         "resultErrors": "Rader med feil: {rows}",
+        "moreRows": "og {count, plural, one {# til} other {# til}}",
         "back": "Tilbake",
         "next": "Neste",
         "importing": "Importerer…",

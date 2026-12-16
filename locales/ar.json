@@ -588,6 +588,7 @@
       "errors": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
       "failed": "فشل الاستيراد",
         "failedRows": "الصفوف التي بها أخطاء: {rows}",
+        "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
       "done": "تم"
     }
   },
@@ -1827,6 +1828,8 @@
       "removeOwnAdminRole": "لا يمكنك إزالة دور المسؤول عن نفسك",
       "updateRole": "تعذّر تغيير دور المستخدم",
       "deleteProject": "تعذّر حذف المشروع",
+      "deleteActivity": "تعذّر حذف النشاط",
+      "missingProjectId": "معرّف المشروع مفقود",
       "watchProject": "تعذّرت متابعة المشروع",
       "unwatchProject": "تعذّر إيقاف متابعة المشروع",
       "deleteTask": "تعذّر حذف المهمة",
@@ -1987,6 +1990,7 @@
         "noValidRows": "لا توجد صفوف صالحة للاستيراد. ارجع وعدّل مطابقة الأعمدة.",
         "result": "تم الاستيراد: {imported}، تم التخطي: {skipped}",
         "resultErrors": "الصفوف التي بها أخطاء: {rows}",
+        "moreRows": "و{count, plural, zero {# آخر} one {# آخر} two {# آخران} few {# آخرين} many {# آخرًا} other {# آخر}}",
         "back": "رجوع",
         "next": "التالي",
         "importing": "جارٍ الاستيراد…",
