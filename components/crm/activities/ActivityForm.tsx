@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 import {
   Sheet,
   SheetContent,
@@ -58,6 +60,9 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
     (activity?.metadata as Record<string, string> | null)?.subject ?? ""
   );
   const [saving, setSaving] = useState(false);
+  const t = useTranslations("ActivityForm");
+  const c = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
 
   // Auto-set status when type changes (only in create mode)
   const handleTypeChange = (newType: ActivityType) => {
@@ -74,11 +79,11 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
-      toast.error("Title is required");
+      toast.error(t("titleRequired"));
       return;
     }
     if (!date) {
-      toast.error("Date is required");
+      toast.error(t("dateRequired"));
       return;
     }
 
@@ -110,9 +115,9 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
     setSaving(false);
 
     if (result.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
     } else if (result.data) {
-      toast.success(isEdit ? "Activity updated" : "Activity logged");
+      toast.success(isEdit ? t("updated") : t("logged"));
       onSaved(result.data as ActivityWithLinks);
       onOpenChange(false);
     }
@@ -122,38 +127,38 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="sm:max-w-[480px] overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>{isEdit ? "Edit Activity" : "Log Activity"}</SheetTitle>
+          <SheetTitle>{isEdit ? t("editTitle") : t("logTitle")}</SheetTitle>
         </SheetHeader>
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-1">
-            <Label htmlFor="activity-type">Type</Label>
+            <Label htmlFor="activity-type">{t("type")}</Label>
             <Select value={type} onValueChange={(v) => handleTypeChange(v as ActivityType)}>
               <SelectTrigger id="activity-type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="call">Call</SelectItem>
-                <SelectItem value="meeting">Meeting</SelectItem>
-                <SelectItem value="visit">Visit</SelectItem>
-                <SelectItem value="note">Note</SelectItem>
-                <SelectItem value="email">Email</SelectItem>
+                <SelectItem value="call">{t("call")}</SelectItem>
+                <SelectItem value="meeting">{t("meeting")}</SelectItem>
+                <SelectItem value="visit">{t("visit")}</SelectItem>
+                <SelectItem value="note">{t("note")}</SelectItem>
+                <SelectItem value="email">{t("email")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="activity-title">Title *</Label>
+            <Label htmlFor="activity-title">{t("title")}</Label>
             <Input
               id="activity-title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Brief description"
+              placeholder={t("titlePlaceholder")}
               required
             />
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="activity-date">Date & Time *</Label>
+            <Label htmlFor="activity-date">{t("date")}</Label>
             <Input
               id="activity-date"
               type="datetime-local"
@@ -164,22 +169,22 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
           </div>
 
           <div className="space-y-1">
-            <Label htmlFor="activity-status">Status</Label>
+            <Label htmlFor="activity-status">{t("status")}</Label>
             <Select value={status} onValueChange={(v) => setStatus(v as ActivityStatus)}>
               <SelectTrigger id="activity-status">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="scheduled">Scheduled</SelectItem>
-                <SelectItem value="completed">Completed</SelectItem>
-                <SelectItem value="cancelled">Cancelled</SelectItem>
+                <SelectItem value="scheduled">{t("scheduled")}</SelectItem>
+                <SelectItem value="completed">{t("completed")}</SelectItem>
+                <SelectItem value="cancelled">{t("cancelled")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {showDuration && (
             <div className="space-y-1">
-              <Label htmlFor="activity-duration">Duration (minutes)</Label>
+              <Label htmlFor="activity-duration">{t("duration")}</Label>
               <Input
                 id="activity-duration"
                 type="number"
@@ -193,45 +198,45 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
 
           {showOutcome && (
             <div className="space-y-1">
-              <Label htmlFor="activity-outcome">Outcome</Label>
+              <Label htmlFor="activity-outcome">{t("outcome")}</Label>
               <Input
                 id="activity-outcome"
                 value={outcome}
                 onChange={(e) => setOutcome(e.target.value)}
-                placeholder="Result of the call / meeting"
+                placeholder={t("outcomePlaceholder")}
               />
             </div>
           )}
 
           {showEmailSubject && (
             <div className="space-y-1">
-              <Label htmlFor="activity-email-subject">Email Subject</Label>
+              <Label htmlFor="activity-email-subject">{t("emailSubject")}</Label>
               <Input
                 id="activity-email-subject"
                 value={emailSubject}
                 onChange={(e) => setEmailSubject(e.target.value)}
-                placeholder="Subject line"
+                placeholder={t("emailSubjectPlaceholder")}
               />
             </div>
           )}
 
           <div className="space-y-1">
-            <Label htmlFor="activity-description">Notes</Label>
+            <Label htmlFor="activity-description">{t("notes")}</Label>
             <Textarea
               id="activity-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Additional notes..."
+              placeholder={t("notesPlaceholder")}
               rows={4}
             />
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              {c("cancel")}
             </Button>
             <Button type="submit" disabled={saving}>
-              {saving ? "Saving..." : isEdit ? "Save changes" : "Log activity"}
+              {saving ? t("saving") : isEdit ? t("saveChanges") : t("log")}
             </Button>
           </div>
         </form>

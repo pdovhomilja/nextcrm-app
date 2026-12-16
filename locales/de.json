@@ -1758,7 +1758,9 @@
       "createSection": "Der Abschnitt konnte nicht erstellt werden.",
       "noSection": "Kein Abschnitt gefunden. Legen Sie zuerst einen Abschnitt an.",
       "createTask": "Die Aufgabe konnte nicht erstellt werden.",
-      "updateTask": "Die Aufgabe konnte nicht aktualisiert werden."
+      "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
+      "createActivity": "Die Aktivität konnte nicht erfasst werden.",
+      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
     }
   },
   "CampaignsPage": {
@@ -2338,5 +2340,36 @@
     "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "url": "Geben Sie eine gültige URL ein.",
     "option": "Wählen Sie eine der Optionen."
+  },
+  "ActivityForm": {
+    "titleRequired": "Titel ist erforderlich.",
+    "dateRequired": "Datum ist erforderlich.",
+    "updated": "Aktivität aktualisiert.",
+    "logged": "Aktivität erfasst.",
+    "editTitle": "Aktivität bearbeiten",
+    "logTitle": "Aktivität erfassen",
+    "type": "Typ",
+    "call": "Anruf",
+    "meeting": "Besprechung",
+    "visit": "Besuch",
+    "note": "Notiz",
+    "email": "E-Mail",
+    "title": "Titel *",
+    "titlePlaceholder": "Kurze Beschreibung",
+    "date": "Datum und Uhrzeit *",
+    "status": "Status",
+    "scheduled": "Geplant",
+    "completed": "Abgeschlossen",
+    "cancelled": "Abgesagt",
+    "duration": "Dauer (Minuten)",
+    "outcome": "Ergebnis",
+    "outcomePlaceholder": "Ergebnis des Anrufs / der Besprechung",
+    "emailSubject": "E-Mail-Betreff",
+    "emailSubjectPlaceholder": "Betreff",
+    "notes": "Notizen",
+    "notesPlaceholder": "Weitere Notizen…",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "log": "Aktivität erfassen"
   }
 }

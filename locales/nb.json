@@ -1758,7 +1758,9 @@
       "createSection": "Kunne ikke opprette seksjonen.",
       "noSection": "Fant ingen seksjon. Opprett en seksjon først.",
       "createTask": "Kunne ikke opprette oppgaven.",
-      "updateTask": "Kunne ikke oppdatere oppgaven."
+      "updateTask": "Kunne ikke oppdatere oppgaven.",
+      "createActivity": "Kunne ikke registrere aktiviteten.",
+      "updateActivity": "Kunne ikke oppdatere aktiviteten."
     }
   },
   "CampaignsPage": {
@@ -2338,5 +2340,36 @@
     "email": "Skriv en gyldig e-postadresse.",
     "url": "Skriv en gyldig URL.",
     "option": "Velg et av alternativene."
+  },
+  "ActivityForm": {
+    "titleRequired": "Tittel må fylles ut.",
+    "dateRequired": "Dato må fylles ut.",
+    "updated": "Aktiviteten er oppdatert.",
+    "logged": "Aktiviteten er registrert.",
+    "editTitle": "Rediger aktivitet",
+    "logTitle": "Registrer aktivitet",
+    "type": "Type",
+    "call": "Samtale",
+    "meeting": "Møte",
+    "visit": "Besøk",
+    "note": "Notat",
+    "email": "E-post",
+    "title": "Tittel *",
+    "titlePlaceholder": "Kort beskrivelse",
+    "date": "Dato og klokkeslett *",
+    "status": "Status",
+    "scheduled": "Planlagt",
+    "completed": "Fullført",
+    "cancelled": "Avlyst",
+    "duration": "Varighet (minutter)",
+    "outcome": "Resultat",
+    "outcomePlaceholder": "Resultat av samtalen / møtet",
+    "emailSubject": "E-postemne",
+    "emailSubjectPlaceholder": "Emne",
+    "notes": "Notater",
+    "notesPlaceholder": "Flere notater…",
+    "saving": "Lagrer…",
+    "saveChanges": "Lagre endringer",
+    "log": "Registrer aktivitet"
   }
 }

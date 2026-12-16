@@ -1761,7 +1761,9 @@
       "createSection": "Sekci se nepodařilo vytvořit.",
       "noSection": "Projekt nemá žádnou sekci. Nejdřív sekci vytvořte.",
       "createTask": "Úkol se nepodařilo vytvořit.",
-      "updateTask": "Úkol se nepodařilo aktualizovat."
+      "updateTask": "Úkol se nepodařilo aktualizovat.",
+      "createActivity": "Aktivitu se nepodařilo zaznamenat.",
+      "updateActivity": "Aktivitu se nepodařilo aktualizovat."
     }
   },
   "CampaignsPage": {
@@ -2341,5 +2343,36 @@
     "email": "Zadejte platnou e-mailovou adresu.",
     "url": "Zadejte platnou adresu URL.",
     "option": "Vyberte jednu z možností."
+  },
+  "ActivityForm": {
+    "titleRequired": "Zadejte název.",
+    "dateRequired": "Zadejte datum.",
+    "updated": "Aktivita byla úspěšně aktualizována.",
+    "logged": "Aktivita byla zaznamenána.",
+    "editTitle": "Upravit aktivitu",
+    "logTitle": "Zaznamenat aktivitu",
+    "type": "Typ",
+    "call": "Hovor",
+    "meeting": "Schůzka",
+    "visit": "Návštěva",
+    "note": "Poznámka",
+    "email": "E-mail",
+    "title": "Název *",
+    "titlePlaceholder": "Stručný popis",
+    "date": "Datum a čas *",
+    "status": "Stav",
+    "scheduled": "Naplánováno",
+    "completed": "Dokončeno",
+    "cancelled": "Zrušeno",
+    "duration": "Délka (minuty)",
+    "outcome": "Výsledek",
+    "outcomePlaceholder": "Výsledek hovoru / schůzky",
+    "emailSubject": "Předmět e-mailu",
+    "emailSubjectPlaceholder": "Předmět",
+    "notes": "Poznámky",
+    "notesPlaceholder": "Další poznámky…",
+    "saving": "Ukládání…",
+    "saveChanges": "Uložit změny",
+    "log": "Zaznamenat aktivitu"
   }
 }

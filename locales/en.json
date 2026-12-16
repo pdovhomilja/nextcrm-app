@@ -1758,7 +1758,9 @@
       "createSection": "Failed to create section",
       "noSection": "No section found",
       "createTask": "Failed to create task",
-      "updateTask": "Failed to update task"
+      "updateTask": "Failed to update task",
+      "createActivity": "Failed to create activity",
+      "updateActivity": "Failed to update activity"
     }
   },
   "CampaignsPage": {
@@ -2338,5 +2340,36 @@
     "email": "Enter a valid email address.",
     "url": "Enter a valid URL.",
     "option": "Choose one of the options."
+  },
+  "ActivityForm": {
+    "titleRequired": "Title is required",
+    "dateRequired": "Date is required",
+    "updated": "Activity updated",
+    "logged": "Activity logged",
+    "editTitle": "Edit Activity",
+    "logTitle": "Log Activity",
+    "type": "Type",
+    "call": "Call",
+    "meeting": "Meeting",
+    "visit": "Visit",
+    "note": "Note",
+    "email": "Email",
+    "title": "Title *",
+    "titlePlaceholder": "Brief description",
+    "date": "Date & Time *",
+    "status": "Status",
+    "scheduled": "Scheduled",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "duration": "Duration (minutes)",
+    "outcome": "Outcome",
+    "outcomePlaceholder": "Result of the call / meeting",
+    "emailSubject": "Email Subject",
+    "emailSubjectPlaceholder": "Subject line",
+    "notes": "Notes",
+    "notesPlaceholder": "Additional notes...",
+    "saving": "Saving...",
+    "saveChanges": "Save changes",
+    "log": "Log activity"
   }
 }

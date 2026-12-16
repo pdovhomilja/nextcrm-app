@@ -51,6 +51,8 @@ const ACTION_FILES = [
   ...["assign-document", "delete-task"].map((f) => `actions/crm/tasks/${f}.ts`),
   "actions/crm/target-lists/remove-target-from-list.ts",
   "actions/crm/targets/convert-target.ts",
+  "actions/crm/activities/create-activity.ts",
+  "actions/crm/activities/update-activity.ts",
   ...["contacts/enrich", "contacts/enrich-bulk", "targets/enrich-bulk", "targets/[id]/contacts"].map((f) => `app/api/crm/${f}/route.ts`),
 ];
 

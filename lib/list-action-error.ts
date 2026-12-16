@@ -70,6 +70,8 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["No section found", "noSection"],
   ["Failed to create task", "createTask"],
   ["Failed to update task", "updateTask"],
+  ["Failed to create activity", "createActivity"],
+  ["Failed to update activity", "updateActivity"],
   ["Failed to update partner account", "partnerAccount"],
   ["Maximum 10 active tokens allowed per user", "maxTokens"],
   ["Unsupported IMAP port", "unsupportedImapPort"],
