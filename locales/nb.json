@@ -2432,6 +2432,7 @@
     "notesPlaceholder": "Flere notater…",
     "saving": "Lagrer…",
     "saveChanges": "Lagre endringer",
-    "log": "Registrer aktivitet"
+    "log": "Registrer aktivitet",
+    "durationPlaceholder": "f.eks. 30"
   }
 }

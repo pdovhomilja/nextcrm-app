@@ -2536,6 +2536,7 @@
     "notesPlaceholder": "ملاحظات إضافية…",
     "saving": "جارٍ الحفظ…",
     "saveChanges": "حفظ التغييرات",
-    "log": "تسجيل النشاط"
+    "log": "تسجيل النشاط",
+    "durationPlaceholder": "مثلًا 30"
   }
 }

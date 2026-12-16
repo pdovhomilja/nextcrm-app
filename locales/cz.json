@@ -2432,6 +2432,7 @@
     "notesPlaceholder": "Další poznámky…",
     "saving": "Ukládání…",
     "saveChanges": "Uložit změny",
-    "log": "Zaznamenat aktivitu"
+    "log": "Zaznamenat aktivitu",
+    "durationPlaceholder": "např. 30"
   }
 }

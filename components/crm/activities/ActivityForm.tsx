@@ -191,7 +191,7 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
                 min="1"
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
-                placeholder="e.g. 30"
+                placeholder={t("durationPlaceholder")}
               />
             </div>
           )}

@@ -2432,6 +2432,7 @@
     "notesPlaceholder": "Weitere Notizen…",
     "saving": "Wird gespeichert…",
     "saveChanges": "Änderungen speichern",
-    "log": "Aktivität erfassen"
+    "log": "Aktivität erfassen",
+    "durationPlaceholder": "z. B. 30"
   }
 }

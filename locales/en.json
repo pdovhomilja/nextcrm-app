@@ -2432,6 +2432,7 @@
     "notesPlaceholder": "Additional notes...",
     "saving": "Saving...",
     "saveChanges": "Save changes",
-    "log": "Log activity"
+    "log": "Log activity",
+    "durationPlaceholder": "e.g. 30"
   }
 }
