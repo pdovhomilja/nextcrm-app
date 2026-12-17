@@ -2646,5 +2646,43 @@
     "loadFailed": "Ähnliche Datensätze konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
     "match": "{percent} % Übereinstimmung"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Noch keine Positionen. Fügen Sie die erste hinzu.",
+    "product": "Produkt",
+    "qty": "Menge",
+    "unitPrice": "Einzelpreis",
+    "discount": "Rabatt",
+    "lineTotal": "Positionssumme",
+    "subtotal": "Zwischensumme",
+    "removed": "Position entfernt",
+    "edit": "Position bearbeiten",
+    "remove": "Position entfernen"
+  },
+  "TaskConversation": {
+    "placeholder": "Ihr Kommentar ...",
+    "add": "Hinzufügen",
+    "success": "Kommentar hinzugefügt",
+    "failed": "Beim Senden des Kommentars ist ein Fehler aufgetreten",
+    "title": "Teamunterhaltung",
+    "description": "Laden Sie Ihre Teammitglieder zur Zusammenarbeit ein."
+  },
+  "TaskDetailPage": {
+    "heading": "Aufgabendetails",
+    "property": "Eigenschaft",
+    "value": "Wert",
+    "dateDue": "Fällig am",
+    "dateModified": "Geändert am",
+    "content": "Inhalt",
+    "unknown": "Unbekannt",
+    "markAsDone": "Als erledigt markieren",
+    "editTask": "Aufgabe bearbeiten"
+  },
+  "TaskViewActions": {
+    "actions": "Aufgabenaktionen:",
+    "markDone": "Als erledigt markieren",
+    "edit": "Bearbeiten",
+    "editTitle": "Aufgabe bearbeiten",
+    "editDescription": "Aufgabendetails, Fälligkeitsdatum, Priorität, Status und zugewiesene Benutzer aktualisieren"
   }
 }

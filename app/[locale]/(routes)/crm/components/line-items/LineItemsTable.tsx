@@ -2,9 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
+import { Decimal } from "@prisma/client/runtime/client";
 import { Pencil, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
 import {
   Table,
   TableBody,
@@ -37,16 +41,6 @@ interface LineItemsTableProps {
   onEdit: (item: LineItemData) => void;
 }
 
-function formatPrice(amount: number, currency: string): string {
-  const isWhole = amount % 1 === 0;
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    minimumFractionDigits: isWhole ? 0 : 2,
-    maximumFractionDigits: isWhole ? 0 : 2,
-  }).format(amount);
-}
-
 const LineItemsTable = ({
   items,
   currency,
@@ -54,13 +48,17 @@ const LineItemsTable = ({
   onEdit,
 }: LineItemsTableProps) => {
   const router = useRouter();
+  const t = useTranslations("CrmLineItemsTable");
+  const locale = useLocale();
+  const formatPrice = (amount: number, curr: string) =>
+    formatCurrency(new Decimal(amount), curr, intlLocale(appLocale(locale)));
 
   const handleRemove = async (id: string) => {
     const result = await onRemove(id);
     if (result?.error) {
       toast.error(result.error);
     } else {
-      toast.success("Line item removed");
+      toast.success(t("removed"));
       router.refresh();
     }
   };
@@ -68,7 +66,7 @@ const LineItemsTable = ({
   if (!items || items.length === 0) {
     return (
       <p className="text-sm text-muted-foreground py-4">
-        No line items yet. Add one to get started.
+        {t("empty")}
       </p>
     );
   }
@@ -80,11 +78,11 @@ const LineItemsTable = ({
       <TableHeader>
         <TableRow>
           <TableHead className="w-10">#</TableHead>
-          <TableHead>Product</TableHead>
-          <TableHead className="w-16 text-end">Qty</TableHead>
-          <TableHead className="w-28 text-end">Unit Price</TableHead>
-          <TableHead className="w-28 text-end">Discount</TableHead>
-          <TableHead className="w-28 text-end">Line Total</TableHead>
+          <TableHead>{t("product")}</TableHead>
+          <TableHead className="w-16 text-end">{t("qty")}</TableHead>
+          <TableHead className="w-28 text-end">{t("unitPrice")}</TableHead>
+          <TableHead className="w-28 text-end">{t("discount")}</TableHead>
+          <TableHead className="w-28 text-end">{t("lineTotal")}</TableHead>
           <TableHead className="w-20"></TableHead>
         </TableRow>
       </TableHeader>
@@ -120,6 +118,7 @@ const LineItemsTable = ({
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7"
+                  aria-label={t("edit")}
                   onClick={() => onEdit(item)}
                 >
                   <Pencil className="h-3.5 w-3.5" />
@@ -128,6 +127,7 @@ const LineItemsTable = ({
                   variant="ghost"
                   size="icon"
                   className="h-7 w-7 text-destructive"
+                  aria-label={t("remove")}
                   onClick={() => handleRemove(item.id)}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ const LineItemsTable = ({
       <TableFooter>
         <TableRow>
           <TableCell colSpan={5} className="text-end font-semibold">
-            Subtotal
+            {t("subtotal")}
           </TableCell>
           <TableCell className="text-end font-bold">
             {formatPrice(subtotal, currency)}

@@ -2646,5 +2646,43 @@
     "loadFailed": "Failed to load similar records.",
     "retry": "Retry",
     "match": "{percent}% match"
+  },
+  "CrmLineItemsTable": {
+    "empty": "No line items yet. Add one to get started.",
+    "product": "Product",
+    "qty": "Qty",
+    "unitPrice": "Unit Price",
+    "discount": "Discount",
+    "lineTotal": "Line Total",
+    "subtotal": "Subtotal",
+    "removed": "Line item removed",
+    "edit": "Edit line item",
+    "remove": "Remove line item"
+  },
+  "TaskConversation": {
+    "placeholder": "Your comment ...",
+    "add": "Add",
+    "success": "Comment added",
+    "failed": "Something went wrong while sending the comment",
+    "title": "Team conversation",
+    "description": "Invite your team members to collaborate."
+  },
+  "TaskDetailPage": {
+    "heading": "Task details",
+    "property": "Property",
+    "value": "Value",
+    "dateDue": "Date due",
+    "dateModified": "Date modified",
+    "content": "Content",
+    "unknown": "Unknown",
+    "markAsDone": "Mark as done",
+    "editTask": "Edit Task"
+  },
+  "TaskViewActions": {
+    "actions": "Task Actions:",
+    "markDone": "Mark as done",
+    "edit": "Edit",
+    "editTitle": "Edit Task",
+    "editDescription": "Update task details, due date, priority, status, and assigned users"
   }
 }

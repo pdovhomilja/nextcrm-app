@@ -2646,5 +2646,43 @@
     "loadFailed": "Kunne ikke laste lignende poster.",
     "retry": "Prøv igjen",
     "match": "{percent} % treff"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Ingen linjeelementer ennå. Legg til det første.",
+    "product": "Produkt",
+    "qty": "Ant.",
+    "unitPrice": "Enhetspris",
+    "discount": "Rabatt",
+    "lineTotal": "Linjesum",
+    "subtotal": "Delsum",
+    "removed": "Linjeelement fjernet",
+    "edit": "Rediger linjeelement",
+    "remove": "Fjern linjeelement"
+  },
+  "TaskConversation": {
+    "placeholder": "Din kommentar ...",
+    "add": "Legg til",
+    "success": "Kommentar lagt til",
+    "failed": "Noe gikk galt under sending av kommentaren",
+    "title": "Teamsamtale",
+    "description": "Inviter teammedlemmene dine til å samarbeide."
+  },
+  "TaskDetailPage": {
+    "heading": "Oppgavedetaljer",
+    "property": "Egenskap",
+    "value": "Verdi",
+    "dateDue": "Frist",
+    "dateModified": "Endret",
+    "content": "Innhold",
+    "unknown": "Ukjent",
+    "markAsDone": "Merk som ferdig",
+    "editTask": "Rediger oppgave"
+  },
+  "TaskViewActions": {
+    "actions": "Oppgavehandlinger:",
+    "markDone": "Merk som ferdig",
+    "edit": "Rediger",
+    "editTitle": "Rediger oppgave",
+    "editDescription": "Oppdater oppgavedetaljer, frist, prioritet, status og tildelte brukere"
   }
 }

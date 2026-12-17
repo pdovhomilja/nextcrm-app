@@ -2750,5 +2750,43 @@
     "loadFailed": "تعذّر تحميل السجلات المشابهة.",
     "retry": "إعادة المحاولة",
     "match": "تطابق {percent}%"
+  },
+  "CrmLineItemsTable": {
+    "empty": "لا توجد بنود بعد. أضف بندًا للبدء.",
+    "product": "المنتج",
+    "qty": "الكمية",
+    "unitPrice": "سعر الوحدة",
+    "discount": "الخصم",
+    "lineTotal": "إجمالي البند",
+    "subtotal": "المجموع الفرعي",
+    "removed": "تمت إزالة البند",
+    "edit": "تعديل البند",
+    "remove": "إزالة البند"
+  },
+  "TaskConversation": {
+    "placeholder": "تعليقك ...",
+    "add": "إضافة",
+    "success": "تمت إضافة التعليق",
+    "failed": "حدث خطأ أثناء إرسال التعليق",
+    "title": "محادثة الفريق",
+    "description": "ادعُ أعضاء فريقك للتعاون."
+  },
+  "TaskDetailPage": {
+    "heading": "تفاصيل المهمة",
+    "property": "الخاصية",
+    "value": "القيمة",
+    "dateDue": "تاريخ الاستحقاق",
+    "dateModified": "تاريخ التعديل",
+    "content": "المحتوى",
+    "unknown": "غير معروف",
+    "markAsDone": "وضع علامة كمنجز",
+    "editTask": "تعديل المهمة"
+  },
+  "TaskViewActions": {
+    "actions": "إجراءات المهمة:",
+    "markDone": "وضع علامة كمنجز",
+    "edit": "تعديل",
+    "editTitle": "تعديل المهمة",
+    "editDescription": "حدّث تفاصيل المهمة وتاريخ الاستحقاق والأولوية والحالة والمستخدمين المعيّنين"
   }
 }
