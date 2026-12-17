@@ -17,10 +17,11 @@ import { getUserApiKeys } from "./actions/api-keys";
 
 const ProfilePage = async () => {
   const t = await getTranslations("ProfilePage");
+  const tCommon = await getTranslations("Common");
   const data = await getUser();
 
   if (!data) {
-    return <div>No user data.</div>;
+    return <div>{t("noUser")}</div>;
   }
 
   const llmKeys = await getUserApiKeys();
@@ -29,7 +30,7 @@ const ProfilePage = async () => {
     <Container title={t("title")} description={t("description")}>
       <div className="rounded-lg border border-border overflow-hidden">
         <ProfileHero data={data} />
-        <Suspense fallback={<div className="p-6 text-sm text-muted-foreground">Loading...</div>}>
+        <Suspense fallback={<div className="p-6 text-sm text-muted-foreground">{tCommon("loading")}</div>}>
           <ProfileTabs
             profileContent={<ProfileTabContent data={data} />}
             securityContent={<SecurityTabContent userId={data.id} />}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const MCP_CONFIG = `{
   "mcpServers": {
@@ -14,6 +15,7 @@ const MCP_CONFIG = `{
 }`;
 
 export function SkillMdCopyButton() {
+  const t = useTranslations("ProfilePage");
   const [copied, setCopied] = useState(false);
 
   function handleCopy() {
@@ -32,7 +34,7 @@ export function SkillMdCopyButton() {
       ) : (
         <Copy className="h-4 w-4" />
       )}
-      {copied ? "Copied!" : "Copy MCP Config"}
+      {copied ? t("apiTokens.copied") : t("developer.copyMcpConfig")}
     </button>
   );
 }

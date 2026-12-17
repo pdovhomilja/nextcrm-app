@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ApiKeyProvider } from "@prisma/client";
@@ -21,19 +22,19 @@ const PROVIDER_META: Record<
 > = {
   OPENAI: {
     label: "OpenAI",
-    description: "Used for GPT-4 enrichment and embeddings",
+    description: "openai",
   },
   FIRECRAWL: {
     label: "Firecrawl",
-    description: "Used for web scraping during enrichment",
+    description: "firecrawl",
   },
   ANTHROPIC: {
     label: "Anthropic",
-    description: "Claude models",
+    description: "anthropic",
   },
   GROQ: {
     label: "Groq",
-    description: "Fast inference",
+    description: "groq",
   },
 };
 
@@ -41,19 +42,21 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
   const [value, setValue] = useState("");
   const [isPending, startTransition] = useTransition();
   const meta = PROVIDER_META[status.provider];
+  const t = useTranslations("ProfilePage.llms");
+  const tCommon = useTranslations("Common");
 
   const handleSave = () => {
     if (!value.trim()) {
-      toast.error("Please enter an API key.");
+      toast.error(t("enterKey"));
       return;
     }
     startTransition(async () => {
       try {
         await upsertUserApiKey(status.provider, value.trim());
-        toast.success(`${meta.label} API key saved.`);
+        toast.success(t("saved", { provider: meta.label }));
         setValue("");
       } catch {
-        toast.error(`Failed to save ${meta.label} API key.`);
+        toast.error(t("saveFailed", { provider: meta.label }));
       }
     });
   };
@@ -62,9 +65,9 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     startTransition(async () => {
       try {
         await deleteUserApiKey(status.provider);
-        toast.success(`${meta.label} API key removed.`);
+        toast.success(t("removed", { provider: meta.label }));
       } catch {
-        toast.error(`Failed to remove ${meta.label} API key.`);
+        toast.error(t("removeFailed", { provider: meta.label }));
       }
     });
   };
@@ -76,13 +79,13 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
           {meta.label}
         </h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          {meta.description}
+          {t(`providers.${meta.description}` as "providers.openai")}
         </p>
       </div>
 
       {status.higherTierActive && (
         <p className="text-xs text-muted-foreground mb-3 italic">
-          A system-wide key is active — your key is not in use.
+          {t("systemKeyActive")}
           {status.maskedKey && (
             <span className="ms-1 font-mono">{status.maskedKey}</span>
           )}
@@ -91,7 +94,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
 
       {!status.higherTierActive && status.maskedKey && (
         <p className="text-xs text-muted-foreground mb-3">
-          Current key:{" "}
+          {t("currentKey")}{" "}
           <span className="font-mono">{status.maskedKey}</span>
         </p>
       )}
@@ -99,7 +102,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
       <div className="flex items-center gap-3">
         <Input
           type="password"
-          placeholder={`Enter ${meta.label} API key`}
+          placeholder={t("placeholder", { provider: meta.label })}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           disabled={isPending}
@@ -110,7 +113,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
           onClick={handleSave}
           disabled={isPending}
         >
-          Save
+          {tCommon("save")}
         </Button>
         {status.source === "USER_SET" && (
           <Button
@@ -119,7 +122,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
             onClick={handleRemove}
             disabled={isPending}
           >
-            Remove
+            {tCommon("remove")}
           </Button>
         )}
       </div>

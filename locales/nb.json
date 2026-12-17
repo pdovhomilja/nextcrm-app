@@ -116,7 +116,10 @@
       "empty": "Fant ingen brukere."
     },
     "pickDate": "Velg dato",
-    "loading": "Laster ..."
+    "loading": "Laster ...",
+    "save": "Lagre",
+    "remove": "Fjern",
+    "preview": "Forhåndsvisning"
   },
   "LanguageSelector": {
     "english": "Engelsk",
@@ -508,6 +511,54 @@
       "createdDescription": "Kopier tokenet nå. Det vises ikke igjen.",
       "copy": "Kopier til utklippstavlen",
       "copied": "Kopiert!"
+    },
+    "noUser": "Ingen brukerdata.",
+    "security": {
+      "managedByProvider": "Passordadministrasjon håndteres av identitetsleverandøren din."
+    },
+    "developer": {
+      "skillTitle": "Claude Code-skill",
+      "skillIntro": "Last ned filen SKILL.md og legg den i mappen <code>.claude/skills/</code>. Den dokumenterer alle {count} MCP-verktøyene, slik at Claude Code kan arbeide med CRM-dataene dine.",
+      "downloadSkill": "Last ned SKILL.md",
+      "copyMcpConfig": "Kopier MCP-konfigurasjon"
+    },
+    "llms": {
+      "providers": {
+        "openai": "Brukes til GPT-4-berikelse og embeddings",
+        "firecrawl": "Brukes til web scraping under berikelse",
+        "anthropic": "Claude-modeller",
+        "groq": "Rask inferens"
+      },
+      "enterKey": "Skriv inn en API-nøkkel.",
+      "saved": "API-nøkkelen for {provider} er lagret.",
+      "saveFailed": "Kunne ikke lagre API-nøkkelen for {provider}.",
+      "removed": "API-nøkkelen for {provider} er fjernet.",
+      "removeFailed": "Kunne ikke fjerne API-nøkkelen for {provider}.",
+      "placeholder": "Skriv inn API-nøkkel for {provider}",
+      "systemKeyActive": "En systemomfattende nøkkel er aktiv – nøkkelen din brukes ikke.",
+      "currentKey": "Gjeldende nøkkel:"
+    },
+    "calendar": {
+      "connected": "Google Kalender er koblet til.",
+      "callbackError": "Tilkoblingen mislyktes – be en administrator om å sjekke serverloggene for [google-calendar-callback].",
+      "stateMismatch": "Påloggingsverifiseringen mislyktes (tilstand samsvarer ikke). Prøv å koble til på nytt.",
+      "noRefreshToken": "Google returnerte ingen oppdateringstoken. Fjern appens tilgang på myaccount.google.com/permissions, og koble til på nytt.",
+      "loadFailed": "Kunne ikke laste tilkoblinger.",
+      "disconnected": "Kalendertilkoblingen ble fjernet.",
+      "disconnectFailed": "Frakobling mislyktes.",
+      "title": "Kalendertilkoblinger",
+      "connectGoogle": "Koble til Google Kalender",
+      "empty": "Ingen kalendere er koblet til.",
+      "twoWay": "Toveis",
+      "inboundOnly": "Kun innkommende",
+      "synced": "Synkronisert {date}",
+      "waitingSync": "Venter på første synkronisering",
+      "needsReconnect": "Må kobles til på nytt",
+      "needsReconnectWithError": "Må kobles til på nytt: {error}",
+      "enableTwoWay": "Slå på toveis synkronisering",
+      "reconnect": "Koble til på nytt",
+      "disconnect": "Koble fra",
+      "disconnecting": "Kobler fra ..."
     }
   },
   "ProfileForm": {
@@ -518,7 +569,12 @@
     "photoUpdated": "Bildet er oppdatert",
     "photoUpdatedDescription": "Profilbildet ditt er oppdatert.",
     "photoError": "Feil",
-    "photoErrorDescription": "Noe gikk galt. Prøv igjen."
+    "photoErrorDescription": "Noe gikk galt. Prøv igjen.",
+    "saved": "Profilen ble lagret",
+    "namePlaceholder": "Ola Nordmann",
+    "usernamePlaceholder": "onordmann",
+    "companyPlaceholder": "Acme AS",
+    "savePhoto": "Lagre bilde"
   },
   "PasswordChangeForm": {
     "password": "Passord",

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { useTranslations } from "next-intl";
+import { mappedErrorText } from "@/lib/list-action-error";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +43,8 @@ const FormSchema = z.object({
 export function ProfileForm({ data }: ProfileFormProps) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const t = useTranslations("ProfileForm");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
 
   const router = useRouter();
 
@@ -68,14 +71,14 @@ export function ProfileForm({ data }: ProfileFormProps) {
       });
 
       if (result.error) {
-        toast.error(result.error);
+        toast.error(mappedErrorText(tTable, result.error, tCommon("somethingWentWrong")));
         return;
       }
 
-      toast.success("Profile saved successfully");
+      toast.success(t("saved"));
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong while activating your notion integration.");
+      toast.error(tCommon("somethingWentWrong"));
     } finally {
       setIsLoading(false);
     }
@@ -94,7 +97,7 @@ export function ProfileForm({ data }: ProfileFormProps) {
             <FormItem className="w-1/3">
               <FormLabel>{t("fullName")}</FormLabel>
               <FormControl>
-                <Input disabled={isLoading} placeholder="John Doe" {...field} />
+                <Input disabled={isLoading} placeholder={t("namePlaceholder")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -107,7 +110,7 @@ export function ProfileForm({ data }: ProfileFormProps) {
             <FormItem className="w-1/3">
               <FormLabel>{t("username")}</FormLabel>
               <FormControl>
-                <Input disabled={isLoading} placeholder="jdoe" {...field} />
+                <Input disabled={isLoading} placeholder={t("usernamePlaceholder")} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -122,7 +125,7 @@ export function ProfileForm({ data }: ProfileFormProps) {
               <FormControl>
                 <Input
                   disabled={isLoading}
-                  placeholder="Tesla Inc.,"
+                  placeholder={t("companyPlaceholder")}
                   {...field}
                 />
               </FormControl>

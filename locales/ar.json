@@ -116,7 +116,10 @@
       "empty": "لم يتم العثور على مستخدمين."
     },
     "pickDate": "اختر تاريخًا",
-    "loading": "جارٍ التحميل..."
+    "loading": "جارٍ التحميل...",
+    "save": "حفظ",
+    "remove": "إزالة",
+    "preview": "معاينة"
   },
   "LanguageSelector": {
     "english": "الإنجليزية",
@@ -508,6 +511,54 @@
       "createdDescription": "انسخ الرمز الآن. لن يظهر مرة أخرى.",
       "copy": "نسخ إلى الحافظة",
       "copied": "تم النسخ"
+    },
+    "noUser": "لا توجد بيانات للمستخدم.",
+    "security": {
+      "managedByProvider": "تتم إدارة كلمة المرور عبر مزوّد الهوية الخاص بك."
+    },
+    "developer": {
+      "skillTitle": "مهارة Claude Code",
+      "skillIntro": "نزّل ملف SKILL.md وضعه في المجلد <code>.claude/skills/</code>. يوثّق جميع أدوات MCP البالغ عددها {count} ليتمكن Claude Code من التعامل مع بيانات CRM الخاصة بك.",
+      "downloadSkill": "تنزيل SKILL.md",
+      "copyMcpConfig": "نسخ إعدادات MCP"
+    },
+    "llms": {
+      "providers": {
+        "openai": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات",
+        "firecrawl": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء",
+        "anthropic": "نماذج Claude",
+        "groq": "استدلال سريع"
+      },
+      "enterKey": "الرجاء إدخال مفتاح API.",
+      "saved": "تم حفظ مفتاح API لـ {provider}.",
+      "saveFailed": "تعذّر حفظ مفتاح API لـ {provider}.",
+      "removed": "تمت إزالة مفتاح API لـ {provider}.",
+      "removeFailed": "تعذّرت إزالة مفتاح API لـ {provider}.",
+      "placeholder": "أدخل مفتاح API لـ {provider}",
+      "systemKeyActive": "يوجد مفتاح على مستوى النظام قيد الاستخدام — مفتاحك غير مستخدم.",
+      "currentKey": "المفتاح الحالي:"
+    },
+    "calendar": {
+      "connected": "تم ربط تقويم Google.",
+      "callbackError": "فشل الاتصال — اطلب من المسؤول التحقق من سجلات الخادم الخاصة بـ [google-calendar-callback].",
+      "stateMismatch": "فشل التحقق من تسجيل الدخول (عدم تطابق الحالة). حاول الاتصال مرة أخرى.",
+      "noRefreshToken": "لم تُرجع Google رمز تحديث. أزل وصول هذا التطبيق من myaccount.google.com/permissions ثم اتصل مرة أخرى.",
+      "loadFailed": "تعذّر تحميل الاتصالات.",
+      "disconnected": "تمت إزالة اتصال التقويم بنجاح.",
+      "disconnectFailed": "فشل قطع الاتصال.",
+      "title": "اتصالات التقويم",
+      "connectGoogle": "ربط تقويم Google",
+      "empty": "لا توجد تقويمات مرتبطة.",
+      "twoWay": "ثنائي الاتجاه",
+      "inboundOnly": "وارد فقط",
+      "synced": "تمت المزامنة {date}",
+      "waitingSync": "في انتظار أول مزامنة",
+      "needsReconnect": "يتطلب إعادة الاتصال",
+      "needsReconnectWithError": "يتطلب إعادة الاتصال: {error}",
+      "enableTwoWay": "تفعيل المزامنة ثنائية الاتجاه",
+      "reconnect": "إعادة الاتصال",
+      "disconnect": "قطع الاتصال",
+      "disconnecting": "جارٍ قطع الاتصال..."
     }
   },
   "ProfileForm": {
@@ -518,7 +569,12 @@
     "photoUpdated": "تم تحديث الصورة",
     "photoUpdatedDescription": "تم تحديث صورة ملفك الشخصي.",
     "photoError": "خطأ",
-    "photoErrorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+    "photoErrorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "saved": "تم حفظ الملف الشخصي بنجاح",
+    "namePlaceholder": "محمد أحمد",
+    "usernamePlaceholder": "mahmed",
+    "companyPlaceholder": "شركة أكمي",
+    "savePhoto": "حفظ الصورة"
   },
   "PasswordChangeForm": {
     "password": "كلمة المرور",

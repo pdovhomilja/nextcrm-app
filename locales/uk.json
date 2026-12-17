@@ -116,7 +116,10 @@
       "empty": "Користувачів не знайдено."
     },
     "pickDate": "Виберіть дату",
-    "loading": "Завантаження..."
+    "loading": "Завантаження...",
+    "save": "Зберегти",
+    "remove": "Видалити",
+    "preview": "Попередній перегляд"
   },
   "LanguageSelector": {
     "english": "Англійська",
@@ -508,6 +511,54 @@
       "createdDescription": "Скопіюйте токен зараз. Він більше не відображатиметься.",
       "copy": "Копіювати в буфер обміну",
       "copied": "Скопійовано!"
+    },
+    "noUser": "Немає даних користувача.",
+    "security": {
+      "managedByProvider": "Керування паролем здійснюється через вашого постачальника ідентифікації."
+    },
+    "developer": {
+      "skillTitle": "Skill для Claude Code",
+      "skillIntro": "Завантажте файл SKILL.md і помістіть його в каталог <code>.claude/skills/</code>. Він описує всі {count} інструментів MCP, щоб Claude Code міг працювати з вашими даними CRM.",
+      "downloadSkill": "Завантажити SKILL.md",
+      "copyMcpConfig": "Копіювати конфігурацію MCP"
+    },
+    "llms": {
+      "providers": {
+        "openai": "Використовується для збагачення даних GPT-4 та embeddings",
+        "firecrawl": "Використовується для скрапінгу вебу під час збагачення",
+        "anthropic": "Моделі Claude",
+        "groq": "Швидкий інференс"
+      },
+      "enterKey": "Введіть ключ API.",
+      "saved": "Ключ API для {provider} збережено.",
+      "saveFailed": "Не вдалося зберегти ключ API для {provider}.",
+      "removed": "Ключ API для {provider} видалено.",
+      "removeFailed": "Не вдалося видалити ключ API для {provider}.",
+      "placeholder": "Введіть ключ API для {provider}",
+      "systemKeyActive": "Активний загальносистемний ключ — ваш ключ не використовується.",
+      "currentKey": "Поточний ключ:"
+    },
+    "calendar": {
+      "connected": "Google Calendar підключено.",
+      "callbackError": "Не вдалося підключитися — попросіть адміністратора перевірити журнали сервера для [google-calendar-callback].",
+      "stateMismatch": "Не вдалося підтвердити вхід (невідповідність стану). Спробуйте підключитися ще раз.",
+      "noRefreshToken": "Google не повернув токен оновлення. Видаліть доступ цього застосунку на myaccount.google.com/permissions, а потім підключіться знову.",
+      "loadFailed": "Не вдалося завантажити підключення.",
+      "disconnected": "Підключення календаря успішно видалено.",
+      "disconnectFailed": "Не вдалося відключити.",
+      "title": "Підключені календарі",
+      "connectGoogle": "Підключити Google Calendar",
+      "empty": "Немає підключених календарів.",
+      "twoWay": "Двосторонньо",
+      "inboundOnly": "Лише вхідна синхронізація",
+      "synced": "Синхронізовано {date}",
+      "waitingSync": "Очікування першої синхронізації",
+      "needsReconnect": "Потрібне повторне підключення",
+      "needsReconnectWithError": "Потрібне повторне підключення: {error}",
+      "enableTwoWay": "Увімкнути двосторонню синхронізацію",
+      "reconnect": "Підключити знову",
+      "disconnect": "Відключити",
+      "disconnecting": "Відключення..."
     }
   },
   "ProfileForm": {
@@ -518,7 +569,12 @@
     "photoUpdated": "Фото оновлено",
     "photoUpdatedDescription": "Ваше фото профілю було оновлено.",
     "photoError": "Помилка",
-    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз."
+    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
+    "saved": "Профіль успішно збережено",
+    "namePlaceholder": "Іван Петренко",
+    "usernamePlaceholder": "ipetrenko",
+    "companyPlaceholder": "ТОВ «Акме»",
+    "savePhoto": "Зберегти фото"
   },
   "PasswordChangeForm": {
     "password": "Пароль",
