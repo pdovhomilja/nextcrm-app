@@ -2,6 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Database } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { isolate } from "@/i18n/isolate";
 
 // Single KPI card in the demo dashboard with sample inputs
 export default function StorageQuota({
@@ -11,6 +13,7 @@ export default function StorageQuota({
   actual: number;
   title: string;
 }) {
+  const t = useTranslations("DashboardPage");
   const percent = parseFloat((100 * (actual / 2000)).toFixed(2));
 
   return (
@@ -20,12 +23,12 @@ export default function StorageQuota({
         <Database className="w-4 h-4 text-muted-foreground" />
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-medium">{actual}/MB</div>
+        <div className="text-2xl font-medium">{isolate(t("storageActual", { actual }), String(actual))}</div>
         <div className="flex justify-between mt-4">
           <p className="truncate text-sm text-muted-foreground">
-            {percent}% ({actual}MB)
+            {isolate(t("storageUsage", { percent, actual }), `${percent}`, `${actual}`)}
           </p>
-          <p className="text-sm text-muted-foreground">2000MB</p>
+          <p className="text-sm text-muted-foreground">{t("storageLimit")}</p>
         </div>
         <div className="mt-2 h-2 w-full rounded-full bg-muted overflow-hidden">
           <div

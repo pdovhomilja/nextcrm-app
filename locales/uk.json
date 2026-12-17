@@ -66,7 +66,10 @@
     "storage": "Зберігання",
     "invoices": "Рахунки",
     "campaigns": "Кампанії",
-    "targets": "Цілі"
+    "targets": "Цілі",
+    "storageActual": "{actual} МБ",
+    "storageUsage": "{percent}% ({actual} МБ)",
+    "storageLimit": "2000 МБ"
   },
   "RegisterComponent": {
     "cardTitle": "Створити новий обліковий запис",
@@ -112,7 +115,8 @@
       "search": "Шукати користувачів...",
       "empty": "Користувачів не знайдено."
     },
-    "pickDate": "Виберіть дату"
+    "pickDate": "Виберіть дату",
+    "loading": "Завантаження..."
   },
   "LanguageSelector": {
     "english": "Англійська",

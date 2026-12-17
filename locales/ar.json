@@ -66,7 +66,10 @@
     "storage": "التخزين",
     "invoices": "الفواتير",
     "campaigns": "الحملات",
-    "targets": "الأهداف"
+    "targets": "الأهداف",
+    "storageActual": "{actual} ميغابايت",
+    "storageUsage": "{percent}% ({actual} ميغابايت)",
+    "storageLimit": "2000 ميغابايت"
   },
   "RegisterComponent": {
     "cardTitle": "إنشاء حساب جديد",
@@ -112,7 +115,8 @@
       "search": "ابحث عن مستخدمين...",
       "empty": "لم يتم العثور على مستخدمين."
     },
-    "pickDate": "اختر تاريخًا"
+    "pickDate": "اختر تاريخًا",
+    "loading": "جارٍ التحميل..."
   },
   "LanguageSelector": {
     "english": "الإنجليزية",

@@ -66,7 +66,10 @@
     "storage": "Speicher",
     "invoices": "Rechnungen",
     "campaigns": "Kampagnen",
-    "targets": "Ziele"
+    "targets": "Ziele",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "2000 MB"
   },
   "RegisterComponent": {
     "cardTitle": "Neuen Account erstellen",
@@ -112,7 +115,8 @@
       "search": "Benutzer suchen...",
       "empty": "Keine Benutzer gefunden."
     },
-    "pickDate": "Datum auswählen"
+    "pickDate": "Datum auswählen",
+    "loading": "Wird geladen ..."
   },
   "LanguageSelector": {
     "english": "Englisch",
