@@ -32,6 +32,9 @@ import { updateLead } from "@/actions/crm/leads/update-lead";
 //TODO: fix all the types
 type ConfigItem = { id: string; name: string };
 
+// A sample value shown as a placeholder; it is data, not text to translate.
+const SAMPLE_COMPANY = "NextCRM Inc.";
+
 type NewTaskFormProps = {
   initialData: any;
   setOpen: (value: boolean) => void;
@@ -112,7 +115,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Johny"
+                        placeholder={c("sampleFirstName")}
                         {...field}
                       />
                     </FormControl>
@@ -129,7 +132,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Walker"
+                        placeholder={c("sampleLastName")}
                         {...field}
                       />
                     </FormControl>
@@ -148,7 +151,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="NextCRM Inc."
+                        placeholder={SAMPLE_COMPANY}
                         {...field}
                       />
                     </FormControl>
@@ -163,7 +166,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                   <FormItem>
                     <FormLabel>{t("jobTitle")}</FormLabel>
                     <FormControl>
-                      <Input disabled={form.formState.isSubmitting} placeholder="CTO" {...field} />
+                      <Input disabled={form.formState.isSubmitting} placeholder={c("samplePosition")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -215,7 +218,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                   <FormControl>
                     <Textarea
                       disabled={form.formState.isSubmitting}
-                      placeholder="New NextCRM functionality"
+                      placeholder={t("descriptionPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -232,7 +235,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormLabel>{t("leadSource")}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value ?? ""}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select source…" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={t("leadSourcePlaceholder")} /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {leadSources.map((s) => (
@@ -253,7 +256,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Johny Walker"
+                        placeholder={`${c("sampleFirstName")} ${c("sampleLastName")}`}
                         {...field}
                       />
                     </FormControl>
@@ -272,7 +275,7 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Social networks"
+                        placeholder={t("campaignPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -285,10 +288,10 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                 name="lead_type_id"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Lead Type</FormLabel>
+                    <FormLabel>{t("type")}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value ?? ""}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select type…" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={t("typePlaceholder")} /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {leadTypes.map((lt) => (
@@ -325,10 +328,10 @@ export function UpdateLeadForm({ initialData, setOpen, leadSources, leadStatuses
                 name="lead_status_id"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Lead Status</FormLabel>
+                    <FormLabel>{t("status")}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value ?? ""}>
                       <FormControl>
-                        <SelectTrigger><SelectValue placeholder="Select status…" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder={t("statusPlaceholder")} /></SelectTrigger>
                       </FormControl>
                       <SelectContent>
                         {leadStatuses.map((s) => (

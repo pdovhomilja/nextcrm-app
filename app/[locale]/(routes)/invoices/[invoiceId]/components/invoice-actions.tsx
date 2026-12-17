@@ -58,6 +58,9 @@ export function InvoiceActions({
           if (result.error === "NOT_DRAFT") {
             toast.error(t("notDraft"));
             router.refresh();
+          } else if (result.error === "CHANGED_MEANWHILE") {
+            toast.error(t("changedMeanwhile"));
+            router.refresh();
           } else {
             toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
           }

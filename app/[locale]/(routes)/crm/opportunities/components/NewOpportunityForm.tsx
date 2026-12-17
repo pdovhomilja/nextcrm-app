@@ -6,7 +6,8 @@ import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { CalendarIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -73,6 +74,7 @@ export function NewOpportunityForm({
 }: NewTaskFormProps) {
   const t = useTranslations("CrmOpportunityForm");
   const c = useTranslations("Common");
+  const locale = useLocale();
   const { data: session } = useSession();
 
   const [searchAccountValue, setSearchAccountValue] = useState<string>("");
@@ -104,7 +106,7 @@ export function NewOpportunityForm({
   const formSchema = z.object({
     name: z.string().min(1, t("nameRequired")),
     close_date: z.date({
-      message: "A expected close date is required.",
+      message: t("closeDateRequired"),
     }),
     delivery_deadline: z.date().optional(),
     description: z.string(),
@@ -124,7 +126,7 @@ export function NewOpportunityForm({
 
   const form = useForm<NewAccountFormValues>({
     resolver: zodResolver(formSchema),
-    mode: "onBlur",
+    // Check on submit: an error shown on blur moved the date buttons under the mouse and lost the click
     defaultValues: {
       sales_stage: selectedStage ? selectedStage : "",
       account: accountId ? accountId : "",
@@ -189,7 +191,7 @@ export function NewOpportunityForm({
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="New NextCRM functionality"
+                      placeholder={t("namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -214,7 +216,7 @@ export function NewOpportunityForm({
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                           ) : (
                             <span>{t("closeDatePlaceholder")}</span>
                           )}
@@ -243,7 +245,7 @@ export function NewOpportunityForm({
               name="delivery_deadline"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Delivery deadline</FormLabel>
+                  <FormLabel>{t("deliveryDeadline")}</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -255,7 +257,7 @@ export function NewOpportunityForm({
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                           ) : (
                             <span>{t("deliveryDeadlinePlaceholder")}</span>
                           )}
@@ -288,7 +290,7 @@ export function NewOpportunityForm({
                   <FormControl>
                     <Textarea
                       disabled={form.formState.isSubmitting}
-                      placeholder="New NextCRM functionality"
+                      placeholder={t("namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -462,12 +464,12 @@ export function NewOpportunityForm({
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose account " />
+                            <SelectValue placeholder={t("accountPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">
                           <Input
-                            placeholder="Search account..."
+                            placeholder={c("accountPicker.search")}
                             onChange={(e) =>
                               setSearchAccountValue(e.target.value)
                             }
@@ -488,19 +490,19 @@ export function NewOpportunityForm({
                   name="contact"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Assigned Contact</FormLabel>
+                      <FormLabel>{t("contact")}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a user to assign the account" />
+                            <SelectValue placeholder={t("contactPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">
                           <Input
-                            placeholder="Search contact..."
+                            placeholder={t("searchContact")}
                             onChange={(e) =>
                               setSearchContactValue(e.target.value)
                             }
@@ -521,14 +523,14 @@ export function NewOpportunityForm({
                   name="campaign"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>From campaign</FormLabel>
+                      <FormLabel>{t("fromCampaign")}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a campaign" />
+                            <SelectValue placeholder={t("campaignPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">

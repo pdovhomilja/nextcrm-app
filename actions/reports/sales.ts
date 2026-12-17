@@ -1,6 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
-import { groupedToChartData } from "./types";
+import { groupedToChartData, reportMonth } from "./types";
 import { getExchangeRates, convertAmount } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
@@ -83,7 +83,7 @@ export async function getOppsByMonth(
   for (const opp of opps) {
     if (!opp.created_on) continue;
     const d = new Date(opp.created_on);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const key = reportMonth(d);
     grouped[key] = (grouped[key] || 0) + 1;
   }
   return groupedToChartData(grouped, true);

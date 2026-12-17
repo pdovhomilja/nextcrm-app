@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,6 +30,9 @@ export function ContactDetailActions({
   contact,
   contactTypes,
 }: ContactDetailActionsProps) {
+  const t = useTranslations("CrmContactDetail");
+  const td = useTranslations("CrmDetail");
+  const tc = useTranslations("Common");
   const [updateOpen, setUpdateOpen] = useState(false);
 
   return (
@@ -37,9 +41,9 @@ export function ContactDetailActions({
         <SheetContent className="w-full md:max-w-[771px] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>
-              Update Contact - {contact?.first_name} {contact?.last_name}
+              {t("updateTitle", { name: [contact?.first_name, contact?.last_name].filter(Boolean).join(" ") })}
             </SheetTitle>
-            <SheetDescription>Update contact details</SheetDescription>
+            <SheetDescription>{t("updateDescription")}</SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-4">
             <UpdateContactForm
@@ -59,12 +63,12 @@ export function ContactDetailActions({
             data-testid="contact-detail-actions-btn"
           >
             <MoreHorizontal className="h-5 w-5 text-muted-foreground" />
-            <span className="sr-only">Open menu</span>
+            <span className="sr-only">{td("openMenu")}</span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[160px]">
           <DropdownMenuItem onClick={() => setUpdateOpen(true)}>
-            Update
+            {tc("update")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

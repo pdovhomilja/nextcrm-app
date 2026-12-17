@@ -1,6 +1,6 @@
 "use client";
 
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 import { ColumnDef } from "@tanstack/react-table";
 
@@ -32,7 +32,7 @@ export const getColumns = (t: Translate, locale: string): ColumnDef<AdminUser>[]
     ),
     cell: ({ row }) => (
       <div className="w-[130px]">
-        {moment(row.getValue("created_on")).format("YYYY/MM/DD-HH:mm")}
+        {formatInAppTimeZone(row.getValue("created_on") as Date | null, "YYYY/MM/DD-HH:mm")}
       </div>
     ),
     enableSorting: true,

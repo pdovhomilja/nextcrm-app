@@ -34,6 +34,12 @@ import { VatCheckButton } from "./VatCheckButton";
 import { useSession } from "@/lib/auth-client";
 import { isManagerOrAdmin, mapLegacyRole } from "@/lib/authz/roles";
 
+// Sample values shown as placeholders; they are data, not text to translate.
+const SAMPLE_NAME = "NextCRM Inc.";
+const SAMPLE_VAT = "CZ1234567890";
+const SAMPLE_STREET = "Švábova 772/18";
+const SAMPLE_PARENT = "Tesla Inc.";
+
 type Props = {
   industries: any[];
   onFinish: () => void;
@@ -151,7 +157,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="NextCRM Inc."
+                      placeholder={SAMPLE_NAME}
                       {...field}
                     />
                   </FormControl>
@@ -229,7 +235,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
             />
             {registryCountries.length > 0 && (
               <div className="flex items-center gap-2">
-                <select aria-label="Registry country" className="border rounded-md h-9 px-2 bg-background" value={registryCountry}
+                <select aria-label={p("registryCountry")} className="border rounded-md h-9 px-2 bg-background" value={registryCountry}
                   onChange={(e) => setRegistryCountry(e.target.value)}>
                   {registryCountries.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -247,7 +253,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="CZ1234567890"
+                      placeholder={SAMPLE_VAT}
                       {...field}
                     />
                   </FormControl>
@@ -268,7 +274,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Švábova 772/18"
+                        placeholder={SAMPLE_STREET}
                         {...field}
                       />
                     </FormControl>
@@ -302,7 +308,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Prague"
+                        placeholder={t("cityPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -332,7 +338,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Czechia"
+                        placeholder={t("countryPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -351,7 +357,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Švábova 772/18"
+                        placeholder={SAMPLE_STREET}
                         {...field}
                       />
                     </FormControl>
@@ -385,7 +391,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Prague"
+                        placeholder={t("cityPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -415,7 +421,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Czechia"
+                        placeholder={t("countryPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -436,7 +442,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Textarea
                         disabled={form.formState.isSubmitting}
-                        placeholder="Description"
+                        placeholder={c("description")}
                         {...field}
                       />
                     </FormControl>
@@ -472,7 +478,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Tesla Inc."
+                        placeholder={SAMPLE_PARENT}
                         {...field}
                       />
                     </FormControl>

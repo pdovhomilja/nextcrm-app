@@ -10,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Trash2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 interface Product {
   id: string;
@@ -68,6 +69,9 @@ export function LineItemsEditor({
   taxRates,
   labels,
 }: LineItemsEditorProps) {
+  const t = useTranslations("InvoicesPage");
+  const locale = useLocale();
+  const percent = (rate: string) => (parseFloat(rate) / 100).toLocaleString(locale, { style: "percent", maximumFractionDigits: 2 });
   const updateItem = (index: number, patch: Partial<LineItemRow>) => {
     const next = items.map((item, i) =>
       i === index ? { ...item, ...patch } : item
@@ -111,13 +115,13 @@ export function LineItemsEditor({
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-[1fr_2fr_80px_100px_80px_120px_80px_40px] gap-2 text-xs font-medium text-muted-foreground">
-        <span>{l.product ?? "Product"}</span>
-        <span>{l.description ?? "Description"}</span>
-        <span>{l.quantity ?? "Qty"}</span>
-        <span>{l.unitPrice ?? "Unit Price"}</span>
-        <span>{l.discount ?? "Disc %"}</span>
-        <span>{l.taxRate ?? "Tax Rate"}</span>
-        <span>{l.total ?? "Total"}</span>
+        <span>{l.product ?? t("form.product")}</span>
+        <span>{l.description ?? t("form.description")}</span>
+        <span>{l.quantity ?? t("form.quantity")}</span>
+        <span>{l.unitPrice ?? t("form.unitPrice")}</span>
+        <span>{l.discount ?? t("form.discount")}</span>
+        <span>{l.taxRate ?? t("form.taxRate")}</span>
+        <span>{l.total ?? t("form.total")}</span>
         <span />
       </div>
 
@@ -141,7 +145,7 @@ export function LineItemsEditor({
               }
             >
               <SelectTrigger className="h-9 text-xs">
-                <SelectValue placeholder="Select..." />
+                <SelectValue placeholder={t("form.productPlaceholder")} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="none">-</SelectItem>
@@ -159,7 +163,7 @@ export function LineItemsEditor({
               onChange={(e) =>
                 updateItem(index, { description: e.target.value })
               }
-              placeholder="Description"
+              placeholder={t("form.description")}
             />
 
             <Input
@@ -209,20 +213,20 @@ export function LineItemsEditor({
               }
             >
               <SelectTrigger className="h-9 text-xs">
-                <SelectValue placeholder="Tax..." />
+                <SelectValue placeholder={t("form.taxPlaceholder")} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="none">None</SelectItem>
-                {taxRates.map((t) => (
-                  <SelectItem key={t.id} value={t.id}>
-                    {t.name} ({t.rate}%)
+                <SelectItem value="none">{t("form.noTax")}</SelectItem>
+                {taxRates.map((tr) => (
+                  <SelectItem key={tr.id} value={tr.id}>
+                    {tr.name} ({percent(tr.rate)})
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
 
             <span className="text-sm font-mono text-end">
-              {lineTotal.toFixed(2)}
+              {lineTotal.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
 
             <Button
@@ -240,7 +244,7 @@ export function LineItemsEditor({
       })}
 
       <Button type="button" variant="outline" size="sm" onClick={addItem}>
-        + {l.addLine ?? "Add Line"}
+        + {l.addLine ?? t("form.addLine")}
       </Button>
     </div>
   );

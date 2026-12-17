@@ -43,6 +43,12 @@ interface UpdateAccountFormProps {
   open: (value: boolean) => void;
 }
 
+// Sample values shown as placeholders; they are data, not text to translate.
+const SAMPLE_NAME = "NextCRM Inc.";
+const SAMPLE_VAT = "CZ1234567890";
+const SAMPLE_STREET = "Švábova 772/18";
+const SAMPLE_PARENT = "Tesla Inc.";
+
 export function UpdateAccountForm({
   initialData,
   open,
@@ -179,7 +185,7 @@ export function UpdateAccountForm({
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="NextCRM Inc."
+                      placeholder={SAMPLE_NAME}
                       {...field}
                     />
                   </FormControl>
@@ -266,7 +272,7 @@ export function UpdateAccountForm({
                   <FormControl>
                     <Input
                       disabled={form.formState.isSubmitting}
-                      placeholder="CZ1234567890"
+                      placeholder={SAMPLE_VAT}
                       {...field}
                     />
                   </FormControl>
@@ -287,7 +293,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Švábova 772/18"
+                        placeholder={SAMPLE_STREET}
                         {...field}
                       />
                     </FormControl>
@@ -321,7 +327,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Prague"
+                        placeholder={t("cityPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -351,7 +357,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Czechia"
+                        placeholder={t("countryPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -370,7 +376,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Švábova 772/18"
+                        placeholder={SAMPLE_STREET}
                         {...field}
                       />
                     </FormControl>
@@ -404,7 +410,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Prague"
+                        placeholder={t("cityPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -434,7 +440,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Czechia"
+                        placeholder={t("countryPlaceholder")}
                         {...field}
                       />
                     </FormControl>
@@ -455,7 +461,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Textarea
                         disabled={form.formState.isSubmitting}
-                        placeholder="Description"
+                        placeholder={c("description")}
                         {...field}
                       />
                     </FormControl>
@@ -491,7 +497,7 @@ export function UpdateAccountForm({
                     <FormControl>
                       <Input
                         disabled={form.formState.isSubmitting}
-                        placeholder="Tesla Inc."
+                        placeholder={SAMPLE_PARENT}
                         {...field}
                       />
                     </FormControl>

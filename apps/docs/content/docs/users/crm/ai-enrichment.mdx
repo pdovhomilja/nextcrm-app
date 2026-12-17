@@ -55,7 +55,7 @@ Choose the fields and click **Start Enrichment (N fields)**.
 
 Bulk enrichment runs in the background and only fills empty fields. It never overwrites existing data, and there is no review step. Contacts enriched successfully in the last 7 days are skipped.
 
-To follow progress, open `/crm/contacts/enrichment` in your browser. The **Enrichment Jobs** page lists each contact with a status: **Pending**, **Running**, **Completed**, **Failed**, or **Skipped**. At most 5 of your bulk searches run at once, and at most 150 in an hour: 75 can start right away, and then about 75 more become free each hour. The rest shows **Pending** and starts on its own. A search that could not finish or was cancelled shows **Failed**. Failed jobs have a retry button. Refresh the page to see updates.
+To follow progress, open `/crm/contacts/enrichment` in your browser. The **Enrichment Jobs** page lists each contact with a status: **Pending**, **Running**, **Completed**, **Failed**, or **Skipped**. At most 5 of your bulk searches run at once, and at most 150 in an hour: 75 can start right away, and then about 75 more become free each hour. The rest shows **Pending** and starts on its own. A search that could not finish or was cancelled shows **Failed**. Under a failed or skipped status the page gives the reason in your language; the API and MCP return it in English, as stored. Failed jobs have a retry button. Refresh the page to see updates.
 
 ## Other AI features
 

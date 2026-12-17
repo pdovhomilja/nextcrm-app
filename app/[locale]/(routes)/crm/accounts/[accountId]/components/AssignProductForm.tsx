@@ -4,7 +4,9 @@ import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { useRef } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
+import { listErrorText } from "@/lib/list-action-error";
 import { useAction } from "@/hooks/use-action";
 import { assignProduct } from "@/actions/crm/account-products/assign-product";
 
@@ -27,16 +29,18 @@ const AssignProductForm = ({
   currencies,
 }: AssignProductFormProps) => {
   const router = useRouter();
+  const t = useTranslations("CrmAccountProductForm");
+  const tTable = useTranslations("DataTable");
   const closeRef = useRef<HTMLButtonElement>(null);
 
   const { execute, fieldErrors, isLoading } = useAction(assignProduct, {
     onSuccess: () => {
-      toast.success("Product assigned successfully");
+      toast.success(t("success"));
       closeRef.current?.click();
       router.refresh();
     },
     onError: (error) => {
-      toast.error(error);
+      toast.error(listErrorText(tTable, error));
     },
   });
 
@@ -73,34 +77,34 @@ const AssignProductForm = ({
   return (
     <FormSheet
       trigger={"+"}
-      title="Assign Product"
-      description="Assign a product or service to this account"
+      title={t("title")}
+      description={t("description")}
       onClose={closeRef}
     >
       <form action={onAction} className="space-y-4">
         <FormSelect
           id="productId"
-          label="Product"
+          label={t("product")}
           type="hidden"
           data={products.map((p) => ({ id: p.id, name: p.name }))}
           errors={fieldErrors}
         />
         <FormInput
           id="quantity"
-          label="Quantity"
+          label={t("quantity")}
           type="number"
           defaultValue="1"
           errors={fieldErrors}
         />
         <FormInput
           id="custom_price"
-          label="Custom Price (optional)"
+          label={t("customPrice")}
           type="text"
           errors={fieldErrors}
         />
         <FormSelect
           id="currency"
-          label="Currency"
+          label={t("currency")}
           type="hidden"
           data={currencies.map((c) => ({
             id: c.code,
@@ -110,36 +114,36 @@ const AssignProductForm = ({
         />
         <FormSelect
           id="status"
-          label="Status"
+          label={t("status")}
           type="hidden"
           data={[
-            { id: "ACTIVE", name: "Active" },
-            { id: "PENDING", name: "Pending" },
+            { id: "ACTIVE", name: t("statusACTIVE") },
+            { id: "PENDING", name: t("statusPENDING") },
           ]}
           errors={fieldErrors}
           defaultValue="ACTIVE"
         />
         <FormDatePicker
           id="start_date"
-          label="Start Date"
+          label={t("startDate")}
           errors={fieldErrors}
         />
         <FormDatePicker
           id="end_date"
-          label="End Date (optional)"
+          label={t("endDate")}
           errors={fieldErrors}
         />
         <FormDatePicker
           id="renewal_date"
-          label="Renewal Date (optional)"
+          label={t("renewalDate")}
           errors={fieldErrors}
         />
-        <FormTextarea id="notes" label="Notes" errors={fieldErrors} />
+        <FormTextarea id="notes" label={t("notes")} errors={fieldErrors} />
         <FormSubmit className="w-full">
           {isLoading ? (
             <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
-            "Assign"
+            t("submit")
           )}
         </FormSubmit>
       </form>

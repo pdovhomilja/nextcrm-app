@@ -16,7 +16,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("next-intl/server", () => ({
-  getTranslations: async () => (key: string) => key,
+  getTranslations: async (namespace: string) => (key: string) => `${namespace}.${key}`,
   getFormatter: async () => ({ dateTime: (d: Date) => d.toISOString() }),
 }));
 jest.mock("@/lib/auth-client", () => ({}));
@@ -249,11 +249,11 @@ const MALFORMED = "not-a-uuid";
 // Record-scoped types: the restore is the delete's write check on the deleted row (the owner, a manager or an
 // admin); partners never restore.
 const SCOPED = [
-  ["lead", getArchivedLead, getLead, restoreLead, LEAD, "crm_Leads", LeadDetailPage, "leadId", "Lead not found"],
+  ["lead", getArchivedLead, getLead, restoreLead, LEAD, "crm_Leads", LeadDetailPage, "leadId", "CrmLeadDetail.notFound"],
   ["opportunity", getArchivedOpportunity, getOpportunity, restoreOpportunity, OPP, "crm_Opportunities", OpportunityView, "opportunityId", "Opportunity not found"],
   ["contract", getArchivedContract, getContract, restoreContract, CTR, "crm_Contracts", ContractPage, "contractId", "Contract not found"],
   ["target", getArchivedTarget, getTarget, restoreTarget, TGT, "crm_Targets", TargetViewPage, "targetId", "Target not found"],
-  ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "notFound"],
+  ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "CampaignsPage.targetLists.notFound"],
 ] as const;
 
 describe.each(SCOPED)("archived %s page", (entityType, getArchived, getLive, restore, IDS, model, page, param, notFound) => {

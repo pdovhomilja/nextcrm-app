@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { useDropzone } from "react-dropzone";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,6 +55,8 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
   const [queue, setQueue] = useState<QueuedFile[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const router = useRouter();
+  const t = useTranslations("DocumentsPage.upload");
+  const locale = useLocale();
 
   const updateFile = (index: number, updates: Partial<QueuedFile>) => {
     setQueue((prev) => prev.map((f, i) => (i === index ? { ...f, ...updates } : f)));
@@ -118,7 +121,7 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
     } catch (err) {
       updateFile(index, {
         status: "error",
-        error: err instanceof Error ? err.message : "Upload failed",
+        error: t("failed"),
       });
     }
   };
@@ -174,12 +177,12 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
       <DialogTrigger asChild>
         <Button>
           <Plus className="me-2 h-4 w-4" />
-          Upload Documents
+          {t("title")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Upload Documents</DialogTitle>
+          <DialogTitle>{t("title")}</DialogTitle>
         </DialogHeader>
 
         <div
@@ -189,9 +192,9 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
           }`}
         >
           <input {...getInputProps()} />
-          <p className="font-medium">Drop files here or click to browse</p>
+          <p className="font-medium">{t("drop")}</p>
           <p className="text-sm text-muted-foreground mt-1">
-            PDF, DOCX, DOC, TXT, Images — up to 64MB each
+            {t("accepted", { size: (64).toLocaleString(locale, { style: "unit", unit: "megabyte" }) })}
           </p>
         </div>
 
@@ -205,7 +208,12 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
                 <StatusIcon status={item.status} />
                 <span className="flex-1 truncate">{item.file.name}</span>
                 <span className="text-muted-foreground text-xs">
-                  {(item.file.size / 1024 / 1024).toFixed(1)} MB
+                  {(item.file.size / 1024 / 1024).toLocaleString(locale, {
+                    style: "unit",
+                    unit: "megabyte",
+                    minimumFractionDigits: 1,
+                    maximumFractionDigits: 1,
+                  })}
                 </span>
                 {item.status === "duplicate" && (
                   <span className="flex gap-2 text-xs">
@@ -213,13 +221,13 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
                       className="text-primary underline"
                       onClick={() => uploadAnyway(index)}
                     >
-                      Upload anyway
+                      {t("uploadAnyway")}
                     </button>
                     <button
                       className="text-muted-foreground underline"
                       onClick={() => skipFile(index)}
                     >
-                      Skip
+                      {t("skip")}
                     </button>
                   </span>
                 )}
@@ -229,13 +237,13 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
                   </span>
                 )}
                 {item.status === "uploaded" && (
-                  <span className="text-xs text-green-600">Uploaded</span>
+                  <span className="text-xs text-green-600">{t("done")}</span>
                 )}
                 {item.status === "error" && (
                   <span className="text-xs text-red-600">{item.error}</span>
                 )}
                 {item.status === "skipped" && (
-                  <span className="text-xs text-muted-foreground">Skipped</span>
+                  <span className="text-xs text-muted-foreground">{t("skipped")}</span>
                 )}
               </div>
             ))}
@@ -245,11 +253,11 @@ export function BulkUploadModal({ accountId }: BulkUploadModalProps) {
         {queue.length > 0 && (
           <div className="flex justify-between items-center mt-4">
             <span className="text-sm text-muted-foreground">
-              {uploadedCount}/{queue.length} uploaded
+              {t("count", { done: uploadedCount, total: queue.length })}
             </span>
             {hasQueued && (
               <Button onClick={processQueue} disabled={isProcessing}>
-                {isProcessing ? "Uploading..." : "Upload All"}
+                {isProcessing ? t("uploading") : t("uploadAll")}
               </Button>
             )}
           </div>

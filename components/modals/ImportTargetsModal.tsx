@@ -30,12 +30,15 @@ import { Upload, Loader2 } from "lucide-react";
 type Step = "upload" | "mapping" | "preview";
 
 const SKIP_VALUE = "__skip__";
+const MAX_SHOWN_ROWS = 10;
 
 const ImportTargetsModal = () => {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const t = useTranslations("CampaignsPage.targets");
+  const ti = useTranslations("CampaignsPage.targets.importDialog");
+  const c = useTranslations("Common");
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("upload");
   const [isLoading, setIsLoading] = useState(false);
@@ -74,7 +77,7 @@ const ImportTargetsModal = () => {
       setCsvRows(rows);
       fetchSuggestedMapping(headers);
     } catch {
-      toast.error("Could not parse the selected file.");
+      toast.error(ti("parseFailed"));
     }
   };
 
@@ -124,7 +127,7 @@ const ImportTargetsModal = () => {
 
       if (!row.last_name && !row.company) {
         skipped++;
-        if (skipReasons.length < 3) skipReasons.push(`Row ${i + 2}: missing Last Name or Company`);
+        if (skipReasons.length < 3) skipReasons.push(ti("rowMissingName", { row: i + 2 }));
         continue;
       }
       valid++;
@@ -151,12 +154,14 @@ const ImportTargetsModal = () => {
 
     try {
       const { imported, skipped, errors } = await importTargets(formData);
-      toast.success(`Imported: ${imported}, Skipped: ${skipped}${errors.length > 0 ? `. Errors: ${errors.slice(0, 3).join("; ")}` : ""}`);
+      toast.success(
+        ti("result", { imported, skipped }) + (errors.length > 0 ? ` ${ti("resultErrors", { rows: errors.slice(0, MAX_SHOWN_ROWS).join(", ") })}${errors.length > MAX_SHOWN_ROWS ? ` ${ti("moreRows", { count: errors.length - MAX_SHOWN_ROWS })}` : ""}` : "")
+      );
       setOpen(false);
       resetState();
       router.refresh();
-    } catch (error: any) {
-      toast.error(error?.message || "Something went wrong");
+    } catch {
+      toast.error(c("somethingWentWrong"));
     } finally {
       setIsLoading(false);
     }
@@ -175,15 +180,15 @@ const ImportTargetsModal = () => {
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            Import Targets
+            {ti("title")}
             <span className="ms-2 text-sm font-normal text-muted-foreground">
-              Step {step === "upload" ? 1 : step === "mapping" ? 2 : 3} of 3
+              {ti("step", { step: step === "upload" ? 1 : step === "mapping" ? 2 : 3, total: 3 })}
             </span>
           </DialogTitle>
           <DialogDescription>
-            {step === "upload" && "Select a CSV or Excel (.xlsx) file to import targets."}
-            {step === "mapping" && "Map your CSV columns to target fields. AI has pre-filled suggestions — adjust as needed."}
-            {step === "preview" && "Review the import summary before proceeding."}
+            {step === "upload" && ti("uploadDescription")}
+            {step === "mapping" && ti("mappingDescription")}
+            {step === "preview" && ti("previewDescription")}
           </DialogDescription>
         </DialogHeader>
 
@@ -202,11 +207,11 @@ const ImportTargetsModal = () => {
                 variant="outline"
                 onClick={() => fileInputRef.current?.click()}
               >
-                Select file
+                {ti("selectFile")}
               </Button>
               {selectedFile && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Selected: {selectedFile.name}
+                  {ti("selected", { name: selectedFile.name })}
                 </p>
               )}
             </div>
@@ -219,18 +224,18 @@ const ImportTargetsModal = () => {
             {isSuggesting ? (
               <div className="flex items-center gap-2 text-muted-foreground py-8 justify-center">
                 <Loader2 className="h-5 w-5 animate-spin" />
-                <span>AI is suggesting column mappings…</span>
+                <span>{ti("suggesting")}</span>
               </div>
             ) : (
               <div className="space-y-1">
                 <div className="grid grid-cols-2 gap-2 text-xs font-medium text-muted-foreground px-1 pb-1">
-                  <span>CRM Field</span>
-                  <span>CSV Column</span>
+                  <span>{ti("crmField")}</span>
+                  <span>{ti("csvColumn")}</span>
                 </div>
                 {TARGET_FIELDS.map((field) => (
                   <div key={field.key} className="grid grid-cols-2 gap-2 items-center">
                     <span className="text-sm">
-                      {field.label}
+                      {ti(`fields.${field.key}`)}
                       {field.required && (
                         <span className="text-destructive ms-1">*</span>
                       )}
@@ -242,10 +247,10 @@ const ImportTargetsModal = () => {
                       }
                     >
                       <SelectTrigger className="h-8 text-sm">
-                        <SelectValue placeholder="— skip —" />
+                        <SelectValue placeholder={ti("skip")} />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value={SKIP_VALUE}>— skip —</SelectItem>
+                        <SelectItem value={SKIP_VALUE}>{ti("skip")}</SelectItem>
                         {csvHeaders.map((h) => (
                           <SelectItem key={h} value={h}>
                             {h}
@@ -256,7 +261,7 @@ const ImportTargetsModal = () => {
                   </div>
                 ))}
                 <p className="text-xs text-muted-foreground pt-1">
-                  <span className="text-destructive">*</span> last_name or company is required per row.
+                  <span className="text-destructive">*</span> {ti("requiredHint")}
                 </p>
               </div>
             )}
@@ -268,19 +273,17 @@ const ImportTargetsModal = () => {
           <div className="space-y-4 py-2">
             <div className="rounded-md border p-4 space-y-1">
               <p className="text-sm font-medium">
-                Ready to import{" "}
                 <span className="text-green-600 dark:text-green-400">
-                  {preview.valid} row{preview.valid !== 1 ? "s" : ""}
+                  {ti("ready", { count: preview.valid })}
                 </span>
                 {preview.skipped > 0 && (
                   <>
-                    {" "}— {" "}
+                    {" "}
                     <span className="text-yellow-600 dark:text-yellow-400">
-                      {preview.skipped} row{preview.skipped !== 1 ? "s" : ""} will be skipped
+                      {ti("willSkip", { count: preview.skipped })}
                     </span>
                   </>
                 )}
-                .
               </p>
               {preview.skipReasons.length > 0 && (
                 <ul className="text-xs text-muted-foreground list-disc list-inside space-y-0.5 pt-1">
@@ -288,14 +291,14 @@ const ImportTargetsModal = () => {
                     <li key={i}>{r}</li>
                   ))}
                   {preview.skipped > preview.skipReasons.length && (
-                    <li>…and {preview.skipped - preview.skipReasons.length} more</li>
+                    <li>{ti("more", { count: preview.skipped - preview.skipReasons.length })}</li>
                   )}
                 </ul>
               )}
             </div>
             {preview.valid === 0 && (
               <p className="text-sm text-destructive">
-                No valid rows to import. Go back and adjust your column mapping.
+                {ti("noValidRows")}
               </p>
             )}
           </div>
@@ -304,20 +307,20 @@ const ImportTargetsModal = () => {
         <DialogFooter className="flex gap-2 sm:gap-0">
           {step === "upload" && (
             <Button variant="outline" onClick={() => handleOpenChange(false)}>
-              Cancel
+              {c("cancel")}
             </Button>
           )}
 
           {step === "mapping" && (
             <>
               <Button variant="outline" onClick={() => setStep("upload")}>
-                Back
+                {ti("back")}
               </Button>
               <Button
                 onClick={() => setStep("preview")}
                 disabled={isSuggesting}
               >
-                Next
+                {ti("next")}
               </Button>
             </>
           )}
@@ -325,7 +328,7 @@ const ImportTargetsModal = () => {
           {step === "preview" && (
             <>
               <Button variant="outline" onClick={() => setStep("mapping")} disabled={isLoading}>
-                Back
+                {ti("back")}
               </Button>
               <Button
                 onClick={handleImport}
@@ -334,10 +337,10 @@ const ImportTargetsModal = () => {
                 {isLoading ? (
                   <>
                     <Loader2 className="h-4 w-4 me-2 animate-spin" />
-                    Importing…
+                    {ti("importing")}
                   </>
                 ) : (
-                  "Import"
+                  ti("import")
                 )}
               </Button>
             </>

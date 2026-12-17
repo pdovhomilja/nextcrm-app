@@ -7,6 +7,7 @@ import { SaveConfigDialog } from "./SaveConfigDialog";
 import { ScheduleDialog } from "./ScheduleDialog";
 import type { ReportCategory } from "@/actions/reports/types";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 type ReportToolbarProps = { category: ReportCategory; currentFilters: string };
 
@@ -17,6 +18,10 @@ export function ReportToolbar({ category, currentFilters }: ReportToolbarProps) 
 
   async function handleExportCSV() {
     const response = await fetch(`/api/reports/export?category=${category}&format=csv&${currentFilters}`);
+    if (!response.ok) {
+      toast.error(t("exportFailed"));
+      return;
+    }
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -28,6 +33,10 @@ export function ReportToolbar({ category, currentFilters }: ReportToolbarProps) 
 
   async function handleExportPDF() {
     const response = await fetch(`/api/reports/export?category=${category}&format=pdf&${currentFilters}`);
+    if (!response.ok) {
+      toast.error(t("exportFailed"));
+      return;
+    }
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

@@ -37,12 +37,15 @@ type AccountOption = {
 
 type NewContactFormProps = {
   accounts: AccountOption[];
+  /** Rows of crm_Contact_Types (CRM settings); the contact stores the id. */
+  contactTypes: { id: string; name: string }[];
   accountId?: string;
   onFinish: () => void;
 };
 
 export function NewContactForm({
   accounts,
+  contactTypes,
   accountId,
   onFinish,
 }: NewContactFormProps) {
@@ -79,7 +82,7 @@ export function NewContactForm({
 
   const form = useForm<NewAccountFormValues>({
     resolver: zodResolver(formSchema),
-    mode: "onBlur",
+    // Check on submit: an error shown on blur moved the pickers under the mouse and lost the click
     defaultValues: {
       first_name: "",
       last_name: "",
@@ -111,12 +114,6 @@ export function NewContactForm({
     if (uid && !form.getValues("assigned_to")) form.setValue("assigned_to", uid);
   }, [session, form]);
 
-  const contactType = [
-    { name: t("customer"), id: "Customer" },
-    { name: t("partner"), id: "Partner" },
-    { name: t("vendor"), id: "Vendor" },
-  ];
-
   const onSubmit = async (data: NewAccountFormValues) => {
     const { type, assigned_to, assigned_account, ...rest } = data;
     const result = await createContact({
@@ -146,7 +143,7 @@ export function NewContactForm({
                 <FormItem>
                   <FormLabel>{t("firstName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="John" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleFirstName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -159,7 +156,7 @@ export function NewContactForm({
                 <FormItem>
                   <FormLabel>{t("lastName")}</FormLabel>
                   <FormControl>
-                    <Input disabled={form.formState.isSubmitting} placeholder="Doe" {...field} />
+                    <Input disabled={form.formState.isSubmitting} placeholder={c("sampleLastName")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -413,7 +410,7 @@ export function NewContactForm({
                       <FormControl>
                         <Input
                           disabled={form.formState.isSubmitting}
-                          placeholder="CTO"
+                          placeholder={c("samplePosition")}
                           {...field}
                         />
                       </FormControl>
@@ -456,7 +453,7 @@ export function NewContactForm({
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent className="flex overflow-y-auto h-56">
-                          {contactType.map((type) => (
+                          {contactTypes.map((type) => (
                             <SelectItem key={type.id} value={type.id}>
                               {type.name}
                             </SelectItem>

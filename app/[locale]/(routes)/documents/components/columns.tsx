@@ -7,7 +7,7 @@ import { DocumentRow } from "../data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { ProcessingStatusBadge } from "./processing-status-badge";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { useTranslations } from "next-intl";
 
 const MIME_LABELS: Record<string, { name: string; className: string }> = {
@@ -62,7 +62,7 @@ export const getColumns = (t: Translate): ColumnDef<DocumentRow>[] => [
     ),
     cell: ({ row }) => (
       <div className="w-[80px] text-muted-foreground text-sm">
-        {moment(row.getValue("createdAt")).format("YY-MM-DD")}
+        {formatInAppTimeZone(row.getValue("createdAt") as Date | null, "YY-MM-DD")}
       </div>
     ),
     enableSorting: true,

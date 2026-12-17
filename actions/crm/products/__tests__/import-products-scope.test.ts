@@ -54,7 +54,7 @@ describe("importProducts role gate", () => {
     gs.mockResolvedValue({ user: { id: "m" } } as any);
     fu.mockResolvedValue({ id: "m", role: "manager" } as any);
     const res = await importProducts(makeForm());
-    expect(res.imported).toBe(1);
+    expect(res).toMatchObject({ imported: 1 });
     expect(createMany).toHaveBeenCalled();
   });
 
@@ -62,7 +62,17 @@ describe("importProducts role gate", () => {
     gs.mockResolvedValue({ user: { id: "a" } } as any);
     fu.mockResolvedValue({ id: "a", role: "admin" } as any);
     const res = await importProducts(makeForm());
-    expect(res.imported).toBe(1);
+    expect(res).toMatchObject({ imported: 1 });
     expect(createMany).toHaveBeenCalled();
+  });
+
+  it("answers with a code when the file has more than 500 rows", async () => {
+    gs.mockResolvedValue({ user: { id: "m" } } as any);
+    fu.mockResolvedValue({ id: "m", role: "manager" } as any);
+    const fd = new FormData();
+    const rows = Array.from({ length: 501 }, () => "Widget,PRODUCT,10,USD").join("\n");
+    fd.set("file", new File([`name,type,unit_price,currency\n${rows}\n`], "p.csv", { type: "text/csv" }));
+    expect(await importProducts(fd)).toEqual({ error: "TOO_MANY_ROWS", max: 500 });
+    expect(createMany).not.toHaveBeenCalled();
   });
 });

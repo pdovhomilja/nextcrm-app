@@ -9,7 +9,7 @@ import { statuses } from "../table-data/data";
 import { Lead } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { useTranslations } from "next-intl";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -23,7 +23,7 @@ export const getColumns = (t: Translate): ColumnDef<Lead>[] => [
     cell: ({ row }) => (
       <div className="w-[80px]">
         {row.getValue("createdAt")
-          ? moment(row.getValue("createdAt")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("createdAt") as Date | null, "YY-MM-DD")
           : "—"}
       </div>
     ),
@@ -38,7 +38,7 @@ export const getColumns = (t: Translate): ColumnDef<Lead>[] => [
     cell: ({ row }) => (
       <div className="w-[80px]">
         {row.getValue("updatedAt")
-          ? moment(row.getValue("updatedAt")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("updatedAt") as Date | null, "YY-MM-DD")
           : "—"}
       </div>
     ),
@@ -53,7 +53,7 @@ export const getColumns = (t: Translate): ColumnDef<Lead>[] => [
     cell: ({ row }) => (
       <div className="w-[150px]">
         {row.getValue("customerSignedDate")
-          ? moment(row.getValue("customerSignedDate")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("customerSignedDate") as Date | null, "YY-MM-DD")
           : t("CrmPage.contracts.notSigned")}
       </div>
     ),

@@ -3,6 +3,10 @@ import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { Phone, Users, FileText, Mail, MapPin, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { listErrorText } from "@/lib/list-action-error";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,14 +37,6 @@ const TYPE_ICONS = {
   visit: MapPin,
 } as const;
 
-const TYPE_LABELS = {
-  call: "Call",
-  meeting: "Meeting",
-  note: "Note",
-  email: "Email",
-  visit: "Visit",
-} as const;
-
 const STATUS_VARIANTS = {
   scheduled: "outline",
   completed: "default",
@@ -56,6 +52,10 @@ interface Props {
 }
 
 export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, entityId }: Props) {
+  const t = useTranslations("ActivityView");
+  const tf = useTranslations("ActivityForm");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
   const [editOpen, setEditOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -66,9 +66,9 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
     const result = await deleteActivity(activity.id);
     setDeleting(false);
     if (result.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
     } else {
-      toast.success("Activity deleted");
+      toast.success(t("deleted"));
       onDeleted(activity.id);
     }
   };
@@ -84,10 +84,10 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
             <p className="font-medium text-sm truncate">{activity.title}</p>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <Badge variant="outline" className="text-xs">
-                {TYPE_LABELS[activity.type]}
+                {tf(activity.type)}
               </Badge>
               <Badge variant={STATUS_VARIANTS[activity.status]} className="text-xs">
-                {activity.status}
+                {tf(activity.status)}
               </Badge>
             </div>
           </div>
@@ -95,11 +95,11 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
             <Tooltip>
               <TooltipTrigger asChild>
                 <span className="text-xs text-muted-foreground cursor-default">
-                  {formatDistanceToNow(new Date(activity.date), { addSuffix: true })}
+                  {formatDistanceToNow(new Date(activity.date), { addSuffix: true, locale: dateFnsLocale(locale) })}
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                {new Date(activity.date).toLocaleString()}
+                {formatInAppTimeZone(activity.date, "YYYY-MM-DD HH:mm")}
               </TooltipContent>
             </Tooltip>
             <Button
@@ -118,15 +118,14 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Delete activity?</AlertDialogTitle>
+                  <AlertDialogTitle>{t("deleteTitle")}</AlertDialogTitle>
                   <AlertDialogDescription>
-                    This will permanently delete &ldquo;{activity.title}&rdquo;. This action cannot
-                    be undone.
+                    {t("deleteDescription", { title: activity.title })}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction onClick={handleDelete}>Delete</AlertDialogAction>
+                  <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                  <AlertDialogAction onClick={handleDelete}>{t("delete")}</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
@@ -139,7 +138,7 @@ export function ActivityEntry({ activity, onDeleted, onUpdated, entityType, enti
         )}
         {activity.outcome && (
           <p className="text-xs text-muted-foreground mt-1">
-            <span className="font-medium">Outcome:</span> {activity.outcome}
+            <span className="font-medium">{t("outcomeLabel")}</span> {activity.outcome}
           </p>
         )}
       </div>

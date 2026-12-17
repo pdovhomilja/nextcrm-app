@@ -36,10 +36,14 @@ import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
 
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { zodErrorMap } from "@/i18n/zod-error-map";
 import { UserSearchCombobox } from "@/components/ui/user-search-combobox";
 import { createTask } from "@/actions/crm/accounts/create-task";
 
@@ -53,6 +57,11 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
   const [date, setDate] = useState<Date>();
 
   const router = useRouter();
+  const t = useTranslations("CrmTaskForm");
+  const c = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
+  const v = useTranslations("Validation");
+  const locale = useLocale();
 
 
   const formSchema = z.object({
@@ -67,7 +76,7 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: {
       account: account?.id || "",
     },
@@ -78,12 +87,12 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
     try {
       const result = await createTask(data);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New task: ${data.title}, created successfully`);
+        toast.success(t("createSuccess", { title: data.title }));
       }
-    } catch (error: any) {
-      toast.error(error?.message ?? "Something went wrong while creating the task");
+    } catch {
+      toast.error(t("createFailed"));
     } finally {
       setIsLoading(false);
       onFinish();
@@ -112,11 +121,11 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                   name="title"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New task name</FormLabel>
+                      <FormLabel>{t("name")}</FormLabel>
                       <FormControl>
                         <Input
                           disabled={isLoading}
-                          placeholder="Enter task name"
+                          placeholder={t("namePlaceholder")}
                           {...field}
                         />
                       </FormControl>
@@ -129,11 +138,11 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                   name="content"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Task description</FormLabel>
+                      <FormLabel>{t("description")}</FormLabel>
                       <FormControl>
                         <Textarea
                           disabled={isLoading}
-                          placeholder="Enter task description"
+                          placeholder={t("descriptionPlaceholder")}
                           {...field}
                         />
                       </FormControl>
@@ -146,7 +155,7 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                   name="dueDateAt"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Task due date</FormLabel>
+                      <FormLabel>{t("dueDate")}</FormLabel>
                       <FormControl>
                         <Popover>
                           <PopoverTrigger asChild>
@@ -158,9 +167,9 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                               )}
                             >
                               {field.value ? (
-                                format(field.value, "PPP")
+                                format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                               ) : (
-                                <span>Pick a date</span>
+                                <span>{c("pickDate")}</span>
                               )}
                               <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -184,12 +193,12 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                   name="user"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Assigned to</FormLabel>
+                      <FormLabel>{c("assignedTo")}</FormLabel>
                       <FormControl>
                         <UserSearchCombobox
                           value={field.value ?? ""}
                           onChange={field.onChange}
-                          placeholder="Select assigned user"
+                          placeholder={c("selectUser")}
                           disabled={isLoading}
                         />
                       </FormControl>
@@ -202,21 +211,21 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
                   name="priority"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Choose task priority</FormLabel>
+                      <FormLabel>{t("priority")}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select tasks priority" />
+                            <SelectValue placeholder={c("priorityPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="low">Low</SelectItem>
-                          <SelectItem value="medium">Medium</SelectItem>
-                          <SelectItem value="high">High</SelectItem>
-                          <SelectItem value="critical">Critical</SelectItem>
+                          <SelectItem value="low">{c("low")}</SelectItem>
+                          <SelectItem value="medium">{c("medium")}</SelectItem>
+                          <SelectItem value="high">{c("high")}</SelectItem>
+                          <SelectItem value="critical">{c("critical")}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -226,9 +235,9 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
               </div>
               <div className="flex w-full justify-end space-x-2 pt-2">
                 <SheetTrigger asChild>
-                  <Button variant={"destructive"}>Close</Button>
+                  <Button variant={"destructive"}>{c("close")}</Button>
                 </SheetTrigger>
-                <Button type="submit">Create</Button>
+                <Button type="submit">{c("create")}</Button>
               </div>
             </form>
           </Form>

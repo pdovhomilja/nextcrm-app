@@ -32,6 +32,10 @@ import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { format } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 import { CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -54,6 +58,11 @@ const UpdateTaskDialog = ({
   onDone,
 }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslations("ProjectsPage");
+  const c = useTranslations("Common");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
 
   const [isMounted, setIsMounted] = useState(false);
 
@@ -71,7 +80,7 @@ const UpdateTaskDialog = ({
   type UpdatedTaskForm = z.infer<typeof formSchema>;
 
   const form = useForm<UpdatedTaskForm>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: {
       title: initialData.title,
       user: initialData.user,
@@ -101,9 +110,9 @@ const UpdateTaskDialog = ({
         ...data,
       });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`Task: ${data.title}, updated successfully`);
+        toast.success(t("newTask.updated", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);
@@ -142,11 +151,11 @@ const UpdateTaskDialog = ({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Task - Id: {initialData.id}</FormLabel>
+                  <FormLabel>{t("newTask.idLabel", { id: initialData.id })}</FormLabel>
                   <FormControl>
                     <Input
                       disabled={isLoading}
-                      placeholder="Enter task name"
+                      placeholder={t("newTask.namePlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -159,11 +168,11 @@ const UpdateTaskDialog = ({
               name="content"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Task description</FormLabel>
+                  <FormLabel>{t("newTask.descLabel")}</FormLabel>
                   <FormControl>
                     <Textarea
                       disabled={isLoading}
-                      placeholder="Enter task description"
+                      placeholder={t("newTask.descPlaceholder")}
                       {...field}
                     />
                   </FormControl>
@@ -176,7 +185,7 @@ const UpdateTaskDialog = ({
               name="dueDateAt"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Due date</FormLabel>
+                  <FormLabel>{t("newTask.dueDateLabel")}</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -188,9 +197,9 @@ const UpdateTaskDialog = ({
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "PPP")
+                            format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                           ) : (
-                            <span>Pick a expected close date</span>
+                            <span>{c("pickDate")}</span>
                           )}
                           <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -217,12 +226,12 @@ const UpdateTaskDialog = ({
               name="user"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Assigned to</FormLabel>
+                  <FormLabel>{c("assignedTo")}</FormLabel>
                   <FormControl>
                     <UserSearchCombobox
                       value={field.value ?? ""}
                       onChange={field.onChange}
-                      placeholder="Select assigned user"
+                      placeholder={t("newTask.assignedToPlaceholder")}
                       disabled={isLoading}
                     />
                   </FormControl>
@@ -236,21 +245,21 @@ const UpdateTaskDialog = ({
               name="priority"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Choose task priority</FormLabel>
+                  <FormLabel>{c("priorityLabel")}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select tasks priority" />
+                        <SelectValue placeholder={c("priorityPlaceholder")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="low">Low</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="high">High</SelectItem>
-                      <SelectItem value="critical">Critical</SelectItem>
+                      <SelectItem value="low">{c("low")}</SelectItem>
+                      <SelectItem value="medium">{c("medium")}</SelectItem>
+                      <SelectItem value="high">{c("high")}</SelectItem>
+                      <SelectItem value="critical">{c("critical")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -263,7 +272,7 @@ const UpdateTaskDialog = ({
               {isLoading ? (
                 <Icons.spinner className="animate-spin" />
               ) : (
-                "Update"
+                c("update")
               )}
             </Button>
           </div>

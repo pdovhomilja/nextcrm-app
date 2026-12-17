@@ -39,6 +39,10 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
+import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { listErrorText } from "@/lib/list-action-error";
 import { CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -55,6 +59,11 @@ type Props = {
 const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslations("ProjectsPage");
+  const c = useTranslations("Common");
+  const v = useTranslations("Validation");
+  const tTable = useTranslations("DataTable");
+  const locale = useLocale();
 
   const router = useRouter();
 
@@ -70,7 +79,7 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     defaultValues: {
       dueDateAt: new Date(),
     },
@@ -92,9 +101,9 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
         dueDateAt: data.dueDateAt,
       });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(`New task: ${data.title}, created successfully`);
+        toast.success(t("newTask.created", { title: data.title }));
       }
     } catch (error: any) {
       toast.error(error?.message);
@@ -115,13 +124,13 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="px-2">Create new task</Button>
+        <Button className="px-2">{t("newTask.trigger")}</Button>
       </DialogTrigger>
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Create New Task</DialogTitle>
+          <DialogTitle>{t("newTask.title")}</DialogTitle>
           <DialogDescription>
-            Fill out the form below to create a new task.
+            {t("newTask.inBoardDescription")}
           </DialogDescription>
         </DialogHeader>
         {isLoading ? (
@@ -142,11 +151,11 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="title"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>New task name</FormLabel>
+                      <FormLabel>{t("newTask.nameLabel")}</FormLabel>
                       <FormControl>
                         <Input
                           disabled={isLoading}
-                          placeholder="Enter task name"
+                          placeholder={t("newTask.namePlaceholder")}
                           {...field}
                         />
                       </FormControl>
@@ -159,11 +168,11 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="content"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Task description</FormLabel>
+                      <FormLabel>{t("newTask.descLabel")}</FormLabel>
                       <FormControl>
                         <Textarea
                           disabled={isLoading}
-                          placeholder="Enter task description"
+                          placeholder={t("newTask.descPlaceholder")}
                           {...field}
                         />
                       </FormControl>
@@ -176,7 +185,7 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="dueDateAt"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Due date</FormLabel>
+                      <FormLabel>{t("newTask.dueDateLabel")}</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -188,9 +197,9 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                               )}
                             >
                               {field.value ? (
-                                format(field.value, "PPP")
+                                format(field.value, "PPP", { locale: dateFnsLocale(locale) })
                               ) : (
-                                <span>Pick a expected close date</span>
+                                <span>{c("pickDate")}</span>
                               )}
                               <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -217,12 +226,12 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="user"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Assigned to</FormLabel>
+                      <FormLabel>{c("assignedTo")}</FormLabel>
                       <FormControl>
                         <UserSearchCombobox
                           value={field.value ?? ""}
                           onChange={field.onChange}
-                          placeholder="Select assigned user"
+                          placeholder={t("newTask.assignedToPlaceholder")}
                           disabled={isLoading}
                         />
                       </FormControl>
@@ -235,14 +244,14 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="section"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Choose section</FormLabel>
+                      <FormLabel>{t("newTask.sectionLabel")}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select tasks section" />
+                            <SelectValue placeholder={t("newTask.sectionPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -262,21 +271,21 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   name="priority"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Choose task priority</FormLabel>
+                      <FormLabel>{c("priorityLabel")}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select tasks priority" />
+                            <SelectValue placeholder={c("priorityPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="low">Low</SelectItem>
-                          <SelectItem value="medium">Medium</SelectItem>
-                          <SelectItem value="high">High</SelectItem>
-                          <SelectItem value="critical">Critical</SelectItem>
+                          <SelectItem value="low">{c("low")}</SelectItem>
+                          <SelectItem value="medium">{c("medium")}</SelectItem>
+                          <SelectItem value="high">{c("high")}</SelectItem>
+                          <SelectItem value="critical">{c("critical")}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -290,9 +299,9 @@ const NewTaskInProjectDialog = ({ boardId, sections }: Props) => {
                   variant="outline"
                   onClick={() => setOpen(false)}
                 >
-                  Cancel
+                  {c("cancel")}
                 </Button>
-                <Button type="submit">Create</Button>
+                <Button type="submit">{c("create")}</Button>
               </DialogFooter>
             </form>
           </Form>

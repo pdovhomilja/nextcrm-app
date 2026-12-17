@@ -5,6 +5,7 @@ import { routing } from "./routing";
 import { mergePluginMessages } from "@/lib/plugins/i18n";
 import type { Locale } from "@nextcrm/plugin-sdk";
 import en from "../locales/en.json";
+import { APP_TIME_ZONE } from "./time-zone";
 
 type Messages = Record<string, unknown>;
 
@@ -30,6 +31,6 @@ export default getRequestConfig(async ({ requestLocale }) => {
   return {
     locale: intlLocale(locale),
     messages: mergePluginMessages(withFallback(en, (await import(`../locales/${locale}.json`)).default), locale as Locale),
-    timeZone: "Europe/Prague",
+    timeZone: APP_TIME_ZONE,
   };
 });

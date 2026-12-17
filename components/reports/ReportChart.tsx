@@ -70,7 +70,13 @@ export function ReportChart({
 }: ReportChartProps) {
   const t = useTranslations("ReportsPage.charts");
   const locale = useLocale();
-  const chartConfig = buildChartConfig(categories, (series) => t(`series.${series}`));
+  const formatTick = (value: number) => value.toLocaleString(locale);
+  // The pie legend names its slices from the config, so the pie gets one entry per row. No `color`: ChartStyle
+  // writes coloured keys into a <style> tag, and the slices get their colour from <Cell fill> anyway.
+  const chartConfig: ChartConfig =
+    type === "pie"
+      ? Object.fromEntries((data ?? []).map((d) => [d.name, { label: d.name }]))
+      : buildChartConfig(categories, (series) => t(`series.${series}`));
   const showLegend = categories.length > 1;
 
   if (!data || data.length === 0) {
@@ -102,16 +108,16 @@ export function ReportChart({
               margin={{ left: 12, right: 12 }}
             >
               <CartesianGrid vertical={false} />
+              {/* No fragments here: Recharts 2 does not see axes inside them under React 19. */}
               {layout === "horizontal" ? (
-                <>
-                  <YAxis dataKey="name" type="category" tickLine={false} axisLine={false} width={100} />
-                  <XAxis type="number" tickLine={false} axisLine={false} />
-                </>
+                <YAxis dataKey="name" type="category" tickLine={false} axisLine={false} width={100} />
               ) : (
-                <>
-                  <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
-                  <YAxis tickLine={false} axisLine={false} width={48} />
-                </>
+                <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
+              )}
+              {layout === "horizontal" ? (
+                <XAxis type="number" tickLine={false} axisLine={false} tickFormatter={formatTick} allowDecimals={false} />
+              ) : (
+                <YAxis tickLine={false} axisLine={false} width={48} tickFormatter={formatTick} allowDecimals={false} />
               )}
               <ChartTooltip content={<ChartTooltipContent />} />
               {showLegend && <ChartLegend content={<ChartLegendContent />} />}
@@ -132,7 +138,7 @@ export function ReportChart({
                 tickLine={false}
                 axisLine={false}
                 width={48}
-                tickFormatter={(value: number) => value.toLocaleString(locale)}
+                tickFormatter={formatTick} allowDecimals={false}
               />
               <ChartTooltip content={<ChartTooltipContent />} />
               {showLegend && <ChartLegend content={<ChartLegendContent />} />}

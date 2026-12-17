@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -34,13 +35,14 @@ const EditLineItemForm = ({
   action,
 }: EditLineItemFormProps) => {
   const router = useRouter();
+  const t = useTranslations("CrmLineItemForm");
   const [discountType, setDiscountType] = useState<string>(
     item.discount_value === 0 ? "NONE" : item.discount_type
   );
 
   const { execute, fieldErrors, isLoading } = useAction(action, {
     onSuccess: () => {
-      toast.success("Line item updated");
+      toast.success(t("updateSuccess"));
       onOpenChange(false);
       router.refresh();
     },
@@ -75,14 +77,14 @@ const EditLineItemForm = ({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="max-w-3xl overflow-y-auto">
         <SheetHeader>
-          <SheetTitle>Edit Line Item</SheetTitle>
-          <SheetDescription>Update the line item details</SheetDescription>
+          <SheetTitle>{t("editTitle")}</SheetTitle>
+          <SheetDescription>{t("editDescription")}</SheetDescription>
         </SheetHeader>
         <div className="mt-6 space-y-4">
           <form action={onAction} className="space-y-4">
             <FormInput
               id="name"
-              label="Name"
+              label={t("name")}
               type="text"
               errors={fieldErrors}
               defaultValue={item.name}
@@ -90,14 +92,14 @@ const EditLineItemForm = ({
             <div className="grid grid-cols-2 gap-4">
               <FormInput
                 id="quantity"
-                label="Quantity"
+                label={t("quantity")}
                 type="number"
                 errors={fieldErrors}
                 defaultValue={String(item.quantity)}
               />
               <FormInput
                 id="unit_price"
-                label="Unit Price"
+                label={t("unitPrice")}
                 type="text"
                 errors={fieldErrors}
                 defaultValue={String(item.unit_price)}
@@ -106,16 +108,16 @@ const EditLineItemForm = ({
 
             <div className="space-y-2">
               <label className="text-xs font-semibold text-neutral-700">
-                Discount Type
+                {t("discountType")}
               </label>
               <select
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                 value={discountType}
                 onChange={(e) => setDiscountType(e.target.value)}
               >
-                <option value="NONE">None</option>
-                <option value="PERCENTAGE">Percentage (%)</option>
-                <option value="FIXED">Fixed Amount</option>
+                <option value="NONE">{t("discountNONE")}</option>
+                <option value="PERCENTAGE">{t("discountPERCENTAGE")}</option>
+                <option value="FIXED">{t("discountFIXED")}</option>
               </select>
             </div>
 
@@ -124,8 +126,8 @@ const EditLineItemForm = ({
                 id="discount_value"
                 label={
                   discountType === "PERCENTAGE"
-                    ? "Discount (%)"
-                    : "Discount Amount"
+                    ? t("discountPercent")
+                    : t("discountAmount")
                 }
                 type="text"
                 errors={fieldErrors}
@@ -135,7 +137,7 @@ const EditLineItemForm = ({
 
             <FormTextarea
               id="description"
-              label="Description"
+              label={t("description")}
               errors={fieldErrors}
               defaultValue={item.description || ""}
             />
@@ -144,7 +146,7 @@ const EditLineItemForm = ({
               {isLoading ? (
                 <Loader2 className="h-6 w-6 animate-spin" />
               ) : (
-                "Save Changes"
+                t("save")
               )}
             </FormSubmit>
           </form>

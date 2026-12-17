@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
-import { LIVE, LIVE_SEARCHES_PER_HOUR, RUNS_AT_ONCE, SEARCH_FAILED } from "@/lib/enrichment/runs";
+import { LIVE, LIVE_SEARCHES_PER_HOUR, RUNS_AT_ONCE, REASONS } from "@/lib/enrichment/runs";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
 import { validateEnrichRequest } from "./validate";
@@ -123,7 +123,7 @@ export async function POST(request: NextRequest) {
           }
         );
 
-        if (result.status === "error") throw new Error(SEARCH_FAILED);
+        if (result.status === "error") throw new Error(REASONS.searchFailed);
 
         const stored: StoredEnrichmentResult = {
           enrichments: result.enrichments,
@@ -194,7 +194,7 @@ export async function DELETE(request: NextRequest) {
 
   await prismadb.crm_Contact_Enrichment.update({
     where: { id: entry.enrichmentId },
-    data: { status: "FAILED", error: "Cancelled by user" },
+    data: { status: "FAILED", error: REASONS.cancelled },
   }).catch(() => {});
 
   return NextResponse.json({ success: true });
