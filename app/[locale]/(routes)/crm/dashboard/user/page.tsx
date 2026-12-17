@@ -1,6 +1,10 @@
 import { getSession } from "@/lib/auth-server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { Decimal } from "@prisma/client/runtime/client";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
 
 import Container from "../../../components/ui/Container";
 import { getUserCRMTasks } from "@/actions/crm/tasks/get-user-tasks";
@@ -24,6 +28,13 @@ import {
 
 const UserDashboardPage = async () => {
   const session = await getSession();
+  const t = await getTranslations("CrmDashboardPage");
+  const tCols = await getTranslations("DataTable.columns");
+  const tCommon = await getTranslations("Common");
+  const tRep = await getTranslations("ReportsPage");
+  const tDash = await getTranslations("DashboardPage");
+  const tTaskStatus = await getTranslations("ProjectsPage.tasks.status");
+  const locale = intlLocale(appLocale(await getLocale()));
 
   if (!session) {
     redirect("/auth/signin");
@@ -35,7 +46,7 @@ const UserDashboardPage = async () => {
     getUserOpportunities(session.user.id),
   ]);
 
-  const openTasks = tasks.filter((t) => t.taskStatus === "ACTIVE");
+  const openTasks = tasks.filter((task) => task.taskStatus === "ACTIVE");
   const openLeads = leads;
   const activeOpportunities = opportunities.filter(
     (o) => o.status === "ACTIVE"
@@ -43,15 +54,15 @@ const UserDashboardPage = async () => {
 
   return (
     <Container
-      title={`${session.user.name} — My Dashboard`}
-      description="Your personal CRM overview"
+      title={t("userTitle", { name: session.user.name })}
+      description={t("userDescription")}
     >
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Tasks
+              {t("totalTasks")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -61,7 +72,7 @@ const UserDashboardPage = async () => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Open Tasks
+              {tRep("kpi.openTasks")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -71,7 +82,7 @@ const UserDashboardPage = async () => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              My Leads
+              {t("myLeads")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -81,7 +92,7 @@ const UserDashboardPage = async () => {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Active Opportunities
+              {t("activeOpportunities")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -96,20 +107,20 @@ const UserDashboardPage = async () => {
         {/* Tasks */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">My Tasks</CardTitle>
+            <CardTitle className="text-base">{tDash("myTasks")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {tasks.length === 0 ? (
               <p className="text-sm text-muted-foreground px-6 pb-4">
-                No tasks assigned.
+                {t("noTasks")}
               </p>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Title</TableHead>
-                    <TableHead>Priority</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>{tCols("title")}</TableHead>
+                    <TableHead>{tCols("priority")}</TableHead>
+                    <TableHead>{tCols("status")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -131,7 +142,7 @@ const UserDashboardPage = async () => {
                               : "outline"
                           }
                         >
-                          {task.priority}
+                          {["low", "normal", "medium", "high", "critical"].includes(task.priority) ? tCommon(task.priority as "low") : task.priority}
                         </Badge>
                       </TableCell>
                       <TableCell>
@@ -142,7 +153,7 @@ const UserDashboardPage = async () => {
                               : "secondary"
                           }
                         >
-                          {task.taskStatus}
+                          {["ACTIVE", "PENDING", "COMPLETE"].includes(task.taskStatus ?? "") ? tTaskStatus(task.taskStatus as "ACTIVE") : task.taskStatus}
                         </Badge>
                       </TableCell>
                     </TableRow>
@@ -156,20 +167,20 @@ const UserDashboardPage = async () => {
         {/* Opportunities */}
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">My Opportunities</CardTitle>
+            <CardTitle className="text-base">{t("myOpportunities")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {opportunities.length === 0 ? (
               <p className="text-sm text-muted-foreground px-6 pb-4">
-                No opportunities assigned.
+                {t("noOpportunities")}
               </p>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Stage</TableHead>
-                    <TableHead>Budget</TableHead>
+                    <TableHead>{tCols("name")}</TableHead>
+                    <TableHead>{tCols("stage")}</TableHead>
+                    <TableHead>{tCols("budget")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -187,7 +198,7 @@ const UserDashboardPage = async () => {
                         {opp.assigned_sales_stage?.name ?? "—"}
                       </TableCell>
                       <TableCell>
-                        {opp.budget ? `$${Number(opp.budget).toLocaleString()}` : "—"}
+                        {opp.budget ? formatCurrency(new Decimal(opp.budget.toString()), opp.currency ?? "USD", locale) : "—"}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -200,22 +211,22 @@ const UserDashboardPage = async () => {
         {/* Leads */}
         <Card className="md:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">My Leads</CardTitle>
+            <CardTitle className="text-base">{t("myLeads")}</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             {leads.length === 0 ? (
               <p className="text-sm text-muted-foreground px-6 pb-4">
-                No leads assigned.
+                {t("noLeads")}
               </p>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Company</TableHead>
-                    <TableHead>Email</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Source</TableHead>
+                    <TableHead>{tCols("name")}</TableHead>
+                    <TableHead>{tCols("company")}</TableHead>
+                    <TableHead>{tCols("email")}</TableHead>
+                    <TableHead>{tCols("status")}</TableHead>
+                    <TableHead>{tCols("source")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

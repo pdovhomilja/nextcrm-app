@@ -1700,7 +1700,9 @@
       "document": "Dokument",
       "documentName": "Dokumentnavn",
       "dueDate": "Frist",
-      "priority": "Prioritet"
+      "priority": "Prioritet",
+      "stage": "Fase",
+      "source": "Kilde"
     },
     "errors": {
       "approvalPending": "Det ligger allerede en godkjenning til behandling for denne salgsmuligheten.",
@@ -2872,5 +2874,27 @@
     "activityPaymentDeleted": "Betaling slettet",
     "activityUpdated": "Faktura oppdatert",
     "activityStatusChanged": "Status endret"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-oversikt",
+    "description": "Salgsmuligheter etter salgsfase",
+    "userTitle": "{name} — Min oversikt",
+    "userDescription": "Din personlige CRM-oversikt",
+    "totalTasks": "Oppgaver totalt",
+    "activeOpportunities": "Aktive salgsmuligheter",
+    "myLeads": "Mine leads",
+    "myOpportunities": "Mine salgsmuligheter",
+    "noTasks": "Ingen oppgaver tildelt.",
+    "noOpportunities": "Ingen salgsmuligheter tildelt.",
+    "noLeads": "Ingen leads tildelt.",
+    "lost": "Tapt",
+    "stageChanged": "Fasen for salgsmuligheten er endret",
+    "setInactive": "Salgsmuligheten er satt til inaktiv",
+    "inProgressTitle": "{name} — CRM-oversikt (under arbeid)",
+    "salesDataDescription": "Salgsdataene dine på ett sted",
+    "callsOverview": "Samtaleoversikt",
+    "accountTasks": "Oppgaver i firmaer",
+    "meetingsOverview": "Møteoversikt",
+    "leadsOverview": "Lead-oversikt"
   }
 }

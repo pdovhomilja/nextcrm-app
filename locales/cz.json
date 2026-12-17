@@ -1700,7 +1700,9 @@
       "document": "Dokument",
       "documentName": "Název dokumentu",
       "dueDate": "Termín splnění",
-      "priority": "Priorita"
+      "priority": "Priorita",
+      "stage": "Fáze",
+      "source": "Zdroj"
     },
     "errors": {
       "approvalPending": "Schválení této obchodní příležitosti již čeká na vyřízení.",
@@ -2872,5 +2874,27 @@
     "activityPaymentDeleted": "Platba smazána",
     "activityUpdated": "Faktura upravena",
     "activityStatusChanged": "Stav změněn"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM přehled",
+    "description": "Obchody podle fáze prodeje",
+    "userTitle": "{name} — Můj přehled",
+    "userDescription": "Váš osobní přehled CRM",
+    "totalTasks": "Úkoly celkem",
+    "activeOpportunities": "Aktivní obchody",
+    "myLeads": "Moje leady",
+    "myOpportunities": "Moje obchody",
+    "noTasks": "Nemáte přiřazené žádné úkoly.",
+    "noOpportunities": "Nemáte přiřazené žádné obchody.",
+    "noLeads": "Nemáte přiřazené žádné leady.",
+    "lost": "Ztraceno",
+    "stageChanged": "Fáze obchodu byla změněna",
+    "setInactive": "Obchod byl nastaven jako neaktivní",
+    "inProgressTitle": "{name} — CRM přehled (rozpracováno)",
+    "salesDataDescription": "Vaše obchodní data na jednom místě",
+    "callsOverview": "Přehled hovorů",
+    "accountTasks": "Úkoly ve firmách",
+    "meetingsOverview": "Přehled schůzek",
+    "leadsOverview": "Přehled leadů"
   }
 }

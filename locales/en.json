@@ -1700,7 +1700,9 @@
       "document": "Document",
       "documentName": "Document name",
       "dueDate": "Due date",
-      "priority": "Priority"
+      "priority": "Priority",
+      "stage": "Stage",
+      "source": "Source"
     },
     "errors": {
       "approvalPending": "Approval is already pending for this deal.",
@@ -2872,5 +2874,27 @@
     "activityPaymentDeleted": "Payment deleted",
     "activityUpdated": "Invoice updated",
     "activityStatusChanged": "Status changed"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM Dashboard",
+    "description": "Opportunities by sales stage",
+    "userTitle": "{name} — My Dashboard",
+    "userDescription": "Your personal CRM overview",
+    "totalTasks": "Total Tasks",
+    "activeOpportunities": "Active Opportunities",
+    "myLeads": "My Leads",
+    "myOpportunities": "My Opportunities",
+    "noTasks": "No tasks assigned.",
+    "noOpportunities": "No opportunities assigned.",
+    "noLeads": "No leads assigned.",
+    "lost": "Lost",
+    "stageChanged": "Opportunity stage changed",
+    "setInactive": "Opportunity has been set to inactive",
+    "inProgressTitle": "{name} — CRM Dashboard (in-progress)",
+    "salesDataDescription": "Your sales data in one place",
+    "callsOverview": "Calls overview",
+    "accountTasks": "Tasks in Accounts",
+    "meetingsOverview": "Meetings overview",
+    "leadsOverview": "Leads overview"
   }
 }

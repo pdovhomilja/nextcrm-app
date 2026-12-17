@@ -1700,7 +1700,9 @@
       "document": "Dokument",
       "documentName": "Dokumentname",
       "dueDate": "Fälligkeitsdatum",
-      "priority": "Priorität"
+      "priority": "Priorität",
+      "stage": "Phase",
+      "source": "Quelle"
     },
     "errors": {
       "approvalPending": "Für diese Verkaufschance steht bereits eine Genehmigung aus.",
@@ -2872,5 +2874,27 @@
     "activityPaymentDeleted": "Zahlung gelöscht",
     "activityUpdated": "Rechnung aktualisiert",
     "activityStatusChanged": "Status geändert"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-Dashboard",
+    "description": "Chancen nach Verkaufsphase",
+    "userTitle": "{name} — Mein Dashboard",
+    "userDescription": "Ihre persönliche CRM-Übersicht",
+    "totalTasks": "Aufgaben gesamt",
+    "activeOpportunities": "Aktive Chancen",
+    "myLeads": "Meine Leads",
+    "myOpportunities": "Meine Chancen",
+    "noTasks": "Keine Aufgaben zugewiesen.",
+    "noOpportunities": "Keine Chancen zugewiesen.",
+    "noLeads": "Keine Leads zugewiesen.",
+    "lost": "Verloren",
+    "stageChanged": "Phase der Chance geändert",
+    "setInactive": "Chance wurde auf inaktiv gesetzt",
+    "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
+    "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
+    "callsOverview": "Anrufübersicht",
+    "accountTasks": "Aufgaben in Firmen",
+    "meetingsOverview": "Terminübersicht",
+    "leadsOverview": "Lead-Übersicht"
   }
 }

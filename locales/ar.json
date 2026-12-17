@@ -1804,7 +1804,9 @@
       "document": "المستند",
       "documentName": "اسم المستند",
       "dueDate": "تاريخ الاستحقاق",
-      "priority": "الأولوية"
+      "priority": "الأولوية",
+      "stage": "المرحلة",
+      "source": "المصدر"
     },
     "errors": {
       "approvalPending": "طلب الموافقة لهذه الصفقة قيد الانتظار بالفعل.",
@@ -2976,5 +2978,27 @@
     "activityPaymentDeleted": "تم حذف الدفعة",
     "activityUpdated": "تم تحديث الفاتورة",
     "activityStatusChanged": "تغيّرت الحالة"
+  },
+  "CrmDashboardPage": {
+    "title": "لوحة CRM",
+    "description": "الصفقات حسب مرحلة المبيعات",
+    "userTitle": "{name} — لوحتي",
+    "userDescription": "نظرة عامة شخصية على CRM الخاص بك",
+    "totalTasks": "إجمالي المهام",
+    "activeOpportunities": "الصفقات النشطة",
+    "myLeads": "عملائي المحتملون",
+    "myOpportunities": "صفقاتي",
+    "noTasks": "لا توجد مهام مُسندة.",
+    "noOpportunities": "لا توجد صفقات مُسندة.",
+    "noLeads": "لا يوجد عملاء محتملون مُسندون.",
+    "lost": "خسارة",
+    "stageChanged": "تم تغيير مرحلة الصفقة",
+    "setInactive": "تم تعيين الصفقة كغير نشطة",
+    "inProgressTitle": "{name} — لوحة CRM (قيد التطوير)",
+    "salesDataDescription": "بيانات مبيعاتك في مكان واحد",
+    "callsOverview": "نظرة عامة على المكالمات",
+    "accountTasks": "المهام في الشركات",
+    "meetingsOverview": "نظرة عامة على الاجتماعات",
+    "leadsOverview": "نظرة عامة على العملاء المحتملين"
   }
 }

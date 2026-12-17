@@ -1700,7 +1700,9 @@
       "document": "Документ",
       "documentName": "Назва документа",
       "dueDate": "Термін виконання",
-      "priority": "Пріоритет"
+      "priority": "Пріоритет",
+      "stage": "Етап",
+      "source": "Джерело"
     },
     "errors": {
       "approvalPending": "Погодження для цієї можливості продажу вже очікує розгляду.",
@@ -2872,5 +2874,27 @@
     "activityPaymentDeleted": "Платіж видалено",
     "activityUpdated": "Рахунок оновлено",
     "activityStatusChanged": "Статус змінено"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-панель",
+    "description": "Угоди за етапами продажу",
+    "userTitle": "{name} — Моя панель",
+    "userDescription": "Ваш особистий огляд CRM",
+    "totalTasks": "Усього завдань",
+    "activeOpportunities": "Активні угоди",
+    "myLeads": "Мої ліди",
+    "myOpportunities": "Мої угоди",
+    "noTasks": "Немає призначених завдань.",
+    "noOpportunities": "Немає призначених угод.",
+    "noLeads": "Немає призначених лідів.",
+    "lost": "Втрачено",
+    "stageChanged": "Етап угоди змінено",
+    "setInactive": "Угоду позначено як неактивну",
+    "inProgressTitle": "{name} — CRM-панель (у розробці)",
+    "salesDataDescription": "Ваші дані про продажі в одному місці",
+    "callsOverview": "Огляд дзвінків",
+    "accountTasks": "Завдання в компаніях",
+    "meetingsOverview": "Огляд зустрічей",
+    "leadsOverview": "Огляд лідів"
   }
 }

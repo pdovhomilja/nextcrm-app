@@ -6,18 +6,17 @@ import { getOpportunities } from "@/actions/crm/get-opportunities";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { serializeDecimalsList } from "@/lib/serialize-decimals";
 import { requireAuthenticated } from "@/lib/authz";
+import { getTranslations } from "next-intl/server";
 
 const CrmDashboardPage = async () => {
   await requireAuthenticated();
+  const t = await getTranslations("CrmDashboardPage");
   const salesStages = await getSaleStages();
   const opportunities = serializeDecimalsList(await getOpportunities());
   const crmData = await getAllCrmData();
 
   return (
-    <Container
-      title="CRM Dashboard"
-      description="Opportunities by sales stage"
-    >
+    <Container title={t("title")} description={t("description")}>
       <div className="w-full h-full  overflow-hidden">
         <CRMKanban
           salesStages={salesStages}

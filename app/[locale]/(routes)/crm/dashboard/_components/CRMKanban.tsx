@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { format } from "date-fns";
+import { useTranslations } from "next-intl";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { listErrorText } from "@/lib/list-action-error";
 import { useRouter } from "next/navigation";
 import { ThumbsDown } from "lucide-react";
 import {
@@ -77,6 +79,8 @@ function initColumns(
 
 // Draggable Opportunity Card
 function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages }: any) {
+  const tCols = useTranslations("DataTable.columns");
+  const tActions = useTranslations("DataTable.actions");
   const {
     attributes,
     listeners,
@@ -114,7 +118,7 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
                     router.push(`/crm/opportunities/${opportunity.id}`)
                   }
                 >
-                  View
+                  {tActions("view")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -134,11 +138,11 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
             </HoverCard>
           </div>
           <div className="space-x-1">
-            <span>Amount:</span>
+            <span>{tCols("budget")}:</span>
             <span>{opportunity.budget?.toString()}</span>
           </div>
           <div className="space-x-1">
-            <span>Expected closing:</span>
+            <span>{tCols("expectedClose")}:</span>
             <span
               className={
                 opportunity.close_date &&
@@ -147,12 +151,7 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
                   : ""
               }
             >
-              {format(
-                opportunity.close_date
-                  ? new Date(opportunity.close_date)
-                  : new Date(),
-                "dd/MM/yyyy"
-              )}
+              {formatInAppTimeZone(opportunity.close_date ?? new Date(), "dd/MM/yyyy")}
             </span>
           </div>
         </div>
@@ -202,6 +201,10 @@ const CRMKanban = ({
   crmData,
 }: CRMKanbanProps) => {
   const router = useRouter();
+  const t = useTranslations("CrmDashboardPage");
+  const tCols = useTranslations("DataTable.columns");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
 
   const [selectedStage, setSelectedStage] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -335,15 +338,15 @@ const CRMKanban = ({
         sales_stage: curStageId,
       });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
         columnsRef.current = initColumns(data, salesStages);
         setColumns(initColumns(data, salesStages));
       } else {
-        toast.success("Opportunity stage changed");
+        toast.success(t("stageChanged"));
       }
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong");
+      toast.error(tCommon("somethingWentWrong"));
       columnsRef.current = initColumns(data, salesStages);
       setColumns(initColumns(data, salesStages));
     }
@@ -352,7 +355,7 @@ const CRMKanban = ({
   const onThumbsDown = async (opportunityId: string) => {
     try {
       await setInactiveOpportunity(opportunityId);
-      toast.success("Opportunity has been set to inactive");
+      toast.success(t("setInactive"));
     } catch (error) {
       console.log(error);
     } finally {
@@ -433,7 +436,7 @@ const CRMKanban = ({
           {/* Lost Opportunities Column */}
           <Card className="mx-1 w-full min-w-[300px] overflow-hidden pb-10">
             <CardTitle className="flex gap-2 p-3 justify-between">
-              <span className="text-sm font-bold">Lost</span>
+              <span className="text-sm font-bold">{t("lost")}</span>
             </CardTitle>
             <CardContent className="w-full h-full overflow-y-scroll space-y-2">
               {lostOpportunities.map((opportunity: any, index: number) => (
@@ -445,11 +448,11 @@ const CRMKanban = ({
                     <div className="flex flex-col space-y-1">
                       <div>{opportunity.description?.substring(0, 200)}</div>
                       <div className="space-x-1">
-                        <span>Amount:</span>
+                        <span>{tCols("budget")}:</span>
                         <span>{opportunity.budget?.toString()}</span>
                       </div>
                       <div className="space-x-1">
-                        <span>Expected closing:</span>
+                        <span>{tCols("expectedClose")}:</span>
                         <span
                           className={
                             opportunity.close_date &&
@@ -458,12 +461,7 @@ const CRMKanban = ({
                               : ""
                           }
                         >
-                          {format(
-                            opportunity.close_date
-                              ? new Date(opportunity.close_date)
-                              : new Date(),
-                            "dd/MM/yyyy"
-                          )}
+                          {formatInAppTimeZone(opportunity.close_date ?? new Date(), "dd/MM/yyyy")}
                         </span>
                       </div>
                     </div>
