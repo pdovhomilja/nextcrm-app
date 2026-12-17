@@ -5,6 +5,49 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.51.0...v1.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **enrichment:** limit contact searches per user, end failed and cancelled runs ([#614](https://github.com/pdovhomilja/nextcrm-app/issues/614))
+
+### Added
+
+* **crm:** archived lead, opportunity, contract, product, target and target list pages with Restore ([#599](https://github.com/pdovhomilja/nextcrm-app/issues/599)) ([bb16886](https://github.com/pdovhomilja/nextcrm-app/commit/bb16886846cd4a6b9951f1c989d17f8a59c9e37e))
+* **i18n:** slice 6a - dashboards, profile, databox, search ([#628](https://github.com/pdovhomilja/nextcrm-app/issues/628)) ([87c62aa](https://github.com/pdovhomilja/nextcrm-app/commit/87c62aa218548000dfde7a92dce2e3ff0aba568b))
+* **i18n:** slice 6b - rest of the admin area ([#629](https://github.com/pdovhomilja/nextcrm-app/issues/629)) ([0114b1c](https://github.com/pdovhomilja/nextcrm-app/commit/0114b1cd5fe131c00971ba4d4d29ee5e70f54e68))
+* **i18n:** translate line items, tasks, projects and invoice detail (slice 5a) ([#626](https://github.com/pdovhomilja/nextcrm-app/issues/626)) ([840878c](https://github.com/pdovhomilja/nextcrm-app/commit/840878c5bcce33be525fd9033882fcdd99f234bf))
+* **i18n:** translate opportunity, contract and product detail pages (slice 4b) ([#625](https://github.com/pdovhomilja/nextcrm-app/issues/625)) ([230ed19](https://github.com/pdovhomilja/nextcrm-app/commit/230ed195f89b0bd97dfac54bf6bc3598cff6835a))
+* **i18n:** translate project, task, document, activity and import forms (slice 3c) ([#623](https://github.com/pdovhomilja/nextcrm-app/issues/623)) ([f29c1fc](https://github.com/pdovhomilja/nextcrm-app/commit/f29c1fc40fbddfbd57c1a1c680406294df3db6bc))
+* **i18n:** translate project, task, document, invoice and enrichment lists ([#604](https://github.com/pdovhomilja/nextcrm-app/issues/604)) ([9c920df](https://github.com/pdovhomilja/nextcrm-app/commit/9c920dfb5eea87347f9f3647755f45ec2e9d24a1))
+* **i18n:** translate the account, contact and lead detail pages (slice 4a) ([#624](https://github.com/pdovhomilja/nextcrm-app/issues/624)) ([a8da33e](https://github.com/pdovhomilja/nextcrm-app/commit/a8da33e59d4b449eeef14bbec437aad5d79761f6))
+* **i18n:** translate the admin tables (slice 2c) ([#612](https://github.com/pdovhomilja/nextcrm-app/issues/612)) ([e40091f](https://github.com/pdovhomilja/nextcrm-app/commit/e40091ff239e56b6d8ed189fd2f6a73865d0cd57))
+* **i18n:** translate the CRM create and edit forms (slice 3a) ([#619](https://github.com/pdovhomilja/nextcrm-app/issues/619)) ([0bf0261](https://github.com/pdovhomilja/nextcrm-app/commit/0bf02610ca5222af87eac7992b9c4bed48b0f216))
+* **i18n:** translate the invoice form and dialogs, issue-race message (slice 3b) ([#621](https://github.com/pdovhomilja/nextcrm-app/issues/621)) ([742c0ca](https://github.com/pdovhomilja/nextcrm-app/commit/742c0cac85c328bdf69b7bdd51d9c5c90211c94c))
+* **i18n:** translate the mail screen, mail accounts and reports (slice 2d) ([#615](https://github.com/pdovhomilja/nextcrm-app/issues/615)) ([1ce886a](https://github.com/pdovhomilja/nextcrm-app/commit/1ce886a084d657f564ec834e7bc3cacc2682ed6c))
+* **i18n:** translate the rest of the campaigns area (slice 5b) ([#627](https://github.com/pdovhomilja/nextcrm-app/issues/627)) ([a5b59e5](https://github.com/pdovhomilja/nextcrm-app/commit/a5b59e5a341f7267f464680ddb699dd4414aaaba))
+
+
+### Fixed
+
+* **admin:** invoice series, replacing CRM settings values, audit log filters ([#613](https://github.com/pdovhomilja/nextcrm-app/issues/613)) ([c702de4](https://github.com/pdovhomilja/nextcrm-app/commit/c702de4d58a61c3d60d17d38698a1817c9b12b79))
+* **campaigns:** lock until the last follow-up is out, honour spam complaints ([#610](https://github.com/pdovhomilja/nextcrm-app/issues/610)) ([9451277](https://github.com/pdovhomilja/nextcrm-app/commit/945127717db88e0a3df24c5db619783a39c60002))
+* **campaigns:** skip archived targets and target lists when sending ([#608](https://github.com/pdovhomilja/nextcrm-app/issues/608)) ([d780e17](https://github.com/pdovhomilja/nextcrm-app/commit/d780e17b294eff3e5c105d31b11c7b9a0a590cd8))
+* deduplicate email suppression lookups during import ([#271](https://github.com/pdovhomilja/nextcrm-app/issues/271)) ([#588](https://github.com/pdovhomilja/nextcrm-app/issues/588)) ([955c9cd](https://github.com/pdovhomilja/nextcrm-app/commit/955c9cdd21720df12a18ef6d8e8030566f75828c))
+* **emails:** reply and forward filled, controls without effect hidden, failed account save shown ([#618](https://github.com/pdovhomilja/nextcrm-app/issues/618)) ([344c662](https://github.com/pdovhomilja/nextcrm-app/commit/344c662cb7d9bf82275d633b76e551e5616db80b))
+* **enrichment:** bulk target enrichment fills only the chosen fields ([#609](https://github.com/pdovhomilja/nextcrm-app/issues/609)) ([907f60e](https://github.com/pdovhomilja/nextcrm-app/commit/907f60ef62b8b9f579b48be8337005c4f3d9c8ad))
+* **enrichment:** limit contact searches per user, end failed and cancelled runs ([#614](https://github.com/pdovhomilja/nextcrm-app/issues/614)) ([f2f536b](https://github.com/pdovhomilja/nextcrm-app/commit/f2f536b547c67bd4983b0ed0a281ede4544f4745))
+* **enrichment:** limit paid agent runs per user and stop for archived targets ([#611](https://github.com/pdovhomilja/nextcrm-app/issues/611)) ([7153a32](https://github.com/pdovhomilja/nextcrm-app/commit/7153a3206aca697fb719d92961519a8a2618d7c1))
+* **i18n:** translate product category action errors in admin UI ([#630](https://github.com/pdovhomilja/nextcrm-app/issues/630)) ([08b5db5](https://github.com/pdovhomilja/nextcrm-app/commit/08b5db5140aec5ce5a5cffc40fc58cf5820a9508))
+* invoice numbering follow-ups, translated enrichment reasons ([#617](https://github.com/pdovhomilja/nextcrm-app/issues/617)) ([5e57fa8](https://github.com/pdovhomilja/nextcrm-app/commit/5e57fa8d915d6cb0739affc11ab9c1e519d6605c))
+* **invoices:** PDF fonts, PDF language per invoice, and kept versions on regenerate ([#606](https://github.com/pdovhomilja/nextcrm-app/issues/606)) ([136a61d](https://github.com/pdovhomilja/nextcrm-app/commit/136a61d9242e65ae683de9686d0edd8b1b4e526a))
+* list dates in the app's time zone, opportunity date buttons, contact type on create ([#622](https://github.com/pdovhomilja/nextcrm-app/issues/622)) ([fee7fa0](https://github.com/pdovhomilja/nextcrm-app/commit/fee7fa02b8fbabad9e17aa66569c487c25e9affb))
+* list errors, statuses, targets CSV and Czech formatting ([#603](https://github.com/pdovhomilja/nextcrm-app/issues/603)) ([69365b3](https://github.com/pdovhomilja/nextcrm-app/commit/69365b38d820d551bb4e9de7f454db2b59c56858))
+* refused mail, Odoo contact matching and Odoo key format ([#602](https://github.com/pdovhomilja/nextcrm-app/issues/602)) ([48b2203](https://github.com/pdovhomilja/nextcrm-app/commit/48b220380e4c087dd663ff34026f811fe5fe9a1f))
+* **reports:** bar axes, pie legend, currency once, whole-day custom range, export errors ([#616](https://github.com/pdovhomilja/nextcrm-app/issues/616)) ([261b443](https://github.com/pdovhomilja/nextcrm-app/commit/261b4434f2b9902d8d33d3c9aab5b3783e2c7cb1))
+* treat a mail Resend refused as not sent, everywhere ([#607](https://github.com/pdovhomilja/nextcrm-app/issues/607)) ([181f928](https://github.com/pdovhomilja/nextcrm-app/commit/181f9284c3cd37a600a54b3f57155c077a604b6c))
+
 ## [0.51.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.50.0...v0.51.0) (2026-12-13)
 
 
