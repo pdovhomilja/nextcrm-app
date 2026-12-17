@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { PAYMENT_METHODS } from "./add-payment-dialog";
 import {
   Table,
   TableBody,
@@ -25,6 +27,13 @@ interface PaymentListProps {
 }
 
 export function PaymentList({ payments, currency, locale }: PaymentListProps) {
+  const t = useTranslations("InvoicesPage");
+  const td = useTranslations("InvoiceDetail");
+  const methodText = (m: string | null) => {
+    if (!m) return "-";
+    const key = PAYMENT_METHODS[m as keyof typeof PAYMENT_METHODS];
+    return key ? t(`payment.methods.${key}`) : m;
+  };
   const fmt = (n: string) =>
     new Intl.NumberFormat(locale, {
       style: "currency",
@@ -35,7 +44,7 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
   if (payments.length === 0) {
     return (
       <p className="text-sm text-muted-foreground py-4">
-        No payments recorded
+        {td("noPayments")}
       </p>
     );
   }
@@ -44,11 +53,11 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Date</TableHead>
-          <TableHead>Amount</TableHead>
-          <TableHead>Method</TableHead>
-          <TableHead>Reference</TableHead>
-          <TableHead>Note</TableHead>
+          <TableHead>{t("payment.date")}</TableHead>
+          <TableHead>{t("payment.amount")}</TableHead>
+          <TableHead>{t("payment.method")}</TableHead>
+          <TableHead>{t("payment.reference")}</TableHead>
+          <TableHead>{t("payment.note")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -58,7 +67,7 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
               {new Date(p.paidAt).toLocaleDateString(locale)}
             </TableCell>
             <TableCell className="font-mono">{fmt(p.amount)}</TableCell>
-            <TableCell>{p.method ?? "-"}</TableCell>
+            <TableCell>{methodText(p.method)}</TableCell>
             <TableCell>{p.reference ?? "-"}</TableCell>
             <TableCell>{p.note ?? "-"}</TableCell>
           </TableRow>

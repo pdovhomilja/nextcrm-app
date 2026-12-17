@@ -2709,5 +2709,34 @@
     "collaborate": "Spolupracujte s týmem na tomto úkolu",
     "updateTask": "Upravit úkol",
     "notFound": "Data nástěnky nebyla nalezena"
+  },
+  "InvoiceDetail": {
+    "details": "Detaily",
+    "address": "Adresa",
+    "financialSummary": "Finanční přehled",
+    "subtotal": "Mezisoučet",
+    "discount": "Sleva",
+    "vat": "DPH",
+    "grandTotal": "Celkem k úhradě",
+    "paid": "Uhrazeno",
+    "balanceDue": "Zbývá uhradit",
+    "bank": "Banka",
+    "payments": "Platby",
+    "activity": "Aktivita",
+    "draft": "KONCEPT",
+    "noPayments": "Žádné evidované platby",
+    "noActivity": "Zatím žádná aktivita",
+    "issued": "Faktura vystavena",
+    "cancelled": "Faktura stornována",
+    "duplicated": "Faktura duplikována",
+    "actionFailed": "Akci s fakturou se nepodařilo provést",
+    "issuing": "Vystavuji...",
+    "confirmCancel": "Stornovat tento koncept faktury?",
+    "regenerate": "Znovu vytvořit PDF",
+    "regenerating": "Vytvářím znovu...",
+    "regenerateHint": "Znovu vykreslit PDF podle aktuálního nastavení společnosti"
+  },
+  "TaskDetailLabels": {
+    "id": "ID"
   }
 }

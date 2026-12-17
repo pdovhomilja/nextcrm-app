@@ -94,6 +94,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
   const ta = useTranslations("DataTable.actions");
   const tv = useTranslations("TaskViewActions");
   const tp = useTranslations("ProjectDashboardCards");
+  const tcm = useTranslations("Common");
   const {
     attributes,
     listeners,
@@ -194,7 +195,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
               : `text-slate-600`
           }
         >
-          Priorita: {task.priority}
+          {tp("priority", { value: ["low", "normal", "medium", "high", "critical"].includes(task.priority) ? tcm(task.priority) : task.priority })}
         </p>
       </div>
       <HoverCard>

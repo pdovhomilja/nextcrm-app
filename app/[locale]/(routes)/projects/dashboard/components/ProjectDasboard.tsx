@@ -191,7 +191,7 @@ const ProjectDashboardCockpit = ({
                     variant={"destructive"}
                     onClick={() => closeRef.current?.click()}
                   >
-                    Close
+                    {tc("close")}
                   </Button>
                 </div>
               </FormSheet>

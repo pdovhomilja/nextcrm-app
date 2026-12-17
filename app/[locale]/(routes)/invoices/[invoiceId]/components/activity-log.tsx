@@ -30,10 +30,11 @@ const ACTION_LABELS: Record<string, string> = {
 export function ActivityLog({ activities }: ActivityLogProps) {
   const t = useTranslations("InvoicesPage.pdfRegenerated");
   const locale = useLocale();
+  const td = useTranslations("InvoiceDetail");
 
   if (activities.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground py-4">No activity yet</p>
+      <p className="text-sm text-muted-foreground py-4">{td("noActivity")}</p>
     );
   }
 

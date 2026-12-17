@@ -2709,5 +2709,34 @@
     "collaborate": "Samarbeid med teamet ditt om denne oppgaven",
     "updateTask": "Oppdater oppgave",
     "notFound": "Fant ikke dashbordsdata"
+  },
+  "InvoiceDetail": {
+    "details": "Detaljer",
+    "address": "Adresse",
+    "financialSummary": "Økonomisk oversikt",
+    "subtotal": "Delsum",
+    "discount": "Rabatt",
+    "vat": "MVA",
+    "grandTotal": "Totalsum",
+    "paid": "Betalt",
+    "balanceDue": "Utestående beløp",
+    "bank": "Bank",
+    "payments": "Betalinger",
+    "activity": "Aktivitet",
+    "draft": "UTKAST",
+    "noPayments": "Ingen betalinger registrert",
+    "noActivity": "Ingen aktivitet ennå",
+    "issued": "Faktura utstedt",
+    "cancelled": "Faktura kansellert",
+    "duplicated": "Faktura duplisert",
+    "actionFailed": "Fakturahandlingen mislyktes",
+    "issuing": "Utsteder...",
+    "confirmCancel": "Kansellere dette fakturautkastet?",
+    "regenerate": "Generer PDF på nytt",
+    "regenerating": "Genererer på nytt...",
+    "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger"
+  },
+  "TaskDetailLabels": {
+    "id": "ID"
   }
 }

@@ -2709,5 +2709,34 @@
     "collaborate": "Arbeiten Sie mit Ihrem Team an dieser Aufgabe zusammen",
     "updateTask": "Aufgabe aktualisieren",
     "notFound": "Dashboard-Daten nicht gefunden"
+  },
+  "InvoiceDetail": {
+    "details": "Details",
+    "address": "Adresse",
+    "financialSummary": "Finanzübersicht",
+    "subtotal": "Zwischensumme",
+    "discount": "Rabatt",
+    "vat": "MwSt.",
+    "grandTotal": "Gesamtbetrag",
+    "paid": "Bezahlt",
+    "balanceDue": "Offener Betrag",
+    "bank": "Bank",
+    "payments": "Zahlungen",
+    "activity": "Aktivität",
+    "draft": "ENTWURF",
+    "noPayments": "Keine Zahlungen erfasst",
+    "noActivity": "Noch keine Aktivität",
+    "issued": "Rechnung ausgestellt",
+    "cancelled": "Rechnung storniert",
+    "duplicated": "Rechnung dupliziert",
+    "actionFailed": "Die Rechnungsaktion ist fehlgeschlagen",
+    "issuing": "Wird ausgestellt...",
+    "confirmCancel": "Diesen Rechnungsentwurf stornieren?",
+    "regenerate": "PDF neu erstellen",
+    "regenerating": "Wird neu erstellt...",
+    "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern"
+  },
+  "TaskDetailLabels": {
+    "id": "ID"
   }
 }

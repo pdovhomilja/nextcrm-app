@@ -14,6 +14,7 @@ export default async function EditInvoicePage({ params }: Props) {
   await requireAuthenticated();
   const { invoiceId } = await params;
   const t = await getTranslations("InvoicesPage");
+  const td = await getTranslations("InvoiceDetail");
   const invoice = await getInvoiceById(invoiceId);
 
   if (!invoice) {
@@ -97,7 +98,7 @@ export default async function EditInvoicePage({ params }: Props) {
 
   return (
     <Container
-      title={<span>{t("actions.edit")} - <bdi>{invoice.number ?? "DRAFT"}</bdi></span>}
+      title={<span>{t("actions.edit")} - <bdi>{invoice.number ?? td("draft")}</bdi></span>}
       description={t("description")}
     >
       <InvoiceForm

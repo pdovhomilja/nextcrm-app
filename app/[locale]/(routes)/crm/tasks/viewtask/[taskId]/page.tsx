@@ -20,6 +20,7 @@ type TaskPageProps = {
 const CRMTaskPage = async (props: TaskPageProps) => {
   const t = await getTranslations("ProjectsPage.taskDocuments");
   const tp = await getTranslations("TaskDetailPage");
+  const tl = await getTranslations("TaskDetailLabels");
   const tc = await getTranslations("Common");
   const td = await getTranslations("DataTable.columns");
   const tcd = await getTranslations("CrmDetail");
@@ -58,7 +59,7 @@ const CRMTaskPage = async (props: TaskPageProps) => {
             </thead>
             <tbody>
               <tr>
-                <td className="py-2 px-4 border-b">ID</td>
+                <td className="py-2 px-4 border-b">{tl("id")}</td>
                 <td className="py-2 px-4 border-b">{task.id}</td>
               </tr>
               <tr>

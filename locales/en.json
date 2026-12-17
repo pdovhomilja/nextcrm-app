@@ -2709,5 +2709,34 @@
     "collaborate": "Collaborate with your team on this task",
     "updateTask": "Update task",
     "notFound": "Dashboard data not found"
+  },
+  "InvoiceDetail": {
+    "details": "Details",
+    "address": "Address",
+    "financialSummary": "Financial Summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "vat": "VAT",
+    "grandTotal": "Grand Total",
+    "paid": "Paid",
+    "balanceDue": "Balance Due",
+    "bank": "Bank",
+    "payments": "Payments",
+    "activity": "Activity",
+    "draft": "DRAFT",
+    "noPayments": "No payments recorded",
+    "noActivity": "No activity yet",
+    "issued": "Invoice issued",
+    "cancelled": "Invoice cancelled",
+    "duplicated": "Invoice duplicated",
+    "actionFailed": "The invoice action failed",
+    "issuing": "Issuing...",
+    "confirmCancel": "Cancel this draft invoice?",
+    "regenerate": "Regenerate PDF",
+    "regenerating": "Regenerating...",
+    "regenerateHint": "Re-render PDF using current company settings"
+  },
+  "TaskDetailLabels": {
+    "id": "ID"
   }
 }

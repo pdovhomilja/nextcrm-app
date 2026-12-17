@@ -2813,5 +2813,34 @@
     "collaborate": "تعاون مع فريقك في هذه المهمة",
     "updateTask": "تحديث المهمة",
     "notFound": "لم يتم العثور على بيانات لوحة المعلومات"
+  },
+  "InvoiceDetail": {
+    "details": "التفاصيل",
+    "address": "العنوان",
+    "financialSummary": "الملخص المالي",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم",
+    "vat": "ضريبة القيمة المضافة",
+    "grandTotal": "الإجمالي الكلي",
+    "paid": "المدفوع",
+    "balanceDue": "الرصيد المستحق",
+    "bank": "البنك",
+    "payments": "المدفوعات",
+    "activity": "النشاط",
+    "draft": "مسودة",
+    "noPayments": "لا توجد مدفوعات مسجلة",
+    "noActivity": "لا يوجد نشاط بعد",
+    "issued": "تم إصدار الفاتورة",
+    "cancelled": "تم إلغاء الفاتورة",
+    "duplicated": "تم تكرار الفاتورة",
+    "actionFailed": "فشل إجراء الفاتورة",
+    "issuing": "جارٍ الإصدار...",
+    "confirmCancel": "هل تريد إلغاء مسودة الفاتورة هذه؟",
+    "regenerate": "إعادة إنشاء ملف PDF",
+    "regenerating": "جارٍ إعادة الإنشاء...",
+    "regenerateHint": "إعادة تصيير ملف PDF باستخدام إعدادات الشركة الحالية"
+  },
+  "TaskDetailLabels": {
+    "id": "المعرّف"
   }
 }

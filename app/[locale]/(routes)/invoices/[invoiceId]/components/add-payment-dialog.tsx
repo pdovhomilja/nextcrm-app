@@ -24,7 +24,7 @@ import {
 import { addPayment } from "@/actions/invoices/add-payment";
 
 // Stored as written; the keys only pick the label shown
-const PAYMENT_METHODS = {
+export const PAYMENT_METHODS = {
   "Bank Transfer": "bankTransfer",
   Cash: "cash",
   Card: "card",

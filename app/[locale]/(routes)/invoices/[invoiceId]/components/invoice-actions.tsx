@@ -38,6 +38,7 @@ export function InvoiceActions({
 }: InvoiceActionsProps) {
   const router = useRouter();
   const t = useTranslations("InvoicesPage");
+  const td = useTranslations("InvoiceDetail");
   const [loading, setLoading] = useState<string | null>(null);
 
   const isDraft = status === "DRAFT";
@@ -66,7 +67,7 @@ export function InvoiceActions({
           }
           return;
         }
-        toast.success("Invoice issued");
+        toast.success(td("issued"));
         router.refresh();
       } else if (action === "cancel") {
         const result = await cancelInvoice(invoiceId);
@@ -75,15 +76,15 @@ export function InvoiceActions({
           router.refresh();
           return;
         }
-        toast.success("Invoice cancelled");
+        toast.success(td("cancelled"));
         router.refresh();
       } else {
         const result = await duplicateInvoice(invoiceId);
-        toast.success("Invoice duplicated");
+        toast.success(td("duplicated"));
         router.push(`/invoices/${result.id}`);
       }
     } catch {
-      toast.error(`Failed to ${action} invoice`);
+      toast.error(td("actionFailed"));
     } finally {
       setLoading(null);
     }
@@ -93,7 +94,7 @@ export function InvoiceActions({
     setLoading("regenerate");
     const res = await regenerateInvoicePdf(invoiceId);
     if (res.ok) {
-      toast.success("PDF regenerated");
+      toast.success(t("pdfRegenerated.title"));
       router.refresh();
     } else {
       toast.error(res.error);
@@ -108,7 +109,7 @@ export function InvoiceActions({
           <Link href={`/invoices/${invoiceId}/edit`}>
             <Button variant="outline" size="sm">
               <Pencil className="me-2 h-4 w-4" />
-              Edit
+              {t("actions.edit")}
             </Button>
           </Link>
           <Button
@@ -118,20 +119,20 @@ export function InvoiceActions({
             disabled={loading === "issue"}
           >
             <CheckCircle className="me-2 h-4 w-4" />
-            {loading === "issue" ? "Issuing..." : "Issue"}
+            {loading === "issue" ? td("issuing") : t("actions.issue")}
           </Button>
           <Button
             variant="destructive"
             size="sm"
             onClick={() => {
-              if (confirm("Cancel this draft invoice?")) {
+              if (confirm(td("confirmCancel"))) {
                 handleAction("cancel");
               }
             }}
             disabled={loading === "cancel"}
           >
             <Ban className="me-2 h-4 w-4" />
-            Cancel
+            {t("actions.cancel")}
           </Button>
         </>
       )}
@@ -158,7 +159,7 @@ export function InvoiceActions({
         disabled={loading === "duplicate"}
       >
         <Copy className="me-2 h-4 w-4" />
-        Duplicate
+        {t("actions.duplicate")}
       </Button>
 
       <a
@@ -168,7 +169,7 @@ export function InvoiceActions({
       >
         <Button variant="outline" size="sm">
           <FileDown className="me-2 h-4 w-4" />
-          Download PDF
+          {t("actions.downloadPdf")}
         </Button>
       </a>
 
@@ -178,10 +179,10 @@ export function InvoiceActions({
           size="sm"
           onClick={handleRegenerate}
           disabled={loading === "regenerate"}
-          title="Re-render PDF using current company settings"
+          title={td("regenerateHint")}
         >
           <RefreshCw className="me-2 h-4 w-4" />
-          {loading === "regenerate" ? "Regenerating..." : "Regenerate PDF"}
+          {loading === "regenerate" ? td("regenerating") : td("regenerate")}
         </Button>
       )}
     </div>
