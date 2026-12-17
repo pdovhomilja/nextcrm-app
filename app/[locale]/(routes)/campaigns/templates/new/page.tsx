@@ -1,12 +1,14 @@
+import { getTranslations } from "next-intl/server";
 import TemplateEditorForm from "./components/TemplateEditorForm";
 
-export default function NewTemplatePage() {
+export default async function NewTemplatePage() {
+  const t = await getTranslations("CampaignsPage.templateEditor");
   return (
     <div className="flex flex-col gap-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold">New Template</h1>
+        <h1 className="text-2xl font-bold">{t("newTitle")}</h1>
         <p className="text-muted-foreground">
-          Create a campaign email template
+          {t("newDescription")}
         </p>
       </div>
       <TemplateEditorForm />

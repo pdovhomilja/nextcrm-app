@@ -2073,6 +2073,29 @@
         "pickDate": "Pick a date or choose Send Now"
       },
       "savedNotSent": "Campaign saved, but it could not be sent or scheduled"
+    },
+    "templateEditor": {
+      "newTitle": "New Template",
+      "newDescription": "Create a campaign email template",
+      "editTitle": "Edit Template",
+      "editDescription": "Update your campaign email template",
+      "notFound": "Template not found.",
+      "name": "Template Name *",
+      "namePlaceholder": "e.g. Welcome Email",
+      "nameRequired": "Template name is required",
+      "subjectPlaceholder": "e.g. Hi '{{first_name}}', a quick note from us",
+      "aiPrompt": "Describe the email you want",
+      "aiPromptPlaceholder": "e.g. A warm outreach email introducing our SaaS product to a B2B prospect, focusing on ROI benefits",
+      "body": "Email Body",
+      "edit": "Edit",
+      "preview": "Preview",
+      "rendering": "Rendering preview...",
+      "previewTitle": "Email preview",
+      "saving": "Saving...",
+      "update": "Update Template",
+      "save": "Save Template",
+      "cancel": "Cancel",
+      "saveFailed": "Failed to save template"
     }
   },
   "Enrichment": {

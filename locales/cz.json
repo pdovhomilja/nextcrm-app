@@ -2073,6 +2073,29 @@
         "pickDate": "Vyberte datum nebo zvolte Odeslat hned"
       },
       "savedNotSent": "Kampaň byla uložena, ale nepodařilo se ji odeslat ani naplánovat"
+    },
+    "templateEditor": {
+      "newTitle": "Nová šablona",
+      "newDescription": "Vytvořte šablonu e-mailu pro kampaň",
+      "editTitle": "Upravit šablonu",
+      "editDescription": "Upravte šablonu e-mailu pro kampaň",
+      "notFound": "Šablona nebyla nalezena.",
+      "name": "Název šablony *",
+      "namePlaceholder": "např. Uvítací e-mail",
+      "nameRequired": "Název šablony je povinný",
+      "subjectPlaceholder": "např. Dobrý den, '{{first_name}}', krátká zpráva od nás",
+      "aiPrompt": "Popište e-mail, který chcete",
+      "aiPromptPlaceholder": "např. Vlídný oslovovací e-mail představující náš SaaS produkt B2B zájemci se zaměřením na přínosy pro návratnost",
+      "body": "Tělo e-mailu",
+      "edit": "Upravit",
+      "preview": "Náhled",
+      "rendering": "Vytvářím náhled...",
+      "previewTitle": "Náhled e-mailu",
+      "saving": "Ukládám...",
+      "update": "Aktualizovat šablonu",
+      "save": "Uložit šablonu",
+      "cancel": "Zrušit",
+      "saveFailed": "Šablonu se nepodařilo uložit"
     }
   },
   "Enrichment": {

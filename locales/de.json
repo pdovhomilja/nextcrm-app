@@ -2073,6 +2073,29 @@
         "pickDate": "Wählen Sie ein Datum oder „Jetzt senden“"
       },
       "savedNotSent": "Kampagne gespeichert, konnte aber nicht gesendet oder geplant werden"
+    },
+    "templateEditor": {
+      "newTitle": "Neue Vorlage",
+      "newDescription": "Erstellen Sie eine E-Mail-Vorlage für Kampagnen",
+      "editTitle": "Vorlage bearbeiten",
+      "editDescription": "Aktualisieren Sie Ihre E-Mail-Vorlage für Kampagnen",
+      "notFound": "Vorlage nicht gefunden.",
+      "name": "Vorlagenname *",
+      "namePlaceholder": "z. B. Willkommens-E-Mail",
+      "nameRequired": "Vorlagenname ist erforderlich",
+      "subjectPlaceholder": "z. B. Hallo '{{first_name}}', eine kurze Nachricht von uns",
+      "aiPrompt": "Beschreiben Sie die gewünschte E-Mail",
+      "aiPromptPlaceholder": "z. B. Eine herzliche Ansprache, die unser SaaS-Produkt einem B2B-Interessenten vorstellt und den ROI-Nutzen hervorhebt",
+      "body": "E-Mail-Text",
+      "edit": "Bearbeiten",
+      "preview": "Vorschau",
+      "rendering": "Vorschau wird erstellt...",
+      "previewTitle": "E-Mail-Vorschau",
+      "saving": "Wird gespeichert...",
+      "update": "Vorlage aktualisieren",
+      "save": "Vorlage speichern",
+      "cancel": "Abbrechen",
+      "saveFailed": "Vorlage konnte nicht gespeichert werden"
     }
   },
   "Enrichment": {

@@ -2073,6 +2073,29 @@
         "pickDate": "Velg en dato eller velg Send nå"
       },
       "savedNotSent": "Kampanjen er lagret, men kunne ikke sendes eller planlegges"
+    },
+    "templateEditor": {
+      "newTitle": "Ny mal",
+      "newDescription": "Opprett en e-postmal for kampanjer",
+      "editTitle": "Rediger mal",
+      "editDescription": "Oppdater e-postmalen for kampanjen din",
+      "notFound": "Fant ikke malen.",
+      "name": "Malnavn *",
+      "namePlaceholder": "f.eks. Velkomst-e-post",
+      "nameRequired": "Malnavn er påkrevd",
+      "subjectPlaceholder": "f.eks. Hei '{{first_name}}', en kort melding fra oss",
+      "aiPrompt": "Beskriv e-posten du ønsker",
+      "aiPromptPlaceholder": "f.eks. En vennlig e-post som presenterer SaaS-produktet vårt for en B2B-kunde, med fokus på avkastning",
+      "body": "E-posttekst",
+      "edit": "Rediger",
+      "preview": "Forhåndsvisning",
+      "rendering": "Lager forhåndsvisning...",
+      "previewTitle": "Forhåndsvisning av e-post",
+      "saving": "Lagrer...",
+      "update": "Oppdater mal",
+      "save": "Lagre mal",
+      "cancel": "Avbryt",
+      "saveFailed": "Kunne ikke lagre malen"
     }
   },
   "Enrichment": {
