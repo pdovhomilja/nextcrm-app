@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -21,6 +22,7 @@ type Props = {
 };
 
 export function Step1Details({ initialData, onNext }: Props) {
+  const t = useTranslations("CampaignsPage");
   const [name, setName] = useState(initialData.name ?? "");
   const [description, setDescription] = useState(
     initialData.description ?? ""
@@ -31,7 +33,7 @@ export function Step1Details({ initialData, onNext }: Props) {
 
   const handleNext = () => {
     if (!name.trim()) {
-      setError("Campaign name is required");
+      setError(t("wizard.details.nameRequired"));
       return;
     }
     onNext({
@@ -45,7 +47,7 @@ export function Step1Details({ initialData, onNext }: Props) {
   return (
     <div className="flex flex-col gap-4 max-w-lg">
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="name">Campaign Name *</Label>
+        <Label htmlFor="name">{t("wizard.details.name")}</Label>
         <Input
           id="name"
           value={name}
@@ -53,40 +55,40 @@ export function Step1Details({ initialData, onNext }: Props) {
             setName(e.target.value);
             setError("");
           }}
-          placeholder="e.g. Q2 Product Outreach"
+          placeholder={t("wizard.details.namePlaceholder")}
         />
         {error && <p className="text-sm text-destructive">{error}</p>}
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="description">Description</Label>
+        <Label htmlFor="description">{t("wizard.details.description")}</Label>
         <Textarea
           id="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Optional description..."
+          placeholder={t("wizard.details.descriptionPlaceholder")}
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="fromName">From Name</Label>
+        <Label htmlFor="fromName">{t("wizard.details.fromName")}</Label>
         <Input
           id="fromName"
           value={fromName}
           onChange={(e) => setFromName(e.target.value)}
-          placeholder="e.g. Jane from Acme"
+          placeholder={t("wizard.details.fromNamePlaceholder")}
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="replyTo">Reply-to Email</Label>
+        <Label htmlFor="replyTo">{t("wizard.details.replyTo")}</Label>
         <Input
           id="replyTo"
           value={replyTo}
           onChange={(e) => setReplyTo(e.target.value)}
-          placeholder="reply@yourcompany.com"
+          placeholder={t("wizard.details.replyToPlaceholder")}
         />
       </div>
       <div className="flex justify-end">
         <Button onClick={handleNext} className="gap-1">
-          Next <span className="rtl:rotate-180">→</span>
+          {t("targets.importDialog.next")} <span className="rtl:rotate-180">→</span>
         </Button>
       </div>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,6 +38,7 @@ export function Step4Schedule({
   onBack,
   isSubmitting,
 }: Props) {
+  const t = useTranslations("CampaignsPage");
   const [sendNow, setSendNow] = useState(initialData.send_now ?? false);
   const [scheduledAt, setScheduledAt] = useState<string>(() => {
     if (initialData.scheduled_at) {
@@ -77,7 +79,7 @@ export function Step4Schedule({
 
   const handleSubmit = async () => {
     if (!sendNow && !scheduledAt) {
-      setError("Pick a date or choose Send Now");
+      setError(t("wizard.schedule.pickDate"));
       return;
     }
     await onSubmit({
@@ -91,7 +93,7 @@ export function Step4Schedule({
     <div className="flex flex-col gap-6 max-w-lg">
       {/* Send timing */}
       <div className="flex flex-col gap-3">
-        <Label>When to send</Label>
+        <Label>{t("wizard.schedule.when")}</Label>
         <div className="flex gap-4">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -102,7 +104,7 @@ export function Step4Schedule({
                 setError("");
               }}
             />
-            <span className="text-sm">Send now</span>
+            <span className="text-sm">{t("wizard.schedule.sendNow")}</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -113,7 +115,7 @@ export function Step4Schedule({
                 setError("");
               }}
             />
-            <span className="text-sm">Schedule for later</span>
+            <span className="text-sm">{t("wizard.schedule.later")}</span>
           </label>
         </div>
         {!sendNow && (
@@ -127,28 +129,28 @@ export function Step4Schedule({
 
       {/* Follow-ups */}
       <div className="flex flex-col gap-3">
-        <Label>Follow-up Steps</Label>
+        <Label>{t("wizard.schedule.followUps")}</Label>
         {followUps.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            No follow-ups. Add one below.
+            {t("wizard.schedule.noFollowUps")}
           </p>
         )}
         {followUps.map((fu, i) => (
           <div key={i} className="border rounded-md p-3 flex flex-col gap-2">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Follow-up {i + 1}</span>
+              <span className="text-sm font-medium">{t("detail.steps.followUp", { n: i + 1 })}</span>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
                 onClick={() => removeFollowUp(i)}
               >
-                Remove
+                {t("wizard.schedule.remove")}
               </Button>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <Label className="text-xs">Delay (days after previous)</Label>
+                <Label className="text-xs">{t("wizard.schedule.delay")}</Label>
                 <Input
                   type="number"
                   min={1}
@@ -161,7 +163,7 @@ export function Step4Schedule({
                 />
               </div>
               <div>
-                <Label className="text-xs">Send to</Label>
+                <Label className="text-xs">{t("wizard.schedule.sendTo")}</Label>
                 <select
                   className="w-full h-9 rounded-md border border-input bg-background px-3 py-1 text-sm"
                   value={fu.send_to}
@@ -171,13 +173,13 @@ export function Step4Schedule({
                     })
                   }
                 >
-                  <option value="all">All recipients</option>
-                  <option value="non_openers">Non-openers only</option>
+                  <option value="all">{t("detail.steps.allRecipients")}</option>
+                  <option value="non_openers">{t("detail.steps.nonOpeners")}</option>
                 </select>
               </div>
             </div>
             <div>
-              <Label className="text-xs">Template</Label>
+              <Label className="text-xs">{t("template")}</Label>
               <select
                 className="w-full h-9 rounded-md border border-input bg-background px-3 py-1 text-sm"
                 value={fu.template_id}
@@ -185,25 +187,25 @@ export function Step4Schedule({
                   updateFollowUp(i, { template_id: e.target.value })
                 }
               >
-                {templates.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
+                {templates.map((template) => (
+                  <option key={template.id} value={template.id}>
+                    {template.name}
                   </option>
                 ))}
               </select>
             </div>
             <div>
-              <Label className="text-xs">Subject</Label>
+              <Label className="text-xs">{t("wizard.schedule.subject")}</Label>
               <Input
                 value={fu.subject}
                 onChange={(e) => updateFollowUp(i, { subject: e.target.value })}
-                placeholder="Follow-up subject line..."
+                placeholder={t("wizard.schedule.followUpSubjectPlaceholder")}
               />
             </div>
           </div>
         ))}
         <Button type="button" variant="outline" onClick={addFollowUp}>
-          + Add follow-up
+          {t("wizard.schedule.addFollowUp")}
         </Button>
       </div>
 
@@ -211,10 +213,10 @@ export function Step4Schedule({
 
       <div className="flex justify-between">
         <Button variant="outline" onClick={onBack} className="gap-1">
-          <span className="rtl:rotate-180">←</span> Back
+          <span className="rtl:rotate-180">←</span> {t("targets.importDialog.back")}
         </Button>
         <Button onClick={handleSubmit} disabled={isSubmitting}>
-          {isSubmitting ? "Submitting..." : "Submit Campaign"}
+          {isSubmitting ? t("wizard.schedule.submitting") : t("wizard.schedule.submit")}
         </Button>
       </div>
     </div>

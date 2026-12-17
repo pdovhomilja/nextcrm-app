@@ -1800,7 +1800,11 @@
       "discountOver100": "Procentní sleva nesmí přesáhnout 100 %",
       "addLineItem": "Položku se nepodařilo přidat",
       "updateLineItem": "Položku se nepodařilo upravit",
-      "removeLineItem": "Položku se nepodařilo odebrat"
+      "removeLineItem": "Položku se nepodařilo odebrat",
+      "invalidInput": "Neplatný vstup",
+      "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
+      "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
+      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status}"
     }
   },
   "CampaignsPage": {
@@ -2014,6 +2018,61 @@
       "delivered": "Doručeno",
       "bounced": "Nedoručitelné",
       "failed": "Selhalo"
+    },
+    "wizard": {
+      "title": "Nová kampaň",
+      "subtitle": "Vytvořte e-mailovou kampaň",
+      "steps": {
+        "details": "Podrobnosti",
+        "audience": "Publikum",
+        "schedule": "Plán odeslání"
+      },
+      "details": {
+        "name": "Název kampaně *",
+        "namePlaceholder": "např. Oslovení k produktu Q2",
+        "nameRequired": "Název kampaně je povinný",
+        "description": "Popis",
+        "descriptionPlaceholder": "Volitelný popis...",
+        "fromName": "Jméno odesílatele",
+        "fromNamePlaceholder": "např. Jana ze společnosti Acme",
+        "replyTo": "E-mail pro odpovědi",
+        "replyToPlaceholder": "odpoved@vasefirma.cz"
+      },
+      "template": {
+        "tabAi": "Vygenerovat pomocí AI",
+        "tabExisting": "Vybrat existující",
+        "promptPlaceholder": "Popište svou e-mailovou kampaň...",
+        "generating": "Generuji...",
+        "generate": "Vygenerovat",
+        "subject": "Předmět e-mailu *",
+        "subjectPlaceholder": "Předmět vašeho e-mailu...",
+        "content": "Obsah e-mailu",
+        "subjectRequired": "Předmět e-mailu je povinný",
+        "contentRequired": "Obsah e-mailu je povinný",
+        "generationFailed": "Generování se nezdařilo"
+      },
+      "audience": {
+        "searchPlaceholder": "Hledat seznamy cílů...",
+        "listTargets": "{count, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+        "selectOne": "Vyberte alespoň jeden seznam cílů"
+      },
+      "schedule": {
+        "sendNow": "Odeslat hned",
+        "later": "Naplánovat na později",
+        "when": "Kdy odeslat",
+        "followUps": "Navazující kroky",
+        "noFollowUps": "Žádné navazující e-maily. Přidejte je níže.",
+        "remove": "Odebrat",
+        "delay": "Prodleva (dny po předchozím)",
+        "sendTo": "Komu odeslat",
+        "subject": "Předmět",
+        "followUpSubjectPlaceholder": "Předmět navazujícího e-mailu...",
+        "addFollowUp": "+ Přidat navazující e-mail",
+        "submitting": "Odesílám...",
+        "submit": "Odeslat kampaň ke zpracování",
+        "pickDate": "Vyberte datum nebo zvolte Odeslat hned"
+      },
+      "savedNotSent": "Kampaň byla uložena, ale nepodařilo se ji odeslat ani naplánovat"
     }
   },
   "Enrichment": {

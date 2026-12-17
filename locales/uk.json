@@ -1800,7 +1800,11 @@
       "discountOver100": "Відсоткова знижка не може перевищувати 100%",
       "addLineItem": "Не вдалося додати позицію",
       "updateLineItem": "Не вдалося оновити позицію",
-      "removeLineItem": "Не вдалося видалити позицію"
+      "removeLineItem": "Не вдалося видалити позицію",
+      "invalidInput": "Недійсні дані",
+      "campaignNoFirstStep": "У кампанії немає першого кроку (крок 0)",
+      "noOpenAiKey": "Ключ OpenAI API не налаштовано. Додайте його в Профіль → LLM.",
+      "campaignSendStatus": "Неможливо надіслати кампанію зі статусом: {status}"
     }
   },
   "CampaignsPage": {
@@ -2014,6 +2018,61 @@
       "delivered": "Доставлено",
       "bounced": "Не доставлено",
       "failed": "Помилка"
+    },
+    "wizard": {
+      "title": "Нова кампанія",
+      "subtitle": "Створіть email-кампанію",
+      "steps": {
+        "details": "Деталі",
+        "audience": "Аудиторія",
+        "schedule": "Розклад"
+      },
+      "details": {
+        "name": "Назва кампанії *",
+        "namePlaceholder": "напр. Презентація продукту Q2",
+        "nameRequired": "Назва кампанії обов'язкова",
+        "description": "Опис",
+        "descriptionPlaceholder": "Необов'язковий опис...",
+        "fromName": "Ім'я відправника",
+        "fromNamePlaceholder": "напр. Марія з Acme",
+        "replyTo": "Email для відповідей",
+        "replyToPlaceholder": "reply@vashakompaniya.ua"
+      },
+      "template": {
+        "tabAi": "Згенерувати за допомогою ШІ",
+        "tabExisting": "Вибрати наявний",
+        "promptPlaceholder": "Опишіть вашу email-кампанію...",
+        "generating": "Генерація...",
+        "generate": "Згенерувати",
+        "subject": "Тема листа *",
+        "subjectPlaceholder": "Тема вашого листа...",
+        "content": "Вміст листа",
+        "subjectRequired": "Тема листа обов'язкова",
+        "contentRequired": "Вміст листа обов'язковий",
+        "generationFailed": "Не вдалося згенерувати"
+      },
+      "audience": {
+        "searchPlaceholder": "Пошук списків цілей...",
+        "listTargets": "{count, plural, one {# ціль} few {# цілі} many {# цілей} other {# цілі}}",
+        "selectOne": "Виберіть принаймні один список цілей"
+      },
+      "schedule": {
+        "sendNow": "Надіслати зараз",
+        "later": "Запланувати на потім",
+        "when": "Коли надіслати",
+        "followUps": "Кроки повторних листів",
+        "noFollowUps": "Повторних листів немає. Додайте нижче.",
+        "remove": "Видалити",
+        "delay": "Затримка (днів після попереднього)",
+        "sendTo": "Кому надсилати",
+        "subject": "Тема",
+        "followUpSubjectPlaceholder": "Тема повторного листа...",
+        "addFollowUp": "+ Додати повторний лист",
+        "submitting": "Надсилання...",
+        "submit": "Надіслати кампанію",
+        "pickDate": "Виберіть дату або оберіть «Надіслати зараз»"
+      },
+      "savedNotSent": "Кампанію збережено, але її не вдалося надіслати чи запланувати"
     }
   },
   "Enrichment": {

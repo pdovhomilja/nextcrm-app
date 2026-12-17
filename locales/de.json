@@ -1800,7 +1800,11 @@
       "discountOver100": "Der prozentuale Rabatt darf 100 % nicht überschreiten",
       "addLineItem": "Die Position konnte nicht hinzugefügt werden",
       "updateLineItem": "Die Position konnte nicht aktualisiert werden",
-      "removeLineItem": "Die Position konnte nicht entfernt werden"
+      "removeLineItem": "Die Position konnte nicht entfernt werden",
+      "invalidInput": "Ungültige Eingabe",
+      "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
+      "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
+      "campaignSendStatus": "Die Kampagne kann im Status „{status}“ nicht gesendet werden"
     }
   },
   "CampaignsPage": {
@@ -2014,6 +2018,61 @@
       "delivered": "Zugestellt",
       "bounced": "Unzustellbar",
       "failed": "Fehlgeschlagen"
+    },
+    "wizard": {
+      "title": "Neue Kampagne",
+      "subtitle": "E-Mail-Kampagne erstellen",
+      "steps": {
+        "details": "Details",
+        "audience": "Zielgruppe",
+        "schedule": "Zeitplan"
+      },
+      "details": {
+        "name": "Kampagnenname *",
+        "namePlaceholder": "z. B. Produktansprache Q2",
+        "nameRequired": "Kampagnenname ist erforderlich",
+        "description": "Beschreibung",
+        "descriptionPlaceholder": "Optionale Beschreibung...",
+        "fromName": "Absendername",
+        "fromNamePlaceholder": "z. B. Anna von Acme",
+        "replyTo": "Antwortadresse",
+        "replyToPlaceholder": "antwort@ihrefirma.de"
+      },
+      "template": {
+        "tabAi": "Mit KI generieren",
+        "tabExisting": "Vorhandene wählen",
+        "promptPlaceholder": "Beschreiben Sie Ihre E-Mail-Kampagne...",
+        "generating": "Wird generiert...",
+        "generate": "Generieren",
+        "subject": "Betreff *",
+        "subjectPlaceholder": "Betreff Ihrer E-Mail...",
+        "content": "E-Mail-Inhalt",
+        "subjectRequired": "Betreff ist erforderlich",
+        "contentRequired": "E-Mail-Inhalt ist erforderlich",
+        "generationFailed": "Generierung fehlgeschlagen"
+      },
+      "audience": {
+        "searchPlaceholder": "Zielgruppenlisten suchen...",
+        "listTargets": "{count, plural, one {# Ziel} other {# Ziele}}",
+        "selectOne": "Wählen Sie mindestens eine Zielliste aus"
+      },
+      "schedule": {
+        "sendNow": "Jetzt senden",
+        "later": "Für später planen",
+        "when": "Wann senden",
+        "followUps": "Folgeschritte",
+        "noFollowUps": "Keine Folge-E-Mails. Unten hinzufügen.",
+        "remove": "Entfernen",
+        "delay": "Verzögerung (Tage nach dem vorherigen)",
+        "sendTo": "Senden an",
+        "subject": "Betreff",
+        "followUpSubjectPlaceholder": "Betreff der Folge-E-Mail...",
+        "addFollowUp": "+ Folge-E-Mail hinzufügen",
+        "submitting": "Wird gesendet...",
+        "submit": "Kampagne absenden",
+        "pickDate": "Wählen Sie ein Datum oder „Jetzt senden“"
+      },
+      "savedNotSent": "Kampagne gespeichert, konnte aber nicht gesendet oder geplant werden"
     }
   },
   "Enrichment": {

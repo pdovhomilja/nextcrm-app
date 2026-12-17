@@ -1800,7 +1800,11 @@
       "discountOver100": "Prosentrabatten kan ikke overstige 100 %",
       "addLineItem": "Kunne ikke legge til linjen",
       "updateLineItem": "Kunne ikke oppdatere linjen",
-      "removeLineItem": "Kunne ikke fjerne linjen"
+      "removeLineItem": "Kunne ikke fjerne linjen",
+      "invalidInput": "Ugyldig inndata",
+      "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
+      "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
+      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status}"
     }
   },
   "CampaignsPage": {
@@ -2014,6 +2018,61 @@
       "delivered": "Levert",
       "bounced": "Returnert",
       "failed": "Mislyktes"
+    },
+    "wizard": {
+      "title": "Ny kampanje",
+      "subtitle": "Opprett en e-postkampanje",
+      "steps": {
+        "details": "Detaljer",
+        "audience": "Målgruppe",
+        "schedule": "Tidsplan"
+      },
+      "details": {
+        "name": "Kampanjenavn *",
+        "namePlaceholder": "f.eks. Produktkontakt Q2",
+        "nameRequired": "Kampanjenavn er påkrevd",
+        "description": "Beskrivelse",
+        "descriptionPlaceholder": "Valgfri beskrivelse...",
+        "fromName": "Avsendernavn",
+        "fromNamePlaceholder": "f.eks. Kari fra Acme",
+        "replyTo": "Svar-til-e-post",
+        "replyToPlaceholder": "svar@dinbedrift.no"
+      },
+      "template": {
+        "tabAi": "Generer med KI",
+        "tabExisting": "Velg eksisterende",
+        "promptPlaceholder": "Beskriv e-postkampanjen din...",
+        "generating": "Genererer...",
+        "generate": "Generer",
+        "subject": "Emnelinje *",
+        "subjectPlaceholder": "Emnet på e-posten din...",
+        "content": "E-postinnhold",
+        "subjectRequired": "Emnelinje er påkrevd",
+        "contentRequired": "E-postinnhold er påkrevd",
+        "generationFailed": "Generering mislyktes"
+      },
+      "audience": {
+        "searchPlaceholder": "Søk i målgrupper...",
+        "listTargets": "{count, plural, one {# mål} other {# mål}}",
+        "selectOne": "Velg minst én målliste"
+      },
+      "schedule": {
+        "sendNow": "Send nå",
+        "later": "Planlegg til senere",
+        "when": "Når skal den sendes",
+        "followUps": "Oppfølgingstrinn",
+        "noFollowUps": "Ingen oppfølginger. Legg til en under.",
+        "remove": "Fjern",
+        "delay": "Forsinkelse (dager etter forrige)",
+        "sendTo": "Send til",
+        "subject": "Emne",
+        "followUpSubjectPlaceholder": "Emnelinje for oppfølging...",
+        "addFollowUp": "+ Legg til oppfølging",
+        "submitting": "Sender inn...",
+        "submit": "Send inn kampanje",
+        "pickDate": "Velg en dato eller velg Send nå"
+      },
+      "savedNotSent": "Kampanjen er lagret, men kunne ikke sendes eller planlegges"
     }
   },
   "Enrichment": {

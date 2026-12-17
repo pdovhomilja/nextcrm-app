@@ -1800,7 +1800,11 @@
       "discountOver100": "Percentage discount cannot exceed 100%",
       "addLineItem": "Failed to add line item",
       "updateLineItem": "Failed to update line item",
-      "removeLineItem": "Failed to remove line item"
+      "removeLineItem": "Failed to remove line item",
+      "invalidInput": "Invalid input",
+      "campaignNoFirstStep": "Campaign has no first step (step 0)",
+      "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
+      "campaignSendStatus": "Cannot send campaign in status: {status}"
     }
   },
   "CampaignsPage": {
@@ -2014,6 +2018,61 @@
       "delivered": "Delivered",
       "bounced": "Bounced",
       "failed": "Failed"
+    },
+    "wizard": {
+      "title": "New Campaign",
+      "subtitle": "Create an email campaign",
+      "steps": {
+        "details": "Details",
+        "audience": "Audience",
+        "schedule": "Schedule"
+      },
+      "details": {
+        "name": "Campaign Name *",
+        "namePlaceholder": "e.g. Q2 Product Outreach",
+        "nameRequired": "Campaign name is required",
+        "description": "Description",
+        "descriptionPlaceholder": "Optional description...",
+        "fromName": "From Name",
+        "fromNamePlaceholder": "e.g. Jane from Acme",
+        "replyTo": "Reply-to Email",
+        "replyToPlaceholder": "reply@yourcompany.com"
+      },
+      "template": {
+        "tabAi": "Generate with AI",
+        "tabExisting": "Choose Existing",
+        "promptPlaceholder": "Describe your email campaign...",
+        "generating": "Generating...",
+        "generate": "Generate",
+        "subject": "Subject Line *",
+        "subjectPlaceholder": "Your email subject...",
+        "content": "Email Content",
+        "subjectRequired": "Subject line is required",
+        "contentRequired": "Email content is required",
+        "generationFailed": "Generation failed"
+      },
+      "audience": {
+        "searchPlaceholder": "Search target lists...",
+        "listTargets": "{count, plural, one {# target} other {# targets}}",
+        "selectOne": "Select at least one target list"
+      },
+      "schedule": {
+        "sendNow": "Send now",
+        "later": "Schedule for later",
+        "when": "When to send",
+        "followUps": "Follow-up Steps",
+        "noFollowUps": "No follow-ups. Add one below.",
+        "remove": "Remove",
+        "delay": "Delay (days after previous)",
+        "sendTo": "Send to",
+        "subject": "Subject",
+        "followUpSubjectPlaceholder": "Follow-up subject line...",
+        "addFollowUp": "+ Add follow-up",
+        "submitting": "Submitting...",
+        "submit": "Submit Campaign",
+        "pickDate": "Pick a date or choose Send Now"
+      },
+      "savedNotSent": "Campaign saved, but it could not be sent or scheduled"
     }
   },
   "Enrichment": {

@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { createCampaign } from "@/actions/campaigns/create-campaign";
 import { scheduleCampaign } from "@/actions/campaigns/schedule-campaign";
+import { listErrorText } from "@/lib/list-action-error";
 import { sendCampaignNow } from "@/actions/campaigns/send-campaign-now";
 import { Step1Details } from "./Step1Details";
 import { Step2Template } from "./Step2Template";
@@ -56,6 +58,8 @@ export function WizardShell({
   targetLists: TargetList[];
 }) {
   const router = useRouter();
+  const t = useTranslations("CampaignsPage");
+  const tError = useTranslations("DataTable");
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState<FormData>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -92,13 +96,14 @@ export function WizardShell({
       });
 
       if ("error" in campaign) {
-        toast.error(String(campaign.error));
+        toast.error(listErrorText(tError, String(campaign.error)));
         return;
       }
 
       // The campaign already exists: on a refusal or failure show why it was
       // not sent and open it, so a second submit cannot create a duplicate.
-      let result;
+      let result: { error?: string } | undefined;
+      let notSent = false;
       try {
         if (merged.send_now) {
           result = await sendCampaignNow(campaign.id);
@@ -106,11 +111,11 @@ export function WizardShell({
           result = await scheduleCampaign(campaign.id, merged.scheduled_at);
         }
       } catch {
-        result = { error: "Campaign saved, but it could not be sent or scheduled" };
+        notSent = true;
       }
 
-      if (result && "error" in result) {
-        toast.error(String(result.error));
+      if (notSent || (result && "error" in result)) {
+        toast.error(notSent ? t("wizard.savedNotSent") : listErrorText(tError, String(result?.error)));
         router.push(`/campaigns/${campaign.id}`);
         return;
       }
@@ -121,7 +126,7 @@ export function WizardShell({
     }
   };
 
-  const steps = ["Details", "Template", "Audience", "Schedule"];
+  const steps = [t("wizard.steps.details"), t("template"), t("wizard.steps.audience"), t("wizard.steps.schedule")];
 
   return (
     <div className="flex flex-col gap-6">
