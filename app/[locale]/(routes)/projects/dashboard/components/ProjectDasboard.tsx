@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { taskPriorityText } from "@/lib/task-priority";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { isolate } from "@/i18n/isolate";
 import Link from "next/link";
 
 import { TeamConversations } from "../../tasks/viewtask/[taskId]/components/team-conversation";
@@ -117,7 +118,7 @@ const ProjectDashboardCockpit = ({
                   task.dueDateAt < new Date() ? "text-red-500 text-xs" : ""
                 }
               >
-                {t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") })}
+                {isolate(t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") }), formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD"))}
               </div>
               <div>
                 <p
@@ -222,7 +223,7 @@ const ProjectDashboardCockpit = ({
                     : "text-xs"
                 }
               >
-                {t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") })}
+                {isolate(t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") }), formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD"))}
               </div>
               <div>
                 <p
