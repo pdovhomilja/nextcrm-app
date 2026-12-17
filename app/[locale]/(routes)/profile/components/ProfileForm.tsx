@@ -97,7 +97,7 @@ export function ProfileForm({ data }: ProfileFormProps) {
             <FormItem className="w-1/3">
               <FormLabel>{t("fullName")}</FormLabel>
               <FormControl>
-                <Input disabled={isLoading} placeholder={t("namePlaceholder")} {...field} />
+                <Input disabled={isLoading} placeholder={`${tCommon("sampleFirstName")} ${tCommon("sampleLastName")}`} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

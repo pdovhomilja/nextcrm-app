@@ -5,6 +5,8 @@ import { Database } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { isolate } from "@/i18n/isolate";
 
+const QUOTA_MB = 2000;
+
 // Single KPI card in the demo dashboard with sample inputs
 export default function StorageQuota({
   actual,
@@ -14,7 +16,7 @@ export default function StorageQuota({
   title: string;
 }) {
   const t = useTranslations("DashboardPage");
-  const percent = parseFloat((100 * (actual / 2000)).toFixed(2));
+  const percent = parseFloat((100 * (actual / QUOTA_MB)).toFixed(2));
 
   return (
     <Card>
@@ -28,7 +30,7 @@ export default function StorageQuota({
           <p className="truncate text-sm text-muted-foreground">
             {isolate(t("storageUsage", { percent, actual }), `${percent}`, `${actual}`)}
           </p>
-          <p className="text-sm text-muted-foreground">{t("storageLimit")}</p>
+          <p className="text-sm text-muted-foreground">{isolate(t("storageLimit", { limit: QUOTA_MB }), String(QUOTA_MB))}</p>
         </div>
         <div className="mt-2 h-2 w-full rounded-full bg-muted overflow-hidden">
           <div

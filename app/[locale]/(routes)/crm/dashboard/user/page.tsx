@@ -1,6 +1,7 @@
 import { getSession } from "@/lib/auth-server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { isolate } from "@/i18n/isolate";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
@@ -54,7 +55,7 @@ const UserDashboardPage = async () => {
 
   return (
     <Container
-      title={t("userTitle", { name: session.user.name })}
+      title={isolate(t("userTitle", { name: session.user.name }), session.user.name)}
       description={t("userDescription")}
     >
       {/* Stats */}

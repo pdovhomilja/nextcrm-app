@@ -69,7 +69,7 @@
     "targets": "الأهداف",
     "storageActual": "{actual} ميغابايت",
     "storageUsage": "{percent}% ({actual} ميغابايت)",
-    "storageLimit": "2000 ميغابايت"
+    "storageLimit": "{limit} ميغابايت"
   },
   "RegisterComponent": {
     "cardTitle": "إنشاء حساب جديد",
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "مهارة Claude Code",
-      "skillIntro": "نزّل ملف SKILL.md وضعه في المجلد <code>.claude/skills/</code>. يوثّق جميع أدوات MCP البالغ عددها {count} ليتمكن Claude Code من التعامل مع بيانات CRM الخاصة بك.",
+      "skillIntro": "نزّل ملف SKILL.md وضعه في المجلد <code>.claude/skills/</code>. يوثّق {count, plural, zero {أدوات MCP} one {أداة MCP واحدة} two {أداتي MCP} few {# أدوات MCP} many {# أداة MCP} other {# أداة MCP}} ليتمكن Claude Code من التعامل مع بيانات CRM الخاصة بك.",
       "downloadSkill": "تنزيل SKILL.md",
       "copyMcpConfig": "نسخ إعدادات MCP"
     },
@@ -571,7 +571,6 @@
     "photoError": "خطأ",
     "photoErrorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
     "saved": "تم حفظ الملف الشخصي بنجاح",
-    "namePlaceholder": "محمد أحمد",
     "usernamePlaceholder": "mahmed",
     "companyPlaceholder": "شركة أكمي",
     "savePhoto": "حفظ الصورة"
@@ -3037,19 +3036,18 @@
   },
   "CrmDashboardPage": {
     "title": "لوحة CRM",
-    "description": "الصفقات حسب مرحلة المبيعات",
     "userTitle": "{name} — لوحتي",
     "userDescription": "نظرة عامة شخصية على CRM الخاص بك",
     "totalTasks": "إجمالي المهام",
-    "activeOpportunities": "الصفقات النشطة",
+    "activeOpportunities": "الفرص النشطة",
     "myLeads": "عملائي المحتملون",
-    "myOpportunities": "صفقاتي",
+    "myOpportunities": "فرصي",
     "noTasks": "لا توجد مهام مُسندة.",
-    "noOpportunities": "لا توجد صفقات مُسندة.",
+    "noOpportunities": "لا توجد فرص مُسندة.",
     "noLeads": "لا يوجد عملاء محتملون مُسندون.",
-    "lost": "خسارة",
-    "stageChanged": "تم تغيير مرحلة الصفقة",
-    "setInactive": "تم تعيين الصفقة كغير نشطة",
+    "lost": "خاسرة",
+    "stageChanged": "تم تغيير مرحلة الفرصة",
+    "setInactive": "تم تعيين الفرصة كغير نشطة",
     "inProgressTitle": "{name} — لوحة CRM (قيد التطوير)",
     "salesDataDescription": "بيانات مبيعاتك في مكان واحد",
     "callsOverview": "نظرة عامة على المكالمات",
@@ -3058,12 +3056,15 @@
     "leadsOverview": "نظرة عامة على العملاء المحتملين"
   },
   "SearchPage": {
+    "matchKeyword": "كلمة مفتاحية",
+    "matchSemantic": "دلالي",
+    "matchBoth": "أفضل تطابق",
     "enterTerm": "أدخل عبارة البحث أعلاه.",
     "minChars": "اكتب حرفين على الأقل للبحث.",
     "noResults": "لم يتم العثور على نتائج لـ «{query}»."
   },
   "DataboxPage": {
-    "title": "Databox",
+    "title": "صندوق البيانات",
     "description": "كل ما تحتاج إلى معرفته عن Databox أو Datové schránky",
     "moduleContent": "سيظهر محتوى الوحدة هنا"
   }

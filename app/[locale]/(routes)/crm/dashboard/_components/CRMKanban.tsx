@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { Decimal } from "@prisma/client/runtime/client";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { listErrorText } from "@/lib/list-action-error";
 import { useRouter } from "next/navigation";
@@ -81,6 +84,7 @@ function initColumns(
 function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages }: any) {
   const tCols = useTranslations("DataTable.columns");
   const tActions = useTranslations("DataTable.actions");
+  const locale = intlLocale(appLocale(useLocale()));
   const {
     attributes,
     listeners,
@@ -139,7 +143,7 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
           </div>
           <div className="space-x-1">
             <span>{tCols("budget")}:</span>
-            <span>{opportunity.budget?.toString()}</span>
+            <span>{opportunity.budget != null ? formatCurrency(new Decimal(opportunity.budget.toString()), opportunity.currency ?? "USD", locale) : ""}</span>
           </div>
           <div className="space-x-1">
             <span>{tCols("expectedClose")}:</span>
@@ -151,7 +155,7 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
                   : ""
               }
             >
-              {formatInAppTimeZone(opportunity.close_date ?? new Date(), "dd/MM/yyyy")}
+              {formatInAppTimeZone(opportunity.close_date ?? new Date(), "YYYY-MM-DD")}
             </span>
           </div>
         </div>
@@ -205,6 +209,7 @@ const CRMKanban = ({
   const tCols = useTranslations("DataTable.columns");
   const tCommon = useTranslations("Common");
   const tTable = useTranslations("DataTable");
+  const locale = intlLocale(appLocale(useLocale()));
 
   const [selectedStage, setSelectedStage] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -449,7 +454,7 @@ const CRMKanban = ({
                       <div>{opportunity.description?.substring(0, 200)}</div>
                       <div className="space-x-1">
                         <span>{tCols("budget")}:</span>
-                        <span>{opportunity.budget?.toString()}</span>
+                        <span>{opportunity.budget != null ? formatCurrency(new Decimal(opportunity.budget.toString()), opportunity.currency ?? "USD", locale) : ""}</span>
                       </div>
                       <div className="space-x-1">
                         <span>{tCols("expectedClose")}:</span>
@@ -461,7 +466,7 @@ const CRMKanban = ({
                               : ""
                           }
                         >
-                          {formatInAppTimeZone(opportunity.close_date ?? new Date(), "dd/MM/yyyy")}
+                          {formatInAppTimeZone(opportunity.close_date ?? new Date(), "YYYY-MM-DD")}
                         </span>
                       </div>
                     </div>

@@ -11,12 +11,13 @@ import { getTranslations } from "next-intl/server";
 const CrmDashboardPage = async () => {
   await requireAuthenticated();
   const t = await getTranslations("CrmDashboardPage");
+  const tRep = await getTranslations("ReportsPage");
   const salesStages = await getSaleStages();
   const opportunities = serializeDecimalsList(await getOpportunities());
   const crmData = await getAllCrmData();
 
   return (
-    <Container title={t("title")} description={t("description")}>
+    <Container title={t("title")} description={tRep("oppsBySalesStage")}>
       <div className="w-full h-full  overflow-hidden">
         <CRMKanban
           salesStages={salesStages}

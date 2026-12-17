@@ -189,8 +189,7 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name",
-    "DataboxPage.title"
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "nb": [
     "RootLayout.title",
@@ -285,8 +284,7 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name",
-    "DataboxPage.title"
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "uk": [
     "RootLayout.title",
@@ -327,8 +325,7 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name",
-    "DataboxPage.title"
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "ar": [
     "RootLayout.title",
@@ -366,7 +363,6 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name",
-    "DataboxPage.title"
+    "ProfilePage.llms.providers.GROQ.name"
   ]
 }

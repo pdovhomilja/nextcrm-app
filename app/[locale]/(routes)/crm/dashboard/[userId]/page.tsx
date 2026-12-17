@@ -2,6 +2,7 @@ import { getSession } from "@/lib/auth-server";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import React from "react";
+import { isolate } from "@/i18n/isolate";
 import Container from "../../../components/ui/Container";
 import { getAccountsTasks } from "@/actions/crm/account/get-tasks";
 import { getUserCRMTasks } from "@/actions/crm/tasks/get-user-tasks";
@@ -19,7 +20,7 @@ const UserCRMDashboard = async () => {
   return (
     <div>
       <Container
-        title={t("inProgressTitle", { name: session.user.name })}
+        title={isolate(t("inProgressTitle", { name: session.user.name }), session.user.name)}
         description={t("salesDataDescription")}
       >
         <div className="grid grid-cols-2 w-full ">

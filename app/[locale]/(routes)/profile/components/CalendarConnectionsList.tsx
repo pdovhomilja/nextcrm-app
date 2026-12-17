@@ -148,7 +148,7 @@ export function CalendarConnectionsList() {
                   {c.isActive
                     ? c.lastSyncedAt
                       ? (() => {
-                          const date = formatInAppTimeZone(c.lastSyncedAt, "dd/MM/yyyy HH:mm");
+                          const date = formatInAppTimeZone(c.lastSyncedAt, "YYYY-MM-DD HH:mm");
                           return isolate(t("synced", { date }), date);
                         })()
                       : t("waitingSync")

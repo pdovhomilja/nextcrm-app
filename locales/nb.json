@@ -69,7 +69,7 @@
     "targets": "Mål",
     "storageActual": "{actual} MB",
     "storageUsage": "{percent} % ({actual} MB)",
-    "storageLimit": "2000 MB"
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Opprett ny konto",
@@ -116,7 +116,7 @@
       "empty": "Fant ingen brukere."
     },
     "pickDate": "Velg dato",
-    "loading": "Laster ...",
+    "loading": "Laster...",
     "save": "Lagre",
     "remove": "Fjern",
     "preview": "Forhåndsvisning"
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "Claude Code-skill",
-      "skillIntro": "Last ned filen SKILL.md og legg den i mappen <code>.claude/skills/</code>. Den dokumenterer alle {count} MCP-verktøyene, slik at Claude Code kan arbeide med CRM-dataene dine.",
+      "skillIntro": "Last ned filen SKILL.md og legg den i mappen <code>.claude/skills/</code>. Den dokumenterer {count, plural, one {# MCP-verktøy} other {alle # MCP-verktøy}}, slik at Claude Code kan arbeide med CRM-dataene dine.",
       "downloadSkill": "Last ned SKILL.md",
       "copyMcpConfig": "Kopier MCP-konfigurasjon"
     },
@@ -571,7 +571,6 @@
     "photoError": "Feil",
     "photoErrorDescription": "Noe gikk galt. Prøv igjen.",
     "saved": "Profilen ble lagret",
-    "namePlaceholder": "Ola Nordmann",
     "usernamePlaceholder": "onordmann",
     "companyPlaceholder": "Acme AS",
     "savePhoto": "Lagre bilde"
@@ -2933,7 +2932,6 @@
   },
   "CrmDashboardPage": {
     "title": "CRM-oversikt",
-    "description": "Salgsmuligheter etter salgsfase",
     "userTitle": "{name} — Min oversikt",
     "userDescription": "Din personlige CRM-oversikt",
     "totalTasks": "Oppgaver totalt",
@@ -2954,12 +2952,15 @@
     "leadsOverview": "Lead-oversikt"
   },
   "SearchPage": {
+    "matchKeyword": "Nøkkelord",
+    "matchSemantic": "Semantisk",
+    "matchBoth": "Beste treff",
     "enterTerm": "Skriv inn et søkeord ovenfor.",
     "minChars": "Skriv minst 2 tegn for å søke.",
     "noResults": "Ingen resultater for «{query}»."
   },
   "DataboxPage": {
-    "title": "Databox",
+    "title": "Databoks",
     "description": "Alt du trenger å vite om Databox, også kalt Datové schránky",
     "moduleContent": "Modulinnhold kommer her"
   }

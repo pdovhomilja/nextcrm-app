@@ -69,7 +69,7 @@
     "targets": "Targets",
     "storageActual": "{actual} MB",
     "storageUsage": "{percent}% ({actual} MB)",
-    "storageLimit": "2000 MB"
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Create new account",
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "Claude Code Skill",
-      "skillIntro": "Download the SKILL.md file and place it in your <code>.claude/skills/</code> directory. It documents all {count} MCP tools so Claude Code can interact with your CRM data.",
+      "skillIntro": "Download the SKILL.md file and place it in your <code>.claude/skills/</code> directory. It documents {count, plural, one {# MCP tool} other {all # MCP tools}} so Claude Code can interact with your CRM data.",
       "downloadSkill": "Download SKILL.md",
       "copyMcpConfig": "Copy MCP Config"
     },
@@ -571,7 +571,6 @@
     "photoError": "Error",
     "photoErrorDescription": "Something went wrong. Please try again.",
     "saved": "Profile saved successfully",
-    "namePlaceholder": "John Doe",
     "usernamePlaceholder": "jdoe",
     "companyPlaceholder": "Tesla Inc.",
     "savePhoto": "Save photo"
@@ -2933,7 +2932,6 @@
   },
   "CrmDashboardPage": {
     "title": "CRM Dashboard",
-    "description": "Opportunities by sales stage",
     "userTitle": "{name} — My Dashboard",
     "userDescription": "Your personal CRM overview",
     "totalTasks": "Total Tasks",
@@ -2954,6 +2952,9 @@
     "leadsOverview": "Leads overview"
   },
   "SearchPage": {
+    "matchKeyword": "Keyword",
+    "matchSemantic": "Semantic",
+    "matchBoth": "Best Match",
     "enterTerm": "Enter a search term above.",
     "minChars": "Type at least 2 characters to search.",
     "noResults": "No results found for “{query}”."

@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import type { SearchResult } from "@/actions/fulltext/unified-search";
 
-const matchTypeLabel: Record<SearchResult["matchType"], string> = {
-  keyword: "Keyword",
-  semantic: "Semantic",
-  both: "Best Match",
+const matchTypeLabel: Record<SearchResult["matchType"], "matchKeyword" | "matchSemantic" | "matchBoth"> = {
+  keyword: "matchKeyword",
+  semantic: "matchSemantic",
+  both: "matchBoth",
 };
 
 const matchTypeVariant: Record<
@@ -19,6 +20,7 @@ const matchTypeVariant: Record<
 };
 
 export function ResultCard({ result }: { result: SearchResult }) {
+  const t = useTranslations("SearchPage");
   return (
     <Link
       href={result.url}
@@ -34,7 +36,7 @@ export function ResultCard({ result }: { result: SearchResult }) {
       </div>
       <div className="flex flex-col items-end gap-1 shrink-0">
         <Badge variant={matchTypeVariant[result.matchType]}>
-          {matchTypeLabel[result.matchType]}
+          {t(matchTypeLabel[result.matchType])}
         </Badge>
         <span className="text-xs text-muted-foreground">
           {Math.round(result.score * 100)}%

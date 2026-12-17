@@ -69,7 +69,7 @@
     "targets": "Cíle",
     "storageActual": "{actual} MB",
     "storageUsage": "{percent} % ({actual} MB)",
-    "storageLimit": "2000 MB"
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Vytvořit nový účet",
@@ -116,7 +116,7 @@
       "empty": "Žádní uživatelé nenalezeni."
     },
     "pickDate": "Vyberte datum",
-    "loading": "Načítání...",
+    "loading": "Načítám...",
     "save": "Uložit",
     "remove": "Odebrat",
     "preview": "Náhled"
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "Skill pro Claude Code",
-      "skillIntro": "Stáhněte soubor SKILL.md a umístěte jej do adresáře <code>.claude/skills/</code>. Popisuje všech {count} nástrojů MCP, aby mohl Claude Code pracovat s vašimi daty CRM.",
+      "skillIntro": "Stáhněte soubor SKILL.md a umístěte jej do adresáře <code>.claude/skills/</code>. Popisuje {count, plural, one {# nástroj MCP} few {# nástroje MCP} many {# nástroje MCP} other {# nástrojů MCP}}, aby mohl Claude Code pracovat s vašimi daty CRM.",
       "downloadSkill": "Stáhnout SKILL.md",
       "copyMcpConfig": "Kopírovat konfiguraci MCP"
     },
@@ -571,7 +571,6 @@
     "photoError": "Chyba",
     "photoErrorDescription": "Něco se pokazilo. Zkuste to prosím znovu.",
     "saved": "Profil byl úspěšně uložen",
-    "namePlaceholder": "Jan Novák",
     "usernamePlaceholder": "jnovak",
     "companyPlaceholder": "Acme s.r.o.",
     "savePhoto": "Uložit fotku"
@@ -2933,19 +2932,18 @@
   },
   "CrmDashboardPage": {
     "title": "CRM přehled",
-    "description": "Obchody podle fáze prodeje",
     "userTitle": "{name} — Můj přehled",
     "userDescription": "Váš osobní přehled CRM",
     "totalTasks": "Úkoly celkem",
-    "activeOpportunities": "Aktivní obchody",
+    "activeOpportunities": "Aktivní příležitosti",
     "myLeads": "Moje leady",
-    "myOpportunities": "Moje obchody",
+    "myOpportunities": "Moje příležitosti",
     "noTasks": "Nemáte přiřazené žádné úkoly.",
-    "noOpportunities": "Nemáte přiřazené žádné obchody.",
+    "noOpportunities": "Nemáte přiřazené žádné příležitosti.",
     "noLeads": "Nemáte přiřazené žádné leady.",
     "lost": "Ztraceno",
-    "stageChanged": "Fáze obchodu byla změněna",
-    "setInactive": "Obchod byl nastaven jako neaktivní",
+    "stageChanged": "Fáze příležitosti byla změněna",
+    "setInactive": "Příležitost byla nastavena jako neaktivní",
     "inProgressTitle": "{name} — CRM přehled (rozpracováno)",
     "salesDataDescription": "Vaše obchodní data na jednom místě",
     "callsOverview": "Přehled hovorů",
@@ -2954,6 +2952,9 @@
     "leadsOverview": "Přehled leadů"
   },
   "SearchPage": {
+    "matchKeyword": "Klíčové slovo",
+    "matchSemantic": "Sémantické",
+    "matchBoth": "Nejlepší shoda",
     "enterTerm": "Zadejte hledaný výraz výše.",
     "minChars": "Pro vyhledávání zadejte alespoň 2 znaky.",
     "noResults": "Pro „{query}“ nebyly nalezeny žádné výsledky."

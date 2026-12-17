@@ -69,7 +69,7 @@
     "targets": "Ziele",
     "storageActual": "{actual} MB",
     "storageUsage": "{percent} % ({actual} MB)",
-    "storageLimit": "2000 MB"
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Neuen Account erstellen",
@@ -116,7 +116,7 @@
       "empty": "Keine Benutzer gefunden."
     },
     "pickDate": "Datum auswählen",
-    "loading": "Wird geladen ...",
+    "loading": "Wird geladen...",
     "save": "Speichern",
     "remove": "Entfernen",
     "preview": "Vorschau"
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "Claude-Code-Skill",
-      "skillIntro": "Laden Sie die Datei SKILL.md herunter und legen Sie sie in Ihrem Verzeichnis <code>.claude/skills/</code> ab. Sie dokumentiert alle {count} MCP-Tools, damit Claude Code mit Ihren CRM-Daten arbeiten kann.",
+      "skillIntro": "Laden Sie die Datei SKILL.md herunter und legen Sie sie in Ihrem Verzeichnis <code>.claude/skills/</code> ab. Sie dokumentiert {count, plural, one {das # MCP-Tool} other {alle # MCP-Tools}}, damit Claude Code mit Ihren CRM-Daten arbeiten kann.",
       "downloadSkill": "SKILL.md herunterladen",
       "copyMcpConfig": "MCP-Konfiguration kopieren"
     },
@@ -571,7 +571,6 @@
     "photoError": "Fehler",
     "photoErrorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "saved": "Profil erfolgreich gespeichert",
-    "namePlaceholder": "Max Mustermann",
     "usernamePlaceholder": "mmustermann",
     "companyPlaceholder": "Acme GmbH",
     "savePhoto": "Foto speichern"
@@ -2933,19 +2932,18 @@
   },
   "CrmDashboardPage": {
     "title": "CRM-Dashboard",
-    "description": "Chancen nach Verkaufsphase",
     "userTitle": "{name} — Mein Dashboard",
     "userDescription": "Ihre persönliche CRM-Übersicht",
     "totalTasks": "Aufgaben gesamt",
-    "activeOpportunities": "Aktive Chancen",
+    "activeOpportunities": "Aktive Verkaufschancen",
     "myLeads": "Meine Leads",
-    "myOpportunities": "Meine Chancen",
+    "myOpportunities": "Meine Verkaufschancen",
     "noTasks": "Keine Aufgaben zugewiesen.",
-    "noOpportunities": "Keine Chancen zugewiesen.",
+    "noOpportunities": "Keine Verkaufschancen zugewiesen.",
     "noLeads": "Keine Leads zugewiesen.",
     "lost": "Verloren",
-    "stageChanged": "Phase der Chance geändert",
-    "setInactive": "Chance wurde auf inaktiv gesetzt",
+    "stageChanged": "Phase der Verkaufschance geändert",
+    "setInactive": "Verkaufschance wurde auf inaktiv gesetzt",
     "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
     "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
     "callsOverview": "Anrufübersicht",
@@ -2954,12 +2952,15 @@
     "leadsOverview": "Lead-Übersicht"
   },
   "SearchPage": {
+    "matchKeyword": "Stichwort",
+    "matchSemantic": "Semantisch",
+    "matchBoth": "Beste Übereinstimmung",
     "enterTerm": "Geben Sie oben einen Suchbegriff ein.",
     "minChars": "Geben Sie mindestens 2 Zeichen ein, um zu suchen.",
     "noResults": "Keine Ergebnisse für „{query}“ gefunden."
   },
   "DataboxPage": {
-    "title": "Databox",
+    "title": "Datenbox",
     "description": "Alles, was Sie über die Databox alias Datové schránky wissen müssen",
     "moduleContent": "Modulinhalt folgt hier"
   }

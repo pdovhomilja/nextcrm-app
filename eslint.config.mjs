@@ -23,6 +23,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/admin/invoices/{layout,page}.tsx",
   "app/[[]locale]/(routes)/admin/invoices/{_components,series,tax-rates}/**/*.tsx",
   "components/crm/audit-log/*.tsx",
+  "components/fulltext-search/*.tsx",
   "app/[[]locale]/(routes)/campaigns/page.tsx",
   "app/[[]locale]/(routes)/campaigns/components/*.tsx",
   "app/[[]locale]/(routes)/campaigns/templates/page.tsx",

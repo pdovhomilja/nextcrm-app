@@ -69,7 +69,7 @@
     "targets": "Цілі",
     "storageActual": "{actual} МБ",
     "storageUsage": "{percent}% ({actual} МБ)",
-    "storageLimit": "2000 МБ"
+    "storageLimit": "{limit} МБ"
   },
   "RegisterComponent": {
     "cardTitle": "Створити новий обліковий запис",
@@ -518,7 +518,7 @@
     },
     "developer": {
       "skillTitle": "Skill для Claude Code",
-      "skillIntro": "Завантажте файл SKILL.md і помістіть його в каталог <code>.claude/skills/</code>. Він описує всі {count} інструментів MCP, щоб Claude Code міг працювати з вашими даними CRM.",
+      "skillIntro": "Завантажте файл SKILL.md і помістіть його в каталог <code>.claude/skills/</code>. Він описує {count, plural, one {# інструмент MCP} few {# інструменти MCP} many {# інструментів MCP} other {# інструмента MCP}}, щоб Claude Code міг працювати з вашими даними CRM.",
       "downloadSkill": "Завантажити SKILL.md",
       "copyMcpConfig": "Копіювати конфігурацію MCP"
     },
@@ -571,7 +571,6 @@
     "photoError": "Помилка",
     "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
     "saved": "Профіль успішно збережено",
-    "namePlaceholder": "Іван Петренко",
     "usernamePlaceholder": "ipetrenko",
     "companyPlaceholder": "ТОВ «Акме»",
     "savePhoto": "Зберегти фото"
@@ -2933,19 +2932,18 @@
   },
   "CrmDashboardPage": {
     "title": "CRM-панель",
-    "description": "Угоди за етапами продажу",
     "userTitle": "{name} — Моя панель",
     "userDescription": "Ваш особистий огляд CRM",
     "totalTasks": "Усього завдань",
-    "activeOpportunities": "Активні угоди",
+    "activeOpportunities": "Активні можливості",
     "myLeads": "Мої ліди",
-    "myOpportunities": "Мої угоди",
+    "myOpportunities": "Мої можливості",
     "noTasks": "Немає призначених завдань.",
-    "noOpportunities": "Немає призначених угод.",
+    "noOpportunities": "Немає призначених можливостей.",
     "noLeads": "Немає призначених лідів.",
     "lost": "Втрачено",
-    "stageChanged": "Етап угоди змінено",
-    "setInactive": "Угоду позначено як неактивну",
+    "stageChanged": "Етап можливості змінено",
+    "setInactive": "Можливість позначено як неактивну",
     "inProgressTitle": "{name} — CRM-панель (у розробці)",
     "salesDataDescription": "Ваші дані про продажі в одному місці",
     "callsOverview": "Огляд дзвінків",
@@ -2954,12 +2952,15 @@
     "leadsOverview": "Огляд лідів"
   },
   "SearchPage": {
+    "matchKeyword": "Ключове слово",
+    "matchSemantic": "Семантичний",
+    "matchBoth": "Найкращий збіг",
     "enterTerm": "Введіть пошуковий запит вище.",
     "minChars": "Введіть щонайменше 2 символи для пошуку.",
     "noResults": "За запитом «{query}» нічого не знайдено."
   },
   "DataboxPage": {
-    "title": "Databox",
+    "title": "Скринька даних",
     "description": "Усе, що потрібно знати про Databox, або Datové schránky",
     "moduleContent": "Тут буде вміст модуля"
   }
