@@ -524,10 +524,10 @@
     },
     "llms": {
       "providers": {
-        "openai": "Brukes til GPT-4-berikelse og embeddings",
-        "firecrawl": "Brukes til web scraping under berikelse",
-        "anthropic": "Claude-modeller",
-        "groq": "Rask inferens"
+        "OPENAI": { "name": "OpenAI", "description": "Brukes til GPT-4-berikelse og embeddings" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Brukes til web scraping under berikelse" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-modeller" },
+        "GROQ": { "name": "Groq", "description": "Rask inferens" }
       },
       "enterKey": "Skriv inn en API-nøkkel.",
       "saved": "API-nøkkelen for {provider} er lagret.",
@@ -2952,5 +2952,15 @@
     "accountTasks": "Oppgaver i firmaer",
     "meetingsOverview": "Møteoversikt",
     "leadsOverview": "Lead-oversikt"
+  },
+  "SearchPage": {
+    "enterTerm": "Skriv inn et søkeord ovenfor.",
+    "minChars": "Skriv minst 2 tegn for å søke.",
+    "noResults": "Ingen resultater for «{query}»."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "Alt du trenger å vite om Databox, også kalt Datové schránky",
+    "moduleContent": "Modulinnhold kommer her"
   }
 }

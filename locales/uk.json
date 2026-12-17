@@ -524,10 +524,10 @@
     },
     "llms": {
       "providers": {
-        "openai": "Використовується для збагачення даних GPT-4 та embeddings",
-        "firecrawl": "Використовується для скрапінгу вебу під час збагачення",
-        "anthropic": "Моделі Claude",
-        "groq": "Швидкий інференс"
+        "OPENAI": { "name": "OpenAI", "description": "Використовується для збагачення даних GPT-4 та embeddings" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Використовується для скрапінгу вебу під час збагачення" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Моделі Claude" },
+        "GROQ": { "name": "Groq", "description": "Швидкий інференс" }
       },
       "enterKey": "Введіть ключ API.",
       "saved": "Ключ API для {provider} збережено.",
@@ -2952,5 +2952,15 @@
     "accountTasks": "Завдання в компаніях",
     "meetingsOverview": "Огляд зустрічей",
     "leadsOverview": "Огляд лідів"
+  },
+  "SearchPage": {
+    "enterTerm": "Введіть пошуковий запит вище.",
+    "minChars": "Введіть щонайменше 2 символи для пошуку.",
+    "noResults": "За запитом «{query}» нічого не знайдено."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "Усе, що потрібно знати про Databox, або Datové schránky",
+    "moduleContent": "Тут буде вміст модуля"
   }
 }

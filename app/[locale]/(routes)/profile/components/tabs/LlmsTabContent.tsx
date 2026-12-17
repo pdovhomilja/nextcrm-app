@@ -5,7 +5,6 @@ import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ApiKeyProvider } from "@prisma/client";
 import type { UserProviderStatus } from "../../actions/api-keys";
 import {
   upsertUserApiKey,
@@ -16,33 +15,11 @@ type Props = {
   initialKeys: UserProviderStatus[];
 };
 
-const PROVIDER_META: Record<
-  ApiKeyProvider,
-  { label: string; description: string }
-> = {
-  OPENAI: {
-    label: "OpenAI",
-    description: "openai",
-  },
-  FIRECRAWL: {
-    label: "Firecrawl",
-    description: "firecrawl",
-  },
-  ANTHROPIC: {
-    label: "Anthropic",
-    description: "anthropic",
-  },
-  GROQ: {
-    label: "Groq",
-    description: "groq",
-  },
-};
-
 function ProviderRow({ status }: { status: UserProviderStatus }) {
   const [value, setValue] = useState("");
   const [isPending, startTransition] = useTransition();
-  const meta = PROVIDER_META[status.provider];
   const t = useTranslations("ProfilePage.llms");
+  const provider = t(`providers.${status.provider}.name` as "providers.OPENAI.name");
   const tCommon = useTranslations("Common");
 
   const handleSave = () => {
@@ -53,10 +30,10 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     startTransition(async () => {
       try {
         await upsertUserApiKey(status.provider, value.trim());
-        toast.success(t("saved", { provider: meta.label }));
+        toast.success(t("saved", { provider }));
         setValue("");
       } catch {
-        toast.error(t("saveFailed", { provider: meta.label }));
+        toast.error(t("saveFailed", { provider }));
       }
     });
   };
@@ -65,9 +42,9 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     startTransition(async () => {
       try {
         await deleteUserApiKey(status.provider);
-        toast.success(t("removed", { provider: meta.label }));
+        toast.success(t("removed", { provider }));
       } catch {
-        toast.error(t("removeFailed", { provider: meta.label }));
+        toast.error(t("removeFailed", { provider }));
       }
     });
   };
@@ -76,10 +53,10 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     <div className="rounded-lg border border-border bg-card p-5">
       <div className="mb-4">
         <h3 className="text-sm font-semibold text-card-foreground">
-          {meta.label}
+          {provider}
         </h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          {t(`providers.${meta.description}` as "providers.openai")}
+          {t(`providers.${status.provider}.description` as "providers.OPENAI.description")}
         </p>
       </div>
 
@@ -102,7 +79,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
       <div className="flex items-center gap-3">
         <Input
           type="password"
-          placeholder={t("placeholder", { provider: meta.label })}
+          placeholder={t("placeholder", { provider })}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           disabled={isPending}

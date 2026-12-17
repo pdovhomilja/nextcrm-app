@@ -524,10 +524,10 @@
     },
     "llms": {
       "providers": {
-        "openai": "Wird für GPT-4-Anreicherung und Embeddings verwendet",
-        "firecrawl": "Wird für Web-Scraping bei der Anreicherung verwendet",
-        "anthropic": "Claude-Modelle",
-        "groq": "Schnelle Inferenz"
+        "OPENAI": { "name": "OpenAI", "description": "Wird für GPT-4-Anreicherung und Embeddings verwendet" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Wird für Web-Scraping bei der Anreicherung verwendet" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-Modelle" },
+        "GROQ": { "name": "Groq", "description": "Schnelle Inferenz" }
       },
       "enterKey": "Bitte geben Sie einen API-Schlüssel ein.",
       "saved": "API-Schlüssel für {provider} gespeichert.",
@@ -2952,5 +2952,15 @@
     "accountTasks": "Aufgaben in Firmen",
     "meetingsOverview": "Terminübersicht",
     "leadsOverview": "Lead-Übersicht"
+  },
+  "SearchPage": {
+    "enterTerm": "Geben Sie oben einen Suchbegriff ein.",
+    "minChars": "Geben Sie mindestens 2 Zeichen ein, um zu suchen.",
+    "noResults": "Keine Ergebnisse für „{query}“ gefunden."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "Alles, was Sie über die Databox alias Datové schránky wissen müssen",
+    "moduleContent": "Modulinhalt folgt hier"
   }
 }

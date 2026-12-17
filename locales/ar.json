@@ -524,10 +524,10 @@
     },
     "llms": {
       "providers": {
-        "openai": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات",
-        "firecrawl": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء",
-        "anthropic": "نماذج Claude",
-        "groq": "استدلال سريع"
+        "OPENAI": { "name": "OpenAI", "description": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "نماذج Claude" },
+        "GROQ": { "name": "Groq", "description": "استدلال سريع" }
       },
       "enterKey": "الرجاء إدخال مفتاح API.",
       "saved": "تم حفظ مفتاح API لـ {provider}.",
@@ -3056,5 +3056,15 @@
     "accountTasks": "المهام في الشركات",
     "meetingsOverview": "نظرة عامة على الاجتماعات",
     "leadsOverview": "نظرة عامة على العملاء المحتملين"
+  },
+  "SearchPage": {
+    "enterTerm": "أدخل عبارة البحث أعلاه.",
+    "minChars": "اكتب حرفين على الأقل للبحث.",
+    "noResults": "لم يتم العثور على نتائج لـ «{query}»."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "كل ما تحتاج إلى معرفته عن Databox أو Datové schránky",
+    "moduleContent": "سيظهر محتوى الوحدة هنا"
   }
 }

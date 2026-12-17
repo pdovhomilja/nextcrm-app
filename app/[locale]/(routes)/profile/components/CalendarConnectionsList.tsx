@@ -77,7 +77,7 @@ export function CalendarConnectionsList() {
       const query = params.toString() ? `?${params.toString()}` : "";
       router.replace(`${pathname}${query}`, { scroll: false });
     }
-  }, [callbackResult, pathname, router, searchParams]);
+  }, [callbackResult, pathname, router, searchParams, t]);
 
   async function disconnect(id: string) {
     setDeletingId(id);

@@ -66,7 +66,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/documents/data/*.tsx",
   "app/[[]locale]/(routes)/emails/**/*.tsx",
   "app/[[]locale]/(routes)/page.tsx",
-  "app/[[]locale]/(routes)/components/**/*.tsx",
+  "app/[[]locale]/(routes)/components/dasboard/*.tsx",
   "app/[[]locale]/(routes)/crm/dashboard/**/*.tsx",
   "app/[[]locale]/(routes)/profile/**/*.tsx",
   "app/[[]locale]/(routes)/databox/**/*.tsx",

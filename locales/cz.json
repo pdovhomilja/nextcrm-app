@@ -524,10 +524,10 @@
     },
     "llms": {
       "providers": {
-        "openai": "Používá se pro obohacení pomocí GPT-4 a embeddingy",
-        "firecrawl": "Používá se pro scraping webu při obohacení",
-        "anthropic": "Modely Claude",
-        "groq": "Rychlá inference"
+        "OPENAI": { "name": "OpenAI", "description": "Používá se pro obohacení pomocí GPT-4 a embeddingy" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Používá se pro scraping webu při obohacení" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Modely Claude" },
+        "GROQ": { "name": "Groq", "description": "Rychlá inference" }
       },
       "enterKey": "Zadejte klíč API.",
       "saved": "Klíč API pro {provider} byl uložen.",
@@ -2952,5 +2952,15 @@
     "accountTasks": "Úkoly ve firmách",
     "meetingsOverview": "Přehled schůzek",
     "leadsOverview": "Přehled leadů"
+  },
+  "SearchPage": {
+    "enterTerm": "Zadejte hledaný výraz výše.",
+    "minChars": "Pro vyhledávání zadejte alespoň 2 znaky.",
+    "noResults": "Pro „{query}“ nebyly nalezeny žádné výsledky."
+  },
+  "DataboxPage": {
+    "title": "Datové schránky",
+    "description": "Vše, co potřebujete vědět o Databoxu neboli datových schránkách",
+    "moduleContent": "Zde bude obsah modulu"
   }
 }
