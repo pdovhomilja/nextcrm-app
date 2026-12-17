@@ -863,7 +863,6 @@
       "set": "Resend-Schlüssel festlegen"
     },
     "calendar": {
-      "title": "Kalendereinstellungen",
       "description": "Calendly-Organisations-Webhook zur Erfassung gebuchter Anrufe.",
       "saved": "Calendly-Einstellungen gespeichert.",
       "saveFailed": "Die Calendly-Einstellungen konnten nicht gespeichert werden.",
@@ -873,7 +872,7 @@
       "signingKey": "Webhook-Signaturschlüssel",
       "signingKeyPlaceholder": "Optional; wird beim Abonnieren erzeugt",
       "subscribed": "Webhook abonniert.",
-      "subscribeFailed": "Fehlgeschlagen.",
+      "subscribeFailed": "Die Calendly-Ereignisse konnten nicht abonniert werden.",
       "subscribe": "Webhook abonnieren",
       "resubscribe": "Webhook erneut abonnieren",
       "activeSubscription": "Aktives Abonnement:"
@@ -909,12 +908,6 @@
       "descriptionShort": "Verwaltung der LLM-API-Schlüssel",
       "priority": "Priorität: ENV → Systemweit → Benutzerprofil",
       "banner": "Systemweite Schlüssel werden verwendet, wenn keine ENV-Variable gesetzt ist. Benutzer können in ihren Profileinstellungen eigene Schlüssel hinterlegen.",
-      "subtitles": {
-        "OPENAI": "GPT-4 · Einbettungen",
-        "FIRECRAWL": "Web-Scraping",
-        "ANTHROPIC": "Claude-Modelle",
-        "GROQ": "Schnelle Inferenz"
-      },
       "envActive": "ENV aktiv",
       "systemWide": "Systemweit",
       "notConfigured": "Nicht konfiguriert",
@@ -1489,9 +1482,7 @@
       "save": "Einstellungen speichern",
       "companyDetails": "Unternehmensdaten",
       "invoiceDefaults": "Rechnungsvorgaben",
-      "companyName": "Firmenname",
       "streetAddress": "Straße und Hausnummer",
-      "zip": "Postleitzahl",
       "vatId": "USt-IdNr. (DIČ)",
       "taxId": "Steuernummer",
       "regNo": "Handelsregisternummer (IČO)",
@@ -2073,7 +2064,9 @@
       "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
       "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
       "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden",
-      "fixFields": "Bitte korrigieren Sie die markierten Felder"
+      "fixFields": "Bitte korrigieren Sie die markierten Felder",
+      "funnelInvalid": "Ungültige Werte – alle Felder müssen ganze Tage im zulässigen Bereich sein.",
+      "calendlyNoToken": "Speichern Sie zuerst das API-Token."
     }
   },
   "CampaignsPage": {

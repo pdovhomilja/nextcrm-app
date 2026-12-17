@@ -2,6 +2,7 @@
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
@@ -13,11 +14,12 @@ import { uninstallPluginAction } from "../_actions/plugins";
 export function UninstallDialog(props: { pluginId: string; name: string; entries: number; records: number }) {
   const t = useTranslations("Plugins.admin");
   const tc = useTranslations("Common");
+  const tErr = useTranslations("DataTable");
   const router = useRouter();
   const [pending, start] = useTransition();
   const confirm = () => start(async () => {
     const res = await uninstallPluginAction(props.pluginId);
-    if (res.ok) router.push("/admin/plugins"); else toast.error(res.error ?? tc("error"));
+    if (res.ok) router.push("/admin/plugins"); else toast.error(res.error ? listErrorText(tErr, res.error) : tc("error"));
   });
   return (
     <AlertDialog>

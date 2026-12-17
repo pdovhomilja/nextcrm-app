@@ -863,7 +863,6 @@
       "set": "Nastavit klíč Resend"
     },
     "calendar": {
-      "title": "Nastavení kalendáře",
       "description": "Webhook organizace Calendly pro zachycení domluvených hovorů.",
       "saved": "Nastavení Calendly bylo uloženo.",
       "saveFailed": "Nastavení Calendly se nepodařilo uložit.",
@@ -873,7 +872,7 @@
       "signingKey": "Podpisový klíč webhooku",
       "signingKeyPlaceholder": "Volitelné; vygeneruje se při přihlášení k odběru",
       "subscribed": "Webhook byl přihlášen k odběru.",
-      "subscribeFailed": "Nepodařilo se.",
+      "subscribeFailed": "Nepodařilo se přihlásit k odběru událostí Calendly.",
       "subscribe": "Přihlásit webhook k odběru",
       "resubscribe": "Znovu přihlásit webhook k odběru",
       "activeSubscription": "Aktivní odběr:"
@@ -891,7 +890,7 @@
       },
       "fields": {
         "kill": "Uzavřít obchod po N dnech ticha ze strany klienta",
-        "recycle": "Recyklovat cíle N dní po konci sekvence",
+        "recycle": "Recyklovat cílové osoby N dní po konci sekvence",
         "touch1": "Kontakt 1: pracovní dny po nabídce",
         "touch2": "Kontakt 2: dny po kontaktu 1",
         "touch3": "Kontakt 3: dny po kontaktu 2",
@@ -909,12 +908,6 @@
       "descriptionShort": "Správa API klíčů LLM",
       "priority": "Priorita: ENV → Celosystémový → Profil uživatele",
       "banner": "Celosystémové klíče se použijí, když není nastavena proměnná ENV. Uživatelé si mohou nastavit vlastní klíče v nastavení profilu.",
-      "subtitles": {
-        "OPENAI": "GPT-4 · Embeddingy",
-        "FIRECRAWL": "Stahování dat z webu",
-        "ANTHROPIC": "Modely Claude",
-        "GROQ": "Rychlá inference"
-      },
       "envActive": "ENV aktivní",
       "systemWide": "Celosystémový",
       "notConfigured": "Nenastaveno",
@@ -1489,14 +1482,12 @@
       "save": "Uložit nastavení",
       "companyDetails": "Údaje o společnosti",
       "invoiceDefaults": "Výchozí hodnoty faktur",
-      "companyName": "Název společnosti",
       "streetAddress": "Ulice a číslo",
-      "zip": "PSČ",
       "vatId": "DIČ",
       "taxId": "Daňové ID",
       "regNo": "IČO",
       "example": "např. {value}",
-      "selectTaxRate": "Vyberte sazbu daně...",
+      "selectTaxRate": "Vyberte sazbu DPH…",
       "footerPlaceholder": "Text zobrazený v patičce faktur",
       "saved": "Nastavení bylo uloženo",
       "saveFailed": "Nastavení se nepodařilo uložit"
@@ -2073,7 +2064,9 @@
       "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
       "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
       "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status, select, draft {koncept} scheduled {naplánováno} sending {odesílá se} sent {odesláno} no_recipients {bez příjemců} paused {pozastaveno} other {{status}}}",
-      "fixFields": "Opravte zvýrazněná pole"
+      "fixFields": "Opravte zvýrazněná pole",
+      "funnelInvalid": "Neplatné hodnoty – všechna pole musí být celé dny v povoleném rozsahu.",
+      "calendlyNoToken": "Nejprve uložte API token."
     }
   },
   "CampaignsPage": {

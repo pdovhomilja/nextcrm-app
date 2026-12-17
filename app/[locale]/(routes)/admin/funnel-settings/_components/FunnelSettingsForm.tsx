@@ -29,7 +29,6 @@ const FunnelSettingsForm = ({ initial }: { initial: FunnelTimingSettings }) => {
   const t = useTranslations("AdminPage.funnel");
   const tc = useTranslations("Common");
   const tErr = useTranslations("DataTable");
-  const tInv = useTranslations("InvoicesAdminPage.settings");
   const [values, setValues] = useState<FunnelTimingSettings>(initial);
   const [saving, setSaving] = useState(false);
 
@@ -78,7 +77,7 @@ const FunnelSettingsForm = ({ initial }: { initial: FunnelTimingSettings }) => {
           </div>
         ))}
         <Button onClick={save} disabled={saving}>
-          {saving ? tc("savingData") : tInv("save")}
+          {saving ? tc("savingData") : tc("save")}
         </Button>
       </CardContent>
     </Card>

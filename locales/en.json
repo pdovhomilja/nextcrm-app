@@ -863,7 +863,6 @@
       "set": "Set Resend key"
     },
     "calendar": {
-      "title": "Calendar settings",
       "description": "Calendly organization webhook for booked-call capture.",
       "saved": "Calendly settings saved.",
       "saveFailed": "Failed to save Calendly settings.",
@@ -873,7 +872,7 @@
       "signingKey": "Webhook signing key",
       "signingKeyPlaceholder": "Optional; generated when you subscribe",
       "subscribed": "Webhook subscribed.",
-      "subscribeFailed": "Failed.",
+      "subscribeFailed": "Could not subscribe to Calendly events.",
       "subscribe": "Subscribe webhook",
       "resubscribe": "Re-subscribe webhook",
       "activeSubscription": "Active subscription:"
@@ -909,12 +908,6 @@
       "descriptionShort": "LLM API key management",
       "priority": "Priority: ENV → System-wide → User profile",
       "banner": "System-wide keys are used when no ENV variable is set. Users can configure their own keys in profile settings.",
-      "subtitles": {
-        "OPENAI": "GPT-4 · Embeddings",
-        "FIRECRAWL": "Web scraping",
-        "ANTHROPIC": "Claude models",
-        "GROQ": "Fast inference"
-      },
       "envActive": "ENV active",
       "systemWide": "System-wide",
       "notConfigured": "Not configured",
@@ -1489,9 +1482,7 @@
       "save": "Save Settings",
       "companyDetails": "Company Details",
       "invoiceDefaults": "Invoice Defaults",
-      "companyName": "Company Name",
       "streetAddress": "Street Address",
-      "zip": "ZIP / Postal Code",
       "vatId": "VAT ID (DIČ)",
       "taxId": "Tax ID",
       "regNo": "Registration No. (IČO)",
@@ -2073,7 +2064,9 @@
       "campaignNoFirstStep": "Campaign has no first step (step 0)",
       "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
       "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}",
-      "fixFields": "Please fix the highlighted fields"
+      "fixFields": "Please fix the highlighted fields",
+      "funnelInvalid": "Invalid values — all fields must be whole days in range.",
+      "calendlyNoToken": "Save the API token first."
     }
   },
   "CampaignsPage": {

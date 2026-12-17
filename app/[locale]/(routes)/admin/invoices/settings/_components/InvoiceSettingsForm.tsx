@@ -78,6 +78,8 @@ export function InvoiceSettingsForm({
   const tForm = useTranslations("InvoicesPage.form");
   const tCol = useTranslations("DataTable.columns");
   const tOrd = useTranslations("OrdersPage");
+  const tLead = useTranslations("CrmLeadDetail");
+  const tc = useTranslations("Common");
   const tCrm = useTranslations("CrmAccountForm");
   const example = (value: string) => t("example", { value });
   const [isPending, startTransition] = useTransition();
@@ -164,7 +166,7 @@ export function InvoiceSettingsForm({
           {t("companyDetails")}
         </h3>
         <div className="space-y-2">
-          <Label>{t("companyName")} <span className="text-destructive">*</span></Label>
+          <Label>{tLead("companyName")} <span className="text-destructive">*</span></Label>
           <Input
             value={companyName}
             onChange={(e) => {
@@ -209,7 +211,7 @@ export function InvoiceSettingsForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label>{t("zip")} <span className="text-destructive">*</span></Label>
+            <Label>{tOrd("postalCode")} <span className="text-destructive">*</span></Label>
             <Input
               value={companyZip}
               onChange={(e) => {
@@ -421,7 +423,7 @@ export function InvoiceSettingsForm({
       </div>
 
       <Button onClick={handleSave} disabled={isPending}>
-        {isPending ? tForm("saving") : t("save")}
+        {isPending ? tc("savingData") : t("save")}
       </Button>
     </div>
   );

@@ -863,7 +863,6 @@
       "set": "Angi Resend-nøkkel"
     },
     "calendar": {
-      "title": "Kalenderinnstillinger",
       "description": "Calendly-webhook for organisasjonen for å fange opp bookede samtaler.",
       "saved": "Calendly-innstillingene er lagret.",
       "saveFailed": "Kunne ikke lagre Calendly-innstillingene.",
@@ -873,7 +872,7 @@
       "signingKey": "Signeringsnøkkel for webhook",
       "signingKeyPlaceholder": "Valgfritt; opprettes når du abonnerer",
       "subscribed": "Webhook er abonnert.",
-      "subscribeFailed": "Mislyktes.",
+      "subscribeFailed": "Kunne ikke abonnere på Calendly-hendelser.",
       "subscribe": "Abonner på webhook",
       "resubscribe": "Abonner på webhook på nytt",
       "activeSubscription": "Aktivt abonnement:"
@@ -909,12 +908,6 @@
       "descriptionShort": "Administrasjon av LLM-API-nøkler",
       "priority": "Prioritet: ENV → Systemomfattende → Brukerprofil",
       "banner": "Systemomfattende nøkler brukes når ingen ENV-variabel er satt. Brukere kan angi egne nøkler i profilinnstillingene.",
-      "subtitles": {
-        "OPENAI": "GPT-4 · Embeddinger",
-        "FIRECRAWL": "Nettskraping",
-        "ANTHROPIC": "Claude-modeller",
-        "GROQ": "Rask inferens"
-      },
       "envActive": "ENV aktiv",
       "systemWide": "Systemomfattende",
       "notConfigured": "Ikke konfigurert",
@@ -1489,9 +1482,7 @@
       "save": "Lagre innstillinger",
       "companyDetails": "Firmaopplysninger",
       "invoiceDefaults": "Standardverdier for fakturaer",
-      "companyName": "Firmanavn",
       "streetAddress": "Gateadresse",
-      "zip": "Postnummer",
       "vatId": "MVA-nummer (DIČ)",
       "taxId": "Skatte-ID",
       "regNo": "Registreringsnummer (IČO)",
@@ -2073,7 +2064,9 @@
       "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
       "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
       "campaignSendStatus": "Kan ikke sende kampanjen i status: {status, select, draft {utkast} scheduled {planlagt} sending {sendes} sent {sendt} no_recipients {ingen mottakere} paused {satt på pause} other {{status}}}",
-      "fixFields": "Rett opp de uthevede feltene"
+      "fixFields": "Rett opp de uthevede feltene",
+      "funnelInvalid": "Ugyldige verdier – alle felt må være hele dager innenfor tillatt område.",
+      "calendlyNoToken": "Lagre API-tokenet først."
     }
   },
   "CampaignsPage": {

@@ -863,7 +863,6 @@
       "set": "تعيين مفتاح Resend"
     },
     "calendar": {
-      "title": "إعدادات التقويم",
       "description": "Webhook مؤسسة Calendly لتسجيل المكالمات المحجوزة.",
       "saved": "تم حفظ إعدادات Calendly.",
       "saveFailed": "تعذّر حفظ إعدادات Calendly.",
@@ -873,16 +872,16 @@
       "signingKey": "مفتاح توقيع Webhook",
       "signingKeyPlaceholder": "اختياري؛ يُنشأ عند الاشتراك",
       "subscribed": "تم الاشتراك في Webhook.",
-      "subscribeFailed": "فشلت العملية.",
+      "subscribeFailed": "تعذّر الاشتراك في أحداث Calendly.",
       "subscribe": "الاشتراك في Webhook",
       "resubscribe": "إعادة الاشتراك في Webhook",
       "activeSubscription": "الاشتراك النشط:"
     },
     "funnel": {
-      "title": "توقيت القمع — إعدادات النسخة",
+      "title": "توقيت مسار المبيعات — إعدادات النسخة",
       "description": "تسري التغييرات على الدخول المستقبلي إلى المراحل وعلى التشغيلات التالية للمؤقتات؛ أما التسلسلات المجدولة بالفعل فتحتفظ بالتوقيتات التي بدأت بها.",
-      "saved": "تم حفظ إعدادات القمع",
-      "saveFailed": "تعذّر حفظ إعدادات القمع",
+      "saved": "تم حفظ إعدادات مسار المبيعات",
+      "saveFailed": "تعذّر حفظ إعدادات مسار المبيعات",
       "groups": {
         "kill": "قاعدة الإغلاق",
         "recycle": "إعادة التدوير",
@@ -909,12 +908,6 @@
       "descriptionShort": "إدارة مفاتيح API لنماذج اللغة",
       "priority": "الأولوية: ENV ← على مستوى النظام ← ملف المستخدم",
       "banner": "تُستخدم مفاتيح النظام عند عدم تعيين متغيّر ENV. يمكن للمستخدمين ضبط مفاتيحهم الخاصة في إعدادات الملف الشخصي.",
-      "subtitles": {
-        "OPENAI": "GPT-4 · التضمينات",
-        "FIRECRAWL": "استخلاص بيانات الويب",
-        "ANTHROPIC": "نماذج Claude",
-        "GROQ": "استدلال سريع"
-      },
       "envActive": "ENV نشط",
       "systemWide": "على مستوى النظام",
       "notConfigured": "غير مهيأ",
@@ -1489,9 +1482,7 @@
       "save": "حفظ الإعدادات",
       "companyDetails": "بيانات الشركة",
       "invoiceDefaults": "القيم الافتراضية للفواتير",
-      "companyName": "اسم الشركة",
       "streetAddress": "عنوان الشارع",
-      "zip": "الرمز البريدي",
       "vatId": "الرقم الضريبي (DIČ)",
       "taxId": "رقم التعريف الضريبي",
       "regNo": "رقم التسجيل (IČO)",
@@ -2073,7 +2064,9 @@
       "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",
       "noOpenAiKey": "لم يتم إعداد مفتاح OpenAI API. أضف واحدًا في الملف الشخصي ← LLMs.",
       "campaignSendStatus": "لا يمكن إرسال الحملة في الحالة: {status, select, draft {مسودة} scheduled {مجدولة} sending {قيد الإرسال} sent {مُرسلة} no_recipients {بلا مستلمين} paused {متوقفة مؤقتًا} other {{status}}}",
-      "fixFields": "يرجى تصحيح الحقول المميّزة"
+      "fixFields": "يرجى تصحيح الحقول المميّزة",
+      "funnelInvalid": "قيم غير صالحة — يجب أن تكون جميع الحقول أيامًا كاملة ضمن النطاق المسموح.",
+      "calendlyNoToken": "احفظ رمز API أولاً."
     }
   },
   "CampaignsPage": {

@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { isolate } from "@/i18n/isolate";
 
 const PROVIDER_META: Record<
   ApiKeyProvider,
@@ -30,6 +31,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
   const t = useTranslations("AdminPage.llmKeys");
   const tc = useTranslations("Common");
   const tAct = useTranslations("DataTable.actions");
+  const tProv = useTranslations("ProfilePage.llms.providers");
   const [editing, setEditing] = useState(false);
   const [keyValue, setKeyValue] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -43,7 +45,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         await upsertSystemApiKey(status.provider, keyValue.trim());
         setKeyValue("");
         setEditing(false);
-        toast.success(t("keySaved", { name: meta.name }));
+        toast.success(isolate(t("keySaved", { name: meta.name }), meta.name));
       } catch {
         toast.error(t("saveFailed"));
       }
@@ -54,7 +56,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
     startTransition(async () => {
       try {
         await deleteSystemApiKey(status.provider);
-        toast.success(t("keyRemoved", { name: meta.name }));
+        toast.success(isolate(t("keyRemoved", { name: meta.name }), meta.name));
       } catch {
         toast.error(t("removeFailed"));
       }
@@ -76,7 +78,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <CardTitle className="text-base">{meta.name}</CardTitle>
-            <p className="text-xs text-muted-foreground mt-0.5">{t(`subtitles.${status.provider}`)}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">{tProv(`${status.provider}.description`)}</p>
           </div>
           <div className="shrink-0">
             {isEnv && (
@@ -107,7 +109,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         {/* ENV read-only note */}
         {isEnv && (
           <p className="text-xs text-muted-foreground">
-            {t.rich("envReadonly", { name: meta.envVar, code: (chunks) => <code className="bg-muted px-1 rounded">{chunks}</code> })}
+            {t.rich("envReadonly", { name: meta.envVar, code: (chunks) => <bdi><code className="bg-muted px-1 rounded">{chunks}</code></bdi> })}
           </p>
         )}
 

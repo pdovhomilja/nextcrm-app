@@ -28,7 +28,7 @@ export function CalendlyForm(props: {
       if (res.ok) {
         toast.success(t("saved"));
       } else {
-        toast.error(res.error ? mappedErrorText(tErr, res.error, t("saveFailed")) : t("saveFailed"));
+        toast.error(mappedErrorText(tErr, res.error ?? "", t("saveFailed")));
       }
     });
   };
@@ -60,7 +60,7 @@ export function CalendlyForm(props: {
           onClick={() =>
             startTransition(async () => {
               const res = await subscribeCalendlyWebhook();
-              setMessage(res.ok ? t("subscribed") : res.error ? mappedErrorText(tErr, res.error, t("subscribeFailed")) : t("subscribeFailed"));
+              setMessage(res.ok ? t("subscribed") : mappedErrorText(tErr, res.error ?? "", t("subscribeFailed")));
             })
           }
         >
