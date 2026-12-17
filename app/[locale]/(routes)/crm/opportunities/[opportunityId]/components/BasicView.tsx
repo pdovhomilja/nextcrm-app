@@ -17,14 +17,18 @@ import {
   Text,
   User,
 } from "lucide-react";
-import moment from "moment";
 import { Clapperboard } from "lucide-react";
 import { prismadb } from "@/lib/prisma";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { OpportunityDetailActions } from "./OpportunityDetailActions";
 import RequestApprovalButton from "./RequestApprovalButton";
 import { Badge } from "@/components/ui/badge";
-import { formatCurrency, convertAmount, getExchangeRates, getDefaultCurrency } from "@/lib/currency";
+import { convertAmount, getExchangeRates, getDefaultCurrency } from "@/lib/currency";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { isolate } from "@/i18n/isolate";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Decimal } from "@prisma/client/runtime/client";
 import { cookies } from "next/headers";
 import { serializeDecimals } from "@/lib/serialize-decimals";
@@ -40,6 +44,11 @@ interface OppsViewProps {
 
 export async function BasicView({ data }: OppsViewProps) {
   //console.log(data, "data");
+  const t = await getTranslations("CrmOpportunityDetail");
+  const td = await getTranslations("CrmDetail");
+  const tf = await getTranslations("CrmOpportunityForm");
+  const tc = await getTranslations("Common");
+  const locale = intlLocale(appLocale(await getLocale()));
   const users = await prismadb.users.findMany();
   const crmData = await getAllCrmData();
   const { saleTypes, saleStages, campaigns, currencies } = crmData;
@@ -47,7 +56,7 @@ export async function BasicView({ data }: OppsViewProps) {
   const defaultCurrency = await getDefaultCurrency();
   const displayCurrency = cookieStore.get("display_currency")?.value || defaultCurrency;
   const rates = await getExchangeRates();
-  if (!data) return <div>Opportunity not found</div>;
+  if (!data) return <div>{t("notFound")}</div>;
 
   const fromCurrency = data.currency || "EUR";
   const budgetAmount = new Decimal(data.budget?.toString() ?? "0");
@@ -62,16 +71,16 @@ export async function BasicView({ data }: OppsViewProps) {
             <CardTitle className="flex items-center gap-2">
               {data.name}
               {data.approval_status === "PENDING" && (
-                <Badge variant="secondary">Approval pending</Badge>
+                <Badge variant="secondary">{t("approvalPending")}</Badge>
               )}
-              {data.approval_status === "APPROVED" && <Badge>Approved</Badge>}
+              {data.approval_status === "APPROVED" && <Badge>{t("approved")}</Badge>}
               {data.approval_status === "REJECTED" && (
                 <Badge variant="destructive" title={data.approval_note ?? undefined}>
-                  Rejected
+                  {t("rejected")}
                 </Badge>
               )}
             </CardTitle>
-            <CardDescription>ID:{data.id}</CardDescription>
+            <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
           </div>
           <div className="flex items-start gap-2">
           {(data.approval_status === "NONE" ||
@@ -94,12 +103,12 @@ export async function BasicView({ data }: OppsViewProps) {
             <CoinsIcon className="mt-px h-5 w-5" />
             <div className="space-y-1">
               <p className="text-sm font-medium leading-none">
-                Opportunity amount
+                {t("amount")}
               </p>
               <p className="text-sm text-muted-foreground">
                 {displayBudget
-                  ? formatCurrency(displayBudget, displayCurrency)
-                  : formatCurrency(budgetAmount, fromCurrency)}
+                  ? formatCurrency(displayBudget, displayCurrency, locale)
+                  : formatCurrency(budgetAmount, fromCurrency, locale)}
               </p>
             </div>
           </div>
@@ -107,25 +116,25 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <SquareStack className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Sales stage</p>
+              <p className="text-sm font-medium leading-none">{tf("saleStage")}</p>
               <p className="text-sm text-muted-foreground">
                 {data.assigned_sales_stage?.name
                   ? data.assigned_sales_stage?.name
-                  : "Not assigned"}
+                  : td("notAssigned")}
               </p>
             </div>
           </div>
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <Combine className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Next step</p>
+              <p className="text-sm font-medium leading-none">{tf("nextStep")}</p>
               <p className="text-sm text-muted-foreground">{data.next_step}</p>
             </div>
           </div>
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <ClipboardList className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Description</p>
+              <p className="text-sm font-medium leading-none">{td("description")}</p>
               <p className="text-sm text-muted-foreground">
                 {data.description}
               </p>
@@ -134,7 +143,7 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <User className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Assigned to</p>
+              <p className="text-sm font-medium leading-none">{tc("assignedTo")}</p>
               <p className="text-sm text-muted-foreground">
                 {data.assigned_to_user.name}
               </p>
@@ -145,11 +154,11 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <Landmark className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Account name</p>
+              <p className="text-sm font-medium leading-none">{t("accountName")}</p>
               <p className="text-sm text-muted-foreground">
                 {data.assigned_account?.name
                   ? data.assigned_account?.name
-                  : "Not assigned"}
+                  : td("notAssigned")}
               </p>
             </div>
           </div>
@@ -157,23 +166,23 @@ export async function BasicView({ data }: OppsViewProps) {
             <CalendarDays className="mt-px h-5 w-5" />
             <div className="space-y-1">
               <p className="text-sm font-medium leading-none">
-                Expected close date
+                {t("expectedCloseDate")}
               </p>
               <p className="text-sm text-muted-foreground">
-                {moment(data.close_date).format("MMM DD YYYY")}
+                {data.close_date ? formatInAppTimeZone(data.close_date, "YYYY-MM-DD") : td("notAvailable")}
               </p>
             </div>
           </div>
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <CalendarDays className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Date created</p>
+              <p className="text-sm font-medium leading-none">{t("dateCreated")}</p>
               <p className="text-sm text-muted-foreground">
-                {moment(data.createdAt).format("MMM DD YYYY")}
+                {formatInAppTimeZone(data.createdAt, "YYYY-MM-DD")}
               </p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Created by</p>
+              <p className="text-sm font-medium leading-none">{td("createdBy")}</p>
               <p className="text-sm text-muted-foreground">
                 {users.find((user) => user.id === data.createdBy)?.name}
               </p>
@@ -182,13 +191,13 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <CalendarDays className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Last update</p>
+              <p className="text-sm font-medium leading-none">{td("lastUpdate")}</p>
               <p className="text-sm text-muted-foreground">
-                {moment(data.updatedAt).format("MMM DD YYYY")}
+                {formatInAppTimeZone(data.updatedAt, "YYYY-MM-DD")}
               </p>
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Last update by</p>
+              <p className="text-sm font-medium leading-none">{td("lastUpdateBy")}</p>
               <p className="text-sm text-muted-foreground">
                 {users.find((user) => user.id === data.updatedBy)?.name}
               </p>
@@ -197,27 +206,27 @@ export async function BasicView({ data }: OppsViewProps) {
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <List className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Type</p>
+              <p className="text-sm font-medium leading-none">{td("type")}</p>
               <p className="text-sm text-muted-foreground">
-                {data.assigned_type?.name ? data.assigned_type?.name : "N/A"}
+                {data.assigned_type?.name ? data.assigned_type?.name : td("notAvailable")}
               </p>
             </div>
           </div>
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <Landmark className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Lead source</p>
+              <p className="text-sm font-medium leading-none">{t("leadSource")}</p>
               <p className="text-sm text-muted-foreground">
-                Will be added in the future
+                {t("futureFeature")}
               </p>
             </div>
           </div>
           <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
             <Clapperboard className="mt-px h-5 w-5" />
             <div className="space-y-1">
-              <p className="text-sm font-medium leading-none">Campaign</p>
+              <p className="text-sm font-medium leading-none">{t("campaign")}</p>
               <p className="text-sm text-muted-foreground">
-                Will be added in the future
+                {t("futureFeature")}
               </p>
             </div>
           </div>

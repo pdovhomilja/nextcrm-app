@@ -169,7 +169,9 @@
     "CrmContactDetail.instagram",
     "CrmContactDetail.tags",
     "CrmLeadDetail.pageTitle",
-    "CrmLeadDetail.name"
+    "CrmLeadDetail.name",
+    "CrmContractDetail.pageDescription",
+    "CrmProductDetail.pageDescription"
   ],
   "nb": [
     "RootLayout.title",
@@ -253,7 +255,10 @@
     "CrmAccountDetail.partner",
     "CrmAccountDetail.colStart",
     "CrmContactDetail.instagram",
-    "CrmLeadDetail.pageTitle"
+    "CrmLeadDetail.pageTitle",
+    "CrmContractDetail.pageDescription",
+    "CrmProductDetail.pageDescription",
+    "CrmProductDetail.margin"
   ],
   "uk": [
     "RootLayout.title",

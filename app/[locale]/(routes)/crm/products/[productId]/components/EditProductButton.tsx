@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
 import UpdateProductForm from "@/app/[locale]/(routes)/crm/products/_forms/update-product";
@@ -32,13 +33,14 @@ export function EditProductButton({
   categories,
   currencies,
 }: EditProductButtonProps) {
+  const t = useTranslations("CrmProductDetail");
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
         <Pencil className="me-2 h-4 w-4" />
-        Edit
+        {t("edit")}
       </Button>
       <UpdateProductForm
         onOpen={open}

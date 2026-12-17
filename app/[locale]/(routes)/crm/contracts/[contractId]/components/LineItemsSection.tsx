@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Copy, Loader2 } from "lucide-react";
 
 import {
@@ -32,6 +33,7 @@ import { addContractLineItem } from "@/actions/crm/contract-line-items/add-line-
 import { updateContractLineItem } from "@/actions/crm/contract-line-items/update-line-item";
 import { removeContractLineItem } from "@/actions/crm/contract-line-items/remove-line-item";
 import { copyLineItemsFromOpportunity } from "@/actions/crm/contract-line-items/copy-from-opportunity";
+import { listErrorText } from "@/lib/list-action-error";
 
 interface LineItemsSectionProps {
   contractId: string;
@@ -48,6 +50,9 @@ const LineItemsSection = ({
   products,
   opportunities,
 }: LineItemsSectionProps) => {
+  const t = useTranslations("CrmContractDetail");
+  const tTable = useTranslations("DataTable");
+  const tc = useTranslations("Common");
   const router = useRouter();
   const [editItem, setEditItem] = useState<LineItemData | null>(null);
   const [copyDialogOpen, setCopyDialogOpen] = useState(false);
@@ -56,7 +61,7 @@ const LineItemsSection = ({
 
   const handleCopy = async () => {
     if (!selectedOpportunityId) {
-      toast.error("Please select an opportunity");
+      toast.error(t("selectOpportunityError"));
       return;
     }
     setIsCopying(true);
@@ -66,11 +71,9 @@ const LineItemsSection = ({
         selectedOpportunityId
       );
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success(
-          `Copied ${result?.data?.copied || 0} line item(s) from opportunity`
-        );
+        toast.success(t("copied", { count: result?.data?.copied || 0 }));
         setCopyDialogOpen(false);
         setSelectedOpportunityId("");
         router.refresh();
@@ -85,28 +88,27 @@ const LineItemsSection = ({
       <Card>
         <CardHeader className="pb-3">
           <div className="flex justify-between">
-            <CardTitle>Line Items</CardTitle>
+            <CardTitle>{t("lineItems")}</CardTitle>
             <div className="flex space-x-2">
               {opportunities.length > 0 && (
                 <Dialog open={copyDialogOpen} onOpenChange={setCopyDialogOpen}>
                   <DialogTrigger asChild>
                     <Button variant="outline" size="sm" className="mb-5">
                       <Copy className="h-4 w-4 me-1" />
-                      Copy from Opportunity
+                      {t("copyFromOpportunity")}
                     </Button>
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
-                      <DialogTitle>Copy Line Items from Opportunity</DialogTitle>
+                      <DialogTitle>{t("copyTitle")}</DialogTitle>
                       <DialogDescription>
-                        Select an opportunity to copy its line items into this
-                        contract. Existing line items will not be removed.
+                        {t("copyDescription")}
                       </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4 py-4">
                       <div className="space-y-2">
                         <label className="text-sm font-medium">
-                          Opportunity
+                          {t("opportunity")}
                         </label>
                         <select
                           className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -115,7 +117,7 @@ const LineItemsSection = ({
                             setSelectedOpportunityId(e.target.value)
                           }
                         >
-                          <option value="">-- Select an opportunity --</option>
+                          <option value="">{t("selectOpportunity")}</option>
                           {opportunities.map((opp) => (
                             <option key={opp.id} value={opp.id}>
                               {opp.name}
@@ -129,13 +131,13 @@ const LineItemsSection = ({
                         variant="outline"
                         onClick={() => setCopyDialogOpen(false)}
                       >
-                        Cancel
+                        {tc("cancel")}
                       </Button>
                       <Button onClick={handleCopy} disabled={isCopying}>
                         {isCopying ? (
                           <Loader2 className="h-4 w-4 animate-spin" />
                         ) : (
-                          "Copy"
+                          t("copy")
                         )}
                       </Button>
                     </DialogFooter>
