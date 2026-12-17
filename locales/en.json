@@ -524,10 +524,22 @@
     },
     "llms": {
       "providers": {
-        "OPENAI": { "name": "OpenAI", "description": "Used for GPT-4 enrichment and embeddings" },
-        "FIRECRAWL": { "name": "Firecrawl", "description": "Used for web scraping during enrichment" },
-        "ANTHROPIC": { "name": "Anthropic", "description": "Claude models" },
-        "GROQ": { "name": "Groq", "description": "Fast inference" }
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Used for GPT-4 enrichment and embeddings"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Used for web scraping during enrichment"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude models"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Fast inference"
+        }
       },
       "enterKey": "Please enter an API key.",
       "saved": "{provider} API key saved.",
@@ -646,8 +658,8 @@
       "skipped": "{count, plural, one {# row skipped} other {# rows skipped}}",
       "errors": "{count, plural, one {# error} other {# errors}}",
       "failed": "Import failed",
-        "failedRows": "Rows with errors: {rows}",
-        "tooManyRows": "At most {max} rows per import",
+      "failedRows": "Rows with errors: {rows}",
+      "tooManyRows": "At most {max} rows per import",
       "done": "Done"
     }
   },
@@ -723,7 +735,8 @@
         "exists": "A user with this email address already exists.",
         "failed": "Something went wrong. Please try again.",
         "notDelivered": "The user was created, but the invitation email was not delivered. Check the Resend settings."
-      }
+      },
+      "submit": "Invite user"
     },
     "sendMail": {
       "trigger": "Send mail to all",
@@ -840,6 +853,75 @@
       "clear": "Clear",
       "saved": "Partner account saved.",
       "cleared": "Partner account cleared."
+    },
+    "resend": {
+      "title": "Resend.com - API key",
+      "envKey": "ENV API key:",
+      "dbKey": "API key from DB:",
+      "notEnabled": "not enabled",
+      "placeholder": "Your API key",
+      "set": "Set Resend key"
+    },
+    "calendar": {
+      "description": "Calendly organization webhook for booked-call capture.",
+      "saved": "Calendly settings saved.",
+      "saveFailed": "Failed to save Calendly settings.",
+      "apiToken": "API token",
+      "savedMark": "(saved)",
+      "apiTokenPlaceholder": "Calendly personal access token",
+      "signingKey": "Webhook signing key",
+      "signingKeyPlaceholder": "Optional; generated when you subscribe",
+      "subscribed": "Webhook subscribed.",
+      "subscribeFailed": "Could not subscribe to Calendly events.",
+      "subscribe": "Subscribe webhook",
+      "resubscribe": "Re-subscribe webhook",
+      "activeSubscription": "Active subscription:"
+    },
+    "funnel": {
+      "title": "Funnel timing — instance settings",
+      "description": "Changes apply to future stage entries and the next timer runs; already-scheduled cadences keep the timings they started with.",
+      "saved": "Funnel settings saved",
+      "saveFailed": "Failed to save funnel settings",
+      "groups": {
+        "kill": "Kill rule",
+        "recycle": "Recycle",
+        "cadence": "Follow-up cadence",
+        "care": "Care & renewals"
+      },
+      "fields": {
+        "kill": "Close deal after N days of client silence",
+        "recycle": "Recycle targets N days after sequence end",
+        "touch1": "Touch 1: business days after quote",
+        "touch2": "Touch 2: days after touch 1",
+        "touch3": "Touch 3: days after touch 2",
+        "touch4": "Touch 4: days after touch 3",
+        "touch5": "Touch 5 (final): days after touch 3",
+        "checkin": "Care check-in after N days",
+        "referral": "Referral ask after N days",
+        "quarterInterval": "Quarterly interval (days)",
+        "quarterCount": "Number of quarterly check-ins",
+        "renewal": "Surface renewals N days ahead"
+      }
+    },
+    "llmKeys": {
+      "title": "AI Provider Keys",
+      "descriptionShort": "LLM API key management",
+      "priority": "Priority: ENV → System-wide → User profile",
+      "banner": "System-wide keys are used when no ENV variable is set. Users can configure their own keys in profile settings.",
+      "envActive": "ENV active",
+      "systemWide": "System-wide",
+      "notConfigured": "Not configured",
+      "envReadonly": "Set via <code>{name}</code> — read-only",
+      "keySaved": "{name} key saved",
+      "keyRemoved": "{name} key removed",
+      "saveFailed": "Failed to save key",
+      "removeFailed": "Failed to remove key",
+      "addKey": "+ Add key",
+      "pastePlaceholder": "Paste API key…"
+    },
+    "services": {
+      "description": "System service integrations",
+      "descriptionPriority": "System service integrations. Priority: ENV → System-wide (DB)."
     }
   },
   "ProjectsPage": {
@@ -1397,7 +1479,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Footer Text",
-      "save": "Save Settings"
+      "save": "Save Settings",
+      "companyDetails": "Company Details",
+      "invoiceDefaults": "Invoice Defaults",
+      "streetAddress": "Street Address",
+      "vatId": "VAT ID (DIČ)",
+      "taxId": "Tax ID",
+      "regNo": "Registration No. (IČO)",
+      "example": "e.g. {value}",
+      "selectTaxRate": "Select tax rate...",
+      "footerPlaceholder": "Text displayed at the bottom of invoices",
+      "saved": "Settings saved",
+      "saveFailed": "Failed to save settings"
     },
     "tabs": {
       "title": "Invoices",
@@ -1434,7 +1527,30 @@
     "vatUnavailable": "VAT number cannot be verified right now. Try again later.",
     "vatNoPrefix": "Enter the VAT number with its country code, e.g. CZ12345678.",
     "vatNoProvider": "No VAT check is available.",
-    "admin": { "title": "Plugins", "notInstalled": "Not installed", "enabled": "Enabled", "disabled": "Disabled", "missing": "Missing from this version", "install": "Install", "enable": "Enable", "disable": "Disable", "uninstall": "Uninstall", "save": "Save settings", "saved": "Settings saved", "permissions": "Requested permissions", "confirmPermissions": "I grant these permissions", "settings": "Settings", "secrets": "Secrets", "secretSet": "Set (leave empty to keep)", "log": "Log", "export": "Download data (JSON)", "uninstallTitle": "Uninstall {name}?", "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.", "confirmUninstall": "Uninstall and delete plugin data", "upgradePending": "Upgrade pending: {from} → {to}" },
+    "admin": {
+      "title": "Plugins",
+      "notInstalled": "Not installed",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "missing": "Missing from this version",
+      "install": "Install",
+      "enable": "Enable",
+      "disable": "Disable",
+      "uninstall": "Uninstall",
+      "save": "Save settings",
+      "saved": "Settings saved",
+      "permissions": "Requested permissions",
+      "confirmPermissions": "I grant these permissions",
+      "settings": "Settings",
+      "secrets": "Secrets",
+      "secretSet": "Set (leave empty to keep)",
+      "log": "Log",
+      "export": "Download data (JSON)",
+      "uninstallTitle": "Uninstall {name}?",
+      "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.",
+      "confirmUninstall": "Uninstall and delete plugin data",
+      "upgradePending": "Upgrade pending: {from} → {to}"
+    },
     "registryCountry": "Registry country"
   },
   "OrdersPage": {
@@ -1557,21 +1673,102 @@
     "invalid": "Check the template: it needs a counter like '{####}'."
   },
   "PriceListsPage": {
-    "title": "Price lists", "description": "Prices per customer, with rules compatible with Odoo", "detailDescription": "Rules are checked top to bottom; the first match sets the price.",
-    "new": "New price list", "save": "Save", "saved": "Saved", "edit": "Edit", "delete": "Delete", "active": "Active", "archived": "Archived",
-    "showArchived": "Show archived", "hideArchived": "Hide archived", "empty": "No price lists yet.",
-    "name": "Name", "currency": "Currency", "source": "Source", "sourceCrm": "CRM", "sourceExternal": "External", "syncedExternal": "Synced from an external system (read-only)", "baseList": "Base for other lists",
-    "rules": "Rules", "updated": "Updated", "addRule": "Add rule", "editRule": "Edit rule", "rulesOrderHint": "Order of evaluation: product, category, all products; then higher minimum quantity first; then deeper category first; then newest first.",
-    "appliesTo": "Applies to", "targetAll": "All products", "targetCategory": "Category: {name}", "targetProduct": "Product: {name}", "category": "Category", "product": "Product",
-    "minQuantity": "Min. quantity", "validity": "Valid", "dateStart": "Valid from", "dateEnd": "Valid to", "price": "Price",
-    "computePrice": "Price type", "computeFIXED": "Fixed price", "computePERCENTAGE": "Discount from base", "computeFORMULA": "Formula",
-    "fixedPrice": "Fixed price", "percentPrice": "Discount %", "base": "Based on", "baseLIST_PRICE": "list price", "baseCOST": "cost", "basePRICE_LIST": "another price list", "basePriceList": "Base price list",
-    "priceDiscount": "Discount % (negative = markup)", "priceRound": "Round to", "priceSurcharge": "Extra fee", "priceMinMargin": "Min. margin", "priceMaxMargin": "Max. margin",
-    "priceFixed": "{value}", "pricePercent": "{value} % off {base}", "priceFormula": "{base} −{discount} %, round {round}, +{surcharge}",
-    "priceCheck": "Price check", "quantity": "Quantity", "date": "Date", "calculate": "Calculate", "listPrice": "List price", "ruleApplied": "rule applied", "noRule": "no rule, list price used",
-    "step": { "fallback": "List price", "fixed": "Fixed price", "base": "Base", "percentage": "After discount", "discount": "After discount", "round": "After rounding", "surcharge": "After extra fee", "minMargin": "After min. margin", "maxMargin": "After max. margin" },
-    "problem": { "categoryRequired": "Choose a category.", "productRequired": "Choose a product.", "fixedPriceRequired": "Enter the fixed price.", "percentRequired": "Enter the discount.", "percentRange": "The discount must be 0–100 %.", "baseListRequired": "Choose the base price list.", "baseListSelf": "A list can't be based on itself.", "dateOrder": "'Valid to' is before 'Valid from'.", "minQuantityNegative": "Min. quantity can't be negative.", "roundPositive": "Rounding must be above 0.", "marginOrder": "Min. margin is above max. margin." },
-    "error": { "Unauthorized": "Please sign in again.", "Forbidden": "You can't change this price list.", "Not found": "Price list not found.", "Currency is not enabled": "This currency isn't enabled.", "inUse": "This list is used by accounts or other lists. Archive it instead.", "cycle": "That base list would make the lists depend on each other in a loop.", "baseListNotFound": "Base price list not found.", "invalid": "Check the highlighted fields." }
+    "title": "Price lists",
+    "description": "Prices per customer, with rules compatible with Odoo",
+    "detailDescription": "Rules are checked top to bottom; the first match sets the price.",
+    "new": "New price list",
+    "save": "Save",
+    "saved": "Saved",
+    "edit": "Edit",
+    "delete": "Delete",
+    "active": "Active",
+    "archived": "Archived",
+    "showArchived": "Show archived",
+    "hideArchived": "Hide archived",
+    "empty": "No price lists yet.",
+    "name": "Name",
+    "currency": "Currency",
+    "source": "Source",
+    "sourceCrm": "CRM",
+    "sourceExternal": "External",
+    "syncedExternal": "Synced from an external system (read-only)",
+    "baseList": "Base for other lists",
+    "rules": "Rules",
+    "updated": "Updated",
+    "addRule": "Add rule",
+    "editRule": "Edit rule",
+    "rulesOrderHint": "Order of evaluation: product, category, all products; then higher minimum quantity first; then deeper category first; then newest first.",
+    "appliesTo": "Applies to",
+    "targetAll": "All products",
+    "targetCategory": "Category: {name}",
+    "targetProduct": "Product: {name}",
+    "category": "Category",
+    "product": "Product",
+    "minQuantity": "Min. quantity",
+    "validity": "Valid",
+    "dateStart": "Valid from",
+    "dateEnd": "Valid to",
+    "price": "Price",
+    "computePrice": "Price type",
+    "computeFIXED": "Fixed price",
+    "computePERCENTAGE": "Discount from base",
+    "computeFORMULA": "Formula",
+    "fixedPrice": "Fixed price",
+    "percentPrice": "Discount %",
+    "base": "Based on",
+    "baseLIST_PRICE": "list price",
+    "baseCOST": "cost",
+    "basePRICE_LIST": "another price list",
+    "basePriceList": "Base price list",
+    "priceDiscount": "Discount % (negative = markup)",
+    "priceRound": "Round to",
+    "priceSurcharge": "Extra fee",
+    "priceMinMargin": "Min. margin",
+    "priceMaxMargin": "Max. margin",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % off {base}",
+    "priceFormula": "{base} −{discount} %, round {round}, +{surcharge}",
+    "priceCheck": "Price check",
+    "quantity": "Quantity",
+    "date": "Date",
+    "calculate": "Calculate",
+    "listPrice": "List price",
+    "ruleApplied": "rule applied",
+    "noRule": "no rule, list price used",
+    "step": {
+      "fallback": "List price",
+      "fixed": "Fixed price",
+      "base": "Base",
+      "percentage": "After discount",
+      "discount": "After discount",
+      "round": "After rounding",
+      "surcharge": "After extra fee",
+      "minMargin": "After min. margin",
+      "maxMargin": "After max. margin"
+    },
+    "problem": {
+      "categoryRequired": "Choose a category.",
+      "productRequired": "Choose a product.",
+      "fixedPriceRequired": "Enter the fixed price.",
+      "percentRequired": "Enter the discount.",
+      "percentRange": "The discount must be 0–100 %.",
+      "baseListRequired": "Choose the base price list.",
+      "baseListSelf": "A list can't be based on itself.",
+      "dateOrder": "'Valid to' is before 'Valid from'.",
+      "minQuantityNegative": "Min. quantity can't be negative.",
+      "roundPositive": "Rounding must be above 0.",
+      "marginOrder": "Min. margin is above max. margin."
+    },
+    "error": {
+      "Unauthorized": "Please sign in again.",
+      "Forbidden": "You can't change this price list.",
+      "Not found": "Price list not found.",
+      "Currency is not enabled": "This currency isn't enabled.",
+      "inUse": "This list is used by accounts or other lists. Archive it instead.",
+      "cycle": "That base list would make the lists depend on each other in a loop.",
+      "baseListNotFound": "Base price list not found.",
+      "invalid": "Check the highlighted fields."
+    }
   },
   "ArchivedRecord": {
     "title": "Archived",
@@ -1866,7 +2063,10 @@
       "invalidInput": "Invalid input",
       "campaignNoFirstStep": "Campaign has no first step (step 0)",
       "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
-      "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}"
+      "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}",
+      "fixFields": "Please fix the highlighted fields",
+      "funnelInvalid": "Invalid values — all fields must be whole days in range.",
+      "calendlyNoToken": "Save the API token first."
     }
   },
   "CampaignsPage": {

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { mappedErrorText } from "@/lib/list-action-error";
 import { saveCalendlyAction, subscribeCalendlyWebhook } from "../_actions/calendly";
 
 export function CalendlyForm(props: {
@@ -11,6 +13,9 @@ export function CalendlyForm(props: {
   hasSigningKey: boolean;
   webhookUri: string | null;
 }) {
+  const t = useTranslations("AdminPage.calendar");
+  const tc = useTranslations("Common");
+  const tErr = useTranslations("DataTable");
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
   const [savePending, startSaveTransition] = useTransition();
@@ -21,9 +26,9 @@ export function CalendlyForm(props: {
     startSaveTransition(async () => {
       const res = await saveCalendlyAction(formData);
       if (res.ok) {
-        toast.success("Calendly settings saved.");
+        toast.success(t("saved"));
       } else {
-        toast.error(res.error ?? "Failed to save Calendly settings.");
+        toast.error(mappedErrorText(tErr, res.error ?? "", t("saveFailed")));
       }
     });
   };
@@ -33,18 +38,18 @@ export function CalendlyForm(props: {
       <form onSubmit={handleSave} className="space-y-3">
         <div>
           <label className="text-sm font-medium">
-            API token {props.hasToken ? "(saved)" : ""}
+            {t("apiToken")} {props.hasToken ? t("savedMark") : ""}
           </label>
-          <Input name="apiToken" type="password" placeholder="Calendly personal access token" />
+          <Input name="apiToken" type="password" placeholder={t("apiTokenPlaceholder")} />
         </div>
         <div>
           <label className="text-sm font-medium">
-            Webhook signing key {props.hasSigningKey ? "(saved)" : ""}
+            {t("signingKey")} {props.hasSigningKey ? t("savedMark") : ""}
           </label>
-          <Input name="signingKey" type="password" placeholder="Optional; generated when you subscribe" />
+          <Input name="signingKey" type="password" placeholder={t("signingKeyPlaceholder")} />
         </div>
         <Button type="submit" disabled={savePending}>
-          {savePending ? "Saving..." : "Save"}
+          {savePending ? tc("savingData") : tc("save")}
         </Button>
       </form>
 
@@ -55,15 +60,15 @@ export function CalendlyForm(props: {
           onClick={() =>
             startTransition(async () => {
               const res = await subscribeCalendlyWebhook();
-              setMessage(res.ok ? "Webhook subscribed." : res.error ?? "Failed.");
+              setMessage(res.ok ? t("subscribed") : mappedErrorText(tErr, res.error ?? "", t("subscribeFailed")));
             })
           }
         >
-          {props.webhookUri ? "Re-subscribe webhook" : "Subscribe webhook"}
+          {props.webhookUri ? t("resubscribe") : t("subscribe")}
         </Button>
         {props.webhookUri && (
           <p className="mt-2 break-all text-xs text-muted-foreground">
-            Active subscription: {props.webhookUri}
+            {t("activeSubscription")} {props.webhookUri}
           </p>
         )}
         {message && <p className="mt-2 text-sm">{message}</p>}

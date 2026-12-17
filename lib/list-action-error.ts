@@ -109,9 +109,12 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to update line item", "updateLineItem"],
   ["Failed to remove line item", "removeLineItem"],
   ["Invalid input", "invalidInput"],
+  ["Please fix the highlighted fields", "fixFields"],
   ["Failed to create opportunity from target", "createDealFromTarget"],
   ["Campaign has no first step (step 0)", "campaignNoFirstStep"],
   ["No OpenAI API key configured. Add one in Profile → LLMs.", "noOpenAiKey"],
+  ["Invalid values — all fields must be whole days in range.", "funnelInvalid"],
+  ["Save the API token first.", "calendlyNoToken"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;

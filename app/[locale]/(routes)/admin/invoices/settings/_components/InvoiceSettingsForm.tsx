@@ -2,9 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { saveInvoiceSettings } from "../_actions/invoice-settings";
 import type { InvoiceSettingsInput, FieldErrors } from "../_actions/invoice-settings";
+import { mappedErrorText } from "@/lib/list-action-error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -71,6 +73,15 @@ export function InvoiceSettingsForm({
   taxRates,
 }: Props) {
   const router = useRouter();
+  const t = useTranslations("InvoicesAdminPage.settings");
+  const tErr = useTranslations("DataTable");
+  const tForm = useTranslations("InvoicesPage.form");
+  const tCol = useTranslations("DataTable.columns");
+  const tOrd = useTranslations("OrdersPage");
+  const tLead = useTranslations("CrmLeadDetail");
+  const tc = useTranslations("Common");
+  const tCrm = useTranslations("CrmAccountForm");
+  const example = (value: string) => t("example", { value });
   const [isPending, startTransition] = useTransition();
   const [errors, setErrors] = useState<FieldErrors>({});
   const clearError = (field: string) =>
@@ -139,10 +150,10 @@ export function InvoiceSettingsForm({
     startTransition(async () => {
       const res = await saveInvoiceSettings(payload);
       if (res.ok) {
-        toast.success("Settings saved");
+        toast.success(t("saved"));
         router.refresh();
       } else {
-        toast.error(res.error);
+        toast.error(mappedErrorText(tErr, res.error, t("saveFailed")));
         if (res.fieldErrors) setErrors(res.fieldErrors);
       }
     });
@@ -152,17 +163,17 @@ export function InvoiceSettingsForm({
     <div className="space-y-6 max-w-2xl">
       <div className="space-y-4">
         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-          Company Details
+          {t("companyDetails")}
         </h3>
         <div className="space-y-2">
-          <Label>Company Name <span className="text-destructive">*</span></Label>
+          <Label>{tLead("companyName")} <span className="text-destructive">*</span></Label>
           <Input
             value={companyName}
             onChange={(e) => {
               setCompanyName(e.target.value);
               clearError("companyName");
             }}
-            placeholder="e.g. Acme s.r.o."
+            placeholder={example("Acme s.r.o.")}
             aria-invalid={!!errors.companyName}
           />
           {errors.companyName && (
@@ -170,14 +181,14 @@ export function InvoiceSettingsForm({
           )}
         </div>
         <div className="space-y-2">
-          <Label>Street Address <span className="text-destructive">*</span></Label>
+          <Label>{t("streetAddress")} <span className="text-destructive">*</span></Label>
           <Input
             value={companyAddress}
             onChange={(e) => {
               setCompanyAddress(e.target.value);
               clearError("companyAddress");
             }}
-            placeholder="e.g. Wenceslas Square 1"
+            placeholder={example("Wenceslas Square 1")}
             aria-invalid={!!errors.companyAddress}
           />
           {errors.companyAddress && (
@@ -186,7 +197,7 @@ export function InvoiceSettingsForm({
         </div>
         <div className="grid grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>City <span className="text-destructive">*</span></Label>
+            <Label>{tOrd("city")} <span className="text-destructive">*</span></Label>
             <Input
               value={companyCity}
               onChange={(e) => {
@@ -200,7 +211,7 @@ export function InvoiceSettingsForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label>ZIP / Postal Code <span className="text-destructive">*</span></Label>
+            <Label>{tOrd("postalCode")} <span className="text-destructive">*</span></Label>
             <Input
               value={companyZip}
               onChange={(e) => {
@@ -214,14 +225,14 @@ export function InvoiceSettingsForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label>Country <span className="text-destructive">*</span></Label>
+            <Label>{tOrd("country")} <span className="text-destructive">*</span></Label>
             <Input
               value={companyCountry}
               onChange={(e) => {
                 setCompanyCountry(e.target.value);
                 clearError("companyCountry");
               }}
-              placeholder="e.g. Czech Republic"
+              placeholder={example("Czech Republic")}
               aria-invalid={!!errors.companyCountry}
             />
             {errors.companyCountry && (
@@ -231,29 +242,29 @@ export function InvoiceSettingsForm({
         </div>
         <div className="grid grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>VAT ID (DIČ)</Label>
+            <Label>{t("vatId")}</Label>
             <Input
               value={companyVatId}
               onChange={(e) => setCompanyVatId(e.target.value)}
-              placeholder="e.g. CZ12345678"
+              placeholder={example("CZ12345678")}
             />
           </div>
           <div className="space-y-2">
-            <Label>Tax ID</Label>
+            <Label>{t("taxId")}</Label>
             <Input
               value={companyTaxId}
               onChange={(e) => setCompanyTaxId(e.target.value)}
             />
           </div>
           <div className="space-y-2">
-            <Label>Registration No. (IČO) <span className="text-destructive">*</span></Label>
+            <Label>{t("regNo")} <span className="text-destructive">*</span></Label>
             <Input
               value={companyRegNo}
               onChange={(e) => {
                 setCompanyRegNo(e.target.value);
                 clearError("companyRegNo");
               }}
-              placeholder="e.g. 12345678"
+              placeholder={example("12345678")}
               aria-invalid={!!errors.companyRegNo}
             />
             {errors.companyRegNo && (
@@ -263,7 +274,7 @@ export function InvoiceSettingsForm({
         </div>
         <div className="grid grid-cols-3 gap-4">
           <div className="space-y-2">
-            <Label>Email</Label>
+            <Label>{tCol("email")}</Label>
             <Input
               type="email"
               value={companyEmail}
@@ -278,18 +289,18 @@ export function InvoiceSettingsForm({
             )}
           </div>
           <div className="space-y-2">
-            <Label>Phone</Label>
+            <Label>{tCol("phone")}</Label>
             <Input
               value={companyPhone}
               onChange={(e) => setCompanyPhone(e.target.value)}
             />
           </div>
           <div className="space-y-2">
-            <Label>Website</Label>
+            <Label>{tCrm("website")}</Label>
             <Input
               value={companyWebsite}
               onChange={(e) => setCompanyWebsite(e.target.value)}
-              placeholder="e.g. https://acme.com"
+              placeholder={example("https://acme.com")}
             />
           </div>
         </div>
@@ -297,11 +308,11 @@ export function InvoiceSettingsForm({
 
       <div className="space-y-4 pt-4 border-t">
         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-          Invoice Defaults
+          {t("invoiceDefaults")}
         </h3>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Base Currency</Label>
+          <Label>{t("baseCurrency")}</Label>
           <Select value={baseCurrency} onValueChange={setBaseCurrency}>
             <SelectTrigger>
               <SelectValue />
@@ -317,7 +328,7 @@ export function InvoiceSettingsForm({
         </div>
 
         <div className="space-y-2">
-          <Label>Default Due Days</Label>
+          <Label>{t("defaultDueDays")}</Label>
           <Input
             type="number"
             value={defaultDueDays}
@@ -329,10 +340,10 @@ export function InvoiceSettingsForm({
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Default Series</Label>
+          <Label>{t("defaultSeries")}</Label>
           <Select value={defaultSeriesId} onValueChange={setDefaultSeriesId}>
             <SelectTrigger>
-              <SelectValue placeholder="Select series..." />
+              <SelectValue placeholder={tForm("seriesPlaceholder")} />
             </SelectTrigger>
             <SelectContent>
               {series.map((s) => (
@@ -345,10 +356,10 @@ export function InvoiceSettingsForm({
         </div>
 
         <div className="space-y-2">
-          <Label>Default Tax Rate</Label>
+          <Label>{t("defaultTaxRate")}</Label>
           <Select value={defaultTaxRateId} onValueChange={setDefaultTaxRateId}>
             <SelectTrigger>
-              <SelectValue placeholder="Select tax rate..." />
+              <SelectValue placeholder={t("selectTaxRate")} />
             </SelectTrigger>
             <SelectContent>
               {taxRates.map((t) => (
@@ -363,48 +374,48 @@ export function InvoiceSettingsForm({
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Bank Name</Label>
+          <Label>{t("bankName")}</Label>
           <Input
             value={bankName}
             onChange={(e) => setBankName(e.target.value)}
-            placeholder="e.g. Komercni banka"
+            placeholder={example("Komercni banka")}
           />
         </div>
         <div className="space-y-2">
-          <Label>Bank Account</Label>
+          <Label>{t("bankAccount")}</Label>
           <Input
             value={bankAccount}
             onChange={(e) => setBankAccount(e.target.value)}
-            placeholder="e.g. 123456789/0100"
+            placeholder={example("123456789/0100")}
           />
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>IBAN</Label>
+          <Label>{t("iban")}</Label>
           <Input
             value={iban}
             onChange={(e) => setIban(e.target.value)}
-            placeholder="e.g. CZ6508000000192000145399"
+            placeholder={example("CZ6508000000192000145399")}
           />
         </div>
         <div className="space-y-2">
-          <Label>SWIFT</Label>
+          <Label>{t("swift")}</Label>
           <Input
             value={swift}
             onChange={(e) => setSwift(e.target.value)}
-            placeholder="e.g. KOMBCZPP"
+            placeholder={example("KOMBCZPP")}
           />
         </div>
       </div>
 
       <div className="space-y-2">
-        <Label>Footer Text</Label>
+        <Label>{t("footerText")}</Label>
         <Textarea
           value={footerText}
           onChange={(e) => setFooterText(e.target.value)}
-          placeholder="Text displayed at the bottom of invoices"
+          placeholder={t("footerPlaceholder")}
           rows={3}
         />
       </div>
@@ -412,7 +423,7 @@ export function InvoiceSettingsForm({
       </div>
 
       <Button onClick={handleSave} disabled={isPending}>
-        {isPending ? "Saving..." : "Save Settings"}
+        {isPending ? tc("savingData") : t("save")}
       </Button>
     </div>
   );

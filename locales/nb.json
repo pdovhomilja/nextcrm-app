@@ -524,10 +524,22 @@
     },
     "llms": {
       "providers": {
-        "OPENAI": { "name": "OpenAI", "description": "Brukes til GPT-4-berikelse og embeddings" },
-        "FIRECRAWL": { "name": "Firecrawl", "description": "Brukes til web scraping under berikelse" },
-        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-modeller" },
-        "GROQ": { "name": "Groq", "description": "Rask inferens" }
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Brukes til GPT-4-berikelse og embeddings"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Brukes til web scraping under berikelse"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude-modeller"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Rask inferens"
+        }
       },
       "enterKey": "Skriv inn en API-nøkkel.",
       "saved": "API-nøkkelen for {provider} er lagret.",
@@ -646,8 +658,8 @@
       "skipped": "{count, plural, one {# rad hoppet over} other {# rader hoppet over}}",
       "errors": "{count, plural, one {# feil} other {# feil}}",
       "failed": "Importen mislyktes",
-        "failedRows": "Rader med feil: {rows}",
-        "tooManyRows": "Maks {max} rader per import",
+      "failedRows": "Rader med feil: {rows}",
+      "tooManyRows": "Maks {max} rader per import",
       "done": "Ferdig"
     }
   },
@@ -723,7 +735,8 @@
         "exists": "Det finnes allerede en bruker med denne e-postadressen.",
         "failed": "Noe gikk galt. Prøv igjen.",
         "notDelivered": "Brukeren ble opprettet, men invitasjonen på e-post ble ikke levert. Sjekk Resend-innstillingene."
-      }
+      },
+      "submit": "Inviter bruker"
     },
     "sendMail": {
       "trigger": "Send e-post til alle",
@@ -840,6 +853,75 @@
       "clear": "Fjern",
       "saved": "Partnerkunden er lagret.",
       "cleared": "Partnerkunden er fjernet."
+    },
+    "resend": {
+      "title": "Resend.com – API-nøkkel",
+      "envKey": "API-nøkkel fra ENV:",
+      "dbKey": "API-nøkkel fra databasen:",
+      "notEnabled": "ikke aktivert",
+      "placeholder": "Din API-nøkkel",
+      "set": "Angi Resend-nøkkel"
+    },
+    "calendar": {
+      "description": "Calendly-webhook for organisasjonen for å fange opp bookede samtaler.",
+      "saved": "Calendly-innstillingene er lagret.",
+      "saveFailed": "Kunne ikke lagre Calendly-innstillingene.",
+      "apiToken": "API-token",
+      "savedMark": "(lagret)",
+      "apiTokenPlaceholder": "Personlig tilgangstoken fra Calendly",
+      "signingKey": "Signeringsnøkkel for webhook",
+      "signingKeyPlaceholder": "Valgfritt; opprettes når du abonnerer",
+      "subscribed": "Webhook er abonnert.",
+      "subscribeFailed": "Kunne ikke abonnere på Calendly-hendelser.",
+      "subscribe": "Abonner på webhook",
+      "resubscribe": "Abonner på webhook på nytt",
+      "activeSubscription": "Aktivt abonnement:"
+    },
+    "funnel": {
+      "title": "Trakttiming – instansinnstillinger",
+      "description": "Endringene gjelder for fremtidige faseoverganger og neste tidsurkjøring; allerede planlagte sekvenser beholder tidene de startet med.",
+      "saved": "Traktinnstillingene er lagret",
+      "saveFailed": "Kunne ikke lagre traktinnstillingene",
+      "groups": {
+        "kill": "Avslutningsregel",
+        "recycle": "Gjenbruk",
+        "cadence": "Oppfølgingsrytme",
+        "care": "Oppfølging og fornyelser"
+      },
+      "fields": {
+        "kill": "Lukk avtalen etter N dagers stillhet fra kunden",
+        "recycle": "Gjenbruk mål N dager etter at sekvensen er slutt",
+        "touch1": "Kontakt 1: virkedager etter tilbudet",
+        "touch2": "Kontakt 2: dager etter kontakt 1",
+        "touch3": "Kontakt 3: dager etter kontakt 2",
+        "touch4": "Kontakt 4: dager etter kontakt 3",
+        "touch5": "Kontakt 5 (siste): dager etter kontakt 3",
+        "checkin": "Oppfølgingssjekk etter N dager",
+        "referral": "Anbefalingsforespørsel etter N dager",
+        "quarterInterval": "Kvartalsintervall (dager)",
+        "quarterCount": "Antall kvartalsvise sjekker",
+        "renewal": "Vis fornyelser N dager i forveien"
+      }
+    },
+    "llmKeys": {
+      "title": "Nøkler for KI-leverandører",
+      "descriptionShort": "Administrasjon av LLM-API-nøkler",
+      "priority": "Prioritet: ENV → Systemomfattende → Brukerprofil",
+      "banner": "Systemomfattende nøkler brukes når ingen ENV-variabel er satt. Brukere kan angi egne nøkler i profilinnstillingene.",
+      "envActive": "ENV aktiv",
+      "systemWide": "Systemomfattende",
+      "notConfigured": "Ikke konfigurert",
+      "envReadonly": "Satt via <code>{name}</code> – skrivebeskyttet",
+      "keySaved": "{name}-nøkkelen er lagret",
+      "keyRemoved": "{name}-nøkkelen er fjernet",
+      "saveFailed": "Kunne ikke lagre nøkkelen",
+      "removeFailed": "Kunne ikke fjerne nøkkelen",
+      "addKey": "+ Legg til nøkkel",
+      "pastePlaceholder": "Lim inn API-nøkkel…"
+    },
+    "services": {
+      "description": "Integrasjoner med systemtjenester",
+      "descriptionPriority": "Integrasjoner med systemtjenester. Prioritet: ENV → systemomfattende (DB)."
     }
   },
   "ProjectsPage": {
@@ -1397,7 +1479,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Bunntekst",
-      "save": "Lagre innstillinger"
+      "save": "Lagre innstillinger",
+      "companyDetails": "Firmaopplysninger",
+      "invoiceDefaults": "Standardverdier for fakturaer",
+      "streetAddress": "Gateadresse",
+      "vatId": "MVA-nummer (DIČ)",
+      "taxId": "Skatte-ID",
+      "regNo": "Registreringsnummer (IČO)",
+      "example": "f.eks. {value}",
+      "selectTaxRate": "Velg skattesats...",
+      "footerPlaceholder": "Tekst som vises nederst på fakturaer",
+      "saved": "Innstillingene er lagret",
+      "saveFailed": "Kunne ikke lagre innstillingene"
     },
     "tabs": {
       "title": "Fakturaer",
@@ -1434,7 +1527,30 @@
     "vatUnavailable": "MVA-nummeret kan ikke kontrolleres akkurat nå. Prøv igjen senere.",
     "vatNoPrefix": "Skriv inn MVA-nummeret med landkode, f.eks. CZ12345678.",
     "vatNoProvider": "Ingen MVA-kontroll er tilgjengelig.",
-    "admin": { "title": "Programtillegg", "notInstalled": "Ikke installert", "enabled": "Aktivert", "disabled": "Deaktivert", "missing": "Mangler i denne versjonen", "install": "Installer", "enable": "Aktiver", "disable": "Deaktiver", "uninstall": "Avinstaller", "save": "Lagre innstillinger", "saved": "Innstillingene er lagret", "permissions": "Forespurte tillatelser", "confirmPermissions": "Jeg gir disse tillatelsene", "settings": "Innstillinger", "secrets": "Hemmeligheter", "secretSet": "Satt (la stå tomt for å beholde)", "log": "Logg", "export": "Last ned data (JSON)", "uninstallTitle": "Avinstallere {name}?", "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.", "confirmUninstall": "Avinstaller og slett data for programtillegget", "upgradePending": "Oppgradering venter: {from} → {to}" },
+    "admin": {
+      "title": "Programtillegg",
+      "notInstalled": "Ikke installert",
+      "enabled": "Aktivert",
+      "disabled": "Deaktivert",
+      "missing": "Mangler i denne versjonen",
+      "install": "Installer",
+      "enable": "Aktiver",
+      "disable": "Deaktiver",
+      "uninstall": "Avinstaller",
+      "save": "Lagre innstillinger",
+      "saved": "Innstillingene er lagret",
+      "permissions": "Forespurte tillatelser",
+      "confirmPermissions": "Jeg gir disse tillatelsene",
+      "settings": "Innstillinger",
+      "secrets": "Hemmeligheter",
+      "secretSet": "Satt (la stå tomt for å beholde)",
+      "log": "Logg",
+      "export": "Last ned data (JSON)",
+      "uninstallTitle": "Avinstallere {name}?",
+      "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.",
+      "confirmUninstall": "Avinstaller og slett data for programtillegget",
+      "upgradePending": "Oppgradering venter: {from} → {to}"
+    },
     "registryCountry": "Registerland"
   },
   "OrdersPage": {
@@ -1557,21 +1673,102 @@
     "invalid": "Kontroller malen: den må ha en teller som '{####}'."
   },
   "PriceListsPage": {
-    "title": "Prislister", "description": "Priser per kunde, med regler som er kompatible med Odoo", "detailDescription": "Reglene kontrolleres ovenfra og ned; første treff bestemmer prisen.",
-    "new": "Ny prisliste", "save": "Lagre", "saved": "Lagret", "edit": "Rediger", "delete": "Slett", "active": "Aktiv", "archived": "Arkivert",
-    "showArchived": "Vis arkiverte", "hideArchived": "Skjul arkiverte", "empty": "Ingen prislister ennå.",
-    "name": "Navn", "currency": "Valuta", "source": "Kilde", "sourceCrm": "CRM", "sourceExternal": "Ekstern", "syncedExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)", "baseList": "Grunnlag for andre lister",
-    "rules": "Regler", "updated": "Oppdatert", "addRule": "Legg til regel", "editRule": "Rediger regel", "rulesOrderHint": "Rekkefølge: produkt, kategori, alle produkter; deretter høyeste minsteantall først; deretter dypeste kategori først; deretter nyeste først.",
-    "appliesTo": "Gjelder for", "targetAll": "Alle produkter", "targetCategory": "Kategori: {name}", "targetProduct": "Produkt: {name}", "category": "Kategori", "product": "Produkt",
-    "minQuantity": "Min. antall", "validity": "Gyldig", "dateStart": "Gyldig fra", "dateEnd": "Gyldig til", "price": "Pris",
-    "computePrice": "Pristype", "computeFIXED": "Fast pris", "computePERCENTAGE": "Rabatt fra grunnlag", "computeFORMULA": "Formel",
-    "fixedPrice": "Fast pris", "percentPrice": "Rabatt %", "base": "Basert på", "baseLIST_PRICE": "listepris", "baseCOST": "kostpris", "basePRICE_LIST": "en annen prisliste", "basePriceList": "Grunnprisliste",
-    "priceDiscount": "Rabatt % (negativ = påslag)", "priceRound": "Rund av til", "priceSurcharge": "Tillegg", "priceMinMargin": "Min. margin", "priceMaxMargin": "Maks. margin",
-    "priceFixed": "{value}", "pricePercent": "{value} % rabatt på {base}", "priceFormula": "{base} −{discount} %, avrund {round}, +{surcharge}",
-    "priceCheck": "Priskontroll", "quantity": "Antall", "date": "Dato", "calculate": "Beregn", "listPrice": "Listepris", "ruleApplied": "regel brukt", "noRule": "ingen regel, listepris brukt",
-    "step": { "fallback": "Listepris", "fixed": "Fast pris", "base": "Grunnlag", "percentage": "Etter rabatt", "discount": "Etter rabatt", "round": "Etter avrunding", "surcharge": "Etter tillegg", "minMargin": "Etter min. margin", "maxMargin": "Etter maks. margin" },
-    "problem": { "categoryRequired": "Velg en kategori.", "productRequired": "Velg et produkt.", "fixedPriceRequired": "Skriv inn den faste prisen.", "percentRequired": "Skriv inn rabatten.", "percentRange": "Rabatten må være 0–100 %.", "baseListRequired": "Velg grunnprislisten.", "baseListSelf": "En liste kan ikke være basert på seg selv.", "dateOrder": "«Gyldig til» er før «Gyldig fra».", "minQuantityNegative": "Min. antall kan ikke være negativt.", "roundPositive": "Avrundingen må være over 0.", "marginOrder": "Min. margin er høyere enn maks. margin." },
-    "error": { "Unauthorized": "Logg inn på nytt.", "Forbidden": "Du kan ikke endre denne prislisten.", "Not found": "Fant ikke prislisten.", "Currency is not enabled": "Denne valutaen er ikke aktivert.", "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.", "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.", "baseListNotFound": "Fant ikke grunnprislisten.", "invalid": "Kontroller de markerte feltene." }
+    "title": "Prislister",
+    "description": "Priser per kunde, med regler som er kompatible med Odoo",
+    "detailDescription": "Reglene kontrolleres ovenfra og ned; første treff bestemmer prisen.",
+    "new": "Ny prisliste",
+    "save": "Lagre",
+    "saved": "Lagret",
+    "edit": "Rediger",
+    "delete": "Slett",
+    "active": "Aktiv",
+    "archived": "Arkivert",
+    "showArchived": "Vis arkiverte",
+    "hideArchived": "Skjul arkiverte",
+    "empty": "Ingen prislister ennå.",
+    "name": "Navn",
+    "currency": "Valuta",
+    "source": "Kilde",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Ekstern",
+    "syncedExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",
+    "baseList": "Grunnlag for andre lister",
+    "rules": "Regler",
+    "updated": "Oppdatert",
+    "addRule": "Legg til regel",
+    "editRule": "Rediger regel",
+    "rulesOrderHint": "Rekkefølge: produkt, kategori, alle produkter; deretter høyeste minsteantall først; deretter dypeste kategori først; deretter nyeste først.",
+    "appliesTo": "Gjelder for",
+    "targetAll": "Alle produkter",
+    "targetCategory": "Kategori: {name}",
+    "targetProduct": "Produkt: {name}",
+    "category": "Kategori",
+    "product": "Produkt",
+    "minQuantity": "Min. antall",
+    "validity": "Gyldig",
+    "dateStart": "Gyldig fra",
+    "dateEnd": "Gyldig til",
+    "price": "Pris",
+    "computePrice": "Pristype",
+    "computeFIXED": "Fast pris",
+    "computePERCENTAGE": "Rabatt fra grunnlag",
+    "computeFORMULA": "Formel",
+    "fixedPrice": "Fast pris",
+    "percentPrice": "Rabatt %",
+    "base": "Basert på",
+    "baseLIST_PRICE": "listepris",
+    "baseCOST": "kostpris",
+    "basePRICE_LIST": "en annen prisliste",
+    "basePriceList": "Grunnprisliste",
+    "priceDiscount": "Rabatt % (negativ = påslag)",
+    "priceRound": "Rund av til",
+    "priceSurcharge": "Tillegg",
+    "priceMinMargin": "Min. margin",
+    "priceMaxMargin": "Maks. margin",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % rabatt på {base}",
+    "priceFormula": "{base} −{discount} %, avrund {round}, +{surcharge}",
+    "priceCheck": "Priskontroll",
+    "quantity": "Antall",
+    "date": "Dato",
+    "calculate": "Beregn",
+    "listPrice": "Listepris",
+    "ruleApplied": "regel brukt",
+    "noRule": "ingen regel, listepris brukt",
+    "step": {
+      "fallback": "Listepris",
+      "fixed": "Fast pris",
+      "base": "Grunnlag",
+      "percentage": "Etter rabatt",
+      "discount": "Etter rabatt",
+      "round": "Etter avrunding",
+      "surcharge": "Etter tillegg",
+      "minMargin": "Etter min. margin",
+      "maxMargin": "Etter maks. margin"
+    },
+    "problem": {
+      "categoryRequired": "Velg en kategori.",
+      "productRequired": "Velg et produkt.",
+      "fixedPriceRequired": "Skriv inn den faste prisen.",
+      "percentRequired": "Skriv inn rabatten.",
+      "percentRange": "Rabatten må være 0–100 %.",
+      "baseListRequired": "Velg grunnprislisten.",
+      "baseListSelf": "En liste kan ikke være basert på seg selv.",
+      "dateOrder": "«Gyldig til» er før «Gyldig fra».",
+      "minQuantityNegative": "Min. antall kan ikke være negativt.",
+      "roundPositive": "Avrundingen må være over 0.",
+      "marginOrder": "Min. margin er høyere enn maks. margin."
+    },
+    "error": {
+      "Unauthorized": "Logg inn på nytt.",
+      "Forbidden": "Du kan ikke endre denne prislisten.",
+      "Not found": "Fant ikke prislisten.",
+      "Currency is not enabled": "Denne valutaen er ikke aktivert.",
+      "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.",
+      "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.",
+      "baseListNotFound": "Fant ikke grunnprislisten.",
+      "invalid": "Kontroller de markerte feltene."
+    }
   },
   "ArchivedRecord": {
     "title": "Arkivert",
@@ -1866,7 +2063,10 @@
       "invalidInput": "Ugyldig inndata",
       "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
       "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
-      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status, select, draft {utkast} scheduled {planlagt} sending {sendes} sent {sendt} no_recipients {ingen mottakere} paused {satt på pause} other {{status}}}"
+      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status, select, draft {utkast} scheduled {planlagt} sending {sendes} sent {sendt} no_recipients {ingen mottakere} paused {satt på pause} other {{status}}}",
+      "fixFields": "Rett opp de uthevede feltene",
+      "funnelInvalid": "Ugyldige verdier – alle felt må være hele dager innenfor tillatt område.",
+      "calendlyNoToken": "Lagre API-tokenet først."
     }
   },
   "CampaignsPage": {

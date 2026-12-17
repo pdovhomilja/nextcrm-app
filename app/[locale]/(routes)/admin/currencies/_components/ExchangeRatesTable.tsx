@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { updateExchangeRate } from "../_actions/currencies";
 import type { ExchangeRateValue } from "../_actions/currencies";
 
@@ -23,7 +24,6 @@ export function ExchangeRatesTable({
   const tAdmin = useTranslations("AdminPage");
   const tCommon = useTranslations("Common");
   const tTable = useTranslations("DataTable");
-  const locale = useLocale();
   const [editing, setEditing] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
 
@@ -69,7 +69,7 @@ export function ExchangeRatesTable({
               <Badge variant={r.source === "ECB" ? "default" : "secondary"}>{t(`sources.${r.source}`)}</Badge>
             </TableCell>
             <TableCell className="text-muted-foreground text-sm">
-              {new Date(r.updatedAt).toLocaleDateString(locale)}
+              {formatInAppTimeZone(r.updatedAt, "YYYY-MM-DD")}
             </TableCell>
             <TableCell>
               {editing === r.id ? (
