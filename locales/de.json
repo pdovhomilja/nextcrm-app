@@ -524,10 +524,22 @@
     },
     "llms": {
       "providers": {
-        "OPENAI": { "name": "OpenAI", "description": "Wird für GPT-4-Anreicherung und Embeddings verwendet" },
-        "FIRECRAWL": { "name": "Firecrawl", "description": "Wird für Web-Scraping bei der Anreicherung verwendet" },
-        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-Modelle" },
-        "GROQ": { "name": "Groq", "description": "Schnelle Inferenz" }
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Wird für GPT-4-Anreicherung und Embeddings verwendet"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Wird für Web-Scraping bei der Anreicherung verwendet"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude-Modelle"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Schnelle Inferenz"
+        }
       },
       "enterKey": "Bitte geben Sie einen API-Schlüssel ein.",
       "saved": "API-Schlüssel für {provider} gespeichert.",
@@ -646,8 +658,8 @@
       "skipped": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
       "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
       "failed": "Import fehlgeschlagen",
-        "failedRows": "Zeilen mit Fehlern: {rows}",
-        "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
+      "failedRows": "Zeilen mit Fehlern: {rows}",
+      "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
       "done": "Fertig"
     }
   },
@@ -723,7 +735,8 @@
         "exists": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits.",
         "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
         "notDelivered": "Der Benutzer wurde angelegt, aber die Einladungs-E-Mail wurde nicht zugestellt. Prüfen Sie die Resend-Einstellungen."
-      }
+      },
+      "submit": "Benutzer einladen"
     },
     "sendMail": {
       "trigger": "E-Mail an alle senden",
@@ -840,6 +853,82 @@
       "clear": "Entfernen",
       "saved": "Partnerunternehmen gespeichert.",
       "cleared": "Partnerunternehmen entfernt."
+    },
+    "resend": {
+      "title": "Resend.com – API-Schlüssel",
+      "envKey": "API-Schlüssel aus ENV:",
+      "dbKey": "API-Schlüssel aus der Datenbank:",
+      "notEnabled": "nicht aktiviert",
+      "placeholder": "Ihr API-Schlüssel",
+      "set": "Resend-Schlüssel festlegen"
+    },
+    "calendar": {
+      "title": "Kalendereinstellungen",
+      "description": "Calendly-Organisations-Webhook zur Erfassung gebuchter Anrufe.",
+      "saved": "Calendly-Einstellungen gespeichert.",
+      "saveFailed": "Die Calendly-Einstellungen konnten nicht gespeichert werden.",
+      "apiToken": "API-Token",
+      "savedMark": "(gespeichert)",
+      "apiTokenPlaceholder": "Persönliches Calendly-Zugriffstoken",
+      "signingKey": "Webhook-Signaturschlüssel",
+      "signingKeyPlaceholder": "Optional; wird beim Abonnieren erzeugt",
+      "subscribed": "Webhook abonniert.",
+      "subscribeFailed": "Fehlgeschlagen.",
+      "subscribe": "Webhook abonnieren",
+      "resubscribe": "Webhook erneut abonnieren",
+      "activeSubscription": "Aktives Abonnement:"
+    },
+    "funnel": {
+      "title": "Funnel-Timing – Instanzeinstellungen",
+      "description": "Änderungen gelten für künftige Phaseneintritte und die nächsten Timer-Läufe; bereits geplante Abläufe behalten die Zeiten, mit denen sie gestartet sind.",
+      "saved": "Funnel-Einstellungen gespeichert",
+      "saveFailed": "Die Funnel-Einstellungen konnten nicht gespeichert werden",
+      "groups": {
+        "kill": "Abbruchregel",
+        "recycle": "Recycling",
+        "cadence": "Follow-up-Takt",
+        "care": "Betreuung & Verlängerungen"
+      },
+      "fields": {
+        "kill": "Deal nach N Tagen Funkstille des Kunden schließen",
+        "recycle": "Targets N Tage nach Sequenzende recyceln",
+        "touch1": "Kontakt 1: Werktage nach dem Angebot",
+        "touch2": "Kontakt 2: Tage nach Kontakt 1",
+        "touch3": "Kontakt 3: Tage nach Kontakt 2",
+        "touch4": "Kontakt 4: Tage nach Kontakt 3",
+        "touch5": "Kontakt 5 (letzter): Tage nach Kontakt 3",
+        "checkin": "Betreuungs-Check-in nach N Tagen",
+        "referral": "Bitte um Empfehlung nach N Tagen",
+        "quarterInterval": "Quartalsintervall (Tage)",
+        "quarterCount": "Anzahl der Quartals-Check-ins",
+        "renewal": "Verlängerungen N Tage im Voraus anzeigen"
+      }
+    },
+    "llmKeys": {
+      "title": "Schlüssel der KI-Anbieter",
+      "descriptionShort": "Verwaltung der LLM-API-Schlüssel",
+      "priority": "Priorität: ENV → Systemweit → Benutzerprofil",
+      "banner": "Systemweite Schlüssel werden verwendet, wenn keine ENV-Variable gesetzt ist. Benutzer können in ihren Profileinstellungen eigene Schlüssel hinterlegen.",
+      "subtitles": {
+        "OPENAI": "GPT-4 · Einbettungen",
+        "FIRECRAWL": "Web-Scraping",
+        "ANTHROPIC": "Claude-Modelle",
+        "GROQ": "Schnelle Inferenz"
+      },
+      "envActive": "ENV aktiv",
+      "systemWide": "Systemweit",
+      "notConfigured": "Nicht konfiguriert",
+      "envReadonly": "Gesetzt über <code>{name}</code> – schreibgeschützt",
+      "keySaved": "{name}-Schlüssel gespeichert",
+      "keyRemoved": "{name}-Schlüssel entfernt",
+      "saveFailed": "Der Schlüssel konnte nicht gespeichert werden",
+      "removeFailed": "Der Schlüssel konnte nicht entfernt werden",
+      "addKey": "+ Schlüssel hinzufügen",
+      "pastePlaceholder": "API-Schlüssel einfügen…"
+    },
+    "services": {
+      "description": "Integrationen von Systemdiensten",
+      "descriptionPriority": "Integrationen von Systemdiensten. Priorität: ENV → Systemweit (DB)."
     }
   },
   "ProjectsPage": {
@@ -1397,7 +1486,20 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Fußzeilentext",
-      "save": "Einstellungen speichern"
+      "save": "Einstellungen speichern",
+      "companyDetails": "Unternehmensdaten",
+      "invoiceDefaults": "Rechnungsvorgaben",
+      "companyName": "Firmenname",
+      "streetAddress": "Straße und Hausnummer",
+      "zip": "Postleitzahl",
+      "vatId": "USt-IdNr. (DIČ)",
+      "taxId": "Steuernummer",
+      "regNo": "Handelsregisternummer (IČO)",
+      "example": "z. B. {value}",
+      "selectTaxRate": "Steuersatz auswählen...",
+      "footerPlaceholder": "Text am Ende der Rechnungen",
+      "saved": "Einstellungen gespeichert",
+      "saveFailed": "Die Einstellungen konnten nicht gespeichert werden"
     },
     "tabs": {
       "title": "Rechnungen",
@@ -1434,7 +1536,30 @@
     "vatUnavailable": "USt-IdNr. kann gerade nicht geprüft werden. Bitte später erneut versuchen.",
     "vatNoPrefix": "Geben Sie die USt-IdNr. mit Ländercode ein, z. B. CZ12345678.",
     "vatNoProvider": "Keine USt-IdNr.-Prüfung verfügbar.",
-    "admin": { "title": "Plugins", "notInstalled": "Nicht installiert", "enabled": "Aktiviert", "disabled": "Deaktiviert", "missing": "Fehlt in dieser Version", "install": "Installieren", "enable": "Aktivieren", "disable": "Deaktivieren", "uninstall": "Deinstallieren", "save": "Einstellungen speichern", "saved": "Einstellungen gespeichert", "permissions": "Angeforderte Berechtigungen", "confirmPermissions": "Ich erteile diese Berechtigungen", "settings": "Einstellungen", "secrets": "Geheimnisse", "secretSet": "Gesetzt (leer lassen zum Beibehalten)", "log": "Protokoll", "export": "Daten herunterladen (JSON)", "uninstallTitle": "{name} deinstallieren?", "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.", "confirmUninstall": "Deinstallieren und Plugin-Daten löschen", "upgradePending": "Update ausstehend: {from} → {to}" },
+    "admin": {
+      "title": "Plugins",
+      "notInstalled": "Nicht installiert",
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "missing": "Fehlt in dieser Version",
+      "install": "Installieren",
+      "enable": "Aktivieren",
+      "disable": "Deaktivieren",
+      "uninstall": "Deinstallieren",
+      "save": "Einstellungen speichern",
+      "saved": "Einstellungen gespeichert",
+      "permissions": "Angeforderte Berechtigungen",
+      "confirmPermissions": "Ich erteile diese Berechtigungen",
+      "settings": "Einstellungen",
+      "secrets": "Geheimnisse",
+      "secretSet": "Gesetzt (leer lassen zum Beibehalten)",
+      "log": "Protokoll",
+      "export": "Daten herunterladen (JSON)",
+      "uninstallTitle": "{name} deinstallieren?",
+      "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.",
+      "confirmUninstall": "Deinstallieren und Plugin-Daten löschen",
+      "upgradePending": "Update ausstehend: {from} → {to}"
+    },
     "registryCountry": "Land des Registers"
   },
   "OrdersPage": {
@@ -1557,21 +1682,102 @@
     "invalid": "Prüfen Sie die Vorlage: Sie braucht einen Zähler wie '{####}'."
   },
   "PriceListsPage": {
-    "title": "Preislisten", "description": "Kundenpreise mit Odoo-kompatiblen Regeln", "detailDescription": "Regeln werden von oben nach unten geprüft; die erste passende bestimmt den Preis.",
-    "new": "Neue Preisliste", "save": "Speichern", "saved": "Gespeichert", "edit": "Bearbeiten", "delete": "Löschen", "active": "Aktiv", "archived": "Archiviert",
-    "showArchived": "Archivierte anzeigen", "hideArchived": "Archivierte ausblenden", "empty": "Noch keine Preislisten.",
-    "name": "Name", "currency": "Währung", "source": "Quelle", "sourceCrm": "CRM", "sourceExternal": "Extern", "syncedExternal": "Aus einem externen System synchronisiert (schreibgeschützt)", "baseList": "Basis für andere Listen",
-    "rules": "Regeln", "updated": "Geändert", "addRule": "Regel hinzufügen", "editRule": "Regel bearbeiten", "rulesOrderHint": "Reihenfolge: Produkt, Kategorie, alle Produkte; dann höhere Mindestmenge zuerst; dann tiefere Kategorie zuerst; dann neueste zuerst.",
-    "appliesTo": "Gilt für", "targetAll": "Alle Produkte", "targetCategory": "Kategorie: {name}", "targetProduct": "Produkt: {name}", "category": "Kategorie", "product": "Produkt",
-    "minQuantity": "Mindestmenge", "validity": "Gültig", "dateStart": "Gültig ab", "dateEnd": "Gültig bis", "price": "Preis",
-    "computePrice": "Preisart", "computeFIXED": "Festpreis", "computePERCENTAGE": "Rabatt auf Basis", "computeFORMULA": "Formel",
-    "fixedPrice": "Festpreis", "percentPrice": "Rabatt %", "base": "Basis", "baseLIST_PRICE": "Listenpreis", "baseCOST": "Kosten", "basePRICE_LIST": "andere Preisliste", "basePriceList": "Basis-Preisliste",
-    "priceDiscount": "Rabatt % (negativ = Aufschlag)", "priceRound": "Runden auf", "priceSurcharge": "Zuschlag", "priceMinMargin": "Min. Marge", "priceMaxMargin": "Max. Marge",
-    "priceFixed": "{value}", "pricePercent": "{value} % auf {base}", "priceFormula": "{base} −{discount} %, rund. {round}, +{surcharge}",
-    "priceCheck": "Preisprüfung", "quantity": "Menge", "date": "Datum", "calculate": "Berechnen", "listPrice": "Listenpreis", "ruleApplied": "Regel angewendet", "noRule": "keine Regel, Listenpreis verwendet",
-    "step": { "fallback": "Listenpreis", "fixed": "Festpreis", "base": "Basis", "percentage": "Nach Rabatt", "discount": "Nach Rabatt", "round": "Nach Rundung", "surcharge": "Nach Zuschlag", "minMargin": "Nach Min.-Marge", "maxMargin": "Nach Max.-Marge" },
-    "problem": { "categoryRequired": "Kategorie wählen.", "productRequired": "Produkt wählen.", "fixedPriceRequired": "Festpreis eingeben.", "percentRequired": "Rabatt eingeben.", "percentRange": "Rabatt muss 0–100 % sein.", "baseListRequired": "Basis-Preisliste wählen.", "baseListSelf": "Eine Liste kann nicht auf sich selbst basieren.", "dateOrder": "„Gültig bis“ liegt vor „Gültig ab“.", "minQuantityNegative": "Mindestmenge darf nicht negativ sein.", "roundPositive": "Rundung muss größer als 0 sein.", "marginOrder": "Min.-Marge liegt über Max.-Marge." },
-    "error": { "Unauthorized": "Bitte erneut anmelden.", "Forbidden": "Sie können diese Preisliste nicht ändern.", "Not found": "Preisliste nicht gefunden.", "Currency is not enabled": "Diese Währung ist nicht aktiviert.", "inUse": "Die Liste wird von Unternehmen oder anderen Listen verwendet. Bitte archivieren.", "cycle": "Diese Basisliste würde eine Schleife erzeugen.", "baseListNotFound": "Basis-Preisliste nicht gefunden.", "invalid": "Bitte markierte Felder prüfen." }
+    "title": "Preislisten",
+    "description": "Kundenpreise mit Odoo-kompatiblen Regeln",
+    "detailDescription": "Regeln werden von oben nach unten geprüft; die erste passende bestimmt den Preis.",
+    "new": "Neue Preisliste",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "active": "Aktiv",
+    "archived": "Archiviert",
+    "showArchived": "Archivierte anzeigen",
+    "hideArchived": "Archivierte ausblenden",
+    "empty": "Noch keine Preislisten.",
+    "name": "Name",
+    "currency": "Währung",
+    "source": "Quelle",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Extern",
+    "syncedExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",
+    "baseList": "Basis für andere Listen",
+    "rules": "Regeln",
+    "updated": "Geändert",
+    "addRule": "Regel hinzufügen",
+    "editRule": "Regel bearbeiten",
+    "rulesOrderHint": "Reihenfolge: Produkt, Kategorie, alle Produkte; dann höhere Mindestmenge zuerst; dann tiefere Kategorie zuerst; dann neueste zuerst.",
+    "appliesTo": "Gilt für",
+    "targetAll": "Alle Produkte",
+    "targetCategory": "Kategorie: {name}",
+    "targetProduct": "Produkt: {name}",
+    "category": "Kategorie",
+    "product": "Produkt",
+    "minQuantity": "Mindestmenge",
+    "validity": "Gültig",
+    "dateStart": "Gültig ab",
+    "dateEnd": "Gültig bis",
+    "price": "Preis",
+    "computePrice": "Preisart",
+    "computeFIXED": "Festpreis",
+    "computePERCENTAGE": "Rabatt auf Basis",
+    "computeFORMULA": "Formel",
+    "fixedPrice": "Festpreis",
+    "percentPrice": "Rabatt %",
+    "base": "Basis",
+    "baseLIST_PRICE": "Listenpreis",
+    "baseCOST": "Kosten",
+    "basePRICE_LIST": "andere Preisliste",
+    "basePriceList": "Basis-Preisliste",
+    "priceDiscount": "Rabatt % (negativ = Aufschlag)",
+    "priceRound": "Runden auf",
+    "priceSurcharge": "Zuschlag",
+    "priceMinMargin": "Min. Marge",
+    "priceMaxMargin": "Max. Marge",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % auf {base}",
+    "priceFormula": "{base} −{discount} %, rund. {round}, +{surcharge}",
+    "priceCheck": "Preisprüfung",
+    "quantity": "Menge",
+    "date": "Datum",
+    "calculate": "Berechnen",
+    "listPrice": "Listenpreis",
+    "ruleApplied": "Regel angewendet",
+    "noRule": "keine Regel, Listenpreis verwendet",
+    "step": {
+      "fallback": "Listenpreis",
+      "fixed": "Festpreis",
+      "base": "Basis",
+      "percentage": "Nach Rabatt",
+      "discount": "Nach Rabatt",
+      "round": "Nach Rundung",
+      "surcharge": "Nach Zuschlag",
+      "minMargin": "Nach Min.-Marge",
+      "maxMargin": "Nach Max.-Marge"
+    },
+    "problem": {
+      "categoryRequired": "Kategorie wählen.",
+      "productRequired": "Produkt wählen.",
+      "fixedPriceRequired": "Festpreis eingeben.",
+      "percentRequired": "Rabatt eingeben.",
+      "percentRange": "Rabatt muss 0–100 % sein.",
+      "baseListRequired": "Basis-Preisliste wählen.",
+      "baseListSelf": "Eine Liste kann nicht auf sich selbst basieren.",
+      "dateOrder": "„Gültig bis“ liegt vor „Gültig ab“.",
+      "minQuantityNegative": "Mindestmenge darf nicht negativ sein.",
+      "roundPositive": "Rundung muss größer als 0 sein.",
+      "marginOrder": "Min.-Marge liegt über Max.-Marge."
+    },
+    "error": {
+      "Unauthorized": "Bitte erneut anmelden.",
+      "Forbidden": "Sie können diese Preisliste nicht ändern.",
+      "Not found": "Preisliste nicht gefunden.",
+      "Currency is not enabled": "Diese Währung ist nicht aktiviert.",
+      "inUse": "Die Liste wird von Unternehmen oder anderen Listen verwendet. Bitte archivieren.",
+      "cycle": "Diese Basisliste würde eine Schleife erzeugen.",
+      "baseListNotFound": "Basis-Preisliste nicht gefunden.",
+      "invalid": "Bitte markierte Felder prüfen."
+    }
   },
   "ArchivedRecord": {
     "title": "Archiviert",
@@ -1866,7 +2072,8 @@
       "invalidInput": "Ungültige Eingabe",
       "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
       "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
-      "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden"
+      "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden",
+      "fixFields": "Bitte korrigieren Sie die markierten Felder"
     }
   },
   "CampaignsPage": {

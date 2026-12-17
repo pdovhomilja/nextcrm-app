@@ -2,6 +2,7 @@
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { mappedErrorText } from "@/lib/list-action-error";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { setDefaultPriceList } from "../_actions/pricing";
@@ -10,6 +11,8 @@ const NONE = "__none__";
 
 export function DefaultPriceListForm({ lists, current }: { lists: { id: string; name: string; currency: string }[]; current: string | null }) {
   const t = useTranslations("AdminPage");
+  const tc = useTranslations("Common");
+  const tErr = useTranslations("DataTable");
   const [value, setValue] = useState(current ?? NONE);
   const [pending, start] = useTransition();
   return (
@@ -26,7 +29,7 @@ export function DefaultPriceListForm({ lists, current }: { lists: { id: string; 
       </div>
       <Button disabled={pending} onClick={() => start(async () => {
         const res = await setDefaultPriceList(value === NONE ? null : value);
-        if ("error" in res) toast.error(res.error); else toast.success("OK");
+        if ("error" in res) toast.error(mappedErrorText(tErr, res.error, tc("somethingWentWrong"))); else toast.success(tc("success"));
       })}>{t("save")}</Button>
     </div>
   );

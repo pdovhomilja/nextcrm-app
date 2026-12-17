@@ -2,9 +2,11 @@ import { prismadb } from "@/lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { InvoiceSettingsForm } from "./_components/InvoiceSettingsForm";
 import { requireRole } from "@/lib/authz";
+import { getTranslations } from "next-intl/server";
 
 export default async function InvoiceSettingsPage() {
   await requireRole(["admin"]);
+  const t = await getTranslations("InvoicesAdminPage");
   const [settings, currencies, series, taxRates] = await Promise.all([
     prismadb.invoice_Settings.findFirst(),
     prismadb.currency.findMany({
@@ -25,7 +27,7 @@ export default async function InvoiceSettingsPage() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Invoice Settings</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
         </CardHeader>
         <CardContent>
           <InvoiceSettingsForm

@@ -28,19 +28,18 @@ import { Icons } from "@/components/ui/icons";
 import { useTranslations } from "next-intl";
 import { inviteUser } from "@/actions/admin/users/invite-user";
 
-const FormSchema = z.object({
-  name: z.string().min(3).max(50),
-  email: z.string().email(),
-  language: z
-    .string({
-      message: "Please select a user language.",
-    })
-    .min(2),
-});
-
 export function InviteForm() {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const t = useTranslations("AdminPage");
+  const tl = useTranslations("LanguageSelector");
+  const tCommon = useTranslations("Common");
+  const tc = useTranslations("DataTable.columns");
+
+  const FormSchema = z.object({
+    name: z.string().min(3).max(50),
+    email: z.string().email(),
+    language: z.string({ message: tl("select") }).min(2),
+  });
 
   const router = useRouter();
 
@@ -85,7 +84,7 @@ export function InviteForm() {
             <FormItem className="w-1/3">
               <FormLabel>{t("inviteForm.name")}</FormLabel>
               <FormControl>
-                <Input disabled={isLoading} placeholder="jdoe" {...field} />
+                <Input disabled={isLoading} placeholder={`${tCommon("sampleFirstName")} ${tCommon("sampleLastName")}`} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -113,16 +112,16 @@ export function InviteForm() {
           name="language"
           render={({ field }) => (
             <FormItem className="w-[250px]">
-              <FormLabel>Language</FormLabel>
+              <FormLabel>{tc("language")}</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a user language" />
+                    <SelectValue placeholder={tl("select")} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="en">English</SelectItem>
-                  <SelectItem value="cz">Czech</SelectItem>
+                  <SelectItem value="en">{tl("english")}</SelectItem>
+                  <SelectItem value="cz">{tl("czech")}</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -133,7 +132,7 @@ export function InviteForm() {
           {isLoading ? (
             <Icons.spinner className="animate-spin" />
           ) : (
-            "Invite user"
+            t("inviteForm.submit")
           )}
         </Button>
       </form>

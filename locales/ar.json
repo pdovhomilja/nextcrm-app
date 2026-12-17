@@ -524,10 +524,22 @@
     },
     "llms": {
       "providers": {
-        "OPENAI": { "name": "OpenAI", "description": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات" },
-        "FIRECRAWL": { "name": "Firecrawl", "description": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء" },
-        "ANTHROPIC": { "name": "Anthropic", "description": "نماذج Claude" },
-        "GROQ": { "name": "Groq", "description": "استدلال سريع" }
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "نماذج Claude"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "استدلال سريع"
+        }
       },
       "enterKey": "الرجاء إدخال مفتاح API.",
       "saved": "تم حفظ مفتاح API لـ {provider}.",
@@ -646,8 +658,8 @@
       "skipped": "{count, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}",
       "errors": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
       "failed": "فشل الاستيراد",
-        "failedRows": "الصفوف التي بها أخطاء: {rows}",
-        "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
+      "failedRows": "الصفوف التي بها أخطاء: {rows}",
+      "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
       "done": "تم"
     }
   },
@@ -723,7 +735,8 @@
         "exists": "يوجد مستخدم بهذا البريد الإلكتروني بالفعل.",
         "failed": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
         "notDelivered": "تم إنشاء المستخدم، لكن لم يتم تسليم رسالة الدعوة. تحقق من إعدادات Resend."
-      }
+      },
+      "submit": "دعوة مستخدم"
     },
     "sendMail": {
       "trigger": "إرسال بريد للجميع",
@@ -840,6 +853,82 @@
       "clear": "إزالة",
       "saved": "تم حفظ حساب الشريك.",
       "cleared": "تمت إزالة حساب الشريك."
+    },
+    "resend": {
+      "title": "Resend.com - مفتاح API",
+      "envKey": "مفتاح API من ENV:",
+      "dbKey": "مفتاح API من قاعدة البيانات:",
+      "notEnabled": "غير مفعّل",
+      "placeholder": "مفتاح API الخاص بك",
+      "set": "تعيين مفتاح Resend"
+    },
+    "calendar": {
+      "title": "إعدادات التقويم",
+      "description": "Webhook مؤسسة Calendly لتسجيل المكالمات المحجوزة.",
+      "saved": "تم حفظ إعدادات Calendly.",
+      "saveFailed": "تعذّر حفظ إعدادات Calendly.",
+      "apiToken": "رمز API",
+      "savedMark": "(محفوظ)",
+      "apiTokenPlaceholder": "رمز الوصول الشخصي من Calendly",
+      "signingKey": "مفتاح توقيع Webhook",
+      "signingKeyPlaceholder": "اختياري؛ يُنشأ عند الاشتراك",
+      "subscribed": "تم الاشتراك في Webhook.",
+      "subscribeFailed": "فشلت العملية.",
+      "subscribe": "الاشتراك في Webhook",
+      "resubscribe": "إعادة الاشتراك في Webhook",
+      "activeSubscription": "الاشتراك النشط:"
+    },
+    "funnel": {
+      "title": "توقيت القمع — إعدادات النسخة",
+      "description": "تسري التغييرات على الدخول المستقبلي إلى المراحل وعلى التشغيلات التالية للمؤقتات؛ أما التسلسلات المجدولة بالفعل فتحتفظ بالتوقيتات التي بدأت بها.",
+      "saved": "تم حفظ إعدادات القمع",
+      "saveFailed": "تعذّر حفظ إعدادات القمع",
+      "groups": {
+        "kill": "قاعدة الإغلاق",
+        "recycle": "إعادة التدوير",
+        "cadence": "وتيرة المتابعة",
+        "care": "الرعاية والتجديدات"
+      },
+      "fields": {
+        "kill": "إغلاق الصفقة بعد N أيام من صمت العميل",
+        "recycle": "إعادة تدوير الأهداف بعد N أيام من انتهاء التسلسل",
+        "touch1": "الاتصال 1: أيام العمل بعد عرض السعر",
+        "touch2": "الاتصال 2: أيام بعد الاتصال 1",
+        "touch3": "الاتصال 3: أيام بعد الاتصال 2",
+        "touch4": "الاتصال 4: أيام بعد الاتصال 3",
+        "touch5": "الاتصال 5 (الأخير): أيام بعد الاتصال 3",
+        "checkin": "متابعة الرعاية بعد N أيام",
+        "referral": "طلب التوصية بعد N أيام",
+        "quarterInterval": "الفاصل الربع سنوي (أيام)",
+        "quarterCount": "عدد المتابعات الربع سنوية",
+        "renewal": "إظهار التجديدات قبل N أيام"
+      }
+    },
+    "llmKeys": {
+      "title": "مفاتيح مزوّدي الذكاء الاصطناعي",
+      "descriptionShort": "إدارة مفاتيح API لنماذج اللغة",
+      "priority": "الأولوية: ENV ← على مستوى النظام ← ملف المستخدم",
+      "banner": "تُستخدم مفاتيح النظام عند عدم تعيين متغيّر ENV. يمكن للمستخدمين ضبط مفاتيحهم الخاصة في إعدادات الملف الشخصي.",
+      "subtitles": {
+        "OPENAI": "GPT-4 · التضمينات",
+        "FIRECRAWL": "استخلاص بيانات الويب",
+        "ANTHROPIC": "نماذج Claude",
+        "GROQ": "استدلال سريع"
+      },
+      "envActive": "ENV نشط",
+      "systemWide": "على مستوى النظام",
+      "notConfigured": "غير مهيأ",
+      "envReadonly": "معيّن عبر <code>{name}</code> — للقراءة فقط",
+      "keySaved": "تم حفظ مفتاح {name}",
+      "keyRemoved": "تمت إزالة مفتاح {name}",
+      "saveFailed": "تعذّر حفظ المفتاح",
+      "removeFailed": "تعذّرت إزالة المفتاح",
+      "addKey": "+ إضافة مفتاح",
+      "pastePlaceholder": "الصق مفتاح API…"
+    },
+    "services": {
+      "description": "تكاملات خدمات النظام",
+      "descriptionPriority": "تكاملات خدمات النظام. الأولوية: ENV ← على مستوى النظام (قاعدة البيانات)."
     }
   },
   "ProjectsPage": {
@@ -1397,7 +1486,20 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "نص التذييل",
-      "save": "حفظ الإعدادات"
+      "save": "حفظ الإعدادات",
+      "companyDetails": "بيانات الشركة",
+      "invoiceDefaults": "القيم الافتراضية للفواتير",
+      "companyName": "اسم الشركة",
+      "streetAddress": "عنوان الشارع",
+      "zip": "الرمز البريدي",
+      "vatId": "الرقم الضريبي (DIČ)",
+      "taxId": "رقم التعريف الضريبي",
+      "regNo": "رقم التسجيل (IČO)",
+      "example": "مثال: {value}",
+      "selectTaxRate": "اختر معدل الضريبة...",
+      "footerPlaceholder": "نص يظهر أسفل الفواتير",
+      "saved": "تم حفظ الإعدادات",
+      "saveFailed": "تعذّر حفظ الإعدادات"
     },
     "tabs": {
       "title": "الفواتير",
@@ -1970,7 +2072,8 @@
       "invalidInput": "إدخال غير صالح",
       "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",
       "noOpenAiKey": "لم يتم إعداد مفتاح OpenAI API. أضف واحدًا في الملف الشخصي ← LLMs.",
-      "campaignSendStatus": "لا يمكن إرسال الحملة في الحالة: {status, select, draft {مسودة} scheduled {مجدولة} sending {قيد الإرسال} sent {مُرسلة} no_recipients {بلا مستلمين} paused {متوقفة مؤقتًا} other {{status}}}"
+      "campaignSendStatus": "لا يمكن إرسال الحملة في الحالة: {status, select, draft {مسودة} scheduled {مجدولة} sending {قيد الإرسال} sent {مُرسلة} no_recipients {بلا مستلمين} paused {متوقفة مؤقتًا} other {{status}}}",
+      "fixFields": "يرجى تصحيح الحقول المميّزة"
     }
   },
   "CampaignsPage": {

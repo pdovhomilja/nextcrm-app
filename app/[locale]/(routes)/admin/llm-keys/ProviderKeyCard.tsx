@@ -10,15 +10,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 
 const PROVIDER_META: Record<
   ApiKeyProvider,
-  { name: string; subtitle: string; envVar: string }
+  { name: string; envVar: string }
 > = {
-  OPENAI: { name: "OpenAI", subtitle: "GPT-4 · Embeddings", envVar: "OPENAI_API_KEY" },
-  FIRECRAWL: { name: "Firecrawl", subtitle: "Web scraping", envVar: "FIRECRAWL_API_KEY" },
-  ANTHROPIC: { name: "Anthropic", subtitle: "Claude models", envVar: "ANTHROPIC_API_KEY" },
-  GROQ: { name: "Groq", subtitle: "Fast inference", envVar: "GROQ_API_KEY" },
+  OPENAI: { name: "OpenAI", envVar: "OPENAI_API_KEY" },
+  FIRECRAWL: { name: "Firecrawl", envVar: "FIRECRAWL_API_KEY" },
+  ANTHROPIC: { name: "Anthropic", envVar: "ANTHROPIC_API_KEY" },
+  GROQ: { name: "Groq", envVar: "GROQ_API_KEY" },
 };
 
 interface ProviderKeyCardProps {
@@ -26,6 +27,9 @@ interface ProviderKeyCardProps {
 }
 
 export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
+  const t = useTranslations("AdminPage.llmKeys");
+  const tc = useTranslations("Common");
+  const tAct = useTranslations("DataTable.actions");
   const [editing, setEditing] = useState(false);
   const [keyValue, setKeyValue] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -39,9 +43,9 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         await upsertSystemApiKey(status.provider, keyValue.trim());
         setKeyValue("");
         setEditing(false);
-        toast.success(`${meta.name} key saved`);
+        toast.success(t("keySaved", { name: meta.name }));
       } catch {
-        toast.error("Failed to save key");
+        toast.error(t("saveFailed"));
       }
     });
   }
@@ -50,9 +54,9 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
     startTransition(async () => {
       try {
         await deleteSystemApiKey(status.provider);
-        toast.success(`${meta.name} key removed`);
+        toast.success(t("keyRemoved", { name: meta.name }));
       } catch {
-        toast.error("Failed to remove key");
+        toast.error(t("removeFailed"));
       }
     });
   }
@@ -72,22 +76,22 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <CardTitle className="text-base">{meta.name}</CardTitle>
-            <p className="text-xs text-muted-foreground mt-0.5">{meta.subtitle}</p>
+            <p className="text-xs text-muted-foreground mt-0.5">{t(`subtitles.${status.provider}`)}</p>
           </div>
           <div className="shrink-0">
             {isEnv && (
               <Badge variant="outline" className="border-amber-500 text-amber-600 bg-amber-500/10">
-                ENV active
+                {t("envActive")}
               </Badge>
             )}
             {isSet && (
               <Badge variant="outline" className="border-green-500 text-green-600 bg-green-500/10">
-                System-wide
+                {t("systemWide")}
               </Badge>
             )}
             {isNotConfigured && (
               <Badge variant="outline" className="text-muted-foreground">
-                Not configured
+                {t("notConfigured")}
               </Badge>
             )}
           </div>
@@ -103,7 +107,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
         {/* ENV read-only note */}
         {isEnv && (
           <p className="text-xs text-muted-foreground">
-            Set via <code className="bg-muted px-1 rounded">{meta.envVar}</code> — read-only
+            {t.rich("envReadonly", { name: meta.envVar, code: (chunks) => <code className="bg-muted px-1 rounded">{chunks}</code> })}
           </p>
         )}
 
@@ -116,7 +120,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
               onClick={() => setEditing(true)}
               disabled={isPending}
             >
-              Edit
+              {tAct("edit")}
             </Button>
             <Button
               variant="ghost"
@@ -125,7 +129,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
               onClick={handleRemove}
               disabled={isPending}
             >
-              Remove
+              {tc("remove")}
             </Button>
           </div>
         )}
@@ -139,7 +143,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
             onClick={() => setEditing(true)}
             disabled={isPending}
           >
-            + Add key
+            {t("addKey")}
           </Button>
         )}
 
@@ -148,7 +152,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
           <div className="flex gap-2">
             <Input
               type="password"
-              placeholder="Paste API key…"
+              placeholder={t("pastePlaceholder")}
               value={keyValue}
               onChange={(e) => setKeyValue(e.target.value)}
               className="flex-1 font-mono text-sm"
@@ -162,7 +166,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
               }}
             />
             <Button size="sm" onClick={handleSave} disabled={isPending || !keyValue.trim()}>
-              Save
+              {tc("save")}
             </Button>
             <Button
               variant="ghost"
@@ -173,7 +177,7 @@ export function ProviderKeyCard({ status }: ProviderKeyCardProps) {
               }}
               disabled={isPending}
             >
-              Cancel
+              {tc("cancel")}
             </Button>
           </div>
         )}

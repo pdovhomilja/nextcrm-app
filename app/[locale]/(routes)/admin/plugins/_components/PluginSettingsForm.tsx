@@ -22,6 +22,7 @@ interface Props {
 
 export function PluginSettingsForm({ pluginId, mode, fields, secretFields, values, secretFlags, permissions }: Props) {
   const t = useTranslations("Plugins.admin");
+  const tc = useTranslations("Common");
   const [pending, start] = useTransition();
   const [granted, setGranted] = useState(mode === "save");
   const [state, setState] = useState<Record<string, unknown>>(() =>
@@ -41,7 +42,7 @@ export function PluginSettingsForm({ pluginId, mode, fields, secretFields, value
     start(async () => {
       const action = mode === "install" ? installPluginAction : savePluginSettingsAction;
       const res = await action(pluginId, coerce(), secrets);
-      if (res.ok) { setSecrets({}); toast.success(t("saved")); } else toast.error(res.error ?? "Error");
+      if (res.ok) { setSecrets({}); toast.success(t("saved")); } else toast.error(res.error ?? tc("error"));
     });
 
   return (

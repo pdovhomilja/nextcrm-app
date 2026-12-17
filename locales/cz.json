@@ -524,10 +524,22 @@
     },
     "llms": {
       "providers": {
-        "OPENAI": { "name": "OpenAI", "description": "Používá se pro obohacení pomocí GPT-4 a embeddingy" },
-        "FIRECRAWL": { "name": "Firecrawl", "description": "Používá se pro scraping webu při obohacení" },
-        "ANTHROPIC": { "name": "Anthropic", "description": "Modely Claude" },
-        "GROQ": { "name": "Groq", "description": "Rychlá inference" }
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Používá se pro obohacení pomocí GPT-4 a embeddingy"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Používá se pro scraping webu při obohacení"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Modely Claude"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Rychlá inference"
+        }
       },
       "enterKey": "Zadejte klíč API.",
       "saved": "Klíč API pro {provider} byl uložen.",
@@ -646,8 +658,8 @@
       "skipped": "{count, plural, one {Přeskočen # řádek} few {Přeskočeny # řádky} other {Přeskočeno # řádků}}",
       "errors": "{count, plural, one {# chyba} few {# chyby} other {# chyb}}",
       "failed": "Import se nezdařil",
-        "failedRows": "Řádky s chybami: {rows}",
-        "tooManyRows": "Najednou lze importovat nejvýše {max} řádků",
+      "failedRows": "Řádky s chybami: {rows}",
+      "tooManyRows": "Najednou lze importovat nejvýše {max} řádků",
       "done": "Hotovo"
     }
   },
@@ -723,7 +735,8 @@
         "exists": "Uživatel s tímto e-mailem už existuje.",
         "failed": "Něco se pokazilo. Zkuste to prosím znovu.",
         "notDelivered": "Uživatel byl vytvořen, ale e-mail s pozvánkou nebyl doručen. Zkontrolujte nastavení služby Resend."
-      }
+      },
+      "submit": "Pozvat uživatele"
     },
     "sendMail": {
       "trigger": "Odeslat e-mail všem",
@@ -840,6 +853,82 @@
       "clear": "Odebrat",
       "saved": "Partnerská firma byla uložena.",
       "cleared": "Partnerská firma byla odebrána."
+    },
+    "resend": {
+      "title": "Resend.com – API klíč",
+      "envKey": "API klíč z ENV:",
+      "dbKey": "API klíč z databáze:",
+      "notEnabled": "není zapnuto",
+      "placeholder": "Váš API klíč",
+      "set": "Nastavit klíč Resend"
+    },
+    "calendar": {
+      "title": "Nastavení kalendáře",
+      "description": "Webhook organizace Calendly pro zachycení domluvených hovorů.",
+      "saved": "Nastavení Calendly bylo uloženo.",
+      "saveFailed": "Nastavení Calendly se nepodařilo uložit.",
+      "apiToken": "Přístupový token API",
+      "savedMark": "(uloženo)",
+      "apiTokenPlaceholder": "Osobní přístupový token Calendly",
+      "signingKey": "Podpisový klíč webhooku",
+      "signingKeyPlaceholder": "Volitelné; vygeneruje se při přihlášení k odběru",
+      "subscribed": "Webhook byl přihlášen k odběru.",
+      "subscribeFailed": "Nepodařilo se.",
+      "subscribe": "Přihlásit webhook k odběru",
+      "resubscribe": "Znovu přihlásit webhook k odběru",
+      "activeSubscription": "Aktivní odběr:"
+    },
+    "funnel": {
+      "title": "Časování trychtýře – nastavení instance",
+      "description": "Změny platí pro budoucí vstupy do fází a další spuštění časovačů; již naplánované kadence si ponechají časování, se kterým začaly.",
+      "saved": "Nastavení trychtýře bylo uloženo",
+      "saveFailed": "Nastavení trychtýře se nepodařilo uložit",
+      "groups": {
+        "kill": "Pravidlo ukončení",
+        "recycle": "Recyklace",
+        "cadence": "Kadence navazujících kontaktů",
+        "care": "Péče a obnovy"
+      },
+      "fields": {
+        "kill": "Uzavřít obchod po N dnech ticha ze strany klienta",
+        "recycle": "Recyklovat cíle N dní po konci sekvence",
+        "touch1": "Kontakt 1: pracovní dny po nabídce",
+        "touch2": "Kontakt 2: dny po kontaktu 1",
+        "touch3": "Kontakt 3: dny po kontaktu 2",
+        "touch4": "Kontakt 4: dny po kontaktu 3",
+        "touch5": "Kontakt 5 (poslední): dny po kontaktu 3",
+        "checkin": "Kontrola péče po N dnech",
+        "referral": "Žádost o doporučení po N dnech",
+        "quarterInterval": "Čtvrtletní interval (dny)",
+        "quarterCount": "Počet čtvrtletních kontrol",
+        "renewal": "Zobrazit obnovy N dní předem"
+      }
+    },
+    "llmKeys": {
+      "title": "Klíče poskytovatelů AI",
+      "descriptionShort": "Správa API klíčů LLM",
+      "priority": "Priorita: ENV → Celosystémový → Profil uživatele",
+      "banner": "Celosystémové klíče se použijí, když není nastavena proměnná ENV. Uživatelé si mohou nastavit vlastní klíče v nastavení profilu.",
+      "subtitles": {
+        "OPENAI": "GPT-4 · Embeddingy",
+        "FIRECRAWL": "Stahování dat z webu",
+        "ANTHROPIC": "Modely Claude",
+        "GROQ": "Rychlá inference"
+      },
+      "envActive": "ENV aktivní",
+      "systemWide": "Celosystémový",
+      "notConfigured": "Nenastaveno",
+      "envReadonly": "Nastaveno přes <code>{name}</code> – pouze pro čtení",
+      "keySaved": "Klíč {name} byl uložen",
+      "keyRemoved": "Klíč {name} byl odebrán",
+      "saveFailed": "Klíč se nepodařilo uložit",
+      "removeFailed": "Klíč se nepodařilo odebrat",
+      "addKey": "+ Přidat klíč",
+      "pastePlaceholder": "Vložte API klíč…"
+    },
+    "services": {
+      "description": "Integrace systémových služeb",
+      "descriptionPriority": "Integrace systémových služeb. Priorita: ENV → celosystémově (DB)."
     }
   },
   "ProjectsPage": {
@@ -1397,7 +1486,20 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Text patičky",
-      "save": "Uložit nastavení"
+      "save": "Uložit nastavení",
+      "companyDetails": "Údaje o společnosti",
+      "invoiceDefaults": "Výchozí hodnoty faktur",
+      "companyName": "Název společnosti",
+      "streetAddress": "Ulice a číslo",
+      "zip": "PSČ",
+      "vatId": "DIČ",
+      "taxId": "Daňové ID",
+      "regNo": "IČO",
+      "example": "např. {value}",
+      "selectTaxRate": "Vyberte sazbu daně...",
+      "footerPlaceholder": "Text zobrazený v patičce faktur",
+      "saved": "Nastavení bylo uloženo",
+      "saveFailed": "Nastavení se nepodařilo uložit"
     },
     "tabs": {
       "title": "Faktury",
@@ -1434,7 +1536,30 @@
     "vatUnavailable": "DIČ teď nejde ověřit. Zkuste to později.",
     "vatNoPrefix": "Zadejte DIČ s kódem země, např. CZ12345678.",
     "vatNoProvider": "Ověření DIČ není k dispozici.",
-    "admin": { "title": "Pluginy", "notInstalled": "Nenainstalováno", "enabled": "Zapnuto", "disabled": "Vypnuto", "missing": "V této verzi chybí", "install": "Instalovat", "enable": "Zapnout", "disable": "Vypnout", "uninstall": "Odinstalovat", "save": "Uložit nastavení", "saved": "Nastavení uloženo", "permissions": "Požadovaná oprávnění", "confirmPermissions": "Uděluji tato oprávnění", "settings": "Nastavení", "secrets": "Tajné hodnoty", "secretSet": "Nastaveno (prázdné = ponechat)", "log": "Protokol", "export": "Stáhnout data (JSON)", "uninstallTitle": "Odinstalovat {name}?", "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.", "confirmUninstall": "Odinstalovat a smazat data pluginu", "upgradePending": "Čeká aktualizace: {from} → {to}" },
+    "admin": {
+      "title": "Pluginy",
+      "notInstalled": "Nenainstalováno",
+      "enabled": "Zapnuto",
+      "disabled": "Vypnuto",
+      "missing": "V této verzi chybí",
+      "install": "Instalovat",
+      "enable": "Zapnout",
+      "disable": "Vypnout",
+      "uninstall": "Odinstalovat",
+      "save": "Uložit nastavení",
+      "saved": "Nastavení uloženo",
+      "permissions": "Požadovaná oprávnění",
+      "confirmPermissions": "Uděluji tato oprávnění",
+      "settings": "Nastavení",
+      "secrets": "Tajné hodnoty",
+      "secretSet": "Nastaveno (prázdné = ponechat)",
+      "log": "Protokol",
+      "export": "Stáhnout data (JSON)",
+      "uninstallTitle": "Odinstalovat {name}?",
+      "uninstallBody": "Smaže se {entries} uložených hodnot u {records} záznamů a log pluginu. Data, která plugin zapsal do záznamů CRM, zůstanou.",
+      "confirmUninstall": "Odinstalovat a smazat data pluginu",
+      "upgradePending": "Čeká aktualizace: {from} → {to}"
+    },
     "registryCountry": "Země rejstříku"
   },
   "OrdersPage": {
@@ -1557,21 +1682,102 @@
     "invalid": "Zkontrolujte šablonu: potřebuje pořadové číslo, např. '{####}'."
   },
   "PriceListsPage": {
-    "title": "Ceníky", "description": "Ceny pro zákazníky, pravidla kompatibilní s Odoo", "detailDescription": "Pravidla se procházejí shora dolů; cenu určí první, které platí.",
-    "new": "Nový ceník", "save": "Uložit", "saved": "Uloženo", "edit": "Upravit", "delete": "Smazat", "active": "Aktivní", "archived": "Archivovaný",
-    "showArchived": "Zobrazit archivované", "hideArchived": "Skrýt archivované", "empty": "Zatím žádné ceníky.",
-    "name": "Název", "currency": "Měna", "source": "Zdroj", "sourceCrm": "CRM", "sourceExternal": "Externí", "syncedExternal": "Synchronizováno z externího systému (jen pro čtení)", "baseList": "Základ pro jiné ceníky",
-    "rules": "Pravidla", "updated": "Změněno", "addRule": "Přidat pravidlo", "editRule": "Upravit pravidlo", "rulesOrderHint": "Pořadí vyhodnocení: produkt, kategorie, všechny produkty; pak vyšší minimální množství první; pak hlubší kategorie první; pak nejnovější první.",
-    "appliesTo": "Platí pro", "targetAll": "Všechny produkty", "targetCategory": "Kategorie: {name}", "targetProduct": "Produkt: {name}", "category": "Kategorie", "product": "Produkt",
-    "minQuantity": "Min. množství", "validity": "Platnost", "dateStart": "Platí od", "dateEnd": "Platí do", "price": "Cena",
-    "computePrice": "Typ ceny", "computeFIXED": "Pevná cena", "computePERCENTAGE": "Sleva ze základu", "computeFORMULA": "Vzorec",
-    "fixedPrice": "Pevná cena", "percentPrice": "Sleva %", "base": "Základ", "baseLIST_PRICE": "ceníková cena produktu", "baseCOST": "náklad", "basePRICE_LIST": "jiný ceník", "basePriceList": "Základní ceník",
-    "priceDiscount": "Sleva % (záporná = přirážka)", "priceRound": "Zaokrouhlit na", "priceSurcharge": "Příplatek", "priceMinMargin": "Min. marže", "priceMaxMargin": "Max. marže",
-    "priceFixed": "{value}", "pricePercent": "{value} % z {base}", "priceFormula": "{base} −{discount} %, zaokr. {round}, +{surcharge}",
-    "priceCheck": "Kontrola ceny", "quantity": "Množství", "date": "Datum", "calculate": "Spočítat", "listPrice": "Ceníková cena", "ruleApplied": "použito pravidlo", "noRule": "žádné pravidlo, použita ceníková cena",
-    "step": { "fallback": "Ceníková cena", "fixed": "Pevná cena", "base": "Základ", "percentage": "Po slevě", "discount": "Po slevě", "round": "Po zaokrouhlení", "surcharge": "Po příplatku", "minMargin": "Po min. marži", "maxMargin": "Po max. marži" },
-    "problem": { "categoryRequired": "Vyberte kategorii.", "productRequired": "Vyberte produkt.", "fixedPriceRequired": "Zadejte pevnou cenu.", "percentRequired": "Zadejte slevu.", "percentRange": "Sleva musí být 0–100 %.", "baseListRequired": "Vyberte základní ceník.", "baseListSelf": "Ceník nemůže vycházet sám ze sebe.", "dateOrder": "„Platí do“ je před „Platí od“.", "minQuantityNegative": "Min. množství nesmí být záporné.", "roundPositive": "Zaokrouhlení musí být větší než 0.", "marginOrder": "Min. marže je vyšší než max. marže." },
-    "error": { "Unauthorized": "Přihlaste se znovu.", "Forbidden": "Tento ceník nemůžete měnit.", "Not found": "Ceník nenalezen.", "Currency is not enabled": "Tato měna není povolená.", "inUse": "Ceník používají firmy nebo jiné ceníky. Archivujte ho.", "cycle": "Takový základní ceník by vytvořil smyčku.", "baseListNotFound": "Základní ceník nenalezen.", "invalid": "Zkontrolujte vyznačená pole." }
+    "title": "Ceníky",
+    "description": "Ceny pro zákazníky, pravidla kompatibilní s Odoo",
+    "detailDescription": "Pravidla se procházejí shora dolů; cenu určí první, které platí.",
+    "new": "Nový ceník",
+    "save": "Uložit",
+    "saved": "Uloženo",
+    "edit": "Upravit",
+    "delete": "Smazat",
+    "active": "Aktivní",
+    "archived": "Archivovaný",
+    "showArchived": "Zobrazit archivované",
+    "hideArchived": "Skrýt archivované",
+    "empty": "Zatím žádné ceníky.",
+    "name": "Název",
+    "currency": "Měna",
+    "source": "Zdroj",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Externí",
+    "syncedExternal": "Synchronizováno z externího systému (jen pro čtení)",
+    "baseList": "Základ pro jiné ceníky",
+    "rules": "Pravidla",
+    "updated": "Změněno",
+    "addRule": "Přidat pravidlo",
+    "editRule": "Upravit pravidlo",
+    "rulesOrderHint": "Pořadí vyhodnocení: produkt, kategorie, všechny produkty; pak vyšší minimální množství první; pak hlubší kategorie první; pak nejnovější první.",
+    "appliesTo": "Platí pro",
+    "targetAll": "Všechny produkty",
+    "targetCategory": "Kategorie: {name}",
+    "targetProduct": "Produkt: {name}",
+    "category": "Kategorie",
+    "product": "Produkt",
+    "minQuantity": "Min. množství",
+    "validity": "Platnost",
+    "dateStart": "Platí od",
+    "dateEnd": "Platí do",
+    "price": "Cena",
+    "computePrice": "Typ ceny",
+    "computeFIXED": "Pevná cena",
+    "computePERCENTAGE": "Sleva ze základu",
+    "computeFORMULA": "Vzorec",
+    "fixedPrice": "Pevná cena",
+    "percentPrice": "Sleva %",
+    "base": "Základ",
+    "baseLIST_PRICE": "ceníková cena produktu",
+    "baseCOST": "náklad",
+    "basePRICE_LIST": "jiný ceník",
+    "basePriceList": "Základní ceník",
+    "priceDiscount": "Sleva % (záporná = přirážka)",
+    "priceRound": "Zaokrouhlit na",
+    "priceSurcharge": "Příplatek",
+    "priceMinMargin": "Min. marže",
+    "priceMaxMargin": "Max. marže",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % z {base}",
+    "priceFormula": "{base} −{discount} %, zaokr. {round}, +{surcharge}",
+    "priceCheck": "Kontrola ceny",
+    "quantity": "Množství",
+    "date": "Datum",
+    "calculate": "Spočítat",
+    "listPrice": "Ceníková cena",
+    "ruleApplied": "použito pravidlo",
+    "noRule": "žádné pravidlo, použita ceníková cena",
+    "step": {
+      "fallback": "Ceníková cena",
+      "fixed": "Pevná cena",
+      "base": "Základ",
+      "percentage": "Po slevě",
+      "discount": "Po slevě",
+      "round": "Po zaokrouhlení",
+      "surcharge": "Po příplatku",
+      "minMargin": "Po min. marži",
+      "maxMargin": "Po max. marži"
+    },
+    "problem": {
+      "categoryRequired": "Vyberte kategorii.",
+      "productRequired": "Vyberte produkt.",
+      "fixedPriceRequired": "Zadejte pevnou cenu.",
+      "percentRequired": "Zadejte slevu.",
+      "percentRange": "Sleva musí být 0–100 %.",
+      "baseListRequired": "Vyberte základní ceník.",
+      "baseListSelf": "Ceník nemůže vycházet sám ze sebe.",
+      "dateOrder": "„Platí do“ je před „Platí od“.",
+      "minQuantityNegative": "Min. množství nesmí být záporné.",
+      "roundPositive": "Zaokrouhlení musí být větší než 0.",
+      "marginOrder": "Min. marže je vyšší než max. marže."
+    },
+    "error": {
+      "Unauthorized": "Přihlaste se znovu.",
+      "Forbidden": "Tento ceník nemůžete měnit.",
+      "Not found": "Ceník nenalezen.",
+      "Currency is not enabled": "Tato měna není povolená.",
+      "inUse": "Ceník používají firmy nebo jiné ceníky. Archivujte ho.",
+      "cycle": "Takový základní ceník by vytvořil smyčku.",
+      "baseListNotFound": "Základní ceník nenalezen.",
+      "invalid": "Zkontrolujte vyznačená pole."
+    }
   },
   "ArchivedRecord": {
     "title": "Archivováno",
@@ -1866,7 +2072,8 @@
       "invalidInput": "Neplatný vstup",
       "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
       "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
-      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status, select, draft {koncept} scheduled {naplánováno} sending {odesílá se} sent {odesláno} no_recipients {bez příjemců} paused {pozastaveno} other {{status}}}"
+      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status, select, draft {koncept} scheduled {naplánováno} sending {odesílá se} sent {odesláno} no_recipients {bez příjemců} paused {pozastaveno} other {{status}}}",
+      "fixFields": "Opravte zvýrazněná pole"
     }
   },
   "CampaignsPage": {
