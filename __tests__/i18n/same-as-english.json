@@ -54,7 +54,9 @@
     "CrmDetail.fax",
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
-    "CrmLeadDetail.pageTitle"
+    "CrmLeadDetail.pageTitle",
+    "ProjectDashboardCards.chat",
+    "TaskDetailLabels.id"
   ],
   "de": [
     "RootLayout.title",
@@ -171,7 +173,11 @@
     "CrmLeadDetail.pageTitle",
     "CrmLeadDetail.name",
     "CrmContractDetail.pageDescription",
-    "CrmProductDetail.pageDescription"
+    "CrmProductDetail.pageDescription",
+    "ProjectDashboardCards.chat",
+    "TaskDetailLabels.id",
+    "InvoiceDetail.details",
+    "InvoiceDetail.bank"
   ],
   "nb": [
     "RootLayout.title",
@@ -258,7 +264,10 @@
     "CrmLeadDetail.pageTitle",
     "CrmContractDetail.pageDescription",
     "CrmProductDetail.pageDescription",
-    "CrmProductDetail.margin"
+    "CrmProductDetail.margin",
+    "ProjectDashboardCards.chat",
+    "TaskDetailLabels.id",
+    "InvoiceDetail.bank"
   ],
   "uk": [
     "RootLayout.title",
@@ -295,7 +304,8 @@
     "AuditLog.field.social_x",
     "AuditLog.field.social_youtube",
     "CrmDetail.idLabel",
-    "CrmContactDetail.instagram"
+    "CrmContactDetail.instagram",
+    "TaskDetailLabels.id"
   ],
   "ar": [
     "RootLayout.title",
