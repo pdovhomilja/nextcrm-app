@@ -1978,6 +1978,42 @@
         "adding": "Wird hinzugefügt...",
         "added": "{count, plural, one {{count} Zielperson wurde} other {{count} Zielpersonen wurden}} zur Liste hinzugefügt"
       }
+    },
+    "detail": {
+      "pause": "Pausieren",
+      "openRate": "Öffnungsrate",
+      "clickRate": "Klickrate",
+      "steps": {
+        "title": "Kampagnenschritte",
+        "initialSend": "Erstversand",
+        "followUp": "Folge-E-Mail {n}",
+        "template": "Vorlage: {name}",
+        "initial": "initial",
+        "delayDays": "+{days} {days, plural, one {Tag} other {Tage}}",
+        "nonOpeners": "Nur Nichtöffner",
+        "allRecipients": "Alle Empfänger",
+        "sentOn": "Gesendet am {date}",
+        "scheduledOn": "Geplant für {date}",
+        "pending": "Ausstehend",
+        "sentOpens": "{sent} gesendet · {rate} % geöffnet",
+        "empty": "Keine Schritte konfiguriert."
+      },
+      "recipients": {
+        "searchPlaceholder": "Name oder E-Mail suchen...",
+        "name": "Name",
+        "email": "E-Mail",
+        "status": "Status",
+        "opened": "Geöffnet",
+        "clicked": "Geklickt",
+        "empty": "Keine Empfänger gefunden.",
+        "count": "{shown} von {total, plural, one {# Empfänger} other {# Empfängern}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "In Warteschlange",
+      "delivered": "Zugestellt",
+      "bounced": "Unzustellbar",
+      "failed": "Fehlgeschlagen"
     }
   },
   "Enrichment": {

@@ -1978,6 +1978,42 @@
         "adding": "Додавання...",
         "added": "До списку додано {count, plural, one {{count} цільову особу} few {{count} цільові особи} many {{count} цільових осіб} other {{count} цільової особи}}"
       }
+    },
+    "detail": {
+      "pause": "Призупинити",
+      "openRate": "Частка відкриттів",
+      "clickRate": "Частка кліків",
+      "steps": {
+        "title": "Кроки кампанії",
+        "initialSend": "Перше надсилання",
+        "followUp": "Повторний лист {n}",
+        "template": "Шаблон: {name}",
+        "initial": "перше",
+        "delayDays": "+{days} {days, plural, one {день} few {дні} many {днів} other {дня}}",
+        "nonOpeners": "Лише тим, хто не відкрив",
+        "allRecipients": "Усім одержувачам",
+        "sentOn": "Надіслано {date}",
+        "scheduledOn": "Заплановано на {date}",
+        "pending": "Очікує",
+        "sentOpens": "надіслано {sent} · відкрито {rate}%",
+        "empty": "Кроки не налаштовано."
+      },
+      "recipients": {
+        "searchPlaceholder": "Пошук за іменем або e-mail...",
+        "name": "Ім'я",
+        "email": "E-mail",
+        "status": "Статус",
+        "opened": "Відкрито",
+        "clicked": "Натиснуто",
+        "empty": "Одержувачів не знайдено.",
+        "count": "{shown} з {total, plural, one {# одержувача} few {# одержувачів} many {# одержувачів} other {# одержувача}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "У черзі",
+      "delivered": "Доставлено",
+      "bounced": "Не доставлено",
+      "failed": "Помилка"
     }
   },
   "Enrichment": {

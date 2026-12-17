@@ -1978,6 +1978,42 @@
         "adding": "Přidávám...",
         "added": "{count, plural, one {Do seznamu byla přidána {count} cílová osoba} few {Do seznamu byly přidány {count} cílové osoby} other {Do seznamu bylo přidáno {count} cílových osob}}"
       }
+    },
+    "detail": {
+      "pause": "Pozastavit",
+      "openRate": "Míra otevření",
+      "clickRate": "Míra prokliků",
+      "steps": {
+        "title": "Kroky kampaně",
+        "initialSend": "První odeslání",
+        "followUp": "Navazující e-mail {n}",
+        "template": "Šablona: {name}",
+        "initial": "první",
+        "delayDays": "+{days} {days, plural, one {den} few {dny} many {dne} other {dní}}",
+        "nonOpeners": "Jen těm, kdo neotevřeli",
+        "allRecipients": "Všem příjemcům",
+        "sentOn": "Odesláno {date}",
+        "scheduledOn": "Naplánováno na {date}",
+        "pending": "Čeká",
+        "sentOpens": "odesláno {sent} · otevřeno {rate} %",
+        "empty": "Nejsou nastaveny žádné kroky."
+      },
+      "recipients": {
+        "searchPlaceholder": "Hledat jméno nebo e-mail...",
+        "name": "Jméno",
+        "email": "E-mail",
+        "status": "Stav",
+        "opened": "Otevřeno",
+        "clicked": "Prokliknuto",
+        "empty": "Nebyli nalezeni žádní příjemci.",
+        "count": "{shown} z {total, plural, one {# příjemce} few {# příjemců} many {# příjemce} other {# příjemců}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "Ve frontě",
+      "delivered": "Doručeno",
+      "bounced": "Nedoručitelné",
+      "failed": "Selhalo"
     }
   },
   "Enrichment": {

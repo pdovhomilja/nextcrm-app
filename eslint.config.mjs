@@ -40,6 +40,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/campaigns/targets/components/{BulkEnrichTargetsModal,EnrichFieldSelector}.tsx",
   "app/[[]locale]/(routes)/campaigns/targets/enrichment/*.tsx",
   "app/[[]locale]/(routes)/campaigns/targets/[[]targetId]/components/{EnrichButton,TargetContactsTable}.tsx",
+  "app/[[]locale]/(routes)/campaigns/**/*.tsx",
   "app/[[]locale]/(routes)/crm/accounts/[[]accountId]/components/TasksView.tsx",
   "app/[[]locale]/(routes)/crm/accounts/[[]accountId]/tasks-data-table/**/*.tsx",
   "app/[[]locale]/(routes)/crm/components/{Documents,Invoices}View.tsx",

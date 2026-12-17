@@ -7,7 +7,7 @@ import type { getCampaign } from "@/actions/campaigns/get-campaign";
 type CampaignWithData = NonNullable<Awaited<ReturnType<typeof getCampaign>>>;
 
 export default async function CampaignDetail({ campaign }: { campaign: CampaignWithData }) {
-  const t = await getTranslations("CampaignsPage.status");
+  const t = await getTranslations("CampaignsPage");
   const sends = campaign.sends;
   const totalSent = sends.filter((s) => ["sent", "delivered", "bounced"].includes(s.status)).length;
   const delivered = sends.filter((s) => s.status === "delivered").length;
@@ -37,7 +37,7 @@ export default async function CampaignDetail({ campaign }: { campaign: CampaignW
           <div className="flex items-center gap-3 mb-1">
             <h1 className="text-2xl font-bold">{campaign.name}</h1>
             <span className={`px-2 py-0.5 rounded-full text-xs font-medium uppercase ${statusColor}`}>
-              {campaign.status && (t.has(campaign.status) ? t(campaign.status) : campaign.status)}
+              {campaign.status && (t.has(`status.${campaign.status}`) ? t(`status.${campaign.status}`) : campaign.status)}
             </span>
           </div>
           {campaign.description && (
@@ -55,7 +55,7 @@ export default async function CampaignDetail({ campaign }: { campaign: CampaignW
               type="submit"
               className="px-3 py-1.5 text-sm border rounded-md hover:bg-muted"
             >
-              Pause
+              {t("detail.pause")}
             </button>
           </form>
         )}
@@ -64,15 +64,15 @@ export default async function CampaignDetail({ campaign }: { campaign: CampaignW
       {/* Stats row */}
       <div className="grid grid-cols-5 gap-4">
         {[
-          { label: "Sent", value: totalSent },
-          { label: "Delivered", value: delivered },
-          { label: "Open Rate", value: `${openRate}%` },
-          { label: "Click Rate", value: `${clickRate}%` },
-          { label: "Bounced", value: bounced },
+          { label: t("status.sent"), value: totalSent },
+          { label: t("recipientStatus.delivered"), value: delivered },
+          { label: t("detail.openRate"), value: `${openRate}%` },
+          { label: t("detail.clickRate"), value: `${clickRate}%` },
+          { label: t("recipientStatus.bounced"), value: bounced },
         ].map(({ label, value }) => (
           <div key={label} className="bg-muted/30 rounded-lg p-4 text-center">
             <div className="text-2xl font-bold">{value}</div>
-            <div className="text-xs text-muted-foreground mt-1">{label}</div>
+            <div className="text-xs text-muted-foreground mt-1 capitalize">{label}</div>
           </div>
         ))}
       </div>

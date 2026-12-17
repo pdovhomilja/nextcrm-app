@@ -1978,6 +1978,42 @@
         "adding": "Adding...",
         "added": "Added {count} target(s) to the list"
       }
+    },
+    "detail": {
+      "pause": "Pause",
+      "openRate": "Open Rate",
+      "clickRate": "Click Rate",
+      "steps": {
+        "title": "Campaign Steps",
+        "initialSend": "Initial Send",
+        "followUp": "Follow-up {n}",
+        "template": "Template: {name}",
+        "initial": "initial",
+        "delayDays": "+{days} {days, plural, one {day} other {days}}",
+        "nonOpeners": "Non-openers only",
+        "allRecipients": "All recipients",
+        "sentOn": "Sent {date}",
+        "scheduledOn": "Scheduled {date}",
+        "pending": "Pending",
+        "sentOpens": "{sent} sent · {rate}% opens",
+        "empty": "No steps configured."
+      },
+      "recipients": {
+        "searchPlaceholder": "Search name or email...",
+        "name": "Name",
+        "email": "Email",
+        "status": "Status",
+        "opened": "Opened",
+        "clicked": "Clicked",
+        "empty": "No recipients found.",
+        "count": "{shown} of {total, plural, one {# recipient} other {# recipients}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "Queued",
+      "delivered": "Delivered",
+      "bounced": "Bounced",
+      "failed": "Failed"
     }
   },
   "Enrichment": {

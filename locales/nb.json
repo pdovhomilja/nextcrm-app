@@ -1978,6 +1978,42 @@
         "adding": "Legger til...",
         "added": "{count, plural, one {{count} mål} other {{count} mål}} er lagt til i listen"
       }
+    },
+    "detail": {
+      "pause": "Sett på pause",
+      "openRate": "Åpningsrate",
+      "clickRate": "Klikkrate",
+      "steps": {
+        "title": "Kampanjetrinn",
+        "initialSend": "Første utsendelse",
+        "followUp": "Oppfølging {n}",
+        "template": "Mal: {name}",
+        "initial": "første",
+        "delayDays": "+{days} {days, plural, one {dag} other {dager}}",
+        "nonOpeners": "Bare de som ikke har åpnet",
+        "allRecipients": "Alle mottakere",
+        "sentOn": "Sendt {date}",
+        "scheduledOn": "Planlagt {date}",
+        "pending": "Venter",
+        "sentOpens": "{sent} sendt · {rate} % åpnet",
+        "empty": "Ingen trinn er konfigurert."
+      },
+      "recipients": {
+        "searchPlaceholder": "Søk etter navn eller e-post...",
+        "name": "Navn",
+        "email": "E-post",
+        "status": "Status",
+        "opened": "Åpnet",
+        "clicked": "Klikket",
+        "empty": "Ingen mottakere funnet.",
+        "count": "{shown} av {total, plural, one {# mottaker} other {# mottakere}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "I kø",
+      "delivered": "Levert",
+      "bounced": "Returnert",
+      "failed": "Mislyktes"
     }
   },
   "Enrichment": {

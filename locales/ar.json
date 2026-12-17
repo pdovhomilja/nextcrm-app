@@ -2082,6 +2082,42 @@
         "adding": "جارٍ الإضافة...",
         "added": "تمت إضافة {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}} إلى القائمة"
       }
+    },
+    "detail": {
+      "pause": "إيقاف مؤقت",
+      "openRate": "معدل الفتح",
+      "clickRate": "معدل النقر",
+      "steps": {
+        "title": "خطوات الحملة",
+        "initialSend": "الإرسال الأول",
+        "followUp": "رسالة متابعة {n}",
+        "template": "القالب: {name}",
+        "initial": "أولي",
+        "delayDays": "+{days} {days, plural, zero {يوم} one {يوم} two {يومين} few {أيام} many {يومًا} other {يوم}}",
+        "nonOpeners": "لمن لم يفتح فقط",
+        "allRecipients": "جميع المستلمين",
+        "sentOn": "أُرسل في {date}",
+        "scheduledOn": "مجدول في {date}",
+        "pending": "قيد الانتظار",
+        "sentOpens": "أُرسل {sent} · فُتح {rate}%",
+        "empty": "لا توجد خطوات مُعدّة."
+      },
+      "recipients": {
+        "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني...",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "status": "الحالة",
+        "opened": "فُتح",
+        "clicked": "نُقر",
+        "empty": "لم يتم العثور على مستلمين.",
+        "count": "{shown} من {total, plural, zero {# مستلم} one {# مستلم} two {# مستلمين} few {# مستلمين} many {# مستلمًا} other {# مستلم}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "في قائمة الانتظار",
+      "delivered": "تم التسليم",
+      "bounced": "مرتد",
+      "failed": "فشل"
     }
   },
   "Enrichment": {
