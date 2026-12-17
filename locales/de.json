@@ -1800,7 +1800,12 @@
       "discountOver100": "Der prozentuale Rabatt darf 100 % nicht überschreiten",
       "addLineItem": "Die Position konnte nicht hinzugefügt werden",
       "updateLineItem": "Die Position konnte nicht aktualisiert werden",
-      "removeLineItem": "Die Position konnte nicht entfernt werden"
+      "removeLineItem": "Die Position konnte nicht entfernt werden",
+      "createDealFromTarget": "Aus dem Ziel konnte keine Opportunity erstellt werden",
+      "invalidInput": "Ungültige Eingabe",
+      "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
+      "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
+      "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden"
     }
   },
   "CampaignsPage": {
@@ -1978,6 +1983,127 @@
         "adding": "Wird hinzugefügt...",
         "added": "{count, plural, one {{count} Zielperson wurde} other {{count} Zielpersonen wurden}} zur Liste hinzugefügt"
       }
+    },
+    "detail": {
+      "pause": "Pausieren",
+      "steps": {
+        "title": "Kampagnenschritte",
+        "initialSend": "Erstversand",
+        "followUp": "Folge-E-Mail {n}",
+        "template": "Vorlage: {name}",
+        "initial": "Erstversand",
+        "delayDays": "+{days} {days, plural, one {Tag} other {Tage}}",
+        "nonOpeners": "Nur Nichtöffner",
+        "allRecipients": "Alle Empfänger",
+        "sentOn": "Gesendet am {date}",
+        "scheduledOn": "Geplant für {date}",
+        "pending": "Ausstehend",
+        "sentOpens": "{sent} gesendet · {rate} % geöffnet",
+        "empty": "Keine Schritte konfiguriert."
+      },
+      "recipients": {
+        "searchPlaceholder": "Name oder E-Mail suchen...",
+        "email": "E-Mail",
+        "opened": "Geöffnet",
+        "clicked": "Geklickt",
+        "empty": "Keine Empfänger gefunden.",
+        "count": "{shown} von {total, plural, one {# Empfänger} other {# Empfängern}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "In Warteschlange",
+      "sent": "Gesendet",
+      "sending": "Wird gesendet",
+      "delivered": "Zugestellt",
+      "bounced": "Unzustellbar",
+      "failed": "Fehlgeschlagen"
+    },
+    "wizard": {
+      "title": "Neue Kampagne",
+      "subtitle": "E-Mail-Kampagne erstellen",
+      "steps": {
+        "details": "Details",
+        "audience": "Zielgruppe",
+        "schedule": "Zeitplan"
+      },
+      "details": {
+        "name": "Kampagnenname *",
+        "namePlaceholder": "z. B. Produktansprache Q2",
+        "nameRequired": "Kampagnenname ist erforderlich",
+        "descriptionPlaceholder": "Optionale Beschreibung...",
+        "fromName": "Absendername",
+        "fromNamePlaceholder": "z. B. Anna von Acme",
+        "replyTo": "Antwortadresse",
+        "replyToPlaceholder": "antwort@ihrefirma.de"
+      },
+      "template": {
+        "tabAi": "Mit KI generieren",
+        "tabExisting": "Vorhandene wählen",
+        "promptPlaceholder": "Beschreiben Sie Ihre E-Mail-Kampagne...",
+        "generating": "Wird generiert...",
+        "generate": "Generieren",
+        "subject": "Betreff *",
+        "subjectPlaceholder": "Betreff Ihrer E-Mail...",
+        "content": "E-Mail-Inhalt",
+        "subjectRequired": "Betreff ist erforderlich",
+        "contentRequired": "E-Mail-Inhalt ist erforderlich",
+        "generationFailed": "Generierung fehlgeschlagen"
+      },
+      "audience": {
+        "searchPlaceholder": "Zielgruppenlisten suchen...",
+        "listTargets": "{count, plural, one {# Ziel} other {# Ziele}}",
+        "selectOne": "Wählen Sie mindestens eine Zielliste aus"
+      },
+      "schedule": {
+        "sendNow": "Jetzt senden",
+        "later": "Für später planen",
+        "when": "Wann senden",
+        "followUps": "Folgeschritte",
+        "noFollowUps": "Keine Folge-E-Mails. Unten hinzufügen.",
+        "remove": "Entfernen",
+        "delay": "Verzögerung (Tage nach dem vorherigen)",
+        "sendTo": "Senden an",
+        "subject": "Betreff",
+        "followUpSubjectPlaceholder": "Betreff der Folge-E-Mail...",
+        "addFollowUp": "+ Folge-E-Mail hinzufügen",
+        "submitting": "Wird gesendet...",
+        "submit": "Kampagne absenden",
+        "pickDate": "Wählen Sie ein Datum oder „Jetzt senden“"
+      },
+      "savedNotSent": "Kampagne gespeichert, konnte aber nicht gesendet oder geplant werden"
+    },
+    "templateEditor": {
+      "newTitle": "Neue Vorlage",
+      "newDescription": "Erstellen Sie eine E-Mail-Vorlage für Kampagnen",
+      "editTitle": "Vorlage bearbeiten",
+      "editDescription": "Aktualisieren Sie Ihre E-Mail-Vorlage für Kampagnen",
+      "notFound": "Vorlage nicht gefunden.",
+      "name": "Vorlagenname *",
+      "namePlaceholder": "z. B. Willkommens-E-Mail",
+      "nameRequired": "Vorlagenname ist erforderlich",
+      "subjectPlaceholder": "z. B. Hallo '{{first_name}}', eine kurze Nachricht von uns",
+      "aiPrompt": "Beschreiben Sie die gewünschte E-Mail",
+      "aiPromptPlaceholder": "z. B. Eine herzliche Ansprache, die unser SaaS-Produkt einem B2B-Interessenten vorstellt und den ROI-Nutzen hervorhebt",
+      "body": "E-Mail-Text",
+      "preview": "Vorschau",
+      "rendering": "Vorschau wird erstellt...",
+      "previewTitle": "E-Mail-Vorschau",
+      "linkPrompt": "URL eingeben",
+      "mergeTagsHint": "Verfügbare Merge-Tags: {tags}",
+      "update": "Vorlage aktualisieren",
+      "save": "Vorlage speichern",
+      "saveFailed": "Vorlage konnte nicht gespeichert werden"
+    },
+    "targetDetail": {
+      "title": "Zieldetails: {name}",
+      "description": "Alles Wissenswerte über dieses Ziel",
+      "lastUpdated": "Zuletzt aktualisiert",
+      "tags": "Tags:",
+      "contactInfo": "Kontaktinformationen",
+      "notes": "Notizen",
+      "contacts": "Kontakte",
+      "convertToDeal": "In Deal umwandeln",
+      "converted": "Ziel umgewandelt – Deal erstellt."
     }
   },
   "Enrichment": {

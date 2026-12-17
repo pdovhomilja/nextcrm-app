@@ -14,6 +14,7 @@ jest.mock("react", () => {
   };
 });
 const push = jest.fn();
+jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("@/actions/campaigns/create-campaign", () => ({ createCampaign: jest.fn() }));
@@ -66,7 +67,7 @@ it("shows a refused send and opens the draft campaign", async () => {
 
   await submitStep4({ send_now: true });
 
-  expect(toast.error).toHaveBeenCalledWith("Forbidden");
+  expect(toast.error).toHaveBeenCalledWith("errors.forbidden");
   expect(push).toHaveBeenCalledWith("/campaigns/camp-1");
 });
 
@@ -75,7 +76,7 @@ it("shows a refused schedule and opens the campaign", async () => {
 
   await submitStep4({ send_now: false, scheduled_at: new Date("2030-01-01T09:00:00Z") });
 
-  expect(toast.error).toHaveBeenCalledWith("Forbidden");
+  expect(toast.error).toHaveBeenCalledWith("errors.forbidden");
   expect(push).toHaveBeenCalledWith("/campaigns/camp-1");
 });
 
@@ -84,7 +85,7 @@ it("shows a thrown send failure and opens the campaign", async () => {
 
   await submitStep4({ send_now: true });
 
-  expect(toast.error).toHaveBeenCalledWith("Campaign saved, but it could not be sent or scheduled");
+  expect(toast.error).toHaveBeenCalledWith("wizard.savedNotSent");
   expect(push).toHaveBeenCalledWith("/campaigns/camp-1");
 });
 
@@ -93,7 +94,7 @@ it("shows a thrown schedule failure and opens the campaign", async () => {
 
   await submitStep4({ send_now: false, scheduled_at: new Date("2030-01-01T09:00:00Z") });
 
-  expect(toast.error).toHaveBeenCalledWith("Campaign saved, but it could not be sent or scheduled");
+  expect(toast.error).toHaveBeenCalledWith("wizard.savedNotSent");
   expect(push).toHaveBeenCalledWith("/campaigns/camp-1");
 });
 

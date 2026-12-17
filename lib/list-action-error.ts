@@ -108,12 +108,17 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to add line item", "addLineItem"],
   ["Failed to update line item", "updateLineItem"],
   ["Failed to remove line item", "removeLineItem"],
+  ["Invalid input", "invalidInput"],
+  ["Failed to create opportunity from target", "createDealFromTarget"],
+  ["Campaign has no first step (step 0)", "campaignNoFirstStep"],
+  ["No OpenAI API key configured. Add one in Profile → LLMs.", "noOpenAiKey"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;
 
-// The one message with a variable part: the bulk enrichment route adds the field names.
+// The messages with a variable part: the bulk enrichment route adds the field names, the campaign send its status.
 const UNKNOWN_FIELDS = "Unknown fields: ";
+const SEND_STATUS = "Cannot send campaign in status: ";
 
 /**
  * The text to show for an error a list action returned. The actions answer in English; plugin rules answer
@@ -122,8 +127,15 @@ const UNKNOWN_FIELDS = "Unknown fields: ";
  */
 export function listErrorText(t: ListTranslator, message: string): string {
   if (message.startsWith(UNKNOWN_FIELDS)) return t("errors.unknownFields", { fields: message.slice(UNKNOWN_FIELDS.length) });
+  if (message.startsWith(SEND_STATUS)) return t("errors.campaignSendStatus", { status: message.slice(SEND_STATUS.length) });
   const key = KEY_BY_MESSAGE.get(message);
   return key ? t(`errors.${key}`) : message;
+}
+
+/** The translated text of a message the map knows; any other message (a provider's own text) gives `fallback`. */
+export function mappedErrorText(t: ListTranslator, message: string, fallback: string): string {
+  const mapped = message.startsWith(UNKNOWN_FIELDS) || message.startsWith(SEND_STATUS) || KEY_BY_MESSAGE.has(message);
+  return mapped ? listErrorText(t, message) : fallback;
 }
 
 /** The text to show for a failed API response. The routes answer with `{ error }` as JSON or with plain text. */

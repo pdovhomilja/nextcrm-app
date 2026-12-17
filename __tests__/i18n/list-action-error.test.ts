@@ -4,7 +4,7 @@ jest.mock("@/lib/authz", () => ({ requireAuthenticated: async () => ({ id: "u1" 
 
 import fs from "node:fs";
 import { createTranslator } from "next-intl";
-import { listErrorText, responseErrorText } from "@/lib/list-action-error";
+import { listErrorText, mappedErrorText, responseErrorText } from "@/lib/list-action-error";
 import { CAMPAIGN_LOCKED_MESSAGE } from "@/lib/campaigns/approval-lock";
 import { runAccountAction } from "@/actions/crm/accounts/run";
 import { runContactAction } from "@/actions/crm/contacts/run";
@@ -121,6 +121,19 @@ describe("listErrorText", () => {
     const texts = [en, cz, de, nb, uk, ar].map((messages) => messages.DataTable.errors.campaignLocked);
     expect(new Set(texts).size).toBe(6);
     expect(texts.every(Boolean)).toBe(true);
+  });
+
+  it("translates the errors of the campaign wizard and the target conversion", () => {
+    ["Invalid input", "Campaign has no first step (step 0)", "Target not found", "Failed to create opportunity from target",
+      "No OpenAI API key configured. Add one in Profile → LLMs.", "Cannot send campaign in status: sending"].forEach(expectTranslated);
+    expect(listErrorText(t("cz"), "Cannot send campaign in status: sending")).toContain("odesílá se");
+  });
+
+  it("gives the fallback only for a message that is not mapped", () => {
+    const noKey = "No OpenAI API key configured. Add one in Profile → LLMs.";
+    expect(mappedErrorText(t("en"), noKey, "Generation failed")).toBe(noKey);
+    expect(mappedErrorText(t("cz"), noKey, "Generation failed")).not.toBe(noKey);
+    expect(mappedErrorText(t("cz"), "Provider said boom", "Generation failed")).toBe("Generation failed");
   });
 
   it("shows a message it does not know, such as a plugin rule, as it is", () => {

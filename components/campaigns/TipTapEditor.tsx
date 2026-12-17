@@ -12,6 +12,7 @@ import {
   Heading1,
   Heading2,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -20,6 +21,7 @@ type Props = {
 };
 
 export function TipTapEditor({ content, onChange }: Props) {
+  const t = useTranslations("CampaignsPage.templateEditor");
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -106,7 +108,7 @@ export function TipTapEditor({ content, onChange }: Props) {
           variant="ghost"
           size="sm"
           onClick={() => {
-            const url = window.prompt("Enter URL");
+            const url = window.prompt(t("linkPrompt"));
             if (url) editor.chain().focus().setLink({ href: url }).run();
           }}
           className={editor.isActive("link") ? "bg-muted" : ""}
@@ -121,8 +123,7 @@ export function TipTapEditor({ content, onChange }: Props) {
       />
       {/* Merge tag hint */}
       <div className="px-4 pb-2 text-xs text-muted-foreground">
-        Available merge tags:{" "}
-        {"{{first_name}} {{last_name}} {{email}} {{company}} {{position}}"}
+        {t("mergeTagsHint", { tags: "{{first_name}} {{last_name}} {{email}} {{company}} {{position}}" })}
       </div>
     </div>
   );

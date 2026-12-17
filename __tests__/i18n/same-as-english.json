@@ -175,7 +175,9 @@
     "CrmProductDetail.pageDescription",
     "ProjectDashboardCards.chat",
     "InvoiceDetail.details",
-    "InvoiceDetail.bank"
+    "InvoiceDetail.bank",
+    "CampaignsPage.wizard.steps.details",
+    "CampaignsPage.targetDetail.tags"
   ],
   "nb": [
     "RootLayout.title",

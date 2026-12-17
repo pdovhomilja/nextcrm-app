@@ -61,7 +61,7 @@ export function Step3Audience({
 
   const handleNext = () => {
     if (selected.size === 0) {
-      setError("Select at least one target list");
+      setError(t("wizard.audience.selectOne"));
       return;
     }
     onNext({ target_list_ids: Array.from(selected) });
@@ -70,7 +70,7 @@ export function Step3Audience({
   return (
     <div className="flex flex-col gap-4 max-w-lg">
       <Input
-        placeholder="Search target lists..."
+        placeholder={t("wizard.audience.searchPlaceholder")}
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
@@ -87,13 +87,13 @@ export function Step3Audience({
             />
             <span className="text-sm">{l.name}</span>
             <span className="text-xs text-muted-foreground ms-auto">
-              {l._count.targets} targets
+              {t("wizard.audience.listTargets", { count: l._count.targets })}
             </span>
           </label>
         ))}
         {filtered.length === 0 && (
           <p className="text-sm text-muted-foreground p-2">
-            No target lists found.
+            {t("targetLists.empty")}
           </p>
         )}
       </div>
@@ -105,10 +105,10 @@ export function Step3Audience({
       {error && <p className="text-sm text-destructive">{error}</p>}
       <div className="flex justify-between">
         <Button variant="outline" onClick={onBack} className="gap-1">
-          <span className="rtl:rotate-180">←</span> Back
+          <span className="rtl:rotate-180">←</span> {t("targets.importDialog.back")}
         </Button>
         <Button onClick={handleNext} className="gap-1">
-          Next <span className="rtl:rotate-180">→</span>
+          {t("targets.importDialog.next")} <span className="rtl:rotate-180">→</span>
         </Button>
       </div>
     </div>

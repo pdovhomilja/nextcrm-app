@@ -1800,7 +1800,12 @@
       "discountOver100": "Procentní sleva nesmí přesáhnout 100 %",
       "addLineItem": "Položku se nepodařilo přidat",
       "updateLineItem": "Položku se nepodařilo upravit",
-      "removeLineItem": "Položku se nepodařilo odebrat"
+      "removeLineItem": "Položku se nepodařilo odebrat",
+      "createDealFromTarget": "Z cíle se nepodařilo vytvořit příležitost",
+      "invalidInput": "Neplatný vstup",
+      "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
+      "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
+      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status, select, draft {koncept} scheduled {naplánováno} sending {odesílá se} sent {odesláno} no_recipients {bez příjemců} paused {pozastaveno} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1978,6 +1983,127 @@
         "adding": "Přidávám...",
         "added": "{count, plural, one {Do seznamu byla přidána {count} cílová osoba} few {Do seznamu byly přidány {count} cílové osoby} other {Do seznamu bylo přidáno {count} cílových osob}}"
       }
+    },
+    "detail": {
+      "pause": "Pozastavit",
+      "steps": {
+        "title": "Kroky kampaně",
+        "initialSend": "První odeslání",
+        "followUp": "Navazující e-mail {n}",
+        "template": "Šablona: {name}",
+        "initial": "první",
+        "delayDays": "+{days} {days, plural, one {den} few {dny} many {dne} other {dní}}",
+        "nonOpeners": "Jen těm, kdo neotevřeli",
+        "allRecipients": "Všem příjemcům",
+        "sentOn": "Odesláno {date}",
+        "scheduledOn": "Naplánováno na {date}",
+        "pending": "Čeká",
+        "sentOpens": "odesláno {sent} · otevřeno {rate} %",
+        "empty": "Nejsou nastaveny žádné kroky."
+      },
+      "recipients": {
+        "searchPlaceholder": "Hledat jméno nebo e-mail...",
+        "email": "E-mail",
+        "opened": "Otevřeno",
+        "clicked": "Prokliknuto",
+        "empty": "Nebyli nalezeni žádní příjemci.",
+        "count": "{shown} z {total, plural, one {# příjemce} few {# příjemců} many {# příjemce} other {# příjemců}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "Ve frontě",
+      "sent": "Odesláno",
+      "sending": "Odesílá se",
+      "delivered": "Doručeno",
+      "bounced": "Nedoručitelné",
+      "failed": "Selhalo"
+    },
+    "wizard": {
+      "title": "Nová kampaň",
+      "subtitle": "Vytvořte e-mailovou kampaň",
+      "steps": {
+        "details": "Podrobnosti",
+        "audience": "Publikum",
+        "schedule": "Plán odeslání"
+      },
+      "details": {
+        "name": "Název kampaně *",
+        "namePlaceholder": "např. Oslovení k produktu Q2",
+        "nameRequired": "Název kampaně je povinný",
+        "descriptionPlaceholder": "Volitelný popis...",
+        "fromName": "Jméno odesílatele",
+        "fromNamePlaceholder": "např. Jana ze společnosti Acme",
+        "replyTo": "E-mail pro odpovědi",
+        "replyToPlaceholder": "odpoved@vasefirma.cz"
+      },
+      "template": {
+        "tabAi": "Vygenerovat pomocí AI",
+        "tabExisting": "Vybrat existující",
+        "promptPlaceholder": "Popište svou e-mailovou kampaň...",
+        "generating": "Generuji...",
+        "generate": "Vygenerovat",
+        "subject": "Předmět e-mailu *",
+        "subjectPlaceholder": "Předmět vašeho e-mailu...",
+        "content": "Obsah e-mailu",
+        "subjectRequired": "Předmět e-mailu je povinný",
+        "contentRequired": "Obsah e-mailu je povinný",
+        "generationFailed": "Generování se nezdařilo"
+      },
+      "audience": {
+        "searchPlaceholder": "Hledat seznamy cílů...",
+        "listTargets": "{count, plural, one {# cíl} few {# cíle} many {# cíle} other {# cílů}}",
+        "selectOne": "Vyberte alespoň jeden seznam cílů"
+      },
+      "schedule": {
+        "sendNow": "Odeslat hned",
+        "later": "Naplánovat na později",
+        "when": "Kdy odeslat",
+        "followUps": "Navazující kroky",
+        "noFollowUps": "Žádné navazující e-maily. Přidejte je níže.",
+        "remove": "Odebrat",
+        "delay": "Prodleva (dny po předchozím)",
+        "sendTo": "Komu odeslat",
+        "subject": "Předmět",
+        "followUpSubjectPlaceholder": "Předmět navazujícího e-mailu...",
+        "addFollowUp": "+ Přidat navazující e-mail",
+        "submitting": "Odesílám...",
+        "submit": "Odeslat kampaň ke zpracování",
+        "pickDate": "Vyberte datum nebo zvolte Odeslat hned"
+      },
+      "savedNotSent": "Kampaň byla uložena, ale nepodařilo se ji odeslat ani naplánovat"
+    },
+    "templateEditor": {
+      "newTitle": "Nová šablona",
+      "newDescription": "Vytvořte šablonu e-mailu pro kampaň",
+      "editTitle": "Upravit šablonu",
+      "editDescription": "Upravte šablonu e-mailu pro kampaň",
+      "notFound": "Šablona nebyla nalezena.",
+      "name": "Název šablony *",
+      "namePlaceholder": "např. Uvítací e-mail",
+      "nameRequired": "Název šablony je povinný",
+      "subjectPlaceholder": "např. Dobrý den, '{{first_name}}', krátká zpráva od nás",
+      "aiPrompt": "Popište e-mail, který chcete",
+      "aiPromptPlaceholder": "např. Vlídný oslovovací e-mail představující náš SaaS produkt B2B zájemci se zaměřením na přínosy pro návratnost",
+      "body": "Tělo e-mailu",
+      "preview": "Náhled",
+      "rendering": "Vytvářím náhled...",
+      "previewTitle": "Náhled e-mailu",
+      "linkPrompt": "Zadejte URL",
+      "mergeTagsHint": "Dostupné merge tagy: {tags}",
+      "update": "Aktualizovat šablonu",
+      "save": "Uložit šablonu",
+      "saveFailed": "Šablonu se nepodařilo uložit"
+    },
+    "targetDetail": {
+      "title": "Detail cíle: {name}",
+      "description": "Vše, co potřebujete o tomto cíli vědět",
+      "lastUpdated": "Naposledy upraveno",
+      "tags": "Štítky:",
+      "contactInfo": "Kontaktní údaje",
+      "notes": "Poznámky",
+      "contacts": "Kontakty",
+      "convertToDeal": "Převést na obchod",
+      "converted": "Cíl byl převeden, obchod byl vytvořen."
     }
   },
   "Enrichment": {

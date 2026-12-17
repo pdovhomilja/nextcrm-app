@@ -1904,7 +1904,12 @@
       "discountOver100": "لا يمكن أن يتجاوز الخصم النسبي 100%",
       "addLineItem": "تعذّرت إضافة البند",
       "updateLineItem": "تعذّر تحديث البند",
-      "removeLineItem": "تعذّرت إزالة البند"
+      "removeLineItem": "تعذّرت إزالة البند",
+      "createDealFromTarget": "تعذّر إنشاء فرصة من الهدف",
+      "invalidInput": "إدخال غير صالح",
+      "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",
+      "noOpenAiKey": "لم يتم إعداد مفتاح OpenAI API. أضف واحدًا في الملف الشخصي ← LLMs.",
+      "campaignSendStatus": "لا يمكن إرسال الحملة في الحالة: {status, select, draft {مسودة} scheduled {مجدولة} sending {قيد الإرسال} sent {مُرسلة} no_recipients {بلا مستلمين} paused {متوقفة مؤقتًا} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -2082,6 +2087,127 @@
         "adding": "جارٍ الإضافة...",
         "added": "تمت إضافة {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}} إلى القائمة"
       }
+    },
+    "detail": {
+      "pause": "إيقاف مؤقت",
+      "steps": {
+        "title": "خطوات الحملة",
+        "initialSend": "الإرسال الأول",
+        "followUp": "رسالة متابعة {n}",
+        "template": "القالب: {name}",
+        "initial": "أولي",
+        "delayDays": "+{days} {days, plural, zero {يوم} one {يوم} two {يومين} few {أيام} many {يومًا} other {يوم}}",
+        "nonOpeners": "لمن لم يفتح فقط",
+        "allRecipients": "جميع المستلمين",
+        "sentOn": "أُرسل في {date}",
+        "scheduledOn": "مجدول في {date}",
+        "pending": "قيد الانتظار",
+        "sentOpens": "أُرسل {sent} · فُتح {rate}%",
+        "empty": "لا توجد خطوات مُعدّة."
+      },
+      "recipients": {
+        "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني...",
+        "email": "البريد الإلكتروني",
+        "opened": "فُتح",
+        "clicked": "نُقر",
+        "empty": "لم يتم العثور على مستلمين.",
+        "count": "{shown} من {total, plural, zero {# مستلم} one {# مستلم} two {# مستلمين} few {# مستلمين} many {# مستلمًا} other {# مستلم}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "في قائمة الانتظار",
+      "sent": "مُرسلة",
+      "sending": "قيد الإرسال",
+      "delivered": "تم التسليم",
+      "bounced": "مرتد",
+      "failed": "فشل"
+    },
+    "wizard": {
+      "title": "حملة جديدة",
+      "subtitle": "أنشئ حملة بريد إلكتروني",
+      "steps": {
+        "details": "التفاصيل",
+        "audience": "الجمهور",
+        "schedule": "الجدولة"
+      },
+      "details": {
+        "name": "اسم الحملة *",
+        "namePlaceholder": "مثال: التواصل حول المنتج للربع الثاني",
+        "nameRequired": "اسم الحملة مطلوب",
+        "descriptionPlaceholder": "وصف اختياري...",
+        "fromName": "اسم المرسل",
+        "fromNamePlaceholder": "مثال: سارة من شركة أكمي",
+        "replyTo": "بريد الرد",
+        "replyToPlaceholder": "reply@company.com"
+      },
+      "template": {
+        "tabAi": "إنشاء بالذكاء الاصطناعي",
+        "tabExisting": "اختيار قالب موجود",
+        "promptPlaceholder": "صف حملتك البريدية...",
+        "generating": "جارٍ الإنشاء...",
+        "generate": "إنشاء",
+        "subject": "سطر الموضوع *",
+        "subjectPlaceholder": "موضوع بريدك الإلكتروني...",
+        "content": "محتوى البريد",
+        "subjectRequired": "سطر الموضوع مطلوب",
+        "contentRequired": "محتوى البريد مطلوب",
+        "generationFailed": "فشل الإنشاء"
+      },
+      "audience": {
+        "searchPlaceholder": "البحث في قوائم الأهداف...",
+        "listTargets": "{count, plural, zero {# هدف} one {هدف واحد} two {هدفان} few {# أهداف} many {# هدفًا} other {# هدف}}",
+        "selectOne": "اختر قائمة أهداف واحدة على الأقل"
+      },
+      "schedule": {
+        "sendNow": "أرسل الآن",
+        "later": "جدولة لوقت لاحق",
+        "when": "موعد الإرسال",
+        "followUps": "خطوات المتابعة",
+        "noFollowUps": "لا توجد رسائل متابعة. أضف واحدة أدناه.",
+        "remove": "إزالة",
+        "delay": "التأخير (أيام بعد السابقة)",
+        "sendTo": "إرسال إلى",
+        "subject": "الموضوع",
+        "followUpSubjectPlaceholder": "سطر موضوع المتابعة...",
+        "addFollowUp": "+ إضافة رسالة متابعة",
+        "submitting": "جارٍ الإرسال...",
+        "submit": "إرسال الحملة",
+        "pickDate": "اختر تاريخًا أو اختر «أرسل الآن»"
+      },
+      "savedNotSent": "تم حفظ الحملة، لكن تعذّر إرسالها أو جدولتها"
+    },
+    "templateEditor": {
+      "newTitle": "قالب جديد",
+      "newDescription": "أنشئ قالب بريد إلكتروني للحملات",
+      "editTitle": "تعديل القالب",
+      "editDescription": "حدّث قالب البريد الإلكتروني لحملتك",
+      "notFound": "لم يتم العثور على القالب.",
+      "name": "اسم القالب *",
+      "namePlaceholder": "مثال: رسالة ترحيب",
+      "nameRequired": "اسم القالب مطلوب",
+      "subjectPlaceholder": "مثال: مرحبًا '{{first_name}}'، رسالة قصيرة منا",
+      "aiPrompt": "صف البريد الذي تريده",
+      "aiPromptPlaceholder": "مثال: رسالة ودية تعرّف بمنتجنا SaaS لعميل محتمل من الشركات مع التركيز على العائد على الاستثمار",
+      "body": "نص البريد",
+      "preview": "معاينة",
+      "rendering": "جارٍ إنشاء المعاينة...",
+      "previewTitle": "معاينة البريد",
+      "linkPrompt": "أدخل عنوان URL",
+      "mergeTagsHint": "علامات الدمج المتاحة: {tags}",
+      "update": "تحديث القالب",
+      "save": "حفظ القالب",
+      "saveFailed": "تعذّر حفظ القالب"
+    },
+    "targetDetail": {
+      "title": "تفاصيل الهدف: {name}",
+      "description": "كل ما تحتاج إلى معرفته عن هذا الهدف",
+      "lastUpdated": "آخر تحديث",
+      "tags": "الوسوم:",
+      "contactInfo": "معلومات الاتصال",
+      "notes": "ملاحظات",
+      "contacts": "جهات الاتصال",
+      "convertToDeal": "تحويل إلى صفقة",
+      "converted": "تم تحويل الهدف — تم إنشاء الصفقة."
     }
   },
   "Enrichment": {

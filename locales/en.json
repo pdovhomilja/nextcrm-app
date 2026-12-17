@@ -1800,7 +1800,12 @@
       "discountOver100": "Percentage discount cannot exceed 100%",
       "addLineItem": "Failed to add line item",
       "updateLineItem": "Failed to update line item",
-      "removeLineItem": "Failed to remove line item"
+      "removeLineItem": "Failed to remove line item",
+      "createDealFromTarget": "Failed to create opportunity from target",
+      "invalidInput": "Invalid input",
+      "campaignNoFirstStep": "Campaign has no first step (step 0)",
+      "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
+      "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1978,6 +1983,127 @@
         "adding": "Adding...",
         "added": "Added {count} target(s) to the list"
       }
+    },
+    "detail": {
+      "pause": "Pause",
+      "steps": {
+        "title": "Campaign Steps",
+        "initialSend": "Initial Send",
+        "followUp": "Follow-up {n}",
+        "template": "Template: {name}",
+        "initial": "initial",
+        "delayDays": "+{days} {days, plural, one {day} other {days}}",
+        "nonOpeners": "Non-openers only",
+        "allRecipients": "All recipients",
+        "sentOn": "Sent {date}",
+        "scheduledOn": "Scheduled {date}",
+        "pending": "Pending",
+        "sentOpens": "{sent} sent · {rate}% opens",
+        "empty": "No steps configured."
+      },
+      "recipients": {
+        "searchPlaceholder": "Search name or email...",
+        "email": "Email",
+        "opened": "Opened",
+        "clicked": "Clicked",
+        "empty": "No recipients found.",
+        "count": "{shown} of {total, plural, one {# recipient} other {# recipients}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "Queued",
+      "sent": "Sent",
+      "sending": "Sending",
+      "delivered": "Delivered",
+      "bounced": "Bounced",
+      "failed": "Failed"
+    },
+    "wizard": {
+      "title": "New Campaign",
+      "subtitle": "Create an email campaign",
+      "steps": {
+        "details": "Details",
+        "audience": "Audience",
+        "schedule": "Schedule"
+      },
+      "details": {
+        "name": "Campaign Name *",
+        "namePlaceholder": "e.g. Q2 Product Outreach",
+        "nameRequired": "Campaign name is required",
+        "descriptionPlaceholder": "Optional description...",
+        "fromName": "From Name",
+        "fromNamePlaceholder": "e.g. Jane from Acme",
+        "replyTo": "Reply-to Email",
+        "replyToPlaceholder": "reply@yourcompany.com"
+      },
+      "template": {
+        "tabAi": "Generate with AI",
+        "tabExisting": "Choose Existing",
+        "promptPlaceholder": "Describe your email campaign...",
+        "generating": "Generating...",
+        "generate": "Generate",
+        "subject": "Subject Line *",
+        "subjectPlaceholder": "Your email subject...",
+        "content": "Email Content",
+        "subjectRequired": "Subject line is required",
+        "contentRequired": "Email content is required",
+        "generationFailed": "Generation failed"
+      },
+      "audience": {
+        "searchPlaceholder": "Search target lists...",
+        "listTargets": "{count, plural, one {# target} other {# targets}}",
+        "selectOne": "Select at least one target list"
+      },
+      "schedule": {
+        "sendNow": "Send now",
+        "later": "Schedule for later",
+        "when": "When to send",
+        "followUps": "Follow-up Steps",
+        "noFollowUps": "No follow-ups. Add one below.",
+        "remove": "Remove",
+        "delay": "Delay (days after previous)",
+        "sendTo": "Send to",
+        "subject": "Subject",
+        "followUpSubjectPlaceholder": "Follow-up subject line...",
+        "addFollowUp": "+ Add follow-up",
+        "submitting": "Submitting...",
+        "submit": "Submit Campaign",
+        "pickDate": "Pick a date or choose Send Now"
+      },
+      "savedNotSent": "Campaign saved, but it could not be sent or scheduled"
+    },
+    "templateEditor": {
+      "newTitle": "New Template",
+      "newDescription": "Create a campaign email template",
+      "editTitle": "Edit Template",
+      "editDescription": "Update your campaign email template",
+      "notFound": "Template not found.",
+      "name": "Template Name *",
+      "namePlaceholder": "e.g. Welcome Email",
+      "nameRequired": "Template name is required",
+      "subjectPlaceholder": "e.g. Hi '{{first_name}}', a quick note from us",
+      "aiPrompt": "Describe the email you want",
+      "aiPromptPlaceholder": "e.g. A warm outreach email introducing our SaaS product to a B2B prospect, focusing on ROI benefits",
+      "body": "Email Body",
+      "preview": "Preview",
+      "rendering": "Rendering preview...",
+      "previewTitle": "Email preview",
+      "linkPrompt": "Enter URL",
+      "mergeTagsHint": "Available merge tags: {tags}",
+      "update": "Update Template",
+      "save": "Save Template",
+      "saveFailed": "Failed to save template"
+    },
+    "targetDetail": {
+      "title": "Target detail view: {name}",
+      "description": "Everything you need to know about this target",
+      "lastUpdated": "Last updated",
+      "tags": "Tags:",
+      "contactInfo": "Contact information",
+      "notes": "Notes",
+      "contacts": "Contacts",
+      "convertToDeal": "Convert to deal",
+      "converted": "Target converted — deal created."
     }
   },
   "Enrichment": {
