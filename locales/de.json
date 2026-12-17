@@ -2684,5 +2684,30 @@
     "edit": "Bearbeiten",
     "editTitle": "Aufgabe bearbeiten",
     "editDescription": "Aufgabendetails, Fälligkeitsdatum, Priorität, Status und zugewiesene Benutzer aktualisieren"
+  },
+  "ProjectBoard": {
+    "untitled": "Ohne Titel",
+    "overdue": "Achtung! Diese Aufgabe ist überfällig!",
+    "taskDone": "Diese Aufgabe ist erledigt!",
+    "createSectionDescription": "Füllen Sie das Formular unten aus, um einen neuen Abschnitt in diesem Projekt zu erstellen.",
+    "sections": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
+    "positionFailed": "Die Position der Aufgabe konnte nicht aktualisiert werden",
+    "sectionDeleted": "Abschnitt erfolgreich gelöscht",
+    "sectionDeleteFailed": "Beim Löschen des Abschnitts ist ein Fehler aufgetreten",
+    "sectionTitleSaved": "Neuer Abschnittstitel gespeichert",
+    "taskCreated": "Neue Aufgabe gespeichert",
+    "taskCreateFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten",
+    "invalidTask": "Ungültige Aufgabe. Bitte wählen Sie eine gültige Aufgabe zum Löschen aus."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Heute fällige Aufgaben ({count})",
+    "dueInSevenDays": "In 7 Tagen fällige Aufgaben ({count})",
+    "dueDate": "Fällig am: {date}",
+    "priority": "Priorität: {value}",
+    "viewTask": "Aufgabe anzeigen",
+    "chat": "Chat",
+    "collaborate": "Arbeiten Sie mit Ihrem Team an dieser Aufgabe zusammen",
+    "updateTask": "Aufgabe aktualisieren",
+    "notFound": "Dashboard-Daten nicht gefunden"
   }
 }

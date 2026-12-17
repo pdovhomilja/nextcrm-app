@@ -12,12 +12,13 @@ const ProjectDashboard = async () => {
   const session = await getSession();
   const user = session?.user;
   const t = await getTranslations("ProjectsPage");
+  const tn = await getTranslations("ProjectDashboardCards");
   const dashboardData: any = await getTasksPastDue();
   const boards = await getBoards(user?.id!);
   const sections: Sections[] = await getSections();
 
   if (!dashboardData) {
-    return <div>DashBoard data not found</div>;
+    return <div>{tn("notFound")}</div>;
   }
 
   return (

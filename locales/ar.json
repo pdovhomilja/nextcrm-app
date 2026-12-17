@@ -2788,5 +2788,30 @@
     "edit": "تعديل",
     "editTitle": "تعديل المهمة",
     "editDescription": "حدّث تفاصيل المهمة وتاريخ الاستحقاق والأولوية والحالة والمستخدمين المعيّنين"
+  },
+  "ProjectBoard": {
+    "untitled": "بدون عنوان",
+    "overdue": "تنبيه! هذه المهمة متأخرة!",
+    "taskDone": "هذه المهمة منجزة!",
+    "createSectionDescription": "املأ النموذج أدناه لإنشاء قسم جديد في هذا المشروع.",
+    "sections": "{count, plural, zero {لا أقسام} one {قسم واحد} two {قسمان} few {# أقسام} many {# قسمًا} other {# قسم}}",
+    "positionFailed": "تعذر تحديث موضع المهمة",
+    "sectionDeleted": "تم حذف القسم بنجاح",
+    "sectionDeleteFailed": "حدث خطأ أثناء حذف القسم",
+    "sectionTitleSaved": "تم حفظ عنوان القسم الجديد",
+    "taskCreated": "تم حفظ المهمة الجديدة",
+    "taskCreateFailed": "حدث خطأ أثناء إنشاء المهمة",
+    "invalidTask": "مهمة غير صالحة. يرجى اختيار مهمة صالحة للحذف."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "المهام المستحقة اليوم ({count})",
+    "dueInSevenDays": "المهام المستحقة خلال 7 أيام ({count})",
+    "dueDate": "تاريخ الاستحقاق: {date}",
+    "priority": "الأولوية: {value}",
+    "viewTask": "عرض المهمة",
+    "chat": "دردشة",
+    "collaborate": "تعاون مع فريقك في هذه المهمة",
+    "updateTask": "تحديث المهمة",
+    "notFound": "لم يتم العثور على بيانات لوحة المعلومات"
   }
 }

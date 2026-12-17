@@ -2684,5 +2684,30 @@
     "edit": "Edit",
     "editTitle": "Edit Task",
     "editDescription": "Update task details, due date, priority, status, and assigned users"
+  },
+  "ProjectBoard": {
+    "untitled": "Untitled",
+    "overdue": "Attention! This task is overdue!",
+    "taskDone": "This task is done!",
+    "createSectionDescription": "Fill out the form below to create a new section in this project.",
+    "sections": "{count, plural, one {# Section} other {# Sections}}",
+    "positionFailed": "Failed to update task position",
+    "sectionDeleted": "Section deleted successfully",
+    "sectionDeleteFailed": "Something went wrong while deleting the section",
+    "sectionTitleSaved": "New section title saved",
+    "taskCreated": "New task saved",
+    "taskCreateFailed": "Something went wrong while creating the task",
+    "invalidTask": "Invalid task. Please select a valid task to delete."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Tasks due today ({count})",
+    "dueInSevenDays": "Tasks due in 7 days ({count})",
+    "dueDate": "Due date: {date}",
+    "priority": "Priority: {value}",
+    "viewTask": "View task",
+    "chat": "Chat",
+    "collaborate": "Collaborate with your team on this task",
+    "updateTask": "Update task",
+    "notFound": "Dashboard data not found"
   }
 }

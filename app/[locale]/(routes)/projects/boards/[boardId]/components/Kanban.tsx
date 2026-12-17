@@ -1,6 +1,7 @@
 "use client";
 
-import moment from "moment";
+import { useLocale, useTranslations } from "next-intl";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { useRouter } from "next/navigation";
 import React, { ChangeEvent, useEffect, useRef, useState } from "react";
 import { Check, EyeIcon, Pencil, PlusCircle, PlusIcon } from "lucide-react";
@@ -89,6 +90,10 @@ interface Task {
 
 // Draggable Task Item Component
 function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
+  const t = useTranslations("ProjectBoard");
+  const ta = useTranslations("DataTable.actions");
+  const tv = useTranslations("TaskViewActions");
+  const tp = useTranslations("ProjectDashboardCards");
   const {
     attributes,
     listeners,
@@ -116,7 +121,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
     >
       <div className="flex flex-row justify-between mx-auto w-full py-1">
         <h2 className="grow font-bold text-sm ">
-          {task.title === "" ? "Untitled" : task.title}
+          {task.title === "" ? t("untitled") : task.title}
         </h2>
         <div className="ms-1">
           {task?.dueDateAt &&
@@ -127,7 +132,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
                   <ExclamationTriangleIcon className="w-4 h-4 text-red-500" />
                 </HoverCardTrigger>
                 <HoverCardContent>
-                  Attention! This task is overdue!
+                  {t("overdue")}
                 </HoverCardContent>
               </HoverCard>
             )}
@@ -136,7 +141,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
               <HoverCardTrigger>
                 <Check className="w-4 h-4 text-green-500" />
               </HoverCardTrigger>
-              <HoverCardContent>This task is done!</HoverCardContent>
+              <HoverCardContent>{t("taskDone")}</HoverCardContent>
             </HoverCard>
           )}
         </div>
@@ -150,12 +155,12 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
               onClick={() => router.push(`/projects/tasks/viewtask/${task.id}`)}
             >
               <EyeIcon className="w-4 h-4 opacity-50" />
-              View
+              {ta("view")}
             </DropdownMenuItem>
             {task.taskStatus !== "COMPLETE" && (
               <DropdownMenuItem className="gap-2" onClick={() => onEdit(task)}>
                 <Pencil className="w-4 h-4 opacity-50" />
-                Edit
+                {ta("edit")}
               </DropdownMenuItem>
             )}
             {task.taskStatus !== "COMPLETE" && (
@@ -164,18 +169,18 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
                 onClick={() => onDone(task.id)}
               >
                 <Check className="w-4 h-4 opacity-50" />
-                Mark as done
+                {tv("markDone")}
               </DropdownMenuItem>
             )}
             <DropdownMenuItem className="gap-2" onClick={() => onDelete(task)}>
               <TrashIcon className="w-4 h-4 opacity-50" />
-              Delete
+              {ta("delete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
       <div className="py-1">
-        Due date: {moment(task.dueDateAt).format("YYYY-MM-DD")}
+        {tp("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") })}
       </div>
       <div className="my-2">
         <p
@@ -250,6 +255,11 @@ const Kanban = (props: any) => {
   const [isLoadingSection, setIsLoadingSection] = useState(false);
 
   const router = useRouter();
+  const t = useTranslations("ProjectBoard");
+  const tc = useTranslations("Common");
+  const tv = useTranslations("TaskViewActions");
+  const tt = useTranslations("ProjectsPage.tasks");
+  const ts = useTranslations("ProjectsPage.newSection");
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -355,7 +365,7 @@ const Kanban = (props: any) => {
           destinationSectionId: destSection.id,
         });
       } catch (err) {
-        toast.error("Failed to update task position");
+        toast.error(t("positionFailed"));
         setData(props.data);
       }
       return;
@@ -377,7 +387,7 @@ const Kanban = (props: any) => {
         destinationSectionId: curSectionId,
       });
     } catch (err) {
-      toast.error("Failed to update task position");
+      toast.error(t("positionFailed"));
       setData(props.data);
     }
   };
@@ -391,10 +401,10 @@ const Kanban = (props: any) => {
       } else {
         const newData = [...data].filter((e) => e.id !== sectionId);
         setData(newData);
-        toast.success("Section deleted successfully");
+        toast.success(t("sectionDeleted"));
       }
     } catch (err) {
-      toast.error("Something went wrong, during deleting section");
+      toast.error(t("sectionDeleteFailed"));
     } finally {
       setIsLoadingSection(false);
       setSectionId(null);
@@ -417,7 +427,7 @@ const Kanban = (props: any) => {
       try {
         const result = await updateSectionTitle({ sectionId, newTitle });
         if (result?.success) {
-          toast.success("New section title saved in database");
+          toast.success(t("sectionTitleSaved"));
         }
       } catch (err) {
         alert(err);
@@ -431,10 +441,10 @@ const Kanban = (props: any) => {
         boardId,
         section: sectionId,
       });
-      toast.success("New task saved in database");
+      toast.success(t("taskCreated"));
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong, during creating task");
+      toast.error(t("taskCreateFailed"));
     } finally {
       setIsLoading(false);
       router.refresh();
@@ -445,9 +455,9 @@ const Kanban = (props: any) => {
     setIsLoading(true);
     try {
       await markTaskDone(id);
-      toast.success("Success");
+      toast.success(tc("success"));
     } catch (error) {
-      toast.error("Error");
+      toast.error(tc("error"));
     } finally {
       setIsLoading(false);
       router.refresh();
@@ -458,7 +468,7 @@ const Kanban = (props: any) => {
     setOpen(false);
     setIsLoading(true);
     if (!selectedTask || !selectedTask.id || !selectedTask.section) {
-      toast.error("Invalid task. Please select a valid task to delete.");
+      toast.error(t("invalidTask"));
       setIsLoading(false);
       return;
     }
@@ -470,11 +480,11 @@ const Kanban = (props: any) => {
       if (result?.error) {
         toast.error(result.error);
       } else {
-        toast.success("Task deleted successfully");
+        toast.success(tt("deleted"));
       }
     } catch (error) {
       console.log(error);
-      toast.error("Something went wrong, during deleting task");
+      toast.error(tt("deleteFailed"));
     } finally {
       setIsLoading(false);
       router.refresh();
@@ -510,9 +520,9 @@ const Kanban = (props: any) => {
         >
           <DialogContent>
             <DialogHeader>
-              <DialogTitle className="p-2">Create new section</DialogTitle>
+              <DialogTitle className="p-2">{ts("title")}</DialogTitle>
               <DialogDescription className="p-2">
-                Fill out the form below to create a new section to this project.
+                {t("createSectionDescription")}
               </DialogDescription>
             </DialogHeader>
             <NewSectionForm
@@ -528,9 +538,9 @@ const Kanban = (props: any) => {
         >
           <SheetContent className="max-w-3xl overflow-y-auto">
             <SheetHeader>
-              <SheetTitle>Update Task</SheetTitle>
+              <SheetTitle>{tv("editTitle")}</SheetTitle>
               <SheetDescription>
-                Edit task details including title, description, due date, priority, and assignments
+                {tv("editDescription")}
               </SheetDescription>
             </SheetHeader>
             <div className="mt-6 space-y-4">
@@ -545,7 +555,7 @@ const Kanban = (props: any) => {
         </Sheet>
 
         <div className="p-2 text-xs">
-          <p>{data?.length} Sections</p>
+          <p>{t("sections", { count: data?.length ?? 0 })}</p>
         </div>
 
         <DndContext
@@ -638,7 +648,7 @@ const Kanban = (props: any) => {
             {activeTask ? (
               <div className="flex flex-col overflow-hidden items-start justify-center text-xs p-3 mb-2  rounded-md border  shadow-md opacity-80 bg-white">
                 <h2 className="font-bold text-sm">
-                  {activeTask.title === "" ? "Untitled" : activeTask.title}
+                  {activeTask.title === "" ? t("untitled") : activeTask.title}
                 </h2>
               </div>
             ) : null}

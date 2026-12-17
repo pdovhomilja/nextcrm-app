@@ -2684,5 +2684,30 @@
     "edit": "Rediger",
     "editTitle": "Rediger oppgave",
     "editDescription": "Oppdater oppgavedetaljer, frist, prioritet, status og tildelte brukere"
+  },
+  "ProjectBoard": {
+    "untitled": "Uten tittel",
+    "overdue": "Obs! Denne oppgaven er forfalt!",
+    "taskDone": "Denne oppgaven er ferdig!",
+    "createSectionDescription": "Fyll ut skjemaet nedenfor for å opprette en ny seksjon i dette prosjektet.",
+    "sections": "{count, plural, one {# seksjon} other {# seksjoner}}",
+    "positionFailed": "Kunne ikke oppdatere oppgavens posisjon",
+    "sectionDeleted": "Seksjonen ble slettet",
+    "sectionDeleteFailed": "Noe gikk galt under sletting av seksjonen",
+    "sectionTitleSaved": "Ny seksjonstittel lagret",
+    "taskCreated": "Ny oppgave lagret",
+    "taskCreateFailed": "Noe gikk galt under oppretting av oppgaven",
+    "invalidTask": "Ugyldig oppgave. Velg en gyldig oppgave å slette."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Oppgaver som forfaller i dag ({count})",
+    "dueInSevenDays": "Oppgaver som forfaller innen 7 dager ({count})",
+    "dueDate": "Frist: {date}",
+    "priority": "Prioritet: {value}",
+    "viewTask": "Vis oppgave",
+    "chat": "Chat",
+    "collaborate": "Samarbeid med teamet ditt om denne oppgaven",
+    "updateTask": "Oppdater oppgave",
+    "notFound": "Fant ikke dashbordsdata"
   }
 }

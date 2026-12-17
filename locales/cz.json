@@ -2684,5 +2684,30 @@
     "edit": "Upravit",
     "editTitle": "Upravit úkol",
     "editDescription": "Upravte detaily úkolu, termín, prioritu, stav a přiřazené uživatele"
+  },
+  "ProjectBoard": {
+    "untitled": "Bez názvu",
+    "overdue": "Pozor! Tento úkol je po termínu!",
+    "taskDone": "Tento úkol je hotový!",
+    "createSectionDescription": "Vyplňte formulář níže a vytvořte v tomto projektu novou sekci.",
+    "sections": "{count, plural, one {# sekce} few {# sekce} many {# sekce} other {# sekcí}}",
+    "positionFailed": "Pozici úkolu se nepodařilo aktualizovat",
+    "sectionDeleted": "Sekce byla úspěšně smazána",
+    "sectionDeleteFailed": "Při mazání sekce se něco pokazilo",
+    "sectionTitleSaved": "Nový název sekce byl uložen",
+    "taskCreated": "Nový úkol byl uložen",
+    "taskCreateFailed": "Při vytváření úkolu se něco pokazilo",
+    "invalidTask": "Neplatný úkol. Vyberte platný úkol ke smazání."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Úkoly s termínem dnes ({count})",
+    "dueInSevenDays": "Úkoly s termínem do 7 dnů ({count})",
+    "dueDate": "Termín: {date}",
+    "priority": "Priorita: {value}",
+    "viewTask": "Zobrazit úkol",
+    "chat": "Chat",
+    "collaborate": "Spolupracujte s týmem na tomto úkolu",
+    "updateTask": "Upravit úkol",
+    "notFound": "Data nástěnky nebyla nalezena"
   }
 }
