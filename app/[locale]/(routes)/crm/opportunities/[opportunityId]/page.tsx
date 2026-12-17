@@ -35,18 +35,20 @@ const OpportunityView = async (
     opportunityId
   } = params;
 
+  const t = await getTranslations("CrmOpportunityDetail");
+  const td = await getTranslations("CrmDetail");
   const opportunity = await getOpportunity(opportunityId);
   // Before the other reads, which would query with an id that may not exist or be malformed.
   if (!opportunity) {
     // An archived opportunity, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedOpportunity(opportunityId);
-    if (!archived) return <div>Opportunity not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const tf = await getTranslations("CrmOpportunityForm");
     const tc = await getTranslations("Common");
     const o = archived.record;
     const name = o.name ?? "";
     return (
-      <Container title={`Opportunity ${name} - detail view`} description={"Description - " + (o.description ?? "")}>
+      <Container title={t("pageTitle", { name })} description={t("pageDescription", { description: o.description ?? "" })}>
         <ArchivedRecordView
           archived={archived}
           recordId={o.id}
@@ -90,13 +92,13 @@ const OpportunityView = async (
 
   return (
     <Container
-      title={`Opportunity ${opportunity.name} - detail view`}
-      description={"Description - " + opportunity.description}
+      title={t("pageTitle", { name: opportunity.name ?? "" })}
+      description={t("pageDescription", { description: opportunity.description ?? "" })}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <div className="space-y-5">

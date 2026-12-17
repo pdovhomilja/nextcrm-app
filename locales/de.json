@@ -1699,6 +1699,8 @@
       "priority": "Priorität"
     },
     "errors": {
+      "approvalPending": "Für diese Verkaufschance steht bereits eine Genehmigung aus.",
+      "alreadyApproved": "Diese Verkaufschance ist bereits genehmigt.",
       "unauthorized": "Nicht angemeldet",
       "forbidden": "Keine Berechtigung",
       "notFound": "Nicht gefunden",
@@ -2575,6 +2577,62 @@
     "name": "Name",
     "companyName": "Firmenname",
     "referredBy": "Empfohlen von"
+  },
+  "CrmOpportunityDetail": {
+    "notFound": "Verkaufschance nicht gefunden",
+    "pageTitle": "Verkaufschance {name} – Detailansicht",
+    "pageDescription": "Beschreibung – {description}",
+    "updateTitle": "Verkaufschance bearbeiten – {name}",
+    "updateDescription": "Details der Verkaufschance bearbeiten",
+    "approvalPending": "Genehmigung ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "amount": "Wert der Verkaufschance",
+    "accountName": "Kontoname",
+    "expectedCloseDate": "Voraussichtlicher Abschlusstermin",
+    "dateCreated": "Erstellt am",
+    "leadSource": "Lead-Quelle",
+    "campaign": "Kampagne",
+    "futureFeature": "Wird in Zukunft ergänzt",
+    "requestApproval": "Genehmigung anfordern",
+    "approvalRequested": "Genehmigung angefordert – die Genehmiger wurden benachrichtigt.",
+    "lineItems": "Positionen"
+  },
+  "CrmContractDetail": {
+    "notFound": "Vertrag nicht gefunden",
+    "pageTitle": "Vertrag: {title}",
+    "pageDescription": "Status: {status}",
+    "status": {
+      "NOTSTARTED": "Nicht begonnen",
+      "INPROGRESS": "In Bearbeitung",
+      "SIGNED": "Unterzeichnet"
+    },
+    "lineItems": "Positionen",
+    "copyFromOpportunity": "Aus Verkaufschance kopieren",
+    "copyTitle": "Positionen aus Verkaufschance kopieren",
+    "copyDescription": "Wählen Sie eine Verkaufschance, deren Positionen in diesen Vertrag kopiert werden. Vorhandene Positionen bleiben erhalten.",
+    "opportunity": "Verkaufschance",
+    "selectOpportunity": "-- Verkaufschance auswählen --",
+    "selectOpportunityError": "Bitte wählen Sie eine Verkaufschance aus",
+    "copied": "{count, plural, one {# Position} other {# Positionen}} aus der Verkaufschance kopiert",
+    "copy": "Kopieren"
+  },
+  "CrmProductDetail": {
+    "notFound": "Produkt nicht gefunden",
+    "pageTitle": "Produkt: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Allgemein",
+    "tabAccounts": "Konten ({count})",
+    "productInformation": "Produktinformationen",
+    "pricing": "Preise",
+    "margin": "Marge",
+    "taxRate": "Steuersatz",
+    "recurring": "Wiederkehrend",
+    "yes": "Ja",
+    "no": "Nein",
+    "noAccounts": "Diesem Produkt sind noch keine Konten zugeordnet.",
+    "renewalDate": "Verlängerungsdatum",
+    "edit": "Bearbeiten"
   },
   "CrmSimilar": {
     "findSimilar": "Ähnliche finden",

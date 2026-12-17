@@ -1699,6 +1699,8 @@
       "priority": "Priority"
     },
     "errors": {
+      "approvalPending": "Approval is already pending for this deal.",
+      "alreadyApproved": "This deal is already approved.",
       "unauthorized": "Unauthorized",
       "forbidden": "Forbidden",
       "notFound": "Not found",
@@ -2575,6 +2577,62 @@
     "name": "Name",
     "companyName": "Company name",
     "referredBy": "Referred by"
+  },
+  "CrmOpportunityDetail": {
+    "notFound": "Opportunity not found",
+    "pageTitle": "Opportunity {name} - detail view",
+    "pageDescription": "Description - {description}",
+    "updateTitle": "Update opportunity - {name}",
+    "updateDescription": "Update opportunity details",
+    "approvalPending": "Approval pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "amount": "Opportunity amount",
+    "accountName": "Account name",
+    "expectedCloseDate": "Expected close date",
+    "dateCreated": "Date created",
+    "leadSource": "Lead source",
+    "campaign": "Campaign",
+    "futureFeature": "Will be added in the future",
+    "requestApproval": "Request approval",
+    "approvalRequested": "Approval requested — approvers were notified.",
+    "lineItems": "Line items"
+  },
+  "CrmContractDetail": {
+    "notFound": "Contract not found",
+    "pageTitle": "Contract: {title}",
+    "pageDescription": "Status: {status}",
+    "status": {
+      "NOTSTARTED": "Not started",
+      "INPROGRESS": "In progress",
+      "SIGNED": "Signed"
+    },
+    "lineItems": "Line items",
+    "copyFromOpportunity": "Copy from opportunity",
+    "copyTitle": "Copy line items from opportunity",
+    "copyDescription": "Select an opportunity to copy its line items into this contract. Existing line items will not be removed.",
+    "opportunity": "Opportunity",
+    "selectOpportunity": "-- Select an opportunity --",
+    "selectOpportunityError": "Please select an opportunity",
+    "copied": "Copied {count, plural, one {# line item} other {# line items}} from opportunity",
+    "copy": "Copy"
+  },
+  "CrmProductDetail": {
+    "notFound": "Product not found",
+    "pageTitle": "Product: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Basic",
+    "tabAccounts": "Accounts ({count})",
+    "productInformation": "Product information",
+    "pricing": "Pricing",
+    "margin": "Margin",
+    "taxRate": "Tax rate",
+    "recurring": "Recurring",
+    "yes": "Yes",
+    "no": "No",
+    "noAccounts": "No accounts assigned to this product yet.",
+    "renewalDate": "Renewal date",
+    "edit": "Edit"
   },
   "CrmSimilar": {
     "findSimilar": "Find Similar",

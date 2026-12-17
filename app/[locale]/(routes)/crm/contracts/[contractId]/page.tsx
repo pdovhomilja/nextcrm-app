@@ -20,6 +20,8 @@ interface ContractDetailPageProps {
 const ContractPage = async (props: ContractDetailPageProps) => {
   const params = await props.params;
   const { contractId } = params;
+  const t = await getTranslations("CrmContractDetail");
+  const td = await getTranslations("CrmDetail");
   const [contract, allProducts, crmData] = await Promise.all([
     getContract(contractId),
     getProductsFull(),
@@ -29,12 +31,12 @@ const ContractPage = async (props: ContractDetailPageProps) => {
   if (!contract) {
     // An archived contract, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedContract(contractId);
-    if (!archived) return <div>Contract not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const tf = await getTranslations("CrmContractForm");
     const tc = await getTranslations("Common");
     const c = archived.record;
     return (
-      <Container title={`Contract: ${c.title}`} description={`Status: ${c.status}`}>
+      <Container title={t("pageTitle", { title: c.title })} description={t("pageDescription", { status: t(`status.${c.status}`) })}>
         <ArchivedRecordView
           archived={archived}
           recordId={c.id}
@@ -76,13 +78,13 @@ const ContractPage = async (props: ContractDetailPageProps) => {
 
   return (
     <Container
-      title={`Contract: ${contract.title}`}
-      description={`Status: ${contract.status}`}
+      title={t("pageTitle", { title: contract.title })}
+      description={t("pageDescription", { status: t(`status.${contract.status}`) })}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <div className="space-y-5">

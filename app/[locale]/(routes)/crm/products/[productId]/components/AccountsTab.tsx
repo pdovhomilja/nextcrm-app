@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import moment from "moment";
+import { useLocale, useTranslations } from "next-intl";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 import {
   Table,
@@ -44,18 +46,23 @@ export function AccountsTab({
   productPrice,
   productCurrency,
 }: AccountsTabProps) {
+  const t = useTranslations("CrmProductDetail");
+  const ta = useTranslations("CrmAccountDetail");
+  const td = useTranslations("CrmDetail");
+  const tf = useTranslations("CrmContractForm");
+  const locale = intlLocale(appLocale(useLocale()));
   const formatDate = (date: string | Date | null | undefined) =>
-    date ? moment(date).format("MMM DD, YYYY") : "-";
+    date ? formatInAppTimeZone(date, "YYYY-MM-DD") : "-";
 
   const formatPrice = (value: number | null) => {
     const amount = value ?? productPrice;
-    return formatCurrency(new Decimal(amount.toString()), productCurrency);
+    return formatCurrency(new Decimal(amount.toString()), productCurrency, locale);
   };
 
   if (!assignments || assignments.length === 0) {
     return (
       <div className="py-10 text-center text-muted-foreground">
-        No accounts assigned to this product yet.
+        {t("noAccounts")}
       </div>
     );
   }
@@ -64,13 +71,13 @@ export function AccountsTab({
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Account</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-end">Qty</TableHead>
-          <TableHead className="text-end">Price</TableHead>
-          <TableHead>Start Date</TableHead>
-          <TableHead>End Date</TableHead>
-          <TableHead>Renewal Date</TableHead>
+          <TableHead>{tf("account")}</TableHead>
+          <TableHead>{td("status")}</TableHead>
+          <TableHead className="text-end">{ta("colQty")}</TableHead>
+          <TableHead className="text-end">{ta("colPrice")}</TableHead>
+          <TableHead>{tf("startDate")}</TableHead>
+          <TableHead>{tf("endDate")}</TableHead>
+          <TableHead>{t("renewalDate")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -86,7 +93,7 @@ export function AccountsTab({
             </TableCell>
             <TableCell>
               <Badge variant={statusColor[a.status] ?? "secondary"}>
-                {a.status}
+                {ta(`status.${a.status}`)}
               </Badge>
             </TableCell>
             <TableCell className="text-end">{a.quantity}</TableCell>

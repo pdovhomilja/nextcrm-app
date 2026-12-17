@@ -1699,6 +1699,8 @@
       "priority": "Prioritet"
     },
     "errors": {
+      "approvalPending": "Det ligger allerede en godkjenning til behandling for denne salgsmuligheten.",
+      "alreadyApproved": "Denne salgsmuligheten er allerede godkjent.",
       "unauthorized": "Du er ikke logget inn",
       "forbidden": "Du har ikke tilgang",
       "notFound": "Ikke funnet",
@@ -2575,6 +2577,62 @@
     "name": "Navn",
     "companyName": "Firmanavn",
     "referredBy": "Henvist av"
+  },
+  "CrmOpportunityDetail": {
+    "notFound": "Salgsmuligheten ble ikke funnet",
+    "pageTitle": "Salgsmulighet {name} – detaljer",
+    "pageDescription": "Beskrivelse – {description}",
+    "updateTitle": "Oppdater salgsmulighet – {name}",
+    "updateDescription": "Oppdater detaljer for salgsmuligheten",
+    "approvalPending": "Venter på godkjenning",
+    "approved": "Godkjent",
+    "rejected": "Avvist",
+    "amount": "Verdi på salgsmuligheten",
+    "accountName": "Kontonavn",
+    "expectedCloseDate": "Forventet avslutningsdato",
+    "dateCreated": "Opprettet",
+    "leadSource": "Lead-kilde",
+    "campaign": "Kampanje",
+    "futureFeature": "Legges til senere",
+    "requestApproval": "Be om godkjenning",
+    "approvalRequested": "Godkjenning er forespurt – godkjennerne er varslet.",
+    "lineItems": "Linjer"
+  },
+  "CrmContractDetail": {
+    "notFound": "Avtalen ble ikke funnet",
+    "pageTitle": "Avtale: {title}",
+    "pageDescription": "Status: {status}",
+    "status": {
+      "NOTSTARTED": "Ikke startet",
+      "INPROGRESS": "Pågår",
+      "SIGNED": "Signert"
+    },
+    "lineItems": "Linjer",
+    "copyFromOpportunity": "Kopier fra salgsmulighet",
+    "copyTitle": "Kopier linjer fra salgsmulighet",
+    "copyDescription": "Velg en salgsmulighet for å kopiere linjene over til denne avtalen. Eksisterende linjer beholdes.",
+    "opportunity": "Salgsmulighet",
+    "selectOpportunity": "-- Velg en salgsmulighet --",
+    "selectOpportunityError": "Velg en salgsmulighet",
+    "copied": "{count, plural, one {# linje} other {# linjer}} kopiert fra salgsmuligheten",
+    "copy": "Kopier"
+  },
+  "CrmProductDetail": {
+    "notFound": "Produktet ble ikke funnet",
+    "pageTitle": "Produkt: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Grunnleggende",
+    "tabAccounts": "Kontoer ({count})",
+    "productInformation": "Produktinformasjon",
+    "pricing": "Priser",
+    "margin": "Margin",
+    "taxRate": "Avgiftssats",
+    "recurring": "Gjentakende",
+    "yes": "Ja",
+    "no": "Nei",
+    "noAccounts": "Ingen kontoer er tildelt dette produktet ennå.",
+    "renewalDate": "Fornyelsesdato",
+    "edit": "Rediger"
   },
   "CrmSimilar": {
     "findSimilar": "Finn lignende",

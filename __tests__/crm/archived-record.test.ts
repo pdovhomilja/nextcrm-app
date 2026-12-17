@@ -250,8 +250,8 @@ const MALFORMED = "not-a-uuid";
 // admin); partners never restore.
 const SCOPED = [
   ["lead", getArchivedLead, getLead, restoreLead, LEAD, "crm_Leads", LeadDetailPage, "leadId", "CrmLeadDetail.notFound"],
-  ["opportunity", getArchivedOpportunity, getOpportunity, restoreOpportunity, OPP, "crm_Opportunities", OpportunityView, "opportunityId", "Opportunity not found"],
-  ["contract", getArchivedContract, getContract, restoreContract, CTR, "crm_Contracts", ContractPage, "contractId", "Contract not found"],
+  ["opportunity", getArchivedOpportunity, getOpportunity, restoreOpportunity, OPP, "crm_Opportunities", OpportunityView, "opportunityId", "CrmOpportunityDetail.notFound"],
+  ["contract", getArchivedContract, getContract, restoreContract, CTR, "crm_Contracts", ContractPage, "contractId", "CrmContractDetail.notFound"],
   ["target", getArchivedTarget, getTarget, restoreTarget, TGT, "crm_Targets", TargetViewPage, "targetId", "Target not found"],
   ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "CampaignsPage.targetLists.notFound"],
 ] as const;
@@ -382,9 +382,9 @@ describe("archived product page", () => {
     expect(view.props.recordId).toBe(PRD.archived);
     expect(view.props.restore).toBe(restoreProduct);
     as("rep");
-    expect((await open(PRD.archived)).props.children).toBe("Product not found");
+    expect((await open(PRD.archived)).props.children).toBe("CrmProductDetail.notFound");
     as("admin");
-    expect((await open(MALFORMED)).props.children).toBe("Product not found");
+    expect((await open(MALFORMED)).props.children).toBe("CrmProductDetail.notFound");
   });
 
   it("Restore (the existing action) brings it back with its audit row; the page then shows the live product", async () => {

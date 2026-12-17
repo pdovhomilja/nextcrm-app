@@ -16,10 +16,13 @@ import {
   Bell,
   PenLine,
 } from "lucide-react";
-import moment from "moment";
 import Link from "next/link";
 import { prismadb } from "@/lib/prisma";
-import { formatCurrency as formatCurrencyUtil } from "@/lib/currency";
+import { formatCurrency as formatCurrencyUtil } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { isolate } from "@/i18n/isolate";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Decimal } from "@prisma/client/runtime/client";
 
 interface BasicViewProps {
@@ -32,24 +35,23 @@ const statusVariant: Record<string, "default" | "secondary" | "destructive"> = {
   SIGNED: "destructive",
 };
 
-const statusLabel: Record<string, string> = {
-  NOTSTARTED: "Not Started",
-  INPROGRESS: "In Progress",
-  SIGNED: "Signed",
-};
-
 export async function BasicView({ data }: BasicViewProps) {
+  const t = await getTranslations("CrmContractDetail");
+  const td = await getTranslations("CrmDetail");
+  const tf = await getTranslations("CrmContractForm");
+  const tc = await getTranslations("Common");
+  const locale = intlLocale(appLocale(await getLocale()));
   const users = await prismadb.users.findMany();
 
-  if (!data) return <div>Contract not found</div>;
+  if (!data) return <div>{t("notFound")}</div>;
 
   const formatDate = (date: Date | null | undefined) =>
-    date ? moment(date).format("MMM DD, YYYY") : "N/A";
+    date ? formatInAppTimeZone(date, "YYYY-MM-DD") : td("notAvailable");
 
   const formatValue = (value: number | string | null | undefined) =>
     value != null
-      ? formatCurrencyUtil(new Decimal(value.toString()), data.currency || "EUR")
-      : "N/A";
+      ? formatCurrencyUtil(new Decimal(value.toString()), data.currency || "EUR", locale)
+      : td("notAvailable");
 
   return (
     <div className="pb-3 space-y-5">
@@ -58,10 +60,10 @@ export async function BasicView({ data }: BasicViewProps) {
           <div className="flex w-full justify-between items-start">
             <div>
               <CardTitle>{data.title}</CardTitle>
-              <CardDescription>ID: {data.id}</CardDescription>
+              <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
             <Badge variant={statusVariant[data.status] ?? "secondary"}>
-              {statusLabel[data.status] ?? data.status}
+              {t(`status.${data.status}`)}
             </Badge>
           </div>
         </CardHeader>
@@ -72,7 +74,7 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Value</p>
+                  <p className="text-sm font-medium leading-none">{tf("value")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatValue(data.value)}
                   </p>
@@ -82,9 +84,9 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <List className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Type</p>
+                  <p className="text-sm font-medium leading-none">{td("type")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.type ?? "N/A"}
+                    {data.type ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -92,7 +94,7 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Start Date</p>
+                  <p className="text-sm font-medium leading-none">{tf("startDate")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.startDate)}
                   </p>
@@ -102,7 +104,7 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">End Date</p>
+                  <p className="text-sm font-medium leading-none">{tf("endDate")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.endDate)}
                   </p>
@@ -113,7 +115,7 @@ export async function BasicView({ data }: BasicViewProps) {
                 <Bell className="mt-px h-5 w-5" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium leading-none">
-                    Renewal Reminder
+                    {tf("renewalReminderDate")}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.renewalReminderDate)}
@@ -124,9 +126,9 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <FileText className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Description</p>
+                  <p className="text-sm font-medium leading-none">{td("description")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.description ?? "N/A"}
+                    {data.description ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -138,7 +140,7 @@ export async function BasicView({ data }: BasicViewProps) {
                 <PenLine className="mt-px h-5 w-5" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium leading-none">
-                    Customer Signed Date
+                    {tf("customerSignedDate")}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.customerSignedDate)}
@@ -150,7 +152,7 @@ export async function BasicView({ data }: BasicViewProps) {
                 <PenLine className="mt-px h-5 w-5" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium leading-none">
-                    Company Signed Date
+                    {tf("companySignedDate")}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.companySignedDate)}
@@ -162,7 +164,7 @@ export async function BasicView({ data }: BasicViewProps) {
                 <Building2 className="mt-px h-5 w-5" />
                 <div className="space-y-1">
                   <p className="text-sm font-medium leading-none">
-                    Assigned Account
+                    {tf("account")}
                   </p>
                   <p className="text-sm text-muted-foreground">
                     {data.assigned_account ? (
@@ -173,7 +175,7 @@ export async function BasicView({ data }: BasicViewProps) {
                         {data.assigned_account.name}
                       </Link>
                     ) : (
-                      "N/A"
+                      td("notAvailable")
                     )}
                   </p>
                 </div>
@@ -182,9 +184,9 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Assigned To</p>
+                  <p className="text-sm font-medium leading-none">{tc("assignedTo")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.assigned_to_user?.name ?? "N/A"}
+                    {data.assigned_to_user?.name ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -192,16 +194,16 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created</p>
+                  <p className="text-sm font-medium leading-none">{td("created")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.createdAt)}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created by</p>
+                  <p className="text-sm font-medium leading-none">{td("createdBy")}</p>
                   <p className="text-sm text-muted-foreground">
                     {users.find((user) => user.id === data.createdBy)?.name ??
-                      "N/A"}
+                      td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -209,16 +211,16 @@ export async function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Last Update</p>
+                  <p className="text-sm font-medium leading-none">{td("lastUpdate")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.updatedAt)}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Updated by</p>
+                  <p className="text-sm font-medium leading-none">{td("lastUpdateBy")}</p>
                   <p className="text-sm text-muted-foreground">
                     {users.find((user) => user.id === data.updatedBy)?.name ??
-                      "N/A"}
+                      td("notAvailable")}
                   </p>
                 </div>
               </div>

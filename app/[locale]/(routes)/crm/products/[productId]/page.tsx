@@ -26,6 +26,8 @@ const ProductPage = async (props: ProductDetailPageProps) => {
   const params = await props.params;
   const { productId } = params;
   const t = await getTranslations("ProductsPage");
+  const tp = await getTranslations("CrmProductDetail");
+  const td = await getTranslations("CrmDetail");
   const user = await requireAuthenticated();
   const panels = await getProductPanels(user.role);
 
@@ -38,21 +40,21 @@ const ProductPage = async (props: ProductDetailPageProps) => {
   if (!product) {
     // An archived product, for a manager or admin (who restoreProduct allows); everyone else gets "not found".
     const archived = await getArchivedProduct(productId);
-    if (!archived) return <div>Product not found</div>;
+    if (!archived) return <div>{tp("notFound")}</div>;
     const tc = await getTranslations("Common");
     const p = archived.record;
     return (
-      <Container title={`Product: ${p.name}`} description={`Status: ${p.status}`}>
+      <Container title={tp("pageTitle", { name: p.name })} description={tp("pageDescription", { status: t(`status.${p.status}`) })}>
         <ArchivedRecordView
           archived={archived}
           recordId={p.id}
           name={p.name}
           restore={restoreProduct}
           fields={[
-            { label: "SKU", value: p.sku },
-            { label: "Type", value: p.type },
-            { label: "Category", value: p.category?.name },
-            { label: "Unit price", value: `${p.unit_price.toString()} ${p.currency}` },
+            { label: t("form.sku"), value: p.sku },
+            { label: t("form.type"), value: t(`type.${p.type}`) },
+            { label: t("form.category"), value: p.category?.name },
+            { label: t("form.unitPrice"), value: `${p.unit_price.toString()} ${p.currency}` },
             { label: tc("description"), value: p.description },
           ]}
         />
@@ -93,8 +95,8 @@ const ProductPage = async (props: ProductDetailPageProps) => {
 
   return (
     <Container
-      title={`Product: ${product.name}`}
-      description={`Status: ${product.status}`}
+      title={tp("pageTitle", { name: product.name })}
+      description={tp("pageDescription", { status: t(`status.${product.status}`) })}
     >
       <div className="mb-4 flex items-center justify-end gap-3">
         {product.source === "EXTERNAL" ? (
@@ -109,11 +111,11 @@ const ProductPage = async (props: ProductDetailPageProps) => {
       </div>
       <Tabs defaultValue="basic">
         <TabsList>
-          <TabsTrigger value="basic">Basic</TabsTrigger>
+          <TabsTrigger value="basic">{tp("tabBasic")}</TabsTrigger>
           <TabsTrigger value="accounts">
-            Accounts ({serializedAssignments.length})
+            {tp("tabAccounts", { count: serializedAssignments.length })}
           </TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="basic">
           <BasicView

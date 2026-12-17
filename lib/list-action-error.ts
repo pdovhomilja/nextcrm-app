@@ -21,6 +21,8 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Cannot delete a campaign that is currently sending", "campaignSending"],
   ["Opportunity not found", "opportunityNotFound"],
   ["This deal has no pending approval request.", "noPendingApproval"],
+  ["Approval is already pending for this deal.", "approvalPending"],
+  ["This deal is already approved.", "alreadyApproved"],
   ["Failed to activate user", "activateUser"],
   ["Cannot deactivate yourself", "deactivateSelf"],
   ["Failed to deactivate user", "deactivateUser"],
