@@ -1801,6 +1801,7 @@
       "addLineItem": "Položku se nepodařilo přidat",
       "updateLineItem": "Položku se nepodařilo upravit",
       "removeLineItem": "Položku se nepodařilo odebrat",
+      "createDealFromTarget": "Z cíle se nepodařilo vytvořit příležitost",
       "invalidInput": "Neplatný vstup",
       "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
       "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
@@ -2096,6 +2097,23 @@
       "save": "Uložit šablonu",
       "cancel": "Zrušit",
       "saveFailed": "Šablonu se nepodařilo uložit"
+    },
+    "targetDetail": {
+      "title": "Detail cíle: {name}",
+      "description": "Vše, co potřebujete o tomto cíli vědět",
+      "notFound": "Cíl nebyl nalezen",
+      "lastUpdated": "Naposledy upraveno",
+      "status": "Stav",
+      "active": "Aktivní",
+      "inactive": "Neaktivní",
+      "tags": "Štítky:",
+      "contactInfo": "Kontaktní údaje",
+      "social": "Sociální sítě",
+      "notes": "Poznámky",
+      "contacts": "Kontakty",
+      "convertToDeal": "Převést na obchod",
+      "converted": "Cíl byl převeden, obchod byl vytvořen.",
+      "convertFailed": "Cíl se nepodařilo převést."
     }
   },
   "Enrichment": {

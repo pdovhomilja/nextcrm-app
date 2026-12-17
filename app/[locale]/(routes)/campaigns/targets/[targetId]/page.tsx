@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { BasicView } from "./components/BasicView";
 import { getTarget } from "@/actions/crm/get-target";
@@ -7,29 +8,30 @@ import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRec
 
 const TargetViewPage = async (props: any) => {
   const params = await props.params;
+  const t = await getTranslations("CampaignsPage");
   const { targetId } = params;
   const target: any = await getTarget(targetId);
 
   if (!target) {
     // An archived target, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedTarget(targetId);
-    if (!archived) return <div>Target not found</div>;
-    const t = archived.record;
-    const name = [t.first_name, t.last_name].filter(Boolean).join(" ");
+    if (!archived) return <div>{t("targetDetail.notFound")}</div>;
+    const record = archived.record;
+    const name = [record.first_name, record.last_name].filter(Boolean).join(" ");
     return (
-      <Container title={`Target detail view: ${name}`} description="Everything you need to know about this target">
+      <Container title={t("targetDetail.title", { name })} description={t("targetDetail.description")}>
         <ArchivedRecordView
           archived={archived}
-          recordId={t.id}
+          recordId={record.id}
           name={name}
           restore={restoreTarget}
           fields={[
-            { label: "Company", value: t.company },
-            { label: "Position", value: t.position },
-            { label: "Email", value: t.email },
-            { label: "Mobile phone", value: t.mobile_phone },
-            { label: "Office phone", value: t.office_phone },
-            { label: "Company website", value: t.company_website },
+            { label: t("targets.form.company"), value: record.company },
+            { label: t("targets.form.position"), value: record.position },
+            { label: t("targets.form.email"), value: record.email },
+            { label: t("targets.form.mobilePhone"), value: record.mobile_phone },
+            { label: t("targets.form.officePhone"), value: record.office_phone },
+            { label: t("targets.form.companyWebsite"), value: record.company_website },
           ]}
         />
       </Container>
@@ -38,8 +40,8 @@ const TargetViewPage = async (props: any) => {
 
   return (
     <Container
-      title={`Target detail view: ${target?.first_name || ""} ${target?.last_name}`}
-      description="Everything you need to know about this target"
+      title={t("targetDetail.title", { name: `${target?.first_name || ""} ${target?.last_name}` })}
+      description={t("targetDetail.description")}
     >
       <div className="space-y-5">
         <BasicView data={target} />

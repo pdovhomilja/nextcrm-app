@@ -1905,6 +1905,7 @@
       "addLineItem": "تعذّرت إضافة البند",
       "updateLineItem": "تعذّر تحديث البند",
       "removeLineItem": "تعذّرت إزالة البند",
+      "createDealFromTarget": "تعذّر إنشاء فرصة من الهدف",
       "invalidInput": "إدخال غير صالح",
       "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",
       "noOpenAiKey": "لم يتم إعداد مفتاح OpenAI API. أضف واحدًا في الملف الشخصي ← LLMs.",
@@ -2200,6 +2201,23 @@
       "save": "حفظ القالب",
       "cancel": "إلغاء",
       "saveFailed": "تعذّر حفظ القالب"
+    },
+    "targetDetail": {
+      "title": "تفاصيل الهدف: {name}",
+      "description": "كل ما تحتاج إلى معرفته عن هذا الهدف",
+      "notFound": "لم يتم العثور على الهدف",
+      "lastUpdated": "آخر تحديث",
+      "status": "الحالة",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "tags": "الوسوم:",
+      "contactInfo": "معلومات الاتصال",
+      "social": "الشبكات الاجتماعية",
+      "notes": "ملاحظات",
+      "contacts": "جهات الاتصال",
+      "convertToDeal": "تحويل إلى صفقة",
+      "converted": "تم تحويل الهدف — تم إنشاء الصفقة.",
+      "convertFailed": "تعذّر تحويل الهدف."
     }
   },
   "Enrichment": {

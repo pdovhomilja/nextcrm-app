@@ -1801,6 +1801,7 @@
       "addLineItem": "Kunne ikke legge til linjen",
       "updateLineItem": "Kunne ikke oppdatere linjen",
       "removeLineItem": "Kunne ikke fjerne linjen",
+      "createDealFromTarget": "Kunne ikke opprette en mulighet fra målet",
       "invalidInput": "Ugyldig inndata",
       "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
       "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
@@ -2096,6 +2097,23 @@
       "save": "Lagre mal",
       "cancel": "Avbryt",
       "saveFailed": "Kunne ikke lagre malen"
+    },
+    "targetDetail": {
+      "title": "Målvisning: {name}",
+      "description": "Alt du trenger å vite om dette målet",
+      "notFound": "Fant ikke målet",
+      "lastUpdated": "Sist oppdatert",
+      "status": "Status",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "tags": "Etiketter:",
+      "contactInfo": "Kontaktinformasjon",
+      "social": "Sosiale nettverk",
+      "notes": "Notater",
+      "contacts": "Kontakter",
+      "convertToDeal": "Konverter til avtale",
+      "converted": "Målet er konvertert – avtale opprettet.",
+      "convertFailed": "Kunne ikke konvertere målet."
     }
   },
   "Enrichment": {

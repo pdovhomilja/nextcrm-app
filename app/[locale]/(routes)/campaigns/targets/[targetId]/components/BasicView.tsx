@@ -18,7 +18,8 @@ import {
   User,
   Globe,
 } from "lucide-react";
-import moment from "moment";
+import { getTranslations } from "next-intl/server";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import Link from "next/link";
 import { EnvelopeClosedIcon } from "@radix-ui/react-icons";
 import { Badge } from "@/components/ui/badge";
@@ -43,7 +44,8 @@ interface TargetBasicViewProps {
 }
 
 export async function BasicView({ data }: TargetBasicViewProps) {
-  if (!data) return <div>Target not found</div>;
+  const t = await getTranslations("CampaignsPage");
+  if (!data) return <div>{t("targetDetail.notFound")}</div>;
 
   return (
     <div className="pb-3 space-y-5">
@@ -54,7 +56,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <CardTitle>
                 {data.first_name} {data.last_name}
               </CardTitle>
-              <CardDescription>ID: {data.id}</CardDescription>
+              <CardDescription>{t("targetLists.id")} {data.id}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <EnrichButton targetId={data.id} />
@@ -69,32 +71,32 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Building2 className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Company</p>
+                  <p className="text-sm font-medium leading-none">{t("targets.form.company")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.company || "N/A"}
+                    {data.company || t("targetLists.noValue")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Position</p>
+                  <p className="text-sm font-medium leading-none">{t("targets.form.position")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.position || "N/A"}
+                    {data.position || t("targetLists.noValue")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Globe className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Company website</p>
+                  <p className="text-sm font-medium leading-none">{t("targets.form.companyWebsite")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.company_website ? (
                       <Link href={data.company_website} target="_blank" className="underline">
                         {data.company_website}
                       </Link>
                     ) : (
-                      "N/A"
+                      t("targetLists.noValue")
                     )}
                   </p>
                 </div>
@@ -102,14 +104,14 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Globe className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Personal website</p>
+                  <p className="text-sm font-medium leading-none">{t("targets.form.personalWebsite")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.personal_website ? (
                       <Link href={data.personal_website} target="_blank" className="underline">
                         {data.personal_website}
                       </Link>
                     ) : (
-                      "N/A"
+                      t("targetLists.noValue")
                     )}
                   </p>
                 </div>
@@ -119,47 +121,47 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created by</p>
+                  <p className="text-sm font-medium leading-none">{t("targetLists.createdBy")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.crate_by_user?.name || "N/A"}
+                    {data.crate_by_user?.name || t("targetLists.noValue")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created on</p>
+                  <p className="text-sm font-medium leading-none">{t("targetLists.createdOn")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.created_on
-                      ? moment(data.created_on).format("MMM DD YYYY")
-                      : "N/A"}
+                      ? formatInAppTimeZone(data.created_on, "YYYY-MM-DD")
+                      : t("targetLists.noValue")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Last updated</p>
+                  <p className="text-sm font-medium leading-none">{t("targetDetail.lastUpdated")}</p>
                   <p className="text-sm text-muted-foreground">
                     {data.updatedAt
-                      ? moment(data.updatedAt).format("MMM DD YYYY")
-                      : "N/A"}
+                      ? formatInAppTimeZone(data.updatedAt, "YYYY-MM-DD")
+                      : t("targetLists.noValue")}
                   </p>
                 </div>
               </div>
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Status</p>
+                  <p className="text-sm font-medium leading-none">{t("targetDetail.status")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.status ? "Active" : "Inactive"}
+                    {data.status ? t("targetDetail.active") : t("targetDetail.inactive")}
                   </p>
                 </div>
               </div>
             </div>
             {data.tags && data.tags.length > 0 && (
               <div className="col-span-2 flex flex-col gap-2 mt-2">
-                <div>Tags:</div>
+                <div>{t("targetDetail.tags")}</div>
                 <div className="flex flex-wrap gap-2">
                   {data.tags.map((tag: string) => (
                     <Badge key={tag} variant="outline">
@@ -176,12 +178,12 @@ export async function BasicView({ data }: TargetBasicViewProps) {
       <div className="grid grid-cols-2 gap-3 w-full">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Contact information</CardTitle>
+            <CardTitle>{t("targetDetail.contactInfo")}</CardTitle>
           </CardHeader>
           <CardContent className="gap-1">
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">E-mail</p>
+                <p className="text-sm font-medium leading-none">{t("targets.form.email")}</p>
                 {data?.email ? (
                   <Link
                     href={`mailto:${data.email}`}
@@ -198,18 +200,18 @@ export async function BasicView({ data }: TargetBasicViewProps) {
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Phone className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">Mobile phone</p>
+                <p className="text-sm font-medium leading-none">{t("targets.form.mobilePhone")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.mobile_phone || "N/A"}
+                  {data.mobile_phone || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Phone className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">Office phone</p>
+                <p className="text-sm font-medium leading-none">{t("targets.form.officePhone")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.office_phone || "N/A"}
+                  {data.office_phone || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
@@ -218,42 +220,42 @@ export async function BasicView({ data }: TargetBasicViewProps) {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Social networks</CardTitle>
+            <CardTitle>{t("targetDetail.social")}</CardTitle>
           </CardHeader>
           <CardContent className="gap-1">
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Twitter className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">X (Twitter)</p>
+                <p className="text-sm font-medium leading-none">{t("targets.importDialog.fields.social_x")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.social_x || "N/A"}
+                  {data.social_x || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Linkedin className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">LinkedIn</p>
+                <p className="text-sm font-medium leading-none">{t("targets.importDialog.fields.social_linkedin")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.social_linkedin || "N/A"}
+                  {data.social_linkedin || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Instagram className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">Instagram</p>
+                <p className="text-sm font-medium leading-none">{t("targets.importDialog.fields.social_instagram")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.social_instagram || "N/A"}
+                  {data.social_instagram || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
               <Facebook className="mt-px h-5 w-5" />
               <div className="space-y-1">
-                <p className="text-sm font-medium leading-none">Facebook</p>
+                <p className="text-sm font-medium leading-none">{t("targets.importDialog.fields.social_facebook")}</p>
                 <p className="text-sm text-muted-foreground">
-                  {data.social_facebook || "N/A"}
+                  {data.social_facebook || t("targetLists.noValue")}
                 </p>
               </div>
             </div>
@@ -264,7 +266,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
       {data.notes && data.notes.length > 0 && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Notes</CardTitle>
+            <CardTitle>{t("targetDetail.notes")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
@@ -281,7 +283,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
       {data.target_lists && data.target_lists.length > 0 && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Target Lists</CardTitle>
+            <CardTitle>{t("targetLists.title")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
@@ -297,7 +299,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
 
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle>Contacts</CardTitle>
+          <CardTitle>{t("targetDetail.contacts")}</CardTitle>
         </CardHeader>
         <CardContent>
           <TargetContactsTable

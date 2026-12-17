@@ -1801,6 +1801,7 @@
       "addLineItem": "Die Position konnte nicht hinzugefügt werden",
       "updateLineItem": "Die Position konnte nicht aktualisiert werden",
       "removeLineItem": "Die Position konnte nicht entfernt werden",
+      "createDealFromTarget": "Aus dem Ziel konnte keine Opportunity erstellt werden",
       "invalidInput": "Ungültige Eingabe",
       "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
       "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
@@ -2096,6 +2097,23 @@
       "save": "Vorlage speichern",
       "cancel": "Abbrechen",
       "saveFailed": "Vorlage konnte nicht gespeichert werden"
+    },
+    "targetDetail": {
+      "title": "Zieldetails: {name}",
+      "description": "Alles Wissenswerte über dieses Ziel",
+      "notFound": "Ziel nicht gefunden",
+      "lastUpdated": "Zuletzt aktualisiert",
+      "status": "Status",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "tags": "Tags:",
+      "contactInfo": "Kontaktinformationen",
+      "social": "Soziale Netzwerke",
+      "notes": "Notizen",
+      "contacts": "Kontakte",
+      "convertToDeal": "In Deal umwandeln",
+      "converted": "Ziel umgewandelt – Deal erstellt.",
+      "convertFailed": "Das Ziel konnte nicht umgewandelt werden."
     }
   },
   "Enrichment": {

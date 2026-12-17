@@ -1801,6 +1801,7 @@
       "addLineItem": "Failed to add line item",
       "updateLineItem": "Failed to update line item",
       "removeLineItem": "Failed to remove line item",
+      "createDealFromTarget": "Failed to create opportunity from target",
       "invalidInput": "Invalid input",
       "campaignNoFirstStep": "Campaign has no first step (step 0)",
       "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
@@ -2096,6 +2097,23 @@
       "save": "Save Template",
       "cancel": "Cancel",
       "saveFailed": "Failed to save template"
+    },
+    "targetDetail": {
+      "title": "Target detail view: {name}",
+      "description": "Everything you need to know about this target",
+      "notFound": "Target not found",
+      "lastUpdated": "Last updated",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "tags": "Tags:",
+      "contactInfo": "Contact information",
+      "social": "Social networks",
+      "notes": "Notes",
+      "contacts": "Contacts",
+      "convertToDeal": "Convert to deal",
+      "converted": "Target converted — deal created.",
+      "convertFailed": "Failed to convert target."
     }
   },
   "Enrichment": {
