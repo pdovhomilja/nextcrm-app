@@ -66,7 +66,10 @@
     "storage": "Speicher",
     "invoices": "Rechnungen",
     "campaigns": "Kampagnen",
-    "targets": "Ziele"
+    "targets": "Ziele",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Neuen Account erstellen",
@@ -112,7 +115,11 @@
       "search": "Benutzer suchen...",
       "empty": "Keine Benutzer gefunden."
     },
-    "pickDate": "Datum auswählen"
+    "pickDate": "Datum auswählen",
+    "loading": "Wird geladen...",
+    "save": "Speichern",
+    "remove": "Entfernen",
+    "preview": "Vorschau"
   },
   "LanguageSelector": {
     "english": "Englisch",
@@ -504,6 +511,54 @@
       "createdDescription": "Kopieren Sie den Token jetzt. Er wird nicht noch einmal angezeigt.",
       "copy": "In die Zwischenablage kopieren",
       "copied": "Kopiert!"
+    },
+    "noUser": "Keine Benutzerdaten.",
+    "security": {
+      "managedByProvider": "Die Passwortverwaltung erfolgt über Ihren Identitätsanbieter."
+    },
+    "developer": {
+      "skillTitle": "Claude-Code-Skill",
+      "skillIntro": "Laden Sie die Datei SKILL.md herunter und legen Sie sie in Ihrem Verzeichnis <code>.claude/skills/</code> ab. Sie dokumentiert {count, plural, one {das # MCP-Tool} other {alle # MCP-Tools}}, damit Claude Code mit Ihren CRM-Daten arbeiten kann.",
+      "downloadSkill": "SKILL.md herunterladen",
+      "copyMcpConfig": "MCP-Konfiguration kopieren"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": { "name": "OpenAI", "description": "Wird für GPT-4-Anreicherung und Embeddings verwendet" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Wird für Web-Scraping bei der Anreicherung verwendet" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-Modelle" },
+        "GROQ": { "name": "Groq", "description": "Schnelle Inferenz" }
+      },
+      "enterKey": "Bitte geben Sie einen API-Schlüssel ein.",
+      "saved": "API-Schlüssel für {provider} gespeichert.",
+      "saveFailed": "API-Schlüssel für {provider} konnte nicht gespeichert werden.",
+      "removed": "API-Schlüssel für {provider} entfernt.",
+      "removeFailed": "API-Schlüssel für {provider} konnte nicht entfernt werden.",
+      "placeholder": "API-Schlüssel für {provider} eingeben",
+      "systemKeyActive": "Ein systemweiter Schlüssel ist aktiv – Ihr Schlüssel wird nicht verwendet.",
+      "currentKey": "Aktueller Schlüssel:"
+    },
+    "calendar": {
+      "connected": "Google Kalender verbunden.",
+      "callbackError": "Verbindung fehlgeschlagen – bitten Sie einen Administrator, die Server-Logs für [google-calendar-callback] zu prüfen.",
+      "stateMismatch": "Die Anmeldeprüfung ist fehlgeschlagen (Status stimmt nicht überein). Bitte versuchen Sie es erneut.",
+      "noRefreshToken": "Google hat kein Refresh-Token zurückgegeben. Entfernen Sie den Zugriff dieser App unter myaccount.google.com/permissions und verbinden Sie sich dann erneut.",
+      "loadFailed": "Verbindungen konnten nicht geladen werden.",
+      "disconnected": "Kalenderverbindung erfolgreich entfernt.",
+      "disconnectFailed": "Trennen fehlgeschlagen.",
+      "title": "Kalenderverbindungen",
+      "connectGoogle": "Google Kalender verbinden",
+      "empty": "Keine Kalender verbunden.",
+      "twoWay": "Bidirektional",
+      "inboundOnly": "Nur eingehend",
+      "synced": "Synchronisiert {date}",
+      "waitingSync": "Warten auf erste Synchronisierung",
+      "needsReconnect": "Erneute Verbindung erforderlich",
+      "needsReconnectWithError": "Erneute Verbindung erforderlich: {error}",
+      "enableTwoWay": "Bidirektionale Synchronisierung aktivieren",
+      "reconnect": "Erneut verbinden",
+      "disconnect": "Trennen",
+      "disconnecting": "Wird getrennt ..."
     }
   },
   "ProfileForm": {
@@ -514,7 +569,11 @@
     "photoUpdated": "Foto aktualisiert",
     "photoUpdatedDescription": "Ihr Profilfoto wurde aktualisiert.",
     "photoError": "Fehler",
-    "photoErrorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    "photoErrorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "saved": "Profil erfolgreich gespeichert",
+    "usernamePlaceholder": "mmustermann",
+    "companyPlaceholder": "Acme GmbH",
+    "savePhoto": "Foto speichern"
   },
   "PasswordChangeForm": {
     "password": "Passwort",
@@ -1696,7 +1755,9 @@
       "document": "Dokument",
       "documentName": "Dokumentname",
       "dueDate": "Fälligkeitsdatum",
-      "priority": "Priorität"
+      "priority": "Priorität",
+      "stage": "Phase",
+      "source": "Quelle"
     },
     "errors": {
       "approvalPending": "Für diese Verkaufschance steht bereits eine Genehmigung aus.",
@@ -2868,5 +2929,39 @@
     "activityPaymentDeleted": "Zahlung gelöscht",
     "activityUpdated": "Rechnung aktualisiert",
     "activityStatusChanged": "Status geändert"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-Dashboard",
+    "userTitle": "{name} — Mein Dashboard",
+    "userDescription": "Ihre persönliche CRM-Übersicht",
+    "totalTasks": "Aufgaben gesamt",
+    "activeOpportunities": "Aktive Verkaufschancen",
+    "myLeads": "Meine Leads",
+    "myOpportunities": "Meine Verkaufschancen",
+    "noTasks": "Keine Aufgaben zugewiesen.",
+    "noOpportunities": "Keine Verkaufschancen zugewiesen.",
+    "noLeads": "Keine Leads zugewiesen.",
+    "lost": "Verloren",
+    "stageChanged": "Phase der Verkaufschance geändert",
+    "setInactive": "Verkaufschance wurde auf inaktiv gesetzt",
+    "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
+    "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
+    "callsOverview": "Anrufübersicht",
+    "accountTasks": "Aufgaben in Firmen",
+    "meetingsOverview": "Terminübersicht",
+    "leadsOverview": "Lead-Übersicht"
+  },
+  "SearchPage": {
+    "matchKeyword": "Stichwort",
+    "matchSemantic": "Semantisch",
+    "matchBoth": "Beste Übereinstimmung",
+    "enterTerm": "Geben Sie oben einen Suchbegriff ein.",
+    "minChars": "Geben Sie mindestens 2 Zeichen ein, um zu suchen.",
+    "noResults": "Keine Ergebnisse für „{query}“ gefunden."
+  },
+  "DataboxPage": {
+    "title": "Datenbox",
+    "description": "Alles, was Sie über die Databox alias Datové schránky wissen müssen",
+    "moduleContent": "Modulinhalt folgt hier"
   }
 }

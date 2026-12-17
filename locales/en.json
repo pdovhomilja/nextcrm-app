@@ -66,7 +66,10 @@
     "storage": "Storage",
     "invoices": "Invoices",
     "campaigns": "Campaigns",
-    "targets": "Targets"
+    "targets": "Targets",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent}% ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Create new account",
@@ -112,7 +115,11 @@
       "search": "Search users...",
       "empty": "No users found."
     },
-    "pickDate": "Pick a date"
+    "pickDate": "Pick a date",
+    "loading": "Loading...",
+    "save": "Save",
+    "remove": "Remove",
+    "preview": "Preview"
   },
   "LanguageSelector": {
     "english": "English",
@@ -504,6 +511,54 @@
       "createdDescription": "Copy this token now. It will not be shown again.",
       "copy": "Copy to clipboard",
       "copied": "Copied!"
+    },
+    "noUser": "No user data.",
+    "security": {
+      "managedByProvider": "Password management is handled via your identity provider."
+    },
+    "developer": {
+      "skillTitle": "Claude Code Skill",
+      "skillIntro": "Download the SKILL.md file and place it in your <code>.claude/skills/</code> directory. It documents {count, plural, one {# MCP tool} other {all # MCP tools}} so Claude Code can interact with your CRM data.",
+      "downloadSkill": "Download SKILL.md",
+      "copyMcpConfig": "Copy MCP Config"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": { "name": "OpenAI", "description": "Used for GPT-4 enrichment and embeddings" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Used for web scraping during enrichment" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Claude models" },
+        "GROQ": { "name": "Groq", "description": "Fast inference" }
+      },
+      "enterKey": "Please enter an API key.",
+      "saved": "{provider} API key saved.",
+      "saveFailed": "Failed to save {provider} API key.",
+      "removed": "{provider} API key removed.",
+      "removeFailed": "Failed to remove {provider} API key.",
+      "placeholder": "Enter {provider} API key",
+      "systemKeyActive": "A system-wide key is active — your key is not in use.",
+      "currentKey": "Current key:"
+    },
+    "calendar": {
+      "connected": "Google Calendar connected.",
+      "callbackError": "Connection failed — ask an admin to check the server logs for [google-calendar-callback].",
+      "stateMismatch": "Sign-in verification failed (state mismatch). Please try connecting again.",
+      "noRefreshToken": "Google did not return a refresh token. Remove this app's access at myaccount.google.com/permissions, then connect again.",
+      "loadFailed": "Failed to load connections.",
+      "disconnected": "Calendar connection removed successfully.",
+      "disconnectFailed": "Disconnect failed.",
+      "title": "Calendar connections",
+      "connectGoogle": "Connect Google Calendar",
+      "empty": "No calendars connected.",
+      "twoWay": "Two-way",
+      "inboundOnly": "Inbound only",
+      "synced": "Synced {date}",
+      "waitingSync": "Waiting for first sync",
+      "needsReconnect": "Needs reconnect",
+      "needsReconnectWithError": "Needs reconnect: {error}",
+      "enableTwoWay": "Enable two-way sync",
+      "reconnect": "Reconnect",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting..."
     }
   },
   "ProfileForm": {
@@ -514,7 +569,11 @@
     "photoUpdated": "Photo updated",
     "photoUpdatedDescription": "Your profile photo has been updated.",
     "photoError": "Error",
-    "photoErrorDescription": "Something went wrong. Please try again."
+    "photoErrorDescription": "Something went wrong. Please try again.",
+    "saved": "Profile saved successfully",
+    "usernamePlaceholder": "jdoe",
+    "companyPlaceholder": "Tesla Inc.",
+    "savePhoto": "Save photo"
   },
   "PasswordChangeForm": {
     "password": "Password",
@@ -1696,7 +1755,9 @@
       "document": "Document",
       "documentName": "Document name",
       "dueDate": "Due date",
-      "priority": "Priority"
+      "priority": "Priority",
+      "stage": "Stage",
+      "source": "Source"
     },
     "errors": {
       "approvalPending": "Approval is already pending for this deal.",
@@ -2868,5 +2929,39 @@
     "activityPaymentDeleted": "Payment deleted",
     "activityUpdated": "Invoice updated",
     "activityStatusChanged": "Status changed"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM Dashboard",
+    "userTitle": "{name} — My Dashboard",
+    "userDescription": "Your personal CRM overview",
+    "totalTasks": "Total Tasks",
+    "activeOpportunities": "Active Opportunities",
+    "myLeads": "My Leads",
+    "myOpportunities": "My Opportunities",
+    "noTasks": "No tasks assigned.",
+    "noOpportunities": "No opportunities assigned.",
+    "noLeads": "No leads assigned.",
+    "lost": "Lost",
+    "stageChanged": "Opportunity stage changed",
+    "setInactive": "Opportunity has been set to inactive",
+    "inProgressTitle": "{name} — CRM Dashboard (in-progress)",
+    "salesDataDescription": "Your sales data in one place",
+    "callsOverview": "Calls overview",
+    "accountTasks": "Tasks in Accounts",
+    "meetingsOverview": "Meetings overview",
+    "leadsOverview": "Leads overview"
+  },
+  "SearchPage": {
+    "matchKeyword": "Keyword",
+    "matchSemantic": "Semantic",
+    "matchBoth": "Best Match",
+    "enterTerm": "Enter a search term above.",
+    "minChars": "Type at least 2 characters to search.",
+    "noResults": "No results found for “{query}”."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "Everything you need to know about Databox alias Datové schránky",
+    "moduleContent": "Module content here"
   }
 }

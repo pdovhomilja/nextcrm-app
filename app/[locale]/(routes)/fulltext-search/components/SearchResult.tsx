@@ -2,22 +2,25 @@
 
 import { useSearchParams, useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { isolate } from "@/i18n/isolate";
 import { EntityResultSection } from "@/components/fulltext-search/entity-result-section";
 import {
   unifiedSearch,
   type UnifiedSearchResults,
 } from "@/actions/fulltext/unified-search";
 
-const ENTITY_LABELS: Record<keyof UnifiedSearchResults, string> = {
-  accounts: "Accounts",
-  contacts: "Contacts",
-  leads: "Leads",
-  opportunities: "Opportunities",
-  projects: "Projects",
-  tasks: "Tasks",
-  users: "Users",
-  documents: "Documents",
-};
+// Labels come from the ModuleMenu namespace
+const ENTITY_LABEL_KEYS = {
+  accounts: "crm.accounts",
+  contacts: "crm.contacts",
+  leads: "crm.leads",
+  opportunities: "crm.opportunities",
+  projects: "projects",
+  tasks: "tasks",
+  users: "reportsMenu.users",
+  documents: "documents",
+} as const satisfies Record<keyof UnifiedSearchResults, string>;
 
 const ENTITY_ORDER: (keyof UnifiedSearchResults)[] = [
   "accounts",
@@ -31,6 +34,8 @@ const ENTITY_ORDER: (keyof UnifiedSearchResults)[] = [
 ];
 
 export default function SearchResult() {
+  const t = useTranslations("SearchPage");
+  const tMenu = useTranslations("ModuleMenu");
   const searchParams = useSearchParams();
   const params = useParams();
   const query = searchParams?.get("q") ?? "";
@@ -64,12 +69,12 @@ export default function SearchResult() {
   }, [query, locale, searchKey]);
 
   if (!query)
-    return <p className="text-muted-foreground">Enter a search term above.</p>;
+    return <p className="text-muted-foreground">{t("enterTerm")}</p>;
 
   if (query.trim().length < 2)
     return (
       <p className="text-muted-foreground text-sm">
-        Type at least 2 characters to search.
+        {t("minChars")}
       </p>
     );
 
@@ -89,7 +94,7 @@ export default function SearchResult() {
   if (!hasAnyResults)
     return (
       <p className="text-muted-foreground">
-        No results found for &quot;{query}&quot;.
+        {isolate(t("noResults", { query }), query)}
       </p>
     );
 
@@ -98,7 +103,7 @@ export default function SearchResult() {
       {ENTITY_ORDER.map((key) => (
         <EntityResultSection
           key={key}
-          label={ENTITY_LABELS[key]}
+          label={tMenu(ENTITY_LABEL_KEYS[key])}
           results={results[key]}
         />
       ))}

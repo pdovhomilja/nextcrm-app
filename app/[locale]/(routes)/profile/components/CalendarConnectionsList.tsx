@@ -4,6 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
+import { isolate } from "@/i18n/isolate";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 type Connection = {
   id: string;
@@ -16,23 +19,19 @@ type Connection = {
 };
 
 // Outcome of the Google OAuth callback, passed back as ?calendar=<result>.
-const CALLBACK_MESSAGES: Record<string, { tone: "success" | "error"; text: string }> = {
-  connected: { tone: "success", text: "Google Calendar connected." },
-  error: {
-    tone: "error",
-    text: "Connection failed — ask an admin to check the server logs for [google-calendar-callback].",
-  },
-  "state-mismatch": {
-    tone: "error",
-    text: "Sign-in verification failed (state mismatch). Please try connecting again.",
-  },
-  "no-refresh-token": {
-    tone: "error",
-    text: "Google did not return a refresh token. Remove this app's access at myaccount.google.com/permissions, then connect again.",
-  },
+const CALLBACK_MESSAGES: Record<
+  string,
+  { tone: "success" | "error"; key: "connected" | "callbackError" | "stateMismatch" | "noRefreshToken" }
+> = {
+  connected: { tone: "success", key: "connected" },
+  error: { tone: "error", key: "callbackError" },
+  "state-mismatch": { tone: "error", key: "stateMismatch" },
+  "no-refresh-token": { tone: "error", key: "noRefreshToken" },
 };
 
 export function CalendarConnectionsList() {
+  const t = useTranslations("ProfilePage.calendar");
+  const tCommon = useTranslations("Common");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -47,15 +46,15 @@ export function CalendarConnectionsList() {
   const load = useCallback(async () => {
     try {
       const res = await fetch("/api/profile/calendar-connections");
-      if (!res.ok) throw new Error(`Failed to load connections (${res.status})`);
+      if (!res.ok) throw new Error(String(res.status));
       setConnections((await res.json()).connections);
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load connections");
+      setError(t("loadFailed"));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void load();
@@ -66,9 +65,9 @@ export function CalendarConnectionsList() {
       const msg = CALLBACK_MESSAGES[callbackResult];
       if (msg) {
         if (msg.tone === "success") {
-          toast.success(msg.text);
+          toast.success(t(msg.key));
         } else {
-          toast.error(msg.text);
+          toast.error(t(msg.key));
         }
       }
 
@@ -78,7 +77,7 @@ export function CalendarConnectionsList() {
       const query = params.toString() ? `?${params.toString()}` : "";
       router.replace(`${pathname}${query}`, { scroll: false });
     }
-  }, [callbackResult, pathname, router, searchParams]);
+  }, [callbackResult, pathname, router, searchParams, t]);
 
   async function disconnect(id: string) {
     setDeletingId(id);
@@ -86,11 +85,11 @@ export function CalendarConnectionsList() {
       const res = await fetch(`/api/profile/calendar-connections/${id}`, {
         method: "DELETE",
       });
-      if (!res.ok) throw new Error(`Disconnect failed (${res.status})`);
-      toast.success("Calendar connection removed successfully.");
+      if (!res.ok) throw new Error(String(res.status));
+      toast.success(t("disconnected"));
       await load();
-    } catch (e) {
-      const errorMsg = e instanceof Error ? e.message : "Disconnect failed";
+    } catch {
+      const errorMsg = t("disconnectFailed");
       toast.error(errorMsg);
       setError(errorMsg);
     } finally {
@@ -122,22 +121,22 @@ export function CalendarConnectionsList() {
               : "rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
           }
         >
-          {banner.text}
+          {t(banner.key)}
         </p>
       )}
       <div className="flex items-center justify-between">
-        <h3 className="font-medium">Calendar connections</h3>
+        <h3 className="font-medium">{t("title")}</h3>
         <Button asChild size="sm">
           <a href={`/api/profile/calendar-connections/google/authorize?level=${connectLevel}`}>
-            Connect Google Calendar
+            {t("connectGoogle")}
           </a>
         </Button>
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading…</p>
+        <p className="text-sm text-muted-foreground">{tCommon("loading")}</p>
       ) : connections.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No calendars connected.</p>
+        <p className="text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
         <ul className="space-y-2">
           {connections.map((c) => (
@@ -145,12 +144,17 @@ export function CalendarConnectionsList() {
               <div>
                 <p className="text-sm font-medium">{c.accountEmail}</p>
                 <p className="text-xs text-muted-foreground">
-                  {c.scopeLevel === "readwrite" ? "Two-way · " : "Inbound only · "}
+                  {c.scopeLevel === "readwrite" ? t("twoWay") : t("inboundOnly")}{" · "}
                   {c.isActive
                     ? c.lastSyncedAt
-                      ? `Synced ${new Date(c.lastSyncedAt).toLocaleString()}`
-                      : "Waiting for first sync"
-                    : `Needs reconnect${c.lastSyncError ? `: ${c.lastSyncError}` : ""}`}
+                      ? (() => {
+                          const date = formatInAppTimeZone(c.lastSyncedAt, "YYYY-MM-DD HH:mm");
+                          return isolate(t("synced", { date }), date);
+                        })()
+                      : t("waitingSync")
+                    : c.lastSyncError
+                      ? isolate(t("needsReconnectWithError", { error: c.lastSyncError }), c.lastSyncError)
+                      : t("needsReconnect")}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -158,14 +162,14 @@ export function CalendarConnectionsList() {
                   <Button asChild size="sm" variant="secondary">
                     {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- API route that redirects to Google OAuth; needs a full page navigation */}
                     <a href="/api/profile/calendar-connections/google/authorize?level=readwrite">
-                      Enable two-way sync
+                      {t("enableTwoWay")}
                     </a>
                   </Button>
                 )}
                 {!c.isActive && (
                   <Button asChild size="sm" variant="secondary">
                     <a href={`/api/profile/calendar-connections/google/authorize?level=${c.scopeLevel === "readwrite" ? "readwrite" : "readonly"}`}>
-                      Reconnect
+                      {t("reconnect")}
                     </a>
                   </Button>
                 )}
@@ -175,7 +179,7 @@ export function CalendarConnectionsList() {
                   onClick={() => disconnect(c.id)}
                   disabled={deletingId !== null}
                 >
-                  {deletingId === c.id ? "Disconnecting..." : "Disconnect"}
+                  {deletingId === c.id ? t("disconnecting") : t("disconnect")}
                 </Button>
               </div>
             </li>

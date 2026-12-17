@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { createApiToken, getApiTokens, deleteApiToken } from "@/actions/api-tokens";
 import { listErrorText } from "@/lib/list-action-error";
 import { Button } from "@/components/ui/button";
@@ -36,7 +37,6 @@ type TokenRow = {
 export function ApiTokens() {
   const t = useTranslations("ProfilePage.apiTokens");
   const tTable = useTranslations("DataTable");
-  const locale = useLocale();
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [name, setName] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
@@ -140,9 +140,9 @@ export function ApiTokens() {
                   <TableCell className="font-mono text-sm">
                     <bdi>{TOKEN_PREFIX}{token.tokenPrefix}…</bdi>
                   </TableCell>
-                  <TableCell>{new Date(token.createdAt).toLocaleDateString(locale)}</TableCell>
+                  <TableCell>{formatInAppTimeZone(token.createdAt, "YYYY-MM-DD")}</TableCell>
                   <TableCell>
-                    {token.expiresAt ? new Date(token.expiresAt).toLocaleDateString(locale) : t("never")}
+                    {token.expiresAt ? formatInAppTimeZone(token.expiresAt, "YYYY-MM-DD") : t("never")}
                   </TableCell>
                   <TableCell>
                     <Button variant="destructive" size="sm" onClick={() => handleRevoke(token.id)}>

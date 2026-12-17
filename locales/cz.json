@@ -66,7 +66,10 @@
     "storage": "Úložiště",
     "invoices": "Faktury",
     "campaigns": "Kampaně",
-    "targets": "Cíle"
+    "targets": "Cíle",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Vytvořit nový účet",
@@ -112,7 +115,11 @@
       "search": "Hledat uživatele...",
       "empty": "Žádní uživatelé nenalezeni."
     },
-    "pickDate": "Vyberte datum"
+    "pickDate": "Vyberte datum",
+    "loading": "Načítám...",
+    "save": "Uložit",
+    "remove": "Odebrat",
+    "preview": "Náhled"
   },
   "LanguageSelector": {
     "english": "Angličtina",
@@ -504,6 +511,54 @@
       "createdDescription": "Zkopírujte si token teď. Znovu se už nezobrazí.",
       "copy": "Zkopírovat do schránky",
       "copied": "Zkopírováno"
+    },
+    "noUser": "Žádná data uživatele.",
+    "security": {
+      "managedByProvider": "Správa hesla probíhá u vašeho poskytovatele identity."
+    },
+    "developer": {
+      "skillTitle": "Skill pro Claude Code",
+      "skillIntro": "Stáhněte soubor SKILL.md a umístěte jej do adresáře <code>.claude/skills/</code>. Popisuje {count, plural, one {# nástroj MCP} few {# nástroje MCP} many {# nástroje MCP} other {# nástrojů MCP}}, aby mohl Claude Code pracovat s vašimi daty CRM.",
+      "downloadSkill": "Stáhnout SKILL.md",
+      "copyMcpConfig": "Kopírovat konfiguraci MCP"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": { "name": "OpenAI", "description": "Používá se pro obohacení pomocí GPT-4 a embeddingy" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Používá se pro scraping webu při obohacení" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Modely Claude" },
+        "GROQ": { "name": "Groq", "description": "Rychlá inference" }
+      },
+      "enterKey": "Zadejte klíč API.",
+      "saved": "Klíč API pro {provider} byl uložen.",
+      "saveFailed": "Klíč API pro {provider} se nepodařilo uložit.",
+      "removed": "Klíč API pro {provider} byl odebrán.",
+      "removeFailed": "Klíč API pro {provider} se nepodařilo odebrat.",
+      "placeholder": "Zadejte klíč API pro {provider}",
+      "systemKeyActive": "Je aktivní celosystémový klíč — váš klíč se nepoužívá.",
+      "currentKey": "Aktuální klíč:"
+    },
+    "calendar": {
+      "connected": "Kalendář Google byl připojen.",
+      "callbackError": "Připojení se nezdařilo — požádejte správce, aby zkontroloval serverové logy pro [google-calendar-callback].",
+      "stateMismatch": "Ověření přihlášení se nezdařilo (neshoda stavu). Zkuste se připojit znovu.",
+      "noRefreshToken": "Google nevrátil obnovovací token. Odeberte přístup této aplikace na myaccount.google.com/permissions a poté se připojte znovu.",
+      "loadFailed": "Připojení se nepodařilo načíst.",
+      "disconnected": "Připojení kalendáře bylo úspěšně odebráno.",
+      "disconnectFailed": "Odpojení se nezdařilo.",
+      "title": "Připojené kalendáře",
+      "connectGoogle": "Připojit Kalendář Google",
+      "empty": "Žádné připojené kalendáře.",
+      "twoWay": "Obousměrně",
+      "inboundOnly": "Pouze příchozí",
+      "synced": "Synchronizováno {date}",
+      "waitingSync": "Čeká se na první synchronizaci",
+      "needsReconnect": "Vyžaduje opětovné připojení",
+      "needsReconnectWithError": "Vyžaduje opětovné připojení: {error}",
+      "enableTwoWay": "Zapnout obousměrnou synchronizaci",
+      "reconnect": "Připojit znovu",
+      "disconnect": "Odpojit",
+      "disconnecting": "Odpojování..."
     }
   },
   "ProfileForm": {
@@ -514,7 +569,11 @@
     "photoUpdated": "Fotografie aktualizována",
     "photoUpdatedDescription": "Vaše profilová fotografie byla aktualizována.",
     "photoError": "Chyba",
-    "photoErrorDescription": "Něco se pokazilo. Zkuste to prosím znovu."
+    "photoErrorDescription": "Něco se pokazilo. Zkuste to prosím znovu.",
+    "saved": "Profil byl úspěšně uložen",
+    "usernamePlaceholder": "jnovak",
+    "companyPlaceholder": "Acme s.r.o.",
+    "savePhoto": "Uložit fotku"
   },
   "PasswordChangeForm": {
     "password": "Heslo",
@@ -1696,7 +1755,9 @@
       "document": "Dokument",
       "documentName": "Název dokumentu",
       "dueDate": "Termín splnění",
-      "priority": "Priorita"
+      "priority": "Priorita",
+      "stage": "Fáze",
+      "source": "Zdroj"
     },
     "errors": {
       "approvalPending": "Schválení této obchodní příležitosti již čeká na vyřízení.",
@@ -2868,5 +2929,39 @@
     "activityPaymentDeleted": "Platba smazána",
     "activityUpdated": "Faktura upravena",
     "activityStatusChanged": "Stav změněn"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM přehled",
+    "userTitle": "{name} — Můj přehled",
+    "userDescription": "Váš osobní přehled CRM",
+    "totalTasks": "Úkoly celkem",
+    "activeOpportunities": "Aktivní příležitosti",
+    "myLeads": "Moje leady",
+    "myOpportunities": "Moje příležitosti",
+    "noTasks": "Nemáte přiřazené žádné úkoly.",
+    "noOpportunities": "Nemáte přiřazené žádné příležitosti.",
+    "noLeads": "Nemáte přiřazené žádné leady.",
+    "lost": "Ztraceno",
+    "stageChanged": "Fáze příležitosti byla změněna",
+    "setInactive": "Příležitost byla nastavena jako neaktivní",
+    "inProgressTitle": "{name} — CRM přehled (rozpracováno)",
+    "salesDataDescription": "Vaše obchodní data na jednom místě",
+    "callsOverview": "Přehled hovorů",
+    "accountTasks": "Úkoly ve firmách",
+    "meetingsOverview": "Přehled schůzek",
+    "leadsOverview": "Přehled leadů"
+  },
+  "SearchPage": {
+    "matchKeyword": "Klíčové slovo",
+    "matchSemantic": "Sémantické",
+    "matchBoth": "Nejlepší shoda",
+    "enterTerm": "Zadejte hledaný výraz výše.",
+    "minChars": "Pro vyhledávání zadejte alespoň 2 znaky.",
+    "noResults": "Pro „{query}“ nebyly nalezeny žádné výsledky."
+  },
+  "DataboxPage": {
+    "title": "Datové schránky",
+    "description": "Vše, co potřebujete vědět o Databoxu neboli datových schránkách",
+    "moduleContent": "Zde bude obsah modulu"
   }
 }

@@ -66,7 +66,10 @@
     "storage": "Lagring",
     "invoices": "Fakturaer",
     "campaigns": "Kampanjer",
-    "targets": "Mål"
+    "targets": "Mål",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Opprett ny konto",
@@ -112,7 +115,11 @@
       "search": "Søk etter brukere...",
       "empty": "Fant ingen brukere."
     },
-    "pickDate": "Velg dato"
+    "pickDate": "Velg dato",
+    "loading": "Laster...",
+    "save": "Lagre",
+    "remove": "Fjern",
+    "preview": "Forhåndsvisning"
   },
   "LanguageSelector": {
     "english": "Engelsk",
@@ -504,6 +511,54 @@
       "createdDescription": "Kopier tokenet nå. Det vises ikke igjen.",
       "copy": "Kopier til utklippstavlen",
       "copied": "Kopiert!"
+    },
+    "noUser": "Ingen brukerdata.",
+    "security": {
+      "managedByProvider": "Passordadministrasjon håndteres av identitetsleverandøren din."
+    },
+    "developer": {
+      "skillTitle": "Claude Code-skill",
+      "skillIntro": "Last ned filen SKILL.md og legg den i mappen <code>.claude/skills/</code>. Den dokumenterer {count, plural, one {# MCP-verktøy} other {alle # MCP-verktøy}}, slik at Claude Code kan arbeide med CRM-dataene dine.",
+      "downloadSkill": "Last ned SKILL.md",
+      "copyMcpConfig": "Kopier MCP-konfigurasjon"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": { "name": "OpenAI", "description": "Brukes til GPT-4-berikelse og embeddings" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Brukes til web scraping under berikelse" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Claude-modeller" },
+        "GROQ": { "name": "Groq", "description": "Rask inferens" }
+      },
+      "enterKey": "Skriv inn en API-nøkkel.",
+      "saved": "API-nøkkelen for {provider} er lagret.",
+      "saveFailed": "Kunne ikke lagre API-nøkkelen for {provider}.",
+      "removed": "API-nøkkelen for {provider} er fjernet.",
+      "removeFailed": "Kunne ikke fjerne API-nøkkelen for {provider}.",
+      "placeholder": "Skriv inn API-nøkkel for {provider}",
+      "systemKeyActive": "En systemomfattende nøkkel er aktiv – nøkkelen din brukes ikke.",
+      "currentKey": "Gjeldende nøkkel:"
+    },
+    "calendar": {
+      "connected": "Google Kalender er koblet til.",
+      "callbackError": "Tilkoblingen mislyktes – be en administrator om å sjekke serverloggene for [google-calendar-callback].",
+      "stateMismatch": "Påloggingsverifiseringen mislyktes (tilstand samsvarer ikke). Prøv å koble til på nytt.",
+      "noRefreshToken": "Google returnerte ingen oppdateringstoken. Fjern appens tilgang på myaccount.google.com/permissions, og koble til på nytt.",
+      "loadFailed": "Kunne ikke laste tilkoblinger.",
+      "disconnected": "Kalendertilkoblingen ble fjernet.",
+      "disconnectFailed": "Frakobling mislyktes.",
+      "title": "Kalendertilkoblinger",
+      "connectGoogle": "Koble til Google Kalender",
+      "empty": "Ingen kalendere er koblet til.",
+      "twoWay": "Toveis",
+      "inboundOnly": "Kun innkommende",
+      "synced": "Synkronisert {date}",
+      "waitingSync": "Venter på første synkronisering",
+      "needsReconnect": "Må kobles til på nytt",
+      "needsReconnectWithError": "Må kobles til på nytt: {error}",
+      "enableTwoWay": "Slå på toveis synkronisering",
+      "reconnect": "Koble til på nytt",
+      "disconnect": "Koble fra",
+      "disconnecting": "Kobler fra ..."
     }
   },
   "ProfileForm": {
@@ -514,7 +569,11 @@
     "photoUpdated": "Bildet er oppdatert",
     "photoUpdatedDescription": "Profilbildet ditt er oppdatert.",
     "photoError": "Feil",
-    "photoErrorDescription": "Noe gikk galt. Prøv igjen."
+    "photoErrorDescription": "Noe gikk galt. Prøv igjen.",
+    "saved": "Profilen ble lagret",
+    "usernamePlaceholder": "onordmann",
+    "companyPlaceholder": "Acme AS",
+    "savePhoto": "Lagre bilde"
   },
   "PasswordChangeForm": {
     "password": "Passord",
@@ -1696,7 +1755,9 @@
       "document": "Dokument",
       "documentName": "Dokumentnavn",
       "dueDate": "Frist",
-      "priority": "Prioritet"
+      "priority": "Prioritet",
+      "stage": "Fase",
+      "source": "Kilde"
     },
     "errors": {
       "approvalPending": "Det ligger allerede en godkjenning til behandling for denne salgsmuligheten.",
@@ -2868,5 +2929,39 @@
     "activityPaymentDeleted": "Betaling slettet",
     "activityUpdated": "Faktura oppdatert",
     "activityStatusChanged": "Status endret"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-oversikt",
+    "userTitle": "{name} — Min oversikt",
+    "userDescription": "Din personlige CRM-oversikt",
+    "totalTasks": "Oppgaver totalt",
+    "activeOpportunities": "Aktive salgsmuligheter",
+    "myLeads": "Mine leads",
+    "myOpportunities": "Mine salgsmuligheter",
+    "noTasks": "Ingen oppgaver tildelt.",
+    "noOpportunities": "Ingen salgsmuligheter tildelt.",
+    "noLeads": "Ingen leads tildelt.",
+    "lost": "Tapt",
+    "stageChanged": "Fasen for salgsmuligheten er endret",
+    "setInactive": "Salgsmuligheten er satt til inaktiv",
+    "inProgressTitle": "{name} — CRM-oversikt (under arbeid)",
+    "salesDataDescription": "Salgsdataene dine på ett sted",
+    "callsOverview": "Samtaleoversikt",
+    "accountTasks": "Oppgaver i firmaer",
+    "meetingsOverview": "Møteoversikt",
+    "leadsOverview": "Lead-oversikt"
+  },
+  "SearchPage": {
+    "matchKeyword": "Nøkkelord",
+    "matchSemantic": "Semantisk",
+    "matchBoth": "Beste treff",
+    "enterTerm": "Skriv inn et søkeord ovenfor.",
+    "minChars": "Skriv minst 2 tegn for å søke.",
+    "noResults": "Ingen resultater for «{query}»."
+  },
+  "DataboxPage": {
+    "title": "Databoks",
+    "description": "Alt du trenger å vite om Databox, også kalt Datové schránky",
+    "moduleContent": "Modulinnhold kommer her"
   }
 }

@@ -66,7 +66,10 @@
     "storage": "Зберігання",
     "invoices": "Рахунки",
     "campaigns": "Кампанії",
-    "targets": "Цілі"
+    "targets": "Цілі",
+    "storageActual": "{actual} МБ",
+    "storageUsage": "{percent}% ({actual} МБ)",
+    "storageLimit": "{limit} МБ"
   },
   "RegisterComponent": {
     "cardTitle": "Створити новий обліковий запис",
@@ -112,7 +115,11 @@
       "search": "Шукати користувачів...",
       "empty": "Користувачів не знайдено."
     },
-    "pickDate": "Виберіть дату"
+    "pickDate": "Виберіть дату",
+    "loading": "Завантаження...",
+    "save": "Зберегти",
+    "remove": "Видалити",
+    "preview": "Попередній перегляд"
   },
   "LanguageSelector": {
     "english": "Англійська",
@@ -504,6 +511,54 @@
       "createdDescription": "Скопіюйте токен зараз. Він більше не відображатиметься.",
       "copy": "Копіювати в буфер обміну",
       "copied": "Скопійовано!"
+    },
+    "noUser": "Немає даних користувача.",
+    "security": {
+      "managedByProvider": "Керування паролем здійснюється через вашого постачальника ідентифікації."
+    },
+    "developer": {
+      "skillTitle": "Skill для Claude Code",
+      "skillIntro": "Завантажте файл SKILL.md і помістіть його в каталог <code>.claude/skills/</code>. Він описує {count, plural, one {# інструмент MCP} few {# інструменти MCP} many {# інструментів MCP} other {# інструмента MCP}}, щоб Claude Code міг працювати з вашими даними CRM.",
+      "downloadSkill": "Завантажити SKILL.md",
+      "copyMcpConfig": "Копіювати конфігурацію MCP"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": { "name": "OpenAI", "description": "Використовується для збагачення даних GPT-4 та embeddings" },
+        "FIRECRAWL": { "name": "Firecrawl", "description": "Використовується для скрапінгу вебу під час збагачення" },
+        "ANTHROPIC": { "name": "Anthropic", "description": "Моделі Claude" },
+        "GROQ": { "name": "Groq", "description": "Швидкий інференс" }
+      },
+      "enterKey": "Введіть ключ API.",
+      "saved": "Ключ API для {provider} збережено.",
+      "saveFailed": "Не вдалося зберегти ключ API для {provider}.",
+      "removed": "Ключ API для {provider} видалено.",
+      "removeFailed": "Не вдалося видалити ключ API для {provider}.",
+      "placeholder": "Введіть ключ API для {provider}",
+      "systemKeyActive": "Активний загальносистемний ключ — ваш ключ не використовується.",
+      "currentKey": "Поточний ключ:"
+    },
+    "calendar": {
+      "connected": "Google Calendar підключено.",
+      "callbackError": "Не вдалося підключитися — попросіть адміністратора перевірити журнали сервера для [google-calendar-callback].",
+      "stateMismatch": "Не вдалося підтвердити вхід (невідповідність стану). Спробуйте підключитися ще раз.",
+      "noRefreshToken": "Google не повернув токен оновлення. Видаліть доступ цього застосунку на myaccount.google.com/permissions, а потім підключіться знову.",
+      "loadFailed": "Не вдалося завантажити підключення.",
+      "disconnected": "Підключення календаря успішно видалено.",
+      "disconnectFailed": "Не вдалося відключити.",
+      "title": "Підключені календарі",
+      "connectGoogle": "Підключити Google Calendar",
+      "empty": "Немає підключених календарів.",
+      "twoWay": "Двосторонньо",
+      "inboundOnly": "Лише вхідна синхронізація",
+      "synced": "Синхронізовано {date}",
+      "waitingSync": "Очікування першої синхронізації",
+      "needsReconnect": "Потрібне повторне підключення",
+      "needsReconnectWithError": "Потрібне повторне підключення: {error}",
+      "enableTwoWay": "Увімкнути двосторонню синхронізацію",
+      "reconnect": "Підключити знову",
+      "disconnect": "Відключити",
+      "disconnecting": "Відключення..."
     }
   },
   "ProfileForm": {
@@ -514,7 +569,11 @@
     "photoUpdated": "Фото оновлено",
     "photoUpdatedDescription": "Ваше фото профілю було оновлено.",
     "photoError": "Помилка",
-    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз."
+    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
+    "saved": "Профіль успішно збережено",
+    "usernamePlaceholder": "ipetrenko",
+    "companyPlaceholder": "ТОВ «Акме»",
+    "savePhoto": "Зберегти фото"
   },
   "PasswordChangeForm": {
     "password": "Пароль",
@@ -1696,7 +1755,9 @@
       "document": "Документ",
       "documentName": "Назва документа",
       "dueDate": "Термін виконання",
-      "priority": "Пріоритет"
+      "priority": "Пріоритет",
+      "stage": "Етап",
+      "source": "Джерело"
     },
     "errors": {
       "approvalPending": "Погодження для цієї можливості продажу вже очікує розгляду.",
@@ -2868,5 +2929,39 @@
     "activityPaymentDeleted": "Платіж видалено",
     "activityUpdated": "Рахунок оновлено",
     "activityStatusChanged": "Статус змінено"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-панель",
+    "userTitle": "{name} — Моя панель",
+    "userDescription": "Ваш особистий огляд CRM",
+    "totalTasks": "Усього завдань",
+    "activeOpportunities": "Активні можливості",
+    "myLeads": "Мої ліди",
+    "myOpportunities": "Мої можливості",
+    "noTasks": "Немає призначених завдань.",
+    "noOpportunities": "Немає призначених можливостей.",
+    "noLeads": "Немає призначених лідів.",
+    "lost": "Втрачено",
+    "stageChanged": "Етап можливості змінено",
+    "setInactive": "Можливість позначено як неактивну",
+    "inProgressTitle": "{name} — CRM-панель (у розробці)",
+    "salesDataDescription": "Ваші дані про продажі в одному місці",
+    "callsOverview": "Огляд дзвінків",
+    "accountTasks": "Завдання в компаніях",
+    "meetingsOverview": "Огляд зустрічей",
+    "leadsOverview": "Огляд лідів"
+  },
+  "SearchPage": {
+    "matchKeyword": "Ключове слово",
+    "matchSemantic": "Семантичний",
+    "matchBoth": "Найкращий збіг",
+    "enterTerm": "Введіть пошуковий запит вище.",
+    "minChars": "Введіть щонайменше 2 символи для пошуку.",
+    "noResults": "За запитом «{query}» нічого не знайдено."
+  },
+  "DataboxPage": {
+    "title": "Скринька даних",
+    "description": "Усе, що потрібно знати про Databox, або Datové schránky",
+    "moduleContent": "Тут буде вміст модуля"
   }
 }
