@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { SimilarRecordsDrawer } from "@/components/crm/similar-records-drawer";
 
@@ -12,12 +13,13 @@ interface FindSimilarButtonProps {
 }
 
 export function FindSimilarButton({ entityType, recordId }: FindSimilarButtonProps) {
+  const t = useTranslations("CrmSimilar");
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
-        Find Similar
+        {t("findSimilar")}
       </Button>
       <SimilarRecordsDrawer
         entityType={entityType}

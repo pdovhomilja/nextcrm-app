@@ -65,17 +65,19 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
   const actorUser = await requireAuthenticated({ partner: true });
   const actor = { type: "user" as const, userId: actorUser.id, role: actorUser.role };
   const [pluginTabs, pluginPanels] = await Promise.all([getAccountTabs(actorUser.role), getAccountPanels(actorUser.role)]);
+  const t = await getTranslations("CrmAccountDetail");
+  const td = await getTranslations("CrmDetail");
   const account: crm_Accounts | null = await getAccount(accountId);
   // Before the other reads, which would query with an id that may not exist or be malformed.
   if (!account) {
     // An archived account, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedAccount(accountId);
-    if (!archived) return <div>Account not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const ta = await getTranslations("CrmAccountForm");
     const tc = await getTranslations("Common");
     const a = archived.record;
     return (
-      <Container title={`Account: ${a.name}`} description={"Everything you need to know about sales potential"}>
+      <Container title={t("pageTitle", { name: a.name })} description={td("pageDescription")}>
         <ArchivedRecordView
           archived={archived}
           recordId={a.id}
@@ -119,13 +121,13 @@ const AccountDetailPage = async (props: AccountDetailPageProps) => {
 
   return (
     <Container
-      title={`Account: ${account?.name}`}
-      description={"Everything you need to know about sales potential"}
+      title={t("pageTitle", { name: account.name })}
+      description={td("pageDescription")}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
           <TabsTrigger value="orders">{to("ordersTab")}</TabsTrigger>
           {await Promise.all(pluginTabs.map(async ({ plugin, tab }) => {
             const tp = await getTranslations(`plugins.${plugin.definition.id}` as never);

@@ -49,7 +49,12 @@
     "AuditLog.field.social_twitter",
     "AuditLog.field.social_x",
     "AuditLog.field.social_youtube",
-    "CrmLineItemForm.sku"
+    "CrmLineItemForm.sku",
+    "CrmDetail.idLabel",
+    "CrmDetail.fax",
+    "CrmAccountDetail.partner",
+    "CrmContactDetail.instagram",
+    "CrmLeadDetail.pageTitle"
   ],
   "de": [
     "RootLayout.title",
@@ -155,7 +160,16 @@
     "CrmLineItemForm.name",
     "ActivityForm.status",
     "DocumentDetail.version",
-    "DocumentDetail.versionN"
+    "DocumentDetail.versionN",
+    "CrmDetail.idLabel",
+    "CrmDetail.status",
+    "CrmDetail.fax",
+    "CrmDetail.website",
+    "CrmAccountDetail.partner",
+    "CrmContactDetail.instagram",
+    "CrmContactDetail.tags",
+    "CrmLeadDetail.pageTitle",
+    "CrmLeadDetail.name"
   ],
   "nb": [
     "RootLayout.title",
@@ -232,7 +246,14 @@
     "CrmLineItemForm.sku",
     "ActivityForm.type",
     "ActivityForm.status",
-    "DocumentDetail.type"
+    "DocumentDetail.type",
+    "CrmDetail.idLabel",
+    "CrmDetail.status",
+    "CrmDetail.type",
+    "CrmAccountDetail.partner",
+    "CrmAccountDetail.colStart",
+    "CrmContactDetail.instagram",
+    "CrmLeadDetail.pageTitle"
   ],
   "uk": [
     "RootLayout.title",
@@ -267,7 +288,9 @@
     "AuditLog.field.social_tiktok",
     "AuditLog.field.social_twitter",
     "AuditLog.field.social_x",
-    "AuditLog.field.social_youtube"
+    "AuditLog.field.social_youtube",
+    "CrmDetail.idLabel",
+    "CrmContactDetail.instagram"
   ],
   "ar": [
     "RootLayout.title",
@@ -300,6 +323,7 @@
     "AuditLog.field.social_tiktok",
     "AuditLog.field.social_twitter",
     "AuditLog.field.social_x",
-    "AuditLog.field.social_youtube"
+    "AuditLog.field.social_youtube",
+    "CrmContactDetail.instagram"
   ]
 }

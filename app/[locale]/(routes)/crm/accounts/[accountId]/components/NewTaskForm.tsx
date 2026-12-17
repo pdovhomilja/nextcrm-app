@@ -37,6 +37,7 @@ import { CalendarIcon } from "lucide-react";
 
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
 
 import React, { useState } from "react";
@@ -58,6 +59,7 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
   const router = useRouter();
   const t = useTranslations("CrmTaskForm");
   const c = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
   const v = useTranslations("Validation");
   const locale = useLocale();
 
@@ -85,12 +87,12 @@ const NewTaskForm = ({ account, onFinish }: NewTaskFormProps) => {
     try {
       const result = await createTask(data);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success(t("createSuccess", { title: data.title }));
       }
-    } catch (error: any) {
-      toast.error(error?.message ?? t("createFailed"));
+    } catch {
+      toast.error(t("createFailed"));
     } finally {
       setIsLoading(false);
       onFinish();
