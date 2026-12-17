@@ -1699,7 +1699,7 @@
       "priority": "Пріоритет"
     },
     "errors": {
-      "approvalPending": "Погодження для цієї можливості вже очікує розгляду.",
+      "approvalPending": "Погодження для цієї можливості продажу вже очікує розгляду.",
       "alreadyApproved": "Цю можливість продажу вже погоджено.",
       "unauthorized": "Ви не ввійшли в систему",
       "forbidden": "Немає дозволу",
@@ -2602,11 +2602,6 @@
     "notFound": "Договір не знайдено",
     "pageTitle": "Договір: {title}",
     "pageDescription": "Статус: {status}",
-    "status": {
-      "NOTSTARTED": "Не розпочато",
-      "INPROGRESS": "Виконується",
-      "SIGNED": "Підписано"
-    },
     "lineItems": "Позиції",
     "copyFromOpportunity": "Копіювати з можливості продажу",
     "copyTitle": "Копіювати позиції з можливості продажу",
@@ -2626,7 +2621,6 @@
     "productInformation": "Інформація про продукт",
     "pricing": "Ціни",
     "margin": "Маржа",
-    "taxRate": "Ставка податку",
     "recurring": "Регулярний",
     "yes": "Так",
     "no": "Ні",

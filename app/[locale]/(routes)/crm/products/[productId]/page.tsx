@@ -1,4 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { Decimal } from "@prisma/client/runtime/client";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { Badge } from "@/components/ui/badge";
 import { requireAuthenticated } from "@/lib/authz";
@@ -43,6 +46,7 @@ const ProductPage = async (props: ProductDetailPageProps) => {
     if (!archived) return <div>{tp("notFound")}</div>;
     const tc = await getTranslations("Common");
     const p = archived.record;
+    const locale = intlLocale(appLocale(await getLocale()));
     return (
       <Container title={tp("pageTitle", { name: p.name })} description={tp("pageDescription", { status: t(`status.${p.status}`) })}>
         <ArchivedRecordView
@@ -54,7 +58,7 @@ const ProductPage = async (props: ProductDetailPageProps) => {
             { label: t("form.sku"), value: p.sku },
             { label: t("form.type"), value: t(`type.${p.type}`) },
             { label: t("form.category"), value: p.category?.name },
-            { label: t("form.unitPrice"), value: `${p.unit_price.toString()} ${p.currency}` },
+            { label: t("form.unitPrice"), value: formatCurrency(new Decimal(p.unit_price.toString()), p.currency || "EUR", locale) },
             { label: tc("description"), value: p.description },
           ]}
         />

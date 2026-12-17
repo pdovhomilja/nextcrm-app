@@ -2602,11 +2602,6 @@
     "notFound": "Avtalen ble ikke funnet",
     "pageTitle": "Avtale: {title}",
     "pageDescription": "Status: {status}",
-    "status": {
-      "NOTSTARTED": "Ikke startet",
-      "INPROGRESS": "Pågår",
-      "SIGNED": "Signert"
-    },
     "lineItems": "Linjer",
     "copyFromOpportunity": "Kopier fra salgsmulighet",
     "copyTitle": "Kopier linjer fra salgsmulighet",
@@ -2626,7 +2621,6 @@
     "productInformation": "Produktinformasjon",
     "pricing": "Priser",
     "margin": "Margin",
-    "taxRate": "Avgiftssats",
     "recurring": "Gjentakende",
     "yes": "Ja",
     "no": "Nei",

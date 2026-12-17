@@ -14,7 +14,10 @@ import { getOpportunity } from "@/actions/crm/get-opportunity";
 import { getArchivedOpportunity } from "@/actions/crm/get-archived-opportunity";
 import { restoreOpportunity } from "@/actions/crm/opportunities/restore-opportunity";
 import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { Decimal } from "@prisma/client/runtime/client";
 import { getContactsByOpportunityId } from "@/actions/crm/get-contacts-by-opportunityId";
 import { getDocumentsByOpportunityId } from "@/actions/documents/get-documents-by-opportunityId";
 import { getAccountsByOpportunityId } from "@/actions/crm/get-accounts-by-opportunityId";
@@ -46,6 +49,7 @@ const OpportunityView = async (
     const tf = await getTranslations("CrmOpportunityForm");
     const tc = await getTranslations("Common");
     const o = archived.record;
+    const locale = intlLocale(appLocale(await getLocale()));
     const name = o.name ?? "";
     return (
       <Container title={t("pageTitle", { name })} description={t("pageDescription", { description: o.description ?? "" })}>
@@ -57,8 +61,8 @@ const OpportunityView = async (
           fields={[
             { label: tf("assignedAccount"), value: o.assigned_account?.name },
             { label: tf("saleStage"), value: o.assigned_sales_stage?.name },
-            { label: tf("budget"), value: [o.budget.toString(), o.currency].filter(Boolean).join(" ") },
-            { label: tf("expectedRevenue"), value: [o.expected_revenue.toString(), o.currency].filter(Boolean).join(" ") },
+            { label: tf("budget"), value: formatCurrency(new Decimal(o.budget.toString()), o.currency || "EUR", locale) },
+            { label: tf("expectedRevenue"), value: formatCurrency(new Decimal(o.expected_revenue.toString()), o.currency || "EUR", locale) },
             { label: tf("closeDate"), value: o.close_date?.toISOString().slice(0, 10) },
             { label: tf("nextStep"), value: o.next_step },
             { label: tc("assignedTo"), value: o.assigned_to_user?.name },

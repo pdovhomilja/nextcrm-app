@@ -2602,11 +2602,6 @@
     "notFound": "Vertrag nicht gefunden",
     "pageTitle": "Vertrag: {title}",
     "pageDescription": "Status: {status}",
-    "status": {
-      "NOTSTARTED": "Nicht begonnen",
-      "INPROGRESS": "In Bearbeitung",
-      "SIGNED": "Unterzeichnet"
-    },
     "lineItems": "Positionen",
     "copyFromOpportunity": "Aus Verkaufschance kopieren",
     "copyTitle": "Positionen aus Verkaufschance kopieren",
@@ -2626,7 +2621,6 @@
     "productInformation": "Produktinformationen",
     "pricing": "Preise",
     "margin": "Marge",
-    "taxRate": "Steuersatz",
     "recurring": "Wiederkehrend",
     "yes": "Ja",
     "no": "Nein",

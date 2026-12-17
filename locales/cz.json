@@ -2602,11 +2602,6 @@
     "notFound": "Smlouva nenalezena",
     "pageTitle": "Smlouva: {title}",
     "pageDescription": "Stav: {status}",
-    "status": {
-      "NOTSTARTED": "Nezahájeno",
-      "INPROGRESS": "Probíhá",
-      "SIGNED": "Podepsáno"
-    },
     "lineItems": "Položky",
     "copyFromOpportunity": "Kopírovat z obchodní příležitosti",
     "copyTitle": "Kopírovat položky z obchodní příležitosti",
@@ -2626,8 +2621,7 @@
     "productInformation": "Informace o produktu",
     "pricing": "Ceny",
     "margin": "Marže",
-    "taxRate": "Sazba daně",
-    "recurring": "Opakovaný",
+    "recurring": "Opakující se",
     "yes": "Ano",
     "no": "Ne",
     "noAccounts": "K tomuto produktu zatím nejsou přiřazeny žádné účty.",

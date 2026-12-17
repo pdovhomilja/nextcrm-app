@@ -169,7 +169,7 @@ export async function BasicView({ data }: OppsViewProps) {
                 {t("expectedCloseDate")}
               </p>
               <p className="text-sm text-muted-foreground">
-                {formatInAppTimeZone(data.close_date, "YYYY-MM-DD")}
+                {data.close_date ? formatInAppTimeZone(data.close_date, "YYYY-MM-DD") : td("notAvailable")}
               </p>
             </div>
           </div>

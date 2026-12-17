@@ -3,7 +3,10 @@ import { getContract } from "@/actions/crm/get-contract";
 import { getArchivedContract } from "@/actions/crm/get-archived-contract";
 import { restoreContract } from "@/actions/crm/contracts/restore-contract";
 import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { Decimal } from "@prisma/client/runtime/client";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 import { getProductsFull } from "@/actions/crm/products/get-products";
 import { serializeDecimalsList } from "@/lib/serialize-decimals";
@@ -35,15 +38,17 @@ const ContractPage = async (props: ContractDetailPageProps) => {
     const tf = await getTranslations("CrmContractForm");
     const tc = await getTranslations("Common");
     const c = archived.record;
+    const locale = intlLocale(appLocale(await getLocale()));
+    const tcs = await getTranslations("CrmPage");
     return (
-      <Container title={t("pageTitle", { title: c.title })} description={t("pageDescription", { status: t(`status.${c.status}`) })}>
+      <Container title={t("pageTitle", { title: c.title })} description={t("pageDescription", { status: tcs(`contracts.status.${c.status}`) })}>
         <ArchivedRecordView
           archived={archived}
           recordId={c.id}
           name={c.title}
           restore={restoreContract}
           fields={[
-            { label: tf("value"), value: [c.value.toString(), c.currency].filter(Boolean).join(" ") },
+            { label: tf("value"), value: formatCurrency(new Decimal(c.value.toString()), c.currency || "EUR", locale) },
             { label: tf("account"), value: c.assigned_account?.name },
             { label: tf("startDate"), value: c.startDate?.toISOString().slice(0, 10) },
             { label: tf("endDate"), value: c.endDate?.toISOString().slice(0, 10) },

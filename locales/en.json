@@ -2602,11 +2602,6 @@
     "notFound": "Contract not found",
     "pageTitle": "Contract: {title}",
     "pageDescription": "Status: {status}",
-    "status": {
-      "NOTSTARTED": "Not started",
-      "INPROGRESS": "In progress",
-      "SIGNED": "Signed"
-    },
     "lineItems": "Line items",
     "copyFromOpportunity": "Copy from opportunity",
     "copyTitle": "Copy line items from opportunity",
@@ -2626,7 +2621,6 @@
     "productInformation": "Product information",
     "pricing": "Pricing",
     "margin": "Margin",
-    "taxRate": "Tax rate",
     "recurring": "Recurring",
     "yes": "Yes",
     "no": "No",

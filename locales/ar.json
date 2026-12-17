@@ -2706,11 +2706,6 @@
     "notFound": "لم يتم العثور على العقد",
     "pageTitle": "العقد: {title}",
     "pageDescription": "الحالة: {status}",
-    "status": {
-      "NOTSTARTED": "لم يبدأ",
-      "INPROGRESS": "قيد التنفيذ",
-      "SIGNED": "موقّع"
-    },
     "lineItems": "البنود",
     "copyFromOpportunity": "نسخ من فرصة بيع",
     "copyTitle": "نسخ البنود من فرصة بيع",
@@ -2730,7 +2725,6 @@
     "productInformation": "معلومات المنتج",
     "pricing": "التسعير",
     "margin": "الهامش",
-    "taxRate": "نسبة الضريبة",
     "recurring": "متكرر",
     "yes": "نعم",
     "no": "لا",

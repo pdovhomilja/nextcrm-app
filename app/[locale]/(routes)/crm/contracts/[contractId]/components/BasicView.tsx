@@ -37,6 +37,7 @@ const statusVariant: Record<string, "default" | "secondary" | "destructive"> = {
 
 export async function BasicView({ data }: BasicViewProps) {
   const t = await getTranslations("CrmContractDetail");
+  const tcs = await getTranslations("CrmPage");
   const td = await getTranslations("CrmDetail");
   const tf = await getTranslations("CrmContractForm");
   const tc = await getTranslations("Common");
@@ -63,7 +64,7 @@ export async function BasicView({ data }: BasicViewProps) {
               <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
             <Badge variant={statusVariant[data.status] ?? "secondary"}>
-              {t(`status.${data.status}`)}
+              {tcs(`contracts.status.${data.status}`)}
             </Badge>
           </div>
         </CardHeader>

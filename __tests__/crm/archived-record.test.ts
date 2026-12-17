@@ -17,6 +17,7 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
 jest.mock("next-intl/server", () => ({
   getTranslations: async (namespace: string) => (key: string) => `${namespace}.${key}`,
+  getLocale: async () => "en",
   getFormatter: async () => ({ dateTime: (d: Date) => d.toISOString() }),
 }));
 jest.mock("@/lib/auth-client", () => ({}));
