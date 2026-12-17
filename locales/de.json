@@ -1801,12 +1801,11 @@
       "addLineItem": "Die Position konnte nicht hinzugefügt werden",
       "updateLineItem": "Die Position konnte nicht aktualisiert werden",
       "removeLineItem": "Die Position konnte nicht entfernt werden",
-      "targetNotFound": "Ziel nicht gefunden",
       "createDealFromTarget": "Aus dem Ziel konnte keine Opportunity erstellt werden",
       "invalidInput": "Ungültige Eingabe",
       "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
       "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
-      "campaignSendStatus": "Die Kampagne kann im Status „{status}“ nicht gesendet werden"
+      "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden"
     }
   },
   "CampaignsPage": {
@@ -1987,14 +1986,12 @@
     },
     "detail": {
       "pause": "Pausieren",
-      "openRate": "Öffnungsrate",
-      "clickRate": "Klickrate",
       "steps": {
         "title": "Kampagnenschritte",
         "initialSend": "Erstversand",
         "followUp": "Folge-E-Mail {n}",
         "template": "Vorlage: {name}",
-        "initial": "initial",
+        "initial": "Erstversand",
         "delayDays": "+{days} {days, plural, one {Tag} other {Tage}}",
         "nonOpeners": "Nur Nichtöffner",
         "allRecipients": "Alle Empfänger",
@@ -2006,9 +2003,7 @@
       },
       "recipients": {
         "searchPlaceholder": "Name oder E-Mail suchen...",
-        "name": "Name",
         "email": "E-Mail",
-        "status": "Status",
         "opened": "Geöffnet",
         "clicked": "Geklickt",
         "empty": "Keine Empfänger gefunden.",
@@ -2017,6 +2012,8 @@
     },
     "recipientStatus": {
       "queued": "In Warteschlange",
+      "sent": "Gesendet",
+      "sending": "Wird gesendet",
       "delivered": "Zugestellt",
       "bounced": "Unzustellbar",
       "failed": "Fehlgeschlagen"
@@ -2033,7 +2030,6 @@
         "name": "Kampagnenname *",
         "namePlaceholder": "z. B. Produktansprache Q2",
         "nameRequired": "Kampagnenname ist erforderlich",
-        "description": "Beschreibung",
         "descriptionPlaceholder": "Optionale Beschreibung...",
         "fromName": "Absendername",
         "fromNamePlaceholder": "z. B. Anna von Acme",
@@ -2089,32 +2085,25 @@
       "aiPrompt": "Beschreiben Sie die gewünschte E-Mail",
       "aiPromptPlaceholder": "z. B. Eine herzliche Ansprache, die unser SaaS-Produkt einem B2B-Interessenten vorstellt und den ROI-Nutzen hervorhebt",
       "body": "E-Mail-Text",
-      "edit": "Bearbeiten",
       "preview": "Vorschau",
       "rendering": "Vorschau wird erstellt...",
       "previewTitle": "E-Mail-Vorschau",
-      "saving": "Wird gespeichert...",
+      "linkPrompt": "URL eingeben",
+      "mergeTagsHint": "Verfügbare Merge-Tags: {tags}",
       "update": "Vorlage aktualisieren",
       "save": "Vorlage speichern",
-      "cancel": "Abbrechen",
       "saveFailed": "Vorlage konnte nicht gespeichert werden"
     },
     "targetDetail": {
       "title": "Zieldetails: {name}",
       "description": "Alles Wissenswerte über dieses Ziel",
-      "notFound": "Ziel nicht gefunden",
       "lastUpdated": "Zuletzt aktualisiert",
-      "status": "Status",
-      "active": "Aktiv",
-      "inactive": "Inaktiv",
       "tags": "Tags:",
       "contactInfo": "Kontaktinformationen",
-      "social": "Soziale Netzwerke",
       "notes": "Notizen",
       "contacts": "Kontakte",
       "convertToDeal": "In Deal umwandeln",
-      "converted": "Ziel umgewandelt – Deal erstellt.",
-      "convertFailed": "Das Ziel konnte nicht umgewandelt werden."
+      "converted": "Ziel umgewandelt – Deal erstellt."
     }
   },
   "Enrichment": {

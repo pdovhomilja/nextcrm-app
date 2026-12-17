@@ -176,11 +176,7 @@
     "ProjectDashboardCards.chat",
     "InvoiceDetail.details",
     "InvoiceDetail.bank",
-    "CampaignsPage.detail.steps.initial",
-    "CampaignsPage.detail.recipients.name",
-    "CampaignsPage.detail.recipients.status",
     "CampaignsPage.wizard.steps.details",
-    "CampaignsPage.targetDetail.status",
     "CampaignsPage.targetDetail.tags"
   ],
   "nb": [
@@ -270,9 +266,7 @@
     "CrmProductDetail.pageDescription",
     "CrmProductDetail.margin",
     "ProjectDashboardCards.chat",
-    "InvoiceDetail.bank",
-    "CampaignsPage.detail.recipients.status",
-    "CampaignsPage.targetDetail.status"
+    "InvoiceDetail.bank"
   ],
   "uk": [
     "RootLayout.title",

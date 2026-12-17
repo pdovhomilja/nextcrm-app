@@ -98,8 +98,8 @@ test.describe("Campaign Creation Wizard", () => {
     // Click "Choose Existing" tab
     await page.getByRole("tab", { name: /Choose Existing/i }).click();
 
-    // Should see either template buttons or "No templates yet." message
-    const noTemplates = page.getByText("No templates yet.");
+    // Should see either template buttons or "No templates found" message
+    const noTemplates = page.getByText("No templates found");
     const templateButton = page.locator(
       '[role="tabpanel"] button.text-start'
     ).first();

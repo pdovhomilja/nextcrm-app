@@ -23,6 +23,7 @@ type Props = {
 
 export function Step1Details({ initialData, onNext }: Props) {
   const t = useTranslations("CampaignsPage");
+  const tCommon = useTranslations("Common");
   const [name, setName] = useState(initialData.name ?? "");
   const [description, setDescription] = useState(
     initialData.description ?? ""
@@ -60,7 +61,7 @@ export function Step1Details({ initialData, onNext }: Props) {
         {error && <p className="text-sm text-destructive">{error}</p>}
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="description">{t("wizard.details.description")}</Label>
+        <Label htmlFor="description">{tCommon("description")}</Label>
         <Textarea
           id="description"
           value={description}

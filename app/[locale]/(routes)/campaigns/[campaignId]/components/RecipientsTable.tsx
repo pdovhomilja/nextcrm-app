@@ -26,8 +26,8 @@ const STATUS_COLORS: Record<string, string> = {
 
 const STATUS_KEYS = {
   queued: "recipientStatus.queued",
-  sending: "status.sending",
-  sent: "status.sent",
+  sending: "recipientStatus.sending",
+  sent: "recipientStatus.sent",
   delivered: "recipientStatus.delivered",
   bounced: "recipientStatus.bounced",
   failed: "recipientStatus.failed",
@@ -37,6 +37,7 @@ const STATUS_KEYS = {
 // A recipient has a row per email. `total` also counts those a campaign has no send for yet.
 export default function RecipientsTable({ sends, total }: { sends: Send[]; total: number }) {
   const t = useTranslations("CampaignsPage");
+  const tTable = useTranslations("DataTable");
   const statusLabel = (s: string) => (s in STATUS_KEYS ? t(STATUS_KEYS[s as keyof typeof STATUS_KEYS]) : s);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -78,7 +79,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr>
-              {[t("detail.recipients.name"), t("detail.recipients.email"), t("detail.recipients.status"), t("detail.recipients.opened"), t("detail.recipients.clicked"), t("recipientStatus.bounced")].map((h) => (
+              {[tTable("columns.name"), t("detail.recipients.email"), tTable("columns.status"), t("detail.recipients.opened"), t("detail.recipients.clicked"), t("recipientStatus.bounced")].map((h) => (
                 <th
                   key={h}
                   className="px-3 py-2 text-start font-medium text-muted-foreground"
@@ -97,7 +98,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
                     : "—"}
                 </td>
                 <td className="px-3 py-2 text-muted-foreground">{s.email}</td>
-                <td className={`px-3 py-2 font-medium capitalize ${STATUS_COLORS[s.status] ?? ""}`}>
+                <td className={`px-3 py-2 font-medium ${STATUS_COLORS[s.status] ?? ""}`}>
                   {statusLabel(s.status)}
                 </td>
                 <td className="px-3 py-2">{s.opened_at ? "✓" : "–"}</td>

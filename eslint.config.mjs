@@ -10,6 +10,7 @@ const TRANSLATED_FILES = [
   "app/[[]locale]/(routes)/components/menu-items/*.tsx",
   "app/[[]locale]/(routes)/admin/_components/AdminSidebarNav.tsx",
   "components/CommandComponent.tsx",
+  "components/campaigns/TipTapEditor.tsx",
   "components/CurrencySwitcher.tsx",
   "components/SetLanguage.tsx",
   "components/ThemeToggle.tsx",

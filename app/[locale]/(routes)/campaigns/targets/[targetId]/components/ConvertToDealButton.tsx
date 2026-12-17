@@ -26,7 +26,7 @@ const ConvertToDealButton = ({ targetId }: { targetId: string }) => {
         router.push(`/crm/opportunities/${res.opportunityId}`);
       }
     } catch (error) {
-      toast.error(t("convertFailed"));
+      toast.error(tError("errors.convertTarget"));
     } finally {
       setIsLoading(false);
     }

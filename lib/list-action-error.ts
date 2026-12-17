@@ -109,7 +109,6 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to update line item", "updateLineItem"],
   ["Failed to remove line item", "removeLineItem"],
   ["Invalid input", "invalidInput"],
-  ["Target not found", "targetNotFound"],
   ["Failed to create opportunity from target", "createDealFromTarget"],
   ["Campaign has no first step (step 0)", "campaignNoFirstStep"],
   ["No OpenAI API key configured. Add one in Profile → LLMs.", "noOpenAiKey"],
@@ -131,6 +130,12 @@ export function listErrorText(t: ListTranslator, message: string): string {
   if (message.startsWith(SEND_STATUS)) return t("errors.campaignSendStatus", { status: message.slice(SEND_STATUS.length) });
   const key = KEY_BY_MESSAGE.get(message);
   return key ? t(`errors.${key}`) : message;
+}
+
+/** The translated text of a message the map knows; any other message (a provider's own text) gives `fallback`. */
+export function mappedErrorText(t: ListTranslator, message: string, fallback: string): string {
+  const mapped = message.startsWith(UNKNOWN_FIELDS) || message.startsWith(SEND_STATUS) || KEY_BY_MESSAGE.has(message);
+  return mapped ? listErrorText(t, message) : fallback;
 }
 
 /** The text to show for a failed API response. The routes answer with `{ error }` as JSON or with plain text. */

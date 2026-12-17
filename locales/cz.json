@@ -1801,12 +1801,11 @@
       "addLineItem": "Položku se nepodařilo přidat",
       "updateLineItem": "Položku se nepodařilo upravit",
       "removeLineItem": "Položku se nepodařilo odebrat",
-      "targetNotFound": "Cíl nebyl nalezen",
       "createDealFromTarget": "Z cíle se nepodařilo vytvořit příležitost",
       "invalidInput": "Neplatný vstup",
       "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
       "noOpenAiKey": "Není nastaven žádný klíč OpenAI API. Přidejte jej v Profil → LLM.",
-      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status}"
+      "campaignSendStatus": "Kampaň nelze odeslat ve stavu: {status, select, draft {koncept} scheduled {naplánováno} sending {odesílá se} sent {odesláno} no_recipients {bez příjemců} paused {pozastaveno} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1987,8 +1986,6 @@
     },
     "detail": {
       "pause": "Pozastavit",
-      "openRate": "Míra otevření",
-      "clickRate": "Míra prokliků",
       "steps": {
         "title": "Kroky kampaně",
         "initialSend": "První odeslání",
@@ -2006,9 +2003,7 @@
       },
       "recipients": {
         "searchPlaceholder": "Hledat jméno nebo e-mail...",
-        "name": "Jméno",
         "email": "E-mail",
-        "status": "Stav",
         "opened": "Otevřeno",
         "clicked": "Prokliknuto",
         "empty": "Nebyli nalezeni žádní příjemci.",
@@ -2017,6 +2012,8 @@
     },
     "recipientStatus": {
       "queued": "Ve frontě",
+      "sent": "Odesláno",
+      "sending": "Odesílá se",
       "delivered": "Doručeno",
       "bounced": "Nedoručitelné",
       "failed": "Selhalo"
@@ -2033,7 +2030,6 @@
         "name": "Název kampaně *",
         "namePlaceholder": "např. Oslovení k produktu Q2",
         "nameRequired": "Název kampaně je povinný",
-        "description": "Popis",
         "descriptionPlaceholder": "Volitelný popis...",
         "fromName": "Jméno odesílatele",
         "fromNamePlaceholder": "např. Jana ze společnosti Acme",
@@ -2089,32 +2085,25 @@
       "aiPrompt": "Popište e-mail, který chcete",
       "aiPromptPlaceholder": "např. Vlídný oslovovací e-mail představující náš SaaS produkt B2B zájemci se zaměřením na přínosy pro návratnost",
       "body": "Tělo e-mailu",
-      "edit": "Upravit",
       "preview": "Náhled",
       "rendering": "Vytvářím náhled...",
       "previewTitle": "Náhled e-mailu",
-      "saving": "Ukládám...",
+      "linkPrompt": "Zadejte URL",
+      "mergeTagsHint": "Dostupné merge tagy: {tags}",
       "update": "Aktualizovat šablonu",
       "save": "Uložit šablonu",
-      "cancel": "Zrušit",
       "saveFailed": "Šablonu se nepodařilo uložit"
     },
     "targetDetail": {
       "title": "Detail cíle: {name}",
       "description": "Vše, co potřebujete o tomto cíli vědět",
-      "notFound": "Cíl nebyl nalezen",
       "lastUpdated": "Naposledy upraveno",
-      "status": "Stav",
-      "active": "Aktivní",
-      "inactive": "Neaktivní",
       "tags": "Štítky:",
       "contactInfo": "Kontaktní údaje",
-      "social": "Sociální sítě",
       "notes": "Poznámky",
       "contacts": "Kontakty",
       "convertToDeal": "Převést na obchod",
-      "converted": "Cíl byl převeden, obchod byl vytvořen.",
-      "convertFailed": "Cíl se nepodařilo převést."
+      "converted": "Cíl byl převeden, obchod byl vytvořen."
     }
   },
   "Enrichment": {

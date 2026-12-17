@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TipTapEditor } from "@/components/campaigns/TipTapEditor";
 import { createTemplate } from "@/actions/campaigns/templates/create-template";
 import { updateTemplate } from "@/actions/campaigns/templates/update-template";
-import { listErrorText } from "@/lib/list-action-error";
+import { listErrorText, mappedErrorText } from "@/lib/list-action-error";
 import { generateTemplate } from "@/actions/campaigns/templates/generate-template";
 import { previewTemplate } from "@/actions/campaigns/templates/preview-template";
 
@@ -31,9 +31,10 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
   const router = useRouter();
   const tTable = useTranslations("DataTable");
   const t = useTranslations("CampaignsPage");
+  const tCommon = useTranslations("Common");
+  const tInvoice = useTranslations("InvoicesPage.form");
   const failureText = (err: unknown, fallback: string) => {
-    const message = err instanceof Error ? listErrorText(tTable, err.message) : "";
-    return err instanceof Error && message !== err.message ? message : fallback;
+    return mappedErrorText(tTable, err instanceof Error ? err.message : "", fallback);
   };
   const isEditing = !!templateId;
 
@@ -155,7 +156,7 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="description">{t("wizard.details.description")}</Label>
+          <Label htmlFor="description">{tCommon("description")}</Label>
           <Textarea
             id="description"
             value={description}
@@ -204,7 +205,7 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
         <Label>{t("templateEditor.body")}</Label>
         <Tabs defaultValue="edit" onValueChange={handleBodyTabChange}>
           <TabsList>
-            <TabsTrigger value="edit">{t("templateEditor.edit")}</TabsTrigger>
+            <TabsTrigger value="edit">{tTable("actions.edit")}</TabsTrigger>
             <TabsTrigger value="preview">{t("templateEditor.preview")}</TabsTrigger>
           </TabsList>
           <TabsContent value="edit">
@@ -230,14 +231,14 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
       {/* Actions */}
       <div className="flex gap-3">
         <Button onClick={handleSave} disabled={isSaving}>
-          {isSaving ? t("templateEditor.saving") : isEditing ? t("templateEditor.update") : t("templateEditor.save")}
+          {isSaving ? tInvoice("saving") : isEditing ? t("templateEditor.update") : t("templateEditor.save")}
         </Button>
         <Button
           type="button"
           variant="outline"
           onClick={() => router.push("/campaigns/templates")}
         >
-          {t("templateEditor.cancel")}
+          {tCommon("cancel")}
         </Button>
       </div>
     </div>

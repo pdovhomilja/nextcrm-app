@@ -1801,12 +1801,11 @@
       "addLineItem": "Failed to add line item",
       "updateLineItem": "Failed to update line item",
       "removeLineItem": "Failed to remove line item",
-      "targetNotFound": "Target not found",
       "createDealFromTarget": "Failed to create opportunity from target",
       "invalidInput": "Invalid input",
       "campaignNoFirstStep": "Campaign has no first step (step 0)",
       "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
-      "campaignSendStatus": "Cannot send campaign in status: {status}"
+      "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1987,8 +1986,6 @@
     },
     "detail": {
       "pause": "Pause",
-      "openRate": "Open Rate",
-      "clickRate": "Click Rate",
       "steps": {
         "title": "Campaign Steps",
         "initialSend": "Initial Send",
@@ -2006,9 +2003,7 @@
       },
       "recipients": {
         "searchPlaceholder": "Search name or email...",
-        "name": "Name",
         "email": "Email",
-        "status": "Status",
         "opened": "Opened",
         "clicked": "Clicked",
         "empty": "No recipients found.",
@@ -2017,6 +2012,8 @@
     },
     "recipientStatus": {
       "queued": "Queued",
+      "sent": "Sent",
+      "sending": "Sending",
       "delivered": "Delivered",
       "bounced": "Bounced",
       "failed": "Failed"
@@ -2033,7 +2030,6 @@
         "name": "Campaign Name *",
         "namePlaceholder": "e.g. Q2 Product Outreach",
         "nameRequired": "Campaign name is required",
-        "description": "Description",
         "descriptionPlaceholder": "Optional description...",
         "fromName": "From Name",
         "fromNamePlaceholder": "e.g. Jane from Acme",
@@ -2089,32 +2085,25 @@
       "aiPrompt": "Describe the email you want",
       "aiPromptPlaceholder": "e.g. A warm outreach email introducing our SaaS product to a B2B prospect, focusing on ROI benefits",
       "body": "Email Body",
-      "edit": "Edit",
       "preview": "Preview",
       "rendering": "Rendering preview...",
       "previewTitle": "Email preview",
-      "saving": "Saving...",
+      "linkPrompt": "Enter URL",
+      "mergeTagsHint": "Available merge tags: {tags}",
       "update": "Update Template",
       "save": "Save Template",
-      "cancel": "Cancel",
       "saveFailed": "Failed to save template"
     },
     "targetDetail": {
       "title": "Target detail view: {name}",
       "description": "Everything you need to know about this target",
-      "notFound": "Target not found",
       "lastUpdated": "Last updated",
-      "status": "Status",
-      "active": "Active",
-      "inactive": "Inactive",
       "tags": "Tags:",
       "contactInfo": "Contact information",
-      "social": "Social networks",
       "notes": "Notes",
       "contacts": "Contacts",
       "convertToDeal": "Convert to deal",
-      "converted": "Target converted — deal created.",
-      "convertFailed": "Failed to convert target."
+      "converted": "Target converted — deal created."
     }
   },
   "Enrichment": {

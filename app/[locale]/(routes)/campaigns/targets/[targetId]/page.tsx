@@ -9,13 +9,14 @@ import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRec
 const TargetViewPage = async (props: any) => {
   const params = await props.params;
   const t = await getTranslations("CampaignsPage");
+  const tTable = await getTranslations("DataTable");
   const { targetId } = params;
   const target: any = await getTarget(targetId);
 
   if (!target) {
     // An archived target, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedTarget(targetId);
-    if (!archived) return <div>{t("targetDetail.notFound")}</div>;
+    if (!archived) return <div>{tTable("errors.targetNotFound")}</div>;
     const record = archived.record;
     const name = [record.first_name, record.last_name].filter(Boolean).join(" ");
     return (

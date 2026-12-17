@@ -8,6 +8,7 @@ type CampaignWithData = NonNullable<Awaited<ReturnType<typeof getCampaign>>>;
 
 export default async function CampaignDetail({ campaign }: { campaign: CampaignWithData }) {
   const t = await getTranslations("CampaignsPage");
+  const tReports = await getTranslations("ReportsPage.campaigns");
   const sends = campaign.sends;
   const totalSent = sends.filter((s) => ["sent", "delivered", "bounced"].includes(s.status)).length;
   const delivered = sends.filter((s) => s.status === "delivered").length;
@@ -64,15 +65,15 @@ export default async function CampaignDetail({ campaign }: { campaign: CampaignW
       {/* Stats row */}
       <div className="grid grid-cols-5 gap-4">
         {[
-          { label: t("status.sent"), value: totalSent },
+          { label: t("recipientStatus.sent"), value: totalSent },
           { label: t("recipientStatus.delivered"), value: delivered },
-          { label: t("detail.openRate"), value: `${openRate}%` },
-          { label: t("detail.clickRate"), value: `${clickRate}%` },
+          { label: tReports("openRate"), value: `${openRate}%` },
+          { label: tReports("clickRate"), value: `${clickRate}%` },
           { label: t("recipientStatus.bounced"), value: bounced },
         ].map(({ label, value }) => (
           <div key={label} className="bg-muted/30 rounded-lg p-4 text-center">
             <div className="text-2xl font-bold">{value}</div>
-            <div className="text-xs text-muted-foreground mt-1 capitalize">{label}</div>
+            <div className="text-xs text-muted-foreground mt-1">{label}</div>
           </div>
         ))}
       </div>

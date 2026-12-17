@@ -19,6 +19,7 @@ import {
   Globe,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { isolate } from "@/i18n/isolate";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import Link from "next/link";
 import { EnvelopeClosedIcon } from "@radix-ui/react-icons";
@@ -45,7 +46,10 @@ interface TargetBasicViewProps {
 
 export async function BasicView({ data }: TargetBasicViewProps) {
   const t = await getTranslations("CampaignsPage");
-  if (!data) return <div>{t("targetDetail.notFound")}</div>;
+  const td = await getTranslations("CrmDetail");
+  const tTable = await getTranslations("DataTable");
+  const tSocial = await getTranslations("CrmContactDetail");
+  if (!data) return <div>{tTable("errors.targetNotFound")}</div>;
 
   return (
     <div className="pb-3 space-y-5">
@@ -56,7 +60,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <CardTitle>
                 {data.first_name} {data.last_name}
               </CardTitle>
-              <CardDescription>{t("targetLists.id")} {data.id}</CardDescription>
+              <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <EnrichButton targetId={data.id} />
@@ -152,9 +156,9 @@ export async function BasicView({ data }: TargetBasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">{t("targetDetail.status")}</p>
+                  <p className="text-sm font-medium leading-none">{td("status")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.status ? t("targetDetail.active") : t("targetDetail.inactive")}
+                    {data.status ? td("active") : td("inactive")}
                   </p>
                 </div>
               </div>
@@ -220,7 +224,7 @@ export async function BasicView({ data }: TargetBasicViewProps) {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>{t("targetDetail.social")}</CardTitle>
+            <CardTitle>{tSocial("socialNetworks")}</CardTitle>
           </CardHeader>
           <CardContent className="gap-1">
             <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">

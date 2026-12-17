@@ -1801,12 +1801,11 @@
       "addLineItem": "Не вдалося додати позицію",
       "updateLineItem": "Не вдалося оновити позицію",
       "removeLineItem": "Не вдалося видалити позицію",
-      "targetNotFound": "Ціль не знайдено",
       "createDealFromTarget": "Не вдалося створити можливість із цілі",
       "invalidInput": "Недійсні дані",
       "campaignNoFirstStep": "У кампанії немає першого кроку (крок 0)",
       "noOpenAiKey": "Ключ OpenAI API не налаштовано. Додайте його в Профіль → LLM.",
-      "campaignSendStatus": "Неможливо надіслати кампанію зі статусом: {status}"
+      "campaignSendStatus": "Неможливо надіслати кампанію зі статусом: {status, select, draft {чернетка} scheduled {заплановано} sending {надсилається} sent {надіслано} no_recipients {немає одержувачів} paused {призупинено} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1987,8 +1986,6 @@
     },
     "detail": {
       "pause": "Призупинити",
-      "openRate": "Частка відкриттів",
-      "clickRate": "Частка кліків",
       "steps": {
         "title": "Кроки кампанії",
         "initialSend": "Перше надсилання",
@@ -2006,9 +2003,7 @@
       },
       "recipients": {
         "searchPlaceholder": "Пошук за іменем або e-mail...",
-        "name": "Ім'я",
         "email": "E-mail",
-        "status": "Статус",
         "opened": "Відкрито",
         "clicked": "Натиснуто",
         "empty": "Одержувачів не знайдено.",
@@ -2017,6 +2012,8 @@
     },
     "recipientStatus": {
       "queued": "У черзі",
+      "sent": "Надіслано",
+      "sending": "Надсилається",
       "delivered": "Доставлено",
       "bounced": "Не доставлено",
       "failed": "Помилка"
@@ -2033,7 +2030,6 @@
         "name": "Назва кампанії *",
         "namePlaceholder": "напр. Презентація продукту Q2",
         "nameRequired": "Назва кампанії обов'язкова",
-        "description": "Опис",
         "descriptionPlaceholder": "Необов'язковий опис...",
         "fromName": "Ім'я відправника",
         "fromNamePlaceholder": "напр. Марія з Acme",
@@ -2089,32 +2085,25 @@
       "aiPrompt": "Опишіть лист, який вам потрібен",
       "aiPromptPlaceholder": "напр. Теплий лист, що представляє наш SaaS-продукт B2B-клієнту й підкреслює вигоди щодо окупності",
       "body": "Текст листа",
-      "edit": "Редагувати",
       "preview": "Попередній перегляд",
       "rendering": "Створення перегляду...",
       "previewTitle": "Попередній перегляд листа",
-      "saving": "Збереження...",
+      "linkPrompt": "Введіть URL",
+      "mergeTagsHint": "Доступні теги злиття: {tags}",
       "update": "Оновити шаблон",
       "save": "Зберегти шаблон",
-      "cancel": "Скасувати",
       "saveFailed": "Не вдалося зберегти шаблон"
     },
     "targetDetail": {
       "title": "Деталі цілі: {name}",
       "description": "Усе, що потрібно знати про цю ціль",
-      "notFound": "Ціль не знайдено",
       "lastUpdated": "Востаннє оновлено",
-      "status": "Статус",
-      "active": "Активна",
-      "inactive": "Неактивна",
       "tags": "Теги:",
       "contactInfo": "Контактна інформація",
-      "social": "Соціальні мережі",
       "notes": "Нотатки",
       "contacts": "Контакти",
       "convertToDeal": "Перетворити на угоду",
-      "converted": "Ціль перетворено — угоду створено.",
-      "convertFailed": "Не вдалося перетворити ціль."
+      "converted": "Ціль перетворено — угоду створено."
     }
   },
   "Enrichment": {

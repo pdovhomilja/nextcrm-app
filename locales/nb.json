@@ -1801,12 +1801,11 @@
       "addLineItem": "Kunne ikke legge til linjen",
       "updateLineItem": "Kunne ikke oppdatere linjen",
       "removeLineItem": "Kunne ikke fjerne linjen",
-      "targetNotFound": "Fant ikke målet",
       "createDealFromTarget": "Kunne ikke opprette en mulighet fra målet",
       "invalidInput": "Ugyldig inndata",
       "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
       "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
-      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status}"
+      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status, select, draft {utkast} scheduled {planlagt} sending {sendes} sent {sendt} no_recipients {ingen mottakere} paused {satt på pause} other {{status}}}"
     }
   },
   "CampaignsPage": {
@@ -1987,8 +1986,6 @@
     },
     "detail": {
       "pause": "Sett på pause",
-      "openRate": "Åpningsrate",
-      "clickRate": "Klikkrate",
       "steps": {
         "title": "Kampanjetrinn",
         "initialSend": "Første utsendelse",
@@ -2006,9 +2003,7 @@
       },
       "recipients": {
         "searchPlaceholder": "Søk etter navn eller e-post...",
-        "name": "Navn",
         "email": "E-post",
-        "status": "Status",
         "opened": "Åpnet",
         "clicked": "Klikket",
         "empty": "Ingen mottakere funnet.",
@@ -2017,6 +2012,8 @@
     },
     "recipientStatus": {
       "queued": "I kø",
+      "sent": "Sendt",
+      "sending": "Sendes",
       "delivered": "Levert",
       "bounced": "Returnert",
       "failed": "Mislyktes"
@@ -2033,7 +2030,6 @@
         "name": "Kampanjenavn *",
         "namePlaceholder": "f.eks. Produktkontakt Q2",
         "nameRequired": "Kampanjenavn er påkrevd",
-        "description": "Beskrivelse",
         "descriptionPlaceholder": "Valgfri beskrivelse...",
         "fromName": "Avsendernavn",
         "fromNamePlaceholder": "f.eks. Kari fra Acme",
@@ -2089,32 +2085,25 @@
       "aiPrompt": "Beskriv e-posten du ønsker",
       "aiPromptPlaceholder": "f.eks. En vennlig e-post som presenterer SaaS-produktet vårt for en B2B-kunde, med fokus på avkastning",
       "body": "E-posttekst",
-      "edit": "Rediger",
       "preview": "Forhåndsvisning",
       "rendering": "Lager forhåndsvisning...",
       "previewTitle": "Forhåndsvisning av e-post",
-      "saving": "Lagrer...",
+      "linkPrompt": "Skriv inn URL",
+      "mergeTagsHint": "Tilgjengelige flettekoder: {tags}",
       "update": "Oppdater mal",
       "save": "Lagre mal",
-      "cancel": "Avbryt",
       "saveFailed": "Kunne ikke lagre malen"
     },
     "targetDetail": {
       "title": "Målvisning: {name}",
       "description": "Alt du trenger å vite om dette målet",
-      "notFound": "Fant ikke målet",
       "lastUpdated": "Sist oppdatert",
-      "status": "Status",
-      "active": "Aktiv",
-      "inactive": "Inaktiv",
       "tags": "Etiketter:",
       "contactInfo": "Kontaktinformasjon",
-      "social": "Sosiale nettverk",
       "notes": "Notater",
       "contacts": "Kontakter",
       "convertToDeal": "Konverter til avtale",
-      "converted": "Målet er konvertert – avtale opprettet.",
-      "convertFailed": "Kunne ikke konvertere målet."
+      "converted": "Målet er konvertert – avtale opprettet."
     }
   },
   "Enrichment": {

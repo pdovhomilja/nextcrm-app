@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -180,7 +180,7 @@ const getColumns = (t: ReturnType<typeof useTranslations>): ColumnDef<Template>[
     cell: ({ row }) => (
       <div className="w-[90px]">
         {row.getValue("created_on")
-          ? moment(row.getValue("created_on")).format("YY-MM-DD")
+          ? formatInAppTimeZone(row.getValue("created_on"), "YYYY-MM-DD")
           : "—"}
       </div>
     ),

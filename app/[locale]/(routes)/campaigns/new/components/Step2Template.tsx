@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TipTapEditor } from "@/components/campaigns/TipTapEditor";
-import { listErrorText } from "@/lib/list-action-error";
+import { mappedErrorText } from "@/lib/list-action-error";
 import { generateTemplate } from "@/actions/campaigns/templates/generate-template";
 
 type Template = {
@@ -61,9 +61,7 @@ export function Step2Template({
       setJson(result.json);
       setSubject(result.subject);
     } catch (e: unknown) {
-      // A mapped message is shown translated; any other one (a provider's own text) gives the general failure.
-      const message = e instanceof Error ? listErrorText(tError, e.message) : "";
-      setError(e instanceof Error && message !== e.message ? message : t("wizard.template.generationFailed"));
+      setError(mappedErrorText(tError, e instanceof Error ? e.message : "", t("wizard.template.generationFailed")));
     } finally {
       setIsGenerating(false);
     }
