@@ -175,7 +175,13 @@
     "CrmProductDetail.pageDescription",
     "ProjectDashboardCards.chat",
     "InvoiceDetail.details",
-    "InvoiceDetail.bank"
+    "InvoiceDetail.bank",
+    "CampaignsPage.detail.steps.initial",
+    "CampaignsPage.detail.recipients.name",
+    "CampaignsPage.detail.recipients.status",
+    "CampaignsPage.wizard.steps.details",
+    "CampaignsPage.targetDetail.status",
+    "CampaignsPage.targetDetail.tags"
   ],
   "nb": [
     "RootLayout.title",
@@ -264,7 +270,9 @@
     "CrmProductDetail.pageDescription",
     "CrmProductDetail.margin",
     "ProjectDashboardCards.chat",
-    "InvoiceDetail.bank"
+    "InvoiceDetail.bank",
+    "CampaignsPage.detail.recipients.status",
+    "CampaignsPage.targetDetail.status"
   ],
   "uk": [
     "RootLayout.title",

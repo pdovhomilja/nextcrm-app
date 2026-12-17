@@ -1801,6 +1801,7 @@
       "addLineItem": "Kunne ikke legge til linjen",
       "updateLineItem": "Kunne ikke oppdatere linjen",
       "removeLineItem": "Kunne ikke fjerne linjen",
+      "targetNotFound": "Fant ikke målet",
       "createDealFromTarget": "Kunne ikke opprette en mulighet fra målet",
       "invalidInput": "Ugyldig inndata",
       "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",

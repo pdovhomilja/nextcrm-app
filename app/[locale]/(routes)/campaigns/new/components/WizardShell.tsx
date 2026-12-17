@@ -102,20 +102,20 @@ export function WizardShell({
 
       // The campaign already exists: on a refusal or failure show why it was
       // not sent and open it, so a second submit cannot create a duplicate.
-      let result: { error?: string } | undefined;
-      let notSent = false;
+      let failure: string | undefined;
       try {
-        if (merged.send_now) {
-          result = await sendCampaignNow(campaign.id);
-        } else if (merged.scheduled_at) {
-          result = await scheduleCampaign(campaign.id, merged.scheduled_at);
-        }
+        const result = merged.send_now
+          ? await sendCampaignNow(campaign.id)
+          : merged.scheduled_at
+            ? await scheduleCampaign(campaign.id, merged.scheduled_at)
+            : undefined;
+        if (result && "error" in result) failure = listErrorText(tError, String(result.error));
       } catch {
-        notSent = true;
+        failure = t("wizard.savedNotSent");
       }
 
-      if (notSent || (result && "error" in result)) {
-        toast.error(notSent ? t("wizard.savedNotSent") : listErrorText(tError, String(result?.error)));
+      if (failure) {
+        toast.error(failure);
         router.push(`/campaigns/${campaign.id}`);
         return;
       }

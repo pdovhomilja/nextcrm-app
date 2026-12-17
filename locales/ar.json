@@ -1905,6 +1905,7 @@
       "addLineItem": "تعذّرت إضافة البند",
       "updateLineItem": "تعذّر تحديث البند",
       "removeLineItem": "تعذّرت إزالة البند",
+      "targetNotFound": "لم يتم العثور على الهدف",
       "createDealFromTarget": "تعذّر إنشاء فرصة من الهدف",
       "invalidInput": "إدخال غير صالح",
       "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",

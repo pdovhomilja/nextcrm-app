@@ -1801,6 +1801,7 @@
       "addLineItem": "Die Position konnte nicht hinzugefügt werden",
       "updateLineItem": "Die Position konnte nicht aktualisiert werden",
       "removeLineItem": "Die Position konnte nicht entfernt werden",
+      "targetNotFound": "Ziel nicht gefunden",
       "createDealFromTarget": "Aus dem Ziel konnte keine Opportunity erstellt werden",
       "invalidInput": "Ungültige Eingabe",
       "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",

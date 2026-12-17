@@ -253,7 +253,7 @@ const SCOPED = [
   ["lead", getArchivedLead, getLead, restoreLead, LEAD, "crm_Leads", LeadDetailPage, "leadId", "CrmLeadDetail.notFound"],
   ["opportunity", getArchivedOpportunity, getOpportunity, restoreOpportunity, OPP, "crm_Opportunities", OpportunityView, "opportunityId", "CrmOpportunityDetail.notFound"],
   ["contract", getArchivedContract, getContract, restoreContract, CTR, "crm_Contracts", ContractPage, "contractId", "CrmContractDetail.notFound"],
-  ["target", getArchivedTarget, getTarget, restoreTarget, TGT, "crm_Targets", TargetViewPage, "targetId", "Target not found"],
+  ["target", getArchivedTarget, getTarget, restoreTarget, TGT, "crm_Targets", TargetViewPage, "targetId", "CampaignsPage.targetDetail.notFound"],
   ["target_list", getArchivedTargetList, getTargetList, restoreTargetList, TL, "crm_TargetLists", TargetListViewPage, "targetListId", "CampaignsPage.targetLists.notFound"],
 ] as const;
 

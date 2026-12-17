@@ -1801,6 +1801,7 @@
       "addLineItem": "Failed to add line item",
       "updateLineItem": "Failed to update line item",
       "removeLineItem": "Failed to remove line item",
+      "targetNotFound": "Target not found",
       "createDealFromTarget": "Failed to create opportunity from target",
       "invalidInput": "Invalid input",
       "campaignNoFirstStep": "Campaign has no first step (step 0)",

@@ -109,7 +109,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to update line item", "updateLineItem"],
   ["Failed to remove line item", "removeLineItem"],
   ["Invalid input", "invalidInput"],
-  ["Target not found", "notFound"],
+  ["Target not found", "targetNotFound"],
   ["Failed to create opportunity from target", "createDealFromTarget"],
   ["Campaign has no first step (step 0)", "campaignNoFirstStep"],
   ["No OpenAI API key configured. Add one in Profile → LLMs.", "noOpenAiKey"],

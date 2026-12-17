@@ -1801,6 +1801,7 @@
       "addLineItem": "Не вдалося додати позицію",
       "updateLineItem": "Не вдалося оновити позицію",
       "removeLineItem": "Не вдалося видалити позицію",
+      "targetNotFound": "Ціль не знайдено",
       "createDealFromTarget": "Не вдалося створити можливість із цілі",
       "invalidInput": "Недійсні дані",
       "campaignNoFirstStep": "У кампанії немає першого кроку (крок 0)",

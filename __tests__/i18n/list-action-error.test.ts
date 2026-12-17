@@ -123,6 +123,12 @@ describe("listErrorText", () => {
     expect(texts.every(Boolean)).toBe(true);
   });
 
+  it("translates the errors of the campaign wizard and the target conversion", () => {
+    ["Invalid input", "Campaign has no first step (step 0)", "Target not found", "Failed to create opportunity from target",
+      "No OpenAI API key configured. Add one in Profile → LLMs.", "Cannot send campaign in status: sending"].forEach(expectTranslated);
+    expect(listErrorText(t("cz"), "Cannot send campaign in status: sending")).toContain("sending");
+  });
+
   it("shows a message it does not know, such as a plugin rule, as it is", () => {
     expect(listErrorText(t("cz"), "Účet má otevřené faktury")).toBe("Účet má otevřené faktury");
   });

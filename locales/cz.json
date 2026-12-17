@@ -1801,6 +1801,7 @@
       "addLineItem": "Položku se nepodařilo přidat",
       "updateLineItem": "Položku se nepodařilo upravit",
       "removeLineItem": "Položku se nepodařilo odebrat",
+      "targetNotFound": "Cíl nebyl nalezen",
       "createDealFromTarget": "Z cíle se nepodařilo vytvořit příležitost",
       "invalidInput": "Neplatný vstup",
       "campaignNoFirstStep": "Kampaň nemá první krok (krok 0)",
