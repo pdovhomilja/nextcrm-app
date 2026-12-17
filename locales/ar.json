@@ -1892,7 +1892,19 @@
       "assignProduct": "تعذّر تعيين المنتج للحساب",
       "updateTask": "تعذّر تحديث المهمة.",
       "createActivity": "تعذّر تسجيل النشاط.",
-      "updateActivity": "تعذّر تحديث النشاط."
+      "updateActivity": "تعذّر تحديث النشاط.",
+      "missingTaskId": "معرّف المهمة مفقود",
+      "missingComment": "التعليق مفقود",
+      "taskSectionNotFound": "لم يُعثر على قسم المهمة",
+      "addComment": "تعذّرت إضافة التعليق",
+      "missingSectionId": "معرّف القسم مفقود",
+      "deleteSection": "تعذّر حذف القسم",
+      "lineItemNotFound": "لم يُعثر على البند",
+      "contractNotFound": "لم يُعثر على العقد",
+      "discountOver100": "لا يمكن أن يتجاوز الخصم النسبي 100%",
+      "addLineItem": "تعذّرت إضافة البند",
+      "updateLineItem": "تعذّر تحديث البند",
+      "removeLineItem": "تعذّرت إزالة البند"
     }
   },
   "CampaignsPage": {
@@ -2750,5 +2762,89 @@
     "loadFailed": "تعذّر تحميل السجلات المشابهة.",
     "retry": "إعادة المحاولة",
     "match": "تطابق {percent}%"
+  },
+  "CrmLineItemsTable": {
+    "empty": "لا توجد بنود بعد. أضف بندًا للبدء.",
+    "product": "المنتج",
+    "qty": "الكمية",
+    "removed": "تمت إزالة البند",
+    "edit": "تعديل البند",
+    "remove": "إزالة البند"
+  },
+  "TaskConversation": {
+    "placeholder": "تعليقك ...",
+    "add": "إضافة",
+    "success": "تمت إضافة التعليق",
+    "failed": "حدث خطأ أثناء إرسال التعليق",
+    "title": "محادثة الفريق",
+    "description": "ادعُ أعضاء فريقك للتعاون."
+  },
+  "TaskDetailPage": {
+    "heading": "تفاصيل المهمة",
+    "property": "الخاصية",
+    "value": "القيمة",
+    "dateDue": "تاريخ الاستحقاق",
+    "dateModified": "تاريخ التعديل",
+    "content": "المحتوى",
+    "unknown": "غير معروف"
+  },
+  "TaskViewActions": {
+    "actions": "إجراءات المهمة:",
+    "markDone": "وضع علامة كمنجز",
+    "editTitle": "تعديل المهمة",
+    "editDescription": "حدّث تفاصيل المهمة وتاريخ الاستحقاق والأولوية والحالة والمستخدمين المعيّنين"
+  },
+  "ProjectBoard": {
+    "untitled": "بدون عنوان",
+    "overdue": "تنبيه! هذه المهمة متأخرة!",
+    "taskDone": "هذه المهمة منجزة!",
+    "createSectionDescription": "املأ النموذج أدناه لإنشاء قسم جديد في هذا المشروع.",
+    "sections": "{count, plural, zero {لا أقسام} one {قسم واحد} two {قسمان} few {# أقسام} many {# قسمًا} other {# قسم}}",
+    "positionFailed": "تعذر تحديث موضع المهمة",
+    "sectionDeleted": "تم حذف القسم بنجاح",
+    "sectionDeleteFailed": "حدث خطأ أثناء حذف القسم",
+    "sectionTitleSaved": "تم حفظ عنوان القسم الجديد",
+    "taskCreated": "تم حفظ المهمة الجديدة",
+    "taskCreateFailed": "حدث خطأ أثناء إنشاء المهمة",
+    "invalidTask": "مهمة غير صالحة. يرجى اختيار مهمة صالحة للحذف."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "المهام المستحقة اليوم ({count})",
+    "dueInSevenDays": "المهام المستحقة خلال 7 أيام ({count})",
+    "dueDate": "تاريخ الاستحقاق: {date}",
+    "priority": "الأولوية: {value}",
+    "viewTask": "عرض المهمة",
+    "chat": "دردشة",
+    "collaborate": "تعاون مع فريقك في هذه المهمة",
+    "updateTask": "تحديث المهمة",
+    "notFound": "لم يتم العثور على بيانات لوحة المعلومات"
+  },
+  "InvoiceDetail": {
+    "details": "التفاصيل",
+    "address": "العنوان",
+    "financialSummary": "الملخص المالي",
+    "vat": "ضريبة القيمة المضافة",
+    "grandTotal": "الإجمالي الكلي",
+    "balanceDue": "الرصيد المستحق",
+    "bank": "البنك",
+    "payments": "المدفوعات",
+    "activity": "النشاط",
+    "noPayments": "لا توجد مدفوعات مسجلة",
+    "noActivity": "لا يوجد نشاط بعد",
+    "issued": "تم إصدار الفاتورة",
+    "cancelled": "تم إلغاء الفاتورة",
+    "duplicated": "تم تكرار الفاتورة",
+    "actionFailed": "فشل إجراء الفاتورة",
+    "issuing": "جارٍ الإصدار...",
+    "confirmCancel": "هل تريد إلغاء مسودة الفاتورة هذه؟",
+    "regenerate": "إعادة إنشاء ملف PDF",
+    "regenerating": "جارٍ إعادة الإنشاء...",
+    "regenerateHint": "إعادة تصيير ملف PDF باستخدام إعدادات الشركة الحالية",
+    "activityCreated": "تم إنشاء الفاتورة",
+    "activitySent": "أُرسلت الفاتورة بالبريد الإلكتروني",
+    "activityPaymentAdded": "تم تسجيل الدفعة",
+    "activityPaymentDeleted": "تم حذف الدفعة",
+    "activityUpdated": "تم تحديث الفاتورة",
+    "activityStatusChanged": "تغيّرت الحالة"
   }
 }

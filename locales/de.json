@@ -1788,7 +1788,19 @@
       "assignProduct": "Das Produkt konnte dem Konto nicht zugewiesen werden",
       "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
       "createActivity": "Die Aktivität konnte nicht erfasst werden.",
-      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
+      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden.",
+      "missingTaskId": "Aufgaben-ID fehlt",
+      "missingComment": "Kommentar fehlt",
+      "taskSectionNotFound": "Abschnitt der Aufgabe nicht gefunden",
+      "addComment": "Der Kommentar konnte nicht hinzugefügt werden",
+      "missingSectionId": "Abschnitts-ID fehlt",
+      "deleteSection": "Der Abschnitt konnte nicht gelöscht werden",
+      "lineItemNotFound": "Position nicht gefunden",
+      "contractNotFound": "Vertrag nicht gefunden",
+      "discountOver100": "Der prozentuale Rabatt darf 100 % nicht überschreiten",
+      "addLineItem": "Die Position konnte nicht hinzugefügt werden",
+      "updateLineItem": "Die Position konnte nicht aktualisiert werden",
+      "removeLineItem": "Die Position konnte nicht entfernt werden"
     }
   },
   "CampaignsPage": {
@@ -2646,5 +2658,89 @@
     "loadFailed": "Ähnliche Datensätze konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
     "match": "{percent} % Übereinstimmung"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Noch keine Positionen. Fügen Sie die erste hinzu.",
+    "product": "Produkt",
+    "qty": "Menge",
+    "removed": "Position entfernt",
+    "edit": "Position bearbeiten",
+    "remove": "Position entfernen"
+  },
+  "TaskConversation": {
+    "placeholder": "Ihr Kommentar ...",
+    "add": "Hinzufügen",
+    "success": "Kommentar hinzugefügt",
+    "failed": "Beim Senden des Kommentars ist ein Fehler aufgetreten",
+    "title": "Teamunterhaltung",
+    "description": "Laden Sie Ihre Teammitglieder zur Zusammenarbeit ein."
+  },
+  "TaskDetailPage": {
+    "heading": "Aufgabendetails",
+    "property": "Eigenschaft",
+    "value": "Wert",
+    "dateDue": "Fällig am",
+    "dateModified": "Geändert am",
+    "content": "Inhalt",
+    "unknown": "Unbekannt"
+  },
+  "TaskViewActions": {
+    "actions": "Aufgabenaktionen:",
+    "markDone": "Als erledigt markieren",
+    "editTitle": "Aufgabe bearbeiten",
+    "editDescription": "Aufgabendetails, Fälligkeitsdatum, Priorität, Status und zugewiesene Benutzer aktualisieren"
+  },
+  "ProjectBoard": {
+    "untitled": "Ohne Titel",
+    "overdue": "Achtung! Diese Aufgabe ist überfällig!",
+    "taskDone": "Diese Aufgabe ist erledigt!",
+    "createSectionDescription": "Füllen Sie das Formular unten aus, um einen neuen Abschnitt in diesem Projekt zu erstellen.",
+    "sections": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
+    "positionFailed": "Die Position der Aufgabe konnte nicht aktualisiert werden",
+    "sectionDeleted": "Abschnitt erfolgreich gelöscht",
+    "sectionDeleteFailed": "Beim Löschen des Abschnitts ist ein Fehler aufgetreten",
+    "sectionTitleSaved": "Neuer Abschnittstitel gespeichert",
+    "taskCreated": "Neue Aufgabe gespeichert",
+    "taskCreateFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten",
+    "invalidTask": "Ungültige Aufgabe. Bitte wählen Sie eine gültige Aufgabe zum Löschen aus."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Heute fällige Aufgaben ({count})",
+    "dueInSevenDays": "In 7 Tagen fällige Aufgaben ({count})",
+    "dueDate": "Fällig am: {date}",
+    "priority": "Priorität: {value}",
+    "viewTask": "Aufgabe anzeigen",
+    "chat": "Chat",
+    "collaborate": "Arbeiten Sie mit Ihrem Team an dieser Aufgabe zusammen",
+    "updateTask": "Aufgabe aktualisieren",
+    "notFound": "Dashboard-Daten nicht gefunden"
+  },
+  "InvoiceDetail": {
+    "details": "Details",
+    "address": "Adresse",
+    "financialSummary": "Finanzübersicht",
+    "vat": "MwSt.",
+    "grandTotal": "Gesamtbetrag",
+    "balanceDue": "Offener Betrag",
+    "bank": "Bank",
+    "payments": "Zahlungen",
+    "activity": "Aktivität",
+    "noPayments": "Keine Zahlungen erfasst",
+    "noActivity": "Noch keine Aktivität",
+    "issued": "Rechnung ausgestellt",
+    "cancelled": "Rechnung storniert",
+    "duplicated": "Rechnung dupliziert",
+    "actionFailed": "Die Rechnungsaktion ist fehlgeschlagen",
+    "issuing": "Wird ausgestellt...",
+    "confirmCancel": "Diesen Rechnungsentwurf stornieren?",
+    "regenerate": "PDF neu erstellen",
+    "regenerating": "Wird neu erstellt...",
+    "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern",
+    "activityCreated": "Rechnung erstellt",
+    "activitySent": "Rechnung per E-Mail gesendet",
+    "activityPaymentAdded": "Zahlung erfasst",
+    "activityPaymentDeleted": "Zahlung gelöscht",
+    "activityUpdated": "Rechnung aktualisiert",
+    "activityStatusChanged": "Status geändert"
   }
 }

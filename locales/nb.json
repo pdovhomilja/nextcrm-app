@@ -1788,7 +1788,19 @@
       "assignProduct": "Kunne ikke tildele produktet til kontoen",
       "updateTask": "Kunne ikke oppdatere oppgaven.",
       "createActivity": "Kunne ikke registrere aktiviteten.",
-      "updateActivity": "Kunne ikke oppdatere aktiviteten."
+      "updateActivity": "Kunne ikke oppdatere aktiviteten.",
+      "missingTaskId": "Oppgave-ID mangler",
+      "missingComment": "Kommentar mangler",
+      "taskSectionNotFound": "Fant ikke oppgavens seksjon",
+      "addComment": "Kunne ikke legge til kommentaren",
+      "missingSectionId": "Seksjons-ID mangler",
+      "deleteSection": "Kunne ikke slette seksjonen",
+      "lineItemNotFound": "Fant ikke linjen",
+      "contractNotFound": "Fant ikke kontrakten",
+      "discountOver100": "Prosentrabatten kan ikke overstige 100 %",
+      "addLineItem": "Kunne ikke legge til linjen",
+      "updateLineItem": "Kunne ikke oppdatere linjen",
+      "removeLineItem": "Kunne ikke fjerne linjen"
     }
   },
   "CampaignsPage": {
@@ -2646,5 +2658,89 @@
     "loadFailed": "Kunne ikke laste lignende poster.",
     "retry": "Prøv igjen",
     "match": "{percent} % treff"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Ingen linjeelementer ennå. Legg til det første.",
+    "product": "Produkt",
+    "qty": "Ant.",
+    "removed": "Linjeelement fjernet",
+    "edit": "Rediger linjeelement",
+    "remove": "Fjern linjeelement"
+  },
+  "TaskConversation": {
+    "placeholder": "Din kommentar ...",
+    "add": "Legg til",
+    "success": "Kommentar lagt til",
+    "failed": "Noe gikk galt under sending av kommentaren",
+    "title": "Teamsamtale",
+    "description": "Inviter teammedlemmene dine til å samarbeide."
+  },
+  "TaskDetailPage": {
+    "heading": "Oppgavedetaljer",
+    "property": "Egenskap",
+    "value": "Verdi",
+    "dateDue": "Frist",
+    "dateModified": "Endret",
+    "content": "Innhold",
+    "unknown": "Ukjent"
+  },
+  "TaskViewActions": {
+    "actions": "Oppgavehandlinger:",
+    "markDone": "Merk som ferdig",
+    "editTitle": "Rediger oppgave",
+    "editDescription": "Oppdater oppgavedetaljer, frist, prioritet, status og tildelte brukere"
+  },
+  "ProjectBoard": {
+    "untitled": "Uten tittel",
+    "overdue": "Obs! Denne oppgaven er forfalt!",
+    "taskDone": "Denne oppgaven er ferdig!",
+    "createSectionDescription": "Fyll ut skjemaet nedenfor for å opprette en ny seksjon i dette prosjektet.",
+    "sections": "{count, plural, one {# seksjon} other {# seksjoner}}",
+    "positionFailed": "Kunne ikke oppdatere oppgavens posisjon",
+    "sectionDeleted": "Seksjonen ble slettet",
+    "sectionDeleteFailed": "Noe gikk galt under sletting av seksjonen",
+    "sectionTitleSaved": "Ny seksjonstittel lagret",
+    "taskCreated": "Ny oppgave lagret",
+    "taskCreateFailed": "Noe gikk galt under oppretting av oppgaven",
+    "invalidTask": "Ugyldig oppgave. Velg en gyldig oppgave å slette."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Oppgaver som forfaller i dag ({count})",
+    "dueInSevenDays": "Oppgaver som forfaller innen 7 dager ({count})",
+    "dueDate": "Frist: {date}",
+    "priority": "Prioritet: {value}",
+    "viewTask": "Vis oppgave",
+    "chat": "Chat",
+    "collaborate": "Samarbeid med teamet ditt om denne oppgaven",
+    "updateTask": "Oppdater oppgave",
+    "notFound": "Fant ikke dashbordsdata"
+  },
+  "InvoiceDetail": {
+    "details": "Detaljer",
+    "address": "Adresse",
+    "financialSummary": "Økonomisk oversikt",
+    "vat": "MVA",
+    "grandTotal": "Totalsum",
+    "balanceDue": "Utestående beløp",
+    "bank": "Bank",
+    "payments": "Betalinger",
+    "activity": "Aktivitet",
+    "noPayments": "Ingen betalinger registrert",
+    "noActivity": "Ingen aktivitet ennå",
+    "issued": "Faktura utstedt",
+    "cancelled": "Faktura kansellert",
+    "duplicated": "Faktura duplisert",
+    "actionFailed": "Fakturahandlingen mislyktes",
+    "issuing": "Utsteder...",
+    "confirmCancel": "Kansellere dette fakturautkastet?",
+    "regenerate": "Generer PDF på nytt",
+    "regenerating": "Genererer på nytt...",
+    "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger",
+    "activityCreated": "Faktura opprettet",
+    "activitySent": "Faktura sendt på e-post",
+    "activityPaymentAdded": "Betaling registrert",
+    "activityPaymentDeleted": "Betaling slettet",
+    "activityUpdated": "Faktura oppdatert",
+    "activityStatusChanged": "Status endret"
   }
 }

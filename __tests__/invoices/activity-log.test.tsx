@@ -38,3 +38,18 @@ it("shows only the new file when the invoice had no PDF before", () => {
   expect(html).toContain("New file: <bdi>invoices/i1/v2.pdf</bdi>");
   expect(html).not.toContain("Previous file");
 });
+
+it.each([
+  ["en", "Payment recorded"],
+  ["cz", "Platba zaznamenána"],
+  ["de", "Zahlung erfasst"],
+  ["uk", "Платіж записано"],
+  ["nb", "Betaling registrert"],
+  ["ar", "تم تسجيل الدفعة"],
+])("shows a payment entry in the viewer's language (%s)", (locale, label) => {
+  expect(htmlOf(locale, { action: "PAYMENT_ADDED" } as object)).toContain(label);
+});
+
+it("shows the date in the app time zone as YYYY-MM-DD HH:mm", () => {
+  expect(htmlOf("en", {})).toContain("2026-12-14 10:30");
+});

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
@@ -36,6 +37,7 @@ const EditLineItemForm = ({
 }: EditLineItemFormProps) => {
   const router = useRouter();
   const t = useTranslations("CrmLineItemForm");
+  const tTable = useTranslations("DataTable");
   const [discountType, setDiscountType] = useState<string>(
     item.discount_value === 0 ? "NONE" : item.discount_type
   );
@@ -47,7 +49,7 @@ const EditLineItemForm = ({
       router.refresh();
     },
     onError: (error: string) => {
-      toast.error(error);
+      toast.error(listErrorText(tTable, error));
     },
   });
 

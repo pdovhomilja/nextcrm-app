@@ -1788,7 +1788,19 @@
       "assignProduct": "Produkt se nepodařilo přiřadit k účtu",
       "updateTask": "Úkol se nepodařilo aktualizovat.",
       "createActivity": "Aktivitu se nepodařilo zaznamenat.",
-      "updateActivity": "Aktivitu se nepodařilo aktualizovat."
+      "updateActivity": "Aktivitu se nepodařilo aktualizovat.",
+      "missingTaskId": "Chybí ID úkolu",
+      "missingComment": "Chybí komentář",
+      "taskSectionNotFound": "Sekce úkolu nebyla nalezena",
+      "addComment": "Komentář se nepodařilo přidat",
+      "missingSectionId": "Chybí ID sekce",
+      "deleteSection": "Sekci se nepodařilo smazat",
+      "lineItemNotFound": "Položka nebyla nalezena",
+      "contractNotFound": "Smlouva nebyla nalezena",
+      "discountOver100": "Procentní sleva nesmí přesáhnout 100 %",
+      "addLineItem": "Položku se nepodařilo přidat",
+      "updateLineItem": "Položku se nepodařilo upravit",
+      "removeLineItem": "Položku se nepodařilo odebrat"
     }
   },
   "CampaignsPage": {
@@ -2646,5 +2658,89 @@
     "loadFailed": "Podobné záznamy se nepodařilo načíst.",
     "retry": "Zkusit znovu",
     "match": "shoda {percent} %"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Zatím žádné položky. Přidejte první.",
+    "product": "Produkt",
+    "qty": "Mn.",
+    "removed": "Položka odstraněna",
+    "edit": "Upravit položku",
+    "remove": "Odebrat položku"
+  },
+  "TaskConversation": {
+    "placeholder": "Váš komentář ...",
+    "add": "Přidat",
+    "success": "Komentář přidán",
+    "failed": "Při odesílání komentáře se něco pokazilo",
+    "title": "Týmová konverzace",
+    "description": "Pozvěte členy týmu ke spolupráci."
+  },
+  "TaskDetailPage": {
+    "heading": "Detail úkolu",
+    "property": "Vlastnost",
+    "value": "Hodnota",
+    "dateDue": "Termín splnění",
+    "dateModified": "Datum změny",
+    "content": "Obsah",
+    "unknown": "Neznámý"
+  },
+  "TaskViewActions": {
+    "actions": "Akce úkolu:",
+    "markDone": "Označit jako hotové",
+    "editTitle": "Upravit úkol",
+    "editDescription": "Upravte detaily úkolu, termín, prioritu, stav a přiřazené uživatele"
+  },
+  "ProjectBoard": {
+    "untitled": "Bez názvu",
+    "overdue": "Pozor! Tento úkol je po termínu!",
+    "taskDone": "Tento úkol je hotový!",
+    "createSectionDescription": "Vyplňte formulář níže a vytvořte v tomto projektu novou sekci.",
+    "sections": "{count, plural, one {# sekce} few {# sekce} many {# sekce} other {# sekcí}}",
+    "positionFailed": "Pozici úkolu se nepodařilo aktualizovat",
+    "sectionDeleted": "Sekce byla úspěšně smazána",
+    "sectionDeleteFailed": "Při mazání sekce se něco pokazilo",
+    "sectionTitleSaved": "Nový název sekce byl uložen",
+    "taskCreated": "Nový úkol byl uložen",
+    "taskCreateFailed": "Při vytváření úkolu se něco pokazilo",
+    "invalidTask": "Neplatný úkol. Vyberte platný úkol ke smazání."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Úkoly s termínem dnes ({count})",
+    "dueInSevenDays": "Úkoly s termínem do 7 dnů ({count})",
+    "dueDate": "Termín: {date}",
+    "priority": "Priorita: {value}",
+    "viewTask": "Zobrazit úkol",
+    "chat": "Chat",
+    "collaborate": "Spolupracujte s týmem na tomto úkolu",
+    "updateTask": "Upravit úkol",
+    "notFound": "Data nástěnky nebyla nalezena"
+  },
+  "InvoiceDetail": {
+    "details": "Podrobnosti",
+    "address": "Adresa",
+    "financialSummary": "Finanční přehled",
+    "vat": "DPH",
+    "grandTotal": "Celkem k úhradě",
+    "balanceDue": "Zbývá uhradit",
+    "bank": "Banka",
+    "payments": "Platby",
+    "activity": "Aktivita",
+    "noPayments": "Žádné evidované platby",
+    "noActivity": "Zatím žádná aktivita",
+    "issued": "Faktura vystavena",
+    "cancelled": "Faktura stornována",
+    "duplicated": "Faktura duplikována",
+    "actionFailed": "Akci s fakturou se nepodařilo provést",
+    "issuing": "Vystavuji...",
+    "confirmCancel": "Stornovat tento koncept faktury?",
+    "regenerate": "Znovu vytvořit PDF",
+    "regenerating": "Vytvářím znovu...",
+    "regenerateHint": "Znovu vykreslit PDF podle aktuálního nastavení společnosti",
+    "activityCreated": "Faktura vytvořena",
+    "activitySent": "Faktura odeslána e-mailem",
+    "activityPaymentAdded": "Platba zaznamenána",
+    "activityPaymentDeleted": "Platba smazána",
+    "activityUpdated": "Faktura upravena",
+    "activityStatusChanged": "Stav změněn"
   }
 }

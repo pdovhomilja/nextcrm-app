@@ -1,4 +1,5 @@
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { taskPriorityText } from "@/lib/task-priority";
 
 import { getDocuments } from "@/actions/documents/get-documents";
 import { extractDocuments } from "@/lib/junction-helpers";
@@ -10,6 +11,7 @@ import { TeamConversations } from "./components/team-conversation";
 import { TaskDataTable } from "./components/data-table";
 import { getCrMTask } from "@/actions/crm/account/get-task";
 import { getTranslations } from "next-intl/server";
+import { isolate } from "@/i18n/isolate";
 
 type TaskPageProps = {
   params: Promise<{
@@ -19,6 +21,11 @@ type TaskPageProps = {
 
 const CRMTaskPage = async (props: TaskPageProps) => {
   const t = await getTranslations("ProjectsPage.taskDocuments");
+  const tp = await getTranslations("TaskDetailPage");
+  const tc = await getTranslations("Common");
+  const td = await getTranslations("DataTable.columns");
+  const tcd = await getTranslations("CrmDetail");
+  const priorityText = (p: string | null) => taskPriorityText(tc, p);
   const params = await props.params;
   const { taskId } = params;
   // getCrMTask already fetches CRM-scoped comments via the Prisma relation
@@ -33,7 +40,7 @@ const CRMTaskPage = async (props: TaskPageProps) => {
     <div className="flex flex-col md:flex-row w-full px-2 space-x-2 ">
       <div className="flex flex-col w-full md:w-2/3">
         <h4 className="scroll-m-20 text-xl font-semibold tracking-tight py-5">
-          Task details
+          {tp("heading")}
         </h4>
         <div className="w-full border rounded-lg mb-5">
           {/*          <pre>
@@ -43,60 +50,59 @@ const CRMTaskPage = async (props: TaskPageProps) => {
             <thead>
               <tr>
                 <th className="py-2 px-4 border-b font-semibold">
-                  <span className="flex justify-start">Property</span>
+                  <span className="flex justify-start">{tp("property")}</span>
                 </th>
                 <th className="py-2 px-4 border-b font-semibold">
-                  <span className="flex justify-start">Value</span>
+                  <span className="flex justify-start">{tp("value")}</span>
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="py-2 px-4 border-b">ID</td>
-                <td className="py-2 px-4 border-b">{task.id}</td>
+                <td className="py-2 px-4 border-b" colSpan={2}>{isolate(tcd("idLabel", { id: task.id }), task.id)}</td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Date created</td>
+                <td className="py-2 px-4 border-b">{td("dateCreated")}</td>
                 <td className="py-2 px-4 border-b">
-                  {moment(task.createdAt).format("YYYY-MM-DD")}
+                  {formatInAppTimeZone(task.createdAt, "YYYY-MM-DD")}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Date due</td>
+                <td className="py-2 px-4 border-b">{tp("dateDue")}</td>
                 <td className="py-2 px-4 border-b">
-                  {moment(task.dueDateAt).format("YYYY-MM-DD")}
+                  {formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD")}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Date modified</td>
+                <td className="py-2 px-4 border-b">{tp("dateModified")}</td>
                 <td className="py-2 px-4 border-b">
-                  {moment(task.lastEditedAt).format("YYYY-MM-DD")}
+                  {formatInAppTimeZone(task.lastEditedAt, "YYYY-MM-DD")}
                 </td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Priority</td>
+                <td className="py-2 px-4 border-b">{td("priority")}</td>
                 <td className="py-2 px-4 border-b">
                   <Badge
                     variant={
                       task.priority === "high" ? `destructive` : `outline`
                     }
                   >
-                    {task.priority}
+                    {priorityText(task.priority)}
                   </Badge>
                 </td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Title</td>
+                <td className="py-2 px-4 border-b">{td("title")}</td>
                 <td className="py-2 px-4 border-b">{task.title}</td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Content</td>
+                <td className="py-2 px-4 border-b">{tp("content")}</td>
                 <td className="py-2 px-4 border-b">{task.content}</td>
               </tr>
               <tr>
-                <td className="py-2 px-4 border-b">Assigned to</td>
+                <td className="py-2 px-4 border-b">{td("assignedTo")}</td>
                 <td className="py-2 px-4 border-b">
-                  {task.assigned_user?.name || "Not assigned"}
+                  {task.assigned_user?.name || tcd("notAssigned")}
                 </td>
               </tr>
             </tbody>

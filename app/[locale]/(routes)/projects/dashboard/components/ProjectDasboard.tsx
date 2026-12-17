@@ -1,6 +1,9 @@
 "use client";
 
-import moment from "moment";
+import { useTranslations } from "next-intl";
+import { taskPriorityText } from "@/lib/task-priority";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { isolate } from "@/i18n/isolate";
 import Link from "next/link";
 
 import { TeamConversations } from "../../tasks/viewtask/[taskId]/components/team-conversation";
@@ -64,6 +67,13 @@ const ProjectDashboardCockpit = ({
   sections: Sections[];
 }) => {
   const router = useRouter();
+  const t = useTranslations("ProjectDashboardCards");
+  const tb = useTranslations("ProjectBoard");
+  const tc = useTranslations("Common");
+  const tv = useTranslations("TaskViewActions");
+  const ta = useTranslations("DataTable.actions");
+  const tconv = useTranslations("TaskConversation");
+  const priorityText = (p: string) => taskPriorityText(tc, p);
 
   const [updateOpenSheet, setUpdateOpenSheet] = useState(false);
   const closeRef = useRef<ElementRef<"button">>(null);
@@ -73,9 +83,9 @@ const ProjectDashboardCockpit = ({
     try {
       await getTaskDone(taskId);
     } catch (error) {
-      toast.error("Error");
+      toast.error(tc("error"));
     } finally {
-      toast.success("Success");
+      toast.success(tc("success"));
       router.refresh();
     }
   };
@@ -87,7 +97,7 @@ const ProjectDashboardCockpit = ({
       <div className="w-full md:w-1/2">
         <div>
           <h2 className="font-bold text-lg ">
-            Tasks due Today ({dashboardData?.getTaskPastDue?.length})
+            {t("dueToday", { count: dashboardData?.getTaskPastDue?.length ?? 0 })}
           </h2>
           {/*         <pre>
             <code>{JSON.stringify(dashboardData, null, 2)}</code>
@@ -98,7 +108,7 @@ const ProjectDashboardCockpit = ({
           <Card key={task.id} className="m-2">
             <CardHeader>
               <CardTitle className="text-xl">
-                {task.title === "" ? "Untitled" : task.title}
+                {task.title === "" ? tb("untitled") : task.title}
               </CardTitle>
               <CardDescription>{task.content}</CardDescription>
             </CardHeader>
@@ -108,7 +118,7 @@ const ProjectDashboardCockpit = ({
                   task.dueDateAt < new Date() ? "text-red-500 text-xs" : ""
                 }
               >
-                Due date: {moment(task.dueDateAt).format("YYYY-MM-DD")}
+                {isolate(t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") }), formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD"))}
               </div>
               <div>
                 <p
@@ -122,7 +132,7 @@ const ProjectDashboardCockpit = ({
                       : `text-slate-600`
                   }
                 >
-                  Priorita: {task.priority}
+                  {t("priority", { value: priorityText(task.priority) })}
                 </p>
               </div>
             </CardContent>
@@ -130,21 +140,21 @@ const ProjectDashboardCockpit = ({
               <Link href={`/projects/tasks/viewtask/${task.id}`}>
                 <Badge variant={"outline"}>
                   <Eye className="w-4 h-4 me-2" />
-                  <span>View task</span>
+                  <span>{t("viewTask")}</span>
                 </Badge>
               </Link>
               <Sheet>
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
                     <MessagesSquare className="w-4 h-4 me-2" />
-                    <span>Chat</span>
+                    <span>{t("chat")}</span>
                   </Badge>
                 </SheetTrigger>
                 <SheetContent className="max-w-3xl overflow-y-auto">
                   <SheetHeader>
-                    <SheetTitle>Team conversation</SheetTitle>
+                    <SheetTitle>{tconv("title")}</SheetTitle>
                     <SheetDescription>
-                      Collaborate with your team on this task
+                      {t("collaborate")}
                     </SheetDescription>
                   </SheetHeader>
                   <div className="mt-6 space-y-4">
@@ -158,13 +168,13 @@ const ProjectDashboardCockpit = ({
                 className="cursor-pointer"
               >
                 <CheckSquare className="w-4 h-4 me-2" />
-                <span>Mark as done</span>
+                <span>{tv("markDone")}</span>
               </Badge>
 
               <FormSheet
-                trigger={"Edit"}
-                title="Update task"
-                description="Edit task details including title, description, due date, and priority"
+                trigger={ta("edit")}
+                title={t("updateTask")}
+                description={tv("editDescription")}
                 onClose={closeRef}
               >
                 <UpdateTaskDialog
@@ -183,7 +193,7 @@ const ProjectDashboardCockpit = ({
                     variant={"destructive"}
                     onClick={() => closeRef.current?.click()}
                   >
-                    Close
+                    {tc("close")}
                   </Button>
                 </div>
               </FormSheet>
@@ -194,15 +204,14 @@ const ProjectDashboardCockpit = ({
       <div className="w-full pt-5 md:w-1/2 md:pt-0">
         <div>
           <h2 className="font-bold text-lg ">
-            Tasks due in 7 days (
-            {dashboardData?.getTaskPastDueInSevenDays?.length})
+            {t("dueInSevenDays", { count: dashboardData?.getTaskPastDueInSevenDays?.length ?? 0 })}
           </h2>
         </div>
         {dashboardData?.getTaskPastDueInSevenDays?.map((task: Tasks) => (
           <Card key={task.id} className="m-2">
             <CardHeader>
               <CardTitle className="text-xl">
-                {task.title === "" ? "Untitled" : task.title}
+                {task.title === "" ? tb("untitled") : task.title}
               </CardTitle>
               <CardDescription>{task.content}</CardDescription>
             </CardHeader>
@@ -214,7 +223,7 @@ const ProjectDashboardCockpit = ({
                     : "text-xs"
                 }
               >
-                Due date: {moment(task.dueDateAt).format("YYYY-MM-DD")}
+                {isolate(t("dueDate", { date: formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD") }), formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD"))}
               </div>
               <div>
                 <p
@@ -228,7 +237,7 @@ const ProjectDashboardCockpit = ({
                       : `text-slate-600`
                   }
                 >
-                  Priorita: {task.priority}
+                  {t("priority", { value: priorityText(task.priority) })}
                 </p>
               </div>
             </CardContent>
@@ -236,7 +245,7 @@ const ProjectDashboardCockpit = ({
               <Link href={`/projects/tasks/viewtask/${task.id}`}>
                 <Badge variant={"outline"}>
                   <Eye className="w-4 h-4 me-2" />
-                  <span>View task</span>
+                  <span>{t("viewTask")}</span>
                 </Badge>
               </Link>
 
@@ -244,15 +253,15 @@ const ProjectDashboardCockpit = ({
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
                     <MessagesSquare className="w-4 h-4 me-2" />
-                    <span>Chat</span>
+                    <span>{t("chat")}</span>
                   </Badge>
                 </SheetTrigger>
 
                 <SheetContent className="max-w-3xl overflow-y-auto">
                   <SheetHeader>
-                    <SheetTitle>Team conversation</SheetTitle>
+                    <SheetTitle>{tconv("title")}</SheetTitle>
                     <SheetDescription>
-                      Collaborate with your team on this task
+                      {t("collaborate")}
                     </SheetDescription>
                   </SheetHeader>
                   <div className="mt-6 space-y-4">
@@ -263,20 +272,20 @@ const ProjectDashboardCockpit = ({
 
               <Badge variant={"outline"} onClick={() => onDone(task.id)} className="cursor-pointer">
                 <CheckSquare className="w-4 h-4 me-2" />
-                <span>Mark as done</span>
+                <span>{tv("markDone")}</span>
               </Badge>
               <Sheet>
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
                     <Pencil className="w-4 h-4 me-2" />
-                    <span>Edit</span>
+                    <span>{ta("edit")}</span>
                   </Badge>
                 </SheetTrigger>
                 <SheetContent className="max-w-3xl overflow-y-auto">
                   <SheetHeader>
-                    <SheetTitle>Edit Task</SheetTitle>
+                    <SheetTitle>{tv("editTitle")}</SheetTitle>
                     <SheetDescription>
-                      Update task details including title, description, due date, and priority
+                      {tv("editDescription")}
                     </SheetDescription>
                   </SheetHeader>
                   <div className="mt-6 space-y-4">

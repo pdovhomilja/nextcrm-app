@@ -1,6 +1,7 @@
 import { getTask } from "@/actions/projects/get-task";
+import { taskPriorityText } from "@/lib/task-priority";
 import React from "react";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 import { getDocuments } from "@/actions/documents/get-documents";
 import { getTaskComments } from "@/actions/projects/get-task-comments";
@@ -35,6 +36,13 @@ type TaskPageProps = {
 
 const TaskPage = async (props: TaskPageProps) => {
   const t = await getTranslations("ProjectsPage.taskDocuments");
+  const tp = await getTranslations("TaskDetailPage");
+  const tc = await getTranslations("Common");
+  const tst = await getTranslations("ProjectsPage.tasks.status");
+  const tps = (s: string) => (["ACTIVE", "PENDING", "COMPLETE"].includes(s) ? tst(s as "ACTIVE") : s);
+  const td = await getTranslations("DataTable.columns");
+  const tcd = await getTranslations("CrmDetail");
+  const priorityText = (p: string | null) => taskPriorityText(tc, p);
   const params = await props.params;
   const session = await getSession();
   const user = session?.user;
@@ -74,19 +82,19 @@ const TaskPage = async (props: TaskPageProps) => {
                   <Calendar className="mt-px h-5 w-5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Date created
+                      {td("dateCreated")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {moment(task.createdAt).format("YYYY-MM-DD HH:mm:ss")}
+                      {formatInAppTimeZone(task.createdAt, "YYYY-MM-DD HH:mm")}
                     </p>
                   </div>
                 </div>
                 <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                   <Calendar className="mt-px h-5 w-5" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none">Date due</p>
+                    <p className="text-sm font-medium leading-none">{tp("dateDue")}</p>
                     <p className="text-sm text-muted-foreground">
-                      {moment(task.dueDateAt).format("YYYY-MM-DD HH:mm")}
+                      {formatInAppTimeZone(task.dueDateAt, "YYYY-MM-DD HH:mm")}
                     </p>
                   </div>
                 </div>
@@ -94,30 +102,30 @@ const TaskPage = async (props: TaskPageProps) => {
                   <Calendar className="mt-px h-5 w-5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Last modified
+                      {tp("dateModified")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {moment(task.lastEditedAt).format("YYYY-MM-DD HH:mm:ss")}
+                      {formatInAppTimeZone(task.lastEditedAt, "YYYY-MM-DD HH:mm")}
                     </p>
                   </div>
                 </div>
                 <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                   <Shield className="mt-px h-5 w-5" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none">Priority</p>
+                    <p className="text-sm font-medium leading-none">{td("priority")}</p>
                     <Badge
                       variant={
                         task.priority === "high" ? `destructive` : `outline`
                       }
                     >
-                      {task.priority}
+                      {priorityText(task.priority)}
                     </Badge>
                   </div>
                 </div>
                 <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                   <Shield className="mt-px h-5 w-5" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium leading-none">Status</p>
+                    <p className="text-sm font-medium leading-none">{td("status")}</p>
                     <Badge
                       variant={
                         task.taskStatus === "COMPLETE"
@@ -125,7 +133,7 @@ const TaskPage = async (props: TaskPageProps) => {
                           : `outline`
                       }
                     >
-                      {task.taskStatus}
+                      {tps(task.taskStatus)}
                     </Badge>
                   </div>
                 </div>
@@ -133,10 +141,10 @@ const TaskPage = async (props: TaskPageProps) => {
                   <User className="mt-px h-5 w-5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Assigned to
+                      {td("assignedTo")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {task.assigned_user?.name || "Not assigned"}
+                      {task.assigned_user?.name || tcd("notAssigned")}
                     </p>
                   </div>
                 </div>
@@ -144,10 +152,10 @@ const TaskPage = async (props: TaskPageProps) => {
                   <User className="mt-px h-5 w-5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Created by
+                      {tcd("createdBy")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {creatorUser?.name || "Unknown"}
+                      {creatorUser?.name || tp("unknown")}
                     </p>
                   </div>
                 </div>

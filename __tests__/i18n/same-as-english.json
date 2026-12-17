@@ -54,7 +54,8 @@
     "CrmDetail.fax",
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
-    "CrmLeadDetail.pageTitle"
+    "CrmLeadDetail.pageTitle",
+    "ProjectDashboardCards.chat"
   ],
   "de": [
     "RootLayout.title",
@@ -171,7 +172,10 @@
     "CrmLeadDetail.pageTitle",
     "CrmLeadDetail.name",
     "CrmContractDetail.pageDescription",
-    "CrmProductDetail.pageDescription"
+    "CrmProductDetail.pageDescription",
+    "ProjectDashboardCards.chat",
+    "InvoiceDetail.details",
+    "InvoiceDetail.bank"
   ],
   "nb": [
     "RootLayout.title",
@@ -258,7 +262,9 @@
     "CrmLeadDetail.pageTitle",
     "CrmContractDetail.pageDescription",
     "CrmProductDetail.pageDescription",
-    "CrmProductDetail.margin"
+    "CrmProductDetail.margin",
+    "ProjectDashboardCards.chat",
+    "InvoiceDetail.bank"
   ],
   "uk": [
     "RootLayout.title",

@@ -1,6 +1,7 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { isolate } from "@/i18n/isolate";
 
 interface Activity {
@@ -15,25 +16,25 @@ interface ActivityLogProps {
   activities: Activity[];
 }
 
-const ACTION_LABELS: Record<string, string> = {
-  CREATED: "Invoice created",
-  ISSUED: "Invoice issued",
-  SENT: "Invoice sent by email",
-  PAYMENT_ADDED: "Payment recorded",
-  PAYMENT_DELETED: "Payment deleted",
-  CANCELLED: "Invoice cancelled",
-  DUPLICATED: "Invoice duplicated",
-  UPDATED: "Invoice updated",
-  STATUS_CHANGED: "Status changed",
-};
+const ACTION_KEYS = {
+  CREATED: "activityCreated",
+  ISSUED: "issued",
+  SENT: "activitySent",
+  PAYMENT_ADDED: "activityPaymentAdded",
+  PAYMENT_DELETED: "activityPaymentDeleted",
+  CANCELLED: "cancelled",
+  DUPLICATED: "duplicated",
+  UPDATED: "activityUpdated",
+  STATUS_CHANGED: "activityStatusChanged",
+} as const;
 
 export function ActivityLog({ activities }: ActivityLogProps) {
   const t = useTranslations("InvoicesPage.pdfRegenerated");
-  const locale = useLocale();
+  const td = useTranslations("InvoiceDetail");
 
   if (activities.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground py-4">No activity yet</p>
+      <p className="text-sm text-muted-foreground py-4">{td("noActivity")}</p>
     );
   }
 
@@ -46,10 +47,12 @@ export function ActivityLog({ activities }: ActivityLogProps) {
             <p className="font-medium">
               {a.action === "PDF_REGENERATED"
                 ? t("title")
-                : (ACTION_LABELS[a.action] ?? a.action)}
+                : a.action in ACTION_KEYS
+                  ? td(ACTION_KEYS[a.action as keyof typeof ACTION_KEYS])
+                  : a.action}
             </p>
             <p className="text-muted-foreground text-xs">
-              <bdi>{new Date(a.createdAt).toLocaleString(locale)}</bdi>
+              <bdi>{formatInAppTimeZone(a.createdAt, "YYYY-MM-DD HH:mm")}</bdi>
               {a.actor?.name && (
                 <>
                   {" · "}

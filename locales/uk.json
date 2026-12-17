@@ -1788,7 +1788,19 @@
       "assignProduct": "Не вдалося призначити продукт обліковому запису",
       "updateTask": "Не вдалося оновити завдання.",
       "createActivity": "Не вдалося записати активність.",
-      "updateActivity": "Не вдалося оновити активність."
+      "updateActivity": "Не вдалося оновити активність.",
+      "missingTaskId": "Відсутній ID завдання",
+      "missingComment": "Відсутній коментар",
+      "taskSectionNotFound": "Розділ завдання не знайдено",
+      "addComment": "Не вдалося додати коментар",
+      "missingSectionId": "Відсутній ID розділу",
+      "deleteSection": "Не вдалося видалити розділ",
+      "lineItemNotFound": "Позицію не знайдено",
+      "contractNotFound": "Договір не знайдено",
+      "discountOver100": "Відсоткова знижка не може перевищувати 100%",
+      "addLineItem": "Не вдалося додати позицію",
+      "updateLineItem": "Не вдалося оновити позицію",
+      "removeLineItem": "Не вдалося видалити позицію"
     }
   },
   "CampaignsPage": {
@@ -2646,5 +2658,89 @@
     "loadFailed": "Не вдалося завантажити схожі записи.",
     "retry": "Повторити",
     "match": "збіг {percent}%"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Ще немає позицій. Додайте першу.",
+    "product": "Продукт",
+    "qty": "К-сть",
+    "removed": "Позицію видалено",
+    "edit": "Редагувати позицію",
+    "remove": "Видалити позицію"
+  },
+  "TaskConversation": {
+    "placeholder": "Ваш коментар ...",
+    "add": "Додати",
+    "success": "Коментар додано",
+    "failed": "Під час надсилання коментаря сталася помилка",
+    "title": "Командна розмова",
+    "description": "Запросіть членів команди до співпраці."
+  },
+  "TaskDetailPage": {
+    "heading": "Деталі завдання",
+    "property": "Властивість",
+    "value": "Значення",
+    "dateDue": "Термін виконання",
+    "dateModified": "Дата зміни",
+    "content": "Зміст",
+    "unknown": "Невідомо"
+  },
+  "TaskViewActions": {
+    "actions": "Дії із завданням:",
+    "markDone": "Позначити як виконане",
+    "editTitle": "Редагувати завдання",
+    "editDescription": "Оновіть деталі завдання, термін, пріоритет, статус і призначених користувачів"
+  },
+  "ProjectBoard": {
+    "untitled": "Без назви",
+    "overdue": "Увага! Це завдання прострочене!",
+    "taskDone": "Це завдання виконано!",
+    "createSectionDescription": "Заповніть форму нижче, щоб створити новий розділ у цьому проєкті.",
+    "sections": "{count, plural, one {# розділ} few {# розділи} many {# розділів} other {# розділу}}",
+    "positionFailed": "Не вдалося оновити позицію завдання",
+    "sectionDeleted": "Розділ успішно видалено",
+    "sectionDeleteFailed": "Під час видалення розділу сталася помилка",
+    "sectionTitleSaved": "Нову назву розділу збережено",
+    "taskCreated": "Нове завдання збережено",
+    "taskCreateFailed": "Під час створення завдання сталася помилка",
+    "invalidTask": "Недійсне завдання. Виберіть дійсне завдання для видалення."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Завдання з терміном сьогодні ({count})",
+    "dueInSevenDays": "Завдання з терміном упродовж 7 днів ({count})",
+    "dueDate": "Термін: {date}",
+    "priority": "Пріоритет: {value}",
+    "viewTask": "Переглянути завдання",
+    "chat": "Чат",
+    "collaborate": "Співпрацюйте з командою над цим завданням",
+    "updateTask": "Оновити завдання",
+    "notFound": "Дані панелі не знайдено"
+  },
+  "InvoiceDetail": {
+    "details": "Деталі",
+    "address": "Адреса",
+    "financialSummary": "Фінансовий підсумок",
+    "vat": "ПДВ",
+    "grandTotal": "Загальна сума",
+    "balanceDue": "Залишок до сплати",
+    "bank": "Банк",
+    "payments": "Платежі",
+    "activity": "Активність",
+    "noPayments": "Платежів не зафіксовано",
+    "noActivity": "Активності ще немає",
+    "issued": "Рахунок виставлено",
+    "cancelled": "Рахунок скасовано",
+    "duplicated": "Рахунок продубльовано",
+    "actionFailed": "Не вдалося виконати дію з рахунком",
+    "issuing": "Виставлення...",
+    "confirmCancel": "Скасувати цю чернетку рахунку?",
+    "regenerate": "Створити PDF заново",
+    "regenerating": "Створення заново...",
+    "regenerateHint": "Згенерувати PDF заново з поточними налаштуваннями компанії",
+    "activityCreated": "Рахунок створено",
+    "activitySent": "Рахунок надіслано електронною поштою",
+    "activityPaymentAdded": "Платіж записано",
+    "activityPaymentDeleted": "Платіж видалено",
+    "activityUpdated": "Рахунок оновлено",
+    "activityStatusChanged": "Статус змінено"
   }
 }
