@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { taskPriorityText } from "@/lib/task-priority";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import Link from "next/link";
 
@@ -69,9 +70,9 @@ const ProjectDashboardCockpit = ({
   const tb = useTranslations("ProjectBoard");
   const tc = useTranslations("Common");
   const tv = useTranslations("TaskViewActions");
+  const ta = useTranslations("DataTable.actions");
   const tconv = useTranslations("TaskConversation");
-  const priorityText = (p: string) =>
-    ["low", "normal", "medium", "high", "critical"].includes(p) ? tc(p as "low") : p;
+  const priorityText = (p: string) => taskPriorityText(tc, p);
 
   const [updateOpenSheet, setUpdateOpenSheet] = useState(false);
   const closeRef = useRef<ElementRef<"button">>(null);
@@ -170,7 +171,7 @@ const ProjectDashboardCockpit = ({
               </Badge>
 
               <FormSheet
-                trigger={tv("edit")}
+                trigger={ta("edit")}
                 title={t("updateTask")}
                 description={tv("editDescription")}
                 onClose={closeRef}
@@ -276,7 +277,7 @@ const ProjectDashboardCockpit = ({
                 <SheetTrigger asChild>
                   <Badge variant={"outline"} className="cursor-pointer">
                     <Pencil className="w-4 h-4 me-2" />
-                    <span>{tv("edit")}</span>
+                    <span>{ta("edit")}</span>
                   </Badge>
                 </SheetTrigger>
                 <SheetContent className="max-w-3xl overflow-y-auto">

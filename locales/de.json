@@ -1788,7 +1788,19 @@
       "assignProduct": "Das Produkt konnte dem Konto nicht zugewiesen werden",
       "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
       "createActivity": "Die Aktivität konnte nicht erfasst werden.",
-      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
+      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden.",
+      "missingTaskId": "Aufgaben-ID fehlt",
+      "missingComment": "Kommentar fehlt",
+      "taskSectionNotFound": "Abschnitt der Aufgabe nicht gefunden",
+      "addComment": "Der Kommentar konnte nicht hinzugefügt werden",
+      "missingSectionId": "Abschnitts-ID fehlt",
+      "deleteSection": "Der Abschnitt konnte nicht gelöscht werden",
+      "lineItemNotFound": "Position nicht gefunden",
+      "contractNotFound": "Vertrag nicht gefunden",
+      "discountOver100": "Der prozentuale Rabatt darf 100 % nicht überschreiten",
+      "addLineItem": "Die Position konnte nicht hinzugefügt werden",
+      "updateLineItem": "Die Position konnte nicht aktualisiert werden",
+      "removeLineItem": "Die Position konnte nicht entfernt werden"
     }
   },
   "CampaignsPage": {
@@ -2651,10 +2663,6 @@
     "empty": "Noch keine Positionen. Fügen Sie die erste hinzu.",
     "product": "Produkt",
     "qty": "Menge",
-    "unitPrice": "Einzelpreis",
-    "discount": "Rabatt",
-    "lineTotal": "Positionssumme",
-    "subtotal": "Zwischensumme",
     "removed": "Position entfernt",
     "edit": "Position bearbeiten",
     "remove": "Position entfernen"
@@ -2674,14 +2682,11 @@
     "dateDue": "Fällig am",
     "dateModified": "Geändert am",
     "content": "Inhalt",
-    "unknown": "Unbekannt",
-    "markAsDone": "Als erledigt markieren",
-    "editTask": "Aufgabe bearbeiten"
+    "unknown": "Unbekannt"
   },
   "TaskViewActions": {
     "actions": "Aufgabenaktionen:",
     "markDone": "Als erledigt markieren",
-    "edit": "Bearbeiten",
     "editTitle": "Aufgabe bearbeiten",
     "editDescription": "Aufgabendetails, Fälligkeitsdatum, Priorität, Status und zugewiesene Benutzer aktualisieren"
   },
@@ -2714,16 +2719,12 @@
     "details": "Details",
     "address": "Adresse",
     "financialSummary": "Finanzübersicht",
-    "subtotal": "Zwischensumme",
-    "discount": "Rabatt",
     "vat": "MwSt.",
     "grandTotal": "Gesamtbetrag",
-    "paid": "Bezahlt",
     "balanceDue": "Offener Betrag",
     "bank": "Bank",
     "payments": "Zahlungen",
     "activity": "Aktivität",
-    "draft": "ENTWURF",
     "noPayments": "Keine Zahlungen erfasst",
     "noActivity": "Noch keine Aktivität",
     "issued": "Rechnung ausgestellt",
@@ -2734,9 +2735,12 @@
     "confirmCancel": "Diesen Rechnungsentwurf stornieren?",
     "regenerate": "PDF neu erstellen",
     "regenerating": "Wird neu erstellt...",
-    "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern"
-  },
-  "TaskDetailLabels": {
-    "id": "ID"
+    "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern",
+    "activityCreated": "Rechnung erstellt",
+    "activitySent": "Rechnung per E-Mail gesendet",
+    "activityPaymentAdded": "Zahlung erfasst",
+    "activityPaymentDeleted": "Zahlung gelöscht",
+    "activityUpdated": "Rechnung aktualisiert",
+    "activityStatusChanged": "Status geändert"
   }
 }

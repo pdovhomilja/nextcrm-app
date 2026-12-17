@@ -1788,7 +1788,19 @@
       "assignProduct": "Failed to assign product to account",
       "updateTask": "Failed to update task",
       "createActivity": "Failed to create activity",
-      "updateActivity": "Failed to update activity"
+      "updateActivity": "Failed to update activity",
+      "missingTaskId": "Missing task ID",
+      "missingComment": "Missing comment",
+      "taskSectionNotFound": "Task section not found",
+      "addComment": "Failed to add comment",
+      "missingSectionId": "Missing section ID",
+      "deleteSection": "Failed to delete section",
+      "lineItemNotFound": "Line item not found",
+      "contractNotFound": "Contract not found",
+      "discountOver100": "Percentage discount cannot exceed 100%",
+      "addLineItem": "Failed to add line item",
+      "updateLineItem": "Failed to update line item",
+      "removeLineItem": "Failed to remove line item"
     }
   },
   "CampaignsPage": {
@@ -2651,10 +2663,6 @@
     "empty": "No line items yet. Add one to get started.",
     "product": "Product",
     "qty": "Qty",
-    "unitPrice": "Unit Price",
-    "discount": "Discount",
-    "lineTotal": "Line Total",
-    "subtotal": "Subtotal",
     "removed": "Line item removed",
     "edit": "Edit line item",
     "remove": "Remove line item"
@@ -2674,14 +2682,11 @@
     "dateDue": "Date due",
     "dateModified": "Date modified",
     "content": "Content",
-    "unknown": "Unknown",
-    "markAsDone": "Mark as done",
-    "editTask": "Edit Task"
+    "unknown": "Unknown"
   },
   "TaskViewActions": {
     "actions": "Task Actions:",
     "markDone": "Mark as done",
-    "edit": "Edit",
     "editTitle": "Edit Task",
     "editDescription": "Update task details, due date, priority, status, and assigned users"
   },
@@ -2714,16 +2719,12 @@
     "details": "Details",
     "address": "Address",
     "financialSummary": "Financial Summary",
-    "subtotal": "Subtotal",
-    "discount": "Discount",
     "vat": "VAT",
     "grandTotal": "Grand Total",
-    "paid": "Paid",
     "balanceDue": "Balance Due",
     "bank": "Bank",
     "payments": "Payments",
     "activity": "Activity",
-    "draft": "DRAFT",
     "noPayments": "No payments recorded",
     "noActivity": "No activity yet",
     "issued": "Invoice issued",
@@ -2734,9 +2735,12 @@
     "confirmCancel": "Cancel this draft invoice?",
     "regenerate": "Regenerate PDF",
     "regenerating": "Regenerating...",
-    "regenerateHint": "Re-render PDF using current company settings"
-  },
-  "TaskDetailLabels": {
-    "id": "ID"
+    "regenerateHint": "Re-render PDF using current company settings",
+    "activityCreated": "Invoice created",
+    "activitySent": "Invoice sent by email",
+    "activityPaymentAdded": "Payment recorded",
+    "activityPaymentDeleted": "Payment deleted",
+    "activityUpdated": "Invoice updated",
+    "activityStatusChanged": "Status changed"
   }
 }

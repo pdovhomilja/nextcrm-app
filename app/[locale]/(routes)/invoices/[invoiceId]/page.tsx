@@ -17,24 +17,13 @@ import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
 import { PaymentList } from "./components/payment-list";
 import { ActivityLog } from "./components/activity-log";
+import { Decimal } from "@prisma/client/runtime/client";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 interface Props {
   params: Promise<{ invoiceId: string }>;
-}
-
-function formatDate(d: Date | string | null, locale: string) {
-  if (!d) return "-";
-  return new Date(d).toLocaleDateString(locale);
-}
-
-function formatCurrency(amount: string | number, currency: string, locale: string) {
-  const num = typeof amount === "string" ? parseFloat(amount) : amount;
-  if (isNaN(num)) return String(amount);
-  return new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency: currency || "CZK",
-    minimumFractionDigits: 2,
-  }).format(num);
 }
 
 export default async function InvoiceDetailPage({ params }: Props) {
@@ -48,6 +37,9 @@ export default async function InvoiceDetailPage({ params }: Props) {
     notFound();
   }
 
+  const money = (amount: { toString(): string }) =>
+    formatCurrency(new Decimal(amount.toString()), invoice.currency, intlLocale(appLocale(locale)));
+
   const billing =
     (invoice.billingSnapshot as Record<string, string> | null) ?? {};
   const accountEmail =
@@ -59,7 +51,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-bold">
-            {invoice.number ?? td("draft")}
+            {invoice.number ?? t("status.DRAFT")}
           </h1>
           <Badge variant="secondary">{t(`types.${invoice.type}`)}</Badge>
           <StatusBadge status={invoice.status} />
@@ -105,13 +97,13 @@ export default async function InvoiceDetailPage({ params }: Props) {
               <span className="text-muted-foreground">
                 {t("table.issueDate")}
               </span>
-              <span>{formatDate(invoice.issueDate, locale)}</span>
+              <span>{formatInAppTimeZone(invoice.issueDate, "YYYY-MM-DD") || "-"}</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <span className="text-muted-foreground">
                 {t("table.dueDate")}
               </span>
-              <span>{formatDate(invoice.dueDate, locale)}</span>
+              <span>{formatInAppTimeZone(invoice.dueDate, "YYYY-MM-DD") || "-"}</span>
             </div>
             {invoice.variableSymbol && (
               <div className="grid grid-cols-2 gap-2">
@@ -145,67 +137,43 @@ export default async function InvoiceDetailPage({ params }: Props) {
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
             <div className="grid grid-cols-2 gap-2">
-              <span className="text-muted-foreground">{td("subtotal")}</span>
+              <span className="text-muted-foreground">{t("totals.subtotal")}</span>
               <span className="font-mono">
-                {formatCurrency(
-                  invoice.subtotal.toString(),
-                  invoice.currency,
-                  locale
-                )}
+                {money(invoice.subtotal.toString())}
               </span>
             </div>
             {parseFloat(invoice.discountTotal.toString()) > 0 && (
               <div className="grid grid-cols-2 gap-2">
-                <span className="text-muted-foreground">{td("discount")}</span>
+                <span className="text-muted-foreground">{t("totals.discount")}</span>
                 <span className="font-mono text-red-600">
                   -
-                  {formatCurrency(
-                    invoice.discountTotal.toString(),
-                    invoice.currency,
-                    locale
-                  )}
+                  {money(invoice.discountTotal.toString())}
                 </span>
               </div>
             )}
             <div className="grid grid-cols-2 gap-2">
               <span className="text-muted-foreground">{td("vat")}</span>
               <span className="font-mono">
-                {formatCurrency(
-                  invoice.vatTotal.toString(),
-                  invoice.currency,
-                  locale
-                )}
+                {money(invoice.vatTotal.toString())}
               </span>
             </div>
             <Separator />
             <div className="grid grid-cols-2 gap-2 font-semibold">
               <span>{td("grandTotal")}</span>
               <span className="font-mono">
-                {formatCurrency(
-                  invoice.grandTotal.toString(),
-                  invoice.currency,
-                  locale
-                )}
+                {money(invoice.grandTotal.toString())}
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <span className="text-muted-foreground">{td("paid")}</span>
+              <span className="text-muted-foreground">{t("status.PAID")}</span>
               <span className="font-mono text-green-600">
-                {formatCurrency(
-                  invoice.paidTotal.toString(),
-                  invoice.currency,
-                  locale
-                )}
+                {money(invoice.paidTotal.toString())}
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2 font-semibold">
               <span>{td("balanceDue")}</span>
               <span className="font-mono">
-                {formatCurrency(
-                  invoice.balanceDue.toString(),
-                  invoice.currency,
-                  locale
-                )}
+                {money(invoice.balanceDue.toString())}
               </span>
             </div>
             {invoice.bankName && (
@@ -285,11 +253,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
                     {li.quantity.toString()}
                   </TableCell>
                   <TableCell className="text-end font-mono">
-                    {formatCurrency(
-                      li.unitPrice.toString(),
-                      invoice.currency,
-                      locale
-                    )}
+                    {money(li.unitPrice.toString())}
                   </TableCell>
                   <TableCell className="text-end">
                     {parseFloat(li.discountPercent.toString()) > 0
@@ -302,11 +266,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
                       : "-"}
                   </TableCell>
                   <TableCell className="text-end font-mono font-medium">
-                    {formatCurrency(
-                      li.lineTotal.toString(),
-                      invoice.currency,
-                      locale
-                    )}
+                    {money(li.lineTotal.toString())}
                   </TableCell>
                 </TableRow>
               ))}

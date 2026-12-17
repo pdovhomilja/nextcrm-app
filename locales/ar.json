@@ -1892,7 +1892,19 @@
       "assignProduct": "تعذّر تعيين المنتج للحساب",
       "updateTask": "تعذّر تحديث المهمة.",
       "createActivity": "تعذّر تسجيل النشاط.",
-      "updateActivity": "تعذّر تحديث النشاط."
+      "updateActivity": "تعذّر تحديث النشاط.",
+      "missingTaskId": "معرّف المهمة مفقود",
+      "missingComment": "التعليق مفقود",
+      "taskSectionNotFound": "لم يُعثر على قسم المهمة",
+      "addComment": "تعذّرت إضافة التعليق",
+      "missingSectionId": "معرّف القسم مفقود",
+      "deleteSection": "تعذّر حذف القسم",
+      "lineItemNotFound": "لم يُعثر على البند",
+      "contractNotFound": "لم يُعثر على العقد",
+      "discountOver100": "لا يمكن أن يتجاوز الخصم النسبي 100%",
+      "addLineItem": "تعذّرت إضافة البند",
+      "updateLineItem": "تعذّر تحديث البند",
+      "removeLineItem": "تعذّرت إزالة البند"
     }
   },
   "CampaignsPage": {
@@ -2755,10 +2767,6 @@
     "empty": "لا توجد بنود بعد. أضف بندًا للبدء.",
     "product": "المنتج",
     "qty": "الكمية",
-    "unitPrice": "سعر الوحدة",
-    "discount": "الخصم",
-    "lineTotal": "إجمالي البند",
-    "subtotal": "المجموع الفرعي",
     "removed": "تمت إزالة البند",
     "edit": "تعديل البند",
     "remove": "إزالة البند"
@@ -2778,14 +2786,11 @@
     "dateDue": "تاريخ الاستحقاق",
     "dateModified": "تاريخ التعديل",
     "content": "المحتوى",
-    "unknown": "غير معروف",
-    "markAsDone": "وضع علامة كمنجز",
-    "editTask": "تعديل المهمة"
+    "unknown": "غير معروف"
   },
   "TaskViewActions": {
     "actions": "إجراءات المهمة:",
     "markDone": "وضع علامة كمنجز",
-    "edit": "تعديل",
     "editTitle": "تعديل المهمة",
     "editDescription": "حدّث تفاصيل المهمة وتاريخ الاستحقاق والأولوية والحالة والمستخدمين المعيّنين"
   },
@@ -2818,16 +2823,12 @@
     "details": "التفاصيل",
     "address": "العنوان",
     "financialSummary": "الملخص المالي",
-    "subtotal": "المجموع الفرعي",
-    "discount": "الخصم",
     "vat": "ضريبة القيمة المضافة",
     "grandTotal": "الإجمالي الكلي",
-    "paid": "المدفوع",
     "balanceDue": "الرصيد المستحق",
     "bank": "البنك",
     "payments": "المدفوعات",
     "activity": "النشاط",
-    "draft": "مسودة",
     "noPayments": "لا توجد مدفوعات مسجلة",
     "noActivity": "لا يوجد نشاط بعد",
     "issued": "تم إصدار الفاتورة",
@@ -2838,9 +2839,12 @@
     "confirmCancel": "هل تريد إلغاء مسودة الفاتورة هذه؟",
     "regenerate": "إعادة إنشاء ملف PDF",
     "regenerating": "جارٍ إعادة الإنشاء...",
-    "regenerateHint": "إعادة تصيير ملف PDF باستخدام إعدادات الشركة الحالية"
-  },
-  "TaskDetailLabels": {
-    "id": "المعرّف"
+    "regenerateHint": "إعادة تصيير ملف PDF باستخدام إعدادات الشركة الحالية",
+    "activityCreated": "تم إنشاء الفاتورة",
+    "activitySent": "أُرسلت الفاتورة بالبريد الإلكتروني",
+    "activityPaymentAdded": "تم تسجيل الدفعة",
+    "activityPaymentDeleted": "تم حذف الدفعة",
+    "activityUpdated": "تم تحديث الفاتورة",
+    "activityStatusChanged": "تغيّرت الحالة"
   }
 }

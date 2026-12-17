@@ -1,6 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Decimal } from "@prisma/client/runtime/client";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { PAYMENT_METHODS } from "./add-payment-dialog";
 import {
   Table,
@@ -35,11 +39,7 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
     return key ? t(`payment.methods.${key}`) : m;
   };
   const fmt = (n: string) =>
-    new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: currency || "CZK",
-      minimumFractionDigits: 2,
-    }).format(parseFloat(n));
+    formatCurrency(new Decimal(n), currency || "CZK", intlLocale(appLocale(locale)));
 
   if (payments.length === 0) {
     return (
@@ -64,7 +64,7 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
         {payments.map((p) => (
           <TableRow key={p.id}>
             <TableCell>
-              {new Date(p.paidAt).toLocaleDateString(locale)}
+              {formatInAppTimeZone(p.paidAt, "YYYY-MM-DD")}
             </TableCell>
             <TableCell className="font-mono">{fmt(p.amount)}</TableCell>
             <TableCell>{methodText(p.method)}</TableCell>

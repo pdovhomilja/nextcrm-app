@@ -1,4 +1,5 @@
 import { getTask } from "@/actions/projects/get-task";
+import { taskPriorityText } from "@/lib/task-priority";
 import React from "react";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 
@@ -41,8 +42,7 @@ const TaskPage = async (props: TaskPageProps) => {
   const tps = (s: string) => (["ACTIVE", "PENDING", "COMPLETE"].includes(s) ? tst(s as "ACTIVE") : s);
   const td = await getTranslations("DataTable.columns");
   const tcd = await getTranslations("CrmDetail");
-  const priorityText = (p: string | null) =>
-    p && ["low", "normal", "medium", "high", "critical"].includes(p) ? tc(p as "low") : p;
+  const priorityText = (p: string | null) => taskPriorityText(tc, p);
   const params = await props.params;
   const session = await getSession();
   const user = session?.user;

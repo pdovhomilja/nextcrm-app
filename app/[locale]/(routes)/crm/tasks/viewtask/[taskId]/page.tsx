@@ -1,4 +1,5 @@
 import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { taskPriorityText } from "@/lib/task-priority";
 
 import { getDocuments } from "@/actions/documents/get-documents";
 import { extractDocuments } from "@/lib/junction-helpers";
@@ -10,6 +11,7 @@ import { TeamConversations } from "./components/team-conversation";
 import { TaskDataTable } from "./components/data-table";
 import { getCrMTask } from "@/actions/crm/account/get-task";
 import { getTranslations } from "next-intl/server";
+import { isolate } from "@/i18n/isolate";
 
 type TaskPageProps = {
   params: Promise<{
@@ -20,12 +22,10 @@ type TaskPageProps = {
 const CRMTaskPage = async (props: TaskPageProps) => {
   const t = await getTranslations("ProjectsPage.taskDocuments");
   const tp = await getTranslations("TaskDetailPage");
-  const tl = await getTranslations("TaskDetailLabels");
   const tc = await getTranslations("Common");
   const td = await getTranslations("DataTable.columns");
   const tcd = await getTranslations("CrmDetail");
-  const priorityText = (p: string | null) =>
-    p && ["low", "normal", "medium", "high", "critical"].includes(p) ? tc(p as "low") : p;
+  const priorityText = (p: string | null) => taskPriorityText(tc, p);
   const params = await props.params;
   const { taskId } = params;
   // getCrMTask already fetches CRM-scoped comments via the Prisma relation
@@ -59,8 +59,7 @@ const CRMTaskPage = async (props: TaskPageProps) => {
             </thead>
             <tbody>
               <tr>
-                <td className="py-2 px-4 border-b">{tl("id")}</td>
-                <td className="py-2 px-4 border-b">{task.id}</td>
+                <td className="py-2 px-4 border-b" colSpan={2}>{isolate(tcd("idLabel", { id: task.id }), task.id)}</td>
               </tr>
               <tr>
                 <td className="py-2 px-4 border-b">{td("dateCreated")}</td>

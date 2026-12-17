@@ -32,6 +32,7 @@ const TaskViewActions = ({
 }) => {
   const router = useRouter();
   const t = useTranslations("TaskViewActions");
+  const ta = useTranslations("DataTable.actions");
   const tc = useTranslations("Common");
 
   const [openEdit, setOpenEdit] = useState(false);
@@ -79,7 +80,7 @@ const TaskViewActions = ({
         onClick={() => setOpenEdit(true)}
       >
         <Pencil className="w-4 h-4 me-2" />
-        {t("edit")}
+        {ta("edit")}
       </Badge>
       <Sheet open={openEdit} onOpenChange={() => setOpenEdit(false)}>
         <SheetContent className="max-w-3xl overflow-y-auto">

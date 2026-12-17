@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import { useLocale, useTranslations } from "next-intl";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -49,6 +50,10 @@ const LineItemsTable = ({
 }: LineItemsTableProps) => {
   const router = useRouter();
   const t = useTranslations("CrmLineItemsTable");
+  const tTable = useTranslations("DataTable");
+  const tf = useTranslations("CrmLineItemForm");
+  const ti = useTranslations("InvoicesPage");
+  const to = useTranslations("OrdersPage");
   const locale = useLocale();
   const formatPrice = (amount: number, curr: string) =>
     formatCurrency(new Decimal(amount), curr, intlLocale(appLocale(locale)));
@@ -56,7 +61,7 @@ const LineItemsTable = ({
   const handleRemove = async (id: string) => {
     const result = await onRemove(id);
     if (result?.error) {
-      toast.error(result.error);
+      toast.error(listErrorText(tTable, result.error));
     } else {
       toast.success(t("removed"));
       router.refresh();
@@ -80,9 +85,9 @@ const LineItemsTable = ({
           <TableHead className="w-10">#</TableHead>
           <TableHead>{t("product")}</TableHead>
           <TableHead className="w-16 text-end">{t("qty")}</TableHead>
-          <TableHead className="w-28 text-end">{t("unitPrice")}</TableHead>
-          <TableHead className="w-28 text-end">{t("discount")}</TableHead>
-          <TableHead className="w-28 text-end">{t("lineTotal")}</TableHead>
+          <TableHead className="w-28 text-end">{tf("unitPrice")}</TableHead>
+          <TableHead className="w-28 text-end">{ti("totals.discount")}</TableHead>
+          <TableHead className="w-28 text-end">{to("lineTotal")}</TableHead>
           <TableHead className="w-20"></TableHead>
         </TableRow>
       </TableHeader>
@@ -140,7 +145,7 @@ const LineItemsTable = ({
       <TableFooter>
         <TableRow>
           <TableCell colSpan={5} className="text-end font-semibold">
-            {t("subtotal")}
+            {ti("totals.subtotal")}
           </TableCell>
           <TableCell className="text-end font-bold">
             {formatPrice(subtotal, currency)}

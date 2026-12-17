@@ -55,8 +55,7 @@
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
     "CrmLeadDetail.pageTitle",
-    "ProjectDashboardCards.chat",
-    "TaskDetailLabels.id"
+    "ProjectDashboardCards.chat"
   ],
   "de": [
     "RootLayout.title",
@@ -175,7 +174,6 @@
     "CrmContractDetail.pageDescription",
     "CrmProductDetail.pageDescription",
     "ProjectDashboardCards.chat",
-    "TaskDetailLabels.id",
     "InvoiceDetail.details",
     "InvoiceDetail.bank"
   ],
@@ -266,7 +264,6 @@
     "CrmProductDetail.pageDescription",
     "CrmProductDetail.margin",
     "ProjectDashboardCards.chat",
-    "TaskDetailLabels.id",
     "InvoiceDetail.bank"
   ],
   "uk": [
@@ -304,8 +301,7 @@
     "AuditLog.field.social_x",
     "AuditLog.field.social_youtube",
     "CrmDetail.idLabel",
-    "CrmContactDetail.instagram",
-    "TaskDetailLabels.id"
+    "CrmContactDetail.instagram"
   ],
   "ar": [
     "RootLayout.title",

@@ -1788,7 +1788,19 @@
       "assignProduct": "Kunne ikke tildele produktet til kontoen",
       "updateTask": "Kunne ikke oppdatere oppgaven.",
       "createActivity": "Kunne ikke registrere aktiviteten.",
-      "updateActivity": "Kunne ikke oppdatere aktiviteten."
+      "updateActivity": "Kunne ikke oppdatere aktiviteten.",
+      "missingTaskId": "Oppgave-ID mangler",
+      "missingComment": "Kommentar mangler",
+      "taskSectionNotFound": "Fant ikke oppgavens seksjon",
+      "addComment": "Kunne ikke legge til kommentaren",
+      "missingSectionId": "Seksjons-ID mangler",
+      "deleteSection": "Kunne ikke slette seksjonen",
+      "lineItemNotFound": "Fant ikke linjen",
+      "contractNotFound": "Fant ikke kontrakten",
+      "discountOver100": "Prosentrabatten kan ikke overstige 100 %",
+      "addLineItem": "Kunne ikke legge til linjen",
+      "updateLineItem": "Kunne ikke oppdatere linjen",
+      "removeLineItem": "Kunne ikke fjerne linjen"
     }
   },
   "CampaignsPage": {
@@ -2651,10 +2663,6 @@
     "empty": "Ingen linjeelementer ennå. Legg til det første.",
     "product": "Produkt",
     "qty": "Ant.",
-    "unitPrice": "Enhetspris",
-    "discount": "Rabatt",
-    "lineTotal": "Linjesum",
-    "subtotal": "Delsum",
     "removed": "Linjeelement fjernet",
     "edit": "Rediger linjeelement",
     "remove": "Fjern linjeelement"
@@ -2674,14 +2682,11 @@
     "dateDue": "Frist",
     "dateModified": "Endret",
     "content": "Innhold",
-    "unknown": "Ukjent",
-    "markAsDone": "Merk som ferdig",
-    "editTask": "Rediger oppgave"
+    "unknown": "Ukjent"
   },
   "TaskViewActions": {
     "actions": "Oppgavehandlinger:",
     "markDone": "Merk som ferdig",
-    "edit": "Rediger",
     "editTitle": "Rediger oppgave",
     "editDescription": "Oppdater oppgavedetaljer, frist, prioritet, status og tildelte brukere"
   },
@@ -2714,16 +2719,12 @@
     "details": "Detaljer",
     "address": "Adresse",
     "financialSummary": "Økonomisk oversikt",
-    "subtotal": "Delsum",
-    "discount": "Rabatt",
     "vat": "MVA",
     "grandTotal": "Totalsum",
-    "paid": "Betalt",
     "balanceDue": "Utestående beløp",
     "bank": "Bank",
     "payments": "Betalinger",
     "activity": "Aktivitet",
-    "draft": "UTKAST",
     "noPayments": "Ingen betalinger registrert",
     "noActivity": "Ingen aktivitet ennå",
     "issued": "Faktura utstedt",
@@ -2734,9 +2735,12 @@
     "confirmCancel": "Kansellere dette fakturautkastet?",
     "regenerate": "Generer PDF på nytt",
     "regenerating": "Genererer på nytt...",
-    "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger"
-  },
-  "TaskDetailLabels": {
-    "id": "ID"
+    "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger",
+    "activityCreated": "Faktura opprettet",
+    "activitySent": "Faktura sendt på e-post",
+    "activityPaymentAdded": "Betaling registrert",
+    "activityPaymentDeleted": "Betaling slettet",
+    "activityUpdated": "Faktura oppdatert",
+    "activityStatusChanged": "Status endret"
   }
 }

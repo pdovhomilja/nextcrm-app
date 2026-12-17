@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { taskPriorityText } from "@/lib/task-priority";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { useRouter } from "next/navigation";
 import React, { ChangeEvent, useEffect, useRef, useState } from "react";
@@ -53,6 +54,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import AlertModal from "@/components/modals/alert-modal";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -195,7 +197,7 @@ function TaskItem({ task, onDelete, onDone, onEdit, router }: any) {
               : `text-slate-600`
           }
         >
-          {tp("priority", { value: ["low", "normal", "medium", "high", "critical"].includes(task.priority) ? tcm(task.priority) : task.priority })}
+          {tp("priority", { value: taskPriorityText(tcm, task.priority) })}
         </p>
       </div>
       <HoverCard>
@@ -261,6 +263,7 @@ const Kanban = (props: any) => {
   const tv = useTranslations("TaskViewActions");
   const tt = useTranslations("ProjectsPage.tasks");
   const ts = useTranslations("ProjectsPage.newSection");
+  const tTable = useTranslations("DataTable");
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -398,7 +401,7 @@ const Kanban = (props: any) => {
     try {
       const result = await deleteSection(sectionId as unknown as string);
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
         const newData = [...data].filter((e) => e.id !== sectionId);
         setData(newData);
@@ -479,7 +482,7 @@ const Kanban = (props: any) => {
         section: selectedTask.section,
       });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success(tt("deleted"));
       }

@@ -97,7 +97,7 @@ export function InvoiceActions({
       toast.success(t("pdfRegenerated.title"));
       router.refresh();
     } else {
-      toast.error(res.error);
+      toast.error(td("actionFailed"));
     }
     setLoading(null);
   };

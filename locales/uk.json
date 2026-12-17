@@ -1788,7 +1788,19 @@
       "assignProduct": "Не вдалося призначити продукт обліковому запису",
       "updateTask": "Не вдалося оновити завдання.",
       "createActivity": "Не вдалося записати активність.",
-      "updateActivity": "Не вдалося оновити активність."
+      "updateActivity": "Не вдалося оновити активність.",
+      "missingTaskId": "Відсутній ID завдання",
+      "missingComment": "Відсутній коментар",
+      "taskSectionNotFound": "Розділ завдання не знайдено",
+      "addComment": "Не вдалося додати коментар",
+      "missingSectionId": "Відсутній ID розділу",
+      "deleteSection": "Не вдалося видалити розділ",
+      "lineItemNotFound": "Позицію не знайдено",
+      "contractNotFound": "Договір не знайдено",
+      "discountOver100": "Відсоткова знижка не може перевищувати 100%",
+      "addLineItem": "Не вдалося додати позицію",
+      "updateLineItem": "Не вдалося оновити позицію",
+      "removeLineItem": "Не вдалося видалити позицію"
     }
   },
   "CampaignsPage": {
@@ -2651,10 +2663,6 @@
     "empty": "Ще немає позицій. Додайте першу.",
     "product": "Продукт",
     "qty": "К-сть",
-    "unitPrice": "Ціна за одиницю",
-    "discount": "Знижка",
-    "lineTotal": "Сума позиції",
-    "subtotal": "Проміжний підсумок",
     "removed": "Позицію видалено",
     "edit": "Редагувати позицію",
     "remove": "Видалити позицію"
@@ -2674,14 +2682,11 @@
     "dateDue": "Термін виконання",
     "dateModified": "Дата зміни",
     "content": "Зміст",
-    "unknown": "Невідомо",
-    "markAsDone": "Позначити як виконане",
-    "editTask": "Редагувати завдання"
+    "unknown": "Невідомо"
   },
   "TaskViewActions": {
     "actions": "Дії із завданням:",
     "markDone": "Позначити як виконане",
-    "edit": "Редагувати",
     "editTitle": "Редагувати завдання",
     "editDescription": "Оновіть деталі завдання, термін, пріоритет, статус і призначених користувачів"
   },
@@ -2714,16 +2719,12 @@
     "details": "Деталі",
     "address": "Адреса",
     "financialSummary": "Фінансовий підсумок",
-    "subtotal": "Проміжний підсумок",
-    "discount": "Знижка",
     "vat": "ПДВ",
     "grandTotal": "Загальна сума",
-    "paid": "Сплачено",
     "balanceDue": "Залишок до сплати",
     "bank": "Банк",
     "payments": "Платежі",
     "activity": "Активність",
-    "draft": "ЧЕРНЕТКА",
     "noPayments": "Платежів не зафіксовано",
     "noActivity": "Активності ще немає",
     "issued": "Рахунок виставлено",
@@ -2734,9 +2735,12 @@
     "confirmCancel": "Скасувати цю чернетку рахунку?",
     "regenerate": "Створити PDF заново",
     "regenerating": "Створення заново...",
-    "regenerateHint": "Перетворити PDF заново з поточними налаштуваннями компанії"
-  },
-  "TaskDetailLabels": {
-    "id": "ID"
+    "regenerateHint": "Згенерувати PDF заново з поточними налаштуваннями компанії",
+    "activityCreated": "Рахунок створено",
+    "activitySent": "Рахунок надіслано електронною поштою",
+    "activityPaymentAdded": "Платіж записано",
+    "activityPaymentDeleted": "Платіж видалено",
+    "activityUpdated": "Рахунок оновлено",
+    "activityStatusChanged": "Статус змінено"
   }
 }

@@ -1788,7 +1788,19 @@
       "assignProduct": "Produkt se nepodařilo přiřadit k účtu",
       "updateTask": "Úkol se nepodařilo aktualizovat.",
       "createActivity": "Aktivitu se nepodařilo zaznamenat.",
-      "updateActivity": "Aktivitu se nepodařilo aktualizovat."
+      "updateActivity": "Aktivitu se nepodařilo aktualizovat.",
+      "missingTaskId": "Chybí ID úkolu",
+      "missingComment": "Chybí komentář",
+      "taskSectionNotFound": "Sekce úkolu nebyla nalezena",
+      "addComment": "Komentář se nepodařilo přidat",
+      "missingSectionId": "Chybí ID sekce",
+      "deleteSection": "Sekci se nepodařilo smazat",
+      "lineItemNotFound": "Položka nebyla nalezena",
+      "contractNotFound": "Smlouva nebyla nalezena",
+      "discountOver100": "Procentní sleva nesmí přesáhnout 100 %",
+      "addLineItem": "Položku se nepodařilo přidat",
+      "updateLineItem": "Položku se nepodařilo upravit",
+      "removeLineItem": "Položku se nepodařilo odebrat"
     }
   },
   "CampaignsPage": {
@@ -2651,10 +2663,6 @@
     "empty": "Zatím žádné položky. Přidejte první.",
     "product": "Produkt",
     "qty": "Mn.",
-    "unitPrice": "Jednotková cena",
-    "discount": "Sleva",
-    "lineTotal": "Celkem za položku",
-    "subtotal": "Mezisoučet",
     "removed": "Položka odstraněna",
     "edit": "Upravit položku",
     "remove": "Odebrat položku"
@@ -2674,14 +2682,11 @@
     "dateDue": "Termín splnění",
     "dateModified": "Datum změny",
     "content": "Obsah",
-    "unknown": "Neznámý",
-    "markAsDone": "Označit jako hotové",
-    "editTask": "Upravit úkol"
+    "unknown": "Neznámý"
   },
   "TaskViewActions": {
     "actions": "Akce úkolu:",
     "markDone": "Označit jako hotové",
-    "edit": "Upravit",
     "editTitle": "Upravit úkol",
     "editDescription": "Upravte detaily úkolu, termín, prioritu, stav a přiřazené uživatele"
   },
@@ -2711,19 +2716,15 @@
     "notFound": "Data nástěnky nebyla nalezena"
   },
   "InvoiceDetail": {
-    "details": "Detaily",
+    "details": "Podrobnosti",
     "address": "Adresa",
     "financialSummary": "Finanční přehled",
-    "subtotal": "Mezisoučet",
-    "discount": "Sleva",
     "vat": "DPH",
     "grandTotal": "Celkem k úhradě",
-    "paid": "Uhrazeno",
     "balanceDue": "Zbývá uhradit",
     "bank": "Banka",
     "payments": "Platby",
     "activity": "Aktivita",
-    "draft": "KONCEPT",
     "noPayments": "Žádné evidované platby",
     "noActivity": "Zatím žádná aktivita",
     "issued": "Faktura vystavena",
@@ -2734,9 +2735,12 @@
     "confirmCancel": "Stornovat tento koncept faktury?",
     "regenerate": "Znovu vytvořit PDF",
     "regenerating": "Vytvářím znovu...",
-    "regenerateHint": "Znovu vykreslit PDF podle aktuálního nastavení společnosti"
-  },
-  "TaskDetailLabels": {
-    "id": "ID"
+    "regenerateHint": "Znovu vykreslit PDF podle aktuálního nastavení společnosti",
+    "activityCreated": "Faktura vytvořena",
+    "activitySent": "Faktura odeslána e-mailem",
+    "activityPaymentAdded": "Platba zaznamenána",
+    "activityPaymentDeleted": "Platba smazána",
+    "activityUpdated": "Faktura upravena",
+    "activityStatusChanged": "Stav změněn"
   }
 }

@@ -16,6 +16,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
@@ -54,6 +55,7 @@ export function TeamConversations({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const router = useRouter();
   const t = useTranslations("TaskConversation");
+  const tTable = useTranslations("DataTable");
 
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -65,7 +67,7 @@ export function TeamConversations({
       setIsLoading(true);
       const result = await addComment({ taskId, comment: data.comment });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
         toast.success(t("success"));
       }

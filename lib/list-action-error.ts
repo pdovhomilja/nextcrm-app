@@ -94,6 +94,20 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["TLS error. Check the SSL setting for this port.", "mailTls"],
   ["Could not connect to the mail server.", "mailConnect"],
   ["Could not complete the connection to the mail server.", "mailIncomplete"],
+  ["Missing task ID", "missingTaskId"],
+  ["Missing comment", "missingComment"],
+  ["taskId is required", "missingTaskId"],
+  ["comment is required", "missingComment"],
+  ["Task section not found", "taskSectionNotFound"],
+  ["Failed to add comment", "addComment"],
+  ["Missing section ID", "missingSectionId"],
+  ["Failed to delete section", "deleteSection"],
+  ["Line item not found", "lineItemNotFound"],
+  ["Contract not found", "contractNotFound"],
+  ["Percentage discount cannot exceed 100%", "discountOver100"],
+  ["Failed to add line item", "addLineItem"],
+  ["Failed to update line item", "updateLineItem"],
+  ["Failed to remove line item", "removeLineItem"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;
