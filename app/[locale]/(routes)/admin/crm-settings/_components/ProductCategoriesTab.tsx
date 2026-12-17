@@ -15,6 +15,7 @@ const NONE = "__none__";
 
 export function ProductCategoriesTab() {
   const t = useTranslations("AdminPage");
+  const tCommon = useTranslations("Common");
   const [cats, setCats] = useState<Cat[]>([]);
   const [newName, setNewName] = useState("");
   const [pending, start] = useTransition();
@@ -25,7 +26,7 @@ export function ProductCategoriesTab() {
   }, []);
   const save = (input: { id?: string; name: string; parentId: string | null; isActive: boolean }) => start(async () => {
     const res = await saveProductCategory(input);
-    if ("error" in res) { toast.error(res.error === "external" ? t("categoryExternal") : res.error === "externalParent" ? t("categoryExternalParent") : res.error === "cycle" ? t("categoryCycle") : res.error); return; }
+    if ("error" in res) { toast.error(res.error === "external" ? t("categoryExternal") : res.error === "externalParent" ? t("categoryExternalParent") : res.error === "cycle" ? t("categoryCycle") : res.error === "invalid:name" ? t("categoryInvalidName") : res.error === "Forbidden" ? t("categoryForbidden") : tCommon("somethingWentWrong")); return; }
     setCats(await listProductCategories());
   });
   return (

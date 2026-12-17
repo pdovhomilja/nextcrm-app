@@ -665,6 +665,8 @@
   },
   "AdminPage": {
     "categoryExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",
+    "categoryInvalidName": "Skriv inn et kategorinavn på 1 til 100 tegn.",
+    "categoryForbidden": "Du har ikke tillatelse til å endre kategorier.",
     "categoryExternalParent": "En kategori kan ikke plasseres under en synkronisert kategori",
     "pricingTitle": "Prising",
     "defaultPriceList": "Standard prisliste",

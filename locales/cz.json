@@ -665,6 +665,8 @@
   },
   "AdminPage": {
     "categoryExternal": "Synchronizováno z externího systému (jen pro čtení)",
+    "categoryInvalidName": "Zadejte název kategorie o délce 1 až 100 znaků.",
+    "categoryForbidden": "Nemáte oprávnění měnit kategorie.",
     "categoryExternalParent": "Kategorii nelze zařadit pod synchronizovanou kategorii",
     "pricingTitle": "Ceny",
     "defaultPriceList": "Výchozí ceník",

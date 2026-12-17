@@ -665,6 +665,8 @@
   },
   "AdminPage": {
     "categoryExternal": "مُزامَنة من نظام خارجي (للقراءة فقط)",
+    "categoryInvalidName": "أدخل اسم فئة من 1 إلى 100 حرف.",
+    "categoryForbidden": "ليس لديك إذن بتعديل الفئات.",
     "categoryExternalParent": "لا يمكن وضع فئة تحت فئة مُزامَنة",
     "pricingTitle": "التسعير",
     "defaultPriceList": "قائمة الأسعار الافتراضية",
