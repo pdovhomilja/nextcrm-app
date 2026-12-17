@@ -665,6 +665,8 @@
   },
   "AdminPage": {
     "categoryExternal": "Synced from an external system (read-only)",
+    "categoryInvalidName": "Enter a category name of 1 to 100 characters.",
+    "categoryForbidden": "You don't have permission to change categories.",
     "categoryExternalParent": "A category cannot be placed under a synced category",
     "pricingTitle": "Pricing",
     "defaultPriceList": "Default price list",

@@ -665,6 +665,8 @@
   },
   "AdminPage": {
     "categoryExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",
+    "categoryInvalidName": "Geben Sie einen Kategorienamen mit 1 bis 100 Zeichen ein.",
+    "categoryForbidden": "Sie haben keine Berechtigung, Kategorien zu ändern.",
     "categoryExternalParent": "Eine Kategorie kann nicht unter eine synchronisierte Kategorie gelegt werden",
     "pricingTitle": "Preise",
     "defaultPriceList": "Standard-Preisliste",
