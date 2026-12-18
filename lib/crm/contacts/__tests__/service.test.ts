@@ -61,6 +61,20 @@ beforeEach(() => {
 });
 
 describe("createContact", () => {
+  it("mails the assignee in their own language, English when it is unknown", async () => {
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "de" });
+    await svc.createContact(USER, { first_name: "Jan", last_name: "Novak", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "Neuer Kontakt Jan Novak wurde dem System hinzugefügt und Ihnen zugewiesen.", text: expect.stringContaining("Details finden Sie hier: ") }),
+    );
+    expect((sendEmail as jest.Mock).mock.calls[0][0].text).toContain("/crm/contacts/C");
+
+    jest.clearAllMocks();
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "xx" });
+    await svc.createContact(USER, { first_name: "Jan", last_name: "Novak", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(expect.objectContaining({ subject: "New contact Jan Novak has been added to the system and assigned to you." }));
+  });
+
   it("assigns to the caller when no assignee is given; audit row and crm/contact.saved, no mail", async () => {
     await svc.createContact(USER, { last_name: "X" });
     expect(created()).toMatchObject({ last_name: "X", assigned_to: "u1", createdBy: "u1", updatedBy: "u1", v: 0 });

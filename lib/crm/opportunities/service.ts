@@ -1,4 +1,5 @@
 import { prismadb } from "@/lib/prisma";
+import { emailTranslator } from "@/lib/email-i18n";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
 import {
@@ -74,16 +75,12 @@ async function notifyAssignee(opportunity: { id: string; name: string | null }, 
   if (!recipient?.email) return;
   const name = opportunity.name ?? "";
   const url = `${process.env.NEXT_PUBLIC_APP_URL}/crm/opportunities/${opportunity.id}`;
-  const en = recipient.userLanguage === "en";
+  const { t } = emailTranslator(recipient.userLanguage);
   await sendEmail({
     from: process.env.EMAIL_FROM as string,
     to: recipient.email,
-    subject: en
-      ? `New opportunity ${name} has been added to the system and assigned to you.`
-      : `Nová příležitost ${name} byla přidána do systému a přidělena vám.`,
-    text: en
-      ? `New opportunity ${name} has been added to the system and assigned to you. You can click here for detail: ${url}`
-      : `Nová příležitost ${name} byla přidána do systému a přidělena vám. Detaily naleznete zde: ${url}`,
+    subject: t("assigned.opportunity.subject", { name }),
+    text: t("assigned.opportunity.text", { name, url }),
   });
 }
 

@@ -3180,5 +3180,64 @@
     "title": "Databox",
     "description": "Everything you need to know about Databox alias Datové schránky",
     "moduleContent": "Module content here"
+  },
+  "NotificationEmails": {
+    "common": {
+      "hello": "Hello {username},",
+      "taskPreview": "New task from {app} app",
+      "newTaskSubject": "New task - {title}.",
+      "detailsHere": "Details you can find here: ",
+      "viewTask": "View task detail",
+      "intendedFor": "This message was intended for - ",
+      "ignoreNotice": "If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+    },
+    "inviteUser": {
+      "preview": "You have been invited by {invitedBy} to NextCRM app",
+      "heading": "  You have been invited to cooperate on something special",
+      "invitedYou": " has invited you to the",
+      "appLabel": " app:",
+      "accept": "To accept this invitation, click the button below and sign in with your email address.",
+      "button": "Join the team",
+      "copyLink": "or copy and paste this URL into your browser:",
+      "intendedFor": "This invitation was intended for ",
+      "ignoreNotice": "If you were not expecting this invitation, you can ignore this email. If you are concerned about your account's safety, please reply to this email to get in touch with us."
+    },
+    "taskComment": {
+      "subject": "New comment on task {title}.",
+      "preview": "New task comment from {app} app",
+      "heading": "There is new comment on task you are watching",
+      "body": " has leave a comment in Project - (Board) you are watching. ",
+      "commentLabel": "Comment: "
+    },
+    "newTaskCrm": {
+      "heading": "There is new task from CRM module",
+      "body": " has created a task and assign them to you. "
+    },
+    "newTaskCrmWatchers": {
+      "heading": "There is new task in CRM - Account where you are watcher",
+      "body": " has created a task and we are notify you about that, because you are Account watcher. "
+    },
+    "newTaskProject": {
+      "heading": "There is new task from Project - {board} module"
+    },
+    "updatedTask": {
+      "subject": "Task - {title} - was updated.",
+      "heading": "There is a updated task from Project - {board} module",
+      "body": " has updated a task and assigned to you. "
+    },
+    "assigned": {
+      "lead": {
+        "subject": "New lead {name} has been added to the system and assigned to you.",
+        "text": "New lead {name} has been added to the system and assigned to you. You can click here for detail: {url}"
+      },
+      "contact": {
+        "subject": "New contact {name} has been added to the system and assigned to you.",
+        "text": "New contact {name} has been added to the system and assigned to you. You can click here for detail: {url}"
+      },
+      "opportunity": {
+        "subject": "New opportunity {name} has been added to the system and assigned to you.",
+        "text": "New opportunity {name} has been added to the system and assigned to you. You can click here for detail: {url}"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 "use server";
 import { getSession } from "@/lib/auth-server";
+import { emailTranslator } from "@/lib/email-i18n";
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { deliver } from "@/lib/deliver";
@@ -90,10 +91,7 @@ export const createTask = async (data: {
             process.env.EMAIL_FROM +
             ">",
           to: notifyRecipient?.email!,
-          subject:
-            session.user.userLanguage === "en"
-              ? `New task - ${title}.`
-              : `Nový úkol - ${title}.`,
+          subject: emailTranslator(notifyRecipient?.userLanguage).t("common.newTaskSubject", { title }),
           text: "",
           react: NewTaskFromCRMEmail({
             taskFromUser: session.user.name!,
@@ -125,10 +123,7 @@ export const createTask = async (data: {
             process.env.EMAIL_FROM +
             ">",
           to: watcher.user?.email!,
-          subject:
-            session.user.userLanguage === "en"
-              ? `New task - ${title}.`
-              : `Nový úkol - ${title}.`,
+          subject: emailTranslator(watcher.user?.userLanguage).t("common.newTaskSubject", { title }),
           text: "",
           react: NewTaskFromCRMToWatchersEmail({
             taskFromUser: session.user.name!,

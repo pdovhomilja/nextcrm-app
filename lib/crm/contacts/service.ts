@@ -1,4 +1,5 @@
 import { prismadb } from "@/lib/prisma";
+import { emailTranslator } from "@/lib/email-i18n";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
 import {
@@ -66,16 +67,12 @@ async function notifyAssignee(
   if (!recipient?.email) return;
   const name = [contact.first_name, contact.last_name].filter(Boolean).join(" ");
   const url = `${process.env.NEXT_PUBLIC_APP_URL}/crm/contacts/${contact.id}`;
-  const en = recipient.userLanguage === "en";
+  const { t } = emailTranslator(recipient.userLanguage);
   await sendEmail({
     from: process.env.EMAIL_FROM as string,
     to: recipient.email,
-    subject: en
-      ? `New contact ${name} has been added to the system and assigned to you.`
-      : `Nový kontakt ${name} byla přidána do systému a přidělena vám.`,
-    text: en
-      ? `New contact ${name} has been added to the system and assigned to you. You can click here for detail: ${url}`
-      : `Nový kontakt ${name} byla přidán do systému a přidělena vám. Detaily naleznete zde: ${url}`,
+    subject: t("assigned.contact.subject", { name }),
+    text: t("assigned.contact.text", { name, url }),
   });
 }
 

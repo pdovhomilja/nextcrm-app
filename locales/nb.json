@@ -3180,5 +3180,64 @@
     "title": "Databoks",
     "description": "Alt du trenger å vite om Databox, også kalt Datové schránky",
     "moduleContent": "Modulinnhold kommer her"
+  },
+  "NotificationEmails": {
+    "common": {
+      "hello": "Hei {username},",
+      "taskPreview": "Ny oppgave fra appen {app}",
+      "newTaskSubject": "Ny oppgave - {title}.",
+      "detailsHere": "Detaljer finner du her: ",
+      "viewTask": "Vis oppgaven",
+      "intendedFor": "Denne meldingen var ment for - ",
+      "ignoreNotice": "Hvis du ikke ventet denne meldingen, kan du se bort fra denne e-posten. Hvis du er bekymret for sikkerheten til kontoen din, kan du svare på denne e-posten for å kontakte oss."
+    },
+    "inviteUser": {
+      "preview": "Du er invitert av {invitedBy} til NextCRM-appen",
+      "heading": "Du er invitert til å samarbeide om noe spesielt",
+      "invitedYou": " har invitert deg til samarbeid i appen",
+      "appLabel": ":",
+      "accept": "For å godta denne invitasjonen klikker du på knappen nedenfor og logger inn med e-postadressen din.",
+      "button": "Bli med i teamet",
+      "copyLink": "eller kopier denne adressen og lim den inn i nettleseren din:",
+      "intendedFor": "Denne invitasjonen var ment for ",
+      "ignoreNotice": "Hvis du ikke ventet denne invitasjonen, kan du se bort fra denne e-posten. Hvis du er bekymret for sikkerheten til kontoen din, kan du svare på denne e-posten for å kontakte oss."
+    },
+    "taskComment": {
+      "subject": "Ny kommentar på oppgaven {title}.",
+      "preview": "Ny oppgavekommentar fra appen {app}",
+      "heading": "Det er en ny kommentar på en oppgave du følger",
+      "body": " har lagt igjen en kommentar i et prosjekt (tavle) du følger. ",
+      "commentLabel": "Kommentar: "
+    },
+    "newTaskCrm": {
+      "heading": "Ny oppgave fra CRM-modulen",
+      "body": " har opprettet en oppgave og tildelt den til deg. "
+    },
+    "newTaskCrmWatchers": {
+      "heading": "Ny oppgave i CRM - kunde du følger",
+      "body": " har opprettet en oppgave. Vi varsler deg fordi du følger denne kunden. "
+    },
+    "newTaskProject": {
+      "heading": "Ny oppgave fra prosjektet - {board}"
+    },
+    "updatedTask": {
+      "subject": "Oppgave - {title} - er oppdatert.",
+      "heading": "En oppgave i prosjektet - {board} - er oppdatert",
+      "body": " har oppdatert en oppgave og tildelt den til deg. "
+    },
+    "assigned": {
+      "lead": {
+        "subject": "Nytt lead {name} er lagt til i systemet og tildelt deg.",
+        "text": "Nytt lead {name} er lagt til i systemet og tildelt deg. Detaljer finner du her: {url}"
+      },
+      "contact": {
+        "subject": "Ny kontakt {name} er lagt til i systemet og tildelt deg.",
+        "text": "Ny kontakt {name} er lagt til i systemet og tildelt deg. Detaljer finner du her: {url}"
+      },
+      "opportunity": {
+        "subject": "Ny salgsmulighet {name} er lagt til i systemet og tildelt deg.",
+        "text": "Ny salgsmulighet {name} er lagt til i systemet og tildelt deg. Detaljer finner du her: {url}"
+      }
+    }
   }
 }

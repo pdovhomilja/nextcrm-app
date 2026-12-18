@@ -70,6 +70,20 @@ beforeEach(() => {
 });
 
 describe("createOpportunity", () => {
+  it("mails the assignee in their own language, English when it is unknown", async () => {
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "de" });
+    await svc.createOpportunity(USER, { name: "Big deal", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "Neue Verkaufschance Big deal wurde dem System hinzugefügt und Ihnen zugewiesen.", text: expect.stringContaining("Details finden Sie hier: ") }),
+    );
+    expect((sendEmail as jest.Mock).mock.calls[0][0].text).toContain("/crm/opportunities/O");
+
+    jest.clearAllMocks();
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "xx" });
+    await svc.createOpportunity(USER, { name: "Big deal", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(expect.objectContaining({ subject: "New opportunity Big deal has been added to the system and assigned to you." }));
+  });
+
   it("a partner must link one of his accounts and contacts, and the deal is his", async () => {
     expect(await code(svc.createOpportunity(PARTNER, { name: "X" }))).toBe("forbidden");
     await svc.createOpportunity(PARTNER, { name: "X", account: "acc", contact: "con", assigned_to: "rep" });

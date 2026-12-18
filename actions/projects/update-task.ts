@@ -1,5 +1,6 @@
 "use server";
 import { getSession } from "@/lib/auth-server";
+import { emailTranslator } from "@/lib/email-i18n";
 import { prismadb } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import UpdatedTaskFromProject from "@/emails/UpdatedTaskFromProject";
@@ -96,10 +97,7 @@ export const updateTask = async (data: {
               process.env.EMAIL_FROM +
               ">",
             to: notifyRecipient.email,
-            subject:
-              session.user.userLanguage === "en"
-                ? `Task - ${title} - was updated.`
-                : `Úkol - ${title} - byl aktualizován.`,
+            subject: emailTranslator(notifyRecipient.userLanguage).t("updatedTask.subject", { title }),
             text: "",
             react: UpdatedTaskFromProject({
               taskFromUser: session.user.name!,

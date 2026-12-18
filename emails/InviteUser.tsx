@@ -16,6 +16,7 @@ import {
   Text,
 } from "@react-email/components";
 import * as React from "react";
+import { emailTranslator } from "@/lib/email-i18n";
 
 interface VercelInviteUserEmailProps {
   username: string;
@@ -30,27 +31,21 @@ export const InviteUserEmail = ({
   invitedByUsername,
   userLanguage,
 }: VercelInviteUserEmailProps) => {
-  const previewText =
-    userLanguage === "en"
-      ? `You have been invited by ${invitedByUsername} to NextCRM app`
-      : `Byl jste pozván uživatelem ${invitedByUsername} do aplikace NextCRM`;
+  const { t, lang, dir } = emailTranslator(userLanguage);
+  const previewText = t("inviteUser.preview", { invitedBy: invitedByUsername });
 
   return (
-    <Html>
+    <Html lang={lang} dir={dir}>
       <Head />
       <Preview>{previewText}</Preview>
       <Tailwind>
         <Body className="bg-white my-auto mx-auto font-sans">
           <Container className="border border-solid border-slate-300 rounded-md my-[40px] mx-auto p-[20px] w-[465px]">
             <Heading className="text-black text-2xl font-normal text-center p-0 my-[30px] mx-0">
-              {userLanguage === "en"
-                ? "  You have been invited to cooperate on something special"
-                : "Byl(a) jste pozván(a) ke spolupráci na něčem úžasném"}
+              {t("inviteUser.heading")}
             </Heading>
             <Text className="text-black text-sm leading-[24px]">
-              {userLanguage === "en"
-                ? `Hello ${username},`
-                : `Dobrý den ${username},`}
+              {t("common.hello", { username })}
             </Text>
             <Text className="text-black text-sm leading-[24px]">
               <strong>{invitedByUsername}</strong>
@@ -61,18 +56,15 @@ export const InviteUserEmail = ({
               >
                 {invitedByEmail}
               </Link>   )*/}
-              {userLanguage === "en"
-                ? ` has invited you to the`
-                : ` Vás pozval ke spolupráci na`}
+              {t("inviteUser.invitedYou")}
             </Text>
             <Text>
-              <strong>{process.env.NEXT_PUBLIC_APP_NAME}</strong> app:
+              <strong>{process.env.NEXT_PUBLIC_APP_NAME}</strong>
+              {t("inviteUser.appLabel")}
               <strong>{process.env.NEXT_PUBLIC_APP_URL}</strong>.
             </Text>
             <Text className="text-black text-sm leading-[24px]">
-              {userLanguage === "en"
-                ? `To accept this invitation, click the button below and sign in with your email address.`
-                : `Pro přijetí této pozvánky klikněte na tlačítko níže a přihlaste se pomocí své e-mailové adresy.`}
+              {t("inviteUser.accept")}
             </Text>
 
             <Section className="text-center mt-[32px] mb-[32px]">
@@ -80,14 +72,11 @@ export const InviteUserEmail = ({
                 className="bg-slate-800 rounded-md text-white  py-3 px-4 text-xs font-semibold no-underline text-center"
                 href={process.env.NEXT_PUBLIC_APP_URL}
               >
-                {userLanguage === "en" ? "Join the team" : "Připojit se"}
+                {t("inviteUser.button")}
               </Button>
             </Section>
             <Text className="text-black text-sm leading-[24px]">
-              {userLanguage === "en"
-                ? `
-              or copy and paste this URL into your browser:`
-                : `     nebo zkopírujte a vložte tento odkaz do svého prohlížeče:`}{" "}
+              {t("inviteUser.copyLink")}{" "}
               <Link
                 href={process.env.NEXT_PUBLIC_APP_URL}
                 className="text-blue-600 no-underline"
@@ -97,13 +86,9 @@ export const InviteUserEmail = ({
             </Text>
             <Hr className="border border-solid border-[#eaeaea] my-[26px] mx-0 w-full" />
             <Text className="text-slate-500 text-muted-foreground text-xs leading-[24px]">
-              {userLanguage === "en"
-                ? `This invitation was intended for `
-                : `Toto pozvání bylo určeno pro `}
+              {t("inviteUser.intendedFor")}
               <span className="text-black">{username}. </span>
-              {userLanguage === "en"
-                ? "If you were not expecting this invitation, you can ignore this email. If you are concerned about your account's safety, please reply to this email to get in touch with us."
-                : "Pokud jste toto pozvání neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."}
+              {t("inviteUser.ignoreNotice")}
             </Text>
           </Container>
         </Body>

@@ -46,6 +46,20 @@ beforeEach(() => {
 });
 
 describe("createLead", () => {
+  it("mails the assignee in their own language, English when it is unknown", async () => {
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "de" });
+    await svc.createLead(USER, { firstName: "Jan", lastName: "Novak", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(
+      expect.objectContaining({ subject: "Neuer Lead Jan Novak wurde dem System hinzugefügt und Ihnen zugewiesen.", text: expect.stringContaining("Details finden Sie hier: ") }),
+    );
+    expect((sendEmail as jest.Mock).mock.calls[0][0].text).toContain("/crm/leads/L");
+
+    jest.clearAllMocks();
+    db.users.findFirst.mockResolvedValue({ email: "rep@example.com", userLanguage: "xx" });
+    await svc.createLead(USER, { firstName: "Jan", lastName: "Novak", assigned_to: "rep" });
+    expect(sendEmail).toHaveBeenCalledWith(expect.objectContaining({ subject: "New lead Jan Novak has been added to the system and assigned to you." }));
+  });
+
   it("a partner must link one of his accounts, and the lead is his", async () => {
     expect(await code(svc.createLead(PARTNER, { lastName: "X" }))).toBe("forbidden");
     await svc.createLead(PARTNER, { lastName: "X", accountsIDs: "acc", assigned_to: "rep" });
