@@ -77,7 +77,11 @@ export async function releaseReminder({ invoiceId, day, lastDay }: DueReminder):
   });
 }
 
-/** Sends a claimed reminder. Null: not sent, because of an error or because the invoice was paid meanwhile. */
+/**
+ * Sends a claimed reminder. Null: not sent, because Resend refused it, because of another error before the send or
+ * because the invoice was paid meanwhile. Throws when the send may have gone out (no answer, a 5xx): the step then
+ * tries again within minutes under the same idempotency key, so Resend sends it at most once.
+ */
 export async function sendReminder({ invoiceId, day }: DueReminder): Promise<{ to: string; balance: string } | null> {
   const invoice = await prismadb.invoices.findFirst({
     where: { ...REMINDABLE, id: invoiceId, lastReminderDay: day },
@@ -125,6 +129,7 @@ export async function sendReminder({ invoiceId, day }: DueReminder): Promise<{ t
     },
     { idempotencyKey: `invoice-reminder/${invoiceId}/${day}` },
   );
+  if (!delivery.sent && !delivery.refused) throw new Error(`reminder not confirmed by Resend: ${delivery.reason}`);
   return delivery.sent ? { to, balance } : null;
 }
 

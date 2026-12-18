@@ -34,7 +34,7 @@ it("says sent when Resend takes the mail", async () => {
 
 it("returns and logs only the error's name when Resend refuses the mail", async () => {
   send.mockResolvedValue(answer("validation_error", 403));
-  expect(await run()).toEqual({ sent: false, reason: "validation_error" });
+  expect(await run()).toEqual({ sent: false, reason: "validation_error", refused: true });
   expect(send).toHaveBeenCalledTimes(1);
   expect(log.mock.calls).toEqual([["[TEST] email not sent: validation_error"]]);
 });
@@ -55,7 +55,7 @@ it.each([
   ["no data and no error", { data: null, error: null }],
 ])("counts %s as not sent", async (_label, response) => {
   send.mockResolvedValue(response);
-  expect(await run()).toEqual({ sent: false, reason: "send_failed" });
+  expect(await run()).toEqual({ sent: false, reason: "send_failed", refused: false });
   expect(log.mock.calls).toEqual([["[TEST] email not sent: send_failed"]]);
 });
 
@@ -83,19 +83,35 @@ it("uses the client it is given instead of reading the key again", async () => {
 
 it("gives up after the second try", async () => {
   send.mockResolvedValue(answer("rate_limit_exceeded", 429));
-  expect(await run()).toEqual({ sent: false, reason: "rate_limit_exceeded" });
+  expect(await run()).toEqual({ sent: false, reason: "rate_limit_exceeded", refused: false });
   expect(send).toHaveBeenCalledTimes(2);
 });
 
 it("never throws", async () => {
   send.mockRejectedValue(new Error("template broke for a@x.example"));
-  expect(await run()).toEqual({ sent: false, reason: "send_failed" });
+  expect(await run()).toEqual({ sent: false, reason: "send_failed", refused: false });
   expect(log.mock.calls).toEqual([["[TEST] email not sent: send_failed"]]);
 });
 
 it("says so when no usable API key is configured, without quoting the key", async () => {
   (resendHelper as jest.Mock).mockRejectedValue(new Error("bad header value re_secret"));
-  expect(await run()).toEqual({ sent: false, reason: "not_configured" });
+  expect(await run()).toEqual({ sent: false, reason: "not_configured", refused: true });
   expect(send).not.toHaveBeenCalled();
   expect(log.mock.calls).toEqual([["[TEST] email not sent: not_configured"]]);
+});
+
+// A caller that may send again later needs to know whether the mail can be out. Only a clear no from Resend is one.
+it.each([
+  ["no answer on both tries", false, answer("application_error", null)],
+  ["a 500", false, answer("internal_server_error", 500)],
+  ["a 503 without a JSON body", false, answer("application_error", 503)],
+  ["a 408 from a proxy", false, answer("application_error", 408)],
+  ["a rate limit", false, answer("rate_limit_exceeded", 429)],
+  ["a request with the same key still running", false, answer("concurrent_idempotent_requests", 409)],
+  ["a 422", true, answer("validation_error", 422)],
+  ["a sender address Resend does not take", true, answer("invalid_from_address", 403)],
+  ["a used-up daily quota", true, answer("daily_quota_exceeded", 429)],
+])("after %s, refused is %s", async (_label, refused, response) => {
+  send.mockResolvedValue(response);
+  expect(await run()).toEqual({ sent: false, reason: response.error.name, refused });
 });

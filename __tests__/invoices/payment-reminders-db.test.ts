@@ -40,7 +40,13 @@ let schedule: number[];
 
 type Run = (args: { step: { run: (name: string, fn: () => unknown) => unknown } }) => Promise<{ due: number; sent: number; noEmail: number }>;
 
-/** Runs the job at 13:00 UTC of a day. `before` runs right before the step of that name. */
+/** Tries of a step, as Inngest's default of 4 retries gives. */
+const STEP_TRIES = 5;
+
+/**
+ * Runs the job at 13:00 UTC of a day. `before` runs right before the step of that name. A step that throws is tried
+ * again, and once it is out of tries the job gets the error, as with Inngest.
+ */
 async function runOn(day: string, before: Record<string, () => Promise<unknown>> = {}) {
   jest.useFakeTimers({
     now: new Date(`${day}T13:00:00Z`),
@@ -51,7 +57,13 @@ async function runOn(day: string, before: Record<string, () => Promise<unknown>>
       step: {
         run: async (name, fn) => {
           await before[name]?.();
-          return JSON.parse(JSON.stringify((await fn()) ?? null)); // as Inngest hands it over
+          for (let tried = 1; ; tried++) {
+            try {
+              return JSON.parse(JSON.stringify((await fn()) ?? null)); // as Inngest hands it over
+            } catch (err) {
+              if (tried === STEP_TRIES) throw err;
+            }
+          }
         },
       },
     });
@@ -99,6 +111,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   jest.spyOn(console, "error").mockImplementation(() => {});
   jest.spyOn(console, "warn").mockImplementation(() => {});
+  send.mockReset(); // drops answers a failed test left queued
   send.mockResolvedValue({ data: { id: "mail" }, error: null });
   jest.mocked(getUser).mockResolvedValue({ id: userId, role: "user" } as never);
   schedule = [3, 7, 14];
@@ -302,6 +315,53 @@ describe("failed and overlapping runs", () => {
     send.mockResolvedValueOnce({ data: null, error: { name: "validation_error", statusCode: 422, message: "raw text" } });
     await runOn(DAY_7);
     expect(await read(id)).toMatchObject({ reminderCount: 1, lastReminderDay: 3 });
+  });
+
+  // Hand-made answers of Resend. deliver tries once more by itself after no answer, so a timeout takes two calls.
+  const TIMEOUT = { data: null, error: { name: "application_error", statusCode: null, message: "Unable to fetch data" } };
+  const SERVER_ERROR = { data: null, error: { name: "internal_server_error", statusCode: 500, message: "raw text" } };
+  const REFUSED = { data: null, error: { name: "validation_error", statusCode: 422, message: "raw text" } };
+  const keys = () => send.mock.calls.map(([, options]) => options.idempotencyKey);
+
+  it.each([
+    ["a timeout", [TIMEOUT, TIMEOUT]],
+    ["a 5xx", [SERVER_ERROR]],
+  ])("tries again within the run after %s, under the same key, and counts the reminder once", async (_, failures) => {
+    const id = await invoice();
+    for (const failure of failures) send.mockResolvedValueOnce(failure);
+    expect(await runOn(DAY_3)).toEqual({ due: 1, sent: 1, noEmail: 0 });
+    expect(send).toHaveBeenCalledTimes(failures.length + 1);
+    expect(new Set(keys())).toEqual(new Set([`invoice-reminder/${id}/3`]));
+    expect(await read(id)).toMatchObject({ reminderCount: 1, lastReminderDay: 3 });
+    expect((await read(id)).activity).toHaveLength(1);
+
+    expect((await runOn(DAY_4)).sent).toBe(0); // and not again the next day
+    expect(send).toHaveBeenCalledTimes(failures.length + 1);
+  });
+
+  it("does not try a refused email again within the run", async () => {
+    const id = await invoice();
+    send.mockResolvedValueOnce(REFUSED);
+    expect((await runOn(DAY_3)).sent).toBe(0);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(await read(id)).toEqual(NOTHING_SENT);
+  });
+
+  it("keeps a reminder Resend never answered for as taken, sends it no more and still mails the others", async () => {
+    const unanswered = await invoice({ dueDate: new Date("2024-02-25T00:00:00Z") }); // the first one in the run
+    const other = await invoice();
+    for (let i = 0; i < 2 * STEP_TRIES; i++) send.mockResolvedValueOnce(TIMEOUT);
+    expect(await runOn(DAY_3)).toEqual({ due: 2, sent: 1, noEmail: 0 });
+    expect(send).toHaveBeenCalledTimes(2 * STEP_TRIES + 1);
+    expect(await read(unanswered)).toEqual({ ...NOTHING_SENT, lastReminderDay: 3 });
+    expect((await read(other)).reminderCount).toBe(1);
+    expect(console.error).toHaveBeenCalledWith(
+      `[INVOICE_REMINDER] reminder of invoice ${unanswered} not confirmed, not sent again: reminder not confirmed by Resend: application_error`,
+    );
+
+    expect((await runOn(DAY_4)).sent).toBe(0);
+    expect(send).toHaveBeenCalledTimes(2 * STEP_TRIES + 1);
+    expect((await runOn(DAY_7)).sent).toBe(2); // the next reminder goes as planned
   });
 
   it("does not send without the PDF when the storage fails", async () => {
