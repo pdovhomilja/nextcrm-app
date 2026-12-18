@@ -3,10 +3,16 @@
  * The clock is fixed at noon UTC on 1 March 2026, so the day before is the last one of February.
  */
 import { randomUUID } from "crypto";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { InvoicesTable } from "@/app/[locale]/(routes)/invoices/components/invoices-table";
 import { prismadb } from "@/lib/prisma";
 import { markOverdueInvoices } from "@/lib/invoices/mark-overdue";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { getUser } from "@/actions/get-user";
+
+(global as unknown as { React: typeof React }).React = React; // tsconfig compiles JSX the classic way in jest
 
 jest.mock("@/actions/get-user", () => ({ getUser: jest.fn() }));
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
@@ -130,4 +136,40 @@ it("a part payment takes it out of overdue until the next run, a full one for go
   await pay(70);
   await markOverdueInvoices(NOW);
   expect((await read(id)).status).toBe("PAID");
+});
+
+// The invoice list paints the same rows red that the job marks, so the two cannot drift apart.
+it("the invoice list highlights exactly the invoices the job marks", async () => {
+  const fixtures: Fixture[] = [
+    {}, { status: "ISSUED" }, { status: "PARTIALLY_PAID", paid: 40 }, { status: "OVERDUE" },
+    { due: "2026-03-01T00:00:00Z" }, { due: "2026-03-02T00:00:00Z" }, { due: null },
+    { status: "DRAFT" }, { status: "PAID", paid: 100 }, { status: "DISPUTED" }, { status: "WRITTEN_OFF" },
+    { type: "CREDIT_NOTE" }, { type: "PROFORMA" }, { total: 0 },
+  ];
+  const ids = await Promise.all(fixtures.map((fixture) => invoice(fixture)));
+  // Read as the list page reads them, and shown at the time of the run.
+  const rows = JSON.parse(JSON.stringify(await prismadb.invoices.findMany({
+    where: { id: { in: ids } },
+    include: { account: { select: { id: true, name: true } }, series: { select: { id: true, name: true } } },
+  })));
+  jest.useFakeTimers({ now: NOW });
+  let html: string;
+  try {
+    html = renderToStaticMarkup(
+      React.createElement(
+        NextIntlClientProvider,
+        { locale: "en", timeZone: "UTC", messages: {} } as React.ComponentProps<typeof NextIntlClientProvider>,
+        React.createElement(InvoicesTable, { invoices: rows }),
+      ),
+    );
+  } finally {
+    jest.useRealTimers();
+  }
+  const red = html.split("<tr").filter((tr) => tr.includes("bg-red-50")).map((tr) => /\/invoices\/([0-9a-f-]+)/.exec(tr)![1]);
+
+  await markOverdueInvoices(NOW);
+  const marked = await prismadb.invoices.findMany({ where: { id: { in: ids }, status: "OVERDUE" }, select: { id: true } });
+
+  expect(red.sort()).toEqual(marked.map(({ id }) => id).sort());
+  expect(red).toHaveLength(4); // a control: the fixtures hold both kinds of row
 });
