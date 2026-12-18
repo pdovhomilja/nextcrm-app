@@ -75,7 +75,7 @@
     "cardTitle": "Opprett ny konto",
     "cardDescription": "Opprett konto ved å logge inn med",
     "label": "Språk",
-    "locale": "{locale, select, de {Tysk} en {Engelsk} cz {Tsjekkisk} uk {Ukrainsk} nb {Norsk} ar {Arabisk} other {Ukjent}}"
+    "locale": "{locale, select, de {Tysk} en {Engelsk} cz {Tsjekkisk} uk {Ukrainsk} nb {Norsk} ar {Arabisk} sv {Svensk} other {Ukjent}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Salg"
@@ -128,6 +128,7 @@
     "ukrainian": "Ukrainsk",
     "norwegian": "Norsk",
     "arabic": "Arabisk",
+    "swedish": "Svensk",
     "select": "Velg språk",
     "selectPlaceholder": "Velg språk...",
     "searchPlaceholder": "Søk etter språk...",

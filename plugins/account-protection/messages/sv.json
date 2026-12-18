@@ -1,0 +1,48 @@
+{
+  "name": "Företagsskydd",
+  "rules": {
+    "protected": "Det här företaget är skyddat till {until}.",
+    "alreadyInCrm": "Det här företaget finns redan i CRM. En chef har ombetts tilldela det till dig.",
+    "exists": "Det här företaget finns redan i CRM.",
+    "ownAccount": "Du har redan det här företaget i CRM.",
+    "numberRequired": "Ange organisationsnummer.",
+    "ownerManagersOnly": "Endast en chef kan byta ägare på företaget."
+  },
+  "tab": {
+    "title": "Skydd",
+    "status": "Status",
+    "protected": "Skyddat till {date}",
+    "contactNeeded": "Kontakt krävs senast {date}",
+    "free": "Inte skyddat: ingen ägare",
+    "noNumber": "Inte skyddat: inget organisationsnummer",
+    "contact": "Kvalificerande kontakt",
+    "contactYes": "Ja, {date}",
+    "contactNo": "Inte ännu",
+    "order": "Ordrar", "lastOrder": "Senaste bekräftade order {date}", "noOrder": "Ingen bekräftad order ännu",
+    "history": "Ägarhistorik",
+    "historyEmpty": "Inga ägarbyten har registrerats ännu.",
+    "nobody": "ingen",
+    "system": "system",
+    "reason": { "created": "skapat", "assigned": "tilldelat", "released": "släppt", "expired": "skyddet löpte ut", "expired-no-contact": "ingen kontakt i tid", "install": "tillägg installerat" }
+  },
+  "expiring": {
+    "title": "Utgående skydd",
+    "nav": "Utgående skydd",
+    "due": "Löper ut inom {days, plural, one {# dag} other {# dagar}}",
+    "freed": "Släppta under de senaste 7 dagarna",
+    "empty": "Ingenting här."
+  },
+  "admin": {
+    "conflicts": "Företag som delar organisationsnummer",
+    "conflictsEmpty": "Inga konflikter.",
+    "key": "Nummer",
+    "account": "Företag",
+    "other": "Behålls av"
+  },
+  "mail": {
+    "expiredSubject": "{count} företag förlorade sitt skydd",
+    "expiredText": "Dessa företag har inte längre någon ägare:",
+    "blocked-protected": { "subject": "Blockerad: {account} är skyddat", "text": "{user} försökte skapa {account}, som skyddas av en annan ägare." },
+    "blocked-free": { "subject": "Tilldela {account}", "text": "{user} försökte skapa {account}. Det finns redan i CRM utan ägare. Tilldela det på företagssidan om det är lämpligt." }
+  }
+}

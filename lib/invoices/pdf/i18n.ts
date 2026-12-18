@@ -104,10 +104,10 @@ const CZECH_PDF_COUNTRIES = new Set(
   [
     "CZ", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "Czech Rep", "Česko", "Česká republika",
     "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "Den tsjekkiske republikk",
-    "التشيك", "جمهورية التشيك",
+    "التشيك", "جمهورية التشيك", "Tjeckien", "Tjeckiska republiken",
     "SK", "SVK", "Slovakia", "Slovak Republic", "The Slovak Republic", "Slovak Rep", "Slovensko", "Slovenská republika",
     "Slowakei", "Slowakische Republik", "Словаччина", "Словацька Республіка", "Den slovakiske republikk",
-    "سلوفاكيا", "جمهورية سلوفاكيا",
+    "سلوفاكيا", "جمهورية سلوفاكيا", "Slovakien", "Slovakiska republiken",
   ].map(normalize),
 );
 

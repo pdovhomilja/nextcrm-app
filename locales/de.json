@@ -75,7 +75,7 @@
     "cardTitle": "Neuen Account erstellen",
     "cardDescription": "Erstellen Sie ein Konto, indem Sie sich anmelden mit",
     "label": "Sprache",
-    "locale": "{locale, select, de {Deutsch} en {Englisch} cz {Tschechisch} uk {Ukrainian} nb {Norwegisch} ar {Arabisch} other {Unbekannt}}"
+    "locale": "{locale, select, de {Deutsch} en {Englisch} cz {Tschechisch} uk {Ukrainian} nb {Norwegisch} ar {Arabisch} sv {Schwedisch} other {Unbekannt}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Handel"
@@ -128,6 +128,7 @@
     "ukrainian": "Ukrainisch",
     "norwegian": "Norwegisch",
     "arabic": "Arabisch",
+    "swedish": "Schwedisch",
     "select": "Sprache auswählen",
     "selectPlaceholder": "Sprache auswählen...",
     "searchPlaceholder": "Sprache suchen...",

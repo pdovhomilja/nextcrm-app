@@ -21,6 +21,8 @@ it.each<[AppLocale, number, string]>([
   ["ar", 5, "تم تحديد 0 من 5 صفوف."],
   ["ar", 21, "تم تحديد 0 من 21 صفًا."],
   ["ar", 100, "تم تحديد 0 من 100 صف."],
+  ["sv", 1, "0 av 1 rad vald."],
+  ["sv", 3, "0 av 3 rader valda."],
 ])("selected rows in %s of %i", (locale, total, expected) => {
   expect(text(locale, "DataTable.rowsSelected", { selected: 0, total })).toBe(expected);
 });
@@ -39,6 +41,8 @@ it.each<[AppLocale, number, string]>([
   ["uk", 5, "5 завдань збагачення"],
   ["ar", 2, "مهمتا إثراء"],
   ["ar", 11, "11 مهمة إثراء"],
+  ["sv", 1, "1 berikningsjobb"],
+  ["sv", 5, "5 berikningsjobb"],
 ])("enrichment jobs in %s: %i", (locale, count, expected) => {
   expect(text(locale, "Enrichment.jobs.count", { count })).toBe(expected);
 });
@@ -61,6 +65,9 @@ it.each<[AppLocale, number, string]>([
   ["nb", 0, "Start beriking"],
   ["ar", 0, "بدء الإثراء"],
   ["ar", 2, "بدء الإثراء (حقلان)"],
+  ["sv", 0, "Starta berikning"],
+  ["sv", 1, "Starta berikning (1 fält)"],
+  ["sv", 5, "Starta berikning (5 fält)"],
 ])("start button in %s with %i fields", (locale, count, expected) => {
   expect(text(locale, "Enrichment.fields.start", { count })).toBe(expected);
 });
