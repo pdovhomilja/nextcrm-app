@@ -5,6 +5,19 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.1.0...v1.2.0) (2026-12-18)
+
+
+### Added
+
+* **i18n:** add Swedish (sv) locale ([#641](https://github.com/pdovhomilja/nextcrm-app/issues/641)) ([687f0da](https://github.com/pdovhomilja/nextcrm-app/commit/687f0dafbdb60a2b6d066a05eaca27e43e3715b0)), closes [#638](https://github.com/pdovhomilja/nextcrm-app/issues/638)
+
+
+### Fixed
+
+* **emails:** write notification emails in the recipient's language ([#642](https://github.com/pdovhomilja/nextcrm-app/issues/642)) ([ade793a](https://github.com/pdovhomilja/nextcrm-app/commit/ade793a60cfa356fc4df832d95cba050b6870726))
+* **invoices:** retry a reminder Resend did not answer, under the same key ([#639](https://github.com/pdovhomilja/nextcrm-app/issues/639)) ([d4f17fe](https://github.com/pdovhomilja/nextcrm-app/commit/d4f17fe8eb892c7ce6dad08b74b661e2953c6403))
+
 ## [1.1.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.0.0...v1.1.0) (2026-12-18)
 
 
