@@ -5,7 +5,7 @@ jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh }), notFound: 
 jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 jest.mock("next-intl/server", () => ({ getLocale: async () => "en", getTranslations: async () => (key: string) => key }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
-jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn() }));
+jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn(), areRemindersOn: jest.fn(async () => false) }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({ ActivityLog: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog", () => ({ SendEmailDialog: () => null }));
@@ -13,6 +13,7 @@ jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/add-payment-d
 jest.mock("@/actions/invoices/issue-invoice", () => ({ issueInvoice: jest.fn() }));
 jest.mock("@/actions/invoices/cancel-invoice", () => ({ cancelInvoice: jest.fn() }));
 jest.mock("@/actions/invoices/duplicate-invoice", () => ({ duplicateInvoice: jest.fn() }));
+jest.mock("@/actions/invoices/set-reminders-paused", () => ({ setRemindersPaused: jest.fn() }));
 jest.mock("@/actions/invoices/regenerate-pdf", () => ({ regenerateInvoicePdf: jest.fn() }));
 
 import React, { type ReactElement, type ReactNode } from "react";
@@ -23,21 +24,46 @@ import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { InvoiceActions } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/invoice-actions";
 import { SendEmailDialog } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog";
 import InvoiceDetailPage from "@/app/[locale]/(routes)/invoices/[invoiceId]/page";
-import { getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
+import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
+import { areRemindersOn, getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
 import { Button } from "@/components/ui/button";
 
 (global as { React?: typeof React }).React = React;
 
-it("shows the postal code saved at issue", async () => {
+const pageOf = async (data: object) => {
   jest.mocked(getInvoiceById).mockResolvedValue({
     id: "i1", number: "2026-1", type: "INVOICE", status: "ISSUED", currency: "EUR", pdfLanguage: null,
     billingSnapshot: { name: "Customer", street: "Long Street 5", city: "Sampletown", zip: "674 01" },
     account: { name: "Customer" }, lineItems: [], payments: [], activity: [],
     issueDate: null, dueDate: null, taxableSupplyDate: null,
     subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
+    reminderCount: 0, lastReminderAt: null, remindersPaused: false,
+    ...data,
   } as never);
-  const html = renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));
-  expect(html).toContain("Long Street 5, Sampletown 674 01");
+  return renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));
+};
+
+it("shows the postal code saved at issue", async () => {
+  expect(await pageOf({})).toContain("Long Street 5, Sampletown 674 01");
+});
+
+it.each<[string, boolean, object, string[]]>([
+  ["nothing while they are off", false, {}, []],
+  ["nothing on a credit note", true, { type: "CREDIT_NOTE" }, []],
+  ["that none was sent yet", true, {}, ["title", "none", "pause"]],
+  ["how many were sent, also once they are off", false, { reminderCount: 2, lastReminderAt: new Date("2024-03-04") }, ["title", "sent", "pause"]],
+  ["that they are paused", false, { remindersPaused: true }, ["title", "none", "paused", "resume"]],
+  ["no button on a paid invoice", true, { status: "PAID" }, ["title", "none"]],
+])("payment reminders: shows %s", async (_, on, data, keys) => {
+  jest.mocked(areRemindersOn).mockResolvedValue(on);
+  const html = await pageOf(data);
+  expect(Array.from(html.matchAll(/reminders\.(\w+)/g), (m) => m[1]).sort()).toEqual([...keys].sort());
+});
+
+it.each([false, true])("switches the reminders of the invoice (paused: %s)", async (remindersPaused) => {
+  const actions = InvoiceActions({ invoiceId: "i1", status: "OVERDUE", balanceDue: "1", currency: "EUR", remindersPaused });
+  buttons(actions).find((b) => renderToStaticMarkup(b).includes("reminders."))!.props.onClick();
+  expect(setRemindersPaused).toHaveBeenLastCalledWith("i1", !remindersPaused);
 });
 
 // Invoice dates are calendar days kept as UTC times; the list, the PDF and the overdue job read the UTC day.

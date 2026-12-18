@@ -1933,6 +1933,12 @@ model Invoices {
   pdfStorageKey         String?
   pdfGeneratedAt        DateTime?
 
+  reminderCount         Int              @default(0)
+  lastReminderAt        DateTime?
+  /// Day of the schedule (Invoice_Settings.reminderDays) the last reminder was for
+  lastReminderDay       Int?
+  remindersPaused       Boolean          @default(false)
+
   searchVector          Unsupported("tsvector")?  @map("search_vector")
 
   lineItems             Invoice_LineItems[]
@@ -2057,6 +2063,8 @@ model Invoice_Settings {
   defaultTaxRateId    String?  @db.Uuid
   defaultTaxRate      Invoice_TaxRates? @relation(fields: [defaultTaxRateId], references: [id], onDelete: SetNull)
   defaultDueDays      Int      @default(14)
+  /// Days after the due date on which a payment reminder is sent. Empty: no reminders
+  reminderDays        Int[]    @default([])
   bankName            String?
   bankAccount         String?
   iban                String?

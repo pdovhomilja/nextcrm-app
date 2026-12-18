@@ -1360,6 +1360,15 @@
       "previousFile": "Previous file: {key}",
       "newFile": "New file: {key}"
     },
+    "reminders": {
+      "title": "Payment reminders",
+      "none": "None sent",
+      "sent": "{count} sent, last on {date}",
+      "paused": "Paused",
+      "pause": "Pause reminders",
+      "resume": "Resume reminders",
+      "failed": "The reminders of this invoice could not be changed. Reload the page and try again."
+    },
     "actions": {
       "issue": "Issue",
       "cancel": "Cancel",
@@ -1476,6 +1485,9 @@
       "defaultSeries": "Default Series",
       "defaultTaxRate": "Default Tax Rate",
       "defaultDueDays": "Default Due Days",
+      "reminderDays": "Payment reminders (days after the due date)",
+      "reminderDaysHelp": "Customers with an overdue invoice get a reminder by email on these days, for example 3, 7, 14. Leave empty to send none.",
+      "reminderDaysInvalid": "Enter up to 10 whole numbers from 1 to 365, separated by commas.",
       "bankName": "Bank Name",
       "bankAccount": "Bank Account",
       "iban": "IBAN",
@@ -3130,7 +3142,10 @@
     "activityPaymentAdded": "Payment recorded",
     "activityPaymentDeleted": "Payment deleted",
     "activityUpdated": "Invoice updated",
-    "activityStatusChanged": "Status changed"
+    "activityStatusChanged": "Status changed",
+    "activityReminderSent": "Payment reminder sent",
+    "activityRemindersPaused": "Payment reminders paused",
+    "activityRemindersResumed": "Payment reminders resumed"
   },
   "CrmDashboardPage": {
     "title": "CRM Dashboard",

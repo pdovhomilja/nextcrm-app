@@ -73,7 +73,7 @@ The follow-up cadence and the care check-ins are scheduled with the values in fo
 
 Three tabs:
 
-- **Settings:** your company details printed on invoices (name, address, registration and tax IDs, contact data), base currency, default due days, default series, default tax rate, bank details and footer text.
+- **Settings:** your company details printed on invoices (name, address, registration and tax IDs, contact data), base currency, default due days, default series, default tax rate, bank details and footer text. **Payment reminders** holds the days after the due date on which customers get a reminder by email, for example `3, 7, 14` (up to 10). It is empty at first, which means no reminders. See [below](#payment-reminders).
 - **Series:** how invoices are numbered. See [Invoice series](#invoice-series).
 - **Tax rates:** rates offered on invoice lines.
 
@@ -106,3 +106,11 @@ Two invoices issued at the same moment both get a number: NextCRM tries the one 
 A series with numbered invoices, cancelled ones included, cannot be deleted. Turn off **Active** instead, and it is no longer offered for new invoices. A series that has given no number can be deleted.
 
 A series saved before these checks may break them. It still works: without a running number in the template, NextCRM adds one at the end, and a series whose numbers would repeat after a reset goes on counting instead. You can rename it, switch it off or make it the default; the checks apply once you change its template or reset policy.
+
+### Payment reminders
+
+A [daily job](/docs/admins/background-jobs) emails the customers of overdue invoices on the days you set. The sender is `EMAIL_FROM`; replies go to the company email, if you set one. Users see what is sent and when in [Payment reminders](/docs/users/invoices#payment-reminders).
+
+- A reminder that could not go out on its day, because the job did not run or Resend refused the email, is tried again for six more days and then dropped. After several missed ones, the customer gets only the latest.
+- For the same reason, switching reminders on does not email customers whose invoice is long overdue. With `3, 7, 14`, invoices up to 20 days late can get a reminder on the first run.
+- If no answer arrives from Resend, the reminder counts as not sent. In rare cases the customer then gets it again the next day.

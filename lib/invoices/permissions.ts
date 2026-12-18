@@ -56,3 +56,8 @@ export function canAddPayment(invoice: InvoiceCtx, user: UserCtx): boolean {
   if (!PAYMENT_ALLOWED.has(invoice.status)) return false;
   return isOwnerOrPrivileged(invoice, user);
 }
+
+// Reminders matter only while the invoice can still be paid.
+export function canPauseReminders(invoice: InvoiceCtx, user: UserCtx): boolean {
+  return canAddPayment(invoice, user);
+}
