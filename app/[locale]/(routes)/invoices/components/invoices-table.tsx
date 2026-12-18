@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/table";
 import { StatusBadge } from "./status-badge";
 import { cn } from "@/lib/utils";
-import { isPastDue } from "@/lib/invoices/overdue";
+import { isOverdue } from "@/lib/invoices/overdue";
 
 interface Invoice {
   id: string;
@@ -23,6 +23,7 @@ interface Invoice {
   issueDate: string | null;
   dueDate: string | null;
   grandTotal: string;
+  balanceDue: string;
   currency: string;
   account: { id: string; name: string } | null;
   series: { id: string; name: string } | null;
@@ -123,17 +124,7 @@ export function InvoicesTable({
     return copy;
   }, [invoices, sortField, sortDir]);
 
-  const isOverdue = (inv: Invoice) => {
-    if (inv.status === "OVERDUE") return true;
-    if (
-      inv.dueDate &&
-      ["ISSUED", "SENT", "PARTIALLY_PAID"].includes(inv.status)
-    ) {
-      return isPastDue(inv.dueDate, new Date());
-    }
-    return false;
-  };
-
+  const now = new Date();
   const sortProps = { sortField, sortDir, onSort: toggleSort };
 
   return (
@@ -156,7 +147,7 @@ export function InvoicesTable({
         {sorted.map((inv) => (
           <TableRow
             key={inv.id}
-            className={cn(isOverdue(inv) && "bg-red-50 dark:bg-red-950/20")}
+            className={cn(isOverdue(inv, now) && "bg-red-50 dark:bg-red-950/20")}
           >
             <TableCell>
               <Link
