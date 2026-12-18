@@ -40,6 +40,19 @@ it("shows the postal code saved at issue", async () => {
   expect(html).toContain("Long Street 5, Sampletown 674 01");
 });
 
+// Invoice dates are calendar days kept as UTC times; the list, the PDF and the overdue job read the UTC day.
+it("shows the issue and due dates as the stored UTC day, like the list and the PDF", async () => {
+  jest.mocked(getInvoiceById).mockResolvedValue({
+    id: "i1", number: "2026-1", type: "INVOICE", status: "ISSUED", currency: "EUR", pdfLanguage: null,
+    billingSnapshot: { name: "Customer" }, account: { name: "Customer" }, lineItems: [], payments: [], activity: [],
+    issueDate: new Date("2026-03-01T23:30:00.000Z"), dueDate: new Date("2026-03-15T23:30:00.000Z"), taxableSupplyDate: null,
+    subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
+  } as never);
+  const html = renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));
+  expect(html).toContain("<span>2026-03-01</span>");
+  expect(html).toContain("<span>2026-03-15</span>");
+});
+
 type Props = { variant?: string; onClick: () => unknown; children?: ReactNode };
 function buttons(node: ReactNode): ReactElement<Props>[] {
   if (Array.isArray(node)) return node.flatMap(buttons);

@@ -20,7 +20,6 @@ import { ActivityLog } from "./components/activity-log";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
-import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 interface Props {
   params: Promise<{ invoiceId: string }>;
@@ -97,13 +96,13 @@ export default async function InvoiceDetailPage({ params }: Props) {
               <span className="text-muted-foreground">
                 {t("table.issueDate")}
               </span>
-              <span>{formatInAppTimeZone(invoice.issueDate, "YYYY-MM-DD") || "-"}</span>
+              <span>{invoice.issueDate?.toISOString().slice(0, 10) ?? "-"}</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <span className="text-muted-foreground">
                 {t("table.dueDate")}
               </span>
-              <span>{formatInAppTimeZone(invoice.dueDate, "YYYY-MM-DD") || "-"}</span>
+              <span>{invoice.dueDate?.toISOString().slice(0, 10) ?? "-"}</span>
             </div>
             {invoice.variableSymbol && (
               <div className="grid grid-cols-2 gap-2">
