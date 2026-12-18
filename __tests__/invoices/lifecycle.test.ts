@@ -726,6 +726,28 @@ describe("a number that an invoice already has", () => {
     return issued.number;
   };
 
+  it("comes from the new year's series when issued just after midnight on 1 January in Prague", async () => {
+    const tag = newTag();
+    const yearly = await addSeries(`${tag}-{YYYY}-{####}`, "YEARLY");
+    const monthly = await addSeries(`${tag}M-{YYYY}-{MM}-{####}`, "MONTHLY");
+    expect(await issue(yearly, "2026-12-31T12:00:00Z")).toBe(`${tag}-2026-0001`);
+    expect(await issue(monthly, "2026-12-31T12:00:00Z")).toBe(`${tag}M-2026-12-0001`);
+
+    // 1 January 2027, 00:30 in Prague; still 31 December in UTC
+    jest.setSystemTime(new Date("2026-12-31T23:30:00Z"));
+    const draft = await createInvoice(draftPayload({ seriesId: yearly }));
+    createdInvoiceIds.push(draft.id);
+    const issued = await issueInvoice({ invoiceId: draft.id });
+    if ("error" in issued) throw new Error(issued.error);
+    expect(new Date(issued.issueDate!).toISOString()).toBe("2027-01-01T00:00:00.000Z");
+    expect(issued.number).toBe(`${tag}-2027-0001`);
+    expect(await issue(monthly, "2026-12-31T23:30:00Z")).toBe(`${tag}M-2027-01-0001`);
+
+    // Later that day the series runs on, it does not restart
+    expect(await issue(yearly, "2027-01-01T10:00:00Z")).toBe(`${tag}-2027-0002`);
+    expect(await issue(monthly, "2027-01-01T10:00:00Z")).toBe(`${tag}M-2027-01-0002`);
+  });
+
   it("is skipped after a yearly series was monthly for a while", async () => {
     const tag = newTag();
     const id = await addSeries(`${tag}-{YYYY}-{####}`, "YEARLY");
@@ -831,7 +853,8 @@ describe("a number that an invoice already has", () => {
     const tag = newTag();
     const id = await addSeries(`${tag}-{YYYY}-{MM}-{#}`, "MONTHLY");
     const numbers: (string | null)[] = [];
-    for (const at of ["2027-05-31T23:59:00Z", "2027-05-31T23:59:59Z", "2027-06-01T00:00:01Z", "2027-05-31T23:59:58Z", "2027-06-01T00:00:02Z"]) numbers.push(await issue(id, at));
+    // The month turns at midnight in Prague (22:00 UTC in summer)
+    for (const at of ["2027-05-31T21:59:00Z", "2027-05-31T21:59:59Z", "2027-05-31T22:00:01Z", "2027-05-31T21:59:58Z", "2027-05-31T22:00:02Z"]) numbers.push(await issue(id, at));
     expect(numbers).toEqual(["05-1", "05-2", "06-1", "05-3", "06-2"].map((n) => `${tag}-2027-${n}`));
   });
 

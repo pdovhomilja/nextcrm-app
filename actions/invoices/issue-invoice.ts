@@ -75,7 +75,10 @@ export async function issueInvoice(raw: unknown) {
 
   const issueInTransaction = () => prismadb.$transaction(
     async (tx) => {
-      const { number } = await consumeNextNumber(tx, seriesId);
+      // Calendar dates are kept as UTC midnight of the day; today is the day in the app's time zone, and it also
+      // decides the number's year and month
+      const today = new Date(`${formatInAppTimeZone(new Date(), "YYYY-MM-DD")}T00:00:00Z`);
+      const { number } = await consumeNextNumber(tx, seriesId, today);
 
       // Snapshot account billing info (customer)
       const acct = invoice.account;
@@ -109,8 +112,7 @@ export async function issueInvoice(raw: unknown) {
         });
       }
 
-      // Calendar dates are kept as UTC midnight of the day; today is the day in the app's time zone
-      const issueDate = input.issueDate ?? new Date(`${formatInAppTimeZone(new Date(), "YYYY-MM-DD")}T00:00:00Z`);
+      const issueDate = input.issueDate ?? today;
       const taxableSupplyDate = input.taxableSupplyDate ?? issueDate;
       const defaultDueDate = new Date(issueDate);
       defaultDueDate.setUTCDate(defaultDueDate.getUTCDate() + settings.defaultDueDays);
