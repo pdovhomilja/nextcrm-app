@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { addPayment } from "@/actions/invoices/add-payment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 // Stored as written; the keys only pick the label shown
 export const PAYMENT_METHODS = {
@@ -51,7 +52,7 @@ export function AddPaymentDialog({
   const [saving, setSaving] = useState(false);
   const [amount, setAmount] = useState(balanceDue);
   const [paidAt, setPaidAt] = useState(
-    new Date().toISOString().split("T")[0]
+    formatInAppTimeZone(new Date(), "YYYY-MM-DD")
   );
   const [method, setMethod] = useState("Bank Transfer");
   const [reference, setReference] = useState("");
