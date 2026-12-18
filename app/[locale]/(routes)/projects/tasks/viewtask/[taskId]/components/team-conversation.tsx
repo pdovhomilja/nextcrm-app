@@ -20,9 +20,11 @@ import {
 } from "@/components/ui/form";
 import { Icons } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
+import { listErrorText } from "@/lib/list-action-error";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
-import moment from "moment";
+import { useTranslations } from "next-intl";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -43,6 +45,8 @@ export function TeamConversations({
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const router = useRouter();
+  const t = useTranslations("TaskConversation");
+  const tTable = useTranslations("DataTable");
 
 
   const form = useForm<z.infer<typeof FormSchema>>({
@@ -54,12 +58,12 @@ export function TeamConversations({
     try {
       const result = await addCommentToTask({ taskId, comment: data.comment });
       if (result?.error) {
-        toast.error(result.error);
+        toast.error(listErrorText(tTable, result.error));
       } else {
-        toast.success("Success");
+        toast.success(t("success"));
       }
     } catch (error) {
-      toast.error("Something went wrong while sending comment to the DB");
+      toast.error(t("failed"));
     } finally {
       form.reset({
         comment: "",
@@ -84,7 +88,7 @@ export function TeamConversations({
                 <FormControl>
                   <Input
                     disabled={isLoading}
-                    placeholder="Your comment ..."
+                    placeholder={t("placeholder")}
                     {...field}
                   />
                 </FormControl>
@@ -94,15 +98,15 @@ export function TeamConversations({
           />
 
           <Button className="w-[80px]" disabled={isLoading} type="submit">
-            {isLoading ? <Icons.spinner className="animate-spin" /> : "Add"}
+            {isLoading ? <Icons.spinner className="animate-spin" /> : t("add")}
           </Button>
         </form>
       </Form>
       <Card className="w-full">
         <CardHeader>
-          <CardTitle>Team conversation</CardTitle>
+          <CardTitle>{t("title")}</CardTitle>
           <CardDescription>
-            Invite your team members to collaborate.
+            {t("description")}
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6">
@@ -128,7 +132,7 @@ export function TeamConversations({
                     </p>
                   </div>
                   <div className="text-xs opacity-50">
-                    {moment(comment.createdAt).format("YYYY-MM-DD-HH:mm")}
+                    {formatInAppTimeZone(comment.createdAt, "YYYY-MM-DD-HH:mm")}
                   </div>
                 </div>
               </div>

@@ -66,7 +66,10 @@
     "storage": "Зберігання",
     "invoices": "Рахунки",
     "campaigns": "Кампанії",
-    "targets": "Цілі"
+    "targets": "Цілі",
+    "storageActual": "{actual} МБ",
+    "storageUsage": "{percent}% ({actual} МБ)",
+    "storageLimit": "{limit} МБ"
   },
   "RegisterComponent": {
     "cardTitle": "Створити новий обліковий запис",
@@ -112,7 +115,11 @@
       "search": "Шукати користувачів...",
       "empty": "Користувачів не знайдено."
     },
-    "pickDate": "Виберіть дату"
+    "pickDate": "Виберіть дату",
+    "loading": "Завантаження...",
+    "save": "Зберегти",
+    "remove": "Видалити",
+    "preview": "Попередній перегляд"
   },
   "LanguageSelector": {
     "english": "Англійська",
@@ -504,6 +511,66 @@
       "createdDescription": "Скопіюйте токен зараз. Він більше не відображатиметься.",
       "copy": "Копіювати в буфер обміну",
       "copied": "Скопійовано!"
+    },
+    "noUser": "Немає даних користувача.",
+    "security": {
+      "managedByProvider": "Керування паролем здійснюється через вашого постачальника ідентифікації."
+    },
+    "developer": {
+      "skillTitle": "Skill для Claude Code",
+      "skillIntro": "Завантажте файл SKILL.md і помістіть його в каталог <code>.claude/skills/</code>. Він описує {count, plural, one {# інструмент MCP} few {# інструменти MCP} many {# інструментів MCP} other {# інструмента MCP}}, щоб Claude Code міг працювати з вашими даними CRM.",
+      "downloadSkill": "Завантажити SKILL.md",
+      "copyMcpConfig": "Копіювати конфігурацію MCP"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Використовується для збагачення даних GPT-4 та embeddings"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Використовується для скрапінгу вебу під час збагачення"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Моделі Claude"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Швидкий інференс"
+        }
+      },
+      "enterKey": "Введіть ключ API.",
+      "saved": "Ключ API для {provider} збережено.",
+      "saveFailed": "Не вдалося зберегти ключ API для {provider}.",
+      "removed": "Ключ API для {provider} видалено.",
+      "removeFailed": "Не вдалося видалити ключ API для {provider}.",
+      "placeholder": "Введіть ключ API для {provider}",
+      "systemKeyActive": "Активний загальносистемний ключ — ваш ключ не використовується.",
+      "currentKey": "Поточний ключ:"
+    },
+    "calendar": {
+      "connected": "Google Calendar підключено.",
+      "callbackError": "Не вдалося підключитися — попросіть адміністратора перевірити журнали сервера для [google-calendar-callback].",
+      "stateMismatch": "Не вдалося підтвердити вхід (невідповідність стану). Спробуйте підключитися ще раз.",
+      "noRefreshToken": "Google не повернув токен оновлення. Видаліть доступ цього застосунку на myaccount.google.com/permissions, а потім підключіться знову.",
+      "loadFailed": "Не вдалося завантажити підключення.",
+      "disconnected": "Підключення календаря успішно видалено.",
+      "disconnectFailed": "Не вдалося відключити.",
+      "title": "Підключені календарі",
+      "connectGoogle": "Підключити Google Calendar",
+      "empty": "Немає підключених календарів.",
+      "twoWay": "Двосторонньо",
+      "inboundOnly": "Лише вхідна синхронізація",
+      "synced": "Синхронізовано {date}",
+      "waitingSync": "Очікування першої синхронізації",
+      "needsReconnect": "Потрібне повторне підключення",
+      "needsReconnectWithError": "Потрібне повторне підключення: {error}",
+      "enableTwoWay": "Увімкнути двосторонню синхронізацію",
+      "reconnect": "Підключити знову",
+      "disconnect": "Відключити",
+      "disconnecting": "Відключення..."
     }
   },
   "ProfileForm": {
@@ -514,7 +581,11 @@
     "photoUpdated": "Фото оновлено",
     "photoUpdatedDescription": "Ваше фото профілю було оновлено.",
     "photoError": "Помилка",
-    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз."
+    "photoErrorDescription": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
+    "saved": "Профіль успішно збережено",
+    "usernamePlaceholder": "ipetrenko",
+    "companyPlaceholder": "ТОВ «Акме»",
+    "savePhoto": "Зберегти фото"
   },
   "PasswordChangeForm": {
     "password": "Пароль",
@@ -587,13 +658,15 @@
       "skipped": "{count, plural, one {Пропущено # рядок} few {Пропущено # рядки} many {Пропущено # рядків} other {Пропущено # рядка}}",
       "errors": "{count, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}",
       "failed": "Імпорт не вдався",
-        "failedRows": "Рядки з помилками: {rows}",
-        "tooManyRows": "Не більше ніж {max} рядків за один імпорт",
+      "failedRows": "Рядки з помилками: {rows}",
+      "tooManyRows": "Не більше ніж {max} рядків за один імпорт",
       "done": "Готово"
     }
   },
   "AdminPage": {
     "categoryExternal": "Синхронізовано із зовнішньої системи (лише читання)",
+    "categoryInvalidName": "Введіть назву категорії довжиною від 1 до 100 символів.",
+    "categoryForbidden": "У вас немає дозволу змінювати категорії.",
     "categoryExternalParent": "Категорію не можна розмістити під синхронізованою категорією",
     "pricingTitle": "Ціни",
     "defaultPriceList": "Прайс-лист за замовчуванням",
@@ -664,7 +737,8 @@
         "exists": "Користувач із цією електронною адресою вже існує.",
         "failed": "Щось пішло не так. Будь ласка, спробуйте ще раз.",
         "notDelivered": "Користувача створено, але лист із запрошенням не доставлено. Перевірте налаштування Resend."
-      }
+      },
+      "submit": "Запросити користувача"
     },
     "sendMail": {
       "trigger": "Надіслати листа всім",
@@ -781,6 +855,75 @@
       "clear": "Прибрати",
       "saved": "Компанію партнера збережено.",
       "cleared": "Компанію партнера прибрано."
+    },
+    "resend": {
+      "title": "Resend.com – ключ API",
+      "envKey": "Ключ API з ENV:",
+      "dbKey": "Ключ API з бази даних:",
+      "notEnabled": "не ввімкнено",
+      "placeholder": "Ваш ключ API",
+      "set": "Задати ключ Resend"
+    },
+    "calendar": {
+      "description": "Вебхук організації Calendly для фіксації запланованих дзвінків.",
+      "saved": "Налаштування Calendly збережено.",
+      "saveFailed": "Не вдалося зберегти налаштування Calendly.",
+      "apiToken": "Токен API",
+      "savedMark": "(збережено)",
+      "apiTokenPlaceholder": "Особистий токен доступу Calendly",
+      "signingKey": "Ключ підпису вебхука",
+      "signingKeyPlaceholder": "Необов’язково; створюється під час підписки",
+      "subscribed": "Вебхук підписано.",
+      "subscribeFailed": "Не вдалося підписатися на події Calendly.",
+      "subscribe": "Підписати вебхук",
+      "resubscribe": "Підписати вебхук повторно",
+      "activeSubscription": "Активна підписка:"
+    },
+    "funnel": {
+      "title": "Таймінг воронки — налаштування інстансу",
+      "description": "Зміни стосуються майбутніх входів у стадії та наступних запусків таймерів; уже заплановані послідовності зберігають таймінги, з якими почалися.",
+      "saved": "Налаштування воронки збережено",
+      "saveFailed": "Не вдалося зберегти налаштування воронки",
+      "groups": {
+        "kill": "Правило закриття",
+        "recycle": "Повторне використання",
+        "cadence": "Каденція повторних контактів",
+        "care": "Підтримка та продовження"
+      },
+      "fields": {
+        "kill": "Закрити угоду після N днів мовчання клієнта",
+        "recycle": "Повторно використати цілі через N днів після завершення послідовності",
+        "touch1": "Контакт 1: робочі дні після пропозиції",
+        "touch2": "Контакт 2: дні після контакту 1",
+        "touch3": "Контакт 3: дні після контакту 2",
+        "touch4": "Контакт 4: дні після контакту 3",
+        "touch5": "Контакт 5 (останній): дні після контакту 3",
+        "checkin": "Перевірка після N днів",
+        "referral": "Прохання про рекомендацію після N днів",
+        "quarterInterval": "Квартальний інтервал (дні)",
+        "quarterCount": "Кількість квартальних перевірок",
+        "renewal": "Показувати продовження за N днів наперед"
+      }
+    },
+    "llmKeys": {
+      "title": "Ключі постачальників ШІ",
+      "descriptionShort": "Керування ключами API LLM",
+      "priority": "Пріоритет: ENV → Загальносистемний → Профіль користувача",
+      "banner": "Загальносистемні ключі використовуються, коли змінну ENV не задано. Користувачі можуть налаштувати власні ключі в налаштуваннях профілю.",
+      "envActive": "ENV активний",
+      "systemWide": "Загальносистемний",
+      "notConfigured": "Не налаштовано",
+      "envReadonly": "Задано через <code>{name}</code> — лише для читання",
+      "keySaved": "Ключ {name} збережено",
+      "keyRemoved": "Ключ {name} видалено",
+      "saveFailed": "Не вдалося зберегти ключ",
+      "removeFailed": "Не вдалося видалити ключ",
+      "addKey": "+ Додати ключ",
+      "pastePlaceholder": "Вставте ключ API…"
+    },
+    "services": {
+      "description": "Інтеграції системних сервісів",
+      "descriptionPriority": "Інтеграції системних сервісів. Пріоритет: ENV → загальносистемний (БД)."
     }
   },
   "ProjectsPage": {
@@ -1338,7 +1481,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Текст нижнього колонтитула",
-      "save": "Зберегти налаштування"
+      "save": "Зберегти налаштування",
+      "companyDetails": "Дані компанії",
+      "invoiceDefaults": "Типові значення рахунків",
+      "streetAddress": "Вулиця та номер",
+      "vatId": "ІПН ПДВ (DIČ)",
+      "taxId": "Податковий номер",
+      "regNo": "Реєстраційний номер (IČO)",
+      "example": "напр. {value}",
+      "selectTaxRate": "Виберіть ставку податку...",
+      "footerPlaceholder": "Текст унизу рахунків",
+      "saved": "Налаштування збережено",
+      "saveFailed": "Не вдалося зберегти налаштування"
     },
     "tabs": {
       "title": "Рахунки",
@@ -1375,7 +1529,30 @@
     "vatUnavailable": "ПДВ-номер зараз неможливо перевірити. Спробуйте пізніше.",
     "vatNoPrefix": "Введіть ПДВ-номер з кодом країни, напр. CZ12345678.",
     "vatNoProvider": "Перевірка ПДВ-номера недоступна.",
-    "admin": { "title": "Плагіни", "notInstalled": "Не встановлено", "enabled": "Увімкнено", "disabled": "Вимкнено", "missing": "Відсутній у цій версії", "install": "Встановити", "enable": "Увімкнути", "disable": "Вимкнути", "uninstall": "Видалити", "save": "Зберегти налаштування", "saved": "Налаштування збережено", "permissions": "Запитані дозволи", "confirmPermissions": "Надаю ці дозволи", "settings": "Налаштування", "secrets": "Секрети", "secretSet": "Задано (залиште порожнім, щоб зберегти)", "log": "Журнал", "export": "Завантажити дані (JSON)", "uninstallTitle": "Видалити {name}?", "uninstallBody": "Буде видалено {entries} збережених значень для {records} записів і журнал плагіна. Дані, які плагін записав у записи CRM, залишаться.", "confirmUninstall": "Видалити та стерти дані плагіна", "upgradePending": "Очікує оновлення: {from} → {to}" },
+    "admin": {
+      "title": "Плагіни",
+      "notInstalled": "Не встановлено",
+      "enabled": "Увімкнено",
+      "disabled": "Вимкнено",
+      "missing": "Відсутній у цій версії",
+      "install": "Встановити",
+      "enable": "Увімкнути",
+      "disable": "Вимкнути",
+      "uninstall": "Видалити",
+      "save": "Зберегти налаштування",
+      "saved": "Налаштування збережено",
+      "permissions": "Запитані дозволи",
+      "confirmPermissions": "Надаю ці дозволи",
+      "settings": "Налаштування",
+      "secrets": "Секрети",
+      "secretSet": "Задано (залиште порожнім, щоб зберегти)",
+      "log": "Журнал",
+      "export": "Завантажити дані (JSON)",
+      "uninstallTitle": "Видалити {name}?",
+      "uninstallBody": "Буде видалено {entries} збережених значень для {records} записів і журнал плагіна. Дані, які плагін записав у записи CRM, залишаться.",
+      "confirmUninstall": "Видалити та стерти дані плагіна",
+      "upgradePending": "Очікує оновлення: {from} → {to}"
+    },
     "registryCountry": "Країна реєстру"
   },
   "OrdersPage": {
@@ -1498,21 +1675,102 @@
     "invalid": "Перевірте шаблон: потрібен лічильник, наприклад '{####}'."
   },
   "PriceListsPage": {
-    "title": "Прайс-листи", "description": "Ціни для клієнтів із правилами, сумісними з Odoo", "detailDescription": "Правила перевіряються згори донизу; ціну визначає перше, що підходить.",
-    "new": "Новий прайс-лист", "save": "Зберегти", "saved": "Збережено", "edit": "Редагувати", "delete": "Видалити", "active": "Активний", "archived": "Архівний",
-    "showArchived": "Показати архівні", "hideArchived": "Сховати архівні", "empty": "Прайс-листів ще немає.",
-    "name": "Назва", "currency": "Валюта", "source": "Джерело", "sourceCrm": "CRM", "sourceExternal": "Зовнішнє", "syncedExternal": "Синхронізовано із зовнішньої системи (лише читання)", "baseList": "Основа для інших прайс-листів",
-    "rules": "Правила", "updated": "Змінено", "addRule": "Додати правило", "editRule": "Редагувати правило", "rulesOrderHint": "Порядок: товар, категорія, усі товари; далі більша мінімальна кількість першою; далі глибша категорія першою; далі найновіше першим.",
-    "appliesTo": "Застосовується до", "targetAll": "Усі товари", "targetCategory": "Категорія: {name}", "targetProduct": "Товар: {name}", "category": "Категорія", "product": "Товар",
-    "minQuantity": "Мін. кількість", "validity": "Діє", "dateStart": "Діє з", "dateEnd": "Діє до", "price": "Ціна",
-    "computePrice": "Тип ціни", "computeFIXED": "Фіксована ціна", "computePERCENTAGE": "Знижка від бази", "computeFORMULA": "Формула",
-    "fixedPrice": "Фіксована ціна", "percentPrice": "Знижка %", "base": "База", "baseLIST_PRICE": "прайсова ціна", "baseCOST": "собівартість", "basePRICE_LIST": "інший прайс-лист", "basePriceList": "Базовий прайс-лист",
-    "priceDiscount": "Знижка % (від'ємна = націнка)", "priceRound": "Округлити до", "priceSurcharge": "Доплата", "priceMinMargin": "Мін. маржа", "priceMaxMargin": "Макс. маржа",
-    "priceFixed": "{value}", "pricePercent": "{value} % від {base}", "priceFormula": "{base} −{discount} %, окр. {round}, +{surcharge}",
-    "priceCheck": "Перевірка ціни", "quantity": "Кількість", "date": "Дата", "calculate": "Розрахувати", "listPrice": "Прайсова ціна", "ruleApplied": "застосовано правило", "noRule": "правила немає, використано прайсову ціну",
-    "step": { "fallback": "Прайсова ціна", "fixed": "Фіксована ціна", "base": "База", "percentage": "Після знижки", "discount": "Після знижки", "round": "Після округлення", "surcharge": "Після доплати", "minMargin": "Після мін. маржі", "maxMargin": "Після макс. маржі" },
-    "problem": { "categoryRequired": "Виберіть категорію.", "productRequired": "Виберіть товар.", "fixedPriceRequired": "Введіть фіксовану ціну.", "percentRequired": "Введіть знижку.", "percentRange": "Знижка має бути 0–100 %.", "baseListRequired": "Виберіть базовий прайс-лист.", "baseListSelf": "Прайс-лист не може базуватися на собі.", "dateOrder": "«Діє до» раніше за «Діє з».", "minQuantityNegative": "Мін. кількість не може бути від'ємною.", "roundPositive": "Округлення має бути більше 0.", "marginOrder": "Мін. маржа більша за макс. маржу." },
-    "error": { "Unauthorized": "Увійдіть знову.", "Forbidden": "Ви не можете змінювати цей прайс-лист.", "Not found": "Прайс-лист не знайдено.", "Currency is not enabled": "Ця валюта не ввімкнена.", "inUse": "Прайс-лист використовують компанії або інші списки. Заархівуйте його.", "cycle": "Такий базовий список створив би петлю.", "baseListNotFound": "Базовий прайс-лист не знайдено.", "invalid": "Перевірте позначені поля." }
+    "title": "Прайс-листи",
+    "description": "Ціни для клієнтів із правилами, сумісними з Odoo",
+    "detailDescription": "Правила перевіряються згори донизу; ціну визначає перше, що підходить.",
+    "new": "Новий прайс-лист",
+    "save": "Зберегти",
+    "saved": "Збережено",
+    "edit": "Редагувати",
+    "delete": "Видалити",
+    "active": "Активний",
+    "archived": "Архівний",
+    "showArchived": "Показати архівні",
+    "hideArchived": "Сховати архівні",
+    "empty": "Прайс-листів ще немає.",
+    "name": "Назва",
+    "currency": "Валюта",
+    "source": "Джерело",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Зовнішнє",
+    "syncedExternal": "Синхронізовано із зовнішньої системи (лише читання)",
+    "baseList": "Основа для інших прайс-листів",
+    "rules": "Правила",
+    "updated": "Змінено",
+    "addRule": "Додати правило",
+    "editRule": "Редагувати правило",
+    "rulesOrderHint": "Порядок: товар, категорія, усі товари; далі більша мінімальна кількість першою; далі глибша категорія першою; далі найновіше першим.",
+    "appliesTo": "Застосовується до",
+    "targetAll": "Усі товари",
+    "targetCategory": "Категорія: {name}",
+    "targetProduct": "Товар: {name}",
+    "category": "Категорія",
+    "product": "Товар",
+    "minQuantity": "Мін. кількість",
+    "validity": "Діє",
+    "dateStart": "Діє з",
+    "dateEnd": "Діє до",
+    "price": "Ціна",
+    "computePrice": "Тип ціни",
+    "computeFIXED": "Фіксована ціна",
+    "computePERCENTAGE": "Знижка від бази",
+    "computeFORMULA": "Формула",
+    "fixedPrice": "Фіксована ціна",
+    "percentPrice": "Знижка %",
+    "base": "База",
+    "baseLIST_PRICE": "прайсова ціна",
+    "baseCOST": "собівартість",
+    "basePRICE_LIST": "інший прайс-лист",
+    "basePriceList": "Базовий прайс-лист",
+    "priceDiscount": "Знижка % (від'ємна = націнка)",
+    "priceRound": "Округлити до",
+    "priceSurcharge": "Доплата",
+    "priceMinMargin": "Мін. маржа",
+    "priceMaxMargin": "Макс. маржа",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % від {base}",
+    "priceFormula": "{base} −{discount} %, окр. {round}, +{surcharge}",
+    "priceCheck": "Перевірка ціни",
+    "quantity": "Кількість",
+    "date": "Дата",
+    "calculate": "Розрахувати",
+    "listPrice": "Прайсова ціна",
+    "ruleApplied": "застосовано правило",
+    "noRule": "правила немає, використано прайсову ціну",
+    "step": {
+      "fallback": "Прайсова ціна",
+      "fixed": "Фіксована ціна",
+      "base": "База",
+      "percentage": "Після знижки",
+      "discount": "Після знижки",
+      "round": "Після округлення",
+      "surcharge": "Після доплати",
+      "minMargin": "Після мін. маржі",
+      "maxMargin": "Після макс. маржі"
+    },
+    "problem": {
+      "categoryRequired": "Виберіть категорію.",
+      "productRequired": "Виберіть товар.",
+      "fixedPriceRequired": "Введіть фіксовану ціну.",
+      "percentRequired": "Введіть знижку.",
+      "percentRange": "Знижка має бути 0–100 %.",
+      "baseListRequired": "Виберіть базовий прайс-лист.",
+      "baseListSelf": "Прайс-лист не може базуватися на собі.",
+      "dateOrder": "«Діє до» раніше за «Діє з».",
+      "minQuantityNegative": "Мін. кількість не може бути від'ємною.",
+      "roundPositive": "Округлення має бути більше 0.",
+      "marginOrder": "Мін. маржа більша за макс. маржу."
+    },
+    "error": {
+      "Unauthorized": "Увійдіть знову.",
+      "Forbidden": "Ви не можете змінювати цей прайс-лист.",
+      "Not found": "Прайс-лист не знайдено.",
+      "Currency is not enabled": "Ця валюта не ввімкнена.",
+      "inUse": "Прайс-лист використовують компанії або інші списки. Заархівуйте його.",
+      "cycle": "Такий базовий список створив би петлю.",
+      "baseListNotFound": "Базовий прайс-лист не знайдено.",
+      "invalid": "Перевірте позначені поля."
+    }
   },
   "ArchivedRecord": {
     "title": "Архівовано",
@@ -1696,9 +1954,13 @@
       "document": "Документ",
       "documentName": "Назва документа",
       "dueDate": "Термін виконання",
-      "priority": "Пріоритет"
+      "priority": "Пріоритет",
+      "stage": "Етап",
+      "source": "Джерело"
     },
     "errors": {
+      "approvalPending": "Погодження для цієї можливості продажу вже очікує розгляду.",
+      "alreadyApproved": "Цю можливість продажу вже погоджено.",
       "unauthorized": "Ви не ввійшли в систему",
       "forbidden": "Немає дозволу",
       "notFound": "Не знайдено",
@@ -1786,7 +2048,27 @@
       "assignProduct": "Не вдалося призначити продукт обліковому запису",
       "updateTask": "Не вдалося оновити завдання.",
       "createActivity": "Не вдалося записати активність.",
-      "updateActivity": "Не вдалося оновити активність."
+      "updateActivity": "Не вдалося оновити активність.",
+      "missingTaskId": "Відсутній ID завдання",
+      "missingComment": "Відсутній коментар",
+      "taskSectionNotFound": "Розділ завдання не знайдено",
+      "addComment": "Не вдалося додати коментар",
+      "missingSectionId": "Відсутній ID розділу",
+      "deleteSection": "Не вдалося видалити розділ",
+      "lineItemNotFound": "Позицію не знайдено",
+      "contractNotFound": "Договір не знайдено",
+      "discountOver100": "Відсоткова знижка не може перевищувати 100%",
+      "addLineItem": "Не вдалося додати позицію",
+      "updateLineItem": "Не вдалося оновити позицію",
+      "removeLineItem": "Не вдалося видалити позицію",
+      "createDealFromTarget": "Не вдалося створити можливість із цілі",
+      "invalidInput": "Недійсні дані",
+      "campaignNoFirstStep": "У кампанії немає першого кроку (крок 0)",
+      "noOpenAiKey": "Ключ OpenAI API не налаштовано. Додайте його в Профіль → LLM.",
+      "campaignSendStatus": "Неможливо надіслати кампанію зі статусом: {status, select, draft {чернетка} scheduled {заплановано} sending {надсилається} sent {надіслано} no_recipients {немає одержувачів} paused {призупинено} other {{status}}}",
+      "fixFields": "Виправте виділені поля",
+      "funnelInvalid": "Недійсні значення — усі поля мають бути цілими днями в допустимому діапазоні.",
+      "calendlyNoToken": "Спершу збережіть токен API."
     }
   },
   "CampaignsPage": {
@@ -1964,6 +2246,127 @@
         "adding": "Додавання...",
         "added": "До списку додано {count, plural, one {{count} цільову особу} few {{count} цільові особи} many {{count} цільових осіб} other {{count} цільової особи}}"
       }
+    },
+    "detail": {
+      "pause": "Призупинити",
+      "steps": {
+        "title": "Кроки кампанії",
+        "initialSend": "Перше надсилання",
+        "followUp": "Повторний лист {n}",
+        "template": "Шаблон: {name}",
+        "initial": "перше",
+        "delayDays": "+{days} {days, plural, one {день} few {дні} many {днів} other {дня}}",
+        "nonOpeners": "Лише тим, хто не відкрив",
+        "allRecipients": "Усім одержувачам",
+        "sentOn": "Надіслано {date}",
+        "scheduledOn": "Заплановано на {date}",
+        "pending": "Очікує",
+        "sentOpens": "надіслано {sent} · відкрито {rate}%",
+        "empty": "Кроки не налаштовано."
+      },
+      "recipients": {
+        "searchPlaceholder": "Пошук за іменем або e-mail...",
+        "email": "E-mail",
+        "opened": "Відкрито",
+        "clicked": "Натиснуто",
+        "empty": "Одержувачів не знайдено.",
+        "count": "{shown} з {total, plural, one {# одержувача} few {# одержувачів} many {# одержувачів} other {# одержувача}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "У черзі",
+      "sent": "Надіслано",
+      "sending": "Надсилається",
+      "delivered": "Доставлено",
+      "bounced": "Не доставлено",
+      "failed": "Помилка"
+    },
+    "wizard": {
+      "title": "Нова кампанія",
+      "subtitle": "Створіть email-кампанію",
+      "steps": {
+        "details": "Деталі",
+        "audience": "Аудиторія",
+        "schedule": "Розклад"
+      },
+      "details": {
+        "name": "Назва кампанії *",
+        "namePlaceholder": "напр. Презентація продукту Q2",
+        "nameRequired": "Назва кампанії обов'язкова",
+        "descriptionPlaceholder": "Необов'язковий опис...",
+        "fromName": "Ім'я відправника",
+        "fromNamePlaceholder": "напр. Марія з Acme",
+        "replyTo": "Email для відповідей",
+        "replyToPlaceholder": "reply@vashakompaniya.ua"
+      },
+      "template": {
+        "tabAi": "Згенерувати за допомогою ШІ",
+        "tabExisting": "Вибрати наявний",
+        "promptPlaceholder": "Опишіть вашу email-кампанію...",
+        "generating": "Генерація...",
+        "generate": "Згенерувати",
+        "subject": "Тема листа *",
+        "subjectPlaceholder": "Тема вашого листа...",
+        "content": "Вміст листа",
+        "subjectRequired": "Тема листа обов'язкова",
+        "contentRequired": "Вміст листа обов'язковий",
+        "generationFailed": "Не вдалося згенерувати"
+      },
+      "audience": {
+        "searchPlaceholder": "Пошук списків цілей...",
+        "listTargets": "{count, plural, one {# ціль} few {# цілі} many {# цілей} other {# цілі}}",
+        "selectOne": "Виберіть принаймні один список цілей"
+      },
+      "schedule": {
+        "sendNow": "Надіслати зараз",
+        "later": "Запланувати на потім",
+        "when": "Коли надіслати",
+        "followUps": "Кроки повторних листів",
+        "noFollowUps": "Повторних листів немає. Додайте нижче.",
+        "remove": "Видалити",
+        "delay": "Затримка (днів після попереднього)",
+        "sendTo": "Кому надсилати",
+        "subject": "Тема",
+        "followUpSubjectPlaceholder": "Тема повторного листа...",
+        "addFollowUp": "+ Додати повторний лист",
+        "submitting": "Надсилання...",
+        "submit": "Надіслати кампанію",
+        "pickDate": "Виберіть дату або оберіть «Надіслати зараз»"
+      },
+      "savedNotSent": "Кампанію збережено, але її не вдалося надіслати чи запланувати"
+    },
+    "templateEditor": {
+      "newTitle": "Новий шаблон",
+      "newDescription": "Створіть шаблон email для кампанії",
+      "editTitle": "Редагувати шаблон",
+      "editDescription": "Оновіть шаблон email для кампанії",
+      "notFound": "Шаблон не знайдено.",
+      "name": "Назва шаблону *",
+      "namePlaceholder": "напр. Вітальний лист",
+      "nameRequired": "Назва шаблону обов'язкова",
+      "subjectPlaceholder": "напр. Вітаємо, '{{first_name}}', коротке повідомлення від нас",
+      "aiPrompt": "Опишіть лист, який вам потрібен",
+      "aiPromptPlaceholder": "напр. Теплий лист, що представляє наш SaaS-продукт B2B-клієнту й підкреслює вигоди щодо окупності",
+      "body": "Текст листа",
+      "preview": "Попередній перегляд",
+      "rendering": "Створення перегляду...",
+      "previewTitle": "Попередній перегляд листа",
+      "linkPrompt": "Введіть URL",
+      "mergeTagsHint": "Доступні теги злиття: {tags}",
+      "update": "Оновити шаблон",
+      "save": "Зберегти шаблон",
+      "saveFailed": "Не вдалося зберегти шаблон"
+    },
+    "targetDetail": {
+      "title": "Деталі цілі: {name}",
+      "description": "Усе, що потрібно знати про цю ціль",
+      "lastUpdated": "Востаннє оновлено",
+      "tags": "Теги:",
+      "contactInfo": "Контактна інформація",
+      "notes": "Нотатки",
+      "contacts": "Контакти",
+      "convertToDeal": "Перетворити на угоду",
+      "converted": "Ціль перетворено — угоду створено."
     }
   },
   "Enrichment": {
@@ -2576,6 +2979,56 @@
     "companyName": "Назва компанії",
     "referredBy": "Рекомендував(ла)"
   },
+  "CrmOpportunityDetail": {
+    "notFound": "Можливість продажу не знайдено",
+    "pageTitle": "Можливість продажу {name} – деталі",
+    "pageDescription": "Опис – {description}",
+    "updateTitle": "Редагувати можливість продажу – {name}",
+    "updateDescription": "Редагувати дані можливості продажу",
+    "approvalPending": "Очікує погодження",
+    "approved": "Погоджено",
+    "rejected": "Відхилено",
+    "amount": "Сума можливості",
+    "accountName": "Назва облікового запису",
+    "expectedCloseDate": "Очікувана дата закриття",
+    "dateCreated": "Дата створення",
+    "leadSource": "Джерело ліда",
+    "campaign": "Кампанія",
+    "futureFeature": "Буде додано пізніше",
+    "requestApproval": "Запросити погодження",
+    "approvalRequested": "Погодження запрошено – погоджувачів сповіщено.",
+    "lineItems": "Позиції"
+  },
+  "CrmContractDetail": {
+    "notFound": "Договір не знайдено",
+    "pageTitle": "Договір: {title}",
+    "pageDescription": "Статус: {status}",
+    "lineItems": "Позиції",
+    "copyFromOpportunity": "Копіювати з можливості продажу",
+    "copyTitle": "Копіювати позиції з можливості продажу",
+    "copyDescription": "Виберіть можливість продажу, позиції якої буде скопійовано до цього договору. Наявні позиції не буде видалено.",
+    "opportunity": "Можливість продажу",
+    "selectOpportunity": "-- Виберіть можливість продажу --",
+    "selectOpportunityError": "Виберіть можливість продажу",
+    "copied": "З можливості продажу скопійовано {count, plural, one {# позицію} few {# позиції} many {# позицій} other {# позиції}}",
+    "copy": "Копіювати"
+  },
+  "CrmProductDetail": {
+    "notFound": "Продукт не знайдено",
+    "pageTitle": "Продукт: {name}",
+    "pageDescription": "Статус: {status}",
+    "tabBasic": "Основне",
+    "tabAccounts": "Облікові записи ({count})",
+    "productInformation": "Інформація про продукт",
+    "pricing": "Ціни",
+    "margin": "Маржа",
+    "recurring": "Регулярний",
+    "yes": "Так",
+    "no": "Ні",
+    "noAccounts": "До цього продукту ще не призначено жодного облікового запису.",
+    "renewalDate": "Дата поновлення",
+    "edit": "Редагувати"
+  },
   "CrmSimilar": {
     "findSimilar": "Знайти схожі",
     "title": {
@@ -2594,5 +3047,123 @@
     "loadFailed": "Не вдалося завантажити схожі записи.",
     "retry": "Повторити",
     "match": "збіг {percent}%"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Ще немає позицій. Додайте першу.",
+    "product": "Продукт",
+    "qty": "К-сть",
+    "removed": "Позицію видалено",
+    "edit": "Редагувати позицію",
+    "remove": "Видалити позицію"
+  },
+  "TaskConversation": {
+    "placeholder": "Ваш коментар ...",
+    "add": "Додати",
+    "success": "Коментар додано",
+    "failed": "Під час надсилання коментаря сталася помилка",
+    "title": "Командна розмова",
+    "description": "Запросіть членів команди до співпраці."
+  },
+  "TaskDetailPage": {
+    "heading": "Деталі завдання",
+    "property": "Властивість",
+    "value": "Значення",
+    "dateDue": "Термін виконання",
+    "dateModified": "Дата зміни",
+    "content": "Зміст",
+    "unknown": "Невідомо"
+  },
+  "TaskViewActions": {
+    "actions": "Дії із завданням:",
+    "markDone": "Позначити як виконане",
+    "editTitle": "Редагувати завдання",
+    "editDescription": "Оновіть деталі завдання, термін, пріоритет, статус і призначених користувачів"
+  },
+  "ProjectBoard": {
+    "untitled": "Без назви",
+    "overdue": "Увага! Це завдання прострочене!",
+    "taskDone": "Це завдання виконано!",
+    "createSectionDescription": "Заповніть форму нижче, щоб створити новий розділ у цьому проєкті.",
+    "sections": "{count, plural, one {# розділ} few {# розділи} many {# розділів} other {# розділу}}",
+    "positionFailed": "Не вдалося оновити позицію завдання",
+    "sectionDeleted": "Розділ успішно видалено",
+    "sectionDeleteFailed": "Під час видалення розділу сталася помилка",
+    "sectionTitleSaved": "Нову назву розділу збережено",
+    "taskCreated": "Нове завдання збережено",
+    "taskCreateFailed": "Під час створення завдання сталася помилка",
+    "invalidTask": "Недійсне завдання. Виберіть дійсне завдання для видалення."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Завдання з терміном сьогодні ({count})",
+    "dueInSevenDays": "Завдання з терміном упродовж 7 днів ({count})",
+    "dueDate": "Термін: {date}",
+    "priority": "Пріоритет: {value}",
+    "viewTask": "Переглянути завдання",
+    "chat": "Чат",
+    "collaborate": "Співпрацюйте з командою над цим завданням",
+    "updateTask": "Оновити завдання",
+    "notFound": "Дані панелі не знайдено"
+  },
+  "InvoiceDetail": {
+    "details": "Деталі",
+    "address": "Адреса",
+    "financialSummary": "Фінансовий підсумок",
+    "vat": "ПДВ",
+    "grandTotal": "Загальна сума",
+    "balanceDue": "Залишок до сплати",
+    "bank": "Банк",
+    "payments": "Платежі",
+    "activity": "Активність",
+    "noPayments": "Платежів не зафіксовано",
+    "noActivity": "Активності ще немає",
+    "issued": "Рахунок виставлено",
+    "cancelled": "Рахунок скасовано",
+    "duplicated": "Рахунок продубльовано",
+    "actionFailed": "Не вдалося виконати дію з рахунком",
+    "issuing": "Виставлення...",
+    "confirmCancel": "Скасувати цю чернетку рахунку?",
+    "regenerate": "Створити PDF заново",
+    "regenerating": "Створення заново...",
+    "regenerateHint": "Згенерувати PDF заново з поточними налаштуваннями компанії",
+    "activityCreated": "Рахунок створено",
+    "activitySent": "Рахунок надіслано електронною поштою",
+    "activityPaymentAdded": "Платіж записано",
+    "activityPaymentDeleted": "Платіж видалено",
+    "activityUpdated": "Рахунок оновлено",
+    "activityStatusChanged": "Статус змінено"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-панель",
+    "userTitle": "{name} — Моя панель",
+    "userDescription": "Ваш особистий огляд CRM",
+    "totalTasks": "Усього завдань",
+    "activeOpportunities": "Активні можливості",
+    "myLeads": "Мої ліди",
+    "myOpportunities": "Мої можливості",
+    "noTasks": "Немає призначених завдань.",
+    "noOpportunities": "Немає призначених можливостей.",
+    "noLeads": "Немає призначених лідів.",
+    "lost": "Втрачено",
+    "stageChanged": "Етап можливості змінено",
+    "setInactive": "Можливість позначено як неактивну",
+    "inProgressTitle": "{name} — CRM-панель (у розробці)",
+    "salesDataDescription": "Ваші дані про продажі в одному місці",
+    "callsOverview": "Огляд дзвінків",
+    "accountTasks": "Завдання в компаніях",
+    "meetingsOverview": "Огляд зустрічей",
+    "leadsOverview": "Огляд лідів"
+  },
+  "SearchPage": {
+    "matchKeyword": "Ключове слово",
+    "matchSemantic": "Семантичний",
+    "matchBoth": "Найкращий збіг",
+    "enterTerm": "Введіть пошуковий запит вище.",
+    "minChars": "Введіть щонайменше 2 символи для пошуку.",
+    "noResults": "За запитом «{query}» нічого не знайдено."
+  },
+  "DataboxPage": {
+    "title": "Скринька даних",
+    "description": "Усе, що потрібно знати про Databox, або Datové schránky",
+    "moduleContent": "Тут буде вміст модуля"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 import {
   Card,
@@ -32,6 +33,7 @@ const LineItemsSection = ({
   currency,
   products,
 }: LineItemsSectionProps) => {
+  const t = useTranslations("CrmOpportunityDetail");
   const [editItem, setEditItem] = useState<LineItemData | null>(null);
 
   return (
@@ -39,7 +41,7 @@ const LineItemsSection = ({
       <Card>
         <CardHeader className="pb-3">
           <div className="flex justify-between">
-            <CardTitle>Line Items</CardTitle>
+            <CardTitle>{t("lineItems")}</CardTitle>
             <div className="flex space-x-2">
               <AddLineItemForm
                 products={products}

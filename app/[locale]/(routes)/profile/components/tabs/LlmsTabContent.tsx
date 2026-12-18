@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ApiKeyProvider } from "@prisma/client";
 import type { UserProviderStatus } from "../../actions/api-keys";
 import {
   upsertUserApiKey,
@@ -15,45 +15,25 @@ type Props = {
   initialKeys: UserProviderStatus[];
 };
 
-const PROVIDER_META: Record<
-  ApiKeyProvider,
-  { label: string; description: string }
-> = {
-  OPENAI: {
-    label: "OpenAI",
-    description: "Used for GPT-4 enrichment and embeddings",
-  },
-  FIRECRAWL: {
-    label: "Firecrawl",
-    description: "Used for web scraping during enrichment",
-  },
-  ANTHROPIC: {
-    label: "Anthropic",
-    description: "Claude models",
-  },
-  GROQ: {
-    label: "Groq",
-    description: "Fast inference",
-  },
-};
-
 function ProviderRow({ status }: { status: UserProviderStatus }) {
   const [value, setValue] = useState("");
   const [isPending, startTransition] = useTransition();
-  const meta = PROVIDER_META[status.provider];
+  const t = useTranslations("ProfilePage.llms");
+  const provider = t(`providers.${status.provider}.name` as "providers.OPENAI.name");
+  const tCommon = useTranslations("Common");
 
   const handleSave = () => {
     if (!value.trim()) {
-      toast.error("Please enter an API key.");
+      toast.error(t("enterKey"));
       return;
     }
     startTransition(async () => {
       try {
         await upsertUserApiKey(status.provider, value.trim());
-        toast.success(`${meta.label} API key saved.`);
+        toast.success(t("saved", { provider }));
         setValue("");
       } catch {
-        toast.error(`Failed to save ${meta.label} API key.`);
+        toast.error(t("saveFailed", { provider }));
       }
     });
   };
@@ -62,9 +42,9 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     startTransition(async () => {
       try {
         await deleteUserApiKey(status.provider);
-        toast.success(`${meta.label} API key removed.`);
+        toast.success(t("removed", { provider }));
       } catch {
-        toast.error(`Failed to remove ${meta.label} API key.`);
+        toast.error(t("removeFailed", { provider }));
       }
     });
   };
@@ -73,16 +53,16 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
     <div className="rounded-lg border border-border bg-card p-5">
       <div className="mb-4">
         <h3 className="text-sm font-semibold text-card-foreground">
-          {meta.label}
+          {provider}
         </h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          {meta.description}
+          {t(`providers.${status.provider}.description` as "providers.OPENAI.description")}
         </p>
       </div>
 
       {status.higherTierActive && (
         <p className="text-xs text-muted-foreground mb-3 italic">
-          A system-wide key is active — your key is not in use.
+          {t("systemKeyActive")}
           {status.maskedKey && (
             <span className="ms-1 font-mono">{status.maskedKey}</span>
           )}
@@ -91,7 +71,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
 
       {!status.higherTierActive && status.maskedKey && (
         <p className="text-xs text-muted-foreground mb-3">
-          Current key:{" "}
+          {t("currentKey")}{" "}
           <span className="font-mono">{status.maskedKey}</span>
         </p>
       )}
@@ -99,7 +79,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
       <div className="flex items-center gap-3">
         <Input
           type="password"
-          placeholder={`Enter ${meta.label} API key`}
+          placeholder={t("placeholder", { provider })}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           disabled={isPending}
@@ -110,7 +90,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
           onClick={handleSave}
           disabled={isPending}
         >
-          Save
+          {tCommon("save")}
         </Button>
         {status.source === "USER_SET" && (
           <Button
@@ -119,7 +99,7 @@ function ProviderRow({ status }: { status: UserProviderStatus }) {
             onClick={handleRemove}
             disabled={isPending}
           >
-            Remove
+            {tCommon("remove")}
           </Button>
         )}
       </div>

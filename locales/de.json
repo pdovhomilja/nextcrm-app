@@ -66,7 +66,10 @@
     "storage": "Speicher",
     "invoices": "Rechnungen",
     "campaigns": "Kampagnen",
-    "targets": "Ziele"
+    "targets": "Ziele",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Neuen Account erstellen",
@@ -112,7 +115,11 @@
       "search": "Benutzer suchen...",
       "empty": "Keine Benutzer gefunden."
     },
-    "pickDate": "Datum auswählen"
+    "pickDate": "Datum auswählen",
+    "loading": "Wird geladen...",
+    "save": "Speichern",
+    "remove": "Entfernen",
+    "preview": "Vorschau"
   },
   "LanguageSelector": {
     "english": "Englisch",
@@ -504,6 +511,66 @@
       "createdDescription": "Kopieren Sie den Token jetzt. Er wird nicht noch einmal angezeigt.",
       "copy": "In die Zwischenablage kopieren",
       "copied": "Kopiert!"
+    },
+    "noUser": "Keine Benutzerdaten.",
+    "security": {
+      "managedByProvider": "Die Passwortverwaltung erfolgt über Ihren Identitätsanbieter."
+    },
+    "developer": {
+      "skillTitle": "Claude-Code-Skill",
+      "skillIntro": "Laden Sie die Datei SKILL.md herunter und legen Sie sie in Ihrem Verzeichnis <code>.claude/skills/</code> ab. Sie dokumentiert {count, plural, one {das # MCP-Tool} other {alle # MCP-Tools}}, damit Claude Code mit Ihren CRM-Daten arbeiten kann.",
+      "downloadSkill": "SKILL.md herunterladen",
+      "copyMcpConfig": "MCP-Konfiguration kopieren"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Wird für GPT-4-Anreicherung und Embeddings verwendet"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Wird für Web-Scraping bei der Anreicherung verwendet"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude-Modelle"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Schnelle Inferenz"
+        }
+      },
+      "enterKey": "Bitte geben Sie einen API-Schlüssel ein.",
+      "saved": "API-Schlüssel für {provider} gespeichert.",
+      "saveFailed": "API-Schlüssel für {provider} konnte nicht gespeichert werden.",
+      "removed": "API-Schlüssel für {provider} entfernt.",
+      "removeFailed": "API-Schlüssel für {provider} konnte nicht entfernt werden.",
+      "placeholder": "API-Schlüssel für {provider} eingeben",
+      "systemKeyActive": "Ein systemweiter Schlüssel ist aktiv – Ihr Schlüssel wird nicht verwendet.",
+      "currentKey": "Aktueller Schlüssel:"
+    },
+    "calendar": {
+      "connected": "Google Kalender verbunden.",
+      "callbackError": "Verbindung fehlgeschlagen – bitten Sie einen Administrator, die Server-Logs für [google-calendar-callback] zu prüfen.",
+      "stateMismatch": "Die Anmeldeprüfung ist fehlgeschlagen (Status stimmt nicht überein). Bitte versuchen Sie es erneut.",
+      "noRefreshToken": "Google hat kein Refresh-Token zurückgegeben. Entfernen Sie den Zugriff dieser App unter myaccount.google.com/permissions und verbinden Sie sich dann erneut.",
+      "loadFailed": "Verbindungen konnten nicht geladen werden.",
+      "disconnected": "Kalenderverbindung erfolgreich entfernt.",
+      "disconnectFailed": "Trennen fehlgeschlagen.",
+      "title": "Kalenderverbindungen",
+      "connectGoogle": "Google Kalender verbinden",
+      "empty": "Keine Kalender verbunden.",
+      "twoWay": "Bidirektional",
+      "inboundOnly": "Nur eingehend",
+      "synced": "Synchronisiert {date}",
+      "waitingSync": "Warten auf erste Synchronisierung",
+      "needsReconnect": "Erneute Verbindung erforderlich",
+      "needsReconnectWithError": "Erneute Verbindung erforderlich: {error}",
+      "enableTwoWay": "Bidirektionale Synchronisierung aktivieren",
+      "reconnect": "Erneut verbinden",
+      "disconnect": "Trennen",
+      "disconnecting": "Wird getrennt ..."
     }
   },
   "ProfileForm": {
@@ -514,7 +581,11 @@
     "photoUpdated": "Foto aktualisiert",
     "photoUpdatedDescription": "Ihr Profilfoto wurde aktualisiert.",
     "photoError": "Fehler",
-    "photoErrorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    "photoErrorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "saved": "Profil erfolgreich gespeichert",
+    "usernamePlaceholder": "mmustermann",
+    "companyPlaceholder": "Acme GmbH",
+    "savePhoto": "Foto speichern"
   },
   "PasswordChangeForm": {
     "password": "Passwort",
@@ -587,13 +658,15 @@
       "skipped": "{count, plural, one {# Zeile übersprungen} other {# Zeilen übersprungen}}",
       "errors": "{count, plural, one {# Fehler} other {# Fehler}}",
       "failed": "Import fehlgeschlagen",
-        "failedRows": "Zeilen mit Fehlern: {rows}",
-        "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
+      "failedRows": "Zeilen mit Fehlern: {rows}",
+      "tooManyRows": "Pro Import sind höchstens {max} Zeilen erlaubt",
       "done": "Fertig"
     }
   },
   "AdminPage": {
     "categoryExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",
+    "categoryInvalidName": "Geben Sie einen Kategorienamen mit 1 bis 100 Zeichen ein.",
+    "categoryForbidden": "Sie haben keine Berechtigung, Kategorien zu ändern.",
     "categoryExternalParent": "Eine Kategorie kann nicht unter eine synchronisierte Kategorie gelegt werden",
     "pricingTitle": "Preise",
     "defaultPriceList": "Standard-Preisliste",
@@ -664,7 +737,8 @@
         "exists": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits.",
         "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
         "notDelivered": "Der Benutzer wurde angelegt, aber die Einladungs-E-Mail wurde nicht zugestellt. Prüfen Sie die Resend-Einstellungen."
-      }
+      },
+      "submit": "Benutzer einladen"
     },
     "sendMail": {
       "trigger": "E-Mail an alle senden",
@@ -781,6 +855,75 @@
       "clear": "Entfernen",
       "saved": "Partnerunternehmen gespeichert.",
       "cleared": "Partnerunternehmen entfernt."
+    },
+    "resend": {
+      "title": "Resend.com – API-Schlüssel",
+      "envKey": "API-Schlüssel aus ENV:",
+      "dbKey": "API-Schlüssel aus der Datenbank:",
+      "notEnabled": "nicht aktiviert",
+      "placeholder": "Ihr API-Schlüssel",
+      "set": "Resend-Schlüssel festlegen"
+    },
+    "calendar": {
+      "description": "Calendly-Organisations-Webhook zur Erfassung gebuchter Anrufe.",
+      "saved": "Calendly-Einstellungen gespeichert.",
+      "saveFailed": "Die Calendly-Einstellungen konnten nicht gespeichert werden.",
+      "apiToken": "API-Token",
+      "savedMark": "(gespeichert)",
+      "apiTokenPlaceholder": "Persönliches Calendly-Zugriffstoken",
+      "signingKey": "Webhook-Signaturschlüssel",
+      "signingKeyPlaceholder": "Optional; wird beim Abonnieren erzeugt",
+      "subscribed": "Webhook abonniert.",
+      "subscribeFailed": "Die Calendly-Ereignisse konnten nicht abonniert werden.",
+      "subscribe": "Webhook abonnieren",
+      "resubscribe": "Webhook erneut abonnieren",
+      "activeSubscription": "Aktives Abonnement:"
+    },
+    "funnel": {
+      "title": "Funnel-Timing – Instanzeinstellungen",
+      "description": "Änderungen gelten für künftige Phaseneintritte und die nächsten Timer-Läufe; bereits geplante Abläufe behalten die Zeiten, mit denen sie gestartet sind.",
+      "saved": "Funnel-Einstellungen gespeichert",
+      "saveFailed": "Die Funnel-Einstellungen konnten nicht gespeichert werden",
+      "groups": {
+        "kill": "Abbruchregel",
+        "recycle": "Recycling",
+        "cadence": "Follow-up-Takt",
+        "care": "Betreuung & Verlängerungen"
+      },
+      "fields": {
+        "kill": "Deal nach N Tagen Funkstille des Kunden schließen",
+        "recycle": "Targets N Tage nach Sequenzende recyceln",
+        "touch1": "Kontakt 1: Werktage nach dem Angebot",
+        "touch2": "Kontakt 2: Tage nach Kontakt 1",
+        "touch3": "Kontakt 3: Tage nach Kontakt 2",
+        "touch4": "Kontakt 4: Tage nach Kontakt 3",
+        "touch5": "Kontakt 5 (letzter): Tage nach Kontakt 3",
+        "checkin": "Betreuungs-Check-in nach N Tagen",
+        "referral": "Bitte um Empfehlung nach N Tagen",
+        "quarterInterval": "Quartalsintervall (Tage)",
+        "quarterCount": "Anzahl der Quartals-Check-ins",
+        "renewal": "Verlängerungen N Tage im Voraus anzeigen"
+      }
+    },
+    "llmKeys": {
+      "title": "Schlüssel der KI-Anbieter",
+      "descriptionShort": "Verwaltung der LLM-API-Schlüssel",
+      "priority": "Priorität: ENV → Systemweit → Benutzerprofil",
+      "banner": "Systemweite Schlüssel werden verwendet, wenn keine ENV-Variable gesetzt ist. Benutzer können in ihren Profileinstellungen eigene Schlüssel hinterlegen.",
+      "envActive": "ENV aktiv",
+      "systemWide": "Systemweit",
+      "notConfigured": "Nicht konfiguriert",
+      "envReadonly": "Gesetzt über <code>{name}</code> – schreibgeschützt",
+      "keySaved": "{name}-Schlüssel gespeichert",
+      "keyRemoved": "{name}-Schlüssel entfernt",
+      "saveFailed": "Der Schlüssel konnte nicht gespeichert werden",
+      "removeFailed": "Der Schlüssel konnte nicht entfernt werden",
+      "addKey": "+ Schlüssel hinzufügen",
+      "pastePlaceholder": "API-Schlüssel einfügen…"
+    },
+    "services": {
+      "description": "Integrationen von Systemdiensten",
+      "descriptionPriority": "Integrationen von Systemdiensten. Priorität: ENV → Systemweit (DB)."
     }
   },
   "ProjectsPage": {
@@ -1338,7 +1481,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Fußzeilentext",
-      "save": "Einstellungen speichern"
+      "save": "Einstellungen speichern",
+      "companyDetails": "Unternehmensdaten",
+      "invoiceDefaults": "Rechnungsvorgaben",
+      "streetAddress": "Straße und Hausnummer",
+      "vatId": "USt-IdNr. (DIČ)",
+      "taxId": "Steuernummer",
+      "regNo": "Handelsregisternummer (IČO)",
+      "example": "z. B. {value}",
+      "selectTaxRate": "Steuersatz auswählen...",
+      "footerPlaceholder": "Text am Ende der Rechnungen",
+      "saved": "Einstellungen gespeichert",
+      "saveFailed": "Die Einstellungen konnten nicht gespeichert werden"
     },
     "tabs": {
       "title": "Rechnungen",
@@ -1375,7 +1529,30 @@
     "vatUnavailable": "USt-IdNr. kann gerade nicht geprüft werden. Bitte später erneut versuchen.",
     "vatNoPrefix": "Geben Sie die USt-IdNr. mit Ländercode ein, z. B. CZ12345678.",
     "vatNoProvider": "Keine USt-IdNr.-Prüfung verfügbar.",
-    "admin": { "title": "Plugins", "notInstalled": "Nicht installiert", "enabled": "Aktiviert", "disabled": "Deaktiviert", "missing": "Fehlt in dieser Version", "install": "Installieren", "enable": "Aktivieren", "disable": "Deaktivieren", "uninstall": "Deinstallieren", "save": "Einstellungen speichern", "saved": "Einstellungen gespeichert", "permissions": "Angeforderte Berechtigungen", "confirmPermissions": "Ich erteile diese Berechtigungen", "settings": "Einstellungen", "secrets": "Geheimnisse", "secretSet": "Gesetzt (leer lassen zum Beibehalten)", "log": "Protokoll", "export": "Daten herunterladen (JSON)", "uninstallTitle": "{name} deinstallieren?", "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.", "confirmUninstall": "Deinstallieren und Plugin-Daten löschen", "upgradePending": "Update ausstehend: {from} → {to}" },
+    "admin": {
+      "title": "Plugins",
+      "notInstalled": "Nicht installiert",
+      "enabled": "Aktiviert",
+      "disabled": "Deaktiviert",
+      "missing": "Fehlt in dieser Version",
+      "install": "Installieren",
+      "enable": "Aktivieren",
+      "disable": "Deaktivieren",
+      "uninstall": "Deinstallieren",
+      "save": "Einstellungen speichern",
+      "saved": "Einstellungen gespeichert",
+      "permissions": "Angeforderte Berechtigungen",
+      "confirmPermissions": "Ich erteile diese Berechtigungen",
+      "settings": "Einstellungen",
+      "secrets": "Geheimnisse",
+      "secretSet": "Gesetzt (leer lassen zum Beibehalten)",
+      "log": "Protokoll",
+      "export": "Daten herunterladen (JSON)",
+      "uninstallTitle": "{name} deinstallieren?",
+      "uninstallBody": "{entries} gespeicherte Werte zu {records} Datensätzen und das Plugin-Protokoll werden gelöscht. Daten, die das Plugin in CRM-Datensätze geschrieben hat, bleiben erhalten.",
+      "confirmUninstall": "Deinstallieren und Plugin-Daten löschen",
+      "upgradePending": "Update ausstehend: {from} → {to}"
+    },
     "registryCountry": "Land des Registers"
   },
   "OrdersPage": {
@@ -1498,21 +1675,102 @@
     "invalid": "Prüfen Sie die Vorlage: Sie braucht einen Zähler wie '{####}'."
   },
   "PriceListsPage": {
-    "title": "Preislisten", "description": "Kundenpreise mit Odoo-kompatiblen Regeln", "detailDescription": "Regeln werden von oben nach unten geprüft; die erste passende bestimmt den Preis.",
-    "new": "Neue Preisliste", "save": "Speichern", "saved": "Gespeichert", "edit": "Bearbeiten", "delete": "Löschen", "active": "Aktiv", "archived": "Archiviert",
-    "showArchived": "Archivierte anzeigen", "hideArchived": "Archivierte ausblenden", "empty": "Noch keine Preislisten.",
-    "name": "Name", "currency": "Währung", "source": "Quelle", "sourceCrm": "CRM", "sourceExternal": "Extern", "syncedExternal": "Aus einem externen System synchronisiert (schreibgeschützt)", "baseList": "Basis für andere Listen",
-    "rules": "Regeln", "updated": "Geändert", "addRule": "Regel hinzufügen", "editRule": "Regel bearbeiten", "rulesOrderHint": "Reihenfolge: Produkt, Kategorie, alle Produkte; dann höhere Mindestmenge zuerst; dann tiefere Kategorie zuerst; dann neueste zuerst.",
-    "appliesTo": "Gilt für", "targetAll": "Alle Produkte", "targetCategory": "Kategorie: {name}", "targetProduct": "Produkt: {name}", "category": "Kategorie", "product": "Produkt",
-    "minQuantity": "Mindestmenge", "validity": "Gültig", "dateStart": "Gültig ab", "dateEnd": "Gültig bis", "price": "Preis",
-    "computePrice": "Preisart", "computeFIXED": "Festpreis", "computePERCENTAGE": "Rabatt auf Basis", "computeFORMULA": "Formel",
-    "fixedPrice": "Festpreis", "percentPrice": "Rabatt %", "base": "Basis", "baseLIST_PRICE": "Listenpreis", "baseCOST": "Kosten", "basePRICE_LIST": "andere Preisliste", "basePriceList": "Basis-Preisliste",
-    "priceDiscount": "Rabatt % (negativ = Aufschlag)", "priceRound": "Runden auf", "priceSurcharge": "Zuschlag", "priceMinMargin": "Min. Marge", "priceMaxMargin": "Max. Marge",
-    "priceFixed": "{value}", "pricePercent": "{value} % auf {base}", "priceFormula": "{base} −{discount} %, rund. {round}, +{surcharge}",
-    "priceCheck": "Preisprüfung", "quantity": "Menge", "date": "Datum", "calculate": "Berechnen", "listPrice": "Listenpreis", "ruleApplied": "Regel angewendet", "noRule": "keine Regel, Listenpreis verwendet",
-    "step": { "fallback": "Listenpreis", "fixed": "Festpreis", "base": "Basis", "percentage": "Nach Rabatt", "discount": "Nach Rabatt", "round": "Nach Rundung", "surcharge": "Nach Zuschlag", "minMargin": "Nach Min.-Marge", "maxMargin": "Nach Max.-Marge" },
-    "problem": { "categoryRequired": "Kategorie wählen.", "productRequired": "Produkt wählen.", "fixedPriceRequired": "Festpreis eingeben.", "percentRequired": "Rabatt eingeben.", "percentRange": "Rabatt muss 0–100 % sein.", "baseListRequired": "Basis-Preisliste wählen.", "baseListSelf": "Eine Liste kann nicht auf sich selbst basieren.", "dateOrder": "„Gültig bis“ liegt vor „Gültig ab“.", "minQuantityNegative": "Mindestmenge darf nicht negativ sein.", "roundPositive": "Rundung muss größer als 0 sein.", "marginOrder": "Min.-Marge liegt über Max.-Marge." },
-    "error": { "Unauthorized": "Bitte erneut anmelden.", "Forbidden": "Sie können diese Preisliste nicht ändern.", "Not found": "Preisliste nicht gefunden.", "Currency is not enabled": "Diese Währung ist nicht aktiviert.", "inUse": "Die Liste wird von Unternehmen oder anderen Listen verwendet. Bitte archivieren.", "cycle": "Diese Basisliste würde eine Schleife erzeugen.", "baseListNotFound": "Basis-Preisliste nicht gefunden.", "invalid": "Bitte markierte Felder prüfen." }
+    "title": "Preislisten",
+    "description": "Kundenpreise mit Odoo-kompatiblen Regeln",
+    "detailDescription": "Regeln werden von oben nach unten geprüft; die erste passende bestimmt den Preis.",
+    "new": "Neue Preisliste",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "active": "Aktiv",
+    "archived": "Archiviert",
+    "showArchived": "Archivierte anzeigen",
+    "hideArchived": "Archivierte ausblenden",
+    "empty": "Noch keine Preislisten.",
+    "name": "Name",
+    "currency": "Währung",
+    "source": "Quelle",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Extern",
+    "syncedExternal": "Aus einem externen System synchronisiert (schreibgeschützt)",
+    "baseList": "Basis für andere Listen",
+    "rules": "Regeln",
+    "updated": "Geändert",
+    "addRule": "Regel hinzufügen",
+    "editRule": "Regel bearbeiten",
+    "rulesOrderHint": "Reihenfolge: Produkt, Kategorie, alle Produkte; dann höhere Mindestmenge zuerst; dann tiefere Kategorie zuerst; dann neueste zuerst.",
+    "appliesTo": "Gilt für",
+    "targetAll": "Alle Produkte",
+    "targetCategory": "Kategorie: {name}",
+    "targetProduct": "Produkt: {name}",
+    "category": "Kategorie",
+    "product": "Produkt",
+    "minQuantity": "Mindestmenge",
+    "validity": "Gültig",
+    "dateStart": "Gültig ab",
+    "dateEnd": "Gültig bis",
+    "price": "Preis",
+    "computePrice": "Preisart",
+    "computeFIXED": "Festpreis",
+    "computePERCENTAGE": "Rabatt auf Basis",
+    "computeFORMULA": "Formel",
+    "fixedPrice": "Festpreis",
+    "percentPrice": "Rabatt %",
+    "base": "Basis",
+    "baseLIST_PRICE": "Listenpreis",
+    "baseCOST": "Kosten",
+    "basePRICE_LIST": "andere Preisliste",
+    "basePriceList": "Basis-Preisliste",
+    "priceDiscount": "Rabatt % (negativ = Aufschlag)",
+    "priceRound": "Runden auf",
+    "priceSurcharge": "Zuschlag",
+    "priceMinMargin": "Min. Marge",
+    "priceMaxMargin": "Max. Marge",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % auf {base}",
+    "priceFormula": "{base} −{discount} %, rund. {round}, +{surcharge}",
+    "priceCheck": "Preisprüfung",
+    "quantity": "Menge",
+    "date": "Datum",
+    "calculate": "Berechnen",
+    "listPrice": "Listenpreis",
+    "ruleApplied": "Regel angewendet",
+    "noRule": "keine Regel, Listenpreis verwendet",
+    "step": {
+      "fallback": "Listenpreis",
+      "fixed": "Festpreis",
+      "base": "Basis",
+      "percentage": "Nach Rabatt",
+      "discount": "Nach Rabatt",
+      "round": "Nach Rundung",
+      "surcharge": "Nach Zuschlag",
+      "minMargin": "Nach Min.-Marge",
+      "maxMargin": "Nach Max.-Marge"
+    },
+    "problem": {
+      "categoryRequired": "Kategorie wählen.",
+      "productRequired": "Produkt wählen.",
+      "fixedPriceRequired": "Festpreis eingeben.",
+      "percentRequired": "Rabatt eingeben.",
+      "percentRange": "Rabatt muss 0–100 % sein.",
+      "baseListRequired": "Basis-Preisliste wählen.",
+      "baseListSelf": "Eine Liste kann nicht auf sich selbst basieren.",
+      "dateOrder": "„Gültig bis“ liegt vor „Gültig ab“.",
+      "minQuantityNegative": "Mindestmenge darf nicht negativ sein.",
+      "roundPositive": "Rundung muss größer als 0 sein.",
+      "marginOrder": "Min.-Marge liegt über Max.-Marge."
+    },
+    "error": {
+      "Unauthorized": "Bitte erneut anmelden.",
+      "Forbidden": "Sie können diese Preisliste nicht ändern.",
+      "Not found": "Preisliste nicht gefunden.",
+      "Currency is not enabled": "Diese Währung ist nicht aktiviert.",
+      "inUse": "Die Liste wird von Unternehmen oder anderen Listen verwendet. Bitte archivieren.",
+      "cycle": "Diese Basisliste würde eine Schleife erzeugen.",
+      "baseListNotFound": "Basis-Preisliste nicht gefunden.",
+      "invalid": "Bitte markierte Felder prüfen."
+    }
   },
   "ArchivedRecord": {
     "title": "Archiviert",
@@ -1696,9 +1954,13 @@
       "document": "Dokument",
       "documentName": "Dokumentname",
       "dueDate": "Fälligkeitsdatum",
-      "priority": "Priorität"
+      "priority": "Priorität",
+      "stage": "Phase",
+      "source": "Quelle"
     },
     "errors": {
+      "approvalPending": "Für diese Verkaufschance steht bereits eine Genehmigung aus.",
+      "alreadyApproved": "Diese Verkaufschance ist bereits genehmigt.",
       "unauthorized": "Nicht angemeldet",
       "forbidden": "Keine Berechtigung",
       "notFound": "Nicht gefunden",
@@ -1786,7 +2048,27 @@
       "assignProduct": "Das Produkt konnte dem Konto nicht zugewiesen werden",
       "updateTask": "Die Aufgabe konnte nicht aktualisiert werden.",
       "createActivity": "Die Aktivität konnte nicht erfasst werden.",
-      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden."
+      "updateActivity": "Die Aktivität konnte nicht aktualisiert werden.",
+      "missingTaskId": "Aufgaben-ID fehlt",
+      "missingComment": "Kommentar fehlt",
+      "taskSectionNotFound": "Abschnitt der Aufgabe nicht gefunden",
+      "addComment": "Der Kommentar konnte nicht hinzugefügt werden",
+      "missingSectionId": "Abschnitts-ID fehlt",
+      "deleteSection": "Der Abschnitt konnte nicht gelöscht werden",
+      "lineItemNotFound": "Position nicht gefunden",
+      "contractNotFound": "Vertrag nicht gefunden",
+      "discountOver100": "Der prozentuale Rabatt darf 100 % nicht überschreiten",
+      "addLineItem": "Die Position konnte nicht hinzugefügt werden",
+      "updateLineItem": "Die Position konnte nicht aktualisiert werden",
+      "removeLineItem": "Die Position konnte nicht entfernt werden",
+      "createDealFromTarget": "Aus dem Ziel konnte keine Opportunity erstellt werden",
+      "invalidInput": "Ungültige Eingabe",
+      "campaignNoFirstStep": "Die Kampagne hat keinen ersten Schritt (Schritt 0)",
+      "noOpenAiKey": "Kein OpenAI-API-Schlüssel konfiguriert. Fügen Sie einen unter Profil → LLMs hinzu.",
+      "campaignSendStatus": "Die Kampagne kann im Status „{status, select, draft {Entwurf} scheduled {geplant} sending {wird gesendet} sent {gesendet} no_recipients {keine Empfänger} paused {pausiert} other {{status}}}“ nicht gesendet werden",
+      "fixFields": "Bitte korrigieren Sie die markierten Felder",
+      "funnelInvalid": "Ungültige Werte – alle Felder müssen ganze Tage im zulässigen Bereich sein.",
+      "calendlyNoToken": "Speichern Sie zuerst das API-Token."
     }
   },
   "CampaignsPage": {
@@ -1964,6 +2246,127 @@
         "adding": "Wird hinzugefügt...",
         "added": "{count, plural, one {{count} Zielperson wurde} other {{count} Zielpersonen wurden}} zur Liste hinzugefügt"
       }
+    },
+    "detail": {
+      "pause": "Pausieren",
+      "steps": {
+        "title": "Kampagnenschritte",
+        "initialSend": "Erstversand",
+        "followUp": "Folge-E-Mail {n}",
+        "template": "Vorlage: {name}",
+        "initial": "Erstversand",
+        "delayDays": "+{days} {days, plural, one {Tag} other {Tage}}",
+        "nonOpeners": "Nur Nichtöffner",
+        "allRecipients": "Alle Empfänger",
+        "sentOn": "Gesendet am {date}",
+        "scheduledOn": "Geplant für {date}",
+        "pending": "Ausstehend",
+        "sentOpens": "{sent} gesendet · {rate} % geöffnet",
+        "empty": "Keine Schritte konfiguriert."
+      },
+      "recipients": {
+        "searchPlaceholder": "Name oder E-Mail suchen...",
+        "email": "E-Mail",
+        "opened": "Geöffnet",
+        "clicked": "Geklickt",
+        "empty": "Keine Empfänger gefunden.",
+        "count": "{shown} von {total, plural, one {# Empfänger} other {# Empfängern}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "In Warteschlange",
+      "sent": "Gesendet",
+      "sending": "Wird gesendet",
+      "delivered": "Zugestellt",
+      "bounced": "Unzustellbar",
+      "failed": "Fehlgeschlagen"
+    },
+    "wizard": {
+      "title": "Neue Kampagne",
+      "subtitle": "E-Mail-Kampagne erstellen",
+      "steps": {
+        "details": "Details",
+        "audience": "Zielgruppe",
+        "schedule": "Zeitplan"
+      },
+      "details": {
+        "name": "Kampagnenname *",
+        "namePlaceholder": "z. B. Produktansprache Q2",
+        "nameRequired": "Kampagnenname ist erforderlich",
+        "descriptionPlaceholder": "Optionale Beschreibung...",
+        "fromName": "Absendername",
+        "fromNamePlaceholder": "z. B. Anna von Acme",
+        "replyTo": "Antwortadresse",
+        "replyToPlaceholder": "antwort@ihrefirma.de"
+      },
+      "template": {
+        "tabAi": "Mit KI generieren",
+        "tabExisting": "Vorhandene wählen",
+        "promptPlaceholder": "Beschreiben Sie Ihre E-Mail-Kampagne...",
+        "generating": "Wird generiert...",
+        "generate": "Generieren",
+        "subject": "Betreff *",
+        "subjectPlaceholder": "Betreff Ihrer E-Mail...",
+        "content": "E-Mail-Inhalt",
+        "subjectRequired": "Betreff ist erforderlich",
+        "contentRequired": "E-Mail-Inhalt ist erforderlich",
+        "generationFailed": "Generierung fehlgeschlagen"
+      },
+      "audience": {
+        "searchPlaceholder": "Zielgruppenlisten suchen...",
+        "listTargets": "{count, plural, one {# Ziel} other {# Ziele}}",
+        "selectOne": "Wählen Sie mindestens eine Zielliste aus"
+      },
+      "schedule": {
+        "sendNow": "Jetzt senden",
+        "later": "Für später planen",
+        "when": "Wann senden",
+        "followUps": "Folgeschritte",
+        "noFollowUps": "Keine Folge-E-Mails. Unten hinzufügen.",
+        "remove": "Entfernen",
+        "delay": "Verzögerung (Tage nach dem vorherigen)",
+        "sendTo": "Senden an",
+        "subject": "Betreff",
+        "followUpSubjectPlaceholder": "Betreff der Folge-E-Mail...",
+        "addFollowUp": "+ Folge-E-Mail hinzufügen",
+        "submitting": "Wird gesendet...",
+        "submit": "Kampagne absenden",
+        "pickDate": "Wählen Sie ein Datum oder „Jetzt senden“"
+      },
+      "savedNotSent": "Kampagne gespeichert, konnte aber nicht gesendet oder geplant werden"
+    },
+    "templateEditor": {
+      "newTitle": "Neue Vorlage",
+      "newDescription": "Erstellen Sie eine E-Mail-Vorlage für Kampagnen",
+      "editTitle": "Vorlage bearbeiten",
+      "editDescription": "Aktualisieren Sie Ihre E-Mail-Vorlage für Kampagnen",
+      "notFound": "Vorlage nicht gefunden.",
+      "name": "Vorlagenname *",
+      "namePlaceholder": "z. B. Willkommens-E-Mail",
+      "nameRequired": "Vorlagenname ist erforderlich",
+      "subjectPlaceholder": "z. B. Hallo '{{first_name}}', eine kurze Nachricht von uns",
+      "aiPrompt": "Beschreiben Sie die gewünschte E-Mail",
+      "aiPromptPlaceholder": "z. B. Eine herzliche Ansprache, die unser SaaS-Produkt einem B2B-Interessenten vorstellt und den ROI-Nutzen hervorhebt",
+      "body": "E-Mail-Text",
+      "preview": "Vorschau",
+      "rendering": "Vorschau wird erstellt...",
+      "previewTitle": "E-Mail-Vorschau",
+      "linkPrompt": "URL eingeben",
+      "mergeTagsHint": "Verfügbare Merge-Tags: {tags}",
+      "update": "Vorlage aktualisieren",
+      "save": "Vorlage speichern",
+      "saveFailed": "Vorlage konnte nicht gespeichert werden"
+    },
+    "targetDetail": {
+      "title": "Zieldetails: {name}",
+      "description": "Alles Wissenswerte über dieses Ziel",
+      "lastUpdated": "Zuletzt aktualisiert",
+      "tags": "Tags:",
+      "contactInfo": "Kontaktinformationen",
+      "notes": "Notizen",
+      "contacts": "Kontakte",
+      "convertToDeal": "In Deal umwandeln",
+      "converted": "Ziel umgewandelt – Deal erstellt."
     }
   },
   "Enrichment": {
@@ -2576,6 +2979,56 @@
     "companyName": "Firmenname",
     "referredBy": "Empfohlen von"
   },
+  "CrmOpportunityDetail": {
+    "notFound": "Verkaufschance nicht gefunden",
+    "pageTitle": "Verkaufschance {name} – Detailansicht",
+    "pageDescription": "Beschreibung – {description}",
+    "updateTitle": "Verkaufschance bearbeiten – {name}",
+    "updateDescription": "Details der Verkaufschance bearbeiten",
+    "approvalPending": "Genehmigung ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "amount": "Wert der Verkaufschance",
+    "accountName": "Kontoname",
+    "expectedCloseDate": "Voraussichtlicher Abschlusstermin",
+    "dateCreated": "Erstellt am",
+    "leadSource": "Lead-Quelle",
+    "campaign": "Kampagne",
+    "futureFeature": "Wird in Zukunft ergänzt",
+    "requestApproval": "Genehmigung anfordern",
+    "approvalRequested": "Genehmigung angefordert – die Genehmiger wurden benachrichtigt.",
+    "lineItems": "Positionen"
+  },
+  "CrmContractDetail": {
+    "notFound": "Vertrag nicht gefunden",
+    "pageTitle": "Vertrag: {title}",
+    "pageDescription": "Status: {status}",
+    "lineItems": "Positionen",
+    "copyFromOpportunity": "Aus Verkaufschance kopieren",
+    "copyTitle": "Positionen aus Verkaufschance kopieren",
+    "copyDescription": "Wählen Sie eine Verkaufschance, deren Positionen in diesen Vertrag kopiert werden. Vorhandene Positionen bleiben erhalten.",
+    "opportunity": "Verkaufschance",
+    "selectOpportunity": "-- Verkaufschance auswählen --",
+    "selectOpportunityError": "Bitte wählen Sie eine Verkaufschance aus",
+    "copied": "{count, plural, one {# Position} other {# Positionen}} aus der Verkaufschance kopiert",
+    "copy": "Kopieren"
+  },
+  "CrmProductDetail": {
+    "notFound": "Produkt nicht gefunden",
+    "pageTitle": "Produkt: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Allgemein",
+    "tabAccounts": "Konten ({count})",
+    "productInformation": "Produktinformationen",
+    "pricing": "Preise",
+    "margin": "Marge",
+    "recurring": "Wiederkehrend",
+    "yes": "Ja",
+    "no": "Nein",
+    "noAccounts": "Diesem Produkt sind noch keine Konten zugeordnet.",
+    "renewalDate": "Verlängerungsdatum",
+    "edit": "Bearbeiten"
+  },
   "CrmSimilar": {
     "findSimilar": "Ähnliche finden",
     "title": {
@@ -2594,5 +3047,123 @@
     "loadFailed": "Ähnliche Datensätze konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
     "match": "{percent} % Übereinstimmung"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Noch keine Positionen. Fügen Sie die erste hinzu.",
+    "product": "Produkt",
+    "qty": "Menge",
+    "removed": "Position entfernt",
+    "edit": "Position bearbeiten",
+    "remove": "Position entfernen"
+  },
+  "TaskConversation": {
+    "placeholder": "Ihr Kommentar ...",
+    "add": "Hinzufügen",
+    "success": "Kommentar hinzugefügt",
+    "failed": "Beim Senden des Kommentars ist ein Fehler aufgetreten",
+    "title": "Teamunterhaltung",
+    "description": "Laden Sie Ihre Teammitglieder zur Zusammenarbeit ein."
+  },
+  "TaskDetailPage": {
+    "heading": "Aufgabendetails",
+    "property": "Eigenschaft",
+    "value": "Wert",
+    "dateDue": "Fällig am",
+    "dateModified": "Geändert am",
+    "content": "Inhalt",
+    "unknown": "Unbekannt"
+  },
+  "TaskViewActions": {
+    "actions": "Aufgabenaktionen:",
+    "markDone": "Als erledigt markieren",
+    "editTitle": "Aufgabe bearbeiten",
+    "editDescription": "Aufgabendetails, Fälligkeitsdatum, Priorität, Status und zugewiesene Benutzer aktualisieren"
+  },
+  "ProjectBoard": {
+    "untitled": "Ohne Titel",
+    "overdue": "Achtung! Diese Aufgabe ist überfällig!",
+    "taskDone": "Diese Aufgabe ist erledigt!",
+    "createSectionDescription": "Füllen Sie das Formular unten aus, um einen neuen Abschnitt in diesem Projekt zu erstellen.",
+    "sections": "{count, plural, one {# Abschnitt} other {# Abschnitte}}",
+    "positionFailed": "Die Position der Aufgabe konnte nicht aktualisiert werden",
+    "sectionDeleted": "Abschnitt erfolgreich gelöscht",
+    "sectionDeleteFailed": "Beim Löschen des Abschnitts ist ein Fehler aufgetreten",
+    "sectionTitleSaved": "Neuer Abschnittstitel gespeichert",
+    "taskCreated": "Neue Aufgabe gespeichert",
+    "taskCreateFailed": "Beim Erstellen der Aufgabe ist ein Fehler aufgetreten",
+    "invalidTask": "Ungültige Aufgabe. Bitte wählen Sie eine gültige Aufgabe zum Löschen aus."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Heute fällige Aufgaben ({count})",
+    "dueInSevenDays": "In 7 Tagen fällige Aufgaben ({count})",
+    "dueDate": "Fällig am: {date}",
+    "priority": "Priorität: {value}",
+    "viewTask": "Aufgabe anzeigen",
+    "chat": "Chat",
+    "collaborate": "Arbeiten Sie mit Ihrem Team an dieser Aufgabe zusammen",
+    "updateTask": "Aufgabe aktualisieren",
+    "notFound": "Dashboard-Daten nicht gefunden"
+  },
+  "InvoiceDetail": {
+    "details": "Details",
+    "address": "Adresse",
+    "financialSummary": "Finanzübersicht",
+    "vat": "MwSt.",
+    "grandTotal": "Gesamtbetrag",
+    "balanceDue": "Offener Betrag",
+    "bank": "Bank",
+    "payments": "Zahlungen",
+    "activity": "Aktivität",
+    "noPayments": "Keine Zahlungen erfasst",
+    "noActivity": "Noch keine Aktivität",
+    "issued": "Rechnung ausgestellt",
+    "cancelled": "Rechnung storniert",
+    "duplicated": "Rechnung dupliziert",
+    "actionFailed": "Die Rechnungsaktion ist fehlgeschlagen",
+    "issuing": "Wird ausgestellt...",
+    "confirmCancel": "Diesen Rechnungsentwurf stornieren?",
+    "regenerate": "PDF neu erstellen",
+    "regenerating": "Wird neu erstellt...",
+    "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern",
+    "activityCreated": "Rechnung erstellt",
+    "activitySent": "Rechnung per E-Mail gesendet",
+    "activityPaymentAdded": "Zahlung erfasst",
+    "activityPaymentDeleted": "Zahlung gelöscht",
+    "activityUpdated": "Rechnung aktualisiert",
+    "activityStatusChanged": "Status geändert"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-Dashboard",
+    "userTitle": "{name} — Mein Dashboard",
+    "userDescription": "Ihre persönliche CRM-Übersicht",
+    "totalTasks": "Aufgaben gesamt",
+    "activeOpportunities": "Aktive Verkaufschancen",
+    "myLeads": "Meine Leads",
+    "myOpportunities": "Meine Verkaufschancen",
+    "noTasks": "Keine Aufgaben zugewiesen.",
+    "noOpportunities": "Keine Verkaufschancen zugewiesen.",
+    "noLeads": "Keine Leads zugewiesen.",
+    "lost": "Verloren",
+    "stageChanged": "Phase der Verkaufschance geändert",
+    "setInactive": "Verkaufschance wurde auf inaktiv gesetzt",
+    "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
+    "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
+    "callsOverview": "Anrufübersicht",
+    "accountTasks": "Aufgaben in Firmen",
+    "meetingsOverview": "Terminübersicht",
+    "leadsOverview": "Lead-Übersicht"
+  },
+  "SearchPage": {
+    "matchKeyword": "Stichwort",
+    "matchSemantic": "Semantisch",
+    "matchBoth": "Beste Übereinstimmung",
+    "enterTerm": "Geben Sie oben einen Suchbegriff ein.",
+    "minChars": "Geben Sie mindestens 2 Zeichen ein, um zu suchen.",
+    "noResults": "Keine Ergebnisse für „{query}“ gefunden."
+  },
+  "DataboxPage": {
+    "title": "Datenbox",
+    "description": "Alles, was Sie über die Databox alias Datové schránky wissen müssen",
+    "moduleContent": "Modulinhalt folgt hier"
   }
 }

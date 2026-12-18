@@ -14,7 +14,10 @@ import { getOpportunity } from "@/actions/crm/get-opportunity";
 import { getArchivedOpportunity } from "@/actions/crm/get-archived-opportunity";
 import { restoreOpportunity } from "@/actions/crm/opportunities/restore-opportunity";
 import { ArchivedRecordView } from "@/components/crm/archived-record/ArchivedRecordView";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { Decimal } from "@prisma/client/runtime/client";
 import { getContactsByOpportunityId } from "@/actions/crm/get-contacts-by-opportunityId";
 import { getDocumentsByOpportunityId } from "@/actions/documents/get-documents-by-opportunityId";
 import { getAccountsByOpportunityId } from "@/actions/crm/get-accounts-by-opportunityId";
@@ -35,18 +38,21 @@ const OpportunityView = async (
     opportunityId
   } = params;
 
+  const t = await getTranslations("CrmOpportunityDetail");
+  const td = await getTranslations("CrmDetail");
   const opportunity = await getOpportunity(opportunityId);
   // Before the other reads, which would query with an id that may not exist or be malformed.
   if (!opportunity) {
     // An archived opportunity, for a user its restore allows; everyone else gets "not found".
     const archived = await getArchivedOpportunity(opportunityId);
-    if (!archived) return <div>Opportunity not found</div>;
+    if (!archived) return <div>{t("notFound")}</div>;
     const tf = await getTranslations("CrmOpportunityForm");
     const tc = await getTranslations("Common");
     const o = archived.record;
+    const locale = intlLocale(appLocale(await getLocale()));
     const name = o.name ?? "";
     return (
-      <Container title={`Opportunity ${name} - detail view`} description={"Description - " + (o.description ?? "")}>
+      <Container title={t("pageTitle", { name })} description={t("pageDescription", { description: o.description ?? "" })}>
         <ArchivedRecordView
           archived={archived}
           recordId={o.id}
@@ -55,8 +61,8 @@ const OpportunityView = async (
           fields={[
             { label: tf("assignedAccount"), value: o.assigned_account?.name },
             { label: tf("saleStage"), value: o.assigned_sales_stage?.name },
-            { label: tf("budget"), value: [o.budget.toString(), o.currency].filter(Boolean).join(" ") },
-            { label: tf("expectedRevenue"), value: [o.expected_revenue.toString(), o.currency].filter(Boolean).join(" ") },
+            { label: tf("budget"), value: formatCurrency(new Decimal(o.budget.toString()), o.currency || "EUR", locale) },
+            { label: tf("expectedRevenue"), value: formatCurrency(new Decimal(o.expected_revenue.toString()), o.currency || "EUR", locale) },
             { label: tf("closeDate"), value: o.close_date?.toISOString().slice(0, 10) },
             { label: tf("nextStep"), value: o.next_step },
             { label: tc("assignedTo"), value: o.assigned_to_user?.name },
@@ -90,13 +96,13 @@ const OpportunityView = async (
 
   return (
     <Container
-      title={`Opportunity ${opportunity.name} - detail view`}
-      description={"Description - " + opportunity.description}
+      title={t("pageTitle", { name: opportunity.name ?? "" })}
+      description={t("pageDescription", { description: opportunity.description ?? "" })}
     >
       <Tabs defaultValue="overview">
         <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="overview">{td("overview")}</TabsTrigger>
+          <TabsTrigger value="history">{td("history")}</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
           <div className="space-y-5">

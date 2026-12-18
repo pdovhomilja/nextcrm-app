@@ -15,6 +15,7 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("@/lib/sendmail", () => jest.fn(async () => undefined));
 jest.mock("@/app/[locale]/(routes)/campaigns/new/components/WizardShell", () => ({ WizardShell: () => null }));
 jest.mock("@/lib/crm/calendar/outbound-emit", () => ({ emitCalendarOutbound: jest.fn(async () => undefined) }));
+jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key, getLocale: async () => "en" }));
 
 import { randomUUID } from "crypto";
 import { prismadb } from "@/lib/prisma";

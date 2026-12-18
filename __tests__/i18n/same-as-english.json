@@ -54,7 +54,14 @@
     "CrmDetail.fax",
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
-    "CrmLeadDetail.pageTitle"
+    "CrmLeadDetail.pageTitle",
+    "ProjectDashboardCards.chat",
+    "DashboardPage.storageActual",
+    "DashboardPage.storageLimit",
+    "ProfilePage.llms.providers.OPENAI.name",
+    "ProfilePage.llms.providers.FIRECRAWL.name",
+    "ProfilePage.llms.providers.ANTHROPIC.name",
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "de": [
     "RootLayout.title",
@@ -169,7 +176,20 @@
     "CrmContactDetail.instagram",
     "CrmContactDetail.tags",
     "CrmLeadDetail.pageTitle",
-    "CrmLeadDetail.name"
+    "CrmLeadDetail.name",
+    "CrmContractDetail.pageDescription",
+    "CrmProductDetail.pageDescription",
+    "ProjectDashboardCards.chat",
+    "InvoiceDetail.details",
+    "InvoiceDetail.bank",
+    "CampaignsPage.wizard.steps.details",
+    "CampaignsPage.targetDetail.tags",
+    "DashboardPage.storageActual",
+    "DashboardPage.storageLimit",
+    "ProfilePage.llms.providers.OPENAI.name",
+    "ProfilePage.llms.providers.FIRECRAWL.name",
+    "ProfilePage.llms.providers.ANTHROPIC.name",
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "nb": [
     "RootLayout.title",
@@ -253,7 +273,18 @@
     "CrmAccountDetail.partner",
     "CrmAccountDetail.colStart",
     "CrmContactDetail.instagram",
-    "CrmLeadDetail.pageTitle"
+    "CrmLeadDetail.pageTitle",
+    "CrmContractDetail.pageDescription",
+    "CrmProductDetail.pageDescription",
+    "CrmProductDetail.margin",
+    "ProjectDashboardCards.chat",
+    "InvoiceDetail.bank",
+    "DashboardPage.storageActual",
+    "DashboardPage.storageLimit",
+    "ProfilePage.llms.providers.OPENAI.name",
+    "ProfilePage.llms.providers.FIRECRAWL.name",
+    "ProfilePage.llms.providers.ANTHROPIC.name",
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "uk": [
     "RootLayout.title",
@@ -290,7 +321,11 @@
     "AuditLog.field.social_x",
     "AuditLog.field.social_youtube",
     "CrmDetail.idLabel",
-    "CrmContactDetail.instagram"
+    "CrmContactDetail.instagram",
+    "ProfilePage.llms.providers.OPENAI.name",
+    "ProfilePage.llms.providers.FIRECRAWL.name",
+    "ProfilePage.llms.providers.ANTHROPIC.name",
+    "ProfilePage.llms.providers.GROQ.name"
   ],
   "ar": [
     "RootLayout.title",
@@ -324,6 +359,10 @@
     "AuditLog.field.social_twitter",
     "AuditLog.field.social_x",
     "AuditLog.field.social_youtube",
-    "CrmContactDetail.instagram"
+    "CrmContactDetail.instagram",
+    "ProfilePage.llms.providers.OPENAI.name",
+    "ProfilePage.llms.providers.FIRECRAWL.name",
+    "ProfilePage.llms.providers.ANTHROPIC.name",
+    "ProfilePage.llms.providers.GROQ.name"
   ]
 }

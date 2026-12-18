@@ -17,9 +17,11 @@ import {
   Percent,
   Ruler,
 } from "lucide-react";
-import moment from "moment";
+import { useLocale, useTranslations } from "next-intl";
 import { Decimal } from "@prisma/client/runtime/client";
-import { formatCurrency } from "@/lib/currency";
+import { formatCurrency } from "@/lib/currency-format";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 interface BasicViewProps {
   data: {
@@ -49,20 +51,18 @@ const statusVariant: Record<string, "default" | "secondary" | "destructive"> = {
   ARCHIVED: "destructive",
 };
 
-const statusLabel: Record<string, string> = {
-  DRAFT: "Draft",
-  ACTIVE: "Active",
-  ARCHIVED: "Archived",
-};
-
 export function BasicView({ data }: BasicViewProps) {
+  const t = useTranslations("ProductsPage");
+  const tp = useTranslations("CrmProductDetail");
+  const td = useTranslations("CrmDetail");
+  const locale = intlLocale(appLocale(useLocale()));
   const formatDate = (date: Date | null | undefined) =>
-    date ? moment(date).format("MMM DD, YYYY") : "N/A";
+    date ? formatInAppTimeZone(date, "YYYY-MM-DD") : td("notAvailable");
 
   const formatValue = (value: number | null | undefined) =>
     value != null
-      ? formatCurrency(new Decimal(value.toString()), data.currency || "EUR")
-      : "N/A";
+      ? formatCurrency(new Decimal(value.toString()), data.currency || "EUR", locale)
+      : td("notAvailable");
 
   const marginPercentage =
     data.unit_price > 0 && data.unit_cost != null
@@ -76,9 +76,9 @@ export function BasicView({ data }: BasicViewProps) {
         <Card>
           <CardHeader className="pb-3">
             <div className="flex w-full justify-between items-start">
-              <CardTitle>Product Information</CardTitle>
+              <CardTitle>{tp("productInformation")}</CardTitle>
               <Badge variant={statusVariant[data.status] ?? "secondary"}>
-                {statusLabel[data.status] ?? data.status}
+                {t(`status.${data.status}`)}
               </Badge>
             </div>
           </CardHeader>
@@ -87,7 +87,7 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Package className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Name</p>
+                  <p className="text-sm font-medium leading-none">{t("form.name")}</p>
                   <p className="text-sm text-muted-foreground">{data.name}</p>
                 </div>
               </div>
@@ -95,9 +95,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Tag className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">SKU</p>
+                  <p className="text-sm font-medium leading-none">{t("form.sku")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.sku ?? "N/A"}
+                    {data.sku ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -105,9 +105,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <List className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Type</p>
+                  <p className="text-sm font-medium leading-none">{t("form.type")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.type ?? "N/A"}
+                    {t(`type.${data.type}`)}
                   </p>
                 </div>
               </div>
@@ -115,9 +115,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <List className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Category</p>
+                  <p className="text-sm font-medium leading-none">{t("form.category")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.category?.name ?? "N/A"}
+                    {data.category?.name ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -125,9 +125,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <FileText className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Description</p>
+                  <p className="text-sm font-medium leading-none">{td("description")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.description ?? "N/A"}
+                    {data.description ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -135,9 +135,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <User className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created By</p>
+                  <p className="text-sm font-medium leading-none">{td("createdBy")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.created_by_user?.name ?? "N/A"}
+                    {data.created_by_user?.name ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -145,13 +145,13 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CalendarDays className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Created</p>
+                  <p className="text-sm font-medium leading-none">{td("created")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.createdAt)}
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Last Update</p>
+                  <p className="text-sm font-medium leading-none">{td("lastUpdate")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatDate(data.updatedAt)}
                   </p>
@@ -164,14 +164,14 @@ export function BasicView({ data }: BasicViewProps) {
         {/* Pricing */}
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle>Pricing</CardTitle>
+            <CardTitle>{tp("pricing")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-1">
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Unit Price</p>
+                  <p className="text-sm font-medium leading-none">{t("form.unitPrice")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatValue(data.unit_price)}
                   </p>
@@ -181,7 +181,7 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <CoinsIcon className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Unit Cost</p>
+                  <p className="text-sm font-medium leading-none">{t("form.unitCost")}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatValue(data.unit_cost)}
                   </p>
@@ -191,9 +191,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Percent className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Margin</p>
+                  <p className="text-sm font-medium leading-none">{tp("margin")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {marginPercentage != null ? `${marginPercentage}%` : "N/A"}
+                    {marginPercentage != null ? `${marginPercentage}%` : td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -201,9 +201,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Percent className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Tax Rate</p>
+                  <p className="text-sm font-medium leading-none">{t("form.taxRate")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.tax_rate != null ? `${data.tax_rate}%` : "N/A"}
+                    {data.tax_rate != null ? `${data.tax_rate}%` : td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -211,9 +211,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Ruler className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Unit</p>
+                  <p className="text-sm font-medium leading-none">{t("form.unit")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.unit ?? "N/A"}
+                    {data.unit ?? td("notAvailable")}
                   </p>
                 </div>
               </div>
@@ -221,9 +221,9 @@ export function BasicView({ data }: BasicViewProps) {
               <div className="-mx-2 flex items-start space-x-4 rounded-md p-2 transition-all hover:bg-accent hover:text-accent-foreground">
                 <Repeat className="mt-px h-5 w-5" />
                 <div className="space-y-1">
-                  <p className="text-sm font-medium leading-none">Recurring</p>
+                  <p className="text-sm font-medium leading-none">{tp("recurring")}</p>
                   <p className="text-sm text-muted-foreground">
-                    {data.is_recurring ? "Yes" : "No"}
+                    {data.is_recurring ? tp("yes") : tp("no")}
                   </p>
                 </div>
               </div>
@@ -233,10 +233,10 @@ export function BasicView({ data }: BasicViewProps) {
                   <Repeat className="mt-px h-5 w-5" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium leading-none">
-                      Billing Period
+                      {t("form.billingPeriod")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {data.billing_period}
+                      {t(`form.period.${data.billing_period}`)}
                     </p>
                   </div>
                 </div>

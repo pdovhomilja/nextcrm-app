@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import { getTaskDone } from "@/app/[locale]/(routes)/projects/actions/get-task-done";
 import { Badge } from "@/components/ui/badge";
 import { CheckSquare, Pencil } from "lucide-react";
@@ -30,6 +31,9 @@ const TaskViewActions = ({
   initialData: any;
 }) => {
   const router = useRouter();
+  const t = useTranslations("TaskViewActions");
+  const ta = useTranslations("DataTable.actions");
+  const tc = useTranslations("Common");
 
   const [openEdit, setOpenEdit] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -42,9 +46,9 @@ const TaskViewActions = ({
     setIsLoading(true);
     try {
       await getTaskDone(taskId);
-      toast.success("Success");
+      toast.success(tc("success"));
     } catch (error) {
-      toast.error("Error");
+      toast.error(tc("error"));
     } finally {
       setIsLoading(false);
       router.refresh();
@@ -53,7 +57,7 @@ const TaskViewActions = ({
 
   return (
     <div className="space-x-2 pb-2">
-      Task Actions:
+      {t("actions")}
       <Separator className="mb-5" />
       {initialData.taskStatus !== "COMPLETE" && (
         <Badge
@@ -66,7 +70,7 @@ const TaskViewActions = ({
           {isLoading ? (
             <Icons.spinner className="animate-spin w-4 h-4 me-2" />
           ) : (
-            "Mark as done"
+            t("markDone")
           )}
         </Badge>
       )}
@@ -76,14 +80,14 @@ const TaskViewActions = ({
         onClick={() => setOpenEdit(true)}
       >
         <Pencil className="w-4 h-4 me-2" />
-        Edit
+        {ta("edit")}
       </Badge>
       <Sheet open={openEdit} onOpenChange={() => setOpenEdit(false)}>
         <SheetContent className="max-w-3xl overflow-y-auto">
           <SheetHeader>
-            <SheetTitle>Edit Task</SheetTitle>
+            <SheetTitle>{t("editTitle")}</SheetTitle>
             <SheetDescription>
-              Update task details, due date, priority, status, and assigned users
+              {t("editDescription")}
             </SheetDescription>
           </SheetHeader>
           <div className="mt-6 space-y-4">

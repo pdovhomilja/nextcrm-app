@@ -66,7 +66,10 @@
     "storage": "التخزين",
     "invoices": "الفواتير",
     "campaigns": "الحملات",
-    "targets": "الأهداف"
+    "targets": "الأهداف",
+    "storageActual": "{actual} ميغابايت",
+    "storageUsage": "{percent}% ({actual} ميغابايت)",
+    "storageLimit": "{limit} ميغابايت"
   },
   "RegisterComponent": {
     "cardTitle": "إنشاء حساب جديد",
@@ -112,7 +115,11 @@
       "search": "ابحث عن مستخدمين...",
       "empty": "لم يتم العثور على مستخدمين."
     },
-    "pickDate": "اختر تاريخًا"
+    "pickDate": "اختر تاريخًا",
+    "loading": "جارٍ التحميل...",
+    "save": "حفظ",
+    "remove": "إزالة",
+    "preview": "معاينة"
   },
   "LanguageSelector": {
     "english": "الإنجليزية",
@@ -504,6 +511,66 @@
       "createdDescription": "انسخ الرمز الآن. لن يظهر مرة أخرى.",
       "copy": "نسخ إلى الحافظة",
       "copied": "تم النسخ"
+    },
+    "noUser": "لا توجد بيانات للمستخدم.",
+    "security": {
+      "managedByProvider": "تتم إدارة كلمة المرور عبر مزوّد الهوية الخاص بك."
+    },
+    "developer": {
+      "skillTitle": "مهارة Claude Code",
+      "skillIntro": "نزّل ملف SKILL.md وضعه في المجلد <code>.claude/skills/</code>. يوثّق {count, plural, zero {أدوات MCP} one {أداة MCP واحدة} two {أداتي MCP} few {# أدوات MCP} many {# أداة MCP} other {# أداة MCP}} ليتمكن Claude Code من التعامل مع بيانات CRM الخاصة بك.",
+      "downloadSkill": "تنزيل SKILL.md",
+      "copyMcpConfig": "نسخ إعدادات MCP"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "يُستخدم لإثراء البيانات بواسطة GPT-4 وللتضمينات"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "يُستخدم لاستخراج بيانات الويب أثناء الإثراء"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "نماذج Claude"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "استدلال سريع"
+        }
+      },
+      "enterKey": "الرجاء إدخال مفتاح API.",
+      "saved": "تم حفظ مفتاح API لـ {provider}.",
+      "saveFailed": "تعذّر حفظ مفتاح API لـ {provider}.",
+      "removed": "تمت إزالة مفتاح API لـ {provider}.",
+      "removeFailed": "تعذّرت إزالة مفتاح API لـ {provider}.",
+      "placeholder": "أدخل مفتاح API لـ {provider}",
+      "systemKeyActive": "يوجد مفتاح على مستوى النظام قيد الاستخدام — مفتاحك غير مستخدم.",
+      "currentKey": "المفتاح الحالي:"
+    },
+    "calendar": {
+      "connected": "تم ربط تقويم Google.",
+      "callbackError": "فشل الاتصال — اطلب من المسؤول التحقق من سجلات الخادم الخاصة بـ [google-calendar-callback].",
+      "stateMismatch": "فشل التحقق من تسجيل الدخول (عدم تطابق الحالة). حاول الاتصال مرة أخرى.",
+      "noRefreshToken": "لم تُرجع Google رمز تحديث. أزل وصول هذا التطبيق من myaccount.google.com/permissions ثم اتصل مرة أخرى.",
+      "loadFailed": "تعذّر تحميل الاتصالات.",
+      "disconnected": "تمت إزالة اتصال التقويم بنجاح.",
+      "disconnectFailed": "فشل قطع الاتصال.",
+      "title": "اتصالات التقويم",
+      "connectGoogle": "ربط تقويم Google",
+      "empty": "لا توجد تقويمات مرتبطة.",
+      "twoWay": "ثنائي الاتجاه",
+      "inboundOnly": "وارد فقط",
+      "synced": "تمت المزامنة {date}",
+      "waitingSync": "في انتظار أول مزامنة",
+      "needsReconnect": "يتطلب إعادة الاتصال",
+      "needsReconnectWithError": "يتطلب إعادة الاتصال: {error}",
+      "enableTwoWay": "تفعيل المزامنة ثنائية الاتجاه",
+      "reconnect": "إعادة الاتصال",
+      "disconnect": "قطع الاتصال",
+      "disconnecting": "جارٍ قطع الاتصال..."
     }
   },
   "ProfileForm": {
@@ -514,7 +581,11 @@
     "photoUpdated": "تم تحديث الصورة",
     "photoUpdatedDescription": "تم تحديث صورة ملفك الشخصي.",
     "photoError": "خطأ",
-    "photoErrorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+    "photoErrorDescription": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "saved": "تم حفظ الملف الشخصي بنجاح",
+    "usernamePlaceholder": "mahmed",
+    "companyPlaceholder": "شركة أكمي",
+    "savePhoto": "حفظ الصورة"
   },
   "PasswordChangeForm": {
     "password": "كلمة المرور",
@@ -587,13 +658,15 @@
       "skipped": "{count, plural, zero {لم يُتخطَّ أي صف} one {تم تخطي صف واحد} two {تم تخطي صفين} few {تم تخطي # صفوف} many {تم تخطي # صفًا} other {تم تخطي # صف}}",
       "errors": "{count, plural, zero {لا أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
       "failed": "فشل الاستيراد",
-        "failedRows": "الصفوف التي بها أخطاء: {rows}",
-        "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
+      "failedRows": "الصفوف التي بها أخطاء: {rows}",
+      "tooManyRows": "الحد الأقصى {max} صف لكل عملية استيراد",
       "done": "تم"
     }
   },
   "AdminPage": {
     "categoryExternal": "مُزامَنة من نظام خارجي (للقراءة فقط)",
+    "categoryInvalidName": "أدخل اسم فئة من 1 إلى 100 حرف.",
+    "categoryForbidden": "ليس لديك إذن بتعديل الفئات.",
     "categoryExternalParent": "لا يمكن وضع فئة تحت فئة مُزامَنة",
     "pricingTitle": "التسعير",
     "defaultPriceList": "قائمة الأسعار الافتراضية",
@@ -664,7 +737,8 @@
         "exists": "يوجد مستخدم بهذا البريد الإلكتروني بالفعل.",
         "failed": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
         "notDelivered": "تم إنشاء المستخدم، لكن لم يتم تسليم رسالة الدعوة. تحقق من إعدادات Resend."
-      }
+      },
+      "submit": "دعوة مستخدم"
     },
     "sendMail": {
       "trigger": "إرسال بريد للجميع",
@@ -781,6 +855,75 @@
       "clear": "إزالة",
       "saved": "تم حفظ حساب الشريك.",
       "cleared": "تمت إزالة حساب الشريك."
+    },
+    "resend": {
+      "title": "Resend.com - مفتاح API",
+      "envKey": "مفتاح API من ENV:",
+      "dbKey": "مفتاح API من قاعدة البيانات:",
+      "notEnabled": "غير مفعّل",
+      "placeholder": "مفتاح API الخاص بك",
+      "set": "تعيين مفتاح Resend"
+    },
+    "calendar": {
+      "description": "Webhook مؤسسة Calendly لتسجيل المكالمات المحجوزة.",
+      "saved": "تم حفظ إعدادات Calendly.",
+      "saveFailed": "تعذّر حفظ إعدادات Calendly.",
+      "apiToken": "رمز API",
+      "savedMark": "(محفوظ)",
+      "apiTokenPlaceholder": "رمز الوصول الشخصي من Calendly",
+      "signingKey": "مفتاح توقيع Webhook",
+      "signingKeyPlaceholder": "اختياري؛ يُنشأ عند الاشتراك",
+      "subscribed": "تم الاشتراك في Webhook.",
+      "subscribeFailed": "تعذّر الاشتراك في أحداث Calendly.",
+      "subscribe": "الاشتراك في Webhook",
+      "resubscribe": "إعادة الاشتراك في Webhook",
+      "activeSubscription": "الاشتراك النشط:"
+    },
+    "funnel": {
+      "title": "توقيت مسار المبيعات — إعدادات النسخة",
+      "description": "تسري التغييرات على الدخول المستقبلي إلى المراحل وعلى التشغيلات التالية للمؤقتات؛ أما التسلسلات المجدولة بالفعل فتحتفظ بالتوقيتات التي بدأت بها.",
+      "saved": "تم حفظ إعدادات مسار المبيعات",
+      "saveFailed": "تعذّر حفظ إعدادات مسار المبيعات",
+      "groups": {
+        "kill": "قاعدة الإغلاق",
+        "recycle": "إعادة التدوير",
+        "cadence": "وتيرة المتابعة",
+        "care": "الرعاية والتجديدات"
+      },
+      "fields": {
+        "kill": "إغلاق الصفقة بعد N أيام من صمت العميل",
+        "recycle": "إعادة تدوير الأهداف بعد N أيام من انتهاء التسلسل",
+        "touch1": "الاتصال 1: أيام العمل بعد عرض السعر",
+        "touch2": "الاتصال 2: أيام بعد الاتصال 1",
+        "touch3": "الاتصال 3: أيام بعد الاتصال 2",
+        "touch4": "الاتصال 4: أيام بعد الاتصال 3",
+        "touch5": "الاتصال 5 (الأخير): أيام بعد الاتصال 3",
+        "checkin": "متابعة الرعاية بعد N أيام",
+        "referral": "طلب التوصية بعد N أيام",
+        "quarterInterval": "الفاصل الربع سنوي (أيام)",
+        "quarterCount": "عدد المتابعات الربع سنوية",
+        "renewal": "إظهار التجديدات قبل N أيام"
+      }
+    },
+    "llmKeys": {
+      "title": "مفاتيح مزوّدي الذكاء الاصطناعي",
+      "descriptionShort": "إدارة مفاتيح API لنماذج اللغة",
+      "priority": "الأولوية: ENV ← على مستوى النظام ← ملف المستخدم",
+      "banner": "تُستخدم مفاتيح النظام عند عدم تعيين متغيّر ENV. يمكن للمستخدمين ضبط مفاتيحهم الخاصة في إعدادات الملف الشخصي.",
+      "envActive": "ENV نشط",
+      "systemWide": "على مستوى النظام",
+      "notConfigured": "غير مهيأ",
+      "envReadonly": "معيّن عبر <code>{name}</code> — للقراءة فقط",
+      "keySaved": "تم حفظ مفتاح {name}",
+      "keyRemoved": "تمت إزالة مفتاح {name}",
+      "saveFailed": "تعذّر حفظ المفتاح",
+      "removeFailed": "تعذّرت إزالة المفتاح",
+      "addKey": "+ إضافة مفتاح",
+      "pastePlaceholder": "الصق مفتاح API…"
+    },
+    "services": {
+      "description": "تكاملات خدمات النظام",
+      "descriptionPriority": "تكاملات خدمات النظام. الأولوية: ENV ← على مستوى النظام (قاعدة البيانات)."
     }
   },
   "ProjectsPage": {
@@ -1338,7 +1481,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "نص التذييل",
-      "save": "حفظ الإعدادات"
+      "save": "حفظ الإعدادات",
+      "companyDetails": "بيانات الشركة",
+      "invoiceDefaults": "القيم الافتراضية للفواتير",
+      "streetAddress": "عنوان الشارع",
+      "vatId": "الرقم الضريبي (DIČ)",
+      "taxId": "رقم التعريف الضريبي",
+      "regNo": "رقم التسجيل (IČO)",
+      "example": "مثال: {value}",
+      "selectTaxRate": "اختر معدل الضريبة...",
+      "footerPlaceholder": "نص يظهر أسفل الفواتير",
+      "saved": "تم حفظ الإعدادات",
+      "saveFailed": "تعذّر حفظ الإعدادات"
     },
     "tabs": {
       "title": "الفواتير",
@@ -1800,9 +1954,13 @@
       "document": "المستند",
       "documentName": "اسم المستند",
       "dueDate": "تاريخ الاستحقاق",
-      "priority": "الأولوية"
+      "priority": "الأولوية",
+      "stage": "المرحلة",
+      "source": "المصدر"
     },
     "errors": {
+      "approvalPending": "طلب الموافقة لهذه الصفقة قيد الانتظار بالفعل.",
+      "alreadyApproved": "تمت الموافقة على هذه الصفقة بالفعل.",
       "unauthorized": "لم تسجّل الدخول",
       "forbidden": "غير مسموح",
       "notFound": "غير موجود",
@@ -1890,7 +2048,27 @@
       "assignProduct": "تعذّر تعيين المنتج للحساب",
       "updateTask": "تعذّر تحديث المهمة.",
       "createActivity": "تعذّر تسجيل النشاط.",
-      "updateActivity": "تعذّر تحديث النشاط."
+      "updateActivity": "تعذّر تحديث النشاط.",
+      "missingTaskId": "معرّف المهمة مفقود",
+      "missingComment": "التعليق مفقود",
+      "taskSectionNotFound": "لم يُعثر على قسم المهمة",
+      "addComment": "تعذّرت إضافة التعليق",
+      "missingSectionId": "معرّف القسم مفقود",
+      "deleteSection": "تعذّر حذف القسم",
+      "lineItemNotFound": "لم يُعثر على البند",
+      "contractNotFound": "لم يُعثر على العقد",
+      "discountOver100": "لا يمكن أن يتجاوز الخصم النسبي 100%",
+      "addLineItem": "تعذّرت إضافة البند",
+      "updateLineItem": "تعذّر تحديث البند",
+      "removeLineItem": "تعذّرت إزالة البند",
+      "createDealFromTarget": "تعذّر إنشاء فرصة من الهدف",
+      "invalidInput": "إدخال غير صالح",
+      "campaignNoFirstStep": "الحملة ليس لها خطوة أولى (الخطوة 0)",
+      "noOpenAiKey": "لم يتم إعداد مفتاح OpenAI API. أضف واحدًا في الملف الشخصي ← LLMs.",
+      "campaignSendStatus": "لا يمكن إرسال الحملة في الحالة: {status, select, draft {مسودة} scheduled {مجدولة} sending {قيد الإرسال} sent {مُرسلة} no_recipients {بلا مستلمين} paused {متوقفة مؤقتًا} other {{status}}}",
+      "fixFields": "يرجى تصحيح الحقول المميّزة",
+      "funnelInvalid": "قيم غير صالحة — يجب أن تكون جميع الحقول أيامًا كاملة ضمن النطاق المسموح.",
+      "calendlyNoToken": "احفظ رمز API أولاً."
     }
   },
   "CampaignsPage": {
@@ -2068,6 +2246,127 @@
         "adding": "جارٍ الإضافة...",
         "added": "تمت إضافة {count, plural, one {هدف واحد} two {هدفين} few {{count} أهداف} many {{count} هدفًا} other {{count} هدف}} إلى القائمة"
       }
+    },
+    "detail": {
+      "pause": "إيقاف مؤقت",
+      "steps": {
+        "title": "خطوات الحملة",
+        "initialSend": "الإرسال الأول",
+        "followUp": "رسالة متابعة {n}",
+        "template": "القالب: {name}",
+        "initial": "أولي",
+        "delayDays": "+{days} {days, plural, zero {يوم} one {يوم} two {يومين} few {أيام} many {يومًا} other {يوم}}",
+        "nonOpeners": "لمن لم يفتح فقط",
+        "allRecipients": "جميع المستلمين",
+        "sentOn": "أُرسل في {date}",
+        "scheduledOn": "مجدول في {date}",
+        "pending": "قيد الانتظار",
+        "sentOpens": "أُرسل {sent} · فُتح {rate}%",
+        "empty": "لا توجد خطوات مُعدّة."
+      },
+      "recipients": {
+        "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني...",
+        "email": "البريد الإلكتروني",
+        "opened": "فُتح",
+        "clicked": "نُقر",
+        "empty": "لم يتم العثور على مستلمين.",
+        "count": "{shown} من {total, plural, zero {# مستلم} one {# مستلم} two {# مستلمين} few {# مستلمين} many {# مستلمًا} other {# مستلم}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "في قائمة الانتظار",
+      "sent": "مُرسلة",
+      "sending": "قيد الإرسال",
+      "delivered": "تم التسليم",
+      "bounced": "مرتد",
+      "failed": "فشل"
+    },
+    "wizard": {
+      "title": "حملة جديدة",
+      "subtitle": "أنشئ حملة بريد إلكتروني",
+      "steps": {
+        "details": "التفاصيل",
+        "audience": "الجمهور",
+        "schedule": "الجدولة"
+      },
+      "details": {
+        "name": "اسم الحملة *",
+        "namePlaceholder": "مثال: التواصل حول المنتج للربع الثاني",
+        "nameRequired": "اسم الحملة مطلوب",
+        "descriptionPlaceholder": "وصف اختياري...",
+        "fromName": "اسم المرسل",
+        "fromNamePlaceholder": "مثال: سارة من شركة أكمي",
+        "replyTo": "بريد الرد",
+        "replyToPlaceholder": "reply@company.com"
+      },
+      "template": {
+        "tabAi": "إنشاء بالذكاء الاصطناعي",
+        "tabExisting": "اختيار قالب موجود",
+        "promptPlaceholder": "صف حملتك البريدية...",
+        "generating": "جارٍ الإنشاء...",
+        "generate": "إنشاء",
+        "subject": "سطر الموضوع *",
+        "subjectPlaceholder": "موضوع بريدك الإلكتروني...",
+        "content": "محتوى البريد",
+        "subjectRequired": "سطر الموضوع مطلوب",
+        "contentRequired": "محتوى البريد مطلوب",
+        "generationFailed": "فشل الإنشاء"
+      },
+      "audience": {
+        "searchPlaceholder": "البحث في قوائم الأهداف...",
+        "listTargets": "{count, plural, zero {# هدف} one {هدف واحد} two {هدفان} few {# أهداف} many {# هدفًا} other {# هدف}}",
+        "selectOne": "اختر قائمة أهداف واحدة على الأقل"
+      },
+      "schedule": {
+        "sendNow": "أرسل الآن",
+        "later": "جدولة لوقت لاحق",
+        "when": "موعد الإرسال",
+        "followUps": "خطوات المتابعة",
+        "noFollowUps": "لا توجد رسائل متابعة. أضف واحدة أدناه.",
+        "remove": "إزالة",
+        "delay": "التأخير (أيام بعد السابقة)",
+        "sendTo": "إرسال إلى",
+        "subject": "الموضوع",
+        "followUpSubjectPlaceholder": "سطر موضوع المتابعة...",
+        "addFollowUp": "+ إضافة رسالة متابعة",
+        "submitting": "جارٍ الإرسال...",
+        "submit": "إرسال الحملة",
+        "pickDate": "اختر تاريخًا أو اختر «أرسل الآن»"
+      },
+      "savedNotSent": "تم حفظ الحملة، لكن تعذّر إرسالها أو جدولتها"
+    },
+    "templateEditor": {
+      "newTitle": "قالب جديد",
+      "newDescription": "أنشئ قالب بريد إلكتروني للحملات",
+      "editTitle": "تعديل القالب",
+      "editDescription": "حدّث قالب البريد الإلكتروني لحملتك",
+      "notFound": "لم يتم العثور على القالب.",
+      "name": "اسم القالب *",
+      "namePlaceholder": "مثال: رسالة ترحيب",
+      "nameRequired": "اسم القالب مطلوب",
+      "subjectPlaceholder": "مثال: مرحبًا '{{first_name}}'، رسالة قصيرة منا",
+      "aiPrompt": "صف البريد الذي تريده",
+      "aiPromptPlaceholder": "مثال: رسالة ودية تعرّف بمنتجنا SaaS لعميل محتمل من الشركات مع التركيز على العائد على الاستثمار",
+      "body": "نص البريد",
+      "preview": "معاينة",
+      "rendering": "جارٍ إنشاء المعاينة...",
+      "previewTitle": "معاينة البريد",
+      "linkPrompt": "أدخل عنوان URL",
+      "mergeTagsHint": "علامات الدمج المتاحة: {tags}",
+      "update": "تحديث القالب",
+      "save": "حفظ القالب",
+      "saveFailed": "تعذّر حفظ القالب"
+    },
+    "targetDetail": {
+      "title": "تفاصيل الهدف: {name}",
+      "description": "كل ما تحتاج إلى معرفته عن هذا الهدف",
+      "lastUpdated": "آخر تحديث",
+      "tags": "الوسوم:",
+      "contactInfo": "معلومات الاتصال",
+      "notes": "ملاحظات",
+      "contacts": "جهات الاتصال",
+      "convertToDeal": "تحويل إلى صفقة",
+      "converted": "تم تحويل الهدف — تم إنشاء الصفقة."
     }
   },
   "Enrichment": {
@@ -2680,6 +2979,56 @@
     "companyName": "اسم الشركة",
     "referredBy": "تمت الإحالة بواسطة"
   },
+  "CrmOpportunityDetail": {
+    "notFound": "لم يتم العثور على فرصة البيع",
+    "pageTitle": "فرصة البيع {name} – التفاصيل",
+    "pageDescription": "الوصف – {description}",
+    "updateTitle": "تحديث فرصة البيع – {name}",
+    "updateDescription": "تحديث تفاصيل فرصة البيع",
+    "approvalPending": "بانتظار الموافقة",
+    "approved": "تمت الموافقة",
+    "rejected": "مرفوض",
+    "amount": "قيمة فرصة البيع",
+    "accountName": "اسم الحساب",
+    "expectedCloseDate": "تاريخ الإغلاق المتوقع",
+    "dateCreated": "تاريخ الإنشاء",
+    "leadSource": "مصدر العميل المحتمل",
+    "campaign": "الحملة",
+    "futureFeature": "ستتم إضافته لاحقًا",
+    "requestApproval": "طلب الموافقة",
+    "approvalRequested": "تم طلب الموافقة – تم إشعار الموافقين.",
+    "lineItems": "البنود"
+  },
+  "CrmContractDetail": {
+    "notFound": "لم يتم العثور على العقد",
+    "pageTitle": "العقد: {title}",
+    "pageDescription": "الحالة: {status}",
+    "lineItems": "البنود",
+    "copyFromOpportunity": "نسخ من فرصة بيع",
+    "copyTitle": "نسخ البنود من فرصة بيع",
+    "copyDescription": "اختر فرصة بيع لنسخ بنودها إلى هذا العقد. لن تتم إزالة البنود الحالية.",
+    "opportunity": "فرصة البيع",
+    "selectOpportunity": "-- اختر فرصة بيع --",
+    "selectOpportunityError": "يرجى اختيار فرصة بيع",
+    "copied": "تم نسخ {count, plural, zero {# بند} one {بند واحد} two {بندين} few {# بنود} many {# بندًا} other {# بند}} من فرصة البيع",
+    "copy": "نسخ"
+  },
+  "CrmProductDetail": {
+    "notFound": "لم يتم العثور على المنتج",
+    "pageTitle": "المنتج: {name}",
+    "pageDescription": "الحالة: {status}",
+    "tabBasic": "أساسي",
+    "tabAccounts": "الحسابات ({count})",
+    "productInformation": "معلومات المنتج",
+    "pricing": "التسعير",
+    "margin": "الهامش",
+    "recurring": "متكرر",
+    "yes": "نعم",
+    "no": "لا",
+    "noAccounts": "لم يتم تعيين أي حسابات لهذا المنتج بعد.",
+    "renewalDate": "تاريخ التجديد",
+    "edit": "تعديل"
+  },
   "CrmSimilar": {
     "findSimilar": "البحث عن مشابهة",
     "title": {
@@ -2698,5 +3047,123 @@
     "loadFailed": "تعذّر تحميل السجلات المشابهة.",
     "retry": "إعادة المحاولة",
     "match": "تطابق {percent}%"
+  },
+  "CrmLineItemsTable": {
+    "empty": "لا توجد بنود بعد. أضف بندًا للبدء.",
+    "product": "المنتج",
+    "qty": "الكمية",
+    "removed": "تمت إزالة البند",
+    "edit": "تعديل البند",
+    "remove": "إزالة البند"
+  },
+  "TaskConversation": {
+    "placeholder": "تعليقك ...",
+    "add": "إضافة",
+    "success": "تمت إضافة التعليق",
+    "failed": "حدث خطأ أثناء إرسال التعليق",
+    "title": "محادثة الفريق",
+    "description": "ادعُ أعضاء فريقك للتعاون."
+  },
+  "TaskDetailPage": {
+    "heading": "تفاصيل المهمة",
+    "property": "الخاصية",
+    "value": "القيمة",
+    "dateDue": "تاريخ الاستحقاق",
+    "dateModified": "تاريخ التعديل",
+    "content": "المحتوى",
+    "unknown": "غير معروف"
+  },
+  "TaskViewActions": {
+    "actions": "إجراءات المهمة:",
+    "markDone": "وضع علامة كمنجز",
+    "editTitle": "تعديل المهمة",
+    "editDescription": "حدّث تفاصيل المهمة وتاريخ الاستحقاق والأولوية والحالة والمستخدمين المعيّنين"
+  },
+  "ProjectBoard": {
+    "untitled": "بدون عنوان",
+    "overdue": "تنبيه! هذه المهمة متأخرة!",
+    "taskDone": "هذه المهمة منجزة!",
+    "createSectionDescription": "املأ النموذج أدناه لإنشاء قسم جديد في هذا المشروع.",
+    "sections": "{count, plural, zero {لا أقسام} one {قسم واحد} two {قسمان} few {# أقسام} many {# قسمًا} other {# قسم}}",
+    "positionFailed": "تعذر تحديث موضع المهمة",
+    "sectionDeleted": "تم حذف القسم بنجاح",
+    "sectionDeleteFailed": "حدث خطأ أثناء حذف القسم",
+    "sectionTitleSaved": "تم حفظ عنوان القسم الجديد",
+    "taskCreated": "تم حفظ المهمة الجديدة",
+    "taskCreateFailed": "حدث خطأ أثناء إنشاء المهمة",
+    "invalidTask": "مهمة غير صالحة. يرجى اختيار مهمة صالحة للحذف."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "المهام المستحقة اليوم ({count})",
+    "dueInSevenDays": "المهام المستحقة خلال 7 أيام ({count})",
+    "dueDate": "تاريخ الاستحقاق: {date}",
+    "priority": "الأولوية: {value}",
+    "viewTask": "عرض المهمة",
+    "chat": "دردشة",
+    "collaborate": "تعاون مع فريقك في هذه المهمة",
+    "updateTask": "تحديث المهمة",
+    "notFound": "لم يتم العثور على بيانات لوحة المعلومات"
+  },
+  "InvoiceDetail": {
+    "details": "التفاصيل",
+    "address": "العنوان",
+    "financialSummary": "الملخص المالي",
+    "vat": "ضريبة القيمة المضافة",
+    "grandTotal": "الإجمالي الكلي",
+    "balanceDue": "الرصيد المستحق",
+    "bank": "البنك",
+    "payments": "المدفوعات",
+    "activity": "النشاط",
+    "noPayments": "لا توجد مدفوعات مسجلة",
+    "noActivity": "لا يوجد نشاط بعد",
+    "issued": "تم إصدار الفاتورة",
+    "cancelled": "تم إلغاء الفاتورة",
+    "duplicated": "تم تكرار الفاتورة",
+    "actionFailed": "فشل إجراء الفاتورة",
+    "issuing": "جارٍ الإصدار...",
+    "confirmCancel": "هل تريد إلغاء مسودة الفاتورة هذه؟",
+    "regenerate": "إعادة إنشاء ملف PDF",
+    "regenerating": "جارٍ إعادة الإنشاء...",
+    "regenerateHint": "إعادة تصيير ملف PDF باستخدام إعدادات الشركة الحالية",
+    "activityCreated": "تم إنشاء الفاتورة",
+    "activitySent": "أُرسلت الفاتورة بالبريد الإلكتروني",
+    "activityPaymentAdded": "تم تسجيل الدفعة",
+    "activityPaymentDeleted": "تم حذف الدفعة",
+    "activityUpdated": "تم تحديث الفاتورة",
+    "activityStatusChanged": "تغيّرت الحالة"
+  },
+  "CrmDashboardPage": {
+    "title": "لوحة CRM",
+    "userTitle": "{name} — لوحتي",
+    "userDescription": "نظرة عامة شخصية على CRM الخاص بك",
+    "totalTasks": "إجمالي المهام",
+    "activeOpportunities": "الفرص النشطة",
+    "myLeads": "عملائي المحتملون",
+    "myOpportunities": "فرصي",
+    "noTasks": "لا توجد مهام مُسندة.",
+    "noOpportunities": "لا توجد فرص مُسندة.",
+    "noLeads": "لا يوجد عملاء محتملون مُسندون.",
+    "lost": "خاسرة",
+    "stageChanged": "تم تغيير مرحلة الفرصة",
+    "setInactive": "تم تعيين الفرصة كغير نشطة",
+    "inProgressTitle": "{name} — لوحة CRM (قيد التطوير)",
+    "salesDataDescription": "بيانات مبيعاتك في مكان واحد",
+    "callsOverview": "نظرة عامة على المكالمات",
+    "accountTasks": "المهام في الشركات",
+    "meetingsOverview": "نظرة عامة على الاجتماعات",
+    "leadsOverview": "نظرة عامة على العملاء المحتملين"
+  },
+  "SearchPage": {
+    "matchKeyword": "كلمة مفتاحية",
+    "matchSemantic": "دلالي",
+    "matchBoth": "أفضل تطابق",
+    "enterTerm": "أدخل عبارة البحث أعلاه.",
+    "minChars": "اكتب حرفين على الأقل للبحث.",
+    "noResults": "لم يتم العثور على نتائج لـ «{query}»."
+  },
+  "DataboxPage": {
+    "title": "صندوق البيانات",
+    "description": "كل ما تحتاج إلى معرفته عن Databox أو Datové schránky",
+    "moduleContent": "سيظهر محتوى الوحدة هنا"
   }
 }

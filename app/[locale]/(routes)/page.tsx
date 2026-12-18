@@ -37,7 +37,8 @@ import { getActiveUsersCount } from "@/actions/dashboard/get-active-users-count"
 import { getOpportunitiesCount } from "@/actions/dashboard/get-opportunities-count";
 import { getExpectedRevenue } from "@/actions/crm/opportunity/get-expected-revenue";
 import { getTotalRevenue } from "@/actions/dashboard/get-total-revenue";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { appLocale, intlLocale } from "@/i18n/intl-locale";
 import { cookies } from "next/headers";
 import { getDefaultCurrency, formatCurrency as formatCurrencyUtil } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -58,6 +59,7 @@ const DashboardPage = async () => {
 
   //Fetch translations from dictionary
   const dict = await getTranslations("DashboardPage");
+  const locale = intlLocale(appLocale(await getLocale()));
   const leads = await getLeadsCount();
   const tasks = await getTasksCount();
   const invoices = await getInvoicesCount();
@@ -78,9 +80,7 @@ const DashboardPage = async () => {
   return (
     <Container
       title={dict("containerTitle")}
-      description={
-        "Welcome to NextCRM cockpit, here you can see your company overview"
-      }
+      description={dict("containerDescription")}
     >
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
         <Suspense fallback={<LoadingBox />}>
@@ -93,7 +93,7 @@ const DashboardPage = async () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-medium">
-                {formatCurrencyUtil(new Decimal(totalRevenue), displayCurrency)}
+                {formatCurrencyUtil(new Decimal(totalRevenue), displayCurrency, locale)}
               </div>
             </CardContent>
           </Card>
@@ -108,7 +108,7 @@ const DashboardPage = async () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-medium">
-                {formatCurrencyUtil(new Decimal(revenue), displayCurrency)}
+                {formatCurrencyUtil(new Decimal(revenue), displayCurrency, locale)}
               </div>
             </CardContent>
           </Card>

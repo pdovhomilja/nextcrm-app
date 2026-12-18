@@ -21,6 +21,8 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Cannot delete a campaign that is currently sending", "campaignSending"],
   ["Opportunity not found", "opportunityNotFound"],
   ["This deal has no pending approval request.", "noPendingApproval"],
+  ["Approval is already pending for this deal.", "approvalPending"],
+  ["This deal is already approved.", "alreadyApproved"],
   ["Failed to activate user", "activateUser"],
   ["Cannot deactivate yourself", "deactivateSelf"],
   ["Failed to deactivate user", "deactivateUser"],
@@ -92,12 +94,34 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["TLS error. Check the SSL setting for this port.", "mailTls"],
   ["Could not connect to the mail server.", "mailConnect"],
   ["Could not complete the connection to the mail server.", "mailIncomplete"],
+  ["Missing task ID", "missingTaskId"],
+  ["Missing comment", "missingComment"],
+  ["taskId is required", "missingTaskId"],
+  ["comment is required", "missingComment"],
+  ["Task section not found", "taskSectionNotFound"],
+  ["Failed to add comment", "addComment"],
+  ["Missing section ID", "missingSectionId"],
+  ["Failed to delete section", "deleteSection"],
+  ["Line item not found", "lineItemNotFound"],
+  ["Contract not found", "contractNotFound"],
+  ["Percentage discount cannot exceed 100%", "discountOver100"],
+  ["Failed to add line item", "addLineItem"],
+  ["Failed to update line item", "updateLineItem"],
+  ["Failed to remove line item", "removeLineItem"],
+  ["Invalid input", "invalidInput"],
+  ["Please fix the highlighted fields", "fixFields"],
+  ["Failed to create opportunity from target", "createDealFromTarget"],
+  ["Campaign has no first step (step 0)", "campaignNoFirstStep"],
+  ["No OpenAI API key configured. Add one in Profile → LLMs.", "noOpenAiKey"],
+  ["Invalid values — all fields must be whole days in range.", "funnelInvalid"],
+  ["Save the API token first.", "calendlyNoToken"],
 ]);
 
 type ListTranslator = (key: `errors.${ListErrorKey}`, values?: Record<string, string>) => string;
 
-// The one message with a variable part: the bulk enrichment route adds the field names.
+// The messages with a variable part: the bulk enrichment route adds the field names, the campaign send its status.
 const UNKNOWN_FIELDS = "Unknown fields: ";
+const SEND_STATUS = "Cannot send campaign in status: ";
 
 /**
  * The text to show for an error a list action returned. The actions answer in English; plugin rules answer
@@ -106,8 +130,15 @@ const UNKNOWN_FIELDS = "Unknown fields: ";
  */
 export function listErrorText(t: ListTranslator, message: string): string {
   if (message.startsWith(UNKNOWN_FIELDS)) return t("errors.unknownFields", { fields: message.slice(UNKNOWN_FIELDS.length) });
+  if (message.startsWith(SEND_STATUS)) return t("errors.campaignSendStatus", { status: message.slice(SEND_STATUS.length) });
   const key = KEY_BY_MESSAGE.get(message);
   return key ? t(`errors.${key}`) : message;
+}
+
+/** The translated text of a message the map knows; any other message (a provider's own text) gives `fallback`. */
+export function mappedErrorText(t: ListTranslator, message: string, fallback: string): string {
+  const mapped = message.startsWith(UNKNOWN_FIELDS) || message.startsWith(SEND_STATUS) || KEY_BY_MESSAGE.has(message);
+  return mapped ? listErrorText(t, message) : fallback;
 }
 
 /** The text to show for a failed API response. The routes answer with `{ error }` as JSON or with plain text. */

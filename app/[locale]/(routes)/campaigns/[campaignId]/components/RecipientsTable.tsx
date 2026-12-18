@@ -24,10 +24,21 @@ const STATUS_COLORS: Record<string, string> = {
   unknown: "text-amber-600",
 };
 
+const STATUS_KEYS = {
+  queued: "recipientStatus.queued",
+  sending: "recipientStatus.sending",
+  sent: "recipientStatus.sent",
+  delivered: "recipientStatus.delivered",
+  bounced: "recipientStatus.bounced",
+  failed: "recipientStatus.failed",
+  unknown: "sendUnknown",
+} as const;
+
 // A recipient has a row per email. `total` also counts those a campaign has no send for yet.
 export default function RecipientsTable({ sends, total }: { sends: Send[]; total: number }) {
   const t = useTranslations("CampaignsPage");
-  const statusLabel = (s: string) => (s === "unknown" ? t("sendUnknown") : s.charAt(0).toUpperCase() + s.slice(1));
+  const tTable = useTranslations("DataTable");
+  const statusLabel = (s: string) => (s in STATUS_KEYS ? t(STATUS_KEYS[s as keyof typeof STATUS_KEYS]) : s);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
@@ -44,10 +55,10 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
 
   return (
     <div className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Recipients</h2>
+      <h2 className="text-lg font-semibold">{t("recipients")}</h2>
       <div className="flex gap-2">
         <Input
-          placeholder="Search name or email..."
+          placeholder={t("detail.recipients.searchPlaceholder")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="max-w-xs"
@@ -59,7 +70,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
         >
           {["all", "queued", "sending", "sent", "delivered", "bounced", "failed", "unknown"].map((s) => (
             <option key={s} value={s}>
-              {s === "all" ? "All statuses" : statusLabel(s)}
+              {s === "all" ? t("allStatuses") : statusLabel(s)}
             </option>
           ))}
         </select>
@@ -68,7 +79,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
         <table className="w-full text-sm">
           <thead className="bg-muted/50">
             <tr>
-              {["Name", "Email", "Status", "Opened", "Clicked", "Bounced"].map((h) => (
+              {[tTable("columns.name"), t("detail.recipients.email"), tTable("columns.status"), t("detail.recipients.opened"), t("detail.recipients.clicked"), t("recipientStatus.bounced")].map((h) => (
                 <th
                   key={h}
                   className="px-3 py-2 text-start font-medium text-muted-foreground"
@@ -101,7 +112,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
                   colSpan={6}
                   className="px-3 py-8 text-center text-muted-foreground"
                 >
-                  No recipients found.
+                  {t("detail.recipients.empty")}
                 </td>
               </tr>
             )}
@@ -109,7 +120,7 @@ export default function RecipientsTable({ sends, total }: { sends: Send[]; total
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        {new Set(filtered.map((s) => s.email)).size} of {total} recipients
+        {t("detail.recipients.count", { shown: new Set(filtered.map((s) => s.email)).size, total })}
       </p>
     </div>
   );

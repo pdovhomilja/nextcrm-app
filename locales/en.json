@@ -66,7 +66,10 @@
     "storage": "Storage",
     "invoices": "Invoices",
     "campaigns": "Campaigns",
-    "targets": "Targets"
+    "targets": "Targets",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent}% ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Create new account",
@@ -112,7 +115,11 @@
       "search": "Search users...",
       "empty": "No users found."
     },
-    "pickDate": "Pick a date"
+    "pickDate": "Pick a date",
+    "loading": "Loading...",
+    "save": "Save",
+    "remove": "Remove",
+    "preview": "Preview"
   },
   "LanguageSelector": {
     "english": "English",
@@ -504,6 +511,66 @@
       "createdDescription": "Copy this token now. It will not be shown again.",
       "copy": "Copy to clipboard",
       "copied": "Copied!"
+    },
+    "noUser": "No user data.",
+    "security": {
+      "managedByProvider": "Password management is handled via your identity provider."
+    },
+    "developer": {
+      "skillTitle": "Claude Code Skill",
+      "skillIntro": "Download the SKILL.md file and place it in your <code>.claude/skills/</code> directory. It documents {count, plural, one {# MCP tool} other {all # MCP tools}} so Claude Code can interact with your CRM data.",
+      "downloadSkill": "Download SKILL.md",
+      "copyMcpConfig": "Copy MCP Config"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Used for GPT-4 enrichment and embeddings"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Used for web scraping during enrichment"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude models"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Fast inference"
+        }
+      },
+      "enterKey": "Please enter an API key.",
+      "saved": "{provider} API key saved.",
+      "saveFailed": "Failed to save {provider} API key.",
+      "removed": "{provider} API key removed.",
+      "removeFailed": "Failed to remove {provider} API key.",
+      "placeholder": "Enter {provider} API key",
+      "systemKeyActive": "A system-wide key is active — your key is not in use.",
+      "currentKey": "Current key:"
+    },
+    "calendar": {
+      "connected": "Google Calendar connected.",
+      "callbackError": "Connection failed — ask an admin to check the server logs for [google-calendar-callback].",
+      "stateMismatch": "Sign-in verification failed (state mismatch). Please try connecting again.",
+      "noRefreshToken": "Google did not return a refresh token. Remove this app's access at myaccount.google.com/permissions, then connect again.",
+      "loadFailed": "Failed to load connections.",
+      "disconnected": "Calendar connection removed successfully.",
+      "disconnectFailed": "Disconnect failed.",
+      "title": "Calendar connections",
+      "connectGoogle": "Connect Google Calendar",
+      "empty": "No calendars connected.",
+      "twoWay": "Two-way",
+      "inboundOnly": "Inbound only",
+      "synced": "Synced {date}",
+      "waitingSync": "Waiting for first sync",
+      "needsReconnect": "Needs reconnect",
+      "needsReconnectWithError": "Needs reconnect: {error}",
+      "enableTwoWay": "Enable two-way sync",
+      "reconnect": "Reconnect",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting..."
     }
   },
   "ProfileForm": {
@@ -514,7 +581,11 @@
     "photoUpdated": "Photo updated",
     "photoUpdatedDescription": "Your profile photo has been updated.",
     "photoError": "Error",
-    "photoErrorDescription": "Something went wrong. Please try again."
+    "photoErrorDescription": "Something went wrong. Please try again.",
+    "saved": "Profile saved successfully",
+    "usernamePlaceholder": "jdoe",
+    "companyPlaceholder": "Tesla Inc.",
+    "savePhoto": "Save photo"
   },
   "PasswordChangeForm": {
     "password": "Password",
@@ -587,13 +658,15 @@
       "skipped": "{count, plural, one {# row skipped} other {# rows skipped}}",
       "errors": "{count, plural, one {# error} other {# errors}}",
       "failed": "Import failed",
-        "failedRows": "Rows with errors: {rows}",
-        "tooManyRows": "At most {max} rows per import",
+      "failedRows": "Rows with errors: {rows}",
+      "tooManyRows": "At most {max} rows per import",
       "done": "Done"
     }
   },
   "AdminPage": {
     "categoryExternal": "Synced from an external system (read-only)",
+    "categoryInvalidName": "Enter a category name of 1 to 100 characters.",
+    "categoryForbidden": "You don't have permission to change categories.",
     "categoryExternalParent": "A category cannot be placed under a synced category",
     "pricingTitle": "Pricing",
     "defaultPriceList": "Default price list",
@@ -664,7 +737,8 @@
         "exists": "A user with this email address already exists.",
         "failed": "Something went wrong. Please try again.",
         "notDelivered": "The user was created, but the invitation email was not delivered. Check the Resend settings."
-      }
+      },
+      "submit": "Invite user"
     },
     "sendMail": {
       "trigger": "Send mail to all",
@@ -781,6 +855,75 @@
       "clear": "Clear",
       "saved": "Partner account saved.",
       "cleared": "Partner account cleared."
+    },
+    "resend": {
+      "title": "Resend.com - API key",
+      "envKey": "ENV API key:",
+      "dbKey": "API key from DB:",
+      "notEnabled": "not enabled",
+      "placeholder": "Your API key",
+      "set": "Set Resend key"
+    },
+    "calendar": {
+      "description": "Calendly organization webhook for booked-call capture.",
+      "saved": "Calendly settings saved.",
+      "saveFailed": "Failed to save Calendly settings.",
+      "apiToken": "API token",
+      "savedMark": "(saved)",
+      "apiTokenPlaceholder": "Calendly personal access token",
+      "signingKey": "Webhook signing key",
+      "signingKeyPlaceholder": "Optional; generated when you subscribe",
+      "subscribed": "Webhook subscribed.",
+      "subscribeFailed": "Could not subscribe to Calendly events.",
+      "subscribe": "Subscribe webhook",
+      "resubscribe": "Re-subscribe webhook",
+      "activeSubscription": "Active subscription:"
+    },
+    "funnel": {
+      "title": "Funnel timing — instance settings",
+      "description": "Changes apply to future stage entries and the next timer runs; already-scheduled cadences keep the timings they started with.",
+      "saved": "Funnel settings saved",
+      "saveFailed": "Failed to save funnel settings",
+      "groups": {
+        "kill": "Kill rule",
+        "recycle": "Recycle",
+        "cadence": "Follow-up cadence",
+        "care": "Care & renewals"
+      },
+      "fields": {
+        "kill": "Close deal after N days of client silence",
+        "recycle": "Recycle targets N days after sequence end",
+        "touch1": "Touch 1: business days after quote",
+        "touch2": "Touch 2: days after touch 1",
+        "touch3": "Touch 3: days after touch 2",
+        "touch4": "Touch 4: days after touch 3",
+        "touch5": "Touch 5 (final): days after touch 3",
+        "checkin": "Care check-in after N days",
+        "referral": "Referral ask after N days",
+        "quarterInterval": "Quarterly interval (days)",
+        "quarterCount": "Number of quarterly check-ins",
+        "renewal": "Surface renewals N days ahead"
+      }
+    },
+    "llmKeys": {
+      "title": "AI Provider Keys",
+      "descriptionShort": "LLM API key management",
+      "priority": "Priority: ENV → System-wide → User profile",
+      "banner": "System-wide keys are used when no ENV variable is set. Users can configure their own keys in profile settings.",
+      "envActive": "ENV active",
+      "systemWide": "System-wide",
+      "notConfigured": "Not configured",
+      "envReadonly": "Set via <code>{name}</code> — read-only",
+      "keySaved": "{name} key saved",
+      "keyRemoved": "{name} key removed",
+      "saveFailed": "Failed to save key",
+      "removeFailed": "Failed to remove key",
+      "addKey": "+ Add key",
+      "pastePlaceholder": "Paste API key…"
+    },
+    "services": {
+      "description": "System service integrations",
+      "descriptionPriority": "System service integrations. Priority: ENV → System-wide (DB)."
     }
   },
   "ProjectsPage": {
@@ -1338,7 +1481,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Footer Text",
-      "save": "Save Settings"
+      "save": "Save Settings",
+      "companyDetails": "Company Details",
+      "invoiceDefaults": "Invoice Defaults",
+      "streetAddress": "Street Address",
+      "vatId": "VAT ID (DIČ)",
+      "taxId": "Tax ID",
+      "regNo": "Registration No. (IČO)",
+      "example": "e.g. {value}",
+      "selectTaxRate": "Select tax rate...",
+      "footerPlaceholder": "Text displayed at the bottom of invoices",
+      "saved": "Settings saved",
+      "saveFailed": "Failed to save settings"
     },
     "tabs": {
       "title": "Invoices",
@@ -1375,7 +1529,30 @@
     "vatUnavailable": "VAT number cannot be verified right now. Try again later.",
     "vatNoPrefix": "Enter the VAT number with its country code, e.g. CZ12345678.",
     "vatNoProvider": "No VAT check is available.",
-    "admin": { "title": "Plugins", "notInstalled": "Not installed", "enabled": "Enabled", "disabled": "Disabled", "missing": "Missing from this version", "install": "Install", "enable": "Enable", "disable": "Disable", "uninstall": "Uninstall", "save": "Save settings", "saved": "Settings saved", "permissions": "Requested permissions", "confirmPermissions": "I grant these permissions", "settings": "Settings", "secrets": "Secrets", "secretSet": "Set (leave empty to keep)", "log": "Log", "export": "Download data (JSON)", "uninstallTitle": "Uninstall {name}?", "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.", "confirmUninstall": "Uninstall and delete plugin data", "upgradePending": "Upgrade pending: {from} → {to}" },
+    "admin": {
+      "title": "Plugins",
+      "notInstalled": "Not installed",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "missing": "Missing from this version",
+      "install": "Install",
+      "enable": "Enable",
+      "disable": "Disable",
+      "uninstall": "Uninstall",
+      "save": "Save settings",
+      "saved": "Settings saved",
+      "permissions": "Requested permissions",
+      "confirmPermissions": "I grant these permissions",
+      "settings": "Settings",
+      "secrets": "Secrets",
+      "secretSet": "Set (leave empty to keep)",
+      "log": "Log",
+      "export": "Download data (JSON)",
+      "uninstallTitle": "Uninstall {name}?",
+      "uninstallBody": "{entries} stored values on {records} records and the plugin log will be deleted. Data the plugin wrote into CRM records stays.",
+      "confirmUninstall": "Uninstall and delete plugin data",
+      "upgradePending": "Upgrade pending: {from} → {to}"
+    },
     "registryCountry": "Registry country"
   },
   "OrdersPage": {
@@ -1498,21 +1675,102 @@
     "invalid": "Check the template: it needs a counter like '{####}'."
   },
   "PriceListsPage": {
-    "title": "Price lists", "description": "Prices per customer, with rules compatible with Odoo", "detailDescription": "Rules are checked top to bottom; the first match sets the price.",
-    "new": "New price list", "save": "Save", "saved": "Saved", "edit": "Edit", "delete": "Delete", "active": "Active", "archived": "Archived",
-    "showArchived": "Show archived", "hideArchived": "Hide archived", "empty": "No price lists yet.",
-    "name": "Name", "currency": "Currency", "source": "Source", "sourceCrm": "CRM", "sourceExternal": "External", "syncedExternal": "Synced from an external system (read-only)", "baseList": "Base for other lists",
-    "rules": "Rules", "updated": "Updated", "addRule": "Add rule", "editRule": "Edit rule", "rulesOrderHint": "Order of evaluation: product, category, all products; then higher minimum quantity first; then deeper category first; then newest first.",
-    "appliesTo": "Applies to", "targetAll": "All products", "targetCategory": "Category: {name}", "targetProduct": "Product: {name}", "category": "Category", "product": "Product",
-    "minQuantity": "Min. quantity", "validity": "Valid", "dateStart": "Valid from", "dateEnd": "Valid to", "price": "Price",
-    "computePrice": "Price type", "computeFIXED": "Fixed price", "computePERCENTAGE": "Discount from base", "computeFORMULA": "Formula",
-    "fixedPrice": "Fixed price", "percentPrice": "Discount %", "base": "Based on", "baseLIST_PRICE": "list price", "baseCOST": "cost", "basePRICE_LIST": "another price list", "basePriceList": "Base price list",
-    "priceDiscount": "Discount % (negative = markup)", "priceRound": "Round to", "priceSurcharge": "Extra fee", "priceMinMargin": "Min. margin", "priceMaxMargin": "Max. margin",
-    "priceFixed": "{value}", "pricePercent": "{value} % off {base}", "priceFormula": "{base} −{discount} %, round {round}, +{surcharge}",
-    "priceCheck": "Price check", "quantity": "Quantity", "date": "Date", "calculate": "Calculate", "listPrice": "List price", "ruleApplied": "rule applied", "noRule": "no rule, list price used",
-    "step": { "fallback": "List price", "fixed": "Fixed price", "base": "Base", "percentage": "After discount", "discount": "After discount", "round": "After rounding", "surcharge": "After extra fee", "minMargin": "After min. margin", "maxMargin": "After max. margin" },
-    "problem": { "categoryRequired": "Choose a category.", "productRequired": "Choose a product.", "fixedPriceRequired": "Enter the fixed price.", "percentRequired": "Enter the discount.", "percentRange": "The discount must be 0–100 %.", "baseListRequired": "Choose the base price list.", "baseListSelf": "A list can't be based on itself.", "dateOrder": "'Valid to' is before 'Valid from'.", "minQuantityNegative": "Min. quantity can't be negative.", "roundPositive": "Rounding must be above 0.", "marginOrder": "Min. margin is above max. margin." },
-    "error": { "Unauthorized": "Please sign in again.", "Forbidden": "You can't change this price list.", "Not found": "Price list not found.", "Currency is not enabled": "This currency isn't enabled.", "inUse": "This list is used by accounts or other lists. Archive it instead.", "cycle": "That base list would make the lists depend on each other in a loop.", "baseListNotFound": "Base price list not found.", "invalid": "Check the highlighted fields." }
+    "title": "Price lists",
+    "description": "Prices per customer, with rules compatible with Odoo",
+    "detailDescription": "Rules are checked top to bottom; the first match sets the price.",
+    "new": "New price list",
+    "save": "Save",
+    "saved": "Saved",
+    "edit": "Edit",
+    "delete": "Delete",
+    "active": "Active",
+    "archived": "Archived",
+    "showArchived": "Show archived",
+    "hideArchived": "Hide archived",
+    "empty": "No price lists yet.",
+    "name": "Name",
+    "currency": "Currency",
+    "source": "Source",
+    "sourceCrm": "CRM",
+    "sourceExternal": "External",
+    "syncedExternal": "Synced from an external system (read-only)",
+    "baseList": "Base for other lists",
+    "rules": "Rules",
+    "updated": "Updated",
+    "addRule": "Add rule",
+    "editRule": "Edit rule",
+    "rulesOrderHint": "Order of evaluation: product, category, all products; then higher minimum quantity first; then deeper category first; then newest first.",
+    "appliesTo": "Applies to",
+    "targetAll": "All products",
+    "targetCategory": "Category: {name}",
+    "targetProduct": "Product: {name}",
+    "category": "Category",
+    "product": "Product",
+    "minQuantity": "Min. quantity",
+    "validity": "Valid",
+    "dateStart": "Valid from",
+    "dateEnd": "Valid to",
+    "price": "Price",
+    "computePrice": "Price type",
+    "computeFIXED": "Fixed price",
+    "computePERCENTAGE": "Discount from base",
+    "computeFORMULA": "Formula",
+    "fixedPrice": "Fixed price",
+    "percentPrice": "Discount %",
+    "base": "Based on",
+    "baseLIST_PRICE": "list price",
+    "baseCOST": "cost",
+    "basePRICE_LIST": "another price list",
+    "basePriceList": "Base price list",
+    "priceDiscount": "Discount % (negative = markup)",
+    "priceRound": "Round to",
+    "priceSurcharge": "Extra fee",
+    "priceMinMargin": "Min. margin",
+    "priceMaxMargin": "Max. margin",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % off {base}",
+    "priceFormula": "{base} −{discount} %, round {round}, +{surcharge}",
+    "priceCheck": "Price check",
+    "quantity": "Quantity",
+    "date": "Date",
+    "calculate": "Calculate",
+    "listPrice": "List price",
+    "ruleApplied": "rule applied",
+    "noRule": "no rule, list price used",
+    "step": {
+      "fallback": "List price",
+      "fixed": "Fixed price",
+      "base": "Base",
+      "percentage": "After discount",
+      "discount": "After discount",
+      "round": "After rounding",
+      "surcharge": "After extra fee",
+      "minMargin": "After min. margin",
+      "maxMargin": "After max. margin"
+    },
+    "problem": {
+      "categoryRequired": "Choose a category.",
+      "productRequired": "Choose a product.",
+      "fixedPriceRequired": "Enter the fixed price.",
+      "percentRequired": "Enter the discount.",
+      "percentRange": "The discount must be 0–100 %.",
+      "baseListRequired": "Choose the base price list.",
+      "baseListSelf": "A list can't be based on itself.",
+      "dateOrder": "'Valid to' is before 'Valid from'.",
+      "minQuantityNegative": "Min. quantity can't be negative.",
+      "roundPositive": "Rounding must be above 0.",
+      "marginOrder": "Min. margin is above max. margin."
+    },
+    "error": {
+      "Unauthorized": "Please sign in again.",
+      "Forbidden": "You can't change this price list.",
+      "Not found": "Price list not found.",
+      "Currency is not enabled": "This currency isn't enabled.",
+      "inUse": "This list is used by accounts or other lists. Archive it instead.",
+      "cycle": "That base list would make the lists depend on each other in a loop.",
+      "baseListNotFound": "Base price list not found.",
+      "invalid": "Check the highlighted fields."
+    }
   },
   "ArchivedRecord": {
     "title": "Archived",
@@ -1696,9 +1954,13 @@
       "document": "Document",
       "documentName": "Document name",
       "dueDate": "Due date",
-      "priority": "Priority"
+      "priority": "Priority",
+      "stage": "Stage",
+      "source": "Source"
     },
     "errors": {
+      "approvalPending": "Approval is already pending for this deal.",
+      "alreadyApproved": "This deal is already approved.",
       "unauthorized": "Unauthorized",
       "forbidden": "Forbidden",
       "notFound": "Not found",
@@ -1786,7 +2048,27 @@
       "assignProduct": "Failed to assign product to account",
       "updateTask": "Failed to update task",
       "createActivity": "Failed to create activity",
-      "updateActivity": "Failed to update activity"
+      "updateActivity": "Failed to update activity",
+      "missingTaskId": "Missing task ID",
+      "missingComment": "Missing comment",
+      "taskSectionNotFound": "Task section not found",
+      "addComment": "Failed to add comment",
+      "missingSectionId": "Missing section ID",
+      "deleteSection": "Failed to delete section",
+      "lineItemNotFound": "Line item not found",
+      "contractNotFound": "Contract not found",
+      "discountOver100": "Percentage discount cannot exceed 100%",
+      "addLineItem": "Failed to add line item",
+      "updateLineItem": "Failed to update line item",
+      "removeLineItem": "Failed to remove line item",
+      "createDealFromTarget": "Failed to create opportunity from target",
+      "invalidInput": "Invalid input",
+      "campaignNoFirstStep": "Campaign has no first step (step 0)",
+      "noOpenAiKey": "No OpenAI API key configured. Add one in Profile → LLMs.",
+      "campaignSendStatus": "Cannot send campaign in status: {status, select, draft {draft} scheduled {scheduled} sending {sending} sent {sent} no_recipients {no recipients} paused {paused} other {{status}}}",
+      "fixFields": "Please fix the highlighted fields",
+      "funnelInvalid": "Invalid values — all fields must be whole days in range.",
+      "calendlyNoToken": "Save the API token first."
     }
   },
   "CampaignsPage": {
@@ -1964,6 +2246,127 @@
         "adding": "Adding...",
         "added": "Added {count} target(s) to the list"
       }
+    },
+    "detail": {
+      "pause": "Pause",
+      "steps": {
+        "title": "Campaign Steps",
+        "initialSend": "Initial Send",
+        "followUp": "Follow-up {n}",
+        "template": "Template: {name}",
+        "initial": "initial",
+        "delayDays": "+{days} {days, plural, one {day} other {days}}",
+        "nonOpeners": "Non-openers only",
+        "allRecipients": "All recipients",
+        "sentOn": "Sent {date}",
+        "scheduledOn": "Scheduled {date}",
+        "pending": "Pending",
+        "sentOpens": "{sent} sent · {rate}% opens",
+        "empty": "No steps configured."
+      },
+      "recipients": {
+        "searchPlaceholder": "Search name or email...",
+        "email": "Email",
+        "opened": "Opened",
+        "clicked": "Clicked",
+        "empty": "No recipients found.",
+        "count": "{shown} of {total, plural, one {# recipient} other {# recipients}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "Queued",
+      "sent": "Sent",
+      "sending": "Sending",
+      "delivered": "Delivered",
+      "bounced": "Bounced",
+      "failed": "Failed"
+    },
+    "wizard": {
+      "title": "New Campaign",
+      "subtitle": "Create an email campaign",
+      "steps": {
+        "details": "Details",
+        "audience": "Audience",
+        "schedule": "Schedule"
+      },
+      "details": {
+        "name": "Campaign Name *",
+        "namePlaceholder": "e.g. Q2 Product Outreach",
+        "nameRequired": "Campaign name is required",
+        "descriptionPlaceholder": "Optional description...",
+        "fromName": "From Name",
+        "fromNamePlaceholder": "e.g. Jane from Acme",
+        "replyTo": "Reply-to Email",
+        "replyToPlaceholder": "reply@yourcompany.com"
+      },
+      "template": {
+        "tabAi": "Generate with AI",
+        "tabExisting": "Choose Existing",
+        "promptPlaceholder": "Describe your email campaign...",
+        "generating": "Generating...",
+        "generate": "Generate",
+        "subject": "Subject Line *",
+        "subjectPlaceholder": "Your email subject...",
+        "content": "Email Content",
+        "subjectRequired": "Subject line is required",
+        "contentRequired": "Email content is required",
+        "generationFailed": "Generation failed"
+      },
+      "audience": {
+        "searchPlaceholder": "Search target lists...",
+        "listTargets": "{count, plural, one {# target} other {# targets}}",
+        "selectOne": "Select at least one target list"
+      },
+      "schedule": {
+        "sendNow": "Send now",
+        "later": "Schedule for later",
+        "when": "When to send",
+        "followUps": "Follow-up Steps",
+        "noFollowUps": "No follow-ups. Add one below.",
+        "remove": "Remove",
+        "delay": "Delay (days after previous)",
+        "sendTo": "Send to",
+        "subject": "Subject",
+        "followUpSubjectPlaceholder": "Follow-up subject line...",
+        "addFollowUp": "+ Add follow-up",
+        "submitting": "Submitting...",
+        "submit": "Submit Campaign",
+        "pickDate": "Pick a date or choose Send Now"
+      },
+      "savedNotSent": "Campaign saved, but it could not be sent or scheduled"
+    },
+    "templateEditor": {
+      "newTitle": "New Template",
+      "newDescription": "Create a campaign email template",
+      "editTitle": "Edit Template",
+      "editDescription": "Update your campaign email template",
+      "notFound": "Template not found.",
+      "name": "Template Name *",
+      "namePlaceholder": "e.g. Welcome Email",
+      "nameRequired": "Template name is required",
+      "subjectPlaceholder": "e.g. Hi '{{first_name}}', a quick note from us",
+      "aiPrompt": "Describe the email you want",
+      "aiPromptPlaceholder": "e.g. A warm outreach email introducing our SaaS product to a B2B prospect, focusing on ROI benefits",
+      "body": "Email Body",
+      "preview": "Preview",
+      "rendering": "Rendering preview...",
+      "previewTitle": "Email preview",
+      "linkPrompt": "Enter URL",
+      "mergeTagsHint": "Available merge tags: {tags}",
+      "update": "Update Template",
+      "save": "Save Template",
+      "saveFailed": "Failed to save template"
+    },
+    "targetDetail": {
+      "title": "Target detail view: {name}",
+      "description": "Everything you need to know about this target",
+      "lastUpdated": "Last updated",
+      "tags": "Tags:",
+      "contactInfo": "Contact information",
+      "notes": "Notes",
+      "contacts": "Contacts",
+      "convertToDeal": "Convert to deal",
+      "converted": "Target converted — deal created."
     }
   },
   "Enrichment": {
@@ -2576,6 +2979,56 @@
     "companyName": "Company name",
     "referredBy": "Referred by"
   },
+  "CrmOpportunityDetail": {
+    "notFound": "Opportunity not found",
+    "pageTitle": "Opportunity {name} - detail view",
+    "pageDescription": "Description - {description}",
+    "updateTitle": "Update opportunity - {name}",
+    "updateDescription": "Update opportunity details",
+    "approvalPending": "Approval pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "amount": "Opportunity amount",
+    "accountName": "Account name",
+    "expectedCloseDate": "Expected close date",
+    "dateCreated": "Date created",
+    "leadSource": "Lead source",
+    "campaign": "Campaign",
+    "futureFeature": "Will be added in the future",
+    "requestApproval": "Request approval",
+    "approvalRequested": "Approval requested — approvers were notified.",
+    "lineItems": "Line items"
+  },
+  "CrmContractDetail": {
+    "notFound": "Contract not found",
+    "pageTitle": "Contract: {title}",
+    "pageDescription": "Status: {status}",
+    "lineItems": "Line items",
+    "copyFromOpportunity": "Copy from opportunity",
+    "copyTitle": "Copy line items from opportunity",
+    "copyDescription": "Select an opportunity to copy its line items into this contract. Existing line items will not be removed.",
+    "opportunity": "Opportunity",
+    "selectOpportunity": "-- Select an opportunity --",
+    "selectOpportunityError": "Please select an opportunity",
+    "copied": "Copied {count, plural, one {# line item} other {# line items}} from opportunity",
+    "copy": "Copy"
+  },
+  "CrmProductDetail": {
+    "notFound": "Product not found",
+    "pageTitle": "Product: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Basic",
+    "tabAccounts": "Accounts ({count})",
+    "productInformation": "Product information",
+    "pricing": "Pricing",
+    "margin": "Margin",
+    "recurring": "Recurring",
+    "yes": "Yes",
+    "no": "No",
+    "noAccounts": "No accounts assigned to this product yet.",
+    "renewalDate": "Renewal date",
+    "edit": "Edit"
+  },
   "CrmSimilar": {
     "findSimilar": "Find Similar",
     "title": {
@@ -2594,5 +3047,123 @@
     "loadFailed": "Failed to load similar records.",
     "retry": "Retry",
     "match": "{percent}% match"
+  },
+  "CrmLineItemsTable": {
+    "empty": "No line items yet. Add one to get started.",
+    "product": "Product",
+    "qty": "Qty",
+    "removed": "Line item removed",
+    "edit": "Edit line item",
+    "remove": "Remove line item"
+  },
+  "TaskConversation": {
+    "placeholder": "Your comment ...",
+    "add": "Add",
+    "success": "Comment added",
+    "failed": "Something went wrong while sending the comment",
+    "title": "Team conversation",
+    "description": "Invite your team members to collaborate."
+  },
+  "TaskDetailPage": {
+    "heading": "Task details",
+    "property": "Property",
+    "value": "Value",
+    "dateDue": "Date due",
+    "dateModified": "Date modified",
+    "content": "Content",
+    "unknown": "Unknown"
+  },
+  "TaskViewActions": {
+    "actions": "Task Actions:",
+    "markDone": "Mark as done",
+    "editTitle": "Edit Task",
+    "editDescription": "Update task details, due date, priority, status, and assigned users"
+  },
+  "ProjectBoard": {
+    "untitled": "Untitled",
+    "overdue": "Attention! This task is overdue!",
+    "taskDone": "This task is done!",
+    "createSectionDescription": "Fill out the form below to create a new section in this project.",
+    "sections": "{count, plural, one {# Section} other {# Sections}}",
+    "positionFailed": "Failed to update task position",
+    "sectionDeleted": "Section deleted successfully",
+    "sectionDeleteFailed": "Something went wrong while deleting the section",
+    "sectionTitleSaved": "New section title saved",
+    "taskCreated": "New task saved",
+    "taskCreateFailed": "Something went wrong while creating the task",
+    "invalidTask": "Invalid task. Please select a valid task to delete."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Tasks due today ({count})",
+    "dueInSevenDays": "Tasks due in 7 days ({count})",
+    "dueDate": "Due date: {date}",
+    "priority": "Priority: {value}",
+    "viewTask": "View task",
+    "chat": "Chat",
+    "collaborate": "Collaborate with your team on this task",
+    "updateTask": "Update task",
+    "notFound": "Dashboard data not found"
+  },
+  "InvoiceDetail": {
+    "details": "Details",
+    "address": "Address",
+    "financialSummary": "Financial Summary",
+    "vat": "VAT",
+    "grandTotal": "Grand Total",
+    "balanceDue": "Balance Due",
+    "bank": "Bank",
+    "payments": "Payments",
+    "activity": "Activity",
+    "noPayments": "No payments recorded",
+    "noActivity": "No activity yet",
+    "issued": "Invoice issued",
+    "cancelled": "Invoice cancelled",
+    "duplicated": "Invoice duplicated",
+    "actionFailed": "The invoice action failed",
+    "issuing": "Issuing...",
+    "confirmCancel": "Cancel this draft invoice?",
+    "regenerate": "Regenerate PDF",
+    "regenerating": "Regenerating...",
+    "regenerateHint": "Re-render PDF using current company settings",
+    "activityCreated": "Invoice created",
+    "activitySent": "Invoice sent by email",
+    "activityPaymentAdded": "Payment recorded",
+    "activityPaymentDeleted": "Payment deleted",
+    "activityUpdated": "Invoice updated",
+    "activityStatusChanged": "Status changed"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM Dashboard",
+    "userTitle": "{name} — My Dashboard",
+    "userDescription": "Your personal CRM overview",
+    "totalTasks": "Total Tasks",
+    "activeOpportunities": "Active Opportunities",
+    "myLeads": "My Leads",
+    "myOpportunities": "My Opportunities",
+    "noTasks": "No tasks assigned.",
+    "noOpportunities": "No opportunities assigned.",
+    "noLeads": "No leads assigned.",
+    "lost": "Lost",
+    "stageChanged": "Opportunity stage changed",
+    "setInactive": "Opportunity has been set to inactive",
+    "inProgressTitle": "{name} — CRM Dashboard (in-progress)",
+    "salesDataDescription": "Your sales data in one place",
+    "callsOverview": "Calls overview",
+    "accountTasks": "Tasks in Accounts",
+    "meetingsOverview": "Meetings overview",
+    "leadsOverview": "Leads overview"
+  },
+  "SearchPage": {
+    "matchKeyword": "Keyword",
+    "matchSemantic": "Semantic",
+    "matchBoth": "Best Match",
+    "enterTerm": "Enter a search term above.",
+    "minChars": "Type at least 2 characters to search.",
+    "noResults": "No results found for “{query}”."
+  },
+  "DataboxPage": {
+    "title": "Databox",
+    "description": "Everything you need to know about Databox alias Datové schránky",
+    "moduleContent": "Module content here"
   }
 }

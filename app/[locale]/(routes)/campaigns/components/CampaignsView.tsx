@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import moment from "moment";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -196,7 +196,7 @@ const getColumns = (t: ReturnType<typeof useTranslations>): ColumnDef<Campaign>[
     cell: ({ row }) => (
       <div className="w-[100px]">
         {row.getValue("scheduled_at")
-          ? <bdi>{moment(row.getValue("scheduled_at")).format("YY-MM-DD HH:mm")}</bdi>
+          ? <bdi>{formatInAppTimeZone(row.getValue("scheduled_at"), "YYYY-MM-DD HH:mm")}</bdi>
           : "—"}
       </div>
     ),

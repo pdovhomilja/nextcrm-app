@@ -66,7 +66,10 @@
     "storage": "Lagring",
     "invoices": "Fakturaer",
     "campaigns": "Kampanjer",
-    "targets": "Mål"
+    "targets": "Mål",
+    "storageActual": "{actual} MB",
+    "storageUsage": "{percent} % ({actual} MB)",
+    "storageLimit": "{limit} MB"
   },
   "RegisterComponent": {
     "cardTitle": "Opprett ny konto",
@@ -112,7 +115,11 @@
       "search": "Søk etter brukere...",
       "empty": "Fant ingen brukere."
     },
-    "pickDate": "Velg dato"
+    "pickDate": "Velg dato",
+    "loading": "Laster...",
+    "save": "Lagre",
+    "remove": "Fjern",
+    "preview": "Forhåndsvisning"
   },
   "LanguageSelector": {
     "english": "Engelsk",
@@ -504,6 +511,66 @@
       "createdDescription": "Kopier tokenet nå. Det vises ikke igjen.",
       "copy": "Kopier til utklippstavlen",
       "copied": "Kopiert!"
+    },
+    "noUser": "Ingen brukerdata.",
+    "security": {
+      "managedByProvider": "Passordadministrasjon håndteres av identitetsleverandøren din."
+    },
+    "developer": {
+      "skillTitle": "Claude Code-skill",
+      "skillIntro": "Last ned filen SKILL.md og legg den i mappen <code>.claude/skills/</code>. Den dokumenterer {count, plural, one {# MCP-verktøy} other {alle # MCP-verktøy}}, slik at Claude Code kan arbeide med CRM-dataene dine.",
+      "downloadSkill": "Last ned SKILL.md",
+      "copyMcpConfig": "Kopier MCP-konfigurasjon"
+    },
+    "llms": {
+      "providers": {
+        "OPENAI": {
+          "name": "OpenAI",
+          "description": "Brukes til GPT-4-berikelse og embeddings"
+        },
+        "FIRECRAWL": {
+          "name": "Firecrawl",
+          "description": "Brukes til web scraping under berikelse"
+        },
+        "ANTHROPIC": {
+          "name": "Anthropic",
+          "description": "Claude-modeller"
+        },
+        "GROQ": {
+          "name": "Groq",
+          "description": "Rask inferens"
+        }
+      },
+      "enterKey": "Skriv inn en API-nøkkel.",
+      "saved": "API-nøkkelen for {provider} er lagret.",
+      "saveFailed": "Kunne ikke lagre API-nøkkelen for {provider}.",
+      "removed": "API-nøkkelen for {provider} er fjernet.",
+      "removeFailed": "Kunne ikke fjerne API-nøkkelen for {provider}.",
+      "placeholder": "Skriv inn API-nøkkel for {provider}",
+      "systemKeyActive": "En systemomfattende nøkkel er aktiv – nøkkelen din brukes ikke.",
+      "currentKey": "Gjeldende nøkkel:"
+    },
+    "calendar": {
+      "connected": "Google Kalender er koblet til.",
+      "callbackError": "Tilkoblingen mislyktes – be en administrator om å sjekke serverloggene for [google-calendar-callback].",
+      "stateMismatch": "Påloggingsverifiseringen mislyktes (tilstand samsvarer ikke). Prøv å koble til på nytt.",
+      "noRefreshToken": "Google returnerte ingen oppdateringstoken. Fjern appens tilgang på myaccount.google.com/permissions, og koble til på nytt.",
+      "loadFailed": "Kunne ikke laste tilkoblinger.",
+      "disconnected": "Kalendertilkoblingen ble fjernet.",
+      "disconnectFailed": "Frakobling mislyktes.",
+      "title": "Kalendertilkoblinger",
+      "connectGoogle": "Koble til Google Kalender",
+      "empty": "Ingen kalendere er koblet til.",
+      "twoWay": "Toveis",
+      "inboundOnly": "Kun innkommende",
+      "synced": "Synkronisert {date}",
+      "waitingSync": "Venter på første synkronisering",
+      "needsReconnect": "Må kobles til på nytt",
+      "needsReconnectWithError": "Må kobles til på nytt: {error}",
+      "enableTwoWay": "Slå på toveis synkronisering",
+      "reconnect": "Koble til på nytt",
+      "disconnect": "Koble fra",
+      "disconnecting": "Kobler fra ..."
     }
   },
   "ProfileForm": {
@@ -514,7 +581,11 @@
     "photoUpdated": "Bildet er oppdatert",
     "photoUpdatedDescription": "Profilbildet ditt er oppdatert.",
     "photoError": "Feil",
-    "photoErrorDescription": "Noe gikk galt. Prøv igjen."
+    "photoErrorDescription": "Noe gikk galt. Prøv igjen.",
+    "saved": "Profilen ble lagret",
+    "usernamePlaceholder": "onordmann",
+    "companyPlaceholder": "Acme AS",
+    "savePhoto": "Lagre bilde"
   },
   "PasswordChangeForm": {
     "password": "Passord",
@@ -587,13 +658,15 @@
       "skipped": "{count, plural, one {# rad hoppet over} other {# rader hoppet over}}",
       "errors": "{count, plural, one {# feil} other {# feil}}",
       "failed": "Importen mislyktes",
-        "failedRows": "Rader med feil: {rows}",
-        "tooManyRows": "Maks {max} rader per import",
+      "failedRows": "Rader med feil: {rows}",
+      "tooManyRows": "Maks {max} rader per import",
       "done": "Ferdig"
     }
   },
   "AdminPage": {
     "categoryExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",
+    "categoryInvalidName": "Skriv inn et kategorinavn på 1 til 100 tegn.",
+    "categoryForbidden": "Du har ikke tillatelse til å endre kategorier.",
     "categoryExternalParent": "En kategori kan ikke plasseres under en synkronisert kategori",
     "pricingTitle": "Prising",
     "defaultPriceList": "Standard prisliste",
@@ -664,7 +737,8 @@
         "exists": "Det finnes allerede en bruker med denne e-postadressen.",
         "failed": "Noe gikk galt. Prøv igjen.",
         "notDelivered": "Brukeren ble opprettet, men invitasjonen på e-post ble ikke levert. Sjekk Resend-innstillingene."
-      }
+      },
+      "submit": "Inviter bruker"
     },
     "sendMail": {
       "trigger": "Send e-post til alle",
@@ -781,6 +855,75 @@
       "clear": "Fjern",
       "saved": "Partnerkunden er lagret.",
       "cleared": "Partnerkunden er fjernet."
+    },
+    "resend": {
+      "title": "Resend.com – API-nøkkel",
+      "envKey": "API-nøkkel fra ENV:",
+      "dbKey": "API-nøkkel fra databasen:",
+      "notEnabled": "ikke aktivert",
+      "placeholder": "Din API-nøkkel",
+      "set": "Angi Resend-nøkkel"
+    },
+    "calendar": {
+      "description": "Calendly-webhook for organisasjonen for å fange opp bookede samtaler.",
+      "saved": "Calendly-innstillingene er lagret.",
+      "saveFailed": "Kunne ikke lagre Calendly-innstillingene.",
+      "apiToken": "API-token",
+      "savedMark": "(lagret)",
+      "apiTokenPlaceholder": "Personlig tilgangstoken fra Calendly",
+      "signingKey": "Signeringsnøkkel for webhook",
+      "signingKeyPlaceholder": "Valgfritt; opprettes når du abonnerer",
+      "subscribed": "Webhook er abonnert.",
+      "subscribeFailed": "Kunne ikke abonnere på Calendly-hendelser.",
+      "subscribe": "Abonner på webhook",
+      "resubscribe": "Abonner på webhook på nytt",
+      "activeSubscription": "Aktivt abonnement:"
+    },
+    "funnel": {
+      "title": "Trakttiming – instansinnstillinger",
+      "description": "Endringene gjelder for fremtidige faseoverganger og neste tidsurkjøring; allerede planlagte sekvenser beholder tidene de startet med.",
+      "saved": "Traktinnstillingene er lagret",
+      "saveFailed": "Kunne ikke lagre traktinnstillingene",
+      "groups": {
+        "kill": "Avslutningsregel",
+        "recycle": "Gjenbruk",
+        "cadence": "Oppfølgingsrytme",
+        "care": "Oppfølging og fornyelser"
+      },
+      "fields": {
+        "kill": "Lukk avtalen etter N dagers stillhet fra kunden",
+        "recycle": "Gjenbruk mål N dager etter at sekvensen er slutt",
+        "touch1": "Kontakt 1: virkedager etter tilbudet",
+        "touch2": "Kontakt 2: dager etter kontakt 1",
+        "touch3": "Kontakt 3: dager etter kontakt 2",
+        "touch4": "Kontakt 4: dager etter kontakt 3",
+        "touch5": "Kontakt 5 (siste): dager etter kontakt 3",
+        "checkin": "Oppfølgingssjekk etter N dager",
+        "referral": "Anbefalingsforespørsel etter N dager",
+        "quarterInterval": "Kvartalsintervall (dager)",
+        "quarterCount": "Antall kvartalsvise sjekker",
+        "renewal": "Vis fornyelser N dager i forveien"
+      }
+    },
+    "llmKeys": {
+      "title": "Nøkler for KI-leverandører",
+      "descriptionShort": "Administrasjon av LLM-API-nøkler",
+      "priority": "Prioritet: ENV → Systemomfattende → Brukerprofil",
+      "banner": "Systemomfattende nøkler brukes når ingen ENV-variabel er satt. Brukere kan angi egne nøkler i profilinnstillingene.",
+      "envActive": "ENV aktiv",
+      "systemWide": "Systemomfattende",
+      "notConfigured": "Ikke konfigurert",
+      "envReadonly": "Satt via <code>{name}</code> – skrivebeskyttet",
+      "keySaved": "{name}-nøkkelen er lagret",
+      "keyRemoved": "{name}-nøkkelen er fjernet",
+      "saveFailed": "Kunne ikke lagre nøkkelen",
+      "removeFailed": "Kunne ikke fjerne nøkkelen",
+      "addKey": "+ Legg til nøkkel",
+      "pastePlaceholder": "Lim inn API-nøkkel…"
+    },
+    "services": {
+      "description": "Integrasjoner med systemtjenester",
+      "descriptionPriority": "Integrasjoner med systemtjenester. Prioritet: ENV → systemomfattende (DB)."
     }
   },
   "ProjectsPage": {
@@ -1338,7 +1481,18 @@
       "iban": "IBAN",
       "swift": "SWIFT",
       "footerText": "Bunntekst",
-      "save": "Lagre innstillinger"
+      "save": "Lagre innstillinger",
+      "companyDetails": "Firmaopplysninger",
+      "invoiceDefaults": "Standardverdier for fakturaer",
+      "streetAddress": "Gateadresse",
+      "vatId": "MVA-nummer (DIČ)",
+      "taxId": "Skatte-ID",
+      "regNo": "Registreringsnummer (IČO)",
+      "example": "f.eks. {value}",
+      "selectTaxRate": "Velg skattesats...",
+      "footerPlaceholder": "Tekst som vises nederst på fakturaer",
+      "saved": "Innstillingene er lagret",
+      "saveFailed": "Kunne ikke lagre innstillingene"
     },
     "tabs": {
       "title": "Fakturaer",
@@ -1375,7 +1529,30 @@
     "vatUnavailable": "MVA-nummeret kan ikke kontrolleres akkurat nå. Prøv igjen senere.",
     "vatNoPrefix": "Skriv inn MVA-nummeret med landkode, f.eks. CZ12345678.",
     "vatNoProvider": "Ingen MVA-kontroll er tilgjengelig.",
-    "admin": { "title": "Programtillegg", "notInstalled": "Ikke installert", "enabled": "Aktivert", "disabled": "Deaktivert", "missing": "Mangler i denne versjonen", "install": "Installer", "enable": "Aktiver", "disable": "Deaktiver", "uninstall": "Avinstaller", "save": "Lagre innstillinger", "saved": "Innstillingene er lagret", "permissions": "Forespurte tillatelser", "confirmPermissions": "Jeg gir disse tillatelsene", "settings": "Innstillinger", "secrets": "Hemmeligheter", "secretSet": "Satt (la stå tomt for å beholde)", "log": "Logg", "export": "Last ned data (JSON)", "uninstallTitle": "Avinstallere {name}?", "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.", "confirmUninstall": "Avinstaller og slett data for programtillegget", "upgradePending": "Oppgradering venter: {from} → {to}" },
+    "admin": {
+      "title": "Programtillegg",
+      "notInstalled": "Ikke installert",
+      "enabled": "Aktivert",
+      "disabled": "Deaktivert",
+      "missing": "Mangler i denne versjonen",
+      "install": "Installer",
+      "enable": "Aktiver",
+      "disable": "Deaktiver",
+      "uninstall": "Avinstaller",
+      "save": "Lagre innstillinger",
+      "saved": "Innstillingene er lagret",
+      "permissions": "Forespurte tillatelser",
+      "confirmPermissions": "Jeg gir disse tillatelsene",
+      "settings": "Innstillinger",
+      "secrets": "Hemmeligheter",
+      "secretSet": "Satt (la stå tomt for å beholde)",
+      "log": "Logg",
+      "export": "Last ned data (JSON)",
+      "uninstallTitle": "Avinstallere {name}?",
+      "uninstallBody": "{entries} lagrede verdier på {records} poster og loggen for programtillegget blir slettet. Data som programtillegget har skrevet inn i CRM-poster, blir værende.",
+      "confirmUninstall": "Avinstaller og slett data for programtillegget",
+      "upgradePending": "Oppgradering venter: {from} → {to}"
+    },
     "registryCountry": "Registerland"
   },
   "OrdersPage": {
@@ -1498,21 +1675,102 @@
     "invalid": "Kontroller malen: den må ha en teller som '{####}'."
   },
   "PriceListsPage": {
-    "title": "Prislister", "description": "Priser per kunde, med regler som er kompatible med Odoo", "detailDescription": "Reglene kontrolleres ovenfra og ned; første treff bestemmer prisen.",
-    "new": "Ny prisliste", "save": "Lagre", "saved": "Lagret", "edit": "Rediger", "delete": "Slett", "active": "Aktiv", "archived": "Arkivert",
-    "showArchived": "Vis arkiverte", "hideArchived": "Skjul arkiverte", "empty": "Ingen prislister ennå.",
-    "name": "Navn", "currency": "Valuta", "source": "Kilde", "sourceCrm": "CRM", "sourceExternal": "Ekstern", "syncedExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)", "baseList": "Grunnlag for andre lister",
-    "rules": "Regler", "updated": "Oppdatert", "addRule": "Legg til regel", "editRule": "Rediger regel", "rulesOrderHint": "Rekkefølge: produkt, kategori, alle produkter; deretter høyeste minsteantall først; deretter dypeste kategori først; deretter nyeste først.",
-    "appliesTo": "Gjelder for", "targetAll": "Alle produkter", "targetCategory": "Kategori: {name}", "targetProduct": "Produkt: {name}", "category": "Kategori", "product": "Produkt",
-    "minQuantity": "Min. antall", "validity": "Gyldig", "dateStart": "Gyldig fra", "dateEnd": "Gyldig til", "price": "Pris",
-    "computePrice": "Pristype", "computeFIXED": "Fast pris", "computePERCENTAGE": "Rabatt fra grunnlag", "computeFORMULA": "Formel",
-    "fixedPrice": "Fast pris", "percentPrice": "Rabatt %", "base": "Basert på", "baseLIST_PRICE": "listepris", "baseCOST": "kostpris", "basePRICE_LIST": "en annen prisliste", "basePriceList": "Grunnprisliste",
-    "priceDiscount": "Rabatt % (negativ = påslag)", "priceRound": "Rund av til", "priceSurcharge": "Tillegg", "priceMinMargin": "Min. margin", "priceMaxMargin": "Maks. margin",
-    "priceFixed": "{value}", "pricePercent": "{value} % rabatt på {base}", "priceFormula": "{base} −{discount} %, avrund {round}, +{surcharge}",
-    "priceCheck": "Priskontroll", "quantity": "Antall", "date": "Dato", "calculate": "Beregn", "listPrice": "Listepris", "ruleApplied": "regel brukt", "noRule": "ingen regel, listepris brukt",
-    "step": { "fallback": "Listepris", "fixed": "Fast pris", "base": "Grunnlag", "percentage": "Etter rabatt", "discount": "Etter rabatt", "round": "Etter avrunding", "surcharge": "Etter tillegg", "minMargin": "Etter min. margin", "maxMargin": "Etter maks. margin" },
-    "problem": { "categoryRequired": "Velg en kategori.", "productRequired": "Velg et produkt.", "fixedPriceRequired": "Skriv inn den faste prisen.", "percentRequired": "Skriv inn rabatten.", "percentRange": "Rabatten må være 0–100 %.", "baseListRequired": "Velg grunnprislisten.", "baseListSelf": "En liste kan ikke være basert på seg selv.", "dateOrder": "«Gyldig til» er før «Gyldig fra».", "minQuantityNegative": "Min. antall kan ikke være negativt.", "roundPositive": "Avrundingen må være over 0.", "marginOrder": "Min. margin er høyere enn maks. margin." },
-    "error": { "Unauthorized": "Logg inn på nytt.", "Forbidden": "Du kan ikke endre denne prislisten.", "Not found": "Fant ikke prislisten.", "Currency is not enabled": "Denne valutaen er ikke aktivert.", "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.", "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.", "baseListNotFound": "Fant ikke grunnprislisten.", "invalid": "Kontroller de markerte feltene." }
+    "title": "Prislister",
+    "description": "Priser per kunde, med regler som er kompatible med Odoo",
+    "detailDescription": "Reglene kontrolleres ovenfra og ned; første treff bestemmer prisen.",
+    "new": "Ny prisliste",
+    "save": "Lagre",
+    "saved": "Lagret",
+    "edit": "Rediger",
+    "delete": "Slett",
+    "active": "Aktiv",
+    "archived": "Arkivert",
+    "showArchived": "Vis arkiverte",
+    "hideArchived": "Skjul arkiverte",
+    "empty": "Ingen prislister ennå.",
+    "name": "Navn",
+    "currency": "Valuta",
+    "source": "Kilde",
+    "sourceCrm": "CRM",
+    "sourceExternal": "Ekstern",
+    "syncedExternal": "Synkronisert fra et eksternt system (skrivebeskyttet)",
+    "baseList": "Grunnlag for andre lister",
+    "rules": "Regler",
+    "updated": "Oppdatert",
+    "addRule": "Legg til regel",
+    "editRule": "Rediger regel",
+    "rulesOrderHint": "Rekkefølge: produkt, kategori, alle produkter; deretter høyeste minsteantall først; deretter dypeste kategori først; deretter nyeste først.",
+    "appliesTo": "Gjelder for",
+    "targetAll": "Alle produkter",
+    "targetCategory": "Kategori: {name}",
+    "targetProduct": "Produkt: {name}",
+    "category": "Kategori",
+    "product": "Produkt",
+    "minQuantity": "Min. antall",
+    "validity": "Gyldig",
+    "dateStart": "Gyldig fra",
+    "dateEnd": "Gyldig til",
+    "price": "Pris",
+    "computePrice": "Pristype",
+    "computeFIXED": "Fast pris",
+    "computePERCENTAGE": "Rabatt fra grunnlag",
+    "computeFORMULA": "Formel",
+    "fixedPrice": "Fast pris",
+    "percentPrice": "Rabatt %",
+    "base": "Basert på",
+    "baseLIST_PRICE": "listepris",
+    "baseCOST": "kostpris",
+    "basePRICE_LIST": "en annen prisliste",
+    "basePriceList": "Grunnprisliste",
+    "priceDiscount": "Rabatt % (negativ = påslag)",
+    "priceRound": "Rund av til",
+    "priceSurcharge": "Tillegg",
+    "priceMinMargin": "Min. margin",
+    "priceMaxMargin": "Maks. margin",
+    "priceFixed": "{value}",
+    "pricePercent": "{value} % rabatt på {base}",
+    "priceFormula": "{base} −{discount} %, avrund {round}, +{surcharge}",
+    "priceCheck": "Priskontroll",
+    "quantity": "Antall",
+    "date": "Dato",
+    "calculate": "Beregn",
+    "listPrice": "Listepris",
+    "ruleApplied": "regel brukt",
+    "noRule": "ingen regel, listepris brukt",
+    "step": {
+      "fallback": "Listepris",
+      "fixed": "Fast pris",
+      "base": "Grunnlag",
+      "percentage": "Etter rabatt",
+      "discount": "Etter rabatt",
+      "round": "Etter avrunding",
+      "surcharge": "Etter tillegg",
+      "minMargin": "Etter min. margin",
+      "maxMargin": "Etter maks. margin"
+    },
+    "problem": {
+      "categoryRequired": "Velg en kategori.",
+      "productRequired": "Velg et produkt.",
+      "fixedPriceRequired": "Skriv inn den faste prisen.",
+      "percentRequired": "Skriv inn rabatten.",
+      "percentRange": "Rabatten må være 0–100 %.",
+      "baseListRequired": "Velg grunnprislisten.",
+      "baseListSelf": "En liste kan ikke være basert på seg selv.",
+      "dateOrder": "«Gyldig til» er før «Gyldig fra».",
+      "minQuantityNegative": "Min. antall kan ikke være negativt.",
+      "roundPositive": "Avrundingen må være over 0.",
+      "marginOrder": "Min. margin er høyere enn maks. margin."
+    },
+    "error": {
+      "Unauthorized": "Logg inn på nytt.",
+      "Forbidden": "Du kan ikke endre denne prislisten.",
+      "Not found": "Fant ikke prislisten.",
+      "Currency is not enabled": "Denne valutaen er ikke aktivert.",
+      "inUse": "Listen brukes av kunder eller andre lister. Arkiver den i stedet.",
+      "cycle": "Den grunnlisten ville gjort at listene avhenger av hverandre i en sløyfe.",
+      "baseListNotFound": "Fant ikke grunnprislisten.",
+      "invalid": "Kontroller de markerte feltene."
+    }
   },
   "ArchivedRecord": {
     "title": "Arkivert",
@@ -1696,9 +1954,13 @@
       "document": "Dokument",
       "documentName": "Dokumentnavn",
       "dueDate": "Frist",
-      "priority": "Prioritet"
+      "priority": "Prioritet",
+      "stage": "Fase",
+      "source": "Kilde"
     },
     "errors": {
+      "approvalPending": "Det ligger allerede en godkjenning til behandling for denne salgsmuligheten.",
+      "alreadyApproved": "Denne salgsmuligheten er allerede godkjent.",
       "unauthorized": "Du er ikke logget inn",
       "forbidden": "Du har ikke tilgang",
       "notFound": "Ikke funnet",
@@ -1786,7 +2048,27 @@
       "assignProduct": "Kunne ikke tildele produktet til kontoen",
       "updateTask": "Kunne ikke oppdatere oppgaven.",
       "createActivity": "Kunne ikke registrere aktiviteten.",
-      "updateActivity": "Kunne ikke oppdatere aktiviteten."
+      "updateActivity": "Kunne ikke oppdatere aktiviteten.",
+      "missingTaskId": "Oppgave-ID mangler",
+      "missingComment": "Kommentar mangler",
+      "taskSectionNotFound": "Fant ikke oppgavens seksjon",
+      "addComment": "Kunne ikke legge til kommentaren",
+      "missingSectionId": "Seksjons-ID mangler",
+      "deleteSection": "Kunne ikke slette seksjonen",
+      "lineItemNotFound": "Fant ikke linjen",
+      "contractNotFound": "Fant ikke kontrakten",
+      "discountOver100": "Prosentrabatten kan ikke overstige 100 %",
+      "addLineItem": "Kunne ikke legge til linjen",
+      "updateLineItem": "Kunne ikke oppdatere linjen",
+      "removeLineItem": "Kunne ikke fjerne linjen",
+      "createDealFromTarget": "Kunne ikke opprette en mulighet fra målet",
+      "invalidInput": "Ugyldig inndata",
+      "campaignNoFirstStep": "Kampanjen har ikke noe første trinn (trinn 0)",
+      "noOpenAiKey": "Ingen OpenAI API-nøkkel er konfigurert. Legg til en under Profil → LLM-er.",
+      "campaignSendStatus": "Kan ikke sende kampanjen i status: {status, select, draft {utkast} scheduled {planlagt} sending {sendes} sent {sendt} no_recipients {ingen mottakere} paused {satt på pause} other {{status}}}",
+      "fixFields": "Rett opp de uthevede feltene",
+      "funnelInvalid": "Ugyldige verdier – alle felt må være hele dager innenfor tillatt område.",
+      "calendlyNoToken": "Lagre API-tokenet først."
     }
   },
   "CampaignsPage": {
@@ -1964,6 +2246,127 @@
         "adding": "Legger til...",
         "added": "{count, plural, one {{count} mål} other {{count} mål}} er lagt til i listen"
       }
+    },
+    "detail": {
+      "pause": "Sett på pause",
+      "steps": {
+        "title": "Kampanjetrinn",
+        "initialSend": "Første utsendelse",
+        "followUp": "Oppfølging {n}",
+        "template": "Mal: {name}",
+        "initial": "første",
+        "delayDays": "+{days} {days, plural, one {dag} other {dager}}",
+        "nonOpeners": "Bare de som ikke har åpnet",
+        "allRecipients": "Alle mottakere",
+        "sentOn": "Sendt {date}",
+        "scheduledOn": "Planlagt {date}",
+        "pending": "Venter",
+        "sentOpens": "{sent} sendt · {rate} % åpnet",
+        "empty": "Ingen trinn er konfigurert."
+      },
+      "recipients": {
+        "searchPlaceholder": "Søk etter navn eller e-post...",
+        "email": "E-post",
+        "opened": "Åpnet",
+        "clicked": "Klikket",
+        "empty": "Ingen mottakere funnet.",
+        "count": "{shown} av {total, plural, one {# mottaker} other {# mottakere}}"
+      }
+    },
+    "recipientStatus": {
+      "queued": "I kø",
+      "sent": "Sendt",
+      "sending": "Sendes",
+      "delivered": "Levert",
+      "bounced": "Returnert",
+      "failed": "Mislyktes"
+    },
+    "wizard": {
+      "title": "Ny kampanje",
+      "subtitle": "Opprett en e-postkampanje",
+      "steps": {
+        "details": "Detaljer",
+        "audience": "Målgruppe",
+        "schedule": "Tidsplan"
+      },
+      "details": {
+        "name": "Kampanjenavn *",
+        "namePlaceholder": "f.eks. Produktkontakt Q2",
+        "nameRequired": "Kampanjenavn er påkrevd",
+        "descriptionPlaceholder": "Valgfri beskrivelse...",
+        "fromName": "Avsendernavn",
+        "fromNamePlaceholder": "f.eks. Kari fra Acme",
+        "replyTo": "Svar-til-e-post",
+        "replyToPlaceholder": "svar@dinbedrift.no"
+      },
+      "template": {
+        "tabAi": "Generer med KI",
+        "tabExisting": "Velg eksisterende",
+        "promptPlaceholder": "Beskriv e-postkampanjen din...",
+        "generating": "Genererer...",
+        "generate": "Generer",
+        "subject": "Emnelinje *",
+        "subjectPlaceholder": "Emnet på e-posten din...",
+        "content": "E-postinnhold",
+        "subjectRequired": "Emnelinje er påkrevd",
+        "contentRequired": "E-postinnhold er påkrevd",
+        "generationFailed": "Generering mislyktes"
+      },
+      "audience": {
+        "searchPlaceholder": "Søk i målgrupper...",
+        "listTargets": "{count, plural, one {# mål} other {# mål}}",
+        "selectOne": "Velg minst én målliste"
+      },
+      "schedule": {
+        "sendNow": "Send nå",
+        "later": "Planlegg til senere",
+        "when": "Når skal den sendes",
+        "followUps": "Oppfølgingstrinn",
+        "noFollowUps": "Ingen oppfølginger. Legg til en under.",
+        "remove": "Fjern",
+        "delay": "Forsinkelse (dager etter forrige)",
+        "sendTo": "Send til",
+        "subject": "Emne",
+        "followUpSubjectPlaceholder": "Emnelinje for oppfølging...",
+        "addFollowUp": "+ Legg til oppfølging",
+        "submitting": "Sender inn...",
+        "submit": "Send inn kampanje",
+        "pickDate": "Velg en dato eller velg Send nå"
+      },
+      "savedNotSent": "Kampanjen er lagret, men kunne ikke sendes eller planlegges"
+    },
+    "templateEditor": {
+      "newTitle": "Ny mal",
+      "newDescription": "Opprett en e-postmal for kampanjer",
+      "editTitle": "Rediger mal",
+      "editDescription": "Oppdater e-postmalen for kampanjen din",
+      "notFound": "Fant ikke malen.",
+      "name": "Malnavn *",
+      "namePlaceholder": "f.eks. Velkomst-e-post",
+      "nameRequired": "Malnavn er påkrevd",
+      "subjectPlaceholder": "f.eks. Hei '{{first_name}}', en kort melding fra oss",
+      "aiPrompt": "Beskriv e-posten du ønsker",
+      "aiPromptPlaceholder": "f.eks. En vennlig e-post som presenterer SaaS-produktet vårt for en B2B-kunde, med fokus på avkastning",
+      "body": "E-posttekst",
+      "preview": "Forhåndsvisning",
+      "rendering": "Lager forhåndsvisning...",
+      "previewTitle": "Forhåndsvisning av e-post",
+      "linkPrompt": "Skriv inn URL",
+      "mergeTagsHint": "Tilgjengelige flettekoder: {tags}",
+      "update": "Oppdater mal",
+      "save": "Lagre mal",
+      "saveFailed": "Kunne ikke lagre malen"
+    },
+    "targetDetail": {
+      "title": "Målvisning: {name}",
+      "description": "Alt du trenger å vite om dette målet",
+      "lastUpdated": "Sist oppdatert",
+      "tags": "Etiketter:",
+      "contactInfo": "Kontaktinformasjon",
+      "notes": "Notater",
+      "contacts": "Kontakter",
+      "convertToDeal": "Konverter til avtale",
+      "converted": "Målet er konvertert – avtale opprettet."
     }
   },
   "Enrichment": {
@@ -2576,6 +2979,56 @@
     "companyName": "Firmanavn",
     "referredBy": "Henvist av"
   },
+  "CrmOpportunityDetail": {
+    "notFound": "Salgsmuligheten ble ikke funnet",
+    "pageTitle": "Salgsmulighet {name} – detaljer",
+    "pageDescription": "Beskrivelse – {description}",
+    "updateTitle": "Oppdater salgsmulighet – {name}",
+    "updateDescription": "Oppdater detaljer for salgsmuligheten",
+    "approvalPending": "Venter på godkjenning",
+    "approved": "Godkjent",
+    "rejected": "Avvist",
+    "amount": "Verdi på salgsmuligheten",
+    "accountName": "Kontonavn",
+    "expectedCloseDate": "Forventet avslutningsdato",
+    "dateCreated": "Opprettet",
+    "leadSource": "Lead-kilde",
+    "campaign": "Kampanje",
+    "futureFeature": "Legges til senere",
+    "requestApproval": "Be om godkjenning",
+    "approvalRequested": "Godkjenning er forespurt – godkjennerne er varslet.",
+    "lineItems": "Linjer"
+  },
+  "CrmContractDetail": {
+    "notFound": "Avtalen ble ikke funnet",
+    "pageTitle": "Avtale: {title}",
+    "pageDescription": "Status: {status}",
+    "lineItems": "Linjer",
+    "copyFromOpportunity": "Kopier fra salgsmulighet",
+    "copyTitle": "Kopier linjer fra salgsmulighet",
+    "copyDescription": "Velg en salgsmulighet for å kopiere linjene over til denne avtalen. Eksisterende linjer beholdes.",
+    "opportunity": "Salgsmulighet",
+    "selectOpportunity": "-- Velg en salgsmulighet --",
+    "selectOpportunityError": "Velg en salgsmulighet",
+    "copied": "{count, plural, one {# linje} other {# linjer}} kopiert fra salgsmuligheten",
+    "copy": "Kopier"
+  },
+  "CrmProductDetail": {
+    "notFound": "Produktet ble ikke funnet",
+    "pageTitle": "Produkt: {name}",
+    "pageDescription": "Status: {status}",
+    "tabBasic": "Grunnleggende",
+    "tabAccounts": "Kontoer ({count})",
+    "productInformation": "Produktinformasjon",
+    "pricing": "Priser",
+    "margin": "Margin",
+    "recurring": "Gjentakende",
+    "yes": "Ja",
+    "no": "Nei",
+    "noAccounts": "Ingen kontoer er tildelt dette produktet ennå.",
+    "renewalDate": "Fornyelsesdato",
+    "edit": "Rediger"
+  },
   "CrmSimilar": {
     "findSimilar": "Finn lignende",
     "title": {
@@ -2594,5 +3047,123 @@
     "loadFailed": "Kunne ikke laste lignende poster.",
     "retry": "Prøv igjen",
     "match": "{percent} % treff"
+  },
+  "CrmLineItemsTable": {
+    "empty": "Ingen linjeelementer ennå. Legg til det første.",
+    "product": "Produkt",
+    "qty": "Ant.",
+    "removed": "Linjeelement fjernet",
+    "edit": "Rediger linjeelement",
+    "remove": "Fjern linjeelement"
+  },
+  "TaskConversation": {
+    "placeholder": "Din kommentar ...",
+    "add": "Legg til",
+    "success": "Kommentar lagt til",
+    "failed": "Noe gikk galt under sending av kommentaren",
+    "title": "Teamsamtale",
+    "description": "Inviter teammedlemmene dine til å samarbeide."
+  },
+  "TaskDetailPage": {
+    "heading": "Oppgavedetaljer",
+    "property": "Egenskap",
+    "value": "Verdi",
+    "dateDue": "Frist",
+    "dateModified": "Endret",
+    "content": "Innhold",
+    "unknown": "Ukjent"
+  },
+  "TaskViewActions": {
+    "actions": "Oppgavehandlinger:",
+    "markDone": "Merk som ferdig",
+    "editTitle": "Rediger oppgave",
+    "editDescription": "Oppdater oppgavedetaljer, frist, prioritet, status og tildelte brukere"
+  },
+  "ProjectBoard": {
+    "untitled": "Uten tittel",
+    "overdue": "Obs! Denne oppgaven er forfalt!",
+    "taskDone": "Denne oppgaven er ferdig!",
+    "createSectionDescription": "Fyll ut skjemaet nedenfor for å opprette en ny seksjon i dette prosjektet.",
+    "sections": "{count, plural, one {# seksjon} other {# seksjoner}}",
+    "positionFailed": "Kunne ikke oppdatere oppgavens posisjon",
+    "sectionDeleted": "Seksjonen ble slettet",
+    "sectionDeleteFailed": "Noe gikk galt under sletting av seksjonen",
+    "sectionTitleSaved": "Ny seksjonstittel lagret",
+    "taskCreated": "Ny oppgave lagret",
+    "taskCreateFailed": "Noe gikk galt under oppretting av oppgaven",
+    "invalidTask": "Ugyldig oppgave. Velg en gyldig oppgave å slette."
+  },
+  "ProjectDashboardCards": {
+    "dueToday": "Oppgaver som forfaller i dag ({count})",
+    "dueInSevenDays": "Oppgaver som forfaller innen 7 dager ({count})",
+    "dueDate": "Frist: {date}",
+    "priority": "Prioritet: {value}",
+    "viewTask": "Vis oppgave",
+    "chat": "Chat",
+    "collaborate": "Samarbeid med teamet ditt om denne oppgaven",
+    "updateTask": "Oppdater oppgave",
+    "notFound": "Fant ikke dashbordsdata"
+  },
+  "InvoiceDetail": {
+    "details": "Detaljer",
+    "address": "Adresse",
+    "financialSummary": "Økonomisk oversikt",
+    "vat": "MVA",
+    "grandTotal": "Totalsum",
+    "balanceDue": "Utestående beløp",
+    "bank": "Bank",
+    "payments": "Betalinger",
+    "activity": "Aktivitet",
+    "noPayments": "Ingen betalinger registrert",
+    "noActivity": "Ingen aktivitet ennå",
+    "issued": "Faktura utstedt",
+    "cancelled": "Faktura kansellert",
+    "duplicated": "Faktura duplisert",
+    "actionFailed": "Fakturahandlingen mislyktes",
+    "issuing": "Utsteder...",
+    "confirmCancel": "Kansellere dette fakturautkastet?",
+    "regenerate": "Generer PDF på nytt",
+    "regenerating": "Genererer på nytt...",
+    "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger",
+    "activityCreated": "Faktura opprettet",
+    "activitySent": "Faktura sendt på e-post",
+    "activityPaymentAdded": "Betaling registrert",
+    "activityPaymentDeleted": "Betaling slettet",
+    "activityUpdated": "Faktura oppdatert",
+    "activityStatusChanged": "Status endret"
+  },
+  "CrmDashboardPage": {
+    "title": "CRM-oversikt",
+    "userTitle": "{name} — Min oversikt",
+    "userDescription": "Din personlige CRM-oversikt",
+    "totalTasks": "Oppgaver totalt",
+    "activeOpportunities": "Aktive salgsmuligheter",
+    "myLeads": "Mine leads",
+    "myOpportunities": "Mine salgsmuligheter",
+    "noTasks": "Ingen oppgaver tildelt.",
+    "noOpportunities": "Ingen salgsmuligheter tildelt.",
+    "noLeads": "Ingen leads tildelt.",
+    "lost": "Tapt",
+    "stageChanged": "Fasen for salgsmuligheten er endret",
+    "setInactive": "Salgsmuligheten er satt til inaktiv",
+    "inProgressTitle": "{name} — CRM-oversikt (under arbeid)",
+    "salesDataDescription": "Salgsdataene dine på ett sted",
+    "callsOverview": "Samtaleoversikt",
+    "accountTasks": "Oppgaver i firmaer",
+    "meetingsOverview": "Møteoversikt",
+    "leadsOverview": "Lead-oversikt"
+  },
+  "SearchPage": {
+    "matchKeyword": "Nøkkelord",
+    "matchSemantic": "Semantisk",
+    "matchBoth": "Beste treff",
+    "enterTerm": "Skriv inn et søkeord ovenfor.",
+    "minChars": "Skriv minst 2 tegn for å søke.",
+    "noResults": "Ingen resultater for «{query}»."
+  },
+  "DataboxPage": {
+    "title": "Databoks",
+    "description": "Alt du trenger å vite om Databox, også kalt Datové schránky",
+    "moduleContent": "Modulinnhold kommer her"
   }
 }

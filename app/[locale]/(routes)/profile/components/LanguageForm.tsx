@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import { mappedErrorText } from "@/lib/list-action-error";
 import { setLanguage } from "@/actions/user/set-language";
 
 export function LanguageForm({ userId }: { userId: string }) {
@@ -20,6 +21,8 @@ export function LanguageForm({ userId }: { userId: string }) {
   const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations("LanguageSelector");
+  const tCommon = useTranslations("Common");
+  const tTable = useTranslations("DataTable");
 
   const languages = [
     { label: t("english"), value: "en" },
@@ -35,7 +38,7 @@ export function LanguageForm({ userId }: { userId: string }) {
     try {
       const result = await setLanguage({ userId, language });
       if (result.error) {
-        toast.error(result.error);
+        toast.error(mappedErrorText(tTable, result.error, tCommon("somethingWentWrong")));
         setIsLoading(false);
         return;
       }

@@ -10,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TipTapEditor } from "@/components/campaigns/TipTapEditor";
 import { createTemplate } from "@/actions/campaigns/templates/create-template";
 import { updateTemplate } from "@/actions/campaigns/templates/update-template";
-import { listErrorText } from "@/lib/list-action-error";
+import { listErrorText, mappedErrorText } from "@/lib/list-action-error";
 import { generateTemplate } from "@/actions/campaigns/templates/generate-template";
 import { previewTemplate } from "@/actions/campaigns/templates/preview-template";
 
@@ -30,6 +30,12 @@ type Props = {
 export default function TemplateEditorForm({ initialData, templateId }: Props) {
   const router = useRouter();
   const tTable = useTranslations("DataTable");
+  const t = useTranslations("CampaignsPage");
+  const tCommon = useTranslations("Common");
+  const tInvoice = useTranslations("InvoicesPage.form");
+  const failureText = (err: unknown, fallback: string) => {
+    return mappedErrorText(tTable, err instanceof Error ? err.message : "", fallback);
+  };
   const isEditing = !!templateId;
 
   const [name, setName] = useState(initialData?.name ?? "");
@@ -69,7 +75,7 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
         setSubject(result.subject);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "AI generation failed");
+      setError(failureText(err, t("wizard.template.generationFailed")));
     } finally {
       setIsGenerating(false);
     }
@@ -90,11 +96,11 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
 
   const handleSave = async () => {
     if (!name.trim()) {
-      setError("Template name is required");
+      setError(t("templateEditor.nameRequired"));
       return;
     }
     if (!subject.trim()) {
-      setError("Subject line is required");
+      setError(t("wizard.template.subjectRequired"));
       return;
     }
     setIsSaving(true);
@@ -123,7 +129,7 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
       }
       router.push("/campaigns/templates");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save template");
+      setError(failureText(err, t("templateEditor.saveFailed")));
     } finally {
       setIsSaving(false);
     }
@@ -140,32 +146,32 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
       {/* Basic fields */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <Label htmlFor="name">Template Name *</Label>
+          <Label htmlFor="name">{t("templateEditor.name")}</Label>
           <Input
             id="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Welcome Email"
+            placeholder={t("templateEditor.namePlaceholder")}
             required
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="description">Description</Label>
+          <Label htmlFor="description">{tCommon("description")}</Label>
           <Textarea
             id="description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Optional description"
+            placeholder={t("wizard.details.descriptionPlaceholder")}
             rows={2}
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="subject">Subject Line *</Label>
+          <Label htmlFor="subject">{t("wizard.template.subject")}</Label>
           <Input
             id="subject"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="e.g. Hi {{first_name}}, a quick note from us"
+            placeholder={t("templateEditor.subjectPlaceholder")}
             required
           />
         </div>
@@ -173,14 +179,14 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
 
       {/* AI Generation */}
       <div className="flex flex-col gap-3 rounded-md border p-4 bg-muted/30">
-        <h3 className="font-semibold text-sm">Generate with AI</h3>
+        <h3 className="font-semibold text-sm">{t("wizard.template.tabAi")}</h3>
         <div className="flex flex-col gap-2">
-          <Label htmlFor="ai-prompt">Describe the email you want</Label>
+          <Label htmlFor="ai-prompt">{t("templateEditor.aiPrompt")}</Label>
           <Textarea
             id="ai-prompt"
             value={aiPrompt}
             onChange={(e) => setAiPrompt(e.target.value)}
-            placeholder="e.g. A warm outreach email introducing our SaaS product to a B2B prospect, focusing on ROI benefits"
+            placeholder={t("templateEditor.aiPromptPlaceholder")}
             rows={3}
           />
         </div>
@@ -190,17 +196,17 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
           onClick={handleGenerate}
           disabled={isGenerating || !aiPrompt.trim()}
         >
-          {isGenerating ? "Generating..." : "Generate"}
+          {isGenerating ? t("wizard.template.generating") : t("wizard.template.generate")}
         </Button>
       </div>
 
       {/* TipTap Editor */}
       <div className="flex flex-col gap-2">
-        <Label>Email Body</Label>
+        <Label>{t("templateEditor.body")}</Label>
         <Tabs defaultValue="edit" onValueChange={handleBodyTabChange}>
           <TabsList>
-            <TabsTrigger value="edit">Edit</TabsTrigger>
-            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="edit">{tTable("actions.edit")}</TabsTrigger>
+            <TabsTrigger value="preview">{t("templateEditor.preview")}</TabsTrigger>
           </TabsList>
           <TabsContent value="edit">
             <TipTapEditor content={contentHtml} onChange={handleEditorChange} />
@@ -208,13 +214,13 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
           <TabsContent value="preview">
             {isPreviewLoading ? (
               <div className="rounded-md border p-4 text-sm text-muted-foreground">
-                Rendering preview...
+                {t("templateEditor.rendering")}
               </div>
             ) : (
               <iframe
                 srcDoc={previewHtml ?? ""}
                 sandbox=""
-                title="Email preview"
+                title={t("templateEditor.previewTitle")}
                 className="h-[600px] w-full rounded-md border bg-white"
               />
             )}
@@ -225,14 +231,14 @@ export default function TemplateEditorForm({ initialData, templateId }: Props) {
       {/* Actions */}
       <div className="flex gap-3">
         <Button onClick={handleSave} disabled={isSaving}>
-          {isSaving ? "Saving..." : isEditing ? "Update Template" : "Save Template"}
+          {isSaving ? tInvoice("saving") : isEditing ? t("templateEditor.update") : t("templateEditor.save")}
         </Button>
         <Button
           type="button"
           variant="outline"
           onClick={() => router.push("/campaigns/templates")}
         >
-          Cancel
+          {tCommon("cancel")}
         </Button>
       </div>
     </div>

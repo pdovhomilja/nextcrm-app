@@ -46,3 +46,18 @@ it("shows the new status when the system marked the invoice overdue", () => {
   expect(html).not.toContain(" · ");
   expect(html).not.toMatch(/<p[ >](?:(?!<\/p>).)*<div/); // the badge is a div: inside a p it breaks hydration
 });
+
+it.each([
+  ["en", "Payment recorded"],
+  ["cz", "Platba zaznamenána"],
+  ["de", "Zahlung erfasst"],
+  ["uk", "Платіж записано"],
+  ["nb", "Betaling registrert"],
+  ["ar", "تم تسجيل الدفعة"],
+])("shows a payment entry in the viewer's language (%s)", (locale, label) => {
+  expect(htmlOf(locale, { action: "PAYMENT_ADDED" } as object)).toContain(label);
+});
+
+it("shows the date in the app time zone as YYYY-MM-DD HH:mm", () => {
+  expect(htmlOf("en", {})).toContain("2026-12-14 10:30");
+});

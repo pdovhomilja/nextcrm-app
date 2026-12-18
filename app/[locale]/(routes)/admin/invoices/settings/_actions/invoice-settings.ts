@@ -2,6 +2,8 @@
 
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import { zodErrorMap } from "@/i18n/zod-error-map";
 import { prismadb } from "@/lib/prisma";
 import {
   requireRole,
@@ -9,8 +11,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 
-const requiredStr = (label: string, max: number) =>
-  z.string().trim().min(1, `${label} is required`).max(max, `${label} must be ≤ ${max} chars`);
+const requiredStr = (max: number) => z.string().trim().min(1).max(max);
 
 const optionalStr = (max: number) =>
   z
@@ -21,14 +22,14 @@ const optionalStr = (max: number) =>
     .or(z.literal("").transform(() => null));
 
 const settingsSchema = z.object({
-  baseCurrency: z.string().length(3, "Currency must be a 3-letter code"),
+  baseCurrency: z.string().length(3),
   defaultSeriesId: z.uuid().nullable(),
   defaultTaxRateId: z.uuid().nullable(),
   defaultDueDays: z
-    .number({ error: "Default due days is required" })
-    .int("Must be a whole number")
-    .min(1, "Must be at least 1 day")
-    .max(365, "Must be at most 365 days"),
+    .number()
+    .int()
+    .min(1)
+    .max(365),
 
   bankName: optionalStr(200),
   bankAccount: optionalStr(100),
@@ -37,18 +38,18 @@ const settingsSchema = z.object({
   footerText: optionalStr(1000),
 
   // Required company identity fields
-  companyName: requiredStr("Company name", 200),
-  companyAddress: requiredStr("Street address", 300),
-  companyCity: requiredStr("City", 100),
-  companyZip: requiredStr("ZIP / postal code", 20),
-  companyCountry: requiredStr("Country", 100),
-  companyRegNo: requiredStr("Registration number", 50),
+  companyName: requiredStr(200),
+  companyAddress: requiredStr(300),
+  companyCity: requiredStr(100),
+  companyZip: requiredStr(20),
+  companyCountry: requiredStr(100),
+  companyRegNo: requiredStr(50),
 
   // Optional company fields
   companyVatId: optionalStr(50),
   companyTaxId: optionalStr(50),
   companyEmail: z
-    .email("Invalid email")
+    .email()
     .max(200)
     .nullable()
     .or(z.literal("").transform(() => null)),
@@ -75,7 +76,7 @@ export async function saveInvoiceSettings(
     throw e;
   }
 
-  const parsed = settingsSchema.safeParse(input);
+  const parsed = settingsSchema.safeParse(input, { error: zodErrorMap(await getTranslations("Validation")) });
   if (!parsed.success) {
     const fieldErrors: FieldErrors = {};
     for (const issue of parsed.error.issues) {
