@@ -27,6 +27,7 @@ import {
 import { getAccountById } from "@/actions/crm/accounts/get-account-by-id";
 import { createInvoice } from "@/actions/invoices/create-invoice";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 interface Product {
   id: string;
@@ -131,7 +132,7 @@ export function InvoiceForm({
     if (settings?.defaultDueDays) {
       const d = new Date();
       d.setDate(d.getDate() + settings.defaultDueDays);
-      return d.toISOString().split("T")[0];
+      return formatInAppTimeZone(d, "YYYY-MM-DD");
     }
     return "";
   });
