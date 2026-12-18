@@ -130,9 +130,9 @@ export function InvoiceForm({
       return new Date(initialData.dueDate).toISOString().split("T")[0];
     }
     if (settings?.defaultDueDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + settings.defaultDueDays);
-      return formatInAppTimeZone(d, "YYYY-MM-DD");
+      const d = new Date(formatInAppTimeZone(new Date(), "YYYY-MM-DD") + "T00:00:00Z");
+      d.setUTCDate(d.getUTCDate() + settings.defaultDueDays);
+      return d.toISOString().split("T")[0];
     }
     return "";
   });
