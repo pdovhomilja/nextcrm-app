@@ -1,5 +1,6 @@
 "use server";
 import { getSession } from "@/lib/auth-server";
+import { emailTranslator } from "@/lib/email-i18n";
 import { prismadb } from "@/lib/prisma";
 import { junctionTableHelpers } from "@/lib/junction-helpers";
 import { revalidatePath } from "next/cache";
@@ -111,10 +112,7 @@ export const addCommentToTask = async (data: {
               process.env.EMAIL_FROM +
               ">",
             to: user?.email!,
-            subject:
-              session.user.userLanguage === "en"
-                ? `New comment on task ${task.title}.`
-                : `Nový komentář k úkolu ${task.title}.`,
+            subject: emailTranslator(user?.userLanguage).t("taskComment.subject", { title: task.title }),
             text: "",
             react: NewTaskCommentEmail({
               commentFromUser: session.user.name!,

@@ -1,0 +1,205 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`InviteUser keeps its English and Czech text: cz 1`] = `
+"BYL(A) JSTE POZVÁN(A) KE SPOLUPRÁCI NA NĚČEM ÚŽASNÉM
+
+Dobrý den Eva,
+
+Adam Vás pozval ke spolupráci na
+
+NextCRM app:https://crm.example.test.
+
+Pro přijetí této pozvánky klikněte na tlačítko níže a přihlaste se pomocí své e-mailové adresy.
+
+Připojit se https://crm.example.test
+
+nebo zkopírujte a vložte tento odkaz do svého prohlížeče: https://crm.example.test
+
+----------------------------------------
+
+Toto pozvání bylo určeno pro Eva. Pokud jste toto pozvání neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`InviteUser keeps its English and Czech text: en 1`] = `
+"YOU HAVE BEEN INVITED TO COOPERATE ON SOMETHING SPECIAL
+
+Hello Eva,
+
+Adam has invited you to the
+
+NextCRM app:https://crm.example.test.
+
+To accept this invitation, click the button below and sign in with your email address.
+
+Join the team https://crm.example.test
+
+or copy and paste this URL into your browser: https://crm.example.test
+
+----------------------------------------
+
+This invitation was intended for Eva. If you were not expecting this invitation, you can ignore this email. If you are concerned about your account's safety, please reply to this email to get in touch with us."
+`;
+
+exports[`NewTaskComment keeps its English and Czech text: cz 1`] = `
+"NA ÚKOLU, KTERÝ SLEDUJETE, JE NOVÝ KOMENTÁŘ
+
+Dobrý den Eva,
+
+Adam zanechal(a) komentář v Projektu - (Boardu), který sledujete.
+
+Komentář: Looks good
+
+Podrobnosti najdete zde: https://crm.example.test/projects/tasks/viewtask/T1
+
+Zobrazit úkol https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+Tato zpráva byla určeno pro - Eva..Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`NewTaskComment keeps its English and Czech text: en 1`] = `
+"THERE IS NEW COMMENT ON TASK YOU ARE WATCHING
+
+Hello Eva,
+
+Adam has leave a comment in Project - (Board) you are watching.
+
+Comment: Looks good
+
+Details you can find here: https://crm.example.test/projects/tasks/viewtask/T1
+
+View task detail https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+This message was intended for - Eva..If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+`;
+
+exports[`NewTaskFromCRM keeps its English and Czech text: cz 1`] = `
+"NOVÝ ÚKOL Z MODULU CRM
+
+Dobrý den Eva,
+
+Adam vytvořil úkol a přiřadil vás k němu.
+
+Podrobnosti najdete zde: https://crm.example.test/projects/tasks/viewtask/T1
+
+Zobrazit úkol https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+Tato zpráva byla určeno pro - Eva..Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`NewTaskFromCRM keeps its English and Czech text: en 1`] = `
+"THERE IS NEW TASK FROM CRM MODULE
+
+Hello Eva,
+
+Adam has created a task and assign them to you.
+
+Details you can find here: https://crm.example.test/projects/tasks/viewtask/T1
+
+View task detail https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+This message was intended for - Eva..If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+`;
+
+exports[`NewTaskFromCRMToWatchers keeps its English and Czech text: cz 1`] = `
+"NOVÝ ÚKOL V MODULU CRM - ACCOUNTS, KDE JSTE POZOROVATEL
+
+Dobrý den Eva,
+
+Adam vytvořil úkol a my vás o tom informujeme protože sledujete tento Account.
+
+Podrobnosti najdete zde: https://crm.example.test/crm/tasks/viewtask/T1
+
+Zobrazit úkol https://crm.example.test/crm/tasks/viewtask/T1
+
+----------------------------------------
+
+Tato zpráva byla určeno pro - Eva..Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`NewTaskFromCRMToWatchers keeps its English and Czech text: en 1`] = `
+"THERE IS NEW TASK IN CRM - ACCOUNT WHERE YOU ARE WATCHER
+
+Hello Eva,
+
+Adam has created a task and we are notify you about that, because you are Account watcher.
+
+Details you can find here: https://crm.example.test/crm/tasks/viewtask/T1
+
+View task detail https://crm.example.test/crm/tasks/viewtask/T1
+
+----------------------------------------
+
+This message was intended for - Eva..If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+`;
+
+exports[`NewTaskFromProject keeps its English and Czech text: cz 1`] = `
+"NOVÝ ÚKOL Z MODULU PROJEKTY - SALES
+
+Dobrý den Eva,
+
+Adam vytvořil úkol a přiřadil vás k němu.
+
+Podrobnosti najdete zde: https://crm.example.test/projects/tasks/viewtask/T1
+
+Zobrazit úkol https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+Tato zpráva byla určeno pro - Eva..Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`NewTaskFromProject keeps its English and Czech text: en 1`] = `
+"THERE IS NEW TASK FROM PROJECT - SALES MODULE
+
+Hello Eva,
+
+Adam has created a task and assign them to you.
+
+Details you can find here: https://crm.example.test/projects/tasks/viewtask/T1
+
+View task detail https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+This message was intended for - Eva..If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+`;
+
+exports[`UpdatedTaskFromProject keeps its English and Czech text: cz 1`] = `
+"ÚKOL Z MODULU PROJEKTY - SALES - BYL AKTUALIZOVÁN
+
+Dobrý den Eva,
+
+Adam aktualizoval úkol a přiřadil vás k němu.
+
+Podrobnosti najdete zde: https://crm.example.test/projects/tasks/viewtask/T1
+
+Zobrazit úkol https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+Tato zpráva byla určeno pro - Eva..Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+`;
+
+exports[`UpdatedTaskFromProject keeps its English and Czech text: en 1`] = `
+"THERE IS A UPDATED TASK FROM PROJECT - SALES MODULE
+
+Hello Eva,
+
+Adam has updated a task and assigned to you.
+
+Details you can find here: https://crm.example.test/projects/tasks/viewtask/T1
+
+View task detail https://crm.example.test/projects/tasks/viewtask/T1
+
+----------------------------------------
+
+This message was intended for - Eva..If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
+`;

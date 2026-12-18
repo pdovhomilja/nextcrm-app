@@ -61,7 +61,8 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "NotificationEmails.inviteUser.appLabel"
   ],
   "de": [
     "RootLayout.title",

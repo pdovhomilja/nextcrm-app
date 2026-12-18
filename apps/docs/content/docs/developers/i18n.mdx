@@ -59,6 +59,13 @@ export function CancelButton() {
 }
 ```
 
+In a notification email, use the recipient's stored language, not the request's. `emailTranslator` from `lib/email-i18n.ts` reads the `NotificationEmails` namespace and falls back to English for a missing or unknown language; put its `lang` and `dir` on the template's `<Html>`:
+
+```tsx
+const { t, lang, dir } = emailTranslator(recipient.userLanguage);
+const subject = t("common.newTaskSubject", { title });
+```
+
 ## Right-to-left layout
 
 Arabic is laid out from right to left. `i18n/direction.ts` decides the direction of a locale; the root layout puts it on `<html dir>` and passes it to the Radix `DirectionProvider`, so menus, dialogs and keyboard navigation follow. Everything else is CSS:
@@ -70,7 +77,7 @@ Arabic is laid out from right to left. `i18n/direction.ts` decides the direction
 - Isolate a date, phone number or signed amount that follows translated text in the same element, or Arabic pages show `2026-01-15` as `15-01-2026`. Use `<bdi>` in JSX and `isolate(t("approved", { date }), date)` from `i18n/isolate.tsx` for a value inside a message. A plugin needs its own copy of `isolate`. Do not insert Unicode isolate characters: they end up in copied and exported text.
 - Charts stay left to right, like the other locales.
 
-Emails and generated PDFs do not use this layout and are not translated to Arabic.
+Emails and generated PDFs do not use this layout and are not translated to Arabic, except the notification emails (`NotificationEmails`), which are translated and set `dir="rtl"` on `<html>`.
 
 ## Add a string
 
@@ -126,6 +133,7 @@ Adding a new locale touches more than the message file. At minimum:
 - `locales/<code>.json`: a full copy of `en.json`, translated.
 - `prisma/schema.prisma`: add the code to the `Language` enum (used for `Users.userLanguage`), with a migration.
 - `components/SetLanguage.tsx` and `app/[locale]/(routes)/profile/components/LanguageForm.tsx`: add the option to the language pickers, and add the language label to every message file.
+- `lib/email-i18n.ts`: add the message file to `MESSAGES`, or notification emails to that language fall back to English.
 - `packages/plugin-sdk/src/types.ts` (`LOCALES`) and `scripts/plugins/generate-registry.mjs` (`LOCALES`): the plugin system lists the locales explicitly. Changing the SDK locale list changes what every plugin must ship.
 
 Search the code for an existing code such as `"uk"` to find any remaining places before you open the PR.

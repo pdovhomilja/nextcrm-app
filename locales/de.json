@@ -3181,5 +3181,64 @@
     "title": "Datenbox",
     "description": "Alles, was Sie über die Databox alias Datové schránky wissen müssen",
     "moduleContent": "Modulinhalt folgt hier"
+  },
+  "NotificationEmails": {
+    "common": {
+      "hello": "Guten Tag {username},",
+      "taskPreview": "Neue Aufgabe aus der App {app}",
+      "newTaskSubject": "Neue Aufgabe - {title}.",
+      "detailsHere": "Details finden Sie hier: ",
+      "viewTask": "Aufgabe anzeigen",
+      "intendedFor": "Diese Nachricht war bestimmt für - ",
+      "ignoreNotice": "Wenn Sie diese Nachricht nicht erwartet haben, können Sie diese E-Mail ignorieren. Wenn Sie Bedenken hinsichtlich der Sicherheit Ihres Kontos haben, antworten Sie bitte auf diese E-Mail, um mit uns in Kontakt zu treten."
+    },
+    "inviteUser": {
+      "preview": "Sie wurden von {invitedBy} in die NextCRM-App eingeladen",
+      "heading": "Sie wurden zur Zusammenarbeit an etwas Besonderem eingeladen",
+      "invitedYou": " hat Sie in die App",
+      "appLabel": " zur Zusammenarbeit eingeladen:",
+      "accept": "Um diese Einladung anzunehmen, klicken Sie auf die Schaltfläche unten und melden Sie sich mit Ihrer E-Mail-Adresse an.",
+      "button": "Dem Team beitreten",
+      "copyLink": "oder kopieren Sie diese URL und fügen Sie sie in Ihren Browser ein:",
+      "intendedFor": "Diese Einladung war bestimmt für ",
+      "ignoreNotice": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail ignorieren. Wenn Sie Bedenken hinsichtlich der Sicherheit Ihres Kontos haben, antworten Sie bitte auf diese E-Mail, um mit uns in Kontakt zu treten."
+    },
+    "taskComment": {
+      "subject": "Neuer Kommentar zur Aufgabe {title}.",
+      "preview": "Neuer Aufgabenkommentar aus der App {app}",
+      "heading": "Es gibt einen neuen Kommentar zu einer Aufgabe, die Sie beobachten",
+      "body": " hat einen Kommentar in einem Projekt (Board) hinterlassen, das Sie beobachten. ",
+      "commentLabel": "Kommentar: "
+    },
+    "newTaskCrm": {
+      "heading": "Neue Aufgabe aus dem CRM-Modul",
+      "body": " hat eine Aufgabe erstellt und Ihnen zugewiesen. "
+    },
+    "newTaskCrmWatchers": {
+      "heading": "Neue Aufgabe im CRM - Unternehmen, das Sie beobachten",
+      "body": " hat eine Aufgabe erstellt. Wir benachrichtigen Sie, weil Sie dieses Unternehmen beobachten. "
+    },
+    "newTaskProject": {
+      "heading": "Neue Aufgabe aus dem Projekt - {board}"
+    },
+    "updatedTask": {
+      "subject": "Aufgabe - {title} - wurde aktualisiert.",
+      "heading": "Eine Aufgabe im Projekt - {board} - wurde aktualisiert",
+      "body": " hat eine Aufgabe aktualisiert und Ihnen zugewiesen. "
+    },
+    "assigned": {
+      "lead": {
+        "subject": "Neuer Lead {name} wurde dem System hinzugefügt und Ihnen zugewiesen.",
+        "text": "Neuer Lead {name} wurde dem System hinzugefügt und Ihnen zugewiesen. Details finden Sie hier: {url}"
+      },
+      "contact": {
+        "subject": "Neuer Kontakt {name} wurde dem System hinzugefügt und Ihnen zugewiesen.",
+        "text": "Neuer Kontakt {name} wurde dem System hinzugefügt und Ihnen zugewiesen. Details finden Sie hier: {url}"
+      },
+      "opportunity": {
+        "subject": "Neue Verkaufschance {name} wurde dem System hinzugefügt und Ihnen zugewiesen.",
+        "text": "Neue Verkaufschance {name} wurde dem System hinzugefügt und Ihnen zugewiesen. Details finden Sie hier: {url}"
+      }
+    }
   }
 }

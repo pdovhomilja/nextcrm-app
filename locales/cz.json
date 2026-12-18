@@ -3181,5 +3181,64 @@
     "title": "Datové schránky",
     "description": "Vše, co potřebujete vědět o Databoxu neboli datových schránkách",
     "moduleContent": "Zde bude obsah modulu"
+  },
+  "NotificationEmails": {
+    "common": {
+      "hello": "Dobrý den {username},",
+      "taskPreview": "Nový úkolu z aplikace  {app}",
+      "newTaskSubject": "Nový úkol - {title}.",
+      "detailsHere": "Podrobnosti najdete zde: ",
+      "viewTask": "Zobrazit úkol",
+      "intendedFor": "Tato zpráva  byla určeno pro - ",
+      "ignoreNotice": "Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+    },
+    "inviteUser": {
+      "preview": "Byl jste pozván uživatelem {invitedBy} do aplikace NextCRM",
+      "heading": "Byl(a) jste pozván(a) ke spolupráci na něčem úžasném",
+      "invitedYou": " Vás pozval ke spolupráci na",
+      "appLabel": " app:",
+      "accept": "Pro přijetí této pozvánky klikněte na tlačítko níže a přihlaste se pomocí své e-mailové adresy.",
+      "button": "Připojit se",
+      "copyLink": "nebo zkopírujte a vložte tento odkaz do svého prohlížeče:",
+      "intendedFor": "Toto pozvání bylo určeno pro ",
+      "ignoreNotice": "Pokud jste toto pozvání neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
+    },
+    "taskComment": {
+      "subject": "Nový komentář k úkolu {title}.",
+      "preview": "Nový komentář k úkolu z aplikace  {app}",
+      "heading": "Na úkolu, který sledujete, je nový komentář",
+      "body": " zanechal(a) komentář v Projektu - (Boardu), který sledujete. ",
+      "commentLabel": "Komentář: "
+    },
+    "newTaskCrm": {
+      "heading": "Nový úkol z modulu CRM",
+      "body": " vytvořil úkol a přiřadil vás k němu. "
+    },
+    "newTaskCrmWatchers": {
+      "heading": "Nový úkol v modulu CRM - Accounts, kde jste pozorovatel",
+      "body": " vytvořil úkol a my vás o tom informujeme protože sledujete tento Account. "
+    },
+    "newTaskProject": {
+      "heading": "Nový úkol z modulu Projekty  - {board}"
+    },
+    "updatedTask": {
+      "subject": "Úkol - {title} - byl aktualizován.",
+      "heading": "Úkol z modulu Projekty  - {board} - byl aktualizován",
+      "body": " aktualizoval úkol a přiřadil vás k němu. "
+    },
+    "assigned": {
+      "lead": {
+        "subject": "Nová příležitost {name} byla přidána do systému a přidělena vám.",
+        "text": "Nová příležitost {name} byla přidána do systému a přidělena vám. Detaily naleznete zde: {url}"
+      },
+      "contact": {
+        "subject": "Nový kontakt {name} byla přidána do systému a přidělena vám.",
+        "text": "Nový kontakt {name} byla přidán do systému a přidělena vám. Detaily naleznete zde: {url}"
+      },
+      "opportunity": {
+        "subject": "Nová příležitost {name} byla přidána do systému a přidělena vám.",
+        "text": "Nová příležitost {name} byla přidána do systému a přidělena vám. Detaily naleznete zde: {url}"
+      }
+    }
   }
 }

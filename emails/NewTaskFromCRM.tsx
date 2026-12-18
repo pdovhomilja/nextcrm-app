@@ -16,6 +16,7 @@ import {
   Text,
 } from "@react-email/components";
 import * as React from "react";
+import { emailTranslator } from "@/lib/email-i18n";
 
 interface VercelInviteUserEmailProps {
   taskFromUser: string;
@@ -32,40 +33,28 @@ export const NewTaskFromCRMEmail = ({
   userLanguage,
   taskData,
 }: VercelInviteUserEmailProps) => {
-  const previewText =
-    userLanguage === "en"
-      ? `New task from ${process.env.NEXT_PUBLIC_APP_NAME} app`
-      : `Nový úkolu z aplikace  ${process.env.NEXT_PUBLIC_APP_NAME}`;
+  const { t, lang, dir } = emailTranslator(userLanguage);
+  const previewText = t("common.taskPreview", { app: process.env.NEXT_PUBLIC_APP_NAME ?? "" });
 
   return (
-    <Html>
+    <Html lang={lang} dir={dir}>
       <Head />
       <Preview>{previewText}</Preview>
       <Tailwind>
         <Body className="bg-white my-auto mx-auto font-sans">
           <Container className="border border-solid border-[#eaeaea] rounded my-[40px] mx-auto p-[20px] w-[465px]">
             <Heading className="text-black text-2xl font-normal text-center p-0 my-[30px] mx-0">
-              {userLanguage === "en"
-                ? "There is new task from CRM module"
-                : "Nový úkol z modulu CRM"}
+              {t("newTaskCrm.heading")}
             </Heading>
             <Text className="text-black text-sm leading-[24px]">
-              {userLanguage === "en"
-                ? `Hello ${username},`
-                : `Dobrý den ${username},`}
+              {t("common.hello", { username })}
             </Text>
             <Text className="text-black text-sm leading-[24px]">
               <strong>{taskFromUser}</strong>
-              {userLanguage === "en"
-                ? ` has created a task and assign them to you. `
-                : ` vytvořil úkol a přiřadil vás k němu. `}
+              {t("newTaskCrm.body")}
             </Text>
             <Text className="text-black text-sm leading-[24px]">
-              {userLanguage === "en"
-                ? `
-              Details you can find here: `
-                : `
-              Podrobnosti najdete zde: `}
+              {t("common.detailsHere")}
 
               <strong>{`${process.env.NEXT_PUBLIC_APP_URL}/projects/tasks/viewtask/${taskData.id}`}</strong>
             </Text>
@@ -74,19 +63,15 @@ export const NewTaskFromCRMEmail = ({
                 className="bg-slate-800 rounded-md text-white  py-3 px-4 text-xs font-semibold no-underline text-center"
                 href={`${process.env.NEXT_PUBLIC_APP_URL}/projects/tasks/viewtask/${taskData.id}`}
               >
-                {userLanguage === "en" ? "View task detail" : "Zobrazit úkol"}
+                {t("common.viewTask")}
               </Button>
             </Section>
             <Hr className="border border-solid border-[#eaeaea] my-[26px] mx-0 w-full" />
             <Text className="text-[#666666] text-xs leading-[24px]">
-              {userLanguage === "en"
-                ? `This message was intended for - `
-                : `Tato zpráva  byla určeno pro - `}
+              {t("common.intendedFor")}
               <span className="text-black">{username}</span>.
               <span className="text-black"></span>.
-              {userLanguage === "en"
-                ? "If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
-                : "Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."}
+              {t("common.ignoreNotice")}
             </Text>
           </Container>
         </Body>
