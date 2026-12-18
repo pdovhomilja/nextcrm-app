@@ -1,9 +1,9 @@
 import { prismadb } from "@/lib/prisma";
-import { OPEN_STATUSES, startOfUtcDay } from "@/lib/invoices/overdue";
+import { OPEN_STATUSES, overdueWhere } from "@/lib/invoices/overdue";
 
 /**
  * Marks unpaid invoices whose due date has passed as OVERDUE and records it in their activity, without an actor.
- * Credit notes and proformas are not a debt of the customer, so they are never overdue.
+ * Which invoices count is in `overdueWhere`; the invoice list highlights the same ones.
  *
  * The conditions are in the UPDATE itself: a payment or a second run that gets there first wins, and the row is
  * left alone. One UPDATE per status, because the activity records which status the invoice had.
@@ -14,12 +14,7 @@ export async function markOverdueInvoices(now: Date): Promise<number> {
     marked += await prismadb.$transaction(
       async (tx) => {
         const invoices = await tx.invoices.updateManyAndReturn({
-          where: {
-            type: "INVOICE",
-            status: from,
-            dueDate: { lt: startOfUtcDay(now) },
-            balanceDue: { gt: 0 },
-          },
+          where: overdueWhere(from, now),
           data: { status: "OVERDUE" },
           select: { id: true },
         });

@@ -8,7 +8,7 @@ import { InvoicesTable } from "@/app/[locale]/(routes)/invoices/components/invoi
 
 const invoice = {
   id: "i1", number: "1", type: "INVOICE", status: "ISSUED", issueDate: "2026-03-05T00:00:00.000Z", dueDate: "2026-03-19T23:30:00.000Z",
-  grandTotal: "10", currency: "CZK", account: null, series: null,
+  grandTotal: "10", balanceDue: "10", currency: "CZK", account: null, series: null,
 };
 
 it("shows the stored day whatever the time zone of the server or the browser", () => {

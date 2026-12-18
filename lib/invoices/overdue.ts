@@ -7,9 +7,42 @@ export function startOfUtcDay(now: Date): Date {
 }
 
 /**
- * Due dates are calendar days kept as UTC times, at any hour: the form stores midnight, issuing adds the
- * default due days to the current time. So compare days: an invoice due today is not late yet.
+ * Due dates are calendar days kept as UTC midnight of the day (invoices issued before Dec 2026 may carry another
+ * hour: issuing then added the default due days to the current time). So compare days: an invoice due today is not
+ * late yet.
  */
 export function isPastDue(dueDate: Date | string, now: Date): boolean {
   return new Date(dueDate) < startOfUtcDay(now);
+}
+
+/** Only invoices are a debt of the customer: credit notes and proformas are never overdue. */
+export const OVERDUE_TYPE = "INVOICE";
+
+/**
+ * The invoices the daily job marks OVERDUE, as a Prisma filter for one of the open statuses: an invoice with money
+ * still owed, due before today. `isOverdue` below is the same rule for one row; a test runs both on the same rows.
+ */
+export function overdueWhere(status: (typeof OPEN_STATUSES)[number], now: Date) {
+  return { type: OVERDUE_TYPE, status, dueDate: { lt: startOfUtcDay(now) }, balanceDue: { gt: 0 } } as const;
+}
+
+export interface OverdueRow {
+  type: string;
+  status: string;
+  dueDate: Date | string | null;
+  /** A Prisma Decimal, or the string it turns into on its way to the browser. */
+  balanceDue: { toString(): string } | null;
+}
+
+const UNPAID_STATUSES: readonly string[] = [...OPEN_STATUSES, "OVERDUE"];
+
+/** Whether an invoice is overdue, or will be at the job's next run: what the invoice list shows in red. */
+export function isOverdue(row: OverdueRow, now: Date): boolean {
+  return (
+    row.type === OVERDUE_TYPE &&
+    UNPAID_STATUSES.includes(row.status) &&
+    row.dueDate != null &&
+    isPastDue(row.dueDate, now) &&
+    Number(row.balanceDue) > 0
+  );
 }
