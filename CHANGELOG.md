@@ -5,6 +5,22 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.0.0...v1.1.0) (2026-12-18)
+
+
+### Added
+
+* **invoices:** mark unpaid invoices overdue once a day ([#620](https://github.com/pdovhomilja/nextcrm-app/issues/620)) ([879d07e](https://github.com/pdovhomilja/nextcrm-app/commit/879d07e5ca0ff2a7bfacad5c8847f7b454bc0002)), closes [#171](https://github.com/pdovhomilja/nextcrm-app/issues/171)
+* **invoices:** payment reminders for overdue invoices ([#635](https://github.com/pdovhomilja/nextcrm-app/issues/635)) ([4a3bfff](https://github.com/pdovhomilja/nextcrm-app/commit/4a3bfff42b0521cd6c44dfd537ab73a3fca67dfa)), closes [#171](https://github.com/pdovhomilja/nextcrm-app/issues/171)
+
+
+### Fixed
+
+* **invoices:** date an issued invoice with today's day in the app's time zone ([#637](https://github.com/pdovhomilja/nextcrm-app/issues/637)) ([0b6da93](https://github.com/pdovhomilja/nextcrm-app/commit/0b6da93bb1f1435c89865fd4092252e7179c25a2))
+* **invoices:** highlight overdue rows by the rules of the overdue job ([#636](https://github.com/pdovhomilja/nextcrm-app/issues/636)) ([351937e](https://github.com/pdovhomilja/nextcrm-app/commit/351937e5bb4a68d2e987d2d1e8d0230086dbfc3f))
+* **invoices:** prefill payment date and due date in the app's time zone ([#634](https://github.com/pdovhomilja/nextcrm-app/issues/634)) ([3743b73](https://github.com/pdovhomilja/nextcrm-app/commit/3743b735757607c0ae51f3f2965628f76f3afbd2))
+* **invoices:** show issue and due dates on the invoice detail as the UTC day ([#632](https://github.com/pdovhomilja/nextcrm-app/issues/632)) ([2721b35](https://github.com/pdovhomilja/nextcrm-app/commit/2721b351377dd172ae2a9a7c7801d338f1af4c42))
+
 ## [1.0.0](https://github.com/pdovhomilja/nextcrm-app/compare/v0.51.0...v1.0.0) (2026-12-17)
 
 
