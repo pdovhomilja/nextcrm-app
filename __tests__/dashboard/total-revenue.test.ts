@@ -2,8 +2,8 @@
  * Dashboard "Total revenue" card. DB-backed: CI runs it in the integration job.
  *
  * Revenue = money received: paidTotal of INVOICE minus paidTotal of
- * CREDIT_NOTE, only in status ISSUED, PARTIALLY_PAID or PAID, converted to
- * the display currency like "Expected revenue". The real action runs against
+ * CREDIT_NOTE, only in status ISSUED, PARTIALLY_PAID, OVERDUE or PAID,
+ * converted to the display currency like "Expected revenue". The real action runs against
  * Postgres with only the session mocked. Fixture currencies are random codes
  * so other suites' invoices in the shared DB never land in the totals.
  */
@@ -86,9 +86,10 @@ beforeAll(async () => {
   await invoice({ status: "PAID", paid: 100 });
   await invoice({ status: "PARTIALLY_PAID", paid: 30 });
   await invoice({ status: "ISSUED", paid: 7 });
+  await invoice({ status: "OVERDUE", paid: 11 }); // partly paid, then past its due date
   await invoice({ type: "CREDIT_NOTE", status: "PAID", paid: 20 });
   // Not counted: other statuses, proforma, cancelled credit note.
-  for (const status of ["DRAFT", "SENT", "OVERDUE", "CANCELLED", "DISPUTED", "REFUNDED", "WRITTEN_OFF"]) {
+  for (const status of ["DRAFT", "SENT", "CANCELLED", "DISPUTED", "REFUNDED", "WRITTEN_OFF"]) {
     await invoice({ status, paid: 1000 });
   }
   await invoice({ type: "PROFORMA", status: "PAID", paid: 1000 });
@@ -119,8 +120,8 @@ afterAll(async () => {
 describe("getTotalRevenue", () => {
   it("sums money received on invoices, minus credit notes, in counted statuses only", async () => {
     signInAs(U.rep);
-    // 100 + 30 + 7 - 20
-    expect(await getTotalRevenue(MAIN)).toBe(117);
+    // 100 + 30 + 7 + 11 - 20
+    expect(await getTotalRevenue(MAIN)).toBe(128);
   });
 
   it("converts each currency to the display currency; no rate adds the amount as is", async () => {

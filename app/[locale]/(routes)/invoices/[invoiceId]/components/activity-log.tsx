@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { isolate } from "@/i18n/isolate";
+import { StatusBadge } from "../../components/status-badge";
 
 interface Activity {
   id: string;
@@ -20,6 +21,7 @@ const ACTION_KEYS = {
   CREATED: "activityCreated",
   ISSUED: "issued",
   SENT: "activitySent",
+  EMAIL_SENT: "activitySent",
   PAYMENT_ADDED: "activityPaymentAdded",
   PAYMENT_DELETED: "activityPaymentDeleted",
   CANCELLED: "cancelled",
@@ -44,13 +46,19 @@ export function ActivityLog({ activities }: ActivityLogProps) {
         <div key={a.id} className="flex items-start gap-3">
           <div className="w-2 h-2 mt-2 rounded-full bg-primary flex-shrink-0" />
           <div className="text-sm">
-            <p className="font-medium">
+            <div className="font-medium">
               {a.action === "PDF_REGENERATED"
                 ? t("title")
                 : a.action in ACTION_KEYS
                   ? td(ACTION_KEYS[a.action as keyof typeof ACTION_KEYS])
                   : a.action}
-            </p>
+              {a.action === "STATUS_CHANGED" && typeof a.meta?.to === "string" && (
+                <>
+                  {" "}
+                  <StatusBadge status={a.meta.to} />
+                </>
+              )}
+            </div>
             <p className="text-muted-foreground text-xs">
               <bdi>{formatInAppTimeZone(a.createdAt, "YYYY-MM-DD HH:mm")}</bdi>
               {a.actor?.name && (

@@ -20,3 +20,20 @@ it("shows the stored day whatever the time zone of the server or the browser", (
   expect(html).toContain("19. 3. 2026");
   expect(format.mock.calls.map(([, options]) => options?.timeZone)).toEqual(["UTC", "UTC"]);
 });
+
+it("highlights an invoice from the day after its due date, not on the day itself", () => {
+  const highlighted = (now: string) => {
+    jest.useFakeTimers({ now: new Date(now) });
+    try {
+      return renderToStaticMarkup(
+        <NextIntlClientProvider locale="cs" timeZone="UTC" messages={{}}>
+          <InvoicesTable invoices={[{ ...invoice, dueDate: "2026-03-19T00:00:00.000Z" }]} />
+        </NextIntlClientProvider>,
+      ).includes("bg-red-50");
+    } finally {
+      jest.useRealTimers();
+    }
+  };
+  expect(highlighted("2026-03-19T23:00:00Z")).toBe(false);
+  expect(highlighted("2026-03-20T00:00:00Z")).toBe(true);
+});

@@ -84,6 +84,7 @@ Pausing a campaign (UI or MCP `campaigns_pause`) sends `campaigns/paused` with i
 | `crm-kill-rule` | `0 6 * * *` | Closes stale opportunities |
 | `crm-recycle-targets` | `30 6 * * *` | Recycles targets whose sequence ended |
 | `crm-renewal-reminders` | `0 7 * * 1` | Creates renewal reminder tasks |
+| `invoices-mark-overdue` | `0 12 * * *` | Marks unpaid invoices past their due date as `OVERDUE` |
 | `ecb-sync-exchange-rates` | `0 17 * * 1-5` | Fetches ECB exchange rates |
 
 Plugin functions are added at runtime with ids `plugin-<id>-cron-<slug>`, `plugin-<id>-on-<slug>` and `plugin-<id>-after`.

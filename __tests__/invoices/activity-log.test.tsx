@@ -39,6 +39,14 @@ it("shows only the new file when the invoice had no PDF before", () => {
   expect(html).not.toContain("Previous file");
 });
 
+it("shows the new status when the system marked the invoice overdue", () => {
+  const html = htmlOf("en", { action: "STATUS_CHANGED", meta: { from: "SENT", to: "OVERDUE" }, actor: null } as object);
+  expect(html).toContain("Status changed");
+  expect(html).toContain("Overdue");
+  expect(html).not.toContain(" · ");
+  expect(html).not.toMatch(/<p[ >](?:(?!<\/p>).)*<div/); // the badge is a div: inside a p it breaks hydration
+});
+
 it.each([
   ["en", "Payment recorded"],
   ["cz", "Platba zaznamenána"],

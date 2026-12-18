@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/table";
 import { StatusBadge } from "./status-badge";
 import { cn } from "@/lib/utils";
+import { isPastDue } from "@/lib/invoices/overdue";
 
 interface Invoice {
   id: string;
@@ -128,7 +129,7 @@ export function InvoicesTable({
       inv.dueDate &&
       ["ISSUED", "SENT", "PARTIALLY_PAID"].includes(inv.status)
     ) {
-      return new Date(inv.dueDate) < new Date();
+      return isPastDue(inv.dueDate, new Date());
     }
     return false;
   };

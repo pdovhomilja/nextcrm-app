@@ -21,6 +21,7 @@ import { toast } from "sonner";
 import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { InvoiceActions } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/invoice-actions";
+import { SendEmailDialog } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog";
 import InvoiceDetailPage from "@/app/[locale]/(routes)/invoices/[invoiceId]/page";
 import { getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
 import { Button } from "@/components/ui/button";
@@ -61,4 +62,10 @@ it.each([
   expect(toast.error).toHaveBeenCalledWith("notDraft");
   expect(toast.success).not.toHaveBeenCalled();
   expect(refresh).toHaveBeenCalled();
+});
+
+it.each([["ISSUED", true], ["SENT", true], ["OVERDUE", true], ["PAID", false]])("offers Send by Email on %s: %s", (status, offered) => {
+  const actions = InvoiceActions({ invoiceId: "i1", status, balanceDue: "0", currency: "EUR" });
+  const types = [actions.props.children].flat(2).map((child: ReactElement | false) => child && child.type);
+  expect(types.includes(SendEmailDialog)).toBe(offered);
 });
