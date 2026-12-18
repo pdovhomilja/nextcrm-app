@@ -14,6 +14,7 @@ import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 import { serializeDecimals } from "@/lib/serialize-decimals";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 
 /** Postgres refused the transaction because another one changed what it read: P2034, or at commit straight from the driver. */
 function isWriteConflict(err: unknown): boolean {
@@ -108,12 +109,12 @@ export async function issueInvoice(raw: unknown) {
         });
       }
 
-      const issueDate = input.issueDate ?? new Date();
+      // Calendar dates are kept as UTC midnight of the day; today is the day in the app's time zone
+      const issueDate = input.issueDate ?? new Date(`${formatInAppTimeZone(new Date(), "YYYY-MM-DD")}T00:00:00Z`);
       const taxableSupplyDate = input.taxableSupplyDate ?? issueDate;
-      const dueDate =
-        input.dueDate ??
-        invoice.dueDate ??
-        new Date(issueDate.getTime() + settings.defaultDueDays * 24 * 60 * 60 * 1000);
+      const defaultDueDate = new Date(issueDate);
+      defaultDueDate.setUTCDate(defaultDueDate.getUTCDate() + settings.defaultDueDays);
+      const dueDate = input.dueDate ?? invoice.dueDate ?? defaultDueDate;
 
       // Only if still the draft read above: someone may have issued or edited it since
       const updated = await tx.invoices.update({

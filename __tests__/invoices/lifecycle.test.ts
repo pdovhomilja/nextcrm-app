@@ -250,6 +250,37 @@ describe("Invoice lifecycle", () => {
     expect(fresh.fxRateToBase).toBeTruthy();
   });
 
+  it("dates an invoice issued just after midnight in Prague with the Prague day", async () => {
+    const draft = await createInvoice(draftPayload());
+    createdInvoiceIds.push(draft.id);
+    const settings = await prismadb.invoice_Settings.findFirstOrThrow();
+    const defaultDueDays = settings.defaultDueDays;
+    await prismadb.invoice_Settings.update({ where: { id: settings.id }, data: { defaultDueDays: 14 } });
+    // 2 March, 00:30 in Prague; still 1 March in UTC. Only Date is faked: the DB driver needs real timers.
+    jest.useFakeTimers({
+      now: new Date("2026-03-01T23:30:00Z"),
+      doNotFake: ["nextTick", "setImmediate", "clearImmediate", "setTimeout", "clearTimeout", "setInterval",
+        "clearInterval", "queueMicrotask", "hrtime", "performance"],
+    });
+    jest.mocked(renderInvoicePdf).mockClear();
+    try {
+      const issued = await issueInvoice({ invoiceId: draft.id });
+      if ("error" in issued) throw new Error(issued.error);
+
+      expect(new Date(issued.issueDate!).toISOString()).toBe("2026-03-02T00:00:00.000Z");
+      expect(new Date(issued.taxableSupplyDate!).toISOString()).toBe("2026-03-02T00:00:00.000Z");
+      expect(new Date(issued.dueDate!).toISOString()).toBe("2026-03-16T00:00:00.000Z");
+      expect(jest.mocked(renderInvoicePdf).mock.calls[0][0]).toMatchObject({
+        issueDate: "2026-03-02",
+        taxableSupplyDate: "2026-03-02",
+        dueDate: "2026-03-16",
+      });
+    } finally {
+      jest.useRealTimers();
+      await prismadb.invoice_Settings.update({ where: { id: settings.id }, data: { defaultDueDays } });
+    }
+  });
+
   it("leaves the draft untouched when the exchange rate is unavailable", async () => {
     const draft = await createInvoice(draftPayload());
     createdInvoiceIds.push(draft.id);
