@@ -5,8 +5,13 @@ import resendHelper from "@/lib/resend";
 const RETRY_DELAY_MS = 1000;
 const TRY_LIMIT_MS = 10_000;
 
-/** `reason` is "not_configured", "send_failed" or the name of Resend's error. */
-export type Delivery = { sent: true } | { sent: false; reason: string };
+/**
+ * `reason` is "not_configured", "send_failed" or the name of Resend's error. `refused` is true only when the mail
+ * certainly did not go out and sending it again soon gets the same answer: nothing is configured, or Resend refused
+ * it with a 4xx other than a timeout (408), a rate limit or a concurrent request with the same key. Otherwise, such
+ * as with no answer or a 5xx, the mail may be out or may go through on another try.
+ */
+export type Delivery = { sent: true } | { sent: false; reason: string; refused: boolean };
 
 /**
  * Sends one email through Resend and never throws. Resend answers a refused message with { error } instead of
@@ -25,7 +30,7 @@ export async function deliver(
   const resend = options.resend ?? (await resendHelper().catch(() => null));
   const result: Delivery = resend
     ? await trySend(tag, resend, mail, options.idempotencyKey ?? randomUUID())
-    : { sent: false, reason: "not_configured" };
+    : { sent: false, reason: "not_configured", refused: true };
   if (!result.sent) console.error(`[${tag}] email not sent: ${result.reason}`);
   return result;
 }
@@ -54,8 +59,17 @@ async function trySend(
       console.warn(`[${tag}] email counted as sent: Resend already has an email with this key`);
       return { sent: true };
     }
-    return { sent: false, reason: error?.name || "send_failed" };
+    return { sent: false, reason: error?.name || "send_failed", refused: isRefusal(error) };
   } catch {
-    return { sent: false, reason: "send_failed" };
+    return { sent: false, reason: "send_failed", refused: false };
   }
+}
+
+/** Resend answered and said no, for a reason that another try in a few minutes does not change. */
+function isRefusal(error: { name?: string; statusCode?: number | null } | null): boolean {
+  const status = error?.statusCode;
+  return (
+    typeof status === "number" && status >= 400 && status < 500 && status !== 408 &&
+    error?.name !== "rate_limit_exceeded" && error?.name !== "concurrent_idempotent_requests"
+  );
 }

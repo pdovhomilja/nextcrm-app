@@ -25,7 +25,19 @@ export const invoicesPaymentReminders = inngest.createFunction(
       // Steps of their own: a retry repeats only the one that failed, and Resend knows
       // the key of a mail it already accepted.
       if (!(await step.run(`claim-${id}`, () => claimReminder(reminder)))) continue;
-      const mail = await step.run(`send-${id}`, () => sendReminder(reminder));
+      let mail;
+      try {
+        mail = await step.run(`send-${id}`, () => sendReminder(reminder));
+      } catch (err) {
+        // Out of retries without a clear answer: the mail may be out, so the reminder stays taken and is not sent
+        // again. Not counted either, because nobody knows. The others in the run still go. Logged in a step, as
+        // the code between steps runs again for each later one.
+        const reason = (err as Error).message;
+        await step.run(`unconfirmed-${id}`, () => {
+          console.error(`[INVOICE_REMINDER] reminder of invoice ${id} not confirmed, not sent again: ${reason}`);
+        });
+        continue;
+      }
       if (mail) {
         await step.run(`record-${id}`, () => recordReminder(reminder, mail));
         sent++;
