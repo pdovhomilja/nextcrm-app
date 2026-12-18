@@ -3181,5 +3181,64 @@
     "title": "Databox",
     "description": "Allt du behöver veta om Databox, även känt som Datové schránky",
     "moduleContent": "Modulinnehåll här"
+  },
+  "NotificationEmails": {
+    "common": {
+      "hello": "Hej {username},",
+      "taskPreview": "Ny uppgift från appen {app}",
+      "newTaskSubject": "Ny uppgift - {title}.",
+      "detailsHere": "Detaljer hittar du här: ",
+      "viewTask": "Visa uppgiften",
+      "intendedFor": "Det här meddelandet var avsett för - ",
+      "ignoreNotice": "Om du inte väntade dig det här meddelandet kan du bortse från e-postmeddelandet. Om du är orolig för ditt kontos säkerhet kan du svara på det här e-postmeddelandet för att kontakta oss."
+    },
+    "inviteUser": {
+      "preview": "Du har bjudits in av {invitedBy} till NextCRM-appen",
+      "heading": "Du har bjudits in att samarbeta kring något särskilt",
+      "invitedYou": " har bjudit in dig att samarbeta i appen",
+      "appLabel": ":",
+      "accept": "Klicka på knappen nedan och logga in med din e-postadress för att acceptera inbjudan.",
+      "button": "Gå med i teamet",
+      "copyLink": "eller kopiera den här adressen och klistra in den i webbläsaren:",
+      "intendedFor": "Den här inbjudan var avsedd för ",
+      "ignoreNotice": "Om du inte väntade dig den här inbjudan kan du bortse från e-postmeddelandet. Om du är orolig för ditt kontos säkerhet kan du svara på det här e-postmeddelandet för att kontakta oss."
+    },
+    "taskComment": {
+      "subject": "Ny kommentar på uppgiften {title}.",
+      "preview": "Ny uppgiftskommentar från appen {app}",
+      "heading": "Det finns en ny kommentar på en uppgift som du följer",
+      "body": " har lämnat en kommentar i ett projekt (tavla) som du följer. ",
+      "commentLabel": "Kommentar: "
+    },
+    "newTaskCrm": {
+      "heading": "Ny uppgift från CRM-modulen",
+      "body": " har skapat en uppgift och tilldelat den till dig. "
+    },
+    "newTaskCrmWatchers": {
+      "heading": "Ny uppgift i CRM - företag som du följer",
+      "body": " har skapat en uppgift. Vi meddelar dig eftersom du följer det här företaget. "
+    },
+    "newTaskProject": {
+      "heading": "Ny uppgift från projektet - {board}"
+    },
+    "updatedTask": {
+      "subject": "Uppgift - {title} - har uppdaterats.",
+      "heading": "En uppgift i projektet - {board} - har uppdaterats",
+      "body": " har uppdaterat en uppgift och tilldelat den till dig. "
+    },
+    "assigned": {
+      "lead": {
+        "subject": "Nytt lead {name} har lagts till i systemet och tilldelats dig.",
+        "text": "Nytt lead {name} har lagts till i systemet och tilldelats dig. Detaljer hittar du här: {url}"
+      },
+      "contact": {
+        "subject": "Ny kontakt {name} har lagts till i systemet och tilldelats dig.",
+        "text": "Ny kontakt {name} har lagts till i systemet och tilldelats dig. Detaljer hittar du här: {url}"
+      },
+      "opportunity": {
+        "subject": "Ny affärsmöjlighet {name} har lagts till i systemet och tilldelats dig.",
+        "text": "Ny affärsmöjlighet {name} har lagts till i systemet och tilldelats dig. Detaljer hittar du här: {url}"
+      }
+    }
   }
 }

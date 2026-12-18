@@ -23,8 +23,8 @@ export const createTask = async (data: {
   account: string;
   dueDateAt?: Date;
 }) => {
-  // getSession stays for the notification-email fields (name, userLanguage)
-  // that the AuthzUser does not carry.
+  // getSession stays for the sender's name in the notification email, which the
+  // AuthzUser does not carry; the email's language is the recipient's.
   const session = await getSession({ partner: true });
   if (!session) return { error: "Unauthorized" };
 

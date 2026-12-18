@@ -133,6 +133,7 @@ Adding a new locale touches more than the message file. At minimum:
 - `locales/<code>.json`: a full copy of `en.json`, translated.
 - `prisma/schema.prisma`: add the code to the `Language` enum (used for `Users.userLanguage`), with a migration.
 - `components/SetLanguage.tsx` and `app/[locale]/(routes)/profile/components/LanguageForm.tsx`: add the option to the language pickers, and add the language label to every message file.
+- `lib/email-i18n.ts`: add the message file to `MESSAGES`, or notification emails to that language fall back to English.
 - `packages/plugin-sdk/src/types.ts` (`LOCALES`) and `scripts/plugins/generate-registry.mjs` (`LOCALES`): the plugin system lists the locales explicitly. Changing the SDK locale list changes what every plugin must ship.
 
 Search the code for an existing code such as `"uk"` to find any remaining places before you open the PR.

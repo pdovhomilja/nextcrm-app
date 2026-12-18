@@ -32,24 +32,32 @@ const emails: Record<string, (userLanguage: string) => React.ReactElement> = {
 };
 
 // One sentence per mail and language, written by hand from the translation.
-const expected: Record<string, Record<"de" | "ar", string>> = {
+const expected: Record<string, Record<"de" | "ar" | "sv", string>> = {
   InviteUser: {
     de: "Sie wurden zur Zusammenarbeit an etwas Besonderem eingeladen",
     ar: "تمت دعوتكم للتعاون في شيء مميز",
+    sv: "Du har bjudits in att samarbeta kring något särskilt",
   },
   NewTaskComment: {
     de: "Es gibt einen neuen Kommentar zu einer Aufgabe, die Sie beobachten",
     ar: "يوجد تعليق جديد على مهمة تتابعونها",
+    sv: "Det finns en ny kommentar på en uppgift som du följer",
   },
-  NewTaskFromCRM: { de: "Neue Aufgabe aus dem CRM-Modul", ar: "مهمة جديدة من وحدة CRM" },
+  NewTaskFromCRM: { de: "Neue Aufgabe aus dem CRM-Modul", ar: "مهمة جديدة من وحدة CRM", sv: "Ny uppgift från CRM-modulen" },
   NewTaskFromCRMToWatchers: {
     de: "Neue Aufgabe im CRM - Unternehmen, das Sie beobachten",
     ar: "مهمة جديدة في CRM - شركة تتابعونها",
+    sv: "Ny uppgift i CRM - företag som du följer",
   },
-  NewTaskFromProject: { de: "Neue Aufgabe aus dem Projekt - Sales", ar: "مهمة جديدة من المشروع - Sales" },
+  NewTaskFromProject: {
+    de: "Neue Aufgabe aus dem Projekt - Sales",
+    ar: "مهمة جديدة من المشروع - Sales",
+    sv: "Ny uppgift från projektet - Sales",
+  },
   UpdatedTaskFromProject: {
     de: "Eine Aufgabe im Projekt - Sales - wurde aktualisiert",
     ar: "تم تحديث مهمة في المشروع - Sales",
+    sv: "En uppgift i projektet - Sales - har uppdaterats",
   },
 };
 
@@ -75,6 +83,21 @@ describe.each(Object.keys(emails))("%s", (name) => {
     expect(body).toContain("Guten Tag Eva,");
   });
 
+  if (name === "InviteUser") {
+    it("has a grammatical German invitation sentence", async () => {
+      // The sentence spans two paragraphs of the template, as in English.
+      const body = (await text(email("de"))).replace(/\s+/g, " ");
+      expect(body).toContain("Adam hat Sie in die App NextCRM zur Zusammenarbeit eingeladen:https://crm.example.test.");
+    });
+  }
+
+  it("is Swedish for a Swedish recipient", async () => {
+    const body = await html(email("sv"));
+    expect(body).toContain(expected[name].sv);
+    expect(body).toContain("Hej Eva,");
+    expect(body).toMatch(/<html[^>]*dir="ltr"[^>]*lang="sv"/);
+  });
+
   it("is Arabic, right to left, for an Arabic recipient", async () => {
     const body = await html(email("ar"));
     expect(body).toContain(expected[name].ar);
@@ -94,6 +117,8 @@ describe("subjects", () => {
     expect(emailTranslator("cz").t("common.newTaskSubject", { title: "X" })).toBe("Nový úkol - X.");
     expect(emailTranslator("en").t("taskComment.subject", { title: "X" })).toBe("New comment on task X.");
     expect(emailTranslator("uk").t("updatedTask.subject", { title: "X" })).toBe("Завдання - X - оновлено.");
+    expect(emailTranslator("sv").t("common.newTaskSubject", { title: "X" })).toBe("Ny uppgift - X.");
+    expect(emailTranslator("toString").lang).toBe("en");
     expect(emailTranslator("xx").t("updatedTask.subject", { title: "X" })).toBe("Task - X - was updated.");
     expect(emailTranslator(null).lang).toBe("en");
     expect(emailTranslator("cz").lang).toBe("cs");

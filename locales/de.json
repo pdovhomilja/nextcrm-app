@@ -3195,8 +3195,8 @@
     "inviteUser": {
       "preview": "Sie wurden von {invitedBy} in die NextCRM-App eingeladen",
       "heading": "Sie wurden zur Zusammenarbeit an etwas Besonderem eingeladen",
-      "invitedYou": " hat Sie zur Zusammenarbeit eingeladen in der App",
-      "appLabel": ":",
+      "invitedYou": " hat Sie in die App",
+      "appLabel": " zur Zusammenarbeit eingeladen:",
       "accept": "Um diese Einladung anzunehmen, klicken Sie auf die Schaltfläche unten und melden Sie sich mit Ihrer E-Mail-Adresse an.",
       "button": "Dem Team beitreten",
       "copyLink": "oder kopieren Sie diese URL und fügen Sie sie in Ihren Browser ein:",
