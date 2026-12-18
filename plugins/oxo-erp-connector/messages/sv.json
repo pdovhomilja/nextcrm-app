@@ -1,0 +1,131 @@
+{
+  "name": "OXO ERP-koppling",
+  "admin": {
+    "test": "Testa anslutning",
+    "syncNow": "Synkronisera nu",
+    "loadLists": "Hämta prislistor",
+    "queued": "Lagt i kö: startar inom 5 minuter.",
+    "listsLoaded": "Hämtade {count, plural, one {# prislista} other {# prislistor}} från OXO ERP.",
+    "running": "En synkronisering pågår redan.",
+    "connected": "Ansluten till OXO ERP ({lists, plural, one {# aktiv prislista} other {# aktiva prislistor}}).",
+    "dryRun": "Testkörning är aktiverad: synkroniseringen rapporterar bara vad den skulle ändra. Läs rapporten nedan och stäng sedan av testkörning i inställningarna.",
+    "lastRun": "Senaste körning",
+    "never": "inte ännu",
+    "nextRun": "Nästa körning",
+    "failed": "Misslyckades: {error}",
+    "customerCounts": "Kunder: {linked} redan kopplade, {number} matchade via IČO, {vat} via DIČ, {name} via namn och postnummer, {created} nya, {updated} uppdaterade, {conflicts} konflikter, {skipped} inaktiva, {failed} misslyckades, {externalRefsFilled} external_ref ifyllda",
+    "catalogCounts": "Katalog: matchade kategorier {categoriesMatched}, nya {categoriesCreated} · uppdaterade produkter {productsUpdated}, nya {productsCreated}, misslyckade {productsFailed} · ersatta prislistor {listsReplaced} · satta företagsprislistor {accountLists}",
+    "orderCounts": "Ordrar: {checked} kontrollerade, {moved} flyttade, {imported} importerade, {updated} uppdaterade, {pending} väntar på sin kund",
+    "listsMissing": "Prislistor hittades inte i OXO ERP: {ids}",
+    "report": "Rapport från testkörning ({date})",
+    "nameLinks": "Kopplade via namn och postnummer (kontrollera dessa)",
+    "createdRows": "Skulle ha skapats",
+    "conflicts": "Kunder som matchar fler än ett företag",
+    "conflictsEmpty": "Inga konflikter.",
+    "conflictsHelp": "Rätta till uppgifterna i CRM (slå samman dubblettföretaget eller rätta IČO); nästa synkronisering kopplar kunden.",
+    "reason": {
+      "number": "samma IČO",
+      "vat": "samma DIČ",
+      "name": "samma namn och postnummer",
+      "linked": "redan kopplad till en annan kund i OXO ERP"
+    },
+    "catalog": "Katalog",
+    "priceListsHelp": "Välj prislistor i inställningen priceLists: list-ID:n i OXO ERP separerade med komma, t.ex. 3, 7. Listor som de bygger på följer också med.",
+    "listsLoadedAt": "Prislistor i OXO ERP (hämtade {date})",
+    "listsNotLoaded": "Klicka på Hämta prislistor för att se prislistorna i OXO ERP.",
+    "skippedRules": "Regler som CRM inte kan använda",
+    "syncQueued": "Synkronisering har lagts i kö.",
+    "orders": "Ordrar",
+    "ordersOff": "Utskick av ordrar är avstängt. Slå på sendOrders i inställningarna för att skicka klara ordrar (READY) till OXO ERP.",
+    "ordersCounts": "Väntar på att skickas {waiting} · skickade senaste 7 dagarna {sent} · misslyckade {failed}",
+    "ordersPaused": "Utskicket är pausat sedan {date}: {reason}. När OXO ERP tar emot ordrar igen, klicka på Testa anslutning.",
+    "pending": "{count, plural, one {# order} other {# ordrar}} i OXO ERP väntar på att kund ska kopplas"
+  },
+  "needsOwner": {
+    "title": "Företag från OXO ERP utan ägare",
+    "nav": "Saknar ägare",
+    "help": "Öppna företaget och ange en ägare; då försvinner det från den här listan.",
+    "empty": "Alla kopplade företag har en ägare."
+  },
+  "panel": {
+    "linked": "Kund #{id} i OXO ERP",
+    "synced": "Senast synkroniserad {date}",
+    "fields": "OXO ERP styr: namn, IČO, DIČ, faktureringsadress, e-post, telefon.",
+    "inactive": "Inaktiv i OXO ERP.",
+    "priceList": "Prislista från OXO ERP: {name}",
+    "priceListMissing": "Prislista #{id} från OXO ERP är inte importerad",
+    "addresses": "Leveransadresser"
+  },
+  "product": {
+    "linked": "Produkt #{id} i OXO ERP"
+  },
+  "order": {
+    "linked": "Order {number} i OXO ERP",
+    "state": "Status i OXO ERP: {state}",
+    "delivery": {
+      "none": "ej skickad",
+      "partial": "delvis skickad",
+      "full": "skickad"
+    },
+    "deliveries": "Leveranser",
+    "belowList": "Under listpris i OXO ERP: {lines}",
+    "waiting": "Väntar på OXO ERP sedan {date}",
+    "lastError": "Senaste fel: {error}",
+    "failed": "Ej skickad: {reason}",
+    "missing": "Hittades inte i OXO ERP",
+    "imported": "Importerad från OXO ERP"
+  },
+  "orders": {
+    "noAccount": "Företaget på ordern saknar namn",
+    "notOxoProduct": "Produkten {product} kommer inte från OXO ERP",
+    "rejectedCustomer": "Ej skickad: en chef avvisade kopplingen mellan det här företaget och kunden {customer} i OXO ERP, och OXO ERP skulle lägga ordern på den kunden (samma IČO eller samma namn och postnummer). Rätta kunden i OXO ERP eller företagets IČO, namn eller postnummer i CRM.",
+    "linesMissing": "{count, plural, one {# rad} other {# rader}} visas inte: produkterna finns inte i CRM"
+  },
+  "mail": {
+    "failingSubject": "Synkroniseringen med OXO ERP misslyckas",
+    "failingText": "Synkroniseringen med OXO ERP misslyckades tre gånger i rad. Senaste fel: {error}",
+    "pausedSubject": "OXO ERP tar inte emot ordrar",
+    "pausedText": "Utskick av ordrar till OXO ERP är pausat: {error}. När OXO ERP tar emot ordrar igen, klicka på Testa anslutning.",
+    "orderFailedSubject": "Order {number} skickades inte till OXO ERP",
+    "orderFailedText": "Order {number} kunde inte skickas till OXO ERP: {error}. Åtgärda orsaken och klicka sedan på Försök igen på ordern.",
+    "rejectedLinkSubject": "Order {number} gick till en kund i OXO ERP som avvisats för företaget",
+    "rejectedLinkText": "Order {number} skapades i OXO ERP på kunden {customer}, som en chef avvisat för det här företaget. CRM kopplade dem inte. Kontrollera ordern och kunden i OXO ERP.",
+    "stuckSubject": "Order {number} har väntat på OXO ERP i ett dygn",
+    "stuckText": "Order {number} har väntat på att skickas till OXO ERP sedan {since}. Senaste fel: {error}. Kopplingen fortsätter försöka; kontrollera OXO ERP.",
+    "missingSubject": "Order {number}: hittades inte i OXO ERP",
+    "missingText": "Kopplingen hittar inte längre CRM-order {number} i OXO ERP. CRM-ordern behåller sin status; avbryt den manuellt om ordern har tagits bort.",
+    "proposalsSubject": "{count, plural, one {# kund} other {# kunder}} från OXO ERP väntar på koppling",
+    "proposalsText": "Synkroniseringen hittade {count, plural, one {# ny kund} other {# nya kunder}} från OXO ERP som matchar ett företag i CRM. En chef bekräftar eller avvisar varje koppling under Kopplingsförslag."
+  },
+  "tab": {
+    "title": "OXO ERP",
+    "notLinked": "Inte kopplad till någon kund i OXO ERP",
+    "orders": "Ordrar",
+    "ordersEmpty": "Inga ordrar ännu",
+    "number": "Nummer",
+    "oxo": "OXO ERP",
+    "date": "Datum",
+    "total": "Totalt",
+    "status": "Status",
+    "delivery": "Leverans"
+  },
+  "proposals": {
+    "title": "Kopplingsförslag",
+    "nav": "Kopplingsförslag",
+    "empty": "Ingen kund väntar på koppling.",
+    "help": "En kund från OXO ERP matchar ett företag i CRM. Bekräfta för att koppla dem (nästa synkronisering uppdaterar företaget); avvisa för att ge kunden ett eget företag. Ett avvisat par föreslås aldrig igen.",
+    "customer": "Kund i OXO ERP",
+    "account": "CRM-företag",
+    "reason": "Matchning",
+    "found": "Hittad",
+    "confirm": "Bekräfta",
+    "confirmAll": "Bekräfta alla",
+    "reject": "Avvisa",
+    "confirmedDone": "Bekräftat. Nästa synkronisering kopplar företaget.",
+    "confirmedAllDone": "Bekräftade: {confirmed}. Överhoppade: {skipped}. Nästa synkronisering kopplar företagen.",
+    "rejectedDone": "Avvisat. Nästa synkronisering skapar ett företag för kunden.",
+    "gone": "Det här förslaget är inte längre öppet. Ladda om sidan.",
+    "taken": "Det här företaget är redan kopplat till en annan kund.",
+    "linked": "Den här kunden är redan kopplad till ett företag. Ladda om sidan."
+  }
+}

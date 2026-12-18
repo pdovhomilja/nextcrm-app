@@ -3,7 +3,7 @@ title: Internationalization
 description: How translations work with next-intl, how to add strings, and what a new locale touches.
 ---
 
-NextCRM uses [next-intl](https://next-intl.dev/). The UI ships in six locales:
+NextCRM uses [next-intl](https://next-intl.dev/). The UI ships in seven locales:
 
 | Code | Language | File |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ NextCRM uses [next-intl](https://next-intl.dev/). The UI ships in six locales:
 | `uk` | Ukrainian | `locales/uk.json` |
 | `nb` | Norwegian Bokmål | `locales/nb.json` |
 | `ar` | Arabic | `locales/ar.json` |
+| `sv` | Swedish | `locales/sv.json` |
 
 Note that Czech uses `cz`, not the ISO code `cs`. The URL prefix, the stored user language, the message files and the plugin SDK all say `cz`. `Intl` knows only `cs`, so next-intl runs on `cs` (see [Czech: `cz` and `cs`](#czech-cz-and-cs)).
 
@@ -75,7 +76,7 @@ Emails and generated PDFs do not use this layout and are not translated to Arabi
 
 1. Pick the namespace of the page or component, or add a new top-level namespace.
 2. Add the key to `locales/en.json`.
-3. Add the same key, translated, to `cz.json`, `de.json`, `uk.json`, `nb.json` and `ar.json`.
+3. Add the same key, translated, to `cz.json`, `de.json`, `uk.json`, `nb.json`, `ar.json` and `sv.json`.
 4. Use it with `t("key")`. For values, use ICU placeholders: `"greeting": "Hello {name}"` and `t("greeting", { name })`.
    For a counted noun, use an ICU plural. Use the categories of the language, in Czech `one`, `few` and `other`.
 
@@ -115,7 +116,7 @@ Open the pages in another locale as well.
 
 ## Plugin messages
 
-Plugins keep their own messages in `plugins/<id>/messages/{en,cz,de,uk,nb,ar}.json`. They are merged under `plugins.<id>` and, unlike core messages, fall back to `en` when a locale file is missing. The plugin contract test fails if a locale file is missing or lacks a key from `en.json`. See [Plugins](/docs/developers/plugins#translations).
+Plugins keep their own messages in `plugins/<id>/messages/{en,cz,de,uk,nb,ar,sv}.json`. They are merged under `plugins.<id>` and, unlike core messages, fall back to `en` when a locale file is missing. The plugin contract test fails if a locale file is missing or lacks a key from `en.json`. See [Plugins](/docs/developers/plugins#translations).
 
 ## Add a locale
 

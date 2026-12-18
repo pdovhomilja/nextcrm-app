@@ -9,13 +9,13 @@ import {
 } from "lucide-react"
 import { useLocale } from "next-intl"
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
-import { ar, cs, de, enUS, nb, uk } from "react-day-picker/locale"
+import { ar, cs, de, enUS, nb, sv, uk } from "react-day-picker/locale"
 
 import { cn } from "@/lib/utils"
 import { Button, buttonVariants } from "@/components/ui/button"
 
 // The texts and the first day of the week, by the locale next-intl uses
-const LOCALES: Record<string, typeof enUS> = { en: enUS, cs, de, uk, nb, ar }
+const LOCALES: Record<string, typeof enUS> = { en: enUS, cs, de, uk, nb, ar, sv }
 
 function Calendar({
   className,

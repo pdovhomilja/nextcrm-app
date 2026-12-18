@@ -31,6 +31,7 @@ export function LanguageForm({ userId }: { userId: string }) {
     { label: t("ukrainian"), value: "uk" },
     { label: t("norwegian"), value: "nb" },
     { label: t("arabic"), value: "ar" },
+    { label: t("swedish"), value: "sv" },
   ];
 
   async function handleChange(language: string) {

@@ -8,8 +8,9 @@ import de from "@/locales/de.json";
 import uk from "@/locales/uk.json";
 import nb from "@/locales/nb.json";
 import ar from "@/locales/ar.json";
+import sv from "@/locales/sv.json";
 
-const locales = { en, cz, de, uk, nb, ar };
+const locales = { en, cz, de, uk, nb, ar, sv };
 
 const translator = (locale: "en" | "cz") =>
   createTranslator({ locale: intlLocale(locale), messages: { en, cz }[locale] as never, namespace: "Enrichment" as never }) as never;

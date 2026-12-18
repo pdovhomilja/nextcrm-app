@@ -6,7 +6,7 @@
 import { convertDateToISO, validateEnum, nullableString, toBoolean } from '../utils';
 
 const VALID_USER_STATUS = ['ACTIVE', 'INACTIVE', 'PENDING'] as const;
-const VALID_LANGUAGES = ['cz', 'en', 'de', 'uk', 'nb', 'ar'] as const;
+const VALID_LANGUAGES = ['cz', 'en', 'de', 'uk', 'nb', 'ar', 'sv'] as const;
 
 export function transformUsers(mongoRecord: any, uuidMapper: any): any {
   const newUuid = uuidMapper.generateAndMapUuid(mongoRecord._id);
