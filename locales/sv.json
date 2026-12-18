@@ -519,7 +519,7 @@
     },
     "developer": {
       "skillTitle": "Claude Code-skill",
-      "skillIntro": "Ladda ner filen SKILL.md och lägg den i katalogen <code>.claude/skills/</code>. Den dokumenterer {count, plural, one {# MCP-verktyg} other {alla # MCP-verktyg}} så att Claude Code kan arbeta med dina CRM-data.",
+      "skillIntro": "Ladda ner filen SKILL.md och lägg den i katalogen <code>.claude/skills/</code>. Den dokumenterar {count, plural, one {# MCP-verktyg} other {alla # MCP-verktyg}} så att Claude Code kan arbeta med dina CRM-data.",
       "downloadSkill": "Ladda ner SKILL.md",
       "copyMcpConfig": "Kopiera MCP-konfiguration"
     },
@@ -1902,7 +1902,7 @@
     "clearFilters": "Rensa filter",
     "noResults": "Inga resultat.",
     "reset": "Återställ",
-    "rowsSelected": "{selected} av {total, plural, one {# rad} other {# rader}} valt.",
+    "rowsSelected": "{selected} av {total, plural, one {# rad vald} other {# rader valda}}.",
     "rowsPerPage": "Rader per sida",
     "page": "Sida {page} av {total}",
     "goToFirst": "Gå till första sidan",
