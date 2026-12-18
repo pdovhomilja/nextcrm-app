@@ -60,6 +60,7 @@ it("contract catches broken plugins", () => {
     "messages/uk.json missing",
     "messages/nb.json missing",
     "messages/ar.json missing",
+    "messages/sv.json missing",
   ]);
 });
 

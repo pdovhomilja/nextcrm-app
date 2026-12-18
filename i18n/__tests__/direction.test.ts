@@ -15,6 +15,7 @@ describe("getDirection", () => {
       uk: "ltr",
       nb: "ltr",
       ar: "rtl",
+      sv: "ltr",
     });
   });
 

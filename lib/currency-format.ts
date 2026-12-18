@@ -8,6 +8,7 @@ const currencyLocaleMap: Record<string, string> = {
   CZK: "cs-CZ",
   GBP: "en-GB",
   NOK: "nb-NO",
+  SEK: "sv-SE",
 };
 
 export type { Rate };

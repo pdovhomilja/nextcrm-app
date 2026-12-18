@@ -1136,6 +1136,7 @@ enum Language {
   uk
   nb
   ar
+  sv
 }
 
 

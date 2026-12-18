@@ -75,7 +75,7 @@
     "cardTitle": "Створити новий обліковий запис",
     "cardDescription": "Створіть обліковий запис, увійшовши за допомогою",
     "label": "Мова",
-    "locale": "{locale, select, de {German} en {Engish} cz {Czech} uk {Ukrainian} nb {Norwegian} ar {Арабська} other {Unknown}}"
+    "locale": "{locale, select, de {German} en {Engish} cz {Czech} uk {Ukrainian} nb {Norwegian} ar {Арабська} sv {Шведська} other {Unknown}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Продажі"
@@ -128,6 +128,7 @@
     "ukrainian": "Українська",
     "norwegian": "Норвезька",
     "arabic": "Арабська",
+    "swedish": "Шведська",
     "select": "Виберіть мову",
     "selectPlaceholder": "Виберіть мову...",
     "searchPlaceholder": "Пошук мови...",
