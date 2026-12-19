@@ -30,7 +30,7 @@ export function summarizeInvoiceAging(invoices: AgingRow[], now: Date) {
     balances.set(bucket, total.add(invoice.balanceDue.toString()));
     byCurrency.set(invoice.currency, balances);
   }
-  return [...byCurrency].sort(([a], [b]) => a.localeCompare(b)).map(([currency, balances]) => ({
+  return Array.from(byCurrency).sort(([a], [b]) => a.localeCompare(b)).map(([currency, balances]) => ({
     currency,
     balances: AGING_BUCKETS.map(bucket => balances.get(bucket)?.toFixed(2) ?? null),
   }));
