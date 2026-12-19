@@ -14,7 +14,7 @@ export const invoicesPaymentReminders = inngest.createFunction(
       const found = await findDueReminders(new Date());
       // Inside the step: Inngest runs the code between the steps again for each of them
       if (found.noEmail.length > 0) {
-        console.warn(`[INVOICE_REMINDER] the account has no email, invoices: ${found.noEmail.join(", ")}`);
+        console.warn(`[INVOICE_REMINDER] no email to send to (none sent from the app, none on the account), invoices: ${found.noEmail.join(", ")}`);
       }
       return found;
     });

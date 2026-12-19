@@ -11,16 +11,20 @@ jest.mock("@/lib/invoices/storage", () => ({ getInvoicePdfStream: jest.fn(async 
 jest.mock("@react-email/render", () => ({
   render: async (email: React.ReactElement) => jest.requireActual("react-dom/server").renderToStaticMarkup(email),
 }));
+// The invoice email itself loads its translations asynchronously, which the render above cannot do
+jest.mock("@/emails/InvoiceEmail", () => ({ InvoiceEmail: () => null }));
 jest.mock("@/inngest/client", () => ({ inngest: { createFunction: (_config: unknown, handler: unknown) => handler } }));
 jest.mock("@/actions/get-user", () => ({ getUser: jest.fn() }));
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 
 import { randomUUID } from "crypto";
+import { Prisma } from "@prisma/client";
 import * as React from "react";
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
+import { sendInvoiceEmail } from "@/actions/invoices/send-invoice-email";
 import { claimReminder } from "@/lib/invoices/reminders";
 import { markOverdueInvoices } from "@/lib/invoices/mark-overdue";
 import { getInvoicePdfStream } from "@/lib/invoices/storage";
@@ -294,6 +298,73 @@ describe("skipped invoices", () => {
     await prismadb.crm_Accounts.update({ where: { id: customer }, data: { email: "new@x.example" } });
     expect((await runOn(DAY_4)).sent).toBe(1);
   });
+});
+
+describe("the address", () => {
+  /** An entry of the invoice's activity, `minutes` after the due date. */
+  const logged = (invoiceId: string, action: string, meta: unknown, minutes: number) =>
+    prismadb.invoice_Activity.create({
+      data: { invoiceId, action, meta: meta === null ? Prisma.DbNull : (meta as never), createdAt: new Date(Date.UTC(2024, 1, 26, 0, minutes)) },
+    });
+  const recipients = () => send.mock.calls.map(([mail]) => mail.to);
+
+  it("is the one the invoice was emailed to, not the account's", async () => {
+    const id = await invoice({ status: "ISSUED" });
+    expect(await sendInvoiceEmail({ invoiceId: id, to: "ap@buyer.example" })).toEqual({ success: true });
+    await prismadb.invoices.update({ where: { id }, data: { status: "OVERDUE" } });
+    send.mockClear();
+
+    expect(await runOn(DAY_3)).toEqual({ due: 1, sent: 1, noEmail: 0 });
+    expect(recipients()).toEqual(["ap@buyer.example"]);
+    expect((await read(id)).activity).toEqual([
+      { action: "REMINDER_SENT", actorId: null, meta: { day: 3, to: "ap@buyer.example", balance: "100" } },
+    ]);
+  });
+
+  it("is that of the latest email of the invoice", async () => {
+    const id = await invoice();
+    await logged(id, "EMAIL_SENT", { to: "second@buyer.example" }, 20); // written first, sent later
+    await logged(id, "SENT", { to: "first@buyer.example" }, 10);
+    await runOn(DAY_3);
+    expect(recipients()).toEqual(["second@buyer.example"]);
+  });
+
+  it("reminds an invoice whose account has no email, when the invoice was emailed", async () => {
+    const id = await invoice({ accountId: await account({ email: null }) });
+    await logged(id, "SENT", { to: "ap@buyer.example" }, 10);
+    expect(await runOn(DAY_3)).toEqual({ due: 1, sent: 1, noEmail: 0 });
+    expect(recipients()).toEqual(["ap@buyer.example"]);
+    expect((await read(id)).reminderCount).toBe(1);
+  });
+
+  it("is read again right before the send", async () => {
+    const id = await invoice();
+    const emailAgain = () => logged(id, "EMAIL_SENT", { to: "new@buyer.example" }, 30);
+    await runOn(DAY_3, { [`send-${id}`]: emailAgain });
+    expect(recipients()).toEqual(["new@buyer.example"]);
+    expect((await read(id)).activity[0].meta).toMatchObject({ to: "new@buyer.example" });
+  });
+
+  it("is the account's for an invoice never emailed from the app", async () => {
+    const id = await invoice();
+    await logged(await invoice(), "SENT", { to: "other@buyer.example" }, 10); // another invoice of the account
+    await logged(id, "REMINDER_SENT", { day: 1, to: "stale@buyer.example", balance: "100" }, 20);
+    await logged(id, "ISSUED", { to: "stale@buyer.example" }, 30);
+    await runOn(DAY_3);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(send.mock.calls.find(([, options]) => options.idempotencyKey === `invoice-reminder/${id}/3`)![0].to)
+      .toBe("customer@x.example");
+  });
+
+  it.each([null, {}, { to: "" }, { to: " " }, { to: 5 }, ["ap@buyer.example"]])(
+    "is the account's when the latest email has no usable address (%j)",
+    async (meta) => {
+      const id = await invoice();
+      await logged(id, "SENT", meta, 10);
+      await runOn(DAY_3);
+      expect(recipients()).toEqual(["customer@x.example"]);
+    },
+  );
 });
 
 describe("failed and overlapping runs", () => {
