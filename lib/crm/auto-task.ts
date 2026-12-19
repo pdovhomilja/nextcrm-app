@@ -1,5 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import { deliver } from "@/lib/deliver";
+import { emailTranslator } from "@/lib/email-i18n";
 
 // Task creation for the funnel timer engine. No session context — the
 // assignee is the deal's rep; notification is best-effort.
@@ -52,11 +53,14 @@ export async function createAutoTask(opts: {
   try {
     const assignee = await prismadb.users.findUnique({ where: { id: assigneeId } });
     if (assignee?.email) {
+      const { t, lang } = emailTranslator(assignee.userLanguage);
+      // English keeps the date as these mails always had it.
+      const due = lang === "en" ? dueDateAt.toDateString() : dueDateAt.toLocaleDateString(lang, { dateStyle: "medium" });
       await deliver("createAutoTask", {
         from: process.env.RESEND_FROM_EMAIL!,
         to: assignee.email,
-        subject: `New task - ${title}`,
-        text: `${content}\n\nDue: ${dueDateAt.toDateString()}\n${process.env.NEXT_PUBLIC_APP_URL}/crm/tasks/viewtask/${task.id}`,
+        subject: t("autoTask.subject", { title }),
+        text: t("autoTask.text", { content, due, url: `${process.env.NEXT_PUBLIC_APP_URL}/crm/tasks/viewtask/${task.id}` }),
       });
     }
   } catch (error) {

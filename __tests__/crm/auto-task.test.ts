@@ -40,6 +40,33 @@ describe("createAutoTask", () => {
     expect(mockSend).toHaveBeenCalled();
   });
 
+  it("writes the mail in the assignee's language, English as before", async () => {
+    process.env.NEXT_PUBLIC_APP_URL = "https://crm.example.test";
+    const due = new Date(2026, 7, 1, 12);
+    const send = async (userLanguage: string | null) => {
+      (prismadb.users.findUnique as jest.Mock).mockResolvedValue({ id: "u1", email: "rep@x.cz", userLanguage });
+      await createAutoTask({
+        title: "Renewal", content: "Call the client.", accountId: "a1",
+        assigneeId: "u1", dueDateAt: due,
+      });
+      const { subject, text } = mockSend.mock.lastCall![0];
+      return { subject, text };
+    };
+    expect(await send("en")).toEqual({
+      subject: "New task - Renewal",
+      text: "Call the client.\n\nDue: Sat Aug 01 2026\nhttps://crm.example.test/crm/tasks/viewtask/t1",
+    });
+    expect(await send(null)).toEqual(await send("en"));
+    expect(await send("de")).toEqual({
+      subject: "Neue Aufgabe - Renewal",
+      text: "Call the client.\n\nFällig am: 01.08.2026\nhttps://crm.example.test/crm/tasks/viewtask/t1",
+    });
+    expect(await send("cz")).toEqual({
+      subject: "Nový úkol - Renewal",
+      text: "Call the client.\n\nTermín: 1. 8. 2026\nhttps://crm.example.test/crm/tasks/viewtask/t1",
+    });
+  });
+
   it("skips when an open task with the same title exists for the deal", async () => {
     (prismadb.crm_Accounts_Tasks.findFirst as jest.Mock).mockResolvedValue({ id: "existing" });
     const res = await createAutoTask({
