@@ -99,13 +99,13 @@ The status changes to **Partially Paid** or **Paid** depending on the remaining 
 
 ## Payment reminders
 
-An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. It goes to the email of the account, in the [PDF language](#pdf-language) of the invoice.
+An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
 
 Each reminder is sent once. Nothing is sent when:
 
 - the invoice is paid, or has any status other than **Overdue**. After a part payment, later reminders ask for the rest.
 - it is a proforma or a credit note, or a credit note was issued for it.
-- the account has no email or is archived, or the invoice has no PDF.
+- the invoice was never emailed from NextCRM and the account has no email, or the account is archived, or the invoice has no PDF.
 - someone clicked **Pause reminders** on the invoice, for example because the customer disputes it. **Resume reminders** continues with the next one. The creator of the invoice, managers, and admins can do this.
 
 The detail page shows how many reminders were sent and when the last one went out. **Activity** lists each of them with its date.
