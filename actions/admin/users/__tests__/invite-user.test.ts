@@ -40,6 +40,21 @@ beforeEach(() => {
 });
 
 describe("inviteUser", () => {
+  it("writes the subject in the invited user's language, English as before", async () => {
+    process.env.NEXT_PUBLIC_APP_NAME = "NextCRM";
+    for (const [language, subject] of [
+      ["en", "You have been invited to NextCRM"],
+      ["de", "Sie wurden zu NextCRM eingeladen"],
+      ["cz", "Byl(a) jste pozván(a) do NextCRM"],
+    ]) {
+      asAdmin();
+      ff.mockResolvedValue(null);
+      create.mockResolvedValue({ id: "new-1", name: "New User", email: "new@example.com" } as any);
+      await inviteUser({ ...input, language });
+      expect(send.mock.lastCall?.[0].subject).toBe(subject);
+    }
+  });
+
   it("returns Forbidden when not admin, and writes no audit row", async () => {
     gs.mockResolvedValue({ user: { id: "u" } } as any);
     fu.mockResolvedValue({ id: "u", role: "user" } as any);

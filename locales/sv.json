@@ -3193,6 +3193,7 @@
       "ignoreNotice": "Om du inte väntade dig det här meddelandet kan du bortse från e-postmeddelandet. Om du är orolig för ditt kontos säkerhet kan du svara på det här e-postmeddelandet för att kontakta oss."
     },
     "inviteUser": {
+      "subject": "Du har bjudits in till {app}",
       "preview": "Du har bjudits in av {invitedBy} till NextCRM-appen",
       "heading": "Du har bjudits in att samarbeta kring något särskilt",
       "invitedYou": " har bjudit in dig att samarbeta i appen",
@@ -3239,6 +3240,10 @@
         "subject": "Ny affärsmöjlighet {name} har lagts till i systemet och tilldelats dig.",
         "text": "Ny affärsmöjlighet {name} har lagts till i systemet och tilldelats dig. Detaljer hittar du här: {url}"
       }
+    },
+    "autoTask": {
+      "subject": "Ny uppgift - {title}",
+      "text": "{content}\n\nFörfaller: {due}\n{url}"
     }
   }
 }
