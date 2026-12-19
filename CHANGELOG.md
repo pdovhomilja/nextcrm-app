@@ -5,6 +5,14 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.2.0...v1.2.1) (2026-12-19)
+
+
+### Fixed
+
+* **emails:** invitation subject and automatic task mails in the recipient's language ([#644](https://github.com/pdovhomilja/nextcrm-app/issues/644)) ([b89f0f1](https://github.com/pdovhomilja/nextcrm-app/commit/b89f0f13e9ce027af90faa83f5dfc698724ede88))
+* **invoices:** send a reminder to the address the invoice was emailed to ([#643](https://github.com/pdovhomilja/nextcrm-app/issues/643)) ([fc45e05](https://github.com/pdovhomilja/nextcrm-app/commit/fc45e0508408e8ce115a0258056ba8cb617d2c3e))
+
 ## [1.2.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.1.0...v1.2.0) (2026-12-18)
 
 
