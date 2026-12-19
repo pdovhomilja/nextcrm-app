@@ -3193,6 +3193,7 @@
       "ignoreNotice": "If you were not expecting this message, you can ignore this email. If you are concerned about your account&apos;s safety, please reply to this email to get in touch with us."
     },
     "inviteUser": {
+      "subject": "You have been invited to {app}",
       "preview": "You have been invited by {invitedBy} to NextCRM app",
       "heading": "  You have been invited to cooperate on something special",
       "invitedYou": " has invited you to the",
@@ -3239,6 +3240,10 @@
         "subject": "New opportunity {name} has been added to the system and assigned to you.",
         "text": "New opportunity {name} has been added to the system and assigned to you. You can click here for detail: {url}"
       }
+    },
+    "autoTask": {
+      "subject": "New task - {title}",
+      "text": "{content}\n\nDue: {due}\n{url}"
     }
   }
 }

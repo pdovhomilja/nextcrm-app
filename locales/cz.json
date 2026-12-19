@@ -3193,6 +3193,7 @@
       "ignoreNotice": "Pokud jste tuto zprávu neočekávali, můžete tento e-mail ignorovat. Pokud se obáváte o bezpečnost svého účtu, odpovězte na tento e-mail, abyste se s námi spojili."
     },
     "inviteUser": {
+      "subject": "Byl(a) jste pozván(a) do {app}",
       "preview": "Byl jste pozván uživatelem {invitedBy} do aplikace NextCRM",
       "heading": "Byl(a) jste pozván(a) ke spolupráci na něčem úžasném",
       "invitedYou": " Vás pozval ke spolupráci na",
@@ -3239,6 +3240,10 @@
         "subject": "Nová příležitost {name} byla přidána do systému a přidělena vám.",
         "text": "Nová příležitost {name} byla přidána do systému a přidělena vám. Detaily naleznete zde: {url}"
       }
+    },
+    "autoTask": {
+      "subject": "Nový úkol - {title}",
+      "text": "{content}\n\nTermín: {due}\n{url}"
     }
   }
 }

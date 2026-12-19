@@ -5,6 +5,7 @@ import resendHelper from "@/lib/resend";
 import { deliver } from "@/lib/deliver";
 import { revalidatePath } from "next/cache";
 import { writeAuditLog } from "@/lib/audit-log";
+import { emailTranslator } from "@/lib/email-i18n";
 import { Language, type Users } from "@prisma/client";
 import type en from "@/locales/en.json";
 import {
@@ -94,7 +95,7 @@ export const inviteUser = async (data: {
     const result = await deliver("INVITE_USER", {
       from: `${process.env.NEXT_PUBLIC_APP_NAME} <${process.env.EMAIL_FROM}>`,
       to: user.email,
-      subject: `You have been invited to ${process.env.NEXT_PUBLIC_APP_NAME}`,
+      subject: emailTranslator(language).t("inviteUser.subject", { app: process.env.NEXT_PUBLIC_APP_NAME ?? "" }),
       react: InviteUserEmail({
         invitedByUsername: inviter?.name || "admin",
         username: user.name!,
