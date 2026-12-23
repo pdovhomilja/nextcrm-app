@@ -690,7 +690,7 @@
       "filterPlaceholder": "Filter Users ...",
       "actions": "Actions",
       "copyId": "Copy ID",
-      "idCopied": "The URL has been copied to your clipboard.",
+      "idCopied": "The ID has been copied to your clipboard.",
       "activate": "Activate",
       "deactivate": "Deactivate",
       "revokeTokens": "Revoke API tokens",

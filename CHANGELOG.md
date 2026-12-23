@@ -5,6 +5,20 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.3.1...v1.4.0) (2026-12-23)
+
+
+### Added
+
+* **crm:** set the probability of a sales stage in CRM Settings ([#658](https://github.com/pdovhomilja/nextcrm-app/issues/658)) ([2ee630f](https://github.com/pdovhomilja/nextcrm-app/commit/2ee630ff40d06ed3f4ac7d2383707f46d42ad134))
+* **crm:** show how many days a deal has been in its sales stage ([#659](https://github.com/pdovhomilja/nextcrm-app/issues/659)) ([4b36856](https://github.com/pdovhomilja/nextcrm-app/commit/4b368569c273f99024950e7401cc6251f7c53cdf))
+
+
+### Fixed
+
+* **crm:** keep the pipeline board in the stored stage after failed or cancelled moves ([#664](https://github.com/pdovhomilja/nextcrm-app/issues/664)) ([b2e2966](https://github.com/pdovhomilja/nextcrm-app/commit/b2e29669c42e006c3a2f6ab743d09e6a05a83800))
+* **crm:** put a deal back on the pipeline board when its move is not saved ([#661](https://github.com/pdovhomilja/nextcrm-app/issues/661)) ([411cf2b](https://github.com/pdovhomilja/nextcrm-app/commit/411cf2b851ca6d51093fcb20f8a40b85dbe6039a))
+
 ## [1.3.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.3.0...v1.3.1) (2026-12-23)
 
 
