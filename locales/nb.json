@@ -1984,6 +1984,7 @@
     "errors": {
       "approvalPending": "Det ligger allerede en godkjenning til behandling for denne salgsmuligheten.",
       "alreadyApproved": "Denne salgsmuligheten er allerede godkjent.",
+      "approvalNotActive": "Bare en aktiv salgsmulighet kan sendes til godkjenning.",
       "unauthorized": "Du er ikke logget inn",
       "forbidden": "Du har ikke tilgang",
       "notFound": "Ikke funnet",

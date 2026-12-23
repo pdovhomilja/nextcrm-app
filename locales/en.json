@@ -1984,6 +1984,7 @@
     "errors": {
       "approvalPending": "Approval is already pending for this deal.",
       "alreadyApproved": "This deal is already approved.",
+      "approvalNotActive": "Only an active deal can be sent for approval.",
       "unauthorized": "Unauthorized",
       "forbidden": "Forbidden",
       "notFound": "Not found",

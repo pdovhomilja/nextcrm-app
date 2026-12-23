@@ -1984,6 +1984,7 @@
     "errors": {
       "approvalPending": "Schválení této obchodní příležitosti již čeká na vyřízení.",
       "alreadyApproved": "Tato obchodní příležitost je již schválena.",
+      "approvalNotActive": "Ke schválení lze odeslat jen aktivní obchodní příležitost.",
       "unauthorized": "Nejste přihlášeni",
       "forbidden": "K této akci nemáte oprávnění",
       "notFound": "Nenalezeno",

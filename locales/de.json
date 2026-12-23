@@ -1984,6 +1984,7 @@
     "errors": {
       "approvalPending": "Für diese Verkaufschance steht bereits eine Genehmigung aus.",
       "alreadyApproved": "Diese Verkaufschance ist bereits genehmigt.",
+      "approvalNotActive": "Nur eine aktive Verkaufschance kann zur Genehmigung eingereicht werden.",
       "unauthorized": "Nicht angemeldet",
       "forbidden": "Keine Berechtigung",
       "notFound": "Nicht gefunden",

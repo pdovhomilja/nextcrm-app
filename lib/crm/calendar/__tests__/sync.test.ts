@@ -159,6 +159,7 @@ describe("upsertCalendarEvent", () => {
   it.each([
     ["missing", null],
     ["not after the start", new Date("2026-07-22T09:00:00Z")],
+    ["too far away for the duration column", new Date("9999-12-31T00:00:00Z")],
   ])("keeps the stored duration on reschedule when the end is %s", async (_l, endAt) => {
     findUnique.mockResolvedValue({
       id: "map1", activityId: "act1", status: "scheduled",

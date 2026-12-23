@@ -153,6 +153,17 @@ describe("requestApproval", () => {
     expect(await requestApproval(OPP.boss)).toEqual({});
     expect(await status(OPP.boss)).toBe("PENDING");
   });
+
+  it.each(["CLOSED", "INACTIVE"] as const)("a %s deal cannot be sent for approval", async (dealStatus) => {
+    const { id } = await prismadb.crm_Opportunities.create({
+      data: { name: "closed deal", status: dealStatus, assigned_to: U.rep, createdBy: U.rep },
+    });
+    as("rep");
+    expect(await requestApproval(id)).toEqual({ error: "Only an active deal can be sent for approval." });
+    expect(await status(id)).toBe("NONE");
+    expect(send).not.toHaveBeenCalled();
+    await prismadb.crm_Opportunities.delete({ where: { id } });
+  });
 });
 
 describe("setCaseStudyCandidate", () => {

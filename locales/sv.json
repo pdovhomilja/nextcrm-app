@@ -1984,6 +1984,7 @@
     "errors": {
       "approvalPending": "Ett godkännande väntar redan för den här affären.",
       "alreadyApproved": "Den här affären är redan godkänd.",
+      "approvalNotActive": "Endast en aktiv affär kan skickas för godkännande.",
       "unauthorized": "Inte inloggad",
       "forbidden": "Åtkomst nekas",
       "notFound": "Hittades inte",

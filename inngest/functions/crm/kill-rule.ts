@@ -44,10 +44,16 @@ export const killRule = inngest.createFunction(
         });
         if (!isKillDue(last, new Date(), settings)) return false;
 
-        await prismadb.crm_Opportunities.update({
-          where: { id: opp.id },
-          data: { status: "INACTIVE", updatedBy: opp.assigned_to ?? undefined },
-        });
+        try {
+          // The deal may have been won, lost or deleted since the list was read.
+          await prismadb.crm_Opportunities.update({
+            where: { id: opp.id, deletedAt: null, status: "ACTIVE" },
+            data: { status: "INACTIVE", updatedBy: opp.assigned_to ?? undefined },
+          });
+        } catch (e) {
+          if ((e as { code?: string }).code === "P2025") return false;
+          throw e;
+        }
         await writeAuditLog({
           entityType: "opportunity",
           entityId: opp.id,

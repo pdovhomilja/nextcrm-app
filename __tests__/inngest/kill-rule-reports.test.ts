@@ -33,7 +33,11 @@ jest.mock("@/lib/prisma", () => {
       crm_Opportunities: {
         findMany: async ({ where }: { where: Row }) => mockFind(where),
         count: async ({ where }: { where: Row }) => mockFind(where).length,
-        update: async ({ where, data }: { where: Row; data: Row }) => Object.assign(mockFind(where)[0], data),
+        update: async ({ where, data }: { where: Row; data: Row }) => {
+          const row = mockFind(where)[0];
+          if (!row) throw Object.assign(new Error("No record was found for an update."), { code: "P2025" });
+          return Object.assign(row, data);
+        },
       },
       crm_Activities: { findFirst: async () => null },
       crm_Leads: { count: async () => 4 },
@@ -48,6 +52,7 @@ jest.mock("@/lib/crm/funnel-settings", () => ({ getFunnelSettings: async () => (
 
 import { killRule } from "@/inngest/functions/crm/kill-rule";
 import { writeAuditLog } from "@/lib/audit-log";
+import { deliver } from "@/lib/deliver";
 import { getAvgDealSize, getPipelineValue, getRevenue, getSalesCycleLength, getWinLossRate } from "@/actions/reports/sales";
 import { getDashboardKPIs } from "@/actions/reports/dashboard";
 
@@ -118,4 +123,22 @@ it("still counts a closed deal as won, next to a killed one and an open one", as
   expect(await getPipelineValue(filters, "EUR")).toBe(20000);
   expect(await kpi("totalRevenue")).toBe(30000);
   expect(await kpi("conversionRate")).toBe(25);
+});
+
+it.each([
+  ["won", { status: "CLOSED" }],
+  ["deleted", { deletedAt: new Date(0) }],
+])("leaves a deal alone that is %s while the rule runs", async (_name, change) => {
+  mockDeals.push({ ...deal("silent", 50000, "ACTIVE", 46), assigned_to: "rep" });
+  const changeAfterRead = {
+    run: async (id: string, fn: () => unknown) => {
+      if (id.startsWith("check-")) Object.assign(mockDeals[0], change);
+      return step.run(id, fn);
+    },
+  };
+  const result = await (killRule as unknown as (ctx: { step: unknown }) => Promise<unknown>)({ step: changeAfterRead });
+  expect(result).toEqual({ checked: 1, closed: 0 });
+  expect(mockDeals[0]).toMatchObject({ status: "ACTIVE", ...change });
+  expect(writeAuditLog).not.toHaveBeenCalled();
+  expect(deliver).not.toHaveBeenCalled();
 });
