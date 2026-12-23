@@ -107,10 +107,12 @@ export async function getAvgDealSize(
   displayCurrency: string,
   scope: ReportScope = DEFAULT_SCOPE,
 ): Promise<number> {
-  const opps = await prismadb.crm_Opportunities.findMany({
+  const won = await prismadb.crm_Opportunities.findMany({
     where: { ...dateRangeWhere(filters), status: "CLOSED", ...scope.opportunity },
     select: { budget: true, currency: true },
   });
+  // The budget column is never null: 0 is a deal without an amount, which has no size to average.
+  const opps = won.filter((opp) => Number(opp.budget) !== 0);
   if (opps.length === 0) return 0;
   const rates = await getExchangeRates();
   let total = new Decimal(0);

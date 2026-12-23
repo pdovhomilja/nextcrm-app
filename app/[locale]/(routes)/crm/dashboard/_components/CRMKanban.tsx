@@ -8,7 +8,7 @@ import { appLocale, intlLocale } from "@/i18n/intl-locale";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { listErrorText } from "@/lib/list-action-error";
 import { useRouter } from "next/navigation";
-import { ThumbsDown } from "lucide-react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import {
   DndContext,
   DragOverlay,
@@ -44,12 +44,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Card, CardContent, CardFooter, CardTitle } from "@/components/ui/card";
 
 import { NewOpportunityForm } from "../../opportunities/components/NewOpportunityForm";
 import { setInactiveOpportunity } from "@/actions/crm/opportunity/dashboard/set-inactive";
+import { markOpportunityWon } from "@/actions/crm/opportunities/mark-opportunity-won";
 import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 import { isQualifiedStage } from "@/lib/crm/stage-kind";
 import {
@@ -81,10 +83,12 @@ function initColumns(
 }
 
 // Draggable Opportunity Card
-function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages }: any) {
+function OpportunityCard({ opportunity, router, onThumbsDown, onWon, stage, salesStages }: any) {
+  const t = useTranslations("CrmDashboardPage");
   const tCols = useTranslations("DataTable.columns");
   const tActions = useTranslations("DataTable.actions");
   const locale = intlLocale(appLocale(useLocale()));
+  const [saving, setSaving] = useState(false);
   const {
     attributes,
     listeners,
@@ -173,7 +177,24 @@ function OpportunityCard({ opportunity, router, onThumbsDown, stage, salesStages
           </Avatar>
           <span className="text-xs">{opportunity.assigned_to_user?.name}</span>
         </div>
-        <div className="flex space-x-2">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-6 w-6"
+            aria-label={t("markWon")}
+            title={t("markWon")}
+            disabled={saving}
+            // The card starts a drag on Enter and Space.
+            onKeyDown={(e) => e.stopPropagation()}
+            onClick={async () => {
+              setSaving(true);
+              await onWon(opportunity.id);
+              setSaving(false);
+            }}
+          >
+            <ThumbsUp className="w-4 h-4 text-green-600" />
+          </Button>
           {stage.probability !==
             Math.max(
               ...salesStages.map((s: any) => Number(s.probability || 0))
@@ -368,7 +389,21 @@ const CRMKanban = ({
     }
   };
 
-  // Lost opportunities come from server data (updated via router.refresh on thumbsDown)
+  const onWon = async (opportunityId: string) => {
+    try {
+      const result = await markOpportunityWon(opportunityId);
+      if (result.error) toast.error(listErrorText(tTable, result.error));
+      else toast.success(t("setWon"));
+    } catch (error) {
+      console.log(error);
+      toast.error(tCommon("somethingWentWrong"));
+    } finally {
+      router.refresh();
+    }
+  };
+
+  // Won and lost opportunities come from server data (updated via router.refresh)
+  const wonOpportunities = data.filter((o) => o.status === "CLOSED");
   const lostOpportunities = data.filter(
     (o: any) => o.status === "INACTIVE"
   );
@@ -428,6 +463,7 @@ const CRMKanban = ({
                         opportunity={opportunity}
                         router={router}
                         onThumbsDown={onThumbsDown}
+                        onWon={onWon}
                         stage={col}
                         salesStages={salesStages}
                       />
@@ -437,6 +473,37 @@ const CRMKanban = ({
               </CardContent>
             </Card>
           ))}
+
+          {/* Won Opportunities Column */}
+          <Card className="mx-1 w-full min-w-[300px] overflow-hidden pb-10">
+            <CardTitle className="flex gap-2 p-3 justify-between">
+              <span className="text-sm font-bold">{t("won")}</span>
+            </CardTitle>
+            <CardContent className="w-full h-full overflow-y-scroll space-y-2">
+              {wonOpportunities.map((opportunity) => (
+                <Card key={opportunity.id}>
+                  <CardTitle className="p-2 text-sm">
+                    <span className="font-bold">{opportunity.name}</span>
+                  </CardTitle>
+                  <CardContent className="text-xs text-muted-foreground">
+                    <div className="flex flex-col space-y-1">
+                      <div>{opportunity.description?.substring(0, 200)}</div>
+                      <div className="space-x-1">
+                        <span>{tCols("budget")}:</span>
+                        <span>{formatCurrency(new Decimal(opportunity.budget.toString()), opportunity.currency ?? "USD", locale)}</span>
+                      </div>
+                      {opportunity.close_date && (
+                        <div className="space-x-1">
+                          <span>{t("wonOn")}:</span>
+                          <span>{formatInAppTimeZone(opportunity.close_date, "YYYY-MM-DD")}</span>
+                        </div>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </CardContent>
+          </Card>
 
           {/* Lost Opportunities Column */}
           <Card className="mx-1 w-full min-w-[300px] overflow-hidden pb-10">

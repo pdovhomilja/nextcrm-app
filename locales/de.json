@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Altersstruktur der Forderungen",
+      "currency": "Währung",
+      "current": "Noch nicht fällig",
+      "1to30": "1–30 Tage überfällig",
+      "31to60": "31–60 Tage überfällig",
+      "61to90": "61–90 Tage überfällig",
+      "over90": "Über 90 Tage überfällig",
+      "undated": "Ohne Fälligkeitsdatum"
+    },
     "title": "Rechnungen",
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
@@ -1981,6 +1991,9 @@
       "deleteContact": "Der Kontakt konnte nicht gelöscht werden",
       "deleteLead": "Der Lead konnte nicht gelöscht werden",
       "deleteOpportunity": "Die Verkaufschance konnte nicht gelöscht werden",
+      "updateOpportunity": "Die Verkaufschance konnte nicht aktualisiert werden",
+      "dealNotActive": "Nur eine aktive Verkaufschance kann als gewonnen markiert werden.",
+      "dealQuoteNotApproved": "Eine Verkaufschance kann nicht als gewonnen markiert werden, solange ihr Angebot auf Genehmigung wartet oder abgelehnt ist.",
       "deleteProduct": "Das Produkt konnte nicht gelöscht werden",
       "deleteContract": "Der Vertrag konnte nicht gelöscht werden",
       "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
@@ -3162,6 +3175,10 @@
     "lost": "Verloren",
     "stageChanged": "Phase der Verkaufschance geändert",
     "setInactive": "Verkaufschance wurde auf inaktiv gesetzt",
+    "won": "Gewonnen",
+    "markWon": "Als gewonnen markieren",
+    "setWon": "Verkaufschance wurde als gewonnen markiert",
+    "wonOn": "Gewonnen am",
     "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
     "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
     "callsOverview": "Anrufübersicht",

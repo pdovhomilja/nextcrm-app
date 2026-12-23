@@ -41,7 +41,7 @@ Save the form.
 </Step>
 </Steps>
 
-Opportunity statuses are **Active**, **Inactive**, **Pending**, and **Closed**.
+Opportunity statuses are **Active**, **Inactive** (lost), **Pending**, and **Closed** (won).
 
 ## The opportunity page
 
@@ -57,7 +57,12 @@ The **Overview** tab shows the deal's details, then:
 
 - **Change the stage:** drag a card to another column. You see "Opportunity stage changed".
 - **Add a deal in a stage:** click the plus icon in the column header.
+- **Mark a deal as won:** click the thumbs-up icon on the card. The deal gets the status **Closed** and moves to the **Won** column, and the [Sales report](/docs/users/reports#won-and-lost-deals) counts its **Budget** as revenue. Its expected close date is replaced by the current date; the old date stays in the **History** tab.
 - **Mark a deal as lost:** click the thumbs-down icon on the card. The deal becomes inactive and moves to the **Lost** column.
+
+To reopen a won or lost deal, open it, choose **Update** in the menu, and save the form. Any save of this form makes the deal active again, so mark a won deal as won again after you correct it. Set the expected close date in the same form.
+
+Automatic follow-up runs on active deals only: marking a deal as won or lost stops the follow-up and care tasks that have not been created yet.
 
 **Sales** → **My Dashboard** lists your open tasks, leads, and active opportunities in **My Tasks**, **My Leads**, and **My Opportunities**.
 
@@ -78,6 +83,8 @@ After the decision you get an email, and the badge changes to **Approved** or **
 </Steps>
 
 After a rejection, fix the quote and click **Request approval** again.
+
+You cannot mark a deal as won while its quote is waiting for approval or was rejected. If you never requested approval, this does not apply.
 
 <Callout type="warn">
 If your admin has marked a sales stage as the quote stage, you cannot move a deal into that stage until its quote is approved. You see "Quote approval is required before moving this deal to the Qualified stage."

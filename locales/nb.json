@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Aldersfordelte fordringer",
+      "currency": "Valuta",
+      "current": "Ikke forfalt",
+      "1to30": "1–30 dager over frist",
+      "31to60": "31–60 dager over frist",
+      "61to90": "61–90 dager over frist",
+      "over90": "Over 90 dager over frist",
+      "undated": "Ingen forfallsdato"
+    },
     "title": "Fakturaer",
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",
@@ -1981,6 +1991,9 @@
       "deleteContact": "Kunne ikke slette kontakten",
       "deleteLead": "Kunne ikke slette leadet",
       "deleteOpportunity": "Kunne ikke slette salgsmuligheten",
+      "updateOpportunity": "Kunne ikke oppdatere salgsmuligheten",
+      "dealNotActive": "Bare en aktiv salgsmulighet kan merkes som vunnet.",
+      "dealQuoteNotApproved": "En salgsmulighet kan ikke merkes som vunnet så lenge tilbudet venter på godkjenning eller er avvist.",
       "deleteProduct": "Kunne ikke slette produktet",
       "deleteContract": "Kunne ikke slette kontrakten",
       "deleteTarget": "Kunne ikke slette målet",
@@ -3162,6 +3175,10 @@
     "lost": "Tapt",
     "stageChanged": "Fasen for salgsmuligheten er endret",
     "setInactive": "Salgsmuligheten er satt til inaktiv",
+    "won": "Vunnet",
+    "markWon": "Merk som vunnet",
+    "setWon": "Salgsmuligheten er merket som vunnet",
+    "wonOn": "Vunnet den",
     "inProgressTitle": "{name} — CRM-oversikt (under arbeid)",
     "salesDataDescription": "Salgsdataene dine på ett sted",
     "callsOverview": "Samtaleoversikt",
