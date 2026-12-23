@@ -110,7 +110,7 @@
     "lucide-react": "^0.574.0",
     "mailparser": "^3.9.3",
     "mailtrap": "^4.7.0",
-    "mammoth": "^1.12.0",
+    "mammoth": "^1.12.3",
     "mcp-handler": "^1.1.0",
     "moment": "^2.31.0",
     "mongodb": "^7.9.0",
