@@ -26,6 +26,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["This deal has no pending approval request.", "noPendingApproval"],
   ["Approval is already pending for this deal.", "approvalPending"],
   ["This deal is already approved.", "alreadyApproved"],
+  ["Only an active deal can be sent for approval.", "approvalNotActive"],
   ["Failed to activate user", "activateUser"],
   ["Cannot deactivate yourself", "deactivateSelf"],
   ["Failed to deactivate user", "deactivateUser"],

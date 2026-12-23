@@ -21,6 +21,7 @@ jest.mock("@/lib/resend", () => ({
 
 import { prismadb } from "@/lib/prisma";
 import { requireAuthenticated, requireRole } from "@/lib/authz";
+import { writeAuditLog } from "@/lib/audit-log";
 import { requestApproval, decideApproval } from "@/actions/crm/opportunities/approval";
 
 describe("requestApproval", () => {
@@ -40,7 +41,7 @@ describe("requestApproval", () => {
     const res = await requestApproval("o1");
     expect(res).toEqual({});
     const call = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0];
-    expect(call.where).toEqual({ id: "o1" });
+    expect(call.where).toEqual({ id: "o1", deletedAt: null, status: "ACTIVE" });
     expect(call.data.approval_status).toBe("PENDING");
     expect(call.data.approval_requested_at).toEqual(expect.any(Date));
     expect(call.data.approval_note).toBeNull();
@@ -54,6 +55,18 @@ describe("requestApproval", () => {
     expect(prismadb.crm_Opportunities.update).toHaveBeenCalledTimes(1);
     expect(log.mock.calls).toEqual([["[approval] email not sent: validation_error"]]);
     log.mockRestore();
+  });
+
+  it("refuses a won or lost deal: nothing logged, nobody notified", async () => {
+    (prismadb.crm_Opportunities.update as jest.Mock).mockRejectedValue(Object.assign(new Error("No record"), { code: "P2025" }));
+    expect(await requestApproval("o1")).toEqual({ error: "Only an active deal can be sent for approval." });
+    expect(writeAuditLog).not.toHaveBeenCalled();
+    expect(mockEmailSend).not.toHaveBeenCalled();
+  });
+
+  it("does not hide another database error", async () => {
+    (prismadb.crm_Opportunities.update as jest.Mock).mockRejectedValue(new Error("connection lost"));
+    await expect(requestApproval("o1")).rejects.toThrow("connection lost");
   });
 
   it("rejects when already PENDING", async () => {

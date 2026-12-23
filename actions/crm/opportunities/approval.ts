@@ -48,15 +48,22 @@ export async function requestApproval(
   if (deal.approval_status === "APPROVED")
     return { error: "This deal is already approved." };
 
-  await prismadb.crm_Opportunities.update({
-    where: { id: opportunityId },
-    data: {
-      approval_status: "PENDING",
-      approval_requested_at: new Date(),
-      approval_note: null,
-      updatedBy: user.id,
-    },
-  });
+  try {
+    // The status is in the where, so a deal won or lost in the meantime is refused too.
+    await prismadb.crm_Opportunities.update({
+      where: { id: opportunityId, deletedAt: null, status: "ACTIVE" },
+      data: {
+        approval_status: "PENDING",
+        approval_requested_at: new Date(),
+        approval_note: null,
+        updatedBy: user.id,
+      },
+    });
+  } catch (e) {
+    if ((e as { code?: string }).code === "P2025")
+      return { error: "Only an active deal can be sent for approval." };
+    throw e;
+  }
   await writeAuditLog({
     entityType: "opportunity",
     entityId: opportunityId,

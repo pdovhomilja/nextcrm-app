@@ -33,12 +33,16 @@ async function connectionOwner(connectionId: string | null | undefined): Promise
   return connection ? { id: connection.user.id, role: mapLegacyRole(connection.user.role) } : null;
 }
 
-// Null when the end is missing or not after the start: there is no usable
-// duration, and a stored one should not be replaced by it.
+// The duration column is a 32-bit integer.
+const MAX_DURATION_MINUTES = 2_147_483_647;
+
+// Null when the end is missing, not after the start or too far away for the
+// column: there is no usable duration, and a stored one should not be replaced
+// by it.
 function durationInMinutes(startAt: Date, endAt: Date | null | undefined): number | null {
   if (!endAt) return null;
   const minutes = Math.round((endAt.getTime() - startAt.getTime()) / 60000);
-  return minutes > 0 ? minutes : null;
+  return minutes > 0 && minutes <= MAX_DURATION_MINUTES ? minutes : null;
 }
 
 export async function upsertCalendarEvent(input: CalendarEventInput): Promise<UpsertResult> {
