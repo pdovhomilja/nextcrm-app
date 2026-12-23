@@ -797,6 +797,10 @@
         "delivery": "Teljesítés",
         "care": "Ügyfélgondozás"
       },
+      "probability": "Valószínűség (%)",
+      "probabilityHint": "Egész szám 0 és 100 között. Az értékesítési előrejelzés ezzel szorozza meg a költségkeretet, és az ügyletek táblája eszerint rendezi az oszlopait. Ha üresen hagyja, a szakasz nem számít bele a súlyozott előrejelzésbe.",
+      "probabilityValue": "Valószínűség: {value}",
+      "noProbability": "Nincs valószínűség megadva",
       "submitAdd": "Hozzáadás",
       "adding": "Hozzáadás…",
       "addFailed": "A hozzáadás nem sikerült",
@@ -1939,6 +1943,7 @@
     "selectRow": "Sor kijelölése",
     "filterByName": "Szűrés névre...",
     "unassigned": "Nincs hozzárendelve",
+    "unknown": "Ismeretlen",
     "active": "Aktív",
     "inactive": "Inaktív",
     "actions": {
@@ -1966,6 +1971,7 @@
       "createdOn": "Létrehozva",
       "customerSigned": "Az ügyfél aláírta",
       "dateCreated": "Létrehozás napja",
+      "daysInStage": "Napok a szakaszban",
       "description": "Leírás",
       "email": "E-mail",
       "expectedClose": "Várható lezárás",
