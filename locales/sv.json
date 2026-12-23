@@ -1296,6 +1296,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Åldersfördelade kundfordringar",
+      "currency": "Valuta",
+      "current": "Inte förfallen",
+      "1to30": "1–30 dagar försenad",
+      "31to60": "31–60 dagar försenad",
+      "61to90": "61–90 dagar försenad",
+      "over90": "Över 90 dagar försenad",
+      "undated": "Inget förfallodatum"
+    },
     "title": "Fakturor",
     "description": "Hantera fakturor, betalningar och fakturering",
     "new": "Ny faktura",
@@ -1994,6 +2004,9 @@
       "deleteContact": "Det gick inte att ta bort kontakten",
       "deleteLead": "Det gick inte att ta bort leadet",
       "deleteOpportunity": "Det gick inte att ta bort affärsmöjligheten",
+      "updateOpportunity": "Det gick inte att uppdatera affärsmöjligheten",
+      "dealNotActive": "Endast en aktiv affärsmöjlighet kan markeras som vunnen.",
+      "dealQuoteNotApproved": "En affärsmöjlighet kan inte markeras som vunnen så länge offerten väntar på godkännande eller är avvisad.",
       "deleteProduct": "Det gick inte att ta bort produkten",
       "deleteContract": "Det gick inte att ta bort avtalet",
       "deleteTarget": "Det gick inte att ta bort målet",
@@ -3175,6 +3188,10 @@
     "lost": "Förlorad",
     "stageChanged": "Steg för affärsmöjlighet ändrades",
     "setInactive": "Affärsmöjligheten har satts som inaktiv",
+    "won": "Vunnen",
+    "markWon": "Markera som vunnen",
+    "setWon": "Affärsmöjligheten har markerats som vunnen",
+    "wonOn": "Vunnen den",
     "inProgressTitle": "{name} — CRM-översikt (pågår)",
     "salesDataDescription": "Dina försäljningsdata på ett ställe",
     "callsOverview": "Samtalsöversikt",

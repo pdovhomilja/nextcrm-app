@@ -1,6 +1,8 @@
 import { prismadb } from "@/lib/prisma";
 import { requireAuthenticated } from "@/lib/authz";
 import { invoiceReadScopeWhere } from "@/lib/invoices/permissions";
+import { summarizeInvoiceAging } from "@/lib/invoices/aging";
+import { OPEN_STATUSES, OVERDUE_TYPE } from "@/lib/invoices/overdue";
 
 export async function getInvoices() {
   const user = await requireAuthenticated();
@@ -40,4 +42,28 @@ export async function getInvoiceById(id: string) {
 export async function areRemindersOn(): Promise<boolean> {
   const settings = await prismadb.invoice_Settings.findFirst({ select: { reminderDays: true } });
   return (settings?.reminderDays.length ?? 0) > 0;
+}
+
+
+export async function getInvoiceAging(now: Date) {
+  const user = await requireAuthenticated();
+  const invoices = await prismadb.invoices.groupBy({
+    by: ["currency", "dueDate"],
+    where: {
+      AND: [
+        invoiceReadScopeWhere(user),
+        {
+          type: OVERDUE_TYPE,
+          status: { in: [...OPEN_STATUSES, "OVERDUE"] },
+          balanceDue: { gt: 0 },
+        },
+      ],
+    },
+    _sum: { balanceDue: true },
+  });
+  return summarizeInvoiceAging(invoices.map(({ currency, dueDate, _sum }) => ({
+    currency,
+    dueDate,
+    balanceDue: _sum.balanceDue ?? "0",
+  })), now);
 }

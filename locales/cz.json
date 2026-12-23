@@ -1296,6 +1296,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Stáří pohledávek",
+      "currency": "Měna",
+      "current": "Před splatností",
+      "1to30": "1–30 dní po splatnosti",
+      "31to60": "31–60 dní po splatnosti",
+      "61to90": "61–90 dní po splatnosti",
+      "over90": "Více než 90 dní po splatnosti",
+      "undated": "Bez data splatnosti"
+    },
     "title": "Faktury",
     "description": "Správa faktur, plateb a fakturace",
     "new": "Nová faktura",
@@ -1994,6 +2004,9 @@
       "deleteContact": "Kontakt se nepodařilo smazat",
       "deleteLead": "Lead se nepodařilo smazat",
       "deleteOpportunity": "Příležitost se nepodařilo smazat",
+      "updateOpportunity": "Příležitost se nepodařilo aktualizovat",
+      "dealNotActive": "Jako vyhranou lze označit jen aktivní příležitost.",
+      "dealQuoteNotApproved": "Příležitost nelze označit jako vyhranou, dokud její nabídka čeká na schválení nebo je zamítnutá.",
       "deleteProduct": "Produkt se nepodařilo smazat",
       "deleteContract": "Smlouvu se nepodařilo smazat",
       "deleteTarget": "Cílovou osobu se nepodařilo smazat",
@@ -3175,6 +3188,10 @@
     "lost": "Ztraceno",
     "stageChanged": "Fáze příležitosti byla změněna",
     "setInactive": "Příležitost byla nastavena jako neaktivní",
+    "won": "Vyhráno",
+    "markWon": "Označit jako vyhranou",
+    "setWon": "Příležitost byla označena jako vyhraná",
+    "wonOn": "Vyhráno dne",
     "inProgressTitle": "{name} — CRM přehled (rozpracováno)",
     "salesDataDescription": "Vaše obchodní data na jednom místě",
     "callsOverview": "Přehled hovorů",

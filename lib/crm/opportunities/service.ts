@@ -164,6 +164,37 @@ export async function updateOpportunity(user: AuthzUser, id: string, input: Oppo
   return opportunity;
 }
 
+/**
+ * Won is status CLOSED, as the reports count it, and close_date becomes the moment it was won; the audit log keeps the
+ * expected date. The same permission as marking a deal lost (partners refused). Only an active deal can be won, and not
+ * while its quote is waiting for approval or was rejected.
+ */
+export async function markOpportunityWon(user: AuthzUser, id: string) {
+  await guard(() => assertCanWriteOpportunity(user, id));
+  const before = await prismadb.crm_Opportunities.findUnique({ where: { id, deletedAt: null } });
+  // The conditions are in the where, so of two clicks at the same time one writes, and an approval request that arrives
+  // in the meantime still stops it.
+  const opportunity = await prismadb.crm_Opportunities
+    .update({
+      where: { id, deletedAt: null, status: "ACTIVE", approval_status: { in: ["NONE", "APPROVED"] } },
+      data: { status: "CLOSED", close_date: new Date(), updatedBy: user.id },
+    })
+    .catch((e) => {
+      if ((e as { code?: string }).code === "P2025") return null;
+      throw e;
+    });
+  if (!opportunity) {
+    const current = await prismadb.crm_Opportunities.findUnique({ where: { id, deletedAt: null }, select: { status: true } });
+    // Won already: keep its date and its one audit row.
+    if (current?.status === "CLOSED") return;
+    if (current?.status === "ACTIVE") throw new OpportunityError("blocked", "A deal cannot be marked as won while its quote is waiting for approval or was rejected.");
+    throw new OpportunityError("blocked", "Only an active deal can be marked as won.");
+  }
+  const changes = before ? diffObjects(plain(before), plain(opportunity)) : null;
+  await writeAuditLog({ entityType: "opportunity", entityId: id, action: "updated", changes, userId: user.id });
+  emitSaved(id);
+}
+
 /** Soft delete. Partners are refused (no PARTNER_EDIT). */
 export async function deleteOpportunity(user: AuthzUser, id: string) {
   await guard(() => assertCanWriteOpportunity(user, id));

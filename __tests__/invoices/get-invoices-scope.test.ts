@@ -4,7 +4,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prismadb: {
     users: { findUnique: jest.fn() },
-    invoices: { findMany: jest.fn(), findFirst: jest.fn() },
+    invoices: { findMany: jest.fn(), findFirst: jest.fn(), groupBy: jest.fn() },
   },
 }));
 
@@ -13,6 +13,7 @@ import { getSession } from "@/lib/auth-server";
 import {
   getInvoices,
   getInvoiceById,
+  getInvoiceAging,
 } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
 
 const mockUser = (role: "user" | "manager" | "admin", id = "u1") => {
@@ -62,5 +63,32 @@ describe("getInvoiceById scope", () => {
     await getInvoiceById("inv-1");
     const call = (prismadb.invoices.findFirst as jest.Mock).mock.calls[0][0];
     expect(call.where).toEqual({ id: "inv-1" });
+  });
+});
+
+
+describe("getInvoiceAging scope", () => {
+  const now = new Date("2026-12-10T15:00:00Z");
+
+  it("limits the grouped balance to invoices the caller can read", async () => {
+    mockUser("user");
+    jest.mocked(prismadb.invoices.groupBy).mockResolvedValue([
+      { currency: "EUR", dueDate: new Date("2026-11-09"), _sum: { balanceDue: "12.34" } },
+    ] as never);
+    await expect(getInvoiceAging(now)).resolves.toEqual([
+      { currency: "EUR", balances: [null, null, "12.34", null, null, null] },
+    ]);
+    expect(prismadb.invoices.groupBy).toHaveBeenCalledWith({
+      by: ["currency", "dueDate"],
+      where: { AND: [
+        { createdBy: "u1" },
+        {
+          type: "INVOICE",
+          status: { in: ["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE"] },
+          balanceDue: { gt: 0 },
+        },
+      ] },
+      _sum: { balanceDue: true },
+    });
   });
 });
