@@ -75,7 +75,7 @@ function render() {
 const board = () => {
   render();
   return Object.fromEntries(
-    stages.map(({ id }) => [id, all(tree, (p) => p.opportunity && p.stage.id === id).map((p) => p.opportunity.id).join("")]),
+    stages.map(({ id }) => [id, all(all(tree, (p) => p.id === id)[0].children, (p) => p.opportunity).map((p) => p.opportunity.id).join("")]),
   );
 };
 
@@ -165,6 +165,23 @@ it("saves nothing when the card is dropped in its own column, also after a detou
   expect(board()).toEqual({ new: "bac", quote: "q", signing: "" });
 });
 
+it("puts the card back when the drag is cancelled", async () => {
+  pickUp("b");
+  hover("b", "signing");
+  handlers().onDragCancel();
+  expect(board()).toEqual({ new: "abc", quote: "q", signing: "" });
+  expect(updateOpportunity).not.toHaveBeenCalled();
+  serverSends({ ...START, a: "quote" });
+  expect(board()).toEqual({ new: "bc", quote: "aq", signing: "" });
+});
+
+it("offers to mark a deal as lost in every stage, also when all have the same probability", () => {
+  render();
+  const card = (all(tree, (p) => p.opportunity)[0] as Props);
+  expect(card.onThumbsDown).toEqual(expect.any(Function));
+  expect(card).not.toHaveProperty("salesStages");
+});
+
 describe("two drags in a row", () => {
   it.each(["answer", "exception"])("a failed move does not undo the one saved before it: %s", async (kind) => {
     await drag("a", "signing");
@@ -194,6 +211,47 @@ describe("two drags in a row", () => {
     answer({ error: REFUSED });
     await first;
     expect(board()).toEqual({ new: "bc", quote: "q", signing: "a" });
+  });
+
+  it("two moves of one card that both fail put it back in the stage the server has", async () => {
+    const answer = openSave();
+    const first = drag("b", "quote");
+    (updateOpportunity as jest.Mock).mockRejectedValue(new TypeError("Failed to fetch"));
+    const second = drag("b", "signing");
+    answer({ error: FAILED });
+    await Promise.all([first, second]);
+    expect(board()).toEqual({ new: "abc", quote: "q", signing: "" });
+  });
+
+  it("a failed move goes back to the last saved stage, before new server data", async () => {
+    await drag("b", "quote");
+    (updateOpportunity as jest.Mock).mockRejectedValue(new TypeError("Failed to fetch"));
+    await drag("b", "signing");
+    expect(board().quote).toContain("b");
+  });
+
+  it("does not save the old stage when a failed move puts back the card the user is holding", async () => {
+    const answer = openSave();
+    const first = drag("b", "quote");
+    pickUp("b");
+    answer({ error: FAILED });
+    await first;
+    await drop("b");
+    expect(updateOpportunity).toHaveBeenCalledTimes(1);
+    expect(board()).toEqual({ new: "abc", quote: "q", signing: "" });
+  });
+
+  it("saves a held card dropped in the column its first move failed to reach", async () => {
+    const answer = openSave();
+    const first = drag("b", "quote");
+    pickUp("b");
+    hover("b", "signing");
+    answer({ error: FAILED });
+    await first;
+    hover("b", "q");
+    await drop("b");
+    expect(updateOpportunity).toHaveBeenCalledTimes(2);
+    expect(updateOpportunity).toHaveBeenLastCalledWith({ id: "b", sales_stage: "quote" });
   });
 
   it("shows the server's answer that arrived while another card was held and dropped in its own column", async () => {
