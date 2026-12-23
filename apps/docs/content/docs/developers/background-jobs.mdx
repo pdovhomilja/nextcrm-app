@@ -81,7 +81,7 @@ Pausing a campaign (UI or MCP `campaigns_pause`) sends `campaigns/paused` with i
 | `email-sync-all` | `*/15 * * * *` | Queues sync for all email accounts |
 | `crm-google-calendar-sync-all` | `*/15 * * * *` | Queues sync for all calendar connections |
 | `report-send-scheduled` | `*/15 * * * *` | Sends scheduled reports that are due |
-| `crm-kill-rule` | `0 6 * * *` | Closes stale opportunities |
+| `crm-kill-rule` | `0 6 * * *` | Closes stale opportunities as lost (`INACTIVE`) |
 | `crm-recycle-targets` | `30 6 * * *` | Recycles targets whose sequence ended |
 | `crm-renewal-reminders` | `0 7 * * 1` | Creates renewal reminder tasks |
 | `invoices-mark-overdue` | `0 12 * * *` | Marks unpaid invoices past their due date as `OVERDUE` |

@@ -14,7 +14,7 @@ If Inngest is not running, the app still works, but nothing below happens: no em
 | Email: Sync All Accounts | `*/15 * * * *` | Syncs every active user mailbox | Users' IMAP settings |
 | CRM: Google Calendar sync (all connections) | `*/15 * * * *` | Syncs every active Google Calendar connection | Google Calendar OAuth client |
 | Reports: Send Scheduled | `*/15 * * * *` | Sends report schedules that are due | A Resend key (`RESEND_API_KEY` or the key saved under **Administration → Services**), `RESEND_FROM_EMAIL` |
-| CRM: 45-day kill rule | `0 6 * * *` | Closes deals in a `qualified` stage after the configured days of client silence and notifies the rep | Funnel settings; Resend for the notification |
+| CRM: 45-day kill rule | `0 6 * * *` | Closes deals in a `qualified` stage as lost (status Inactive) after the configured days of client silence and notifies the rep | Funnel settings; Resend for the notification |
 | CRM: Recycle exhausted targets | `30 6 * * *` | Moves targets to a "Recycled" list after their sequence ended and sends admins a digest | A Resend key (`RESEND_API_KEY` or the key saved under **Administration → Services**), `RESEND_FROM_EMAIL` |
 | CRM: Renewal reminders | `0 7 * * 1` | Creates tasks for upcoming contract and product renewals | Funnel settings |
 | Invoices: Mark overdue | `0 12 * * *` | Sets unpaid invoices to **Overdue** from the day after their due date. Sends no email | Nothing |
