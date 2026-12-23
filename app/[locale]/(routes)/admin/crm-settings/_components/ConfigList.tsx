@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Pencil, Trash2 } from "lucide-react";
@@ -16,6 +16,7 @@ interface Props {
 
 export function ConfigList({ configType, values }: Props) {
   const t = useTranslations("AdminPage.crmSettings");
+  const locale = useLocale();
   const [editItem, setEditItem] = useState<ConfigValue | null>(null);
   const [deleteItem, setDeleteItem] = useState<ConfigValue | null>(null);
 
@@ -31,13 +32,20 @@ export function ConfigList({ configType, values }: Props) {
         )}
         {values.map((item) => (
           <div key={item.id} className="flex items-center justify-between px-4 py-3">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-sm font-medium">{item.name}</span>
               {item.usageCount > 0 && (
                 <Badge variant="secondary">{t("inUse", { count: item.usageCount })}</Badge>
               )}
               {item.stageKind && (
                 <Badge variant="outline">{t(`stageKinds.${item.stageKind}`)}</Badge>
+              )}
+              {configType === "salesStage" && (
+                <span className="text-sm text-muted-foreground">
+                  {item.probability == null
+                    ? t("noProbability")
+                    : t("probabilityValue", { value: (item.probability / 100).toLocaleString(locale, { style: "percent" }) })}
+                </span>
               )}
             </div>
             <div className="flex gap-1">
@@ -63,6 +71,7 @@ export function ConfigList({ configType, values }: Props) {
           id={editItem.id}
           currentName={editItem.name}
           currentStageKind={editItem.stageKind ?? null}
+          currentProbability={editItem.probability ?? null}
           open={!!editItem}
           onOpenChange={(v) => { if (!v) setEditItem(null); }}
         />

@@ -4,7 +4,10 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
 import { prismadb } from "@/lib/prisma";
-import { deleteConfigValue, getConfigValues, type CrmConfigType } from "@/app/[locale]/(routes)/admin/crm-settings/_actions/crm-settings";
+import { getSaleStages } from "@/actions/crm/get-sales-stage";
+import { getForecastByMonth } from "@/actions/reports/sales";
+import type { ReportScope } from "@/lib/authz/scopes/report-scope";
+import { createConfigValue, deleteConfigValue, getConfigValues, updateConfigValue, type CrmConfigType } from "@/app/[locale]/(routes)/admin/crm-settings/_actions/crm-settings";
 
 const NAME = `settings-${randomUUID()}`;
 const db = prismadb as any;
@@ -117,4 +120,47 @@ describe("replacing a sales stage", () => {
       expect(await prismadb.crm_Opportunities.findUniqueOrThrow({ where: { id: deal } })).toMatchObject({ sales_stage: replacement, stage_entered_at: entered });
     },
   );
+});
+
+describe("the probability of a sales stage", () => {
+  const STAGES = "crm_Opportunities_Sales_Stages";
+
+  it("weights the forecast of the deals already in the stage", async () => {
+    const name = `${NAME} forecast`;
+    await createConfigValue("salesStage", name);
+    const stage = (await getConfigValues("salesStage")).find((v) => v.name === name)!;
+    for (const budget of [10000, 2500]) await addRecord("crm_Opportunities", "sales_stage", stage.id, { budget, currency: "EUR" });
+    await addRecord("crm_Opportunities", "sales_stage", await addValue(STAGES, { probability: 90 }), { budget: 1000, currency: "EUR" });
+    const total = async () => {
+      const period = { dateFrom: new Date(Date.now() - 3_600_000), dateTo: new Date(Date.now() + 3_600_000) };
+      const rows = await getForecastByMonth(period, "EUR", { opportunity: { name: NAME, budget: { gt: 0 } } } as unknown as ReportScope);
+      return rows.at(-1);
+    };
+    const all = { name: "total", deals: 3, budget: 13500 };
+
+    // 1,000 × 90% in the other stage; 12,500 in this one.
+    expect(await total()).toEqual({ ...all, weighted: 900, notWeighted: 12500 });
+    await updateConfigValue("salesStage", stage.id, name, null, 40);
+    expect(await total()).toEqual({ ...all, weighted: 5900, notWeighted: 0 }); // + 12,500 × 40%
+    await updateConfigValue("salesStage", stage.id, name, null, 0);
+    expect(await total()).toEqual({ ...all, weighted: 900, notWeighted: 0 });
+    await updateConfigValue("salesStage", stage.id, name, null, null);
+    expect(await total()).toEqual({ ...all, weighted: 900, notWeighted: 12500 });
+  });
+
+  it("sorts the columns of the board, by name when it is the same and last when it is not set", async () => {
+    const add = async (letter: string, probability: number | null) => {
+      await createConfigValue("salesStage", `${NAME} board ${letter}`, null, probability);
+    };
+    await add("D", null);
+    await add("C", 50);
+    await add("A", 50);
+    await add("B", 20);
+    await add("E", 0);
+    const order = async () => (await getSaleStages()).filter((s) => s.name.startsWith(`${NAME} board`)).map((s) => s.name.slice(-1)).join("");
+    expect(await order()).toBe("EBACD");
+    const b = (await getSaleStages()).find((s) => s.name === `${NAME} board B`)!;
+    await updateConfigValue("salesStage", b.id, b.name, null, 50);
+    expect(await order()).toBe("EABCD");
+  });
 });

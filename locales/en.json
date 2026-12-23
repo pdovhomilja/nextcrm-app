@@ -796,6 +796,10 @@
         "delivery": "Delivery",
         "care": "Care"
       },
+      "probability": "Probability (%)",
+      "probabilityHint": "Whole number from 0 to 100. The sales forecast multiplies the budget by it, and the pipeline board sorts its columns by it. Leave empty to keep the stage out of the weighted forecast.",
+      "probabilityValue": "Probability {value}",
+      "noProbability": "No probability",
       "submitAdd": "Add",
       "adding": "Adding…",
       "addFailed": "Failed to add",

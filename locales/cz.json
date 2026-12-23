@@ -796,6 +796,10 @@
         "delivery": "Dodání",
         "care": "Péče o zákazníka"
       },
+      "probability": "Pravděpodobnost (%)",
+      "probabilityHint": "Celé číslo od 0 do 100. Prognóza prodeje jím násobí rozpočet a nástěnka pipeline podle něj řadí sloupce. Prázdné pole znamená, že se fáze do vážené prognózy nezapočítá.",
+      "probabilityValue": "Pravděpodobnost {value}",
+      "noProbability": "Bez pravděpodobnosti",
       "submitAdd": "Přidat",
       "adding": "Přidávám…",
       "addFailed": "Hodnotu se nepodařilo přidat",

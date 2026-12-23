@@ -49,6 +49,14 @@ Sales stages have an extra **Automation trigger** field. The available kinds are
 
 See [Background jobs](/docs/admins/background-jobs) for when these run.
 
+Sales stages also have a **Probability (%)**, a whole number from 0 to 100. The list shows it next to each stage. It is used in three places:
+
+- **Sales forecast**: the [forecast](/docs/users/reports#sales-forecast) multiplies each deal's budget by the probability of its stage. A change applies to all deals in the stage at once, the next time someone opens the report.
+- **Pipeline board**: the columns are sorted by probability, lowest first. Stages with the same probability are sorted by name, and stages without one come last.
+- **Marking a deal as lost**: the thumbs-down icon is not shown in the stage with the highest probability. If several stages share the highest value, it is missing in all of them.
+
+Leave the field empty if you do not know the probability: the forecast then shows the budget of these deals as **Not weighted**. An empty field is not the same as 0, which counts the deals with a weighted amount of zero.
+
 When you delete a sales stage, its deals can only move to a stage that drives the same automation: from Qualified to another Qualified stage, from Care to another Care stage, and between stages with any other trigger or none. Otherwise deals would reach Qualified without an approved quote, or lose their follow-ups. To move them anyway, change the trigger of one of the stages first. The move does not count as a stage change: it starts no follow-ups, and each deal keeps the date it entered its stage.
 
 ## Funnel Settings

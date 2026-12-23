@@ -796,6 +796,10 @@
         "delivery": "Leverans",
         "care": "Kundvård"
       },
+      "probability": "Sannolikhet (%)",
+      "probabilityHint": "Heltal från 0 till 100. Försäljningsprognosen multiplicerar budgeten med det och pipelinetavlan sorterar kolumnerna efter det. Lämna fältet tomt om steget inte ska räknas med i den viktade prognosen.",
+      "probabilityValue": "Sannolikhet {value}",
+      "noProbability": "Ingen sannolikhet",
       "submitAdd": "Lägg till",
       "adding": "Lägger till…",
       "addFailed": "Kunde inte lägga till",
