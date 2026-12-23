@@ -118,10 +118,66 @@ describe("upsertCalendarEvent", () => {
     );
   });
 
+  it("recomputes the duration on reschedule", async () => {
+    findUnique.mockResolvedValue({
+      id: "map1", activityId: "act1", status: "scheduled",
+      startAt: new Date("2026-07-21T10:00:00Z"),
+      endAt: new Date("2026-07-21T10:30:00Z"),
+    });
+    await upsertCalendarEvent(
+      input({
+        startAt: new Date("2026-07-22T09:00:00Z"),
+        endAt: new Date("2026-07-22T10:00:00Z"),
+      })
+    );
+    expect(updateActivity).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { date: new Date("2026-07-22T09:00:00Z"), status: "scheduled", duration: 60 },
+      })
+    );
+  });
+
+  it("updates the duration when only the end time changes", async () => {
+    findUnique.mockResolvedValue({
+      id: "map1", activityId: "act1", status: "scheduled",
+      startAt: new Date("2026-07-21T10:00:00Z"),
+      endAt: new Date("2026-07-21T10:30:00Z"),
+    });
+    const endAt = new Date("2026-07-21T10:45:00Z");
+    const res = await upsertCalendarEvent(input({ endAt }));
+    expect(res).toEqual({ action: "updated", activityId: "act1" });
+    // The meeting did not move, so a status the rep set stays as it is.
+    expect(updateActivity).toHaveBeenCalledWith({
+      where: { id: "act1" },
+      data: { duration: 45 },
+    });
+    expect(updateMapping).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ endAt }) })
+    );
+  });
+
+  it.each([
+    ["missing", null],
+    ["not after the start", new Date("2026-07-22T09:00:00Z")],
+  ])("keeps the stored duration on reschedule when the end is %s", async (_l, endAt) => {
+    findUnique.mockResolvedValue({
+      id: "map1", activityId: "act1", status: "scheduled",
+      startAt: new Date("2026-07-21T10:00:00Z"),
+      endAt: new Date("2026-07-21T10:30:00Z"),
+    });
+    await upsertCalendarEvent(input({ startAt: new Date("2026-07-22T09:00:00Z"), endAt }));
+    expect(updateActivity).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: { date: new Date("2026-07-22T09:00:00Z"), status: "scheduled" },
+      })
+    );
+  });
+
   it("skips unchanged existing events", async () => {
     findUnique.mockResolvedValue({
       id: "map1", activityId: "act1", status: "scheduled",
       startAt: new Date("2026-07-21T10:00:00Z"),
+      endAt: new Date("2026-07-21T10:30:00Z"),
     });
     const res = await upsertCalendarEvent(input());
     expect(res).toEqual({ action: "skipped", reason: "unchanged" });
