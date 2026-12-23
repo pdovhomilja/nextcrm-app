@@ -1938,6 +1938,7 @@
     "selectRow": "Velg rad",
     "filterByName": "Filtrer etter navn ...",
     "unassigned": "Ikke tildelt",
+    "unknown": "Ukjent",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "actions": {
@@ -1965,6 +1966,7 @@
       "createdOn": "Opprettet",
       "customerSigned": "Signert av kunden",
       "dateCreated": "Opprettet dato",
+      "daysInStage": "Dager i fasen",
       "description": "Beskrivelse",
       "email": "E-post",
       "expectedClose": "Forventet avslutning",

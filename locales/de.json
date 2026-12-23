@@ -1938,6 +1938,7 @@
     "selectRow": "Zeile auswählen",
     "filterByName": "Nach Namen filtern ...",
     "unassigned": "Nicht zugewiesen",
+    "unknown": "Unbekannt",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "actions": {
@@ -1965,6 +1966,7 @@
       "createdOn": "Erstellt am",
       "customerSigned": "Vom Kunden unterzeichnet",
       "dateCreated": "Erstellungsdatum",
+      "daysInStage": "Tage in Phase",
       "description": "Beschreibung",
       "email": "E-Mail",
       "expectedClose": "Erwarteter Abschluss",

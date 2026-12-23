@@ -64,6 +64,14 @@ async function assertCampaignLink(data: RecordData, id?: string): Promise<void> 
   if (!live) throw new Error(`Invalid campaign: ${campaign} does not exist or is deleted`);
 }
 
+// A plugin that moves a deal to another stage starts its days in stage again. A plugin that knows the real day may send its
+// own stage_entered_at.
+async function withStageDate(data: RecordData, id: string): Promise<RecordData> {
+  if (typeof data.sales_stage !== "string" || data.stage_entered_at !== undefined) return data;
+  const stored = (await (await db()).crm_Opportunities.findUnique({ where: { id }, select: { sales_stage: true } })) as { sales_stage: string | null } | null;
+  return stored?.sales_stage === data.sales_stage ? data : { ...data, stage_entered_at: new Date() };
+}
+
 function assertFilter(value: unknown, allowed: Set<string>): void {
   if (Array.isArray(value)) { value.forEach((v) => assertFilter(v, allowed)); return; }
   if (!value || typeof value !== "object") return;
@@ -134,7 +142,7 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
       async update(id, data) {
         need("opportunities:write");
         await assertCampaignLink(data, id);
-        return opportunities.update(id, data);
+        return opportunities.update(id, await withStageDate(data, id));
       },
     },
     orders: {

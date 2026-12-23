@@ -1938,6 +1938,7 @@
     "selectRow": "Вибрати рядок",
     "filterByName": "Фільтрувати за назвою ...",
     "unassigned": "Не призначено",
+    "unknown": "Невідомо",
     "active": "Активний",
     "inactive": "Неактивний",
     "actions": {
@@ -1965,6 +1966,7 @@
       "createdOn": "Створено",
       "customerSigned": "Підписано клієнтом",
       "dateCreated": "Дата створення",
+      "daysInStage": "Днів на стадії",
       "description": "Опис",
       "email": "Ел. пошта",
       "expectedClose": "Очікуване закриття",

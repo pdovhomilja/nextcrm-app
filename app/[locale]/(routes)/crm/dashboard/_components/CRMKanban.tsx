@@ -54,6 +54,7 @@ import { setInactiveOpportunity } from "@/actions/crm/opportunity/dashboard/set-
 import { markOpportunityWon } from "@/actions/crm/opportunities/mark-opportunity-won";
 import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 import { isQualifiedStage } from "@/lib/crm/stage-kind";
+import { daysInStage } from "@/lib/crm/days-in-stage";
 import {
   HoverCard,
   HoverCardContent,
@@ -86,9 +87,11 @@ function initColumns(
 function OpportunityCard({ opportunity, router, onThumbsDown, onWon, stage, salesStages }: any) {
   const t = useTranslations("CrmDashboardPage");
   const tCols = useTranslations("DataTable.columns");
+  const tTable = useTranslations("DataTable");
   const tActions = useTranslations("DataTable.actions");
   const locale = intlLocale(appLocale(useLocale()));
   const [saving, setSaving] = useState(false);
+  const days = daysInStage(opportunity);
   const {
     attributes,
     listeners,
@@ -161,6 +164,10 @@ function OpportunityCard({ opportunity, router, onThumbsDown, onWon, stage, sale
             >
               {formatInAppTimeZone(opportunity.close_date ?? new Date(), "YYYY-MM-DD")}
             </span>
+          </div>
+          <div className="space-x-1">
+            <span>{tCols("daysInStage")}:</span>
+            <span>{days === "unknown" ? tTable("unknown") : days}</span>
           </div>
         </div>
       </CardContent>
