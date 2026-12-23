@@ -24,7 +24,7 @@ export type OpportunityCreateInput = Omit<OpportunityInput, "status"> & { name: 
 export const OPPORTUNITY_ERROR_CODES = ["notFound", "forbidden", "blocked"] as const;
 export type OpportunityErrorCode = (typeof OPPORTUNITY_ERROR_CODES)[number];
 
-/** Domain error; each caller maps the code to its own response. "blocked" carries the approval gate's reason. */
+/** Domain error; each caller maps the code to its own response. "blocked" carries the reason: the approval gate's, or a deal that is not active. */
 export class OpportunityError extends Error {
   constructor(public readonly code: OpportunityErrorCode, message?: string) {
     super(message ?? code);
@@ -32,7 +32,7 @@ export class OpportunityError extends Error {
   }
 }
 
-/** The server actions' message: "<what> not found" for a missing row (the error's message names it, e.g. "Sales stage not found"), the gate's reason when blocked, else "Forbidden". */
+/** The server actions' message: "<what> not found" for a missing row (the error's message names it, e.g. "Sales stage not found"), the reason when blocked, else "Forbidden". */
 export function opportunityErrorMessage(e: OpportunityError): string {
   if (e.code === "notFound") return `${e.message} not found`;
   if (e.code === "blocked") return e.message;
