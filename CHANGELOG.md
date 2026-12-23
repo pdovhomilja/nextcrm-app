@@ -5,6 +5,22 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.2.1...v1.3.0) (2026-12-23)
+
+
+### Added
+
+* **crm:** mark an opportunity as won on the pipeline board ([#652](https://github.com/pdovhomilja/nextcrm-app/issues/652)) ([037526f](https://github.com/pdovhomilja/nextcrm-app/commit/037526ff324196b74b3fb203fbb56e00a7142c9b))
+* **invoices:** show receivables aging by currency ([#646](https://github.com/pdovhomilja/nextcrm-app/issues/646)) ([dfc9e52](https://github.com/pdovhomilja/nextcrm-app/commit/dfc9e5204599aa3acbf7e062383df21da9c47a85))
+* **reports:** sales forecast by expected close month ([#655](https://github.com/pdovhomilja/nextcrm-app/issues/655)) ([2f962fc](https://github.com/pdovhomilja/nextcrm-app/commit/2f962fc07503901c97dfd6bca4236ca9d9c6092c))
+
+
+### Fixed
+
+* **calendar:** keep meeting duration in sync when the end time changes ([#653](https://github.com/pdovhomilja/nextcrm-app/issues/653)) ([7b733ed](https://github.com/pdovhomilja/nextcrm-app/commit/7b733ed9d9d75d7f6875aab343bb860ec131605b))
+* **crm:** do not overwrite a deal that was just won or lost ([#656](https://github.com/pdovhomilja/nextcrm-app/issues/656)) ([54d740e](https://github.com/pdovhomilja/nextcrm-app/commit/54d740e97bed6c3c5cd8cdf8b7a4fccabeafa8d2))
+* **crm:** the kill rule marks a silent deal as lost, not won ([#650](https://github.com/pdovhomilja/nextcrm-app/issues/650)) ([8fec8da](https://github.com/pdovhomilja/nextcrm-app/commit/8fec8da3379b7b3c2f5abed795deb740e43b38ca))
+
 ## [1.2.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
