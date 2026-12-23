@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Aldersfordelte fordringer",
+      "currency": "Valuta",
+      "current": "Ikke forfalt",
+      "1to30": "1–30 dager over frist",
+      "31to60": "31–60 dager over frist",
+      "61to90": "61–90 dager over frist",
+      "over90": "Over 90 dager over frist",
+      "undated": "Ingen forfallsdato"
+    },
     "title": "Fakturaer",
     "description": "Administrer fakturaer, betalinger og fakturering",
     "new": "Ny faktura",

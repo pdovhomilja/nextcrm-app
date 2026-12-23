@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Åldersfördelade kundfordringar",
+      "currency": "Valuta",
+      "current": "Inte förfallen",
+      "1to30": "1–30 dagar försenad",
+      "31to60": "31–60 dagar försenad",
+      "61to90": "61–90 dagar försenad",
+      "over90": "Över 90 dagar försenad",
+      "undated": "Inget förfallodatum"
+    },
     "title": "Fakturor",
     "description": "Hantera fakturor, betalningar och fakturering",
     "new": "Ny faktura",
