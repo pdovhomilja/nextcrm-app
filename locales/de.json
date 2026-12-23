@@ -1136,7 +1136,20 @@
       "avgDeal": "Durchschnittliche Geschäftsgröße",
       "winRate": "Abschlussquote",
       "cycleLength": "Ø Verkaufszyklus",
-      "days": "{count, plural, one {# Tag} other {# Tage}}"
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "forecast": {
+        "title": "Prognose nach erwartetem Abschlussmonat",
+        "description": "Aktive Verkaufschancen, die im gewählten Zeitraum erstellt wurden; mit „Gesamter Zeitraum“ sehen Sie die ganze Pipeline. Gewichtet ist das Budget mal der Wahrscheinlichkeit der Verkaufsphase.",
+        "notWeightedHint": "Nicht gewichtet ist das Budget von Verkaufschancen ohne Wahrscheinlichkeit der Verkaufsphase.",
+        "expectedClose": "Erwarteter Abschluss",
+        "deals": "Verkaufschancen",
+        "budget": "Budget",
+        "weighted": "Gewichtet",
+        "notWeighted": "Nicht gewichtet",
+        "overdue": "Überfällig",
+        "noCloseDate": "Ohne Abschlussdatum",
+        "total": "Gesamt"
+      }
     },
     "leads": {
       "title": "Berichte zu Leads und Kontakten",

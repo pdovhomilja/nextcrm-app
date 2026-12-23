@@ -1136,7 +1136,20 @@
       "avgDeal": "Průměrná velikost obchodu",
       "winRate": "Úspěšnost obchodů",
       "cycleLength": "Prům. délka prodejního cyklu",
-      "days": "{count, plural, one {# den} few {# dny} other {# dní}}"
+      "days": "{count, plural, one {# den} few {# dny} other {# dní}}",
+      "forecast": {
+        "title": "Prognóza podle měsíce očekávaného uzavření",
+        "description": "Aktivní příležitosti vytvořené ve zvoleném období; celou pipeline zobrazíte volbou „Celé období“. Vážená hodnota je rozpočet vynásobený pravděpodobností fáze prodeje.",
+        "notWeightedHint": "Nevážená hodnota je rozpočet příležitostí bez pravděpodobnosti fáze.",
+        "expectedClose": "Očekávané uzavření",
+        "deals": "Příležitosti",
+        "budget": "Rozpočet",
+        "weighted": "Vážená hodnota",
+        "notWeighted": "Nevážená hodnota",
+        "overdue": "Po termínu",
+        "noCloseDate": "Bez data uzavření",
+        "total": "Celkem"
+      }
     },
     "leads": {
       "title": "Reporty leadů a kontaktů",
