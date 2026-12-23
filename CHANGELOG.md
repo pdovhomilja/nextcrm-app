@@ -5,6 +5,15 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.4.0...v1.4.1) (2026-12-23)
+
+
+### Fixed
+
+* **ai:** replace the OpenAI models that are shut down ([#668](https://github.com/pdovhomilja/nextcrm-app/issues/668)) ([ad01b3e](https://github.com/pdovhomilja/nextcrm-app/commit/ad01b3ea71bb0b4e966ec2e8dc2601d8fb0e6ed3))
+* **deps:** update axios to 1.22.0 ([#667](https://github.com/pdovhomilja/nextcrm-app/issues/667)) ([2a34754](https://github.com/pdovhomilja/nextcrm-app/commit/2a3475423eece1c8a128beadcedff058e32d469f))
+* **invoices:** do not copy the due date and variable symbol into a duplicate ([#665](https://github.com/pdovhomilja/nextcrm-app/issues/665)) ([77ca613](https://github.com/pdovhomilja/nextcrm-app/commit/77ca6139c9b48f01e6a0769f6f9257241d7c72f6))
+
 ## [1.4.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.3.1...v1.4.0) (2026-12-23)
 
 
