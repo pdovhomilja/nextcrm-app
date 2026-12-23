@@ -1983,6 +1983,7 @@
       "deleteOpportunity": "Det gick inte att ta bort affärsmöjligheten",
       "updateOpportunity": "Det gick inte att uppdatera affärsmöjligheten",
       "dealNotActive": "Endast en aktiv affärsmöjlighet kan markeras som vunnen.",
+      "dealQuoteNotApproved": "En affärsmöjlighet kan inte markeras som vunnen så länge offerten väntar på godkännande eller är avvisad.",
       "deleteProduct": "Det gick inte att ta bort produkten",
       "deleteContract": "Det gick inte att ta bort avtalet",
       "deleteTarget": "Det gick inte att ta bort målet",

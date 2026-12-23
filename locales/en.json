@@ -1983,6 +1983,7 @@
       "deleteOpportunity": "Failed to delete opportunity",
       "updateOpportunity": "Failed to update opportunity",
       "dealNotActive": "Only an active deal can be marked as won.",
+      "dealQuoteNotApproved": "A deal cannot be marked as won while its quote is waiting for approval or was rejected.",
       "deleteProduct": "Failed to delete product",
       "deleteContract": "Failed to delete contract",
       "deleteTarget": "Failed to delete target",

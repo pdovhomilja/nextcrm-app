@@ -64,6 +64,7 @@ it.each([
   ["won", { success: true }, "success", "Příležitost byla označena jako vyhraná"],
   ["no permission", { error: "Forbidden" }, "error", cz.DataTable.errors.forbidden],
   ["already lost", { error: "Only an active deal can be marked as won." }, "error", "Jako vyhranou lze označit jen aktivní příležitost."],
+  ["quote not approved", { error: "A deal cannot be marked as won while its quote is waiting for approval or was rejected." }, "error", "Příležitost nelze označit jako vyhranou, dokud její nabídka čeká na schválení nebo je zamítnutá."],
   ["a failed save", { error: "Failed to update opportunity" }, "error", "Příležitost se nepodařilo aktualizovat"],
 ] as const)("says what the server answered: %s", async (_name, answer, kind, text) => {
   (markOpportunityWon as jest.Mock).mockResolvedValue(answer);

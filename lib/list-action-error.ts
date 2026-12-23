@@ -12,6 +12,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Failed to delete opportunity", "deleteOpportunity"],
   ["Failed to update opportunity", "updateOpportunity"],
   ["Only an active deal can be marked as won.", "dealNotActive"],
+  ["A deal cannot be marked as won while its quote is waiting for approval or was rejected.", "dealQuoteNotApproved"],
   ["Failed to delete product", "deleteProduct"],
   ["Product not found", "notFound"],
   ["User not logged in.", "unauthorized"],

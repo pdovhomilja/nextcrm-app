@@ -71,6 +71,7 @@ jest.mock("@/lib/crm/funnel-settings", () => {
 
 import { inngest } from "@/inngest/client";
 import { getSession } from "@/lib/auth-server";
+import { prismadb } from "@/lib/prisma";
 import { writeAuditLog } from "@/lib/audit-log";
 import { createAutoTask } from "@/lib/crm/auto-task";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
@@ -187,6 +188,48 @@ describe("the action", () => {
     expect(await markOpportunityWon("d")).toEqual({ error: "Only an active deal can be marked as won." });
     expect(stored("d")).toEqual(deal("d", 30000, { status }));
     expect(audits()).toEqual([]);
+  });
+
+  const quoteNotApproved = "A deal cannot be marked as won while its quote is waiting for approval or was rejected.";
+
+  it.each(["NONE", "APPROVED"])("a deal with approval status %s can be won", async (approval_status) => {
+    mockDeals.push(deal("d", 30000, { approval_status }));
+    expect(await markOpportunityWon("d")).toEqual({ success: true });
+    expect(stored("d")).toMatchObject({ status: "CLOSED", approval_status });
+    expect(await getRevenue(december, "EUR")).toBe(30000);
+  });
+
+  // A manager may approve quotes, but marking the deal as won does not approve it.
+  it.each([["PENDING", "rep"], ["REJECTED", "rep"], ["PENDING", "boss"], ["REJECTED", "boss"]])(
+    "a deal with approval status %s cannot be won by %s",
+    async (approval_status, user) => {
+      mockDeals.push(deal("d", 30000, { approval_status }));
+      signIn(user);
+      expect(await markOpportunityWon("d")).toEqual({ error: quoteNotApproved });
+      expect(stored("d")).toEqual(deal("d", 30000, { approval_status }));
+      expect(await getRevenue(december, "EUR")).toBe(0);
+      expect(audits()).toEqual([]);
+      expect(inngest.send).not.toHaveBeenCalled();
+    },
+  );
+
+  it("an approval request that arrives between the read and the write stops it", async () => {
+    mockDeals.push(deal("d", 30000));
+    const read = jest.spyOn(prismadb.crm_Opportunities, "findUnique").mockImplementationOnce((async () => {
+      const before = { ...stored("d") };
+      stored("d").approval_status = "PENDING";
+      return before;
+    }) as never);
+    expect(await markOpportunityWon("d")).toEqual({ error: quoteNotApproved });
+    expect(read).toHaveBeenCalledTimes(2);
+    expect(stored("d")).toEqual(deal("d", 30000, { approval_status: "PENDING" }));
+    expect(audits()).toEqual([]);
+    read.mockRestore();
+  });
+
+  it("a deal lost while its quote was waiting gives the reason that lasts: it is not active", async () => {
+    mockDeals.push(deal("d", 30000, { status: "INACTIVE", approval_status: "PENDING" }));
+    expect(await markOpportunityWon("d")).toEqual({ error: "Only an active deal can be marked as won." });
   });
 });
 

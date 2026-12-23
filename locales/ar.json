@@ -1983,6 +1983,7 @@
       "deleteOpportunity": "تعذّر حذف الفرصة",
       "updateOpportunity": "تعذّر تحديث الفرصة",
       "dealNotActive": "لا يمكن تحديد الفرصة كرابحة إلا إذا كانت نشطة.",
+      "dealQuoteNotApproved": "لا يمكن تحديد الفرصة كرابحة ما دام عرض السعر الخاص بها بانتظار الموافقة أو مرفوضًا.",
       "deleteProduct": "تعذّر حذف المنتج",
       "deleteContract": "تعذّر حذف العقد",
       "deleteTarget": "تعذّر حذف الهدف",

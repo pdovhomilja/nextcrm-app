@@ -1983,6 +1983,7 @@
       "deleteOpportunity": "Die Verkaufschance konnte nicht gelöscht werden",
       "updateOpportunity": "Die Verkaufschance konnte nicht aktualisiert werden",
       "dealNotActive": "Nur eine aktive Verkaufschance kann als gewonnen markiert werden.",
+      "dealQuoteNotApproved": "Eine Verkaufschance kann nicht als gewonnen markiert werden, solange ihr Angebot auf Genehmigung wartet oder abgelehnt ist.",
       "deleteProduct": "Das Produkt konnte nicht gelöscht werden",
       "deleteContract": "Der Vertrag konnte nicht gelöscht werden",
       "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
