@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Stáří pohledávek",
+      "currency": "Měna",
+      "current": "Před splatností",
+      "1to30": "1–30 dní po splatnosti",
+      "31to60": "31–60 dní po splatnosti",
+      "61to90": "61–90 dní po splatnosti",
+      "over90": "Více než 90 dní po splatnosti",
+      "undated": "Bez data splatnosti"
+    },
     "title": "Faktury",
     "description": "Správa faktur, plateb a fakturace",
     "new": "Nová faktura",

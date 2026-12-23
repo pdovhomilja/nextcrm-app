@@ -1283,6 +1283,16 @@
     }
   },
   "InvoicesPage": {
+    "aging": {
+      "title": "Altersstruktur der Forderungen",
+      "currency": "Währung",
+      "current": "Noch nicht fällig",
+      "1to30": "1–30 Tage überfällig",
+      "31to60": "31–60 Tage überfällig",
+      "61to90": "61–90 Tage überfällig",
+      "over90": "Über 90 Tage überfällig",
+      "undated": "Ohne Fälligkeitsdatum"
+    },
     "title": "Rechnungen",
     "description": "Rechnungen, Zahlungen und Abrechnung verwalten",
     "new": "Neue Rechnung",
