@@ -1397,6 +1397,50 @@
       "resume": "Erinnerungen fortsetzen",
       "failed": "Die Erinnerungen dieser Rechnung konnten nicht geändert werden. Laden Sie die Seite neu und versuchen Sie es erneut."
     },
+    "recurring": {
+      "title": "Wiederkehrende Rechnungen",
+      "description": "Rechnungsentwürfe, die NextCRM an festen Terminen selbst erstellt",
+      "new": "Neue wiederkehrende Rechnung",
+      "edit": "Wiederkehrende Rechnung bearbeiten",
+      "empty": "Noch keine wiederkehrenden Rechnungen",
+      "schedule": "Wiederkehrende Rechnung",
+      "frequency": "Wiederholung",
+      "startDate": "Erster Termin",
+      "endDate": "Letzter Termin (optional)",
+      "nextInvoice": "Nächste Rechnung",
+      "firstDates": "Erste Rechnungen: {dates}",
+      "noDates": "Es würde keine Rechnung erstellt. Der letzte Termin liegt vor dem nächsten.",
+      "datesFixed": "Der erste Termin und die Wiederholung stehen fest, weil bereits Rechnungen erstellt wurden. Für andere Termine beenden Sie diese wiederkehrende Rechnung und legen Sie eine neue an.",
+      "datesInvalid": "Geben Sie einen ersten Termin ein und einen letzten, der nicht davor liegt",
+      "invoices": "Erstellte Rechnungen",
+      "save": "Speichern",
+      "saved": "Wiederkehrende Rechnung gespeichert",
+      "saveFailed": "Die wiederkehrende Rechnung konnte nicht gespeichert werden.",
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "deleteConfirm": "Diese wiederkehrende Rechnung löschen? Die damit erstellten Rechnungen bleiben erhalten.",
+      "deleted": "Wiederkehrende Rechnung gelöscht",
+      "actionFailed": "Die wiederkehrende Rechnung konnte nicht geändert werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "frequencies": {
+        "WEEKLY": "Wöchentlich",
+        "MONTHLY": "Monatlich",
+        "QUARTERLY": "Vierteljährlich",
+        "YEARLY": "Jährlich"
+      },
+      "status": {
+        "active": "Aktiv",
+        "paused": "Pausiert",
+        "ended": "Beendet"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Pausiert, weil das Unternehmen archiviert ist",
+        "OWNER_NO_ACCESS": "Keine Rechnung: Der Besitzer darf diesem Unternehmen keine Rechnungen mehr stellen. Ein Manager übernimmt sie, indem er sie speichert.",
+        "TAX_RATE_INACTIVE": "Keine Rechnung: Ein Steuersatz ist ausgeschaltet. Wählen Sie einen anderen.",
+        "SERIES_INACTIVE": "Keine Rechnung: Der Nummernkreis ist ausgeschaltet. Wählen Sie einen anderen.",
+        "CURRENCY_DISABLED": "Keine Rechnung: Die Währung ist deaktiviert",
+        "FAILED": "Die letzte Rechnung konnte nicht erstellt werden. NextCRM versucht es jeden Tag erneut."
+      }
+    },
     "actions": {
       "issue": "Ausstellen",
       "cancel": "Stornieren",
@@ -1475,6 +1519,7 @@
       "saveFailed": "Der Steuersatz konnte nicht gespeichert werden",
       "deleteConfirm": "Diesen Steuersatz löschen?",
       "deleted": "Steuersatz gelöscht",
+      "taxRateInUse": "Eine wiederkehrende Rechnung verwendet diesen Steuersatz, er kann nicht gelöscht werden. Bearbeiten Sie ihn und schalten Sie stattdessen „Aktiv“ aus.",
       "deleteFailed": "Der Steuersatz konnte nicht gelöscht werden"
     },
     "series": {
@@ -3172,6 +3217,7 @@
     "regenerating": "Wird neu erstellt...",
     "regenerateHint": "PDF mit den aktuellen Firmeneinstellungen neu rendern",
     "activityCreated": "Rechnung erstellt",
+    "activityCreatedBySchedule": "Von der wiederkehrenden Rechnung erstellt",
     "activitySent": "Rechnung per E-Mail gesendet",
     "activityPaymentAdded": "Zahlung erfasst",
     "activityPaymentDeleted": "Zahlung gelöscht",

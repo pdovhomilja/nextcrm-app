@@ -23,6 +23,8 @@ const REVIEWED: Record<string, string> = {
   "actions/emails/messages.ts#deleteEmail": "findFirst where { id, userId } before the write",
   "actions/emails/messages.ts#getEmail": "findFirst where { id, userId }; writes only the caller's own email",
   "actions/emails/messages.ts#sendEmail": "accountId: findFirst where { id, userId }",
+  "actions/invoices/invoice-schedules.ts#deleteInvoiceSchedule": "lockForChange (owner, manager or admin)",
+  "actions/invoices/invoice-schedules.ts#setInvoiceSchedulePaused": "lockForChange (owner, manager or admin)",
   "actions/reports/config.ts#deleteConfig": "loadAndAuthorize (owner, manager or admin)",
   "actions/reports/config.ts#toggleShare": "loadAndAuthorize (owner, manager or admin)",
   "actions/reports/schedule.ts#deleteSchedule": "loadAndAuthorizeSchedule (owner, manager or admin)",

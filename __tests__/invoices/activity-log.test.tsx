@@ -48,6 +48,12 @@ it("shows the new status when the system marked the invoice overdue", () => {
   expect(html).not.toMatch(/<p[ >](?:(?!<\/p>).)*<div/); // the badge is a div: inside a p it breaks hydration
 });
 
+it("shows that a recurring invoice created the draft, without a person", () => {
+  const html = htmlOf("en", { action: "CREATED_BY_SCHEDULE", meta: { scheduleId: "s1", scheduledFor: "2027-01-31" }, actor: null } as object);
+  expect(html).toContain("Created by the recurring invoice");
+  expect(html).not.toContain(" · ");
+});
+
 it.each([
   ["en", "Payment recorded"],
   ["cz", "Platba zaznamenána"],

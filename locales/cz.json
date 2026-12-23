@@ -1397,6 +1397,50 @@
       "resume": "Obnovit upomínky",
       "failed": "Upomínky této faktury se nepodařilo změnit. Obnovte stránku a zkuste to znovu."
     },
+    "recurring": {
+      "title": "Opakované faktury",
+      "description": "Koncepty faktur, které NextCRM sám vytváří v pevných termínech",
+      "new": "Nová opakovaná faktura",
+      "edit": "Upravit opakovanou fakturu",
+      "empty": "Zatím žádné opakované faktury",
+      "schedule": "Opakovaná faktura",
+      "frequency": "Opakování",
+      "startDate": "První termín",
+      "endDate": "Poslední termín (nepovinné)",
+      "nextInvoice": "Příští faktura",
+      "firstDates": "První faktury: {dates}",
+      "noDates": "Nevznikla by žádná faktura. Poslední termín je dříve než ten příští.",
+      "datesFixed": "První termín a opakování už nelze změnit, protože už byly vytvořeny faktury. Pro jiné termíny tuto opakovanou fakturu ukončete a vytvořte novou.",
+      "datesInvalid": "Zadejte první termín a poslední termín, který není dříve",
+      "invoices": "Vytvořené faktury",
+      "save": "Uložit",
+      "saved": "Opakovaná faktura uložena",
+      "saveFailed": "Opakovanou fakturu se nepodařilo uložit.",
+      "pause": "Pozastavit",
+      "resume": "Obnovit",
+      "deleteConfirm": "Smazat tuto opakovanou fakturu? Faktury, které vytvořila, zůstanou.",
+      "deleted": "Opakovaná faktura smazána",
+      "actionFailed": "Opakovanou fakturu se nepodařilo změnit. Obnovte stránku a zkuste to znovu.",
+      "frequencies": {
+        "WEEKLY": "Týdně",
+        "MONTHLY": "Měsíčně",
+        "QUARTERLY": "Čtvrtletně",
+        "YEARLY": "Ročně"
+      },
+      "status": {
+        "active": "Aktivní",
+        "paused": "Pozastaveno",
+        "ended": "Ukončeno"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Pozastaveno, protože firma je archivovaná",
+        "OWNER_NO_ACCESS": "Bez faktury: vlastník už této firmě nemůže fakturovat. Manažer ji převezme tím, že ji uloží.",
+        "TAX_RATE_INACTIVE": "Bez faktury: sazba DPH je vypnutá. Vyberte jinou.",
+        "SERIES_INACTIVE": "Bez faktury: fakturační řada je vypnutá. Vyberte jinou.",
+        "CURRENCY_DISABLED": "Bez faktury: měna je zakázaná",
+        "FAILED": "Poslední fakturu se nepodařilo vytvořit. NextCRM to zkouší každý den znovu."
+      }
+    },
     "actions": {
       "issue": "Vystavit",
       "cancel": "Zrušit",
@@ -1475,6 +1519,7 @@
       "saveFailed": "Sazbu DPH se nepodařilo uložit",
       "deleteConfirm": "Smazat tuto sazbu DPH?",
       "deleted": "Sazba DPH byla smazána",
+      "taxRateInUse": "Tuto sazbu DPH používá opakovaná faktura, proto ji nelze smazat. Místo toho ji upravte a vypněte volbu Aktivní.",
       "deleteFailed": "Sazbu DPH se nepodařilo smazat"
     },
     "series": {
@@ -3172,6 +3217,7 @@
     "regenerating": "Vytvářím znovu...",
     "regenerateHint": "Znovu vykreslit PDF podle aktuálního nastavení společnosti",
     "activityCreated": "Faktura vytvořena",
+    "activityCreatedBySchedule": "Vytvořeno opakovanou fakturou",
     "activitySent": "Faktura odeslána e-mailem",
     "activityPaymentAdded": "Platba zaznamenána",
     "activityPaymentDeleted": "Platba smazána",

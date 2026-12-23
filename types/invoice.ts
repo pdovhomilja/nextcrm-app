@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { PDF_LANGUAGES } from "@/lib/invoices/pdf/i18n";
+import { SCHEDULE_FREQUENCIES } from "@/lib/invoices/schedule-dates";
 
 /* ------------------------------------------------------------------ */
 /*  Shared constants                                                   */
@@ -104,3 +105,37 @@ export const addPaymentSchema = z.object({
 });
 
 export type AddPaymentInput = z.infer<typeof addPaymentSchema>;
+
+/* ------------------------------------------------------------------ */
+/*  Invoice schedule schemas                                           */
+/* ------------------------------------------------------------------ */
+
+/** A calendar day as YYYY-MM-DD, kept as UTC midnight. */
+const calendarDay = z.iso
+  .date()
+  .refine((day) => day >= "2000-01-01" && day <= "2199-12-31", "Date out of range")
+  .transform((day) => new Date(`${day}T00:00:00Z`));
+
+/** The account cannot be changed later, so only creating takes it. */
+const scheduleFields = z.object({
+  seriesId: z.string().uuid().optional().nullable(),
+  currency: z.string().length(3, "Currency must be a 3-letter code"),
+  frequency: z.enum(SCHEDULE_FREQUENCIES),
+  startDate: calendarDay,
+  endDate: calendarDay.nullable().default(null),
+  publicNotes: z.string().optional().nullable(),
+  internalNotes: z.string().optional().nullable(),
+  lineItems: z.array(lineItemInputSchema).min(1, "At least one line item is required"),
+});
+
+const endsAfterStart = ({ startDate, endDate }: { startDate: Date; endDate: Date | null }) =>
+  endDate === null || endDate >= startDate;
+
+export const createInvoiceScheduleSchema = scheduleFields
+  .extend({ accountId: z.string().uuid("Invalid account ID") })
+  .refine(endsAfterStart, "The end date is before the start date");
+
+export const updateInvoiceScheduleSchema = scheduleFields.refine(
+  endsAfterStart,
+  "The end date is before the start date",
+);

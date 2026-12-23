@@ -27,6 +27,7 @@ import { recycleTargets } from "@/inngest/functions/crm/recycle-targets";
 import { renewalReminders } from "@/inngest/functions/crm/renewal-reminders";
 import { invoicesMarkOverdue } from "@/inngest/functions/invoices/mark-overdue";
 import { invoicesPaymentReminders } from "@/inngest/functions/invoices/payment-reminders";
+import { invoicesRecurring } from "@/inngest/functions/invoices/recurring";
 import { calendarProcessEvent } from "@/inngest/functions/calendar/process-event";
 import { googleCalendarSyncAll } from "@/inngest/functions/calendar/google-sync-all";
 import { googleCalendarSyncConnection } from "@/inngest/functions/calendar/google-sync-connection";
@@ -67,6 +68,7 @@ export const { GET, POST, PUT } = serve({
     renewalReminders,
     invoicesMarkOverdue,
     invoicesPaymentReminders,
+    invoicesRecurring,
     calendarProcessEvent,
     googleCalendarSyncAll,
     googleCalendarSyncConnection,

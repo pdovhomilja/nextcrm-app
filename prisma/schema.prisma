@@ -67,6 +67,7 @@ model crm_Accounts {
   emails             EmailsToAccounts[]
   accountProducts    crm_AccountProducts[]
   invoices           Invoices[]
+  invoiceSchedules   Invoice_Schedules[]
   orders crm_Orders[]
 
   @@index([assigned_to])
@@ -641,6 +642,7 @@ model Currency {
   products        crm_Products[]
   accountProducts crm_AccountProducts[]
   invoices        Invoices[]          @relation("InvoiceCurrency")
+  invoiceSchedules Invoice_Schedules[]
   priceLists crm_PriceLists[]
   orders crm_Orders[]
 }
@@ -1057,6 +1059,7 @@ model Users {
   sessions                     Session[]
   authAccounts                 Account[]
   createdInvoices              Invoices[]           @relation("InvoiceCreatedBy")
+  invoiceSchedules             Invoice_Schedules[]
   invoicePayments              Invoice_Payments[]    @relation("InvoicePaymentCreatedBy")
   invoiceAttachments           Invoice_Attachments[] @relation("InvoiceAttachmentUploadedBy")
   invoiceActivity              Invoice_Activity[]    @relation("InvoiceActivityActor")
@@ -1761,6 +1764,7 @@ model crm_Products {
   opportunityLineItems crm_OpportunityLineItems[]
   contractLineItems    crm_ContractLineItems[]
   invoiceLineItems     Invoice_LineItems[]
+  invoiceScheduleLineItems Invoice_ScheduleLineItems[]
   orderLines crm_OrderLines[]
 
   @@index([status])
@@ -1940,6 +1944,11 @@ model Invoices {
   lastReminderDay       Int?
   remindersPaused       Boolean          @default(false)
 
+  scheduleId            String?          @db.Uuid
+  schedule              Invoice_Schedules? @relation(fields: [scheduleId], references: [id])
+  /// The date of the schedule this invoice was created for. The unique key below allows one invoice per date
+  scheduledFor          DateTime?        @db.Date
+
   searchVector          Unsupported("tsvector")?  @map("search_vector")
 
   lineItems             Invoice_LineItems[]
@@ -1948,6 +1957,7 @@ model Invoices {
   attachments           Invoice_Attachments[]
 
   @@unique([seriesId, number])
+  @@unique([scheduleId, scheduledFor])
   @@index([number])
   @@index([accountId])
   @@index([status])
@@ -1976,6 +1986,73 @@ model Invoice_LineItems {
   lineTotal       Decimal    @db.Decimal(14, 2)
 
   @@index([invoiceId])
+  @@index([productId])
+  @@index([taxRateId])
+}
+
+enum Invoice_Schedule_Frequency {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+
+/// The template and the dates from which the daily job creates draft invoices
+model Invoice_Schedules {
+  id            String   @id @default(uuid()) @db.Uuid
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  /// Also the creator of its invoices
+  createdBy     String   @db.Uuid
+  createdByUser Users    @relation(fields: [createdBy], references: [id])
+
+  accountId     String          @db.Uuid
+  account       crm_Accounts    @relation(fields: [accountId], references: [id])
+  seriesId      String?         @db.Uuid
+  series        Invoice_Series? @relation(fields: [seriesId], references: [id])
+  currency      String          @db.VarChar(3)
+  currencyRef   Currency        @relation(fields: [currency], references: [code], onDelete: Restrict)
+  publicNotes   String?
+  internalNotes String?
+
+  frequency     Invoice_Schedule_Frequency
+  /// Every later date is counted from this one
+  startDate     DateTime  @db.Date
+  /// The last possible date
+  endDate       DateTime? @db.Date
+  /// The next date without an invoice. Null: the schedule has ended
+  nextRunDate   DateTime? @db.Date
+  paused        Boolean   @default(false)
+  /// Why the last run created no invoice: a ScheduleProblem of lib/invoices/schedules.ts
+  lastProblem   String?
+
+  deletedAt     DateTime?
+  deletedBy     String?   @db.Uuid
+
+  lineItems     Invoice_ScheduleLineItems[]
+  invoices      Invoices[]
+
+  @@index([createdBy])
+  @@index([accountId])
+  @@index([nextRunDate])
+}
+
+model Invoice_ScheduleLineItems {
+  id              String            @id @default(uuid()) @db.Uuid
+  scheduleId      String            @db.Uuid
+  schedule        Invoice_Schedules @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  position        Int
+  productId       String?           @db.Uuid
+  product         crm_Products?     @relation(fields: [productId], references: [id])
+  description     String
+  quantity        Decimal           @db.Decimal(14, 4)
+  unitPrice       Decimal           @db.Decimal(14, 4)
+  discountPercent Decimal           @default(0) @db.Decimal(5, 2)
+  taxRateId       String?           @db.Uuid
+  /// Restrict: without its rate the line would be invoiced without VAT from then on
+  taxRate         Invoice_TaxRates? @relation(fields: [taxRateId], references: [id], onDelete: Restrict)
+
+  @@index([scheduleId])
   @@index([productId])
   @@index([taxRateId])
 }
@@ -2036,6 +2113,7 @@ model Invoice_TaxRates {
   updatedAt   DateTime @updatedAt
 
   lineItems   Invoice_LineItems[]
+  scheduleLineItems Invoice_ScheduleLineItems[]
   defaultForSettings Invoice_Settings[]
 }
 
@@ -2053,6 +2131,7 @@ model Invoice_Series {
   updatedAt       DateTime @updatedAt
 
   invoices        Invoices[]
+  schedules       Invoice_Schedules[]
   defaultForSettings Invoice_Settings[]
 }
 

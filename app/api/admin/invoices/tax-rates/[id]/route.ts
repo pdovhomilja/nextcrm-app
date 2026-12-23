@@ -49,6 +49,14 @@ export async function DELETE(
   const denied = await ensureAdmin();
   if (denied) return denied;
 
-  await prismadb.invoice_TaxRates.delete({ where: { id } });
+  try {
+    await prismadb.invoice_TaxRates.delete({ where: { id } });
+  } catch (e) {
+    // The database refuses it while a recurring invoice uses the rate
+    if ((e as { code?: string }).code === "P2003") {
+      return NextResponse.json({ error: "taxRateInUse" }, { status: 409 });
+    }
+    throw e;
+  }
   return NextResponse.json({ success: true });
 }

@@ -37,6 +37,45 @@ Click **Save Draft**.
 
 You need an account and at least one line item to save.
 
+## Recurring invoices
+
+For a customer you invoice the same way every week, month, quarter, or year, create a recurring invoice once. NextCRM then creates a **draft** on each date. It never issues or sends one by itself: check the draft, and click **Issue**.
+
+<Steps>
+<Step>
+On the **Invoices** page, click **Recurring Invoices**, then **New Recurring Invoice**.
+</Step>
+<Step>
+Choose the **Account**, the **Invoice Series**, and the **Currency**.
+</Step>
+<Step>
+Set how often it **Repeats** and the **First date**. The **Last date** is optional, and an invoice is still created on it. The form shows the first dates that will get an invoice.
+</Step>
+<Step>
+Add the **Line Items** and notes as on an invoice, and click **Save**.
+</Step>
+</Steps>
+
+**Dates.** Every date is counted from the first one. A monthly invoice from 31 January comes on 28 February, 31 March, and 30 April. If the first date is in the past, it only sets the rhythm: the first invoice is for the first date from today on. The drafts are created every morning at 05:00 UTC.
+
+**What the draft contains.** The items, prices, and notes of the recurring invoice, the tax rates as they are on that day, and the bank details from the invoice settings. It has no due date, so **Issue** counts it from the issue date. Nor does it have a variable symbol: if you use one, enter it in the draft. A changed product price does not change a recurring invoice. The detail page of the draft links to its recurring invoice and shows the date it is for.
+
+**Changes** count from the next invoice; invoices already created stay as they are. The account cannot be changed, and once the first invoice exists, neither can the first date and the rhythm. For other dates, set a last date and create a new recurring invoice.
+
+**Pause and Resume.** Dates that pass during a pause get no invoice. After **Resume**, it goes on with the first date from today on. This is different from days on which the server was down: those invoices are created with the next run.
+
+**Delete** stops it. Invoices it created stay, drafts included.
+
+If an invoice cannot be created, the list and the detail page say why. NextCRM tries again every day, and creates the missed invoices once the cause is put right:
+
+| Cause | What to do |
+| --- | --- |
+| The tax rate, the series, or the currency is switched off | Choose another one in the recurring invoice |
+| The owner has left or can no longer edit the account | A manager or admin opens it with **Edit** and clicks **Save**. It is then theirs, and so are its next invoices |
+| The account is archived | The recurring invoice is paused. After restoring the account, click **Resume** |
+
+You see your own recurring invoices, managers and admins see all, as with invoices.
+
 ## Invoice lifecycle
 
 A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place of the number.

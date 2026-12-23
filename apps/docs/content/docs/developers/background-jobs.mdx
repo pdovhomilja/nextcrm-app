@@ -84,9 +84,12 @@ Pausing a campaign (UI or MCP `campaigns_pause`) sends `campaigns/paused` with i
 | `crm-kill-rule` | `0 6 * * *` | Closes stale opportunities as lost (`INACTIVE`) |
 | `crm-recycle-targets` | `30 6 * * *` | Recycles targets whose sequence ended |
 | `crm-renewal-reminders` | `0 7 * * 1` | Creates renewal reminder tasks |
+| `invoices-recurring` | `0 5 * * *` | Creates the draft invoices of recurring invoices, one per date of each schedule |
 | `invoices-mark-overdue` | `0 12 * * *` | Marks unpaid invoices past their due date as `OVERDUE` |
 | `invoices-payment-reminders` | `0 13 * * *` | Sends the reminders that are due for `OVERDUE` invoices, each once |
 | `ecb-sync-exchange-rates` | `0 17 * * 1-5` | Fetches ECB exchange rates |
+
+`invoices-recurring` (`lib/invoices/schedules.ts`) creates a draft and moves `nextRunDate` of its schedule on in one transaction, with the schedule row locked. So a second or overlapping run finds nothing to do, and the unique key on `Invoices.scheduleId` and `scheduledFor` would refuse a second invoice for the same date. After missed runs it creates one draft for each missed date. A schedule that cannot go on keeps its date, gets the reason in `lastProblem` and is tried again the next day; the others are not affected.
 
 Plugin functions are added at runtime with ids `plugin-<id>-cron-<slug>`, `plugin-<id>-on-<slug>` and `plugin-<id>-after`.
 
