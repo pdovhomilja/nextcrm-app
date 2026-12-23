@@ -8,8 +8,9 @@ import uk from "@/locales/uk.json";
 import nb from "@/locales/nb.json";
 import ar from "@/locales/ar.json";
 import sv from "@/locales/sv.json";
+import hu from "@/locales/hu.json";
 
-const MESSAGES: Record<AppLocale, typeof en> = { en, cz, de, uk, nb, ar, sv };
+const MESSAGES: Record<AppLocale, typeof en> = { en, cz, de, uk, nb, ar, sv, hu };
 
 /**
  * Texts for a notification mail in the recipient's stored language (NotificationEmails in the locale files),

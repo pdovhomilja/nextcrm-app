@@ -17,7 +17,7 @@ jest.mock("@/components/ui/select", () => {
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider, createFormatter, createTranslator } from "next-intl";
-import { cs, de, sv } from "date-fns/locale";
+import { cs, de, hu, sv } from "date-fns/locale";
 import requestConfig from "@/i18n/request";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
@@ -38,7 +38,7 @@ const plain = (s: string) => s.replace(/ /g, " ");
 describe("Czech pages", () => {
   it("load the Czech messages and keep every other locale as it is", async () => {
     const codes = await Promise.all(routing.locales.map(async (l) => (await configFor(l)).locale));
-    expect(codes).toEqual(["en", "cs", "de", "uk", "nb", "ar", "sv"]);
+    expect(codes).toEqual(["en", "cs", "de", "uk", "nb", "ar", "sv", "hu"]);
     expect((await configFor("cz")).messages).toHaveProperty("Common.cancel", "Zrušit");
   });
 
@@ -82,5 +82,5 @@ it("plugin messages use Czech plurals", () => {
 });
 
 it("date-fns gets its Czech locale for both codes", () => {
-  expect([dateFnsLocale("cz"), dateFnsLocale("cs"), dateFnsLocale("de"), dateFnsLocale("sv")]).toEqual([cs, cs, de, sv]);
+  expect([dateFnsLocale("cz"), dateFnsLocale("cs"), dateFnsLocale("de"), dateFnsLocale("sv"), dateFnsLocale("hu")]).toEqual([cs, cs, de, sv, hu]);
 });

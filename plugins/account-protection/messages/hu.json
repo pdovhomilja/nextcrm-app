@@ -1,0 +1,48 @@
+{
+  "name": "Cégvédelem",
+  "rules": {
+    "protected": "Ez a cég eddig védett: {until}.",
+    "alreadyInCrm": "Ez a cég már szerepel a CRM-ben. Egy vezetőt megkértünk, hogy rendelje Önhöz.",
+    "exists": "Ez a cég már szerepel a CRM-ben.",
+    "ownAccount": "Ez a cég már az Öné a CRM-ben.",
+    "numberRequired": "Adja meg a cég cégjegyzékszámát.",
+    "ownerManagersOnly": "A cég tulajdonosát csak vezető módosíthatja."
+  },
+  "tab": {
+    "title": "Védelem",
+    "status": "Állapot",
+    "protected": "Védett eddig: {date}",
+    "contactNeeded": "Kapcsolatfelvétel szükséges eddig: {date}",
+    "free": "Nem védett: nincs tulajdonosa",
+    "noNumber": "Nem védett: nincs cégjegyzékszáma",
+    "contact": "Érdemi kapcsolatfelvétel",
+    "contactYes": "Igen, ekkor: {date}",
+    "contactNo": "Még nem",
+    "order": "Rendelések", "lastOrder": "Az utolsó megerősített rendelés: {date}", "noOrder": "Még nincs megerősített rendelés",
+    "history": "Tulajdonosváltások",
+    "historyEmpty": "Még nincs rögzített tulajdonosváltás.",
+    "nobody": "senki",
+    "system": "rendszer",
+    "reason": { "created": "létrehozva", "assigned": "hozzárendelve", "released": "felszabadítva", "expired": "a védelem lejárt", "expired-no-contact": "nem volt időben kapcsolatfelvétel", "install": "a bővítmény telepítve" }
+  },
+  "expiring": {
+    "title": "Lejáró védelem",
+    "nav": "Lejáró védelem",
+    "due": "{days} napon belül lejár",
+    "freed": "Az elmúlt 7 napban felszabadult",
+    "empty": "Itt nincs semmi."
+  },
+  "admin": {
+    "conflicts": "Azonos cégjegyzékszámú cégek",
+    "conflictsEmpty": "Nincs ütközés.",
+    "key": "Szám",
+    "account": "Cég",
+    "other": "Megtartja"
+  },
+  "mail": {
+    "expiredSubject": "{count} cég elvesztette a védelmét",
+    "expiredText": "Ezeknek a cégeknek már nincs tulajdonosuk:",
+    "blocked-protected": { "subject": "Megakadályozva: a(z) {account} védett", "text": "{user} megpróbálta létrehozni ezt a céget: {account}, de azt egy másik tulajdonos védi." },
+    "blocked-free": { "subject": "Hozzárendelendő: {account}", "text": "{user} megpróbálta létrehozni ezt a céget: {account}. Már szerepel a CRM-ben, tulajdonos nélkül. Ha indokolt, rendelje hozzá a cég adatlapján." }
+  }
+}

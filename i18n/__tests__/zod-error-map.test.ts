@@ -8,9 +8,10 @@ import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 import nb from "@/locales/nb.json";
 import sv from "@/locales/sv.json";
+import hu from "@/locales/hu.json";
 import uk from "@/locales/uk.json";
 
-const MESSAGES = { en, cz, de, uk, nb, ar, sv };
+const MESSAGES = { en, cz, de, uk, nb, ar, sv, hu };
 const map = (locale: keyof typeof MESSAGES) =>
   zodErrorMap(createTranslator({ locale: intlLocale(locale), messages: MESSAGES[locale] as never, namespace: "Validation" as never }) as never);
 

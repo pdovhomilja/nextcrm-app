@@ -6,7 +6,7 @@ Plugins are trusted code written by the NextCRM team. They ship in the product i
 
 ```
 plugins/<id>/plugin.ts            default export of definePlugin(...)
-plugins/<id>/messages/{en,cz,de,uk,nb,ar,sv}.json
+plugins/<id>/messages/{en,cz,de,uk,nb,ar,sv,hu}.json
 plugins/<id>/__tests__/*.test.ts  unit tests with createTestContext
 ```
 

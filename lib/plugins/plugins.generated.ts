@@ -8,6 +8,7 @@ import public_account_protection_uk from "@/plugins/account-protection/messages/
 import public_account_protection_nb from "@/plugins/account-protection/messages/nb.json";
 import public_account_protection_ar from "@/plugins/account-protection/messages/ar.json";
 import public_account_protection_sv from "@/plugins/account-protection/messages/sv.json";
+import public_account_protection_hu from "@/plugins/account-protection/messages/hu.json";
 import public_odoo_connector from "@/plugins/odoo-connector/plugin";
 import public_odoo_connector_en from "@/plugins/odoo-connector/messages/en.json";
 import public_odoo_connector_cz from "@/plugins/odoo-connector/messages/cz.json";
@@ -16,6 +17,7 @@ import public_odoo_connector_uk from "@/plugins/odoo-connector/messages/uk.json"
 import public_odoo_connector_nb from "@/plugins/odoo-connector/messages/nb.json";
 import public_odoo_connector_ar from "@/plugins/odoo-connector/messages/ar.json";
 import public_odoo_connector_sv from "@/plugins/odoo-connector/messages/sv.json";
+import public_odoo_connector_hu from "@/plugins/odoo-connector/messages/hu.json";
 import public_oxo_erp_connector from "@/plugins/oxo-erp-connector/plugin";
 import public_oxo_erp_connector_en from "@/plugins/oxo-erp-connector/messages/en.json";
 import public_oxo_erp_connector_cz from "@/plugins/oxo-erp-connector/messages/cz.json";
@@ -24,6 +26,7 @@ import public_oxo_erp_connector_uk from "@/plugins/oxo-erp-connector/messages/uk
 import public_oxo_erp_connector_nb from "@/plugins/oxo-erp-connector/messages/nb.json";
 import public_oxo_erp_connector_ar from "@/plugins/oxo-erp-connector/messages/ar.json";
 import public_oxo_erp_connector_sv from "@/plugins/oxo-erp-connector/messages/sv.json";
+import public_oxo_erp_connector_hu from "@/plugins/oxo-erp-connector/messages/hu.json";
 import public_registry_ares from "@/plugins/registry-ares/plugin";
 import public_registry_ares_en from "@/plugins/registry-ares/messages/en.json";
 import public_registry_ares_cz from "@/plugins/registry-ares/messages/cz.json";
@@ -32,10 +35,11 @@ import public_registry_ares_uk from "@/plugins/registry-ares/messages/uk.json";
 import public_registry_ares_nb from "@/plugins/registry-ares/messages/nb.json";
 import public_registry_ares_ar from "@/plugins/registry-ares/messages/ar.json";
 import public_registry_ares_sv from "@/plugins/registry-ares/messages/sv.json";
+import public_registry_ares_hu from "@/plugins/registry-ares/messages/hu.json";
 
 export const generatedPlugins: GeneratedPluginEntry[] = [
-  { source: "public", definition: public_account_protection, messages: { en: public_account_protection_en, cz: public_account_protection_cz, de: public_account_protection_de, uk: public_account_protection_uk, nb: public_account_protection_nb, ar: public_account_protection_ar, sv: public_account_protection_sv } },
-  { source: "public", definition: public_odoo_connector, messages: { en: public_odoo_connector_en, cz: public_odoo_connector_cz, de: public_odoo_connector_de, uk: public_odoo_connector_uk, nb: public_odoo_connector_nb, ar: public_odoo_connector_ar, sv: public_odoo_connector_sv } },
-  { source: "public", definition: public_oxo_erp_connector, messages: { en: public_oxo_erp_connector_en, cz: public_oxo_erp_connector_cz, de: public_oxo_erp_connector_de, uk: public_oxo_erp_connector_uk, nb: public_oxo_erp_connector_nb, ar: public_oxo_erp_connector_ar, sv: public_oxo_erp_connector_sv } },
-  { source: "public", definition: public_registry_ares, messages: { en: public_registry_ares_en, cz: public_registry_ares_cz, de: public_registry_ares_de, uk: public_registry_ares_uk, nb: public_registry_ares_nb, ar: public_registry_ares_ar, sv: public_registry_ares_sv } },
+  { source: "public", definition: public_account_protection, messages: { en: public_account_protection_en, cz: public_account_protection_cz, de: public_account_protection_de, uk: public_account_protection_uk, nb: public_account_protection_nb, ar: public_account_protection_ar, sv: public_account_protection_sv, hu: public_account_protection_hu } },
+  { source: "public", definition: public_odoo_connector, messages: { en: public_odoo_connector_en, cz: public_odoo_connector_cz, de: public_odoo_connector_de, uk: public_odoo_connector_uk, nb: public_odoo_connector_nb, ar: public_odoo_connector_ar, sv: public_odoo_connector_sv, hu: public_odoo_connector_hu } },
+  { source: "public", definition: public_oxo_erp_connector, messages: { en: public_oxo_erp_connector_en, cz: public_oxo_erp_connector_cz, de: public_oxo_erp_connector_de, uk: public_oxo_erp_connector_uk, nb: public_oxo_erp_connector_nb, ar: public_oxo_erp_connector_ar, sv: public_oxo_erp_connector_sv, hu: public_oxo_erp_connector_hu } },
+  { source: "public", definition: public_registry_ares, messages: { en: public_registry_ares_en, cz: public_registry_ares_cz, de: public_registry_ares_de, uk: public_registry_ares_uk, nb: public_registry_ares_nb, ar: public_registry_ares_ar, sv: public_registry_ares_sv, hu: public_registry_ares_hu } },
 ];
