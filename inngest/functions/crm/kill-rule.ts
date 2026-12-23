@@ -7,9 +7,10 @@ import { getLastClientActivity } from "@/lib/crm/client-activity";
 import { writeAuditLog } from "@/lib/audit-log";
 
 // Spec §3.5 kill rule: killAfterDays (default 45) of client silence on a
-// Qualified deal -> Lost (status CLOSED per the 2026-07-18 decision) + rep
-// notification. Daily sweep; the clock derives from getLastClientActivity,
-// so any inbound email or logged activity restarts it automatically.
+// Qualified deal -> Lost (status INACTIVE, like the board's thumbs-down; the
+// reports count CLOSED as won) + rep notification. Daily sweep; the clock
+// derives from getLastClientActivity, so any inbound email or logged activity
+// restarts it automatically.
 export const killRule = inngest.createFunction(
   {
     id: "crm-kill-rule",
@@ -45,14 +46,14 @@ export const killRule = inngest.createFunction(
 
         await prismadb.crm_Opportunities.update({
           where: { id: opp.id },
-          data: { status: "CLOSED", updatedBy: opp.assigned_to ?? undefined },
+          data: { status: "INACTIVE", updatedBy: opp.assigned_to ?? undefined },
         });
         await writeAuditLog({
           entityType: "opportunity",
           entityId: opp.id,
           action: "updated",
           changes: [
-            { field: "status", old: "ACTIVE", new: "CLOSED" },
+            { field: "status", old: "ACTIVE", new: "INACTIVE" },
             { field: "close_reason", old: null, new: `${settings.killAfterDays}-day kill rule` },
           ],
           userId: opp.assigned_to ?? null,

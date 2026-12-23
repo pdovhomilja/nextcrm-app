@@ -335,6 +335,14 @@ describe("buildOutboundEvent", () => {
     expect(ev.attendees).toBeUndefined();
     expect(ev.end).toEqual({ dateTime: "2026-07-25T10:45:00.000Z" });
   });
+
+  it.each([0, -15])("uses the default duration when the stored one is %i", (duration) => {
+    const ev = buildOutboundEvent(
+      { title: "Prep", description: null, date: new Date("2026-07-25T10:00:00Z"), duration },
+      null
+    );
+    expect(ev.end).toEqual({ dateTime: "2026-07-25T10:30:00.000Z" });
+  });
 });
 
 describe("resolveCounterpartyEmail", () => {
