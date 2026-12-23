@@ -1942,6 +1942,7 @@
     "selectRow": "Select row",
     "filterByName": "Filter by name ...",
     "unassigned": "Unassigned",
+    "unknown": "Unknown",
     "active": "Active",
     "inactive": "Inactive",
     "actions": {
@@ -1969,6 +1970,7 @@
       "createdOn": "Created On",
       "customerSigned": "Customer signed",
       "dateCreated": "Date created",
+      "daysInStage": "Days in stage",
       "description": "Description",
       "email": "E-mail",
       "expectedClose": "Expected close",
