@@ -52,7 +52,7 @@ A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place 
 | **Cancelled** | You cancelled a draft. |
 
 <Callout type="warn">
-Once issued, an invoice can no longer be edited or cancelled. Check the draft before you click **Issue**. To correct an issued invoice, use **Duplicate** to start a new draft from it.
+Once issued, an invoice can no longer be edited or cancelled. Check the draft before you click **Issue**. To correct an issued invoice, use **Duplicate** to start a new draft from it. The draft does not keep the due date and the variable symbol; enter them again if the corrected invoice needs the same ones.
 </Callout>
 
 ### Exchange rate when you issue
@@ -81,7 +81,7 @@ The buttons at the top of the invoice detail page depend on its status.
 - **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and nothing is changed. If someone edited the draft while you were issuing it, issuing fails and the invoice stays a draft; check it and click **Issue** again.
 - **Send by Email**: issued, sent, or overdue invoices. Enter the recipient in **To** (prefilled with the account's email), and optionally a **Subject (optional)** and **Message (optional)**. The PDF is attached. If the email cannot be sent, you see an error and the invoice keeps its status.
 - **Add Payment**: issued, sent, partially paid, or overdue invoices.
-- **Duplicate**: copies the invoice into a new draft.
+- **Duplicate**: copies the invoice into a new draft, without its number, dates, payments, and variable symbol. When you issue the draft, it is due after the default number of days from the invoice settings. To use another due date, or a variable symbol, click **Edit** first.
 - **Download PDF**: opens the PDF.
 - **Regenerate PDF**: issued invoices. Makes a new PDF with the current company settings, in the [PDF language](#pdf-language) of the invoice. The customer's details, the items, the VAT rates, and the totals stay as they were issued. A PDF made by an older version can look different afterwards: the amounts are the same, but all have two decimals, and the lines are numbered from 1. The earlier file is kept in the storage, and **Activity** shows who made the new one, when, and the names of both files. **Download PDF** and **Send by Email** always use the newest file.
 
