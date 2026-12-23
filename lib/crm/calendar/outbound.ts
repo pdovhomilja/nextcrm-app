@@ -132,9 +132,10 @@ export function buildOutboundEvent(
   counterpartyEmail: string | null
 ): calendar_v3.Schema$Event {
   const start = activity.date;
-  const end = new Date(
-    start.getTime() + (activity.duration ?? DEFAULT_DURATION_MINUTES) * 60000
-  );
+  // The MCP tools accept a duration of 0. An event has to end after it starts.
+  const minutes =
+    activity.duration && activity.duration > 0 ? activity.duration : DEFAULT_DURATION_MINUTES;
+  const end = new Date(start.getTime() + minutes * 60000);
   return {
     summary: activity.title,
     description: activity.description ?? undefined,
