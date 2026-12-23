@@ -1136,7 +1136,20 @@
       "avgDeal": "Average Deal Size",
       "winRate": "Win Rate",
       "cycleLength": "Avg. Sales Cycle",
-      "days": "{count, plural, one {# day} other {# days}}"
+      "days": "{count, plural, one {# day} other {# days}}",
+      "forecast": {
+        "title": "Forecast by Expected Close Month",
+        "description": "Active opportunities created in the selected period; choose “All time” to see the whole pipeline. Weighted is the budget times the probability of the sales stage.",
+        "notWeightedHint": "Not weighted is the budget of opportunities without a stage probability.",
+        "expectedClose": "Expected close",
+        "deals": "Opportunities",
+        "budget": "Budget",
+        "weighted": "Weighted",
+        "notWeighted": "Not weighted",
+        "overdue": "Overdue",
+        "noCloseDate": "No close date",
+        "total": "Total"
+      }
     },
     "leads": {
       "title": "Leads & Contacts Reports",

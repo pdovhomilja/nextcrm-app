@@ -1136,7 +1136,20 @@
       "avgDeal": "Gjennomsnittlig avtalestørrelse",
       "winRate": "Vinnrate",
       "cycleLength": "Gj.sn. salgssyklus",
-      "days": "{count, plural, one {# dag} other {# dager}}"
+      "days": "{count, plural, one {# dag} other {# dager}}",
+      "forecast": {
+        "title": "Prognose etter forventet avslutningsmåned",
+        "description": "Aktive salgsmuligheter opprettet i den valgte perioden; velg «Hele perioden» for å se hele pipelinen. Vektet er budsjettet ganger sannsynligheten for salgsfasen.",
+        "notWeightedHint": "Ikke vektet er budsjettet for salgsmuligheter uten sannsynlighet for salgsfasen.",
+        "expectedClose": "Forventet avslutning",
+        "deals": "Salgsmuligheter",
+        "budget": "Budsjett",
+        "weighted": "Vektet",
+        "notWeighted": "Ikke vektet",
+        "overdue": "Forfalt",
+        "noCloseDate": "Uten avslutningsdato",
+        "total": "Totalt"
+      }
     },
     "leads": {
       "title": "Rapporter for leads og kontakter",

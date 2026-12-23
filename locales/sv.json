@@ -1136,7 +1136,20 @@
       "avgDeal": "Genomsnittlig affärsstorlek",
       "winRate": "Vinstgrad",
       "cycleLength": "Genomsnittlig säljcykel",
-      "days": "{count, plural, one {# dag} other {# dagar}}"
+      "days": "{count, plural, one {# dag} other {# dagar}}",
+      "forecast": {
+        "title": "Prognos per förväntad avslutsmånad",
+        "description": "Aktiva affärsmöjligheter som skapats under den valda perioden; välj ”Hela perioden” för att se hela pipelinen. Viktat är budgeten gånger sannolikheten för försäljningssteget.",
+        "notWeightedHint": "Ej viktat är budgeten för affärsmöjligheter utan sannolikhet för försäljningssteget.",
+        "expectedClose": "Förväntat avslut",
+        "deals": "Affärsmöjligheter",
+        "budget": "Budget",
+        "weighted": "Viktat",
+        "notWeighted": "Ej viktat",
+        "overdue": "Förfallna",
+        "noCloseDate": "Utan avslutsdatum",
+        "total": "Totalt"
+      }
     },
     "leads": {
       "title": "Rapporter för leads och kontakter",

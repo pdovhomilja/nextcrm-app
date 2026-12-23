@@ -29,7 +29,7 @@ Each card shows the change against the previous period of the same length, as a 
 
 | Report | What it shows |
 | --- | --- |
-| **Sales** | Total Revenue, Pipeline Value, Average Deal Size, Win Rate, Avg. Sales Cycle, Opportunities by Sales Stage, Opportunities by Month |
+| **Sales** | Total Revenue, Pipeline Value, Average Deal Size, Win Rate, Avg. Sales Cycle, [Forecast by Expected Close Month](#sales-forecast), Opportunities by Sales Stage, Opportunities by Month |
 | **Leads** | Conversion Rate (leads converted to opportunities), New Leads by Month, Lead Sources, New Contacts by Month, Contacts by Account |
 | **Accounts** | New Accounts by Month, Accounts by Industry, Top Accounts by Revenue, Accounts by Size |
 | **Activity** | Overdue Tasks, Tasks Created vs Completed, Tasks by Assignee, Activities by Type |
@@ -43,6 +43,18 @@ On any detailed report, click **Export CSV** or **Export PDF**. The file covers 
 <Callout type="info">
 With the user role you cannot open or export the **Users** report.
 </Callout>
+
+## Sales forecast
+
+**Forecast by Expected Close Month** on the **Sales** report splits **Pipeline Value** by the month in which each deal is expected to close. Each row shows the number of deals, their total **Budget**, and the **Weighted** amount: the budget times the probability of the deal's sales stage.
+
+- **Which deals:** the active ones, whatever the state of their quote approval, created in the selected date range. Choose **All time** to see the whole pipeline.
+- **Overdue** holds the deals whose expected close date has passed, and **No close date** those without one. A deal expected to close today is not overdue yet.
+- **Total** is the **Pipeline Value** shown above it. Months without deals are left out.
+- **Not weighted** appears when some deals have no sales stage, or are in a stage without a probability, such as one added in the CRM settings. It is the budget of those deals. They count in **Budget**, but not in **Weighted**.
+- **Currencies:** budgets are converted to the display currency. If an exchange rate is missing, the amount is added as it is, as in **Pipeline Value**.
+
+The probabilities belong to the sales stages and are not worked out from your won and lost deals. The forecast is only on the page, not in the exported or emailed files.
 
 ## Save a report
 

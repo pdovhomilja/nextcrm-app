@@ -3,6 +3,7 @@ import type { ReportFilters, ChartDataPoint } from "./types";
 import { groupedToChartData, reportMonth } from "./types";
 import { getExchangeRates, convertAmount } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
+import { formatInAppTimeZone } from "@/i18n/time-zone";
 import type { ReportScope } from "@/lib/authz/scopes/report-scope";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 
@@ -139,4 +140,69 @@ export async function getSalesCycleLength(
     totalDays += diff / (1000 * 60 * 60 * 24);
   }
   return Math.round(totalDays / opps.length);
+}
+
+export type ForecastRow = {
+  /** "overdue", a month ("2026-12"), "noCloseDate" or "total". */
+  name: string;
+  deals: number;
+  budget: number;
+  /** Budget times the probability of the sales stage. Null when no deal of the row has a stage with a probability. */
+  weighted: number | null;
+  /** Budget of the deals without a stage, or in a stage without a probability: unknown, so not in `weighted`. */
+  notWeighted: number;
+};
+
+/**
+ * The deals of getPipelineValue by the month they are expected to close in, plus one row for those past their expected
+ * close date and one for those without a date. The total row is the pipeline value. Months without deals have no row.
+ */
+export async function getForecastByMonth(
+  filters: ReportFilters,
+  displayCurrency: string,
+  scope: ReportScope = DEFAULT_SCOPE,
+  now: Date = new Date(),
+): Promise<ForecastRow[]> {
+  const opps = await prismadb.crm_Opportunities.findMany({
+    where: { ...dateRangeWhere(filters), status: "ACTIVE", ...scope.opportunity },
+    select: { budget: true, currency: true, close_date: true, assigned_sales_stage: { select: { probability: true } } },
+  });
+  if (opps.length === 0) return [];
+  const rates = await getExchangeRates();
+  const today = formatInAppTimeZone(now, "YYYY-MM-DD");
+  // The close date is a day: a deal expected to close today is not overdue yet.
+  const rowOf = (closeDate: Date | null) => {
+    if (!closeDate) return "noCloseDate";
+    return formatInAppTimeZone(closeDate, "YYYY-MM-DD") < today ? "overdue" : reportMonth(closeDate);
+  };
+
+  const zero = new Decimal(0);
+  const sums = new Map<string, { deals: number; budget: Decimal; weighted: Decimal | null; notWeighted: Decimal }>();
+  for (const opp of opps) {
+    const amount = new Decimal(opp.budget?.toString() ?? "0");
+    // Without a rate the amount counts as it is, as in the pipeline value.
+    const budget = convertAmount(amount, opp.currency || displayCurrency, displayCurrency, rates) ?? amount;
+    const probability = opp.assigned_sales_stage?.probability ?? null;
+    for (const name of [rowOf(opp.close_date), "total"]) {
+      const sum = sums.get(name) ?? { deals: 0, budget: zero, weighted: null, notWeighted: zero };
+      sum.deals += 1;
+      sum.budget = sum.budget.add(budget);
+      if (probability === null) sum.notWeighted = sum.notWeighted.add(budget);
+      else sum.weighted = (sum.weighted ?? zero).add(budget.mul(probability).div(100));
+      sums.set(name, sum);
+    }
+  }
+
+  const months = Array.from(sums.keys()).filter((name) => /^\d/.test(name)).sort();
+  return ["overdue", ...months, "noCloseDate", "total"].flatMap((name) => {
+    const sum = sums.get(name);
+    if (!sum) return [];
+    return [{
+      name,
+      deals: sum.deals,
+      budget: sum.budget.toNumber(),
+      weighted: sum.weighted && sum.weighted.toDecimalPlaces(2).toNumber(),
+      notWeighted: sum.notWeighted.toNumber(),
+    }];
+  });
 }
