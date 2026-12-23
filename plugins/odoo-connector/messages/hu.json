@@ -74,7 +74,7 @@
     "orderFailedSubject": "A(z) {number} rendelés nem ment el az Odoo-ba",
     "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az Odoo-ba: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újrapróbálkozás gombra.",
     "stuckSubject": "A(z) {number} rendelés egy napja vár az Odoo-ra",
-    "stuckText": "A(z) {number} rendelés {since} óta vár az Odoo-ba küldésre. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az Odoo-t.",
+    "stuckText": "A(z) {number} rendelés {since} óta arra vár, hogy átkerüljön az Odoo-ba. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az Odoo-t.",
     "missingSubject": "{number} rendelés: az Odoo-rendelés nem található",
     "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendeléshez tartozó {name} Odoo-rendelést. Az Odoo-ban törölték, vagy az Odoo API-felhasználója elvesztette a hozzáférését. A CRM-rendelés állapota nem változik; ha az Odoo-rendelést törölték, mondja le kézzel a CRM-rendelést.",
     "movedSubject": "{number} rendelés: az ügyfél megváltozott az Odoo-ban",

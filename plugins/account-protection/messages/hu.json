@@ -42,7 +42,7 @@
   "mail": {
     "expiredSubject": "{count} cég elvesztette a védelmét",
     "expiredText": "Ezeknek a cégeknek már nincs felelősük:",
-    "blocked-protected": { "subject": "Megakadályozva: a(z) {account} védett", "text": "{user} megpróbálta létrehozni ezt a céget: {account}, de azt egy másik felelős védi." },
-    "blocked-free": { "subject": "Hozzárendelendő: {account}", "text": "{user} megpróbálta létrehozni ezt a céget: {account}. Már szerepel a CRM-ben, felelős nélkül. Ha indokolt, rendelje hozzá a cég adatlapján." }
+    "blocked-protected": { "subject": "Megakadályozva: a(z) {account} védett", "text": "{user} megpróbálta létrehozni ezt a céget: {account}, de az egy másik felelőshöz tartozik, és védett." },
+    "blocked-free": { "subject": "Hozzárendelendő: {account}", "text": "{user} megpróbálta létrehozni ezt a céget: {account}. Már szerepel a CRM-ben, felelős nélkül. Ha indokolt, adjon meg felelőst a cég adatlapján." }
   }
 }

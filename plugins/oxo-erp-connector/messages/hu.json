@@ -91,7 +91,7 @@
     "rejectedLinkSubject": "A(z) {number} rendelés olyan OXO ERP-ügyfélhez került, amelynek az összekapcsolását a céggel elutasították",
     "rejectedLinkText": "A(z) {number} rendelés az OXO ERP-ben a(z) {customer} ügyfélnél jött létre, pedig egy vezető elutasította ennek az ügyfélnek az összekapcsolását ezzel a céggel. A CRM nem kapcsolta össze a kettőt. Ellenőrizze a rendelést és az ügyfelet az OXO ERP-ben.",
     "stuckSubject": "A(z) {number} rendelés egy napja vár az OXO ERP-re",
-    "stuckText": "A(z) {number} rendelés {since} óta vár az OXO ERP-be küldésre. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az OXO ERP-t.",
+    "stuckText": "A(z) {number} rendelés {since} óta arra vár, hogy átkerüljön az OXO ERP-be. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az OXO ERP-t.",
     "missingSubject": "{number} rendelés: nem található az OXO ERP-ben",
     "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendelést az OXO ERP-ben. A CRM-rendelés állapota nem változik; ha a rendelést eltávolították, mondja le kézzel a CRM-rendelést.",
     "proposalsSubject": "{count} OXO ERP-ügyfél vár összekapcsolásra",
