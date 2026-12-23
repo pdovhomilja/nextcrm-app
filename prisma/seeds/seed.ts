@@ -241,6 +241,7 @@ async function main() {
         account: demoAccount.id,
         contact: demoContact.id,
         sales_stage: firstStage?.id,
+        stage_entered_at: new Date(),
         type: firstType?.id,
         budget: 10000,
         expected_revenue: 8000,

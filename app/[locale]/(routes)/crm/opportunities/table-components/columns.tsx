@@ -10,6 +10,7 @@ import { Opportunity } from "../table-data/schema";
 import { DataTableColumnHeader } from "./data-table-column-header";
 import { DataTableRowActions } from "./data-table-row-actions";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
+import { daysInStage } from "@/lib/crm/days-in-stage";
 import Link from "next/link";
 import { formatCurrency, convertAmount, type Rate } from "@/lib/currency-format";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -137,6 +138,32 @@ export const createColumns = (t: Translate, config: OpportunityConfig): ColumnDe
         if (converted) return <div>{formatCurrency(converted, targetCurrency)}</div>;
       }
       return <div>{formatCurrency(amount, fromCurrency)}</div>;
+    },
+    enableSorting: true,
+    enableHiding: true,
+  },
+  {
+    id: "days_in_stage",
+    // Only a number is sorted. Unknown is not 0 days, so it goes last in both directions, like the deals that are not open.
+    accessorFn: (deal) => {
+      const days = daysInStage(deal);
+      return typeof days === "number" ? days : undefined;
+    },
+    sortUndefined: "last",
+    sortingFn: "basic",
+    meta: { title: t("DataTable.columns.daysInStage") },
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title={t("DataTable.columns.daysInStage")} />
+    ),
+    cell: ({ row }) => {
+      const days = daysInStage(row.original);
+      if (days === null) return <div>—</div>;
+      return (
+        <div className="w-[120px]">
+          <div>{days === "unknown" ? t("DataTable.unknown") : days}</div>
+          <div className="text-xs text-muted-foreground">{row.original.assigned_sales_stage?.name}</div>
+        </div>
+      );
     },
     enableSorting: true,
     enableHiding: true,

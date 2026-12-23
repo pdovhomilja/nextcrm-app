@@ -1938,6 +1938,7 @@
     "selectRow": "Vybrat řádek",
     "filterByName": "Filtrovat podle názvu ...",
     "unassigned": "Nepřiřazeno",
+    "unknown": "Není známo",
     "active": "Aktivní",
     "inactive": "Neaktivní",
     "actions": {
@@ -1965,6 +1966,7 @@
       "createdOn": "Vytvořeno",
       "customerSigned": "Podpis zákazníka",
       "dateCreated": "Datum vytvoření",
+      "daysInStage": "Dní ve fázi",
       "description": "Popis",
       "email": "E-mail",
       "expectedClose": "Očekávané uzavření",

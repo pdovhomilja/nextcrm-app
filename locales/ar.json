@@ -1938,6 +1938,7 @@
     "selectRow": "تحديد الصف",
     "filterByName": "تصفية حسب الاسم ...",
     "unassigned": "غير مُسند",
+    "unknown": "غير معروف",
     "active": "نشط",
     "inactive": "غير نشط",
     "actions": {
@@ -1965,6 +1966,7 @@
       "createdOn": "تاريخ الإنشاء",
       "customerSigned": "توقيع العميل",
       "dateCreated": "تاريخ الإنشاء",
+      "daysInStage": "الأيام في المرحلة",
       "description": "الوصف",
       "email": "البريد الإلكتروني",
       "expectedClose": "الإغلاق المتوقع",

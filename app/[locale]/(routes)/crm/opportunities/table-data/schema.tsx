@@ -19,7 +19,10 @@ export const opportunitySchema = z.object({
   ),
   currency: z.string().nullable().optional(),
   assigned_account: z.object({}).optional().nullable(),
-  assigned_sales_stage: z.object({}).optional().nullable(),
+  sales_stage: z.string().nullable().optional(),
+  assigned_sales_stage: z.object({ name: z.string() }).optional().nullable(),
+  // Empty for deals that entered their stage before the date was recorded.
+  stage_entered_at: z.date().nullable().optional(),
   assigned_to_user: z.object({}).optional().nullable(),
 });
 
