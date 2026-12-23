@@ -172,7 +172,8 @@ export const enrichDocument = inngest.createFunction(
     const summary = await step.run("generate-summary", async () => {
       const truncated = contentText.slice(0, 12000); // ~3000 tokens for summary input
       const response = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
           {
             role: "system",
@@ -180,7 +181,7 @@ export const enrichDocument = inngest.createFunction(
           },
           { role: "user", content: truncated },
         ],
-        max_tokens: 200,
+        max_completion_tokens: 200,
       });
 
       const summaryText = response.choices[0]?.message?.content ?? null;
@@ -195,7 +196,8 @@ export const enrichDocument = inngest.createFunction(
     await step.run("ai-classify", async () => {
       const truncated = contentText.slice(0, 4000);
       const response = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
           {
             role: "system",
@@ -207,7 +209,7 @@ export const enrichDocument = inngest.createFunction(
             content: `Document name: ${document.document_name}\n\nSummary: ${summary}\n\nContent excerpt:\n${truncated}`,
           },
         ],
-        max_tokens: 10,
+        max_completion_tokens: 10,
       });
 
       const raw = response.choices[0]?.message?.content?.trim().toUpperCase() ?? "OTHER";

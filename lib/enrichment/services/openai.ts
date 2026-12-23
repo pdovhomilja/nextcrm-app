@@ -139,7 +139,7 @@ export class OpenAIService {
       }
 
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5',
+        model: 'gpt-6.2-sol',
         messages: [
           {
             role: 'system',
@@ -373,7 +373,7 @@ DOMAIN PARKING/SALE PAGES:
       }
       
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5',
+        model: 'gpt-6.2-sol',
         messages: [
           {
             role: 'system',
@@ -486,7 +486,6 @@ REMEMBER: Extract exact_text from the "=== ACTUAL CONTENT BELOW ===" section, NO
           },
         ],
         response_format: zodResponseFormat(schema, 'corroborated_data'),
-        temperature: 0.1, // Lower temperature for more consistent extraction
       });
 
       const messageContent = response.choices[0].message.content;
@@ -764,7 +763,8 @@ REMEMBER: Extract exact_text from the "=== ACTUAL CONTENT BELOW ===" section, NO
         .join('\n');
       
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5-mini',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         messages: [
           {
             role: 'system',
@@ -788,7 +788,7 @@ ${schemaDescription}
         ],
         response_format: { type: 'json_object' },
         temperature: 0.3,
-        max_tokens: 2000,
+        max_completion_tokens: 2000,
       });
       
       const content = response.choices[0].message.content;
@@ -834,7 +834,7 @@ ${schemaDescription}
   ): Promise<string[]> {
     try {
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5',
+        model: 'gpt-6.2-sol',
         messages: [
           {
             role: 'system',
@@ -901,10 +901,11 @@ Return ONLY the search query, nothing else.`
       });
 
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5-mini',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         messages,
         temperature: 0.3,
-        max_tokens: 100,
+        max_completion_tokens: 100,
       });
 
       return response.choices[0].message.content?.trim() || question;
@@ -973,10 +974,11 @@ Question: ${question}
       });
 
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5-mini',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         messages,
         temperature: 0.1, // Lower temperature for more consistent behavior
-        max_tokens: 500,
+        max_completion_tokens: 500,
       });
 
       const answer = response.choices[0].message.content?.trim() || '';
@@ -1007,7 +1009,8 @@ Question: ${question}
   ): Promise<{ url: string; title?: string }> {
     try {
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5-mini',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         messages: [
           {
             role: 'system',
@@ -1019,7 +1022,7 @@ Question: ${question}
           }
         ],
         temperature: 0.3,
-        max_tokens: 50,
+        max_completion_tokens: 50,
       });
 
       const result = JSON.parse(response.choices[0].message.content || '{"index": 0}');
@@ -1066,10 +1069,11 @@ Be concise but informative. If the content doesn't contain the answer, say so. W
       });
 
       const response = await this.client.chat.completions.create({
-        model: 'gpt-5',
+        model: 'gpt-6.1-terra',
+        reasoning_effort: 'none',
         messages,
         temperature: 0.7,
-        max_tokens: 500,
+        max_completion_tokens: 500,
       });
 
       return response.choices[0].message.content?.trim() || "I couldn't find a clear answer to your question.";

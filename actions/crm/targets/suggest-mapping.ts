@@ -105,7 +105,8 @@ export const suggestMapping = async (headers: string[]) => {
   if (openai) {
     try {
       const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
           {
             role: "system",
