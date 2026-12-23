@@ -64,6 +64,18 @@ To reopen a won or lost deal, open it, choose **Update** in the menu, and save t
 
 Automatic follow-up runs on active deals only: marking a deal as won or lost stops the follow-up and care tasks that have not been created yet.
 
+### Days in stage
+
+Each card on the board shows **Days in stage**: how many days ago the deal entered its current sales stage. The **Opportunities** list shows the same number with the name of the stage. To find deals that have stopped moving, click **Days in stage** in the list header and choose **Desc**.
+
+- A deal shows 0 on the day it enters the stage and 1 from the next midnight (Prague time). Moving it to another stage starts again at 0.
+- **Unknown** means that the day was never recorded, for example for a deal that entered its stage before NextCRM stored it. The number appears after the next move. Unknown deals are always last in the sorted list.
+- Won, lost, and pending deals, and deals without a stage, show **—** in the list.
+- A won or lost deal that you reopen in the same stage counts from the day it first entered that stage.
+- When an admin deletes a stage and moves its deals to another one, the deals keep their day.
+
+NextCRM does not mark a deal as stalled: how long is too long differs from stage to stage.
+
 **Sales** → **My Dashboard** lists your open tasks, leads, and active opportunities in **My Tasks**, **My Leads**, and **My Opportunities**.
 
 ## Quote approval

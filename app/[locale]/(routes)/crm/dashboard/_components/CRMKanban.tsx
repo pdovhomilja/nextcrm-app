@@ -54,6 +54,7 @@ import { setInactiveOpportunity } from "@/actions/crm/opportunity/dashboard/set-
 import { markOpportunityWon } from "@/actions/crm/opportunities/mark-opportunity-won";
 import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 import { isQualifiedStage } from "@/lib/crm/stage-kind";
+import { daysInStage } from "@/lib/crm/days-in-stage";
 import {
   HoverCard,
   HoverCardContent,
@@ -86,9 +87,11 @@ function initColumns(
 function OpportunityCard({ opportunity, router, onThumbsDown, onWon, stage, salesStages }: any) {
   const t = useTranslations("CrmDashboardPage");
   const tCols = useTranslations("DataTable.columns");
+  const tTable = useTranslations("DataTable");
   const tActions = useTranslations("DataTable.actions");
   const locale = intlLocale(appLocale(useLocale()));
   const [saving, setSaving] = useState(false);
+  const days = daysInStage(opportunity);
   const {
     attributes,
     listeners,
@@ -161,6 +164,10 @@ function OpportunityCard({ opportunity, router, onThumbsDown, onWon, stage, sale
             >
               {formatInAppTimeZone(opportunity.close_date ?? new Date(), "YYYY-MM-DD")}
             </span>
+          </div>
+          <div className="space-x-1">
+            <span>{tCols("daysInStage")}:</span>
+            <span>{days === "unknown" ? tTable("unknown") : days}</span>
           </div>
         </div>
       </CardContent>
@@ -245,17 +252,19 @@ const CRMKanban = ({
   const [activeOpportunity, setActiveOpportunity] =
     useState<crm_Opportunities | null>(null);
   const origStageIdRef = useRef<string | null>(null);
+  const origIndexRef = useRef(0);
   const isDraggingRef = useRef(false);
 
   const { accounts, contacts, saleTypes, saleStages, campaigns, currencies } = crmData;
 
   // Sync from server (e.g. after onThumbsDown router.refresh()) — only when not dragging
-  useEffect(() => {
+  const syncFromServer = () => {
     if (serverDataRef.current !== data && !isDraggingRef.current) {
       serverDataRef.current = data;
       setColumns(initColumns(data, salesStages));
     }
-  }, [data, salesStages]);
+  };
+  useEffect(syncFromServer, [data, salesStages]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -267,10 +276,11 @@ const CRMKanban = ({
     const { active } = event;
     const activeId = active.id as string;
     for (const col of columnsRef.current) {
-      const opp = col.opportunities.find((o) => o.id === activeId);
-      if (opp) {
-        setActiveOpportunity(opp);
+      const index = col.opportunities.findIndex((o) => o.id === activeId);
+      if (index !== -1) {
+        setActiveOpportunity(col.opportunities[index]);
         origStageIdRef.current = col.id;
+        origIndexRef.current = index;
         break;
       }
     }
@@ -327,8 +337,11 @@ const CRMKanban = ({
       fromOppIdx,
       1
     );
-    (movedOpp as any).sales_stage = newColumns[toColIdx].id;
-    newColumns[toColIdx].opportunities.splice(toOppIdx, 0, movedOpp);
+    // A copy: the card is still the object of the server data, which must keep the saved stage.
+    newColumns[toColIdx].opportunities.splice(toOppIdx, 0, {
+      ...movedOpp,
+      sales_stage: newColumns[toColIdx].id,
+    });
     columnsRef.current = newColumns;
     setColumns(newColumns);
   };
@@ -352,11 +365,31 @@ const CRMKanban = ({
     if (curColIdx === -1) return;
 
     const curStageId = current[curColIdx].id;
-    const wasCrossStageMove =
-      origStageIdRef.current !== null &&
-      origStageIdRef.current !== curStageId;
+    const origStageId = origStageIdRef.current;
+    const origIndex = origIndexRef.current;
 
-    if (!wasCrossStageMove) return;
+    if (origStageId === null || origStageId === curStageId) {
+      // Nothing to save, so no answer will bring the server data that arrived during the drag.
+      syncFromServer();
+      return;
+    }
+
+    // Moves only this card: others may have been dragged while the save was running.
+    const putBack = () => {
+      const moved = columnsRef.current
+        .find((c) => c.id === curStageId)
+        ?.opportunities.find((o) => o.id === activeId);
+      if (!moved) return;
+      const newColumns = columnsRef.current.map((c) => ({
+        ...c,
+        opportunities: c.opportunities.filter((o) => o.id !== activeId),
+      }));
+      newColumns
+        .find((c) => c.id === origStageId)
+        ?.opportunities.splice(origIndex, 0, { ...moved, sales_stage: origStageId });
+      columnsRef.current = newColumns;
+      setColumns(newColumns);
+    };
 
     try {
       const result = await updateOpportunity({
@@ -365,16 +398,17 @@ const CRMKanban = ({
       });
       if (result?.error) {
         toast.error(listErrorText(tTable, result.error));
-        columnsRef.current = initColumns(data, salesStages);
-        setColumns(initColumns(data, salesStages));
+        putBack();
+        // The move can be saved and still answer with an error, when only the event after it failed.
+        router.refresh();
       } else {
         toast.success(t("stageChanged"));
       }
     } catch (error) {
       console.log(error);
       toast.error(tCommon("somethingWentWrong"));
-      columnsRef.current = initColumns(data, salesStages);
-      setColumns(initColumns(data, salesStages));
+      // No refresh: without a connection it would replace the board with the browser's error page.
+      putBack();
     }
   };
 

@@ -797,6 +797,10 @@
         "delivery": "Lieferung",
         "care": "Kundenbetreuung"
       },
+      "probability": "Wahrscheinlichkeit (%)",
+      "probabilityHint": "Ganze Zahl von 0 bis 100. Die Umsatzprognose multipliziert das Budget damit, und das Pipeline-Board sortiert seine Spalten danach. Bleibt das Feld leer, zählt die Phase nicht zur gewichteten Prognose.",
+      "probabilityValue": "Wahrscheinlichkeit {value}",
+      "noProbability": "Keine Wahrscheinlichkeit",
       "submitAdd": "Hinzufügen",
       "adding": "Wird hinzugefügt…",
       "addFailed": "Der Wert konnte nicht hinzugefügt werden",
@@ -1939,6 +1943,7 @@
     "selectRow": "Zeile auswählen",
     "filterByName": "Nach Namen filtern ...",
     "unassigned": "Nicht zugewiesen",
+    "unknown": "Unbekannt",
     "active": "Aktiv",
     "inactive": "Inaktiv",
     "actions": {
@@ -1966,6 +1971,7 @@
       "createdOn": "Erstellt am",
       "customerSigned": "Vom Kunden unterzeichnet",
       "dateCreated": "Erstellungsdatum",
+      "daysInStage": "Tage in Phase",
       "description": "Beschreibung",
       "email": "E-Mail",
       "expectedClose": "Erwarteter Abschluss",

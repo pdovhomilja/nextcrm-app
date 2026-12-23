@@ -129,6 +129,53 @@ describe("deleteConfigValue", () => {
   });
 });
 
+describe("salesStage probability", () => {
+  const stages = mockPrisma.crm_Opportunities_Sales_Stages as unknown as Record<"findMany" | "create" | "update", jest.Mock>;
+  const save = {
+    create: (probability?: unknown) => createConfigValue("salesStage", "Offer", null, probability as number),
+    update: (probability?: unknown) => updateConfigValue("salesStage", "s1", "Offer", null, probability as number),
+  };
+  beforeEach(() => jest.clearAllMocks());
+
+  it("is listed for sales stages, 0 and not set apart, and for no other type", async () => {
+    const row = { id: "s1", name: "Offer", stage_kind: null, _count: { assigned_opportunities_sales_stage: 0 } };
+    stages.findMany.mockResolvedValue([{ ...row, probability: 0 }, { ...row, probability: null }]);
+    expect((await getConfigValues("salesStage")).map((v) => v.probability)).toEqual([0, null]);
+    (mockPrisma.crm_Lead_Types.findMany as jest.Mock).mockResolvedValue([{ id: "1", name: "A", probability: 5, _count: { leads: 0 } }]);
+    expect((await getConfigValues("leadType"))[0]).not.toHaveProperty("probability");
+  });
+
+  describe.each(["create", "update"] as const)("%s", (method) => {
+    it.each([0, 40, 100, null])("saves %s", async (probability) => {
+      await save[method](probability);
+      expect(stages[method].mock.calls[0][0].data).toMatchObject({ probability });
+    });
+
+    it("leaves it alone when it is not sent", async () => {
+      await save[method]();
+      expect(stages[method].mock.calls[0][0].data).not.toHaveProperty("probability");
+    });
+
+    it.each([-1, 101, 2.5, NaN, Infinity, "50", ""])("refuses %p", async (probability) => {
+      await expect(save[method](probability)).rejects.toThrow();
+      expect(stages[method]).not.toHaveBeenCalled();
+    });
+
+    it.each([["manager", "Forbidden"], ["user", "Forbidden"], ["partner", "Unauthorized"]])("refuses the role %s", async (role, message) => {
+      (mockPrisma.users.findUnique as jest.Mock).mockResolvedValueOnce({ id: "u", role });
+      await expect(save[method](40)).rejects.toThrow(message);
+      expect(stages[method]).not.toHaveBeenCalled();
+    });
+  });
+
+  it("is ignored for other types", async () => {
+    await createConfigValue("leadType", "A", undefined, 40);
+    await updateConfigValue("leadType", "1", "A", undefined, 40);
+    expect(mockPrisma.crm_Lead_Types.create).toHaveBeenCalledWith({ data: { name: "A", v: 0 } });
+    expect(mockPrisma.crm_Lead_Types.update).toHaveBeenCalledWith({ where: { id: "1" }, data: { name: "A" } });
+  });
+});
+
 describe("salesStage stage kinds", () => {
   it("creates a sales stage with a stage kind", async () => {
     (mockPrisma.crm_Opportunities_Sales_Stages.create as jest.Mock).mockResolvedValue({});
