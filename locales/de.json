@@ -1136,7 +1136,20 @@
       "avgDeal": "Durchschnittliche Geschäftsgröße",
       "winRate": "Abschlussquote",
       "cycleLength": "Ø Verkaufszyklus",
-      "days": "{count, plural, one {# Tag} other {# Tage}}"
+      "days": "{count, plural, one {# Tag} other {# Tage}}",
+      "forecast": {
+        "title": "Prognose nach erwartetem Abschlussmonat",
+        "description": "Aktive Verkaufschancen, die im gewählten Zeitraum erstellt wurden; mit „Gesamter Zeitraum“ sehen Sie die ganze Pipeline. Gewichtet ist das Budget mal der Wahrscheinlichkeit der Verkaufsphase.",
+        "notWeightedHint": "Nicht gewichtet ist das Budget von Verkaufschancen ohne Wahrscheinlichkeit der Verkaufsphase.",
+        "expectedClose": "Erwarteter Abschluss",
+        "deals": "Verkaufschancen",
+        "budget": "Budget",
+        "weighted": "Gewichtet",
+        "notWeighted": "Nicht gewichtet",
+        "overdue": "Überfällig",
+        "noCloseDate": "Ohne Abschlussdatum",
+        "total": "Gesamt"
+      }
     },
     "leads": {
       "title": "Berichte zu Leads und Kontakten",
@@ -1992,6 +2005,9 @@
       "deleteContact": "Der Kontakt konnte nicht gelöscht werden",
       "deleteLead": "Der Lead konnte nicht gelöscht werden",
       "deleteOpportunity": "Die Verkaufschance konnte nicht gelöscht werden",
+      "updateOpportunity": "Die Verkaufschance konnte nicht aktualisiert werden",
+      "dealNotActive": "Nur eine aktive Verkaufschance kann als gewonnen markiert werden.",
+      "dealQuoteNotApproved": "Eine Verkaufschance kann nicht als gewonnen markiert werden, solange ihr Angebot auf Genehmigung wartet oder abgelehnt ist.",
       "deleteProduct": "Das Produkt konnte nicht gelöscht werden",
       "deleteContract": "Der Vertrag konnte nicht gelöscht werden",
       "deleteTarget": "Die Zielperson konnte nicht gelöscht werden",
@@ -3173,6 +3189,10 @@
     "lost": "Verloren",
     "stageChanged": "Phase der Verkaufschance geändert",
     "setInactive": "Verkaufschance wurde auf inaktiv gesetzt",
+    "won": "Gewonnen",
+    "markWon": "Als gewonnen markieren",
+    "setWon": "Verkaufschance wurde als gewonnen markiert",
+    "wonOn": "Gewonnen am",
     "inProgressTitle": "{name} — CRM-Dashboard (in Arbeit)",
     "salesDataDescription": "Ihre Vertriebsdaten an einem Ort",
     "callsOverview": "Anrufübersicht",

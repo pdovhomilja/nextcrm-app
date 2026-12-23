@@ -4,12 +4,14 @@ import { getDefaultCurrency } from "@/lib/currency";
 import { Card, CardContent } from "@/components/ui/card";
 import { ReportPageLayout } from "@/components/reports/ReportPageLayout";
 import { ReportChart } from "@/components/reports/ReportChart";
+import { ForecastTable } from "@/components/reports/ForecastTable";
 import { parseSearchParamsToFilters } from "@/actions/reports/types";
 import { requireAuthenticated, getReportScope } from "@/lib/authz";
 import { withMonthNames, withNames } from "@/lib/reports/shown-names";
 import {
   getRevenue,
   getPipelineValue,
+  getForecastByMonth,
   getOppsByStage,
   getOppsByMonth,
   getWinLossRate,
@@ -39,10 +41,11 @@ export default async function SalesReportPage({ searchParams }: Props) {
   const money = (value: number) =>
     new Intl.NumberFormat(locale, { style: "currency", currency: displayCurrency, maximumFractionDigits: 0 }).format(value);
 
-  const [revenue, pipeline, oppsByStage, oppsByMonth, winLoss, avgDeal, cycleLength] =
+  const [revenue, pipeline, forecast, oppsByStage, oppsByMonth, winLoss, avgDeal, cycleLength] =
     await Promise.all([
       getRevenue(filters, displayCurrency, scope),
       getPipelineValue(filters, displayCurrency, scope),
+      getForecastByMonth(filters, displayCurrency, scope),
       getOppsByStage(filters, scope),
       getOppsByMonth(filters, scope),
       getWinLossRate(filters, scope),
@@ -81,6 +84,7 @@ export default async function SalesReportPage({ searchParams }: Props) {
           <p className="text-2xl font-bold mt-1">{t("sales.days", { count: cycleLength })}</p>
         </CardContent></Card>
       </div>
+      <ForecastTable rows={forecast} money={money} />
       <ReportChart data={withNames(oppsByStage, { Unassigned: tTable("unassigned") })} titleKey="oppsByStage" type="bar" />
       <ReportChart data={withMonthNames(oppsByMonth, locale)} titleKey="oppsByMonth" type="area" />
     </ReportPageLayout>

@@ -1136,7 +1136,20 @@
       "avgDeal": "Gjennomsnittlig avtalestørrelse",
       "winRate": "Vinnrate",
       "cycleLength": "Gj.sn. salgssyklus",
-      "days": "{count, plural, one {# dag} other {# dager}}"
+      "days": "{count, plural, one {# dag} other {# dager}}",
+      "forecast": {
+        "title": "Prognose etter forventet avslutningsmåned",
+        "description": "Aktive salgsmuligheter opprettet i den valgte perioden; velg «Hele perioden» for å se hele pipelinen. Vektet er budsjettet ganger sannsynligheten for salgsfasen.",
+        "notWeightedHint": "Ikke vektet er budsjettet for salgsmuligheter uten sannsynlighet for salgsfasen.",
+        "expectedClose": "Forventet avslutning",
+        "deals": "Salgsmuligheter",
+        "budget": "Budsjett",
+        "weighted": "Vektet",
+        "notWeighted": "Ikke vektet",
+        "overdue": "Forfalt",
+        "noCloseDate": "Uten avslutningsdato",
+        "total": "Totalt"
+      }
     },
     "leads": {
       "title": "Rapporter for leads og kontakter",
@@ -1992,6 +2005,9 @@
       "deleteContact": "Kunne ikke slette kontakten",
       "deleteLead": "Kunne ikke slette leadet",
       "deleteOpportunity": "Kunne ikke slette salgsmuligheten",
+      "updateOpportunity": "Kunne ikke oppdatere salgsmuligheten",
+      "dealNotActive": "Bare en aktiv salgsmulighet kan merkes som vunnet.",
+      "dealQuoteNotApproved": "En salgsmulighet kan ikke merkes som vunnet så lenge tilbudet venter på godkjenning eller er avvist.",
       "deleteProduct": "Kunne ikke slette produktet",
       "deleteContract": "Kunne ikke slette kontrakten",
       "deleteTarget": "Kunne ikke slette målet",
@@ -3173,6 +3189,10 @@
     "lost": "Tapt",
     "stageChanged": "Fasen for salgsmuligheten er endret",
     "setInactive": "Salgsmuligheten er satt til inaktiv",
+    "won": "Vunnet",
+    "markWon": "Merk som vunnet",
+    "setWon": "Salgsmuligheten er merket som vunnet",
+    "wonOn": "Vunnet den",
     "inProgressTitle": "{name} — CRM-oversikt (under arbeid)",
     "salesDataDescription": "Salgsdataene dine på ett sted",
     "callsOverview": "Samtaleoversikt",

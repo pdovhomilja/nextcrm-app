@@ -14,9 +14,11 @@ jest.mock("@/lib/currency", () => ({ ...jest.requireActual("@/lib/currency-forma
 jest.mock("@/lib/authz", () => ({ requireAuthenticated: async () => ({ id: "u", role: "admin" }), getReportScope: () => ({}) }));
 jest.mock("@/components/reports/ReportPageLayout", () => ({ ReportPageLayout: ({ children }: { children: React.ReactNode }) => children }));
 jest.mock("@/components/reports/ReportChart", () => ({ ReportChart: () => null }));
+jest.mock("@/components/reports/ForecastTable", () => ({ ForecastTable: () => null }));
 jest.mock("@/actions/reports/sales", () => ({
   getRevenue: async () => 375015,
   getPipelineValue: async () => 1200,
+  getForecastByMonth: async () => [],
   getOppsByStage: async () => [],
   getOppsByMonth: async () => [],
   getWinLossRate: async () => ({ rate: 50 }),
