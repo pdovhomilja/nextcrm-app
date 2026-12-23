@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createConfigValue, type CrmConfigType } from "../_actions/crm-settings";
+import { ProbabilityField, parseProbability } from "./ProbabilityField";
 import { STAGE_KINDS, type StageKind } from "@/lib/crm/stage-kinds";
 import { toast } from "sonner";
 
@@ -22,6 +23,7 @@ export function ConfigAddDialog({ configType }: Props) {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [stageKind, setStageKind] = useState<string>(KIND_NONE);
+  const [probability, setProbability] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -33,11 +35,13 @@ export function ConfigAddDialog({ configType }: Props) {
         name,
         configType === "salesStage"
           ? (stageKind === KIND_NONE ? null : (stageKind as StageKind))
-          : undefined
+          : undefined,
+        configType === "salesStage" ? parseProbability(probability) : undefined
       );
       toast.success(t(`added.${configType}`));
       setName("");
       setStageKind(KIND_NONE);
+      setProbability("");
       setOpen(false);
     } catch {
       toast.error(t("addFailed"));
@@ -77,6 +81,9 @@ export function ConfigAddDialog({ configType }: Props) {
                 </SelectContent>
               </Select>
             </div>
+          )}
+          {configType === "salesStage" && (
+            <ProbabilityField id="probability" value={probability} onChange={setProbability} />
           )}
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? t("adding") : t("submitAdd")}

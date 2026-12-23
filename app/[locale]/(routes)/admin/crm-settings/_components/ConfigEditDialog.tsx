@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { updateConfigValue, type CrmConfigType } from "../_actions/crm-settings";
+import { ProbabilityField, parseProbability } from "./ProbabilityField";
 import { STAGE_KINDS, type StageKind } from "@/lib/crm/stage-kinds";
 import { toast } from "sonner";
 
@@ -17,15 +18,17 @@ interface Props {
   id: string;
   currentName: string;
   currentStageKind?: string | null;
+  currentProbability: number | null;
   open: boolean;
   onOpenChange: (v: boolean) => void;
 }
 
-export function ConfigEditDialog({ configType, id, currentName, currentStageKind, open, onOpenChange }: Props) {
+export function ConfigEditDialog({ configType, id, currentName, currentStageKind, currentProbability, open, onOpenChange }: Props) {
   const t = useTranslations("AdminPage.crmSettings");
   const tAdmin = useTranslations("AdminPage");
   const [name, setName] = useState(currentName);
   const [stageKind, setStageKind] = useState<string>(currentStageKind ?? KIND_NONE);
+  const [probability, setProbability] = useState(currentProbability?.toString() ?? "");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -38,7 +41,8 @@ export function ConfigEditDialog({ configType, id, currentName, currentStageKind
         name,
         configType === "salesStage"
           ? (stageKind === KIND_NONE ? null : (stageKind as StageKind))
-          : undefined
+          : undefined,
+        configType === "salesStage" ? parseProbability(probability) : undefined
       );
       toast.success(t("updated"));
       onOpenChange(false);
@@ -73,6 +77,9 @@ export function ConfigEditDialog({ configType, id, currentName, currentStageKind
                 </SelectContent>
               </Select>
             </div>
+          )}
+          {configType === "salesStage" && (
+            <ProbabilityField id="edit-probability" value={probability} onChange={setProbability} />
           )}
           <Button type="submit" disabled={loading} className="w-full">
             {loading ? t("saving") : tAdmin("save")}

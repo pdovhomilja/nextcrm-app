@@ -33,10 +33,13 @@ export type ConfigValue = {
   usageCount: number;
   /** Automation trigger — populated for salesStage rows only. */
   stageKind?: string | null;
+  /** Percentage the sales forecast weights a deal in this stage by, null when not set. salesStage rows only. */
+  probability?: number | null;
 };
 
 const nameSchema = z.string().trim().min(1, "Name is required").max(100, "Max 100 characters");
 const stageKindSchema = z.enum(STAGE_KINDS).nullable().optional();
+const probabilitySchema = z.number().int().min(0).max(100).nullable();
 
 // model: the table of the values; records + field: the records that use them
 const configMap = {
@@ -61,14 +64,15 @@ export async function getConfigValues(configType: CrmConfigType): Promise<Config
     id: r.id,
     name: r.name,
     usageCount: r._count[countRelation] ?? 0,
-    ...(configType === "salesStage" ? { stageKind: r.stage_kind ?? null } : {}),
+    ...(configType === "salesStage" ? { stageKind: r.stage_kind ?? null, probability: r.probability ?? null } : {}),
   }));
 }
 
 export async function createConfigValue(
   configType: CrmConfigType,
   name: string,
-  stageKind?: StageKind | null
+  stageKind?: StageKind | null,
+  probability?: number | null
 ): Promise<void> {
   const denied = await ensureAdmin();
   if (denied) throw new Error(denied.error);
@@ -78,6 +82,9 @@ export async function createConfigValue(
   if (configType === "salesStage" && stageKind !== undefined) {
     data.stage_kind = stageKindSchema.parse(stageKind) ?? null;
   }
+  if (configType === "salesStage" && probability !== undefined) {
+    data.probability = probabilitySchema.parse(probability);
+  }
   await (prisma as any)[model].create({ data });
   revalidatePath("/", "layout");
 }
@@ -86,7 +93,8 @@ export async function updateConfigValue(
   configType: CrmConfigType,
   id: string,
   name: string,
-  stageKind?: StageKind | null
+  stageKind?: StageKind | null,
+  probability?: number | null
 ): Promise<void> {
   const denied = await ensureAdmin();
   if (denied) throw new Error(denied.error);
@@ -95,6 +103,9 @@ export async function updateConfigValue(
   const data: Record<string, unknown> = { name: parsed };
   if (configType === "salesStage" && stageKind !== undefined) {
     data.stage_kind = stageKindSchema.parse(stageKind) ?? null;
+  }
+  if (configType === "salesStage" && probability !== undefined) {
+    data.probability = probabilitySchema.parse(probability);
   }
   await (prisma as any)[model].update({ where: { id }, data });
   revalidatePath("/", "layout");

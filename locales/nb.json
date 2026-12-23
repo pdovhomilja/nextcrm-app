@@ -796,6 +796,10 @@
         "delivery": "Levering",
         "care": "Kundeoppfølging"
       },
+      "probability": "Sannsynlighet (%)",
+      "probabilityHint": "Heltall fra 0 til 100. Salgsprognosen multipliserer budsjettet med det, og pipelinetavlen sorterer kolonnene etter det. La feltet stå tomt for å holde fasen utenfor den vektede prognosen.",
+      "probabilityValue": "Sannsynlighet {value}",
+      "noProbability": "Ingen sannsynlighet",
       "submitAdd": "Legg til",
       "adding": "Legger til…",
       "addFailed": "Kunne ikke legge til verdien",
