@@ -149,7 +149,7 @@
       "viewTitle": "Cégek",
       "addNew": "Új cég hozzáadása",
       "sheetTitle": "Új cég létrehozása",
-      "sheetDescription": "Vegyen fel új céget vagy szervezetet a CRM-be. Adja meg a cég adatait és az iparágát.",
+      "sheetDescription": "Vegyen fel új céget vagy szervezetet a CRM-be. Adja meg a cég adatait és iparágát.",
       "empty": "Nincs hozzárendelt cég",
       "filterPlaceholder": "Cégek szűrése...",
       "updateTitle": "Cég módosítása – {name}",
@@ -187,7 +187,7 @@
       "viewTitle": "Ügyletek",
       "addNew": "Új ügylet hozzáadása",
       "sheetTitle": "Új ügylet létrehozása",
-      "sheetDescription": "Hozzon létre új értékesítési ügyletet a cég, a kapcsolattartó és az üzlet adataival",
+      "sheetDescription": "Új ügylet létrehozásához adja meg a céget, a kapcsolattartót és az ügylet adatait",
       "empty": "Nincs hozzárendelt ügylet",
       "filterPlaceholder": "Ügyletek szűrése...",
       "updateTitle": "Ügylet módosítása – {name}",
@@ -207,7 +207,7 @@
       "viewTitle": "Érdeklődők",
       "addNew": "Új érdeklődő hozzáadása",
       "sheetTitle": "Új érdeklődő létrehozása",
-      "sheetDescription": "Új érdeklődő létrehozásához töltse ki az adatokat",
+      "sheetDescription": "Új érdeklődő létrehozásához adja meg az adatokat",
       "empty": "Nincs hozzárendelt érdeklődő",
       "filterPlaceholder": "Érdeklődők szűrése...",
       "updateTitle": "Érdeklődő módosítása – {name}",
@@ -221,7 +221,7 @@
       "viewTitle": "Szerződések",
       "addNew": "Új szerződés hozzáadása",
       "sheetTitle": "Új szerződés létrehozása",
-      "sheetDescription": "Új szerződés létrehozásához töltse ki az adatokat",
+      "sheetDescription": "Új szerződés létrehozásához adja meg az adatokat",
       "empty": "Nincs hozzárendelt szerződés",
       "filterPlaceholder": "Szerződések szűrése...",
       "notSigned": "Még nincs aláírva",
@@ -236,7 +236,7 @@
     },
     "approvals": {
       "title": "Árajánlatok jóváhagyása",
-      "description": "Árajánlatról vagy munkaleírásról (SOW) szóló döntésre váró ügyletek",
+      "description": "Ügyletek, amelyek árajánlata vagy munkaleírása (SOW) döntésre vár",
       "empty": "Nincs jóváhagyásra váró ügylet.",
       "deal": "Ügylet",
       "rep": "Üzletkötő",
@@ -266,7 +266,7 @@
     "email": "E-mail",
     "website": "Weboldal",
     "accountId": "Cégazonosító",
-    "vatNumber": "A cég adószáma",
+    "vatNumber": "A cég közösségi adószáma",
     "billingStreet": "Számlázási cím: utca, házszám",
     "billingPostalCode": "Számlázási cím: irányítószám",
     "billingCity": "Számlázási cím: település",
@@ -288,7 +288,7 @@
     "errorDescription": "Hiba történt. Próbálja újra.",
     "nameRequired": "A cégnév megadása kötelező",
     "emailInvalid": "Adjon meg érvényes e-mail-címet",
-    "websiteInvalid": "A weboldal érvényes URL legyen",
+    "websiteInvalid": "A weboldal címeként érvényes URL-t adjon meg",
     "cityPlaceholder": "Budapest",
     "countryPlaceholder": "Magyarország"
   },
@@ -301,7 +301,7 @@
     "personalEmail": "Személyes e-mail",
     "website": "Weboldal",
     "birthday": "Születésnap (nem kötelező)",
-    "pickBirthday": "Válasszon születésnapot",
+    "pickBirthday": "Adja meg a születésnapot",
     "year": "Év",
     "month": "Hónap",
     "day": "Nap",
@@ -347,7 +347,7 @@
     "salesType": "Értékesítés típusa",
     "salesTypePlaceholder": "Válasszon típust",
     "saleStage": "Értékesítési szakasz",
-    "saleStagePlaceholder": "Válassza ki a mostani szakaszt",
+    "saleStagePlaceholder": "Válassza ki a jelenlegi szakaszt",
     "budget": "Költségkeret",
     "currency": "Pénznem",
     "selectCurrency": "Válasszon pénznemet",
@@ -367,7 +367,7 @@
     "contactPlaceholder": "Válasszon kapcsolattartót",
     "searchContact": "Kapcsolattartó keresése...",
     "contactId": "Kapcsolattartó azonosítója",
-    "fromCampaign": "Kampányból",
+    "fromCampaign": "Forráskampány",
     "campaignPlaceholder": "Válasszon kampányt",
     "noCampaign": "Nincs kampány"
   },
@@ -470,7 +470,7 @@
         "gmailTitle": "Gmail-fiók csatlakoztatása",
         "imapTitle": "IMAP-fiók csatlakoztatása",
         "gmail": "Gmail csatlakoztatása",
-        "other": "Más IMAP-fiók",
+        "other": "Egyéb IMAP-fiók",
         "label": "Címke (például Munkahelyi Gmail)",
         "imapHost": "IMAP-kiszolgáló",
         "imapPort": "IMAP-port",
@@ -522,7 +522,7 @@
       "skillTitle": "Claude Code skill",
       "skillIntro": "Töltse le a SKILL.md fájlt, és tegye a <code>.claude/skills/</code> mappába. Leírja {count, plural, one {a(z) # MCP-eszközt} other {mind a(z) # MCP-eszközt}}, így a Claude Code dolgozni tud a CRM adataival.",
       "downloadSkill": "SKILL.md letöltése",
-      "copyMcpConfig": "MCP-beállítás másolása"
+      "copyMcpConfig": "MCP-konfiguráció másolása"
     },
     "llms": {
       "providers": {
@@ -540,7 +540,7 @@
         },
         "GROQ": {
           "name": "Groq",
-          "description": "Gyors következtetés"
+          "description": "Gyors modellfuttatás"
         }
       },
       "enterKey": "Adjon meg egy API-kulcsot.",
@@ -549,14 +549,14 @@
       "removed": "A(z) {provider} API-kulcs eltávolítva.",
       "removeFailed": "A(z) {provider} API-kulcs eltávolítása nem sikerült.",
       "placeholder": "Adja meg a(z) {provider} API-kulcsot",
-      "systemKeyActive": "Rendszerszintű kulcs van érvényben, az Ön kulcsát a rendszer nem használja.",
-      "currentKey": "Mostani kulcs:"
+      "systemKeyActive": "Rendszerszintű kulcs van érvényben, a saját kulcsa nincs használatban.",
+      "currentKey": "Jelenlegi kulcs:"
     },
     "calendar": {
       "connected": "A Google Naptár csatlakoztatva.",
       "callbackError": "A csatlakozás nem sikerült. Kérjen meg egy rendszergazdát, hogy nézze meg a kiszolgáló naplójában a [google-calendar-callback] bejegyzéseket.",
-      "stateMismatch": "A bejelentkezés ellenőrzése nem sikerült (eltérő állapotkód). Próbálja újra a csatlakoztatást.",
-      "noRefreshToken": "A Google nem adott frissítő tokent. Vonja vissza az alkalmazás hozzáférését a myaccount.google.com/permissions oldalon, majd csatlakoztassa újra.",
+      "stateMismatch": "A bejelentkezés ellenőrzése nem sikerült (a state érték nem egyezik). Próbálja újra a csatlakoztatást.",
+      "noRefreshToken": "A Google nem adott frissítő tokent. Vonja vissza az alkalmazás hozzáférését a myaccount.google.com/permissions oldalon, majd csatlakoztassa újra a naptárat.",
       "loadFailed": "A kapcsolatok betöltése nem sikerült.",
       "disconnected": "A naptárkapcsolat eltávolítva.",
       "disconnectFailed": "A leválasztás nem sikerült.",
@@ -597,8 +597,8 @@
   },
   "OpenAiForm": {
     "organizationId": "OpenAI-szervezetazonosító",
-    "secretKey": "OpenAI titkos kulcs",
-    "activateButton": "OpenAI bekapcsolása",
+    "secretKey": "Titkos OpenAI-kulcs",
+    "activateButton": "OpenAI aktiválása",
     "orgIdTooShort": "A szervezetazonosító túl rövid",
     "orgIdTooLong": "A szervezetazonosító túl hosszú",
     "secretKeyTooShort": "A titkos kulcs túl rövid"
@@ -738,7 +738,7 @@
         "notConfigured": "A Resend API-kulcs nincs beállítva. Adja meg a rendszergazdai beállításokban, vagy állítsa be a RESEND_API_KEY környezeti változót.",
         "exists": "Ezzel az e-mail-címmel már van felhasználó.",
         "failed": "Hiba történt. Próbálja újra.",
-        "notDelivered": "A felhasználó létrejött, de a meghívó e-mail nem lett kézbesítve. Ellenőrizze a Resend beállításait."
+        "notDelivered": "A felhasználó létrejött, de a meghívó e-mailt nem sikerült kézbesíteni. Ellenőrizze a Resend beállításait."
       },
       "submit": "Felhasználó meghívása"
     },
@@ -751,11 +751,11 @@
       "sendButton": "Küldés",
       "sent": "A levél elküldve",
       "failed": "Az e-mailt nem sikerült elküldeni. Próbálja újra.",
-      "notSent": "Az e-mailt senki sem kapta meg. Ellenőrizze az e-mail-beállításokat, és próbálja újra.",
+      "notSent": "Az e-mail senkinek sem ment el. Ellenőrizze az e-mail-beállításokat, és próbálja újra.",
       "partlySent": "Nem ment el: {total} címzettből {failed}. A többiek megkapták a levelet, ezért ha újra mindenkinek elküldi, ők kétszer kapják meg."
     },
     "crmSettings": {
-      "description": "A CRM moduljaiban használt alapértékek kezelése.",
+      "description": "A CRM moduljaiban használt alapértelmezett értékek kezelése.",
       "tabs": {
         "industry": "Iparágak",
         "contactType": "Kapcsolattartó-típusok",
@@ -863,16 +863,16 @@
       "envKey": "API-kulcs környezeti változóból:",
       "dbKey": "API-kulcs az adatbázisból:",
       "notEnabled": "nincs bekapcsolva",
-      "placeholder": "Az Ön API-kulcsa",
+      "placeholder": "API-kulcs",
       "set": "Resend-kulcs beállítása"
     },
     "calendar": {
-      "description": "Calendly szervezeti webhook a lefoglalt hívások rögzítéséhez.",
+      "description": "Szervezeti szintű Calendly-webhook a lefoglalt hívások rögzítéséhez.",
       "saved": "A Calendly-beállítások elmentve.",
       "saveFailed": "A Calendly-beállítások mentése nem sikerült.",
       "apiToken": "API-token",
       "savedMark": "(elmentve)",
-      "apiTokenPlaceholder": "Calendly személyes hozzáférési token",
+      "apiTokenPlaceholder": "Személyes hozzáférési token a Calendlyhez",
       "signingKey": "Webhook-aláírókulcs",
       "signingKeyPlaceholder": "Nem kötelező; feliratkozáskor jön létre",
       "subscribed": "Feliratkozott a webhookra.",
@@ -883,7 +883,7 @@
     },
     "funnel": {
       "title": "Az értékesítési tölcsér időzítése – a példány beállításai",
-      "description": "A módosítás a szakaszokba ezután belépőkre és a következő időzített futásokra érvényes; a már ütemezett sorozatok megtartják az induláskori időzítésüket.",
+      "description": "A módosítások a későbbi szakaszváltásokra és a következő időzített futásokra érvényesek; a már ütemezett sorozatok megtartják az induláskori időzítésüket.",
       "saved": "A tölcsér beállításai elmentve",
       "saveFailed": "A tölcsér beállításainak mentése nem sikerült",
       "groups": {
@@ -911,11 +911,11 @@
       "title": "AI-szolgáltatók kulcsai",
       "descriptionShort": "A nyelvi modellek API-kulcsainak kezelése",
       "priority": "Sorrend: környezeti változó → rendszerszintű → felhasználói profil",
-      "banner": "A rendszerszintű kulcsokat akkor használja a rendszer, ha nincs beállítva környezeti változó. A felhasználók a profiljuk beállításaiban saját kulcsot adhatnak meg.",
+      "banner": "A rendszerszintű kulcsok akkor érvényesek, ha nincs beállítva környezeti változó. A felhasználók a profiljuk beállításaiban saját kulcsot adhatnak meg.",
       "envActive": "Környezeti változó érvényben",
       "systemWide": "Rendszerszintű",
       "notConfigured": "Nincs beállítva",
-      "envReadonly": "Beállítva itt: <code>{name}</code> – csak olvasható",
+      "envReadonly": "A(z) <code>{name}</code> változóban beállítva – csak olvasható",
       "keySaved": "A(z) {name} kulcs elmentve",
       "keyRemoved": "A(z) {name} kulcs eltávolítva",
       "saveFailed": "A kulcs mentése nem sikerült",
@@ -995,7 +995,7 @@
       "descLabel": "Leírás",
       "descPlaceholder": "Adja meg a feladat leírását",
       "dueDateLabel": "Határidő",
-      "assignedToPlaceholder": "Rendelje felhasználóhoz",
+      "assignedToPlaceholder": "Válasszon felelőst",
       "projectLabel": "Projekt",
       "projectPlaceholder": "Válasszon projektet",
       "cancel": "Mégse",
@@ -1018,7 +1018,7 @@
       "editProjectDesc": "A projekt adatainak szerkesztése",
       "deleteError": "A projekt törlése nem sikerült",
       "watchError": "A követés módosítása nem sikerült",
-      "dateCreated": "Létrehozás napja",
+      "dateCreated": "Létrehozás dátuma",
       "deleted": "A projekt törölve: {title}",
       "watched": "Mostantól követi a projektet: {title}",
       "unwatched": "Már nem követi a projektet: {title}"
@@ -1028,9 +1028,9 @@
       "connect": "Kapcsolás feladathoz",
       "disconnect": "Leválasztás a feladatról",
       "connected": "A dokumentum a feladathoz rendelve",
-      "connectFailed": "A dokumentum feladathoz rendelése közben hiba történt",
+      "connectFailed": "A dokumentumot nem sikerült a feladathoz rendelni",
       "disconnected": "A dokumentum leválasztva a feladatról",
-      "disconnectFailed": "A dokumentum feladatról való leválasztása közben hiba történt",
+      "disconnectFailed": "A dokumentumot nem sikerült leválasztani a feladatról",
       "title": "A feladat dokumentumai ({count})",
       "available": "Elérhető dokumentumok ({count})"
     }
@@ -1073,7 +1073,7 @@
       "typeUpdated": "{count} dokumentum típusa módosítva",
       "typeFailed": "A típus módosítása nem sikerült",
       "linked": "{count} dokumentum céghez kapcsolva",
-      "linkFailed": "A dokumentumok kapcsolása nem sikerült"
+      "linkFailed": "A dokumentumokat nem sikerült céghez kapcsolni"
     },
     "upload": {
       "title": "Dokumentumok feltöltése",
@@ -1122,19 +1122,19 @@
     "leadsTitle": "Érdeklődők és kapcsolattartók riportjai",
     "leadsDescription": "Az érdeklődőszerzés és a kapcsolattartók elemzése",
     "accountsTitle": "Cégriportok",
-    "accountsDescription": "A cégek számának növekedése és szegmentálása",
+    "accountsDescription": "A cégállomány növekedése és szegmentálása",
     "activityTitle": "Tevékenységriportok",
     "activityDescription": "A feladatok és a tevékenységek elemzése",
     "campaignsTitle": "Kampányriportok",
     "campaignsDescription": "Az e-mail-kampányok teljesítményének elemzése",
     "usersTitle": "Felhasználói riportok",
-    "usersDescription": "A felhasználók számának növekedése és aktivitása",
+    "usersDescription": "A felhasználók számának növekedése és a felhasználói aktivitás elemzése",
     "sales": {
       "title": "Értékesítési riportok",
       "description": "Bevétel, folyamatban lévő ügyletek és ügyletelemzés",
       "revenue": "Teljes bevétel",
       "pipeline": "Folyamatban lévő ügyletek értéke",
-      "avgDeal": "Átlagos ügyletméret",
+      "avgDeal": "Átlagos ügyletérték",
       "winRate": "Megnyerési arány",
       "cycleLength": "Átlagos értékesítési ciklus",
       "days": "{count, plural, one {# nap} other {# nap}}",
@@ -1160,7 +1160,7 @@
     },
     "accounts": {
       "title": "Cégriportok",
-      "description": "A cégek számának növekedése és szegmentálása"
+      "description": "A cégállomány növekedése és szegmentálása"
     },
     "activity": {
       "title": "Tevékenységriportok",
@@ -1176,7 +1176,7 @@
     },
     "users": {
       "title": "Felhasználói riportok",
-      "description": "A felhasználók számának növekedése és aktivitása",
+      "description": "A felhasználók számának növekedése és a felhasználói aktivitás elemzése",
       "totalActive": "Aktív felhasználók összesen"
     },
     "kpi": {
@@ -1195,14 +1195,14 @@
       "noData": "Erre az időszakra nincs adat",
       "totalRevenue": "Teljes bevétel",
       "pipelineValue": "Folyamatban lévő ügyletek értéke",
-      "avgDealSize": "Átlagos ügyletméret",
+      "avgDealSize": "Átlagos ügyletérték",
       "winRate": "Megnyerési arány",
       "salesCycleLength": "Átlagos értékesítési ciklus",
       "oppsBySalesStage": "Ügyletek értékesítési szakasz szerint",
       "oppsByMonth": "Ügyletek havonta",
       "newLeadsByMonth": "Új érdeklődők havonta",
       "leadSources": "Érdeklődőforrások",
-      "conversionRate": "Érdeklődőből ügylet: konverzió",
+      "conversionRate": "Érdeklődő–ügylet konverzió",
       "newContactsByMonth": "Új kapcsolattartók havonta",
       "contactsByAccount": "Kapcsolattartók cégenként",
       "newAccountsByMonth": "Új cégek havonta",
@@ -1248,7 +1248,7 @@
       "exportFailed": "Az exportálás nem sikerült. Próbálja újra."
     },
     "saveDialog": {
-      "title": "Riportbeállítás mentése",
+      "title": "Riportbeállítások mentése",
       "nameLabel": "A riport neve",
       "namePlaceholder": "például 1. negyedévi értékesítés",
       "shareLabel": "Megosztás a csapattal",
@@ -1273,7 +1273,7 @@
       "both": "Mindkettő (CSV + PDF)",
       "cancel": "Mégse",
       "create": "Ütemezés létrehozása",
-      "createFailed": "Az ütemezést nem sikerült létrehozni. Ellenőrizze a gyakoriságot, adjon meg 1–10 e-mail-címet, és (ha Ön nem vezető) csak aktív felhasználók címét adja meg."
+      "createFailed": "Az ütemezést nem sikerült létrehozni. Ellenőrizze a gyakoriságot, adjon meg 1–10 e-mail-címet, és ha nem vezető, csak aktív felhasználók címét használja."
     },
     "savedReports": {
       "placeholder": "Mentett riportok...",
@@ -1327,7 +1327,7 @@
       "WRITTEN_OFF": "Leírva"
     },
     "table": {
-      "number": "Szám",
+      "number": "Sorszám",
       "account": "Cég",
       "issueDate": "Kiállítva",
       "dueDate": "Esedékes",
@@ -1362,7 +1362,7 @@
       "variableSymbol": "Fizetési azonosító (variabilis szimbólum)",
       "pdfLanguage": "A PDF nyelve",
       "accountRequired": "Válasszon céget",
-      "lineItemRequired": "Legalább egy tétel kell",
+      "lineItemRequired": "Legalább egy tételt meg kell adni",
       "created": "A számla létrejött",
       "updated": "A számla módosítva",
       "saveFailed": "A számla mentése nem sikerült",
@@ -1408,9 +1408,9 @@
       "amount": "Összeg",
       "date": "Dátum",
       "method": "Fizetési mód",
-      "reference": "Hivatkozás",
+      "reference": "Hivatkozási szám",
       "note": "Megjegyzés",
-      "title": "Befizetés rögzítése (esedékes: {due})",
+      "title": "Befizetés rögzítése (még fizetendő: {due})",
       "referencePlaceholder": "A tranzakció azonosítója",
       "notePlaceholder": "Megjegyzés (nem kötelező)",
       "record": "Befizetés rögzítése",
@@ -1478,7 +1478,7 @@
       "title": "Számlasorozatok",
       "name": "Név",
       "prefix": "Előtagsablon",
-      "resetPolicy": "Újrakezdés szabálya",
+      "resetPolicy": "Sorszámozás újrakezdése",
       "isDefault": "Alapértelmezett",
       "active": "Aktív",
       "add": "Sorozat hozzáadása",
@@ -1487,7 +1487,7 @@
       "empty": "Nincs beállított sorozat",
       "namePlaceholder": "például Általános számlák",
       "prefixPlaceholder": "például INV-'{YYYY}'-'{####}'",
-      "prefixHint": "Az évhez '{YYYY}', a hónaphoz '{MM}', a futó sorszámhoz '{####}' írandó",
+      "prefixHint": "Az év jelölése '{YYYY}', a hónapé '{MM}', a futó sorszámé '{####}'",
       "templateNoNumber": "A sablonba futó sorszám kell, például '{####}'",
       "templateNoYear": "Évenkénti újrakezdésnél a sablonba '{YYYY}' kell, különben a számok ismétlődnének",
       "templateNoMonth": "Havonkénti újrakezdésnél a sablonba '{YYYY}' és '{MM}' kell, különben a számok ismétlődnének",
@@ -1501,7 +1501,7 @@
       "saveFailed": "A sorozat mentése nem sikerült",
       "deleteConfirm": "Törli ezt a sorozatot?",
       "deleted": "A sorozat törölve",
-      "seriesInUse": "Ebből a sorozatból már kaptak számot számlák, ezért nem törölhető. Szerkessze, és kapcsolja ki az Aktív jelölőt.",
+      "seriesInUse": "Ebből a sorozatból már kaptak sorszámot számlák, ezért nem törölhető. Törlés helyett szerkessze a sorozatot, és kapcsolja ki az Aktív jelölőt.",
       "deleteFailed": "A sorozat törlése nem sikerült"
     },
     "settings": {
@@ -1585,8 +1585,8 @@
       "secretSet": "Beállítva (hagyja üresen, ha nem módosítja)",
       "log": "Napló",
       "export": "Adatok letöltése (JSON)",
-      "uninstallTitle": "Eltávolítja ezt: {name}?",
-      "uninstallBody": "Törlődik {records} rekord {entries} tárolt értéke és a bővítmény naplója. Az adat, amelyet a bővítmény a CRM rekordjaiba írt, megmarad.",
+      "uninstallTitle": "Eltávolítja a bővítményt ({name})?",
+      "uninstallBody": "Törlődik {records} rekordról {entries} tárolt érték, valamint a bővítmény naplója. A bővítmény által a CRM-rekordokba írt adatok megmaradnak.",
       "confirmUninstall": "Eltávolítás és a bővítmény adatainak törlése",
       "upgradePending": "Frissítés függőben: {from} → {to}"
     },
@@ -1600,18 +1600,18 @@
     "action_updated": "Módosítva",
     "action_deleted": "Törölve",
     "title": "Rendelések",
-    "description": "Ügyfélrendelések az árlisták áraival",
+    "description": "Ügyfélrendelések árlista szerinti árakkal",
     "new": "Új rendelés",
     "empty": "Még nincs rendelés.",
-    "number": "Szám",
+    "number": "Rendelésszám",
     "account": "Cég",
-    "owner": "Tulajdonos",
+    "owner": "Felelős",
     "status": "Állapot",
     "total": "Összesen",
     "date": "Dátum",
     "source": "Forrás",
     "allStatuses": "Minden állapot",
-    "allOwners": "Minden tulajdonos",
+    "allOwners": "Minden felelős",
     "contact": "Kapcsolattartó",
     "noContact": "Nincs kapcsolattartó",
     "priceList": "Árlista",
@@ -1650,7 +1650,7 @@
     "withdraw": "Visszavonás",
     "reopen": "Újranyitás",
     "cancel": "Rendelés lemondása",
-    "retry": "Újra",
+    "retry": "Újrapróbálkozás",
     "advance": "Állapotváltás",
     "delete": "Törlés",
     "rejectNote": "Az elutasítás oka",
@@ -1672,17 +1672,17 @@
     "statusPENDING_APPROVAL": "Jóváhagyásra vár",
     "statusREADY": "Kész",
     "statusSENT": "Elküldve",
-    "statusCONFIRMED": "Megerősítve",
+    "statusCONFIRMED": "Visszaigazolva",
     "statusDELIVERED": "Kiszállítva",
     "statusINVOICED": "Kiszámlázva",
     "statusPAID": "Kifizetve",
     "statusCANCELLED": "Lemondva",
-    "statusSYNC_FAILED": "A szinkronizálás nem sikerült",
+    "statusSYNC_FAILED": "Sikertelen szinkronizálás",
     "sourceCRM": "CRM",
     "sourceEXTERNAL": "Külső",
     "error": {
       "notFound": "A rendelés nem található.",
-      "forbidden": "Ezzel a rendeléssel ez nem tehető meg.",
+      "forbidden": "Ennél a rendelésnél ez a művelet nem engedélyezett.",
       "changed": "A rendelés megváltozott. Töltse újra az oldalt.",
       "noLines": "Adjon hozzá legalább egy tételt.",
       "productInactive": "Ez a termék nem aktív.",
@@ -1701,7 +1701,7 @@
     "seriesName": "Név",
     "template": "Sablon",
     "templateHelp": "'{YYYY}' az év, '{####}' a számláló vezető nullákkal",
-    "reset": "A számláló újrakezdése",
+    "reset": "Számláló újraindítása",
     "resetYEARLY": "Évente",
     "resetNEVER": "Soha",
     "active": "Aktív",
@@ -1736,7 +1736,7 @@
     "updated": "Módosítva",
     "addRule": "Szabály hozzáadása",
     "editRule": "Szabály szerkesztése",
-    "rulesOrderHint": "A kiértékelés sorrendje: termék, kategória, minden termék; utána a nagyobb minimális mennyiség; utána a mélyebb kategória; utána az újabb szabály.",
+    "rulesOrderHint": "A kiértékelés sorrendje: termék, kategória, minden termék; ezen belül előbb a nagyobb minimális mennyiség, majd a mélyebb kategória, végül az újabb szabály.",
     "appliesTo": "Mire vonatkozik",
     "targetAll": "Minden termék",
     "targetCategory": "Kategória: {name}",
@@ -1744,13 +1744,13 @@
     "category": "Kategória",
     "product": "Termék",
     "minQuantity": "Min. mennyiség",
-    "validity": "Érvényes",
-    "dateStart": "Érvényes ettől",
-    "dateEnd": "Érvényes eddig",
+    "validity": "Érvényesség",
+    "dateStart": "Érvényesség kezdete",
+    "dateEnd": "Érvényesség vége",
     "price": "Ár",
     "computePrice": "Ártípus",
     "computeFIXED": "Fix ár",
-    "computePERCENTAGE": "Kedvezmény az alapból",
+    "computePERCENTAGE": "Kedvezmény az alapárból",
     "computeFORMULA": "Képlet",
     "fixedPrice": "Fix ár",
     "percentPrice": "Kedvezmény %",
@@ -1765,8 +1765,8 @@
     "priceMinMargin": "Min. árrés",
     "priceMaxMargin": "Max. árrés",
     "priceFixed": "{value}",
-    "pricePercent": "{value} % kedvezmény ebből: {base}",
-    "priceFormula": "{base} −{discount} %, kerekítés: {round}, +{surcharge}",
+    "pricePercent": "{value}% kedvezmény ebből: {base}",
+    "priceFormula": "{base} −{discount}%, kerekítés: {round}, +{surcharge}",
     "priceCheck": "Árellenőrzés",
     "quantity": "Mennyiség",
     "date": "Dátum",
@@ -1777,7 +1777,7 @@
     "step": {
       "fallback": "Listaár",
       "fixed": "Fix ár",
-      "base": "Alap",
+      "base": "Alapár",
       "percentage": "Kedvezmény után",
       "discount": "Kedvezmény után",
       "round": "Kerekítés után",
@@ -1790,13 +1790,13 @@
       "productRequired": "Válasszon terméket.",
       "fixedPriceRequired": "Adja meg a fix árat.",
       "percentRequired": "Adja meg a kedvezményt.",
-      "percentRange": "A kedvezmény 0–100 % lehet.",
+      "percentRange": "A kedvezménynek 0 és 100% között kell lennie.",
       "baseListRequired": "Válassza ki az alapárlistát.",
       "baseListSelf": "Egy lista nem alapulhat önmagán.",
-      "dateOrder": "Az „Érvényes eddig” korábbi, mint az „Érvényes ettől”.",
-      "minQuantityNegative": "A min. mennyiség nem lehet negatív.",
-      "roundPositive": "A kerekítés 0-nál nagyobb legyen.",
-      "marginOrder": "A min. árrés nagyobb a max. árrésnél."
+      "dateOrder": "Az „Érvényesség vége” korábbi, mint az „Érvényesség kezdete”.",
+      "minQuantityNegative": "A minimális mennyiség nem lehet negatív.",
+      "roundPositive": "A kerekítésnek 0-nál nagyobbnak kell lennie.",
+      "marginOrder": "A minimális árrés nagyobb a maximális árrésnél."
     },
     "error": {
       "Unauthorized": "Jelentkezzen be újra.",
@@ -1804,7 +1804,7 @@
       "Not found": "Az árlista nem található.",
       "Currency is not enabled": "Ez a pénznem nincs engedélyezve.",
       "inUse": "Ezt a listát cégek vagy más listák használják. Inkább archiválja.",
-      "cycle": "Ezzel az alaplistával a listák körkörösen függnének egymástól.",
+      "cycle": "Ezzel az alapárlistával a listák körkörösen függnének egymástól.",
       "baseListNotFound": "Az alapárlista nem található.",
       "invalid": "Ellenőrizze a kiemelt mezőket."
     }
@@ -1820,7 +1820,7 @@
   },
   "AuthPages": {
     "githubStars": "GitHub-csillagok",
-    "welcome": "Üdvözli a(z) {appName}",
+    "welcome": "Üdvözöljük a(z) {appName} alkalmazásban",
     "login": "Bejelentkezés",
     "chooseMethod": "Válasszon bejelentkezési módot",
     "continueWithGoogle": "Folytatás Google-fiókkal",
@@ -1832,8 +1832,8 @@
     "useDifferentEmail": "Másik e-mail-cím használata",
     "codeSent": "Az ellenőrző kódot elküldtük az e-mail-címére.",
     "loginSuccessful": "Sikeres bejelentkezés.",
-    "pendingTitle": "{appName} – a fiókját egy rendszergazdának engedélyeznie kell",
-    "pendingText": "Üdvözli a(z) {appName}! Kérjen meg valakit a szervezetében, hogy hagyja jóvá a fiókját. Ha Ön az első felhasználó, a fiók engedélyezéséhez hívja a műszaki támogatást.",
+    "pendingTitle": "{appName} – a fiókját egy rendszergazdának jóvá kell hagynia",
+    "pendingText": "Üdvözöljük a(z) {appName} alkalmazásban! Kérjen meg valakit a szervezetében, hogy hagyja jóvá a fiókját. Ha Ön az első felhasználó, a fiók engedélyezéséhez hívja a műszaki támogatást.",
     "inactiveTitle": "A fiókját egy rendszergazda inaktiválta",
     "inactiveText": "A(z) {appName}-fiókját letiltották. Kérjen meg valakit a szervezetében, hogy aktiválja újra.",
     "adminList": "Rendszergazdák listája",
@@ -1859,7 +1859,7 @@
     "navigation": "Navigáció",
     "sidebar": "Oldalsáv",
     "sidebarDescription": "A mobilos oldalsávot jeleníti meg.",
-    "toggleSidebar": "Oldalsáv ki- és bekapcsolása",
+    "toggleSidebar": "Oldalsáv megjelenítése/elrejtése",
     "notifications": "Értesítések",
     "suggestions": "Javaslatok",
     "search": {
@@ -1869,13 +1869,13 @@
     "feedback": {
       "trigger": "Visszajelzés",
       "label": "Küldjön visszajelzést",
-      "placeholder": "Az Ön visszajelzése",
-      "description": "Minden visszajelzést megbecsülünk. Köszönjük, hogy segít jobbá tenni az alkalmazást",
+      "placeholder": "Írja ide a visszajelzését",
+      "description": "Minden visszajelzésnek örülünk. Köszönjük, hogy segít jobbá tenni az alkalmazást",
       "submit": "Küldés",
       "sending": "Küldés...",
       "thanks": "Köszönjük a visszajelzését.",
       "errors": {
-        "required": "A visszajelzés legalább 1 karakter legyen.",
+        "required": "A visszajelzésnek legalább 1 karakterből kell állnia.",
         "unauthorized": "Nincs bejelentkezve",
         "noAdmin": "Nincs aktív rendszergazda, aki megkapná a visszajelzést",
         "notConfigured": "A Resend API-kulcs nincs beállítva. Adja meg a rendszergazdai beállításokban, vagy állítsa be a RESEND_API_KEY környezeti változót.",
@@ -1890,7 +1890,7 @@
       "system": "Rendszer"
     },
     "support": {
-      "help": "Segítség kell? Csatlakozzon hozzánk itt:",
+      "help": "Segítségre van szüksége? Csatlakozzon hozzánk itt:",
       "bug": "Hibát talált? Jelentse itt:"
     },
     "footer": {
@@ -1909,7 +1909,7 @@
       "llmKeys": "LLM-kulcsok",
       "services": "Szolgáltatások",
       "crmSettings": "CRM-beállítások",
-      "funnelSettings": "A tölcsér beállításai",
+      "funnelSettings": "Tölcsérbeállítások",
       "calendarSettings": "Naptárbeállítások",
       "auditLog": "Eseménynapló",
       "currencies": "Pénznemek"
@@ -1920,7 +1920,7 @@
     "sortDesc": "Csökkenő",
     "hide": "Elrejtés",
     "view": "Nézet",
-    "toggleColumns": "Oszlopok ki- és bekapcsolása",
+    "toggleColumns": "Oszlopok megjelenítése/elrejtése",
     "selectedCount": "{count} kijelölve",
     "noMatches": "Nincs találat.",
     "clearFilters": "Szűrők törlése",
@@ -2084,8 +2084,8 @@
       "taskMissingData": "A feladat valamelyik adata hiányzik",
       "productNotActive": "Céghez csak aktív termék rendelhető",
       "productAlreadyAssigned": "Ez a termék már hozzá van rendelve ehhez a céghez, aktív vagy függő állapotban",
-      "endBeforeStart": "A záró dátum legyen a kezdő dátum után",
-      "renewalBeforeStart": "A megújítás napja legyen a kezdő dátum után",
+      "endBeforeStart": "A záró dátumnak későbbinek kell lennie a kezdő dátumnál",
+      "renewalBeforeStart": "A megújítás napjának későbbinek kell lennie a kezdő dátumnál",
       "assignProduct": "A termék céghez rendelése nem sikerült",
       "updateTask": "A feladat módosítása nem sikerült",
       "createActivity": "A tevékenység létrehozása nem sikerült",
@@ -2108,7 +2108,7 @@
       "noOpenAiKey": "Nincs beállítva OpenAI API-kulcs. Adjon meg egyet itt: Profil → Nyelvi modellek (LLM).",
       "campaignSendStatus": "Ebben az állapotban a kampány nem küldhető el: {status, select, draft {piszkozat} scheduled {ütemezett} sending {küldés alatt} sent {elküldve} no_recipients {nincs címzett} paused {szüneteltetve} other {{status}}}",
       "fixFields": "Javítsa a kiemelt mezőket",
-      "funnelInvalid": "Érvénytelen értékek – minden mezőbe a megengedett tartományba eső egész napszám kell.",
+      "funnelInvalid": "Érvénytelen értékek – minden mezőben a megengedett tartományba eső, egész számú napot kell megadni.",
       "calendlyNoToken": "Előbb mentse el az API-tokent."
     }
   },
@@ -2189,7 +2189,7 @@
         "updateSuccess": "A célszemély módosítva",
         "convertButton": "Átalakítás céggé",
         "convertTitle": "Átalakítja céggé és kapcsolattartóvá?",
-        "convertDescription": "Ez új céget hoz létre „{account}” néven, és új kapcsolattartót „{contact}” néven. A célszemély átalakítottként lesz megjelölve.",
+        "convertDescription": "Új cég jön létre „{account}” néven, és új kapcsolattartó „{contact}” néven. A célszemély „átalakítva” jelölést kap.",
         "convert": "Átalakítás",
         "converting": "Átalakítás...",
         "convertedWithContact": "Átalakítva! A cég és a kapcsolattartó létrejött.",
@@ -2209,7 +2209,7 @@
         "suggesting": "Az AI javaslatot tesz az oszlopok hozzárendelésére…",
         "crmField": "CRM-mező",
         "csvColumn": "CSV-oszlop",
-        "skip": "— kihagyás —",
+        "skip": "– kihagyás –",
         "requiredHint": "Soronként kötelező a last_name vagy a company.",
         "rowMissingName": "{row}. sor: hiányzik a vezetéknév vagy a cég",
         "ready": "Importálható: {count, plural, one {# sor} other {# sor}}.",
@@ -2341,17 +2341,17 @@
         "replyToPlaceholder": "valasz@sajatceg.hu"
       },
       "template": {
-        "tabAi": "Készítés AI-val",
+        "tabAi": "Generálás AI-val",
         "tabExisting": "Meglévő kiválasztása",
         "promptPlaceholder": "Írja le az e-mail-kampányt...",
-        "generating": "Készítés...",
-        "generate": "Készítés",
+        "generating": "Generálás...",
+        "generate": "Generálás",
         "subject": "Tárgysor *",
         "subjectPlaceholder": "Az e-mail tárgya...",
         "content": "Az e-mail tartalma",
         "subjectRequired": "A tárgysor megadása kötelező",
         "contentRequired": "Az e-mail tartalmának megadása kötelező",
-        "generationFailed": "A készítés nem sikerült"
+        "generationFailed": "A generálás nem sikerült"
       },
       "audience": {
         "searchPlaceholder": "Céllisták keresése...",
@@ -2359,35 +2359,35 @@
         "selectOne": "Válasszon legalább egy céllistát"
       },
       "schedule": {
-        "sendNow": "Küldés most",
+        "sendNow": "Azonnali küldés",
         "later": "Ütemezés későbbre",
         "when": "A küldés ideje",
         "followUps": "Utánkövetési lépések",
-        "noFollowUps": "Nincs utánkövetés. Lent adhat hozzá.",
+        "noFollowUps": "Nincs utánkövetés. Lent hozzáadhat egyet.",
         "remove": "Eltávolítás",
-        "delay": "Késleltetés (nap az előző után)",
-        "sendTo": "Kinek menjen",
+        "delay": "Késleltetés (napban, az előző lépéstől)",
+        "sendTo": "Címzettek",
         "subject": "Tárgy",
         "followUpSubjectPlaceholder": "Az utánkövetés tárgysora...",
         "addFollowUp": "+ Utánkövetés hozzáadása",
         "submitting": "Beküldés...",
         "submit": "Kampány beküldése",
-        "pickDate": "Válasszon dátumot, vagy válassza a Küldés most lehetőséget"
+        "pickDate": "Adjon meg dátumot, vagy válassza az „Azonnali küldés” lehetőséget"
       },
       "savedNotSent": "A kampány elmentve, de nem sikerült elküldeni vagy ütemezni"
     },
     "templateEditor": {
       "newTitle": "Új sablon",
-      "newDescription": "Kampány-e-mail sablonjának létrehozása",
+      "newDescription": "E-mail-sablon létrehozása kampányhoz",
       "editTitle": "Sablon szerkesztése",
-      "editDescription": "A kampány-e-mail sablonjának módosítása",
+      "editDescription": "A kampány e-mail-sablonjának módosítása",
       "notFound": "A sablon nem található.",
       "name": "A sablon neve *",
       "namePlaceholder": "például Üdvözlő e-mail",
       "nameRequired": "A sablon nevének megadása kötelező",
       "subjectPlaceholder": "például Kedves '{{first_name}}', egy rövid üzenet tőlünk",
       "aiPrompt": "Írja le, milyen e-mailt szeretne",
-      "aiPromptPlaceholder": "például Barátságos megkereső e-mail, amely egy céges (B2B) érdeklődőnek mutatja be a SaaS-termékünket, a megtérülés előnyeire összpontosítva",
+      "aiPromptPlaceholder": "például Barátságos megkereső e-mail, amely egy leendő céges (B2B) ügyfélnek mutatja be a SaaS-termékünket, a megtérülésre helyezve a hangsúlyt",
       "body": "Az e-mail törzse",
       "preview": "Előnézet",
       "rendering": "Előnézet készítése...",
@@ -2418,7 +2418,7 @@
       "noContactKeys": "Hiányzik a Firecrawl vagy az OpenAI API-kulcsa. Adja meg az adminisztrációban vagy a profiljában.",
       "targetArchived": "A célszemélyt archiválták",
       "contactArchived": "A kapcsolattartót archiválták",
-      "targetNoEmailOrCompany": "A célszemélynek nincs e-mail-címe és cége",
+      "targetNoEmailOrCompany": "A célszemélynek nincs sem e-mail-címe, sem cége",
       "contactNoEmail": "A kapcsolattartónak nincs e-mail-címe",
       "nothingToFill": "Nincs mit kitölteni: a választott mezőknek már van értékük, vagy nem tölthetők ki",
       "alreadyRunning": "Ugyanez a keresés már fut",
@@ -2488,7 +2488,7 @@
       "field": "Mező",
       "current": "Jelenlegi",
       "enriched": "Kiegészített",
-      "confidence": "{percent} biztos",
+      "confidence": "Megbízhatóság: {percent}",
       "emptyValue": "üres",
       "source": "Forrás",
       "applying": "Átvétel…",
@@ -2510,9 +2510,9 @@
       "by": "Indította",
       "emptyContacts": "Még nincs adatkiegészítési feladat. A kapcsolattartók listájából indíthat egyet.",
       "emptyTargets": "Még nincs adatkiegészítési feladat. A célszemélyek listájából indíthat egyet.",
-      "retry": "Újra",
-      "retryQueued": "Az újrapróbálás sorba került. Frissítsen a mostani állapothoz.",
-      "retryFailed": "Az újrapróbálás nem sikerült"
+      "retry": "Újrapróbálkozás",
+      "retryQueued": "Az újrapróbálkozás sorba került. Az aktuális állapothoz frissítse az oldalt.",
+      "retryFailed": "Az újrapróbálkozás nem sikerült"
     },
     "noApiKey": {
       "title": "API-kulcsok szükségesek",
@@ -2551,14 +2551,14 @@
     "restore": "Visszaállítás",
     "restored": "Visszaállítva",
     "restoredAt": "Visszaállítva: {time}",
-    "restoredAtBy": "Visszaállítva: {time}, visszaállította: {user}",
+    "restoredAtBy": "Visszaállította: {user}, {time}",
     "restoreSuccess": "A rekord visszaállítva",
     "unknownEntityType": "Ismeretlen elemtípus",
     "empty": "Nincs naplóbejegyzés.",
     "previous": "Előző",
     "next": "Következő",
     "linked": "Összekapcsolva",
-    "unlinked": "Szétkapcsolva",
+    "unlinked": "Leválasztva",
     "noHistory": "Még nincs előzmény.",
     "loading": "Betöltés...",
     "loadMore": "Továbbiak betöltése",
@@ -2646,24 +2646,24 @@
       "currency": "Pénznem",
       "custom_price": "Egyedi ár",
       "customer_signed_date": "Az ügyfél aláírásának napja",
-      "date_end": "Érvényes eddig",
-      "date_start": "Érvényes ettől",
-      "delivery_city": "Szállítási település",
-      "delivery_country": "Szállítási ország",
+      "date_end": "Érvényesség vége",
+      "date_start": "Érvényesség kezdete",
+      "delivery_city": "Szállítási cím: település",
+      "delivery_country": "Szállítási cím: ország",
       "delivery_deadline": "Szállítási határidő",
-      "delivery_postal_code": "Szállítási irányítószám",
-      "delivery_state": "Szállítási megye/régió",
-      "delivery_street": "Szállítási utca, házszám",
+      "delivery_postal_code": "Szállítási cím: irányítószám",
+      "delivery_state": "Szállítási cím: megye/régió",
+      "delivery_street": "Szállítási cím: utca, házszám",
       "description": "Leírás",
       "discount_type": "Kedvezmény típusa",
       "discount_value": "Kedvezmény értéke",
       "do_not_email": "Ne kapjon e-mailt",
-      "do_not_email_at": "Nem kap e-mailt ettől",
+      "do_not_email_at": "Nem kap e-mailt ettől a naptól",
       "email": "E-mail",
       "employees": "Alkalmazottak",
       "end_date": "Záró dátum",
       "expected_revenue": "Várható bevétel",
-      "external_ref": "Külső hivatkozás",
+      "external_ref": "Külső azonosító",
       "fax": "Fax",
       "first_name": "Keresztnév",
       "fixed_price": "Fix ár",
@@ -2674,12 +2674,12 @@
       "is_recurring": "Ismétlődő",
       "job_title": "Munkakör",
       "last_activity": "Utolsó tevékenység",
-      "last_activity_by": "Utolsó tevékenységet végezte",
+      "last_activity_by": "Az utolsó tevékenységet végezte",
       "last_name": "Vezetéknév",
       "lead_source_id": "Az érdeklődő forrása",
-      "lead_status_id": "Érdeklődő állapota",
-      "lead_type_id": "Érdeklődő típusa",
-      "line_total": "Sor összesen",
+      "lead_status_id": "Az érdeklődő állapota",
+      "lead_type_id": "Az érdeklődő típusa",
+      "line_total": "Tétel összesen",
       "lines": "Tételek",
       "member_of": "Ennek a cégnek a tagja",
       "min_quantity": "Min. mennyiség",
@@ -2693,7 +2693,7 @@
       "opportunity_id": "Ügylet",
       "order": "Megjelenítési sorrend",
       "order_date": "Rendelés dátuma",
-      "owner_id": "Tulajdonos",
+      "owner_id": "Felelős",
       "parent_id": "Szülő",
       "partner_account_id": "Partnercég",
       "partner_user_id": "Partner",
@@ -2737,7 +2737,7 @@
       "social_youtube": "YouTube",
       "sort_order": "Megjelenítési sorrend",
       "source": "Forrás",
-      "stage_entered_at": "Ebben a szakaszban ettől",
+      "stage_entered_at": "A szakaszba lépés ideje",
       "start_date": "Kezdő dátum",
       "status": "Állapot",
       "subtotal": "Részösszeg",
@@ -2757,7 +2757,7 @@
     }
   },
   "EmailsPage": {
-    "description": "Az Ön csatlakoztatott postafiókjai",
+    "description": "Csatlakoztatott postafiókjai",
     "noMailbox": "Még nincs regisztrált postafiókja.",
     "setUpMailbox": "Az első postafiók beállításához lépjen a profiljába",
     "selectAccount": "Válasszon fiókot",
@@ -2920,7 +2920,7 @@
     "loadMore": "Továbbiak betöltése",
     "deleted": "A tevékenység törölve",
     "deleteTitle": "Törli a tevékenységet?",
-    "deleteDescription": "Ez véglegesen törli ezt: „{title}”. A művelet nem vonható vissza.",
+    "deleteDescription": "Ezzel véglegesen törli a következőt: „{title}”. A művelet nem vonható vissza.",
     "cancel": "Mégse",
     "delete": "Törlés",
     "outcomeLabel": "Eredmény:"
@@ -2928,7 +2928,7 @@
   "DocumentDetail": {
     "retried": "Az adatkiegészítés újraindítva",
     "retryFailed": "Az adatkiegészítés újraindítása nem sikerült",
-    "retry": "Újra",
+    "retry": "Újrapróbálkozás",
     "summary": "Összefoglaló",
     "type": "Típus",
     "version": "Verzió",
@@ -2971,7 +2971,7 @@
     "shippingAddress": "Szállítási cím",
     "partner": "Partner",
     "noPartner": "Nincs partner",
-    "partnerHelp": "A külső partner, aki ezzel a céggel foglalkozik. A belső tulajdonos nem változik.",
+    "partnerHelp": "A külső partner, aki ezzel a céggel foglalkozik. A belső felelős nem változik.",
     "caseStudy": "Esettanulmány",
     "approved": "Jóváhagyva",
     "candidate": "Jelölt",
@@ -2985,7 +2985,7 @@
     "colProduct": "Termék",
     "colQty": "Menny.",
     "colPrice": "Ár",
-    "colStart": "Kezdet",
+    "colStart": "Kezdete",
     "colEnd": "Vége",
     "unknown": "Ismeretlen",
     "assignmentCancelled": "A hozzárendelés visszavonva",
@@ -3003,7 +3003,7 @@
     "updateDescription": "A kapcsolattartó adatainak módosítása",
     "account": "Cég",
     "birthday": "Születésnap",
-    "memberOf": "Ezekben tag",
+    "memberOf": "Tagság",
     "contactsCard": "Kapcsolattartók",
     "billingCountry": "Számlázási cím: ország",
     "socialNetworks": "Közösségi oldalak",
@@ -3035,9 +3035,9 @@
     "dateCreated": "Létrehozás napja",
     "leadSource": "Az érdeklődő forrása",
     "campaign": "Kampány",
-    "futureFeature": "Később kerül bele",
+    "futureFeature": "Később lesz elérhető",
     "requestApproval": "Jóváhagyás kérése",
-    "approvalRequested": "A jóváhagyási kérelem elment – a jóváhagyók értesítést kaptak.",
+    "approvalRequested": "Jóváhagyás kérve – a jóváhagyók értesítést kaptak.",
     "lineItems": "Tételek"
   },
   "CrmContractDetail": {
@@ -3086,7 +3086,7 @@
     },
     "generating": "A hasonlósági adatok még készülnek. Nézzen vissza hamarosan.",
     "loadFailed": "A hasonló rekordok betöltése nem sikerült.",
-    "retry": "Újra",
+    "retry": "Újrapróbálkozás",
     "match": "{percent}% egyezés"
   },
   "CrmLineItemsTable": {
@@ -3098,7 +3098,7 @@
     "remove": "Tétel eltávolítása"
   },
   "TaskConversation": {
-    "placeholder": "Az Ön megjegyzése...",
+    "placeholder": "Írja be a megjegyzését...",
     "add": "Hozzáadás",
     "success": "A megjegyzés hozzáadva",
     "failed": "A megjegyzés küldése közben hiba történt",
@@ -3116,7 +3116,7 @@
   },
   "TaskViewActions": {
     "actions": "Feladatműveletek:",
-    "markDone": "Megjelölés késznek",
+    "markDone": "Megjelölés készként",
     "editTitle": "Feladat szerkesztése",
     "editDescription": "A feladat adatainak, határidejének, prioritásának, állapotának és felelőseinek módosítása"
   },
@@ -3132,7 +3132,7 @@
     "sectionTitleSaved": "A szakasz új címe elmentve",
     "taskCreated": "Az új feladat elmentve",
     "taskCreateFailed": "A feladat létrehozása közben hiba történt",
-    "invalidTask": "Érvénytelen feladat. Válasszon törölhető, érvényes feladatot."
+    "invalidTask": "Érvénytelen feladat. A törléshez válasszon érvényes feladatot."
   },
   "ProjectDashboardCards": {
     "dueToday": "Ma esedékes feladatok ({count})",
@@ -3165,7 +3165,7 @@
     "confirmCancel": "Érvényteleníti ezt a számlapiszkozatot?",
     "regenerate": "PDF újrakészítése",
     "regenerating": "Újrakészítés...",
-    "regenerateHint": "A PDF újrakészítése a mostani cégbeállításokkal",
+    "regenerateHint": "A PDF újrakészítése a jelenlegi cégbeállításokkal",
     "activityCreated": "A számla létrejött",
     "activitySent": "A számla e-mailben elküldve",
     "activityPaymentAdded": "A befizetés rögzítve",
@@ -3179,7 +3179,7 @@
   "CrmDashboardPage": {
     "title": "CRM-irányítópult",
     "userTitle": "{name} – Saját irányítópult",
-    "userDescription": "Az Ön személyes CRM-áttekintése",
+    "userDescription": "Személyes CRM-áttekintés",
     "totalTasks": "Összes feladat",
     "activeOpportunities": "Aktív ügyletek",
     "myLeads": "Saját érdeklődők",
@@ -3211,7 +3211,7 @@
   },
   "DataboxPage": {
     "title": "Databox",
-    "description": "Minden, amit a Databoxról, azaz a cseh hivatali adattárról (Datové schránky) tudni kell",
+    "description": "Minden, amit a Databoxról, azaz a cseh hivatalos elektronikus postafiókról (Datové schránky) tudni kell",
     "moduleContent": "Ide kerül a modul tartalma"
   },
   "NotificationEmails": {
@@ -3239,16 +3239,16 @@
     "taskComment": {
       "subject": "Új megjegyzés ennél a feladatnál: {title}.",
       "preview": "Új feladatmegjegyzés a(z) {app} alkalmazásból",
-      "heading": "Új megjegyzés érkezett egy Ön által követett feladathoz",
-      "body": " megjegyzést írt egy Ön által követett projektben (táblán). ",
+      "heading": "Új megjegyzés érkezett egy feladathoz, amelyet Ön követ",
+      "body": " megjegyzést írt egy projektben (táblán), amelyet Ön követ. ",
       "commentLabel": "Megjegyzés: "
     },
     "newTaskCrm": {
-      "heading": "Új feladat érkezett a CRM modulból",
+      "heading": "Új feladat érkezett a CRM-modulból",
       "body": " létrehozott egy feladatot, és Önhöz rendelte. "
     },
     "newTaskCrmWatchers": {
-      "heading": "Új feladat van egy CRM-cégnél, amelyet Ön követ",
+      "heading": "Új feladat a CRM-ben egy cégnél, amelyet Ön követ",
       "body": " létrehozott egy feladatot, és azért értesítjük, mert Ön követi ezt a céget. "
     },
     "newTaskProject": {
@@ -3257,7 +3257,7 @@
     "updatedTask": {
       "subject": "A(z) {title} feladat módosult.",
       "heading": "Módosult egy feladat a Projekt – {board} modulban",
-      "body": " módosított egy Önhöz rendelt feladatot. "
+      "body": " módosított egy feladatot, és Önhöz rendelte. "
     },
     "assigned": {
       "lead": {

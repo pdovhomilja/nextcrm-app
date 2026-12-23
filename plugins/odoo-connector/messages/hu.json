@@ -26,7 +26,7 @@
     },
     "catalog": "Katalógus",
     "catalogCounts": "Kategóriák: {categories} · termékek – létrehozva {productsCreated}, módosítva {productsUpdated}, sikertelen {productsFailed} · lecserélt árlisták: {listsReplaced} · beállított cégárlisták: {accountLists}",
-    "priceListsHelp": "Az árlistákat a priceLists beállításban választhatja ki: az Odoo listaazonosítói vesszővel elválasztva, például 242, 245. Azok a listák, amelyekre ezek épülnek, maguktól importálódnak.",
+    "priceListsHelp": "Az árlistákat a priceLists beállításban választhatja ki: az Odoo listaazonosítói vesszővel elválasztva, például 242, 245. Azok a listák, amelyekre ezek épülnek, automatikusan importálódnak.",
     "listsLoadedAt": "Odoo-árlisták (betöltve: {date})",
     "listsNotLoaded": "Az Odoo árlistáinak megtekintéséhez kattintson az Árlisták betöltése gombra.",
     "skippedRules": "Szabályok, amelyeket a CRM nem tud használni",
@@ -51,9 +51,9 @@
     "importFailed": "Nem lett importálva az Odoo-ból"
   },
   "needsOwner": {
-    "title": "Tulajdonos nélküli importált cégek",
-    "nav": "Tulajdonosra vár",
-    "empty": "Minden importált cégnek van tulajdonosa.",
+    "title": "Felelős nélküli importált cégek",
+    "nav": "Felelősre vár",
+    "empty": "Minden importált cégnek van felelőse.",
     "account": "Cég",
     "salesperson": "Értékesítő az Odoo-ban"
   },
@@ -72,13 +72,13 @@
     "pausedSubject": "Az Odoo nem fogadta a rendeléseket",
     "pausedText": "A rendelések küldése az Odoo-ba szünetel: {error}. Javítsa az Odoo-felhasználó hozzáférési jogait, utána kattintson a Kapcsolat tesztelése gombra.",
     "orderFailedSubject": "A(z) {number} rendelés nem ment el az Odoo-ba",
-    "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az Odoo-ba: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újra gombra.",
+    "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az Odoo-ba: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újrapróbálkozás gombra.",
     "stuckSubject": "A(z) {number} rendelés egy napja vár az Odoo-ra",
-    "stuckText": "A(z) {number} rendelés {since} óta vár arra, hogy elmenjen az Odoo-ba. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az Odoo-t.",
+    "stuckText": "A(z) {number} rendelés {since} óta vár az Odoo-ba küldésre. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az Odoo-t.",
     "missingSubject": "{number} rendelés: az Odoo-rendelés nem található",
-    "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendeléshez tartozó {name} Odoo-rendelést. Az Odoo-ban törölték, vagy az Odoo API-felhasználója elvesztette a hozzáférését. A CRM-rendelés megtartja az állapotát; ha az Odoo-rendelést törölték, mondja le kézzel.",
+    "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendeléshez tartozó {name} Odoo-rendelést. Az Odoo-ban törölték, vagy az Odoo API-felhasználója elvesztette a hozzáférését. A CRM-rendelés állapota nem változik; ha az Odoo-rendelést törölték, mondja le kézzel a CRM-rendelést.",
     "movedSubject": "{number} rendelés: az ügyfél megváltozott az Odoo-ban",
-    "movedText": "A(z) {name} Odoo-rendelés ({number} CRM-rendelés) az Odoo-ban most másik ügyfélhez tartozik. A CRM-rendelés megtartja a cégét, és továbbra is az Odoo-rendelést követi; ellenőrizze az Odoo-ban, hogy helyes-e a változás.",
+    "movedText": "A(z) {name} Odoo-rendelés ({number} CRM-rendelés) az Odoo-ban most másik ügyfélhez tartozik. A CRM-rendelés továbbra is ugyanahhoz a céghez tartozik, és az Odoo-rendelést követi; ellenőrizze az Odoo-ban, hogy helyes-e a változás.",
     "proposalsSubject": "{count} Odoo-ügyfél vár összekapcsolásra",
     "proposalsText": "A szinkronizálás {count} olyan új Odoo-ügyfelet talált, amely egyezik egy CRM-céggel. Az összekapcsolásokat egy vezető erősíti meg vagy utasítja el az Összekapcsolási javaslatok oldalon."
   },
@@ -90,7 +90,7 @@
     "state": "Állapot az Odoo-ban: {state}",
     "createdCustomer": "Az ügyfél létrejött az Odoo-ban",
     "createdDelivery": "A szállítási cím létrejött az Odoo-ban",
-    "priceDiffs": "Az ár eltér az Odoo-tól",
+    "priceDiffs": "Az ár eltér az Odoo-ban szereplőtől",
     "priceDiff": "{sku}: CRM {crm}, Odoo {odoo}",
     "totalDiffers": "Az Odoo-rendelés végösszege {odoo}; eltér ennek a rendelésnek a végösszegétől.",
     "deliveries": "Szállítások",
@@ -108,9 +108,9 @@
     "notOdooProduct": "A(z) {product} termék nem az Odoo-ból származik",
     "noPriceList": "Az ügyfélnek nincs árlistája az Odoo-ban",
     "currency": "A rendelés pénzneme ({order}) eltér az Odoo-árlista pénznemétől ({list})",
-    "otherLines": "Az Odoo-ban már szerepel {name} néven, más tételekkel; kérje a lemondását az Odoo-ban, utána kattintson az Újra gombra",
+    "otherLines": "Az Odoo-ban már szerepel {name} néven, más tételekkel; kérje a lemondását az Odoo-ban, utána kattintson az Újrapróbálkozás gombra",
     "partnerLinked": "A(z) {partner} Odoo-ügyfél már másik céghez van kapcsolva; ellenőrizze a cég cégjegyzékszámát és közösségi adószámát",
-    "linesMissing": "{count} sor nem látszik: a termékek nincsenek a CRM-ben"
+    "linesMissing": "{count} tétel nem látható: a termékek nincsenek a CRM-ben"
   },
   "tab": {
     "title": "Odoo",
@@ -124,7 +124,7 @@
     "invoicesEmpty": "Nincs fizetnivaló",
     "owed": "Tartozás: {amounts}",
     "overdue": "{days} napja lejárt",
-    "totals": "Megerősített rendelések áfa nélkül",
+    "totals": "Visszaigazolt rendelések áfa nélkül",
     "year": "{year}: {amount} {currency}",
     "number": "Szám",
     "odoo": "Odoo",
@@ -138,7 +138,7 @@
     "title": "Összekapcsolási javaslatok",
     "nav": "Összekapcsolási javaslatok",
     "empty": "Egy ügyfél sem vár összekapcsolásra.",
-    "help": "Egy Odoo-ügyfél egyezik egy CRM-céggel. Erősítse meg az összekapcsolásukat (a következő szinkronizálás frissíti a céget), vagy utasítsa el, hogy az ügyfél saját céget kapjon. Az elutasított párt a rendszer többé nem javasolja.",
+    "help": "Egy Odoo-ügyfél egyezik egy CRM-céggel. Ha megerősíti, a rendszer összekapcsolja őket (a következő szinkronizálás frissíti a céget); ha elutasítja, az ügyfél saját céget kap. Az elutasított párt a rendszer többé nem javasolja.",
     "customer": "Odoo-ügyfél",
     "account": "CRM-cég",
     "reason": "Egyezés",
@@ -149,7 +149,7 @@
     "confirmedDone": "Megerősítve. A következő szinkronizálás összekapcsolja a céget.",
     "confirmedAllDone": "Megerősítve: {confirmed}. Kihagyva: {skipped}. A következő szinkronizálás összekapcsolja a cégeket.",
     "rejectedDone": "Elutasítva. A következő szinkronizálás céget hoz létre az ügyfélnek.",
-    "gone": "Ez a javaslat már nincs nyitva. Töltse újra az oldalt.",
+    "gone": "Ez a javaslat már le van zárva. Töltse újra az oldalt.",
     "taken": "Ez a cég már másik ügyfélhez van kapcsolva.",
     "linked": "Ez az ügyfél már össze van kapcsolva egy céggel. Töltse újra az oldalt."
   }

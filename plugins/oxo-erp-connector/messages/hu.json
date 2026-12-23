@@ -42,10 +42,10 @@
     "pending": "{count} OXO ERP-rendelés vár arra, hogy az ügyfele össze legyen kapcsolva"
   },
   "needsOwner": {
-    "title": "Tulajdonos nélküli cégek az OXO ERP-ből",
-    "nav": "Tulajdonosra vár",
-    "help": "Nyissa meg a céget, és állítsa be a tulajdonosát; ezután lekerül erről a listáról.",
-    "empty": "Minden összekapcsolt cégnek van tulajdonosa."
+    "title": "Felelős nélküli cégek az OXO ERP-ből",
+    "nav": "Felelősre vár",
+    "help": "Nyissa meg a céget, és állítsa be a felelősét; ezután lekerül erről a listáról.",
+    "empty": "Minden összekapcsolt cégnek van felelőse."
   },
   "panel": {
     "linked": "OXO ERP-ügyfél: #{id}",
@@ -79,7 +79,7 @@
     "noAccount": "A rendelés cégének nincs neve",
     "notOxoProduct": "A(z) {product} termék nem az OXO ERP-ből származik",
     "rejectedCustomer": "Nem ment el: egy vezető elutasította, hogy ez a cég a(z) {customer} OXO ERP-ügyfélhez kapcsolódjon, az OXO ERP pedig erre az ügyfélre tenné a rendelést (azonos IČO, vagy azonos név és irányítószám). Javítsa az ügyfelet az OXO ERP-ben, vagy a cég IČO-ját, nevét vagy irányítószámát a CRM-ben.",
-    "linesMissing": "{count} sor nem látszik: a termékek nincsenek a CRM-ben"
+    "linesMissing": "{count} tétel nem látható: a termékek nincsenek a CRM-ben"
   },
   "mail": {
     "failingSubject": "Az OXO ERP szinkronizálása nem sikerül",
@@ -87,13 +87,13 @@
     "pausedSubject": "Az OXO ERP nem fogad rendeléseket",
     "pausedText": "A rendelések küldése az OXO ERP-be szünetel: {error}. Ha az OXO ERP újra fogad rendeléseket, kattintson a Kapcsolat tesztelése gombra.",
     "orderFailedSubject": "A(z) {number} rendelés nem ment el az OXO ERP-be",
-    "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az OXO ERP-be: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újra gombra.",
+    "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az OXO ERP-be: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újrapróbálkozás gombra.",
     "rejectedLinkSubject": "A(z) {number} rendelés olyan OXO ERP-ügyfélhez került, amelynek az összekapcsolását a céggel elutasították",
     "rejectedLinkText": "A(z) {number} rendelés az OXO ERP-ben a(z) {customer} ügyfélnél jött létre, pedig egy vezető elutasította ennek az ügyfélnek az összekapcsolását ezzel a céggel. A CRM nem kapcsolta össze a kettőt. Ellenőrizze a rendelést és az ügyfelet az OXO ERP-ben.",
     "stuckSubject": "A(z) {number} rendelés egy napja vár az OXO ERP-re",
-    "stuckText": "A(z) {number} rendelés {since} óta vár arra, hogy elmenjen az OXO ERP-be. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az OXO ERP-t.",
+    "stuckText": "A(z) {number} rendelés {since} óta vár az OXO ERP-be küldésre. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az OXO ERP-t.",
     "missingSubject": "{number} rendelés: nem található az OXO ERP-ben",
-    "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendelést az OXO ERP-ben. A CRM-rendelés megtartja az állapotát; ha a rendelést eltávolították, mondja le kézzel.",
+    "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendelést az OXO ERP-ben. A CRM-rendelés állapota nem változik; ha a rendelést eltávolították, mondja le kézzel a CRM-rendelést.",
     "proposalsSubject": "{count} OXO ERP-ügyfél vár összekapcsolásra",
     "proposalsText": "A szinkronizálás {count} olyan új OXO ERP-ügyfelet talált, amely egyezik egy CRM-céggel. Az összekapcsolásokat egy vezető erősíti meg vagy utasítja el az Összekapcsolási javaslatok oldalon."
   },
@@ -113,7 +113,7 @@
     "title": "Összekapcsolási javaslatok",
     "nav": "Összekapcsolási javaslatok",
     "empty": "Egy ügyfél sem vár összekapcsolásra.",
-    "help": "Egy OXO ERP-ügyfél egyezik egy CRM-céggel. Erősítse meg az összekapcsolásukat (a következő szinkronizálás frissíti a céget), vagy utasítsa el, hogy az ügyfél saját céget kapjon. Az elutasított párt a rendszer többé nem javasolja.",
+    "help": "Egy OXO ERP-ügyfél egyezik egy CRM-céggel. Ha megerősíti, a rendszer összekapcsolja őket (a következő szinkronizálás frissíti a céget); ha elutasítja, az ügyfél saját céget kap. Az elutasított párt a rendszer többé nem javasolja.",
     "customer": "OXO ERP-ügyfél",
     "account": "CRM-cég",
     "reason": "Egyezés",
@@ -124,7 +124,7 @@
     "confirmedDone": "Megerősítve. A következő szinkronizálás összekapcsolja a céget.",
     "confirmedAllDone": "Megerősítve: {confirmed}. Kihagyva: {skipped}. A következő szinkronizálás összekapcsolja a cégeket.",
     "rejectedDone": "Elutasítva. A következő szinkronizálás céget hoz létre az ügyfélnek.",
-    "gone": "Ez a javaslat már nincs nyitva. Töltse újra az oldalt.",
+    "gone": "Ez a javaslat már le van zárva. Töltse újra az oldalt.",
     "taken": "Ez a cég már másik ügyfélhez van kapcsolva.",
     "linked": "Ez az ügyfél már össze van kapcsolva egy céggel. Töltse újra az oldalt."
   }
