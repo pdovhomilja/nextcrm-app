@@ -33,10 +33,19 @@ async function connectionOwner(connectionId: string | null | undefined): Promise
   return connection ? { id: connection.user.id, role: mapLegacyRole(connection.user.role) } : null;
 }
 
+// Null when the end is missing or not after the start: there is no usable
+// duration, and a stored one should not be replaced by it.
+function durationInMinutes(startAt: Date, endAt: Date | null | undefined): number | null {
+  if (!endAt) return null;
+  const minutes = Math.round((endAt.getTime() - startAt.getTime()) / 60000);
+  return minutes > 0 ? minutes : null;
+}
+
 export async function upsertCalendarEvent(input: CalendarEventInput): Promise<UpsertResult> {
   const existing = await prismadb.crm_CalendarEvents.findUnique({
     where: { source_externalId: { source: input.source, externalId: input.externalId } },
   });
+  const durationMinutes = durationInMinutes(input.startAt, input.endAt);
 
   if (existing) {
     // A Google event id seen through another user's connection never changes
@@ -73,7 +82,29 @@ export async function upsertCalendarEvent(input: CalendarEventInput): Promise<Up
         });
         await tx.crm_Activities.update({
           where: { id: existing.activityId },
-          data: { date: input.startAt, status: "scheduled" },
+          data: {
+            date: input.startAt,
+            status: "scheduled",
+            ...(durationMinutes !== null && { duration: durationMinutes }),
+          },
+        });
+      });
+      return { action: "updated", activityId: existing.activityId };
+    }
+    // Same start, new end. The meeting did not move, so neither status is reset.
+    if (
+      input.status === "scheduled" &&
+      durationMinutes !== null &&
+      existing.endAt?.getTime() !== input.endAt?.getTime()
+    ) {
+      await prismadb.$transaction(async (tx) => {
+        await tx.crm_CalendarEvents.update({
+          where: { id: existing.id },
+          data: { endAt: input.endAt, rawPayload: (input.rawPayload as object) ?? undefined },
+        });
+        await tx.crm_Activities.update({
+          where: { id: existing.activityId },
+          data: { duration: durationMinutes },
         });
       });
       return { action: "updated", activityId: existing.activityId };
@@ -113,11 +144,6 @@ export async function upsertCalendarEvent(input: CalendarEventInput): Promise<Up
   if (matched.length === 0 && input.source === "google") {
     return { action: "skipped", reason: "no-match" };
   }
-
-  const durationMinutes =
-    input.endAt != null
-      ? Math.max(0, Math.round((input.endAt.getTime() - input.startAt.getTime()) / 60000))
-      : null;
 
   try {
     const activityId = await prismadb.$transaction(async (tx) => {
