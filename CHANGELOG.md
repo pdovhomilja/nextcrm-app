@@ -5,6 +5,14 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.0...v1.6.1) (2026-12-24)
+
+
+### Fixed
+
+* **docker:** forward PLUGIN_HTTP_HOST_MAP in docker-compose.yml ([#676](https://github.com/pdovhomilja/nextcrm-app/issues/676)) ([610287b](https://github.com/pdovhomilja/nextcrm-app/commit/610287bed98511bcdc3021ef9eafb7be5a8e5944))
+* **invoices:** do not skip the date a recurring invoice's form was showing ([#678](https://github.com/pdovhomilja/nextcrm-app/issues/678)) ([348c945](https://github.com/pdovhomilja/nextcrm-app/commit/348c9456b26e6219116dbc5780c6974a9be16747))
+
 ## [1.6.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.5.0...v1.6.0) (2026-12-24)
 
 
