@@ -1413,6 +1413,13 @@
       "noDates": "Egyetlen számla sem készülne: az utolsó dátum korábbi, mint a következő számla dátuma.",
       "datesFixed": "Az első dátum és a gyakoriság már nem módosítható, mert készültek belőle számlák. Ha más dátumokra van szükség, zárja le ezt az ismétlődő számlát, és hozzon létre egy újat.",
       "datesInvalid": "Adjon meg egy első dátumot, és olyan utolsó dátumot, amely nem korábbi nála",
+      "missed": {
+        "title": "Kimaradt dátumok",
+        "count": "Számla nélkül maradt dátumok száma: {count}, az első: {from}",
+        "create": "Készüljön piszkozat mindegyik dátumhoz a következő napi futáskor",
+        "skip": "Ezek a dátumok maradjanak ki. A következő számla dátuma: {date} Ez nem vonható vissza.",
+        "skipAndEnd": "Ezek a dátumok maradjanak ki. Több számla nem készül, mert az utolsó dátum már elmúlt. Ez nem vonható vissza."
+      },
       "invoices": "Elkészült számlák",
       "save": "Mentés",
       "saved": "Az ismétlődő számla mentve",

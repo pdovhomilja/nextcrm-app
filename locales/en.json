@@ -1413,6 +1413,13 @@
       "noDates": "No invoice would be created. The last date is before the next one.",
       "datesFixed": "The first date and the rhythm are fixed because invoices were already created. For other dates, end this recurring invoice and create a new one.",
       "datesInvalid": "Enter a first date, and a last date that is not before it",
+      "missed": {
+        "title": "Missed dates",
+        "count": "Dates still without an invoice: {count}, the first on {from}.",
+        "create": "Create a draft for each of these dates with the next daily run",
+        "skip": "Skip these dates. The next invoice is for {date}. This cannot be undone.",
+        "skipAndEnd": "Skip these dates. No invoices follow, because the last date has passed. This cannot be undone."
+      },
       "invoices": "Created Invoices",
       "save": "Save",
       "saved": "Recurring invoice saved",

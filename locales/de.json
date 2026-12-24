@@ -1413,6 +1413,13 @@
       "noDates": "Es würde keine Rechnung erstellt. Der letzte Termin liegt vor dem nächsten.",
       "datesFixed": "Der erste Termin und die Wiederholung stehen fest, weil bereits Rechnungen erstellt wurden. Für andere Termine beenden Sie diese wiederkehrende Rechnung und legen Sie eine neue an.",
       "datesInvalid": "Geben Sie einen ersten Termin ein und einen letzten, der nicht davor liegt",
+      "missed": {
+        "title": "Verpasste Termine",
+        "count": "Termine noch ohne Rechnung: {count}, der erste am {from}.",
+        "create": "Beim nächsten täglichen Lauf für jeden dieser Termine einen Entwurf erstellen",
+        "skip": "Diese Termine überspringen. Die nächste Rechnung ist für den {date}. Das kann nicht rückgängig gemacht werden.",
+        "skipAndEnd": "Diese Termine überspringen. Es folgen keine Rechnungen, weil der letzte Termin vorbei ist. Das kann nicht rückgängig gemacht werden."
+      },
       "invoices": "Erstellte Rechnungen",
       "save": "Speichern",
       "saved": "Wiederkehrende Rechnung gespeichert",

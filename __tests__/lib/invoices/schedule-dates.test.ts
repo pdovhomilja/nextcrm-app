@@ -1,4 +1,4 @@
-import { addDays, appToday, nextScheduleDate, type ScheduleFrequency } from "@/lib/invoices/schedule-dates";
+import { addDays, afterMissedDates, appToday, missedDates, nextScheduleDate, type ScheduleFrequency } from "@/lib/invoices/schedule-dates";
 
 const day = (iso: string) => new Date(`${iso}T00:00:00Z`);
 const iso = (date: Date | null) => date && date.toISOString();
@@ -63,6 +63,32 @@ describe("dates of a schedule", () => {
     expect(dates("MONTHLY", "2027-01-31", 9, "2027-01-31", "2027-03-31")).toEqual(["2027-01-31", "2027-02-28", "2027-03-31"]);
     expect(dates("MONTHLY", "2027-01-31", 9, "2027-01-31", "2027-03-30")).toEqual(["2027-01-31", "2027-02-28"]);
     expect(dates("MONTHLY", "2027-01-31", 9, "2027-04-01", "2027-03-31")).toEqual([]);
+  });
+});
+
+describe("missed dates", () => {
+  const missed = (frequency: ScheduleFrequency, start: string, next: string, today: string, end: string | null = null) =>
+    missedDates({ frequency, startDate: day(start), endDate: end ? day(end) : null }, day(next), day(today)).map((date) => date.toISOString().slice(0, 10));
+
+  it("are the ones before today, from the date it waits at", () => {
+    expect(missed("MONTHLY", "2026-08-31", "2026-11-30", "2027-02-10")).toEqual(["2026-11-30", "2026-12-31", "2027-01-31"]);
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-11", "2027-01-18")).toEqual(["2027-01-11"]); // today still gets its invoice
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-11", "2027-01-19")).toEqual(["2027-01-11", "2027-01-18"]);
+  });
+
+  it("are none while the next date is today or later", () => {
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-11", "2027-01-11")).toEqual([]);
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-11", "2027-01-05")).toEqual([]);
+  });
+
+  it("stop at the end date", () => {
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-04", "2027-03-01", "2027-01-18")).toEqual(["2027-01-04", "2027-01-11", "2027-01-18"]);
+    expect(missed("WEEKLY", "2027-01-04", "2027-01-11", "2027-03-01", "2027-01-10")).toEqual([]);
+  });
+
+  it("skipping goes on from today, or from the next date if that is later", () => {
+    expect(iso(afterMissedDates(day("2027-01-11"), day("2027-02-10")))).toBe(iso(day("2027-02-10")));
+    expect(iso(afterMissedDates(day("2027-02-28"), day("2027-02-10")))).toBe(iso(day("2027-02-28")));
   });
 });
 

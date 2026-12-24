@@ -1413,6 +1413,13 @@
       "noDates": "Ingen faktura skulle skapas. Sista datum ligger före nästa datum.",
       "datesFixed": "Första datum och intervallet kan inte ändras eftersom fakturor redan har skapats. För andra datum avslutar du den här återkommande fakturan och skapar en ny.",
       "datesInvalid": "Ange ett första datum och ett sista datum som inte ligger före det",
+      "missed": {
+        "title": "Missade datum",
+        "count": "Datum som fortfarande saknar faktura: {count}, det första {from}.",
+        "create": "Skapa ett utkast för vart och ett av dessa datum vid nästa dagliga körning",
+        "skip": "Hoppa över dessa datum. Nästa faktura gäller {date}. Det går inte att ångra.",
+        "skipAndEnd": "Hoppa över dessa datum. Inga fler fakturor skapas, eftersom sista datum har passerat. Det går inte att ångra."
+      },
       "invoices": "Skapade fakturor",
       "save": "Spara",
       "saved": "Återkommande faktura sparad",

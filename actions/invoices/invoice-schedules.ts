@@ -10,7 +10,7 @@ import {
   type AuthzUser,
 } from "@/lib/authz";
 import { canEditInvoice, invoiceReadScopeWhere } from "@/lib/invoices/permissions";
-import { addDays, appToday, nextScheduleDate } from "@/lib/invoices/schedule-dates";
+import { addDays, afterMissedDates, appToday, nextScheduleDate } from "@/lib/invoices/schedule-dates";
 import { lockSchedule, ownerCanInvoice } from "@/lib/invoices/schedules";
 import { createInvoiceScheduleSchema, updateInvoiceScheduleSchema } from "@/types/invoice";
 
@@ -66,7 +66,7 @@ export async function createInvoiceSchedule(raw: unknown) {
 /** Invoices already created stay as they are; the changes count from the next one. */
 export async function updateInvoiceSchedule(id: string, raw: unknown) {
   const user = await requireAuthenticated().catch(denied);
-  const { lineItems, ...input } = updateInvoiceScheduleSchema.parse(raw);
+  const { lineItems, skipMissed, ...input } = updateInvoiceScheduleSchema.parse(raw);
   const today = appToday(new Date());
 
   return prismadb.$transaction(async (tx) => {
@@ -83,10 +83,14 @@ export async function updateInvoiceSchedule(id: string, raw: unknown) {
     // With other dates, a period that has its invoice could get a second one
     if (newRhythm && last) return { error: "DATES_FIXED" as const };
 
-    // The next date stays, also one that is still waiting for its invoice. An ended schedule goes on from today
+    // The next date stays, also one that is still waiting for its invoice, unless the user skips the missed dates.
+    // An ended schedule goes on from today
     let from = today;
-    if (!newRhythm && schedule.nextRunDate) from = schedule.nextRunDate;
-    else if (last?.scheduledFor && last.scheduledFor >= today) from = addDays(last.scheduledFor, 1);
+    if (!newRhythm && schedule.nextRunDate) {
+      from = skipMissed ? afterMissedDates(schedule.nextRunDate, today) : schedule.nextRunDate;
+    } else if (last?.scheduledFor && last.scheduledFor >= today) {
+      from = addDays(last.scheduledFor, 1);
+    }
 
     await tx.invoice_Schedules.update({
       where: { id },
@@ -116,7 +120,7 @@ export async function setInvoiceSchedulePaused(id: string, paused: boolean) {
       where: { id },
       data: paused
         ? { paused: true }
-        : { paused: false, lastProblem: null, nextRunDate: next && nextScheduleDate(schedule, next > today ? next : today) },
+        : { paused: false, lastProblem: null, nextRunDate: next && nextScheduleDate(schedule, afterMissedDates(next, today)) },
     });
   }).catch(denied);
 }

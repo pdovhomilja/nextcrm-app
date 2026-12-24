@@ -1413,6 +1413,13 @@
       "noDates": "Ingen faktura ville blitt opprettet. Siste dato er før den neste.",
       "datesFixed": "Første dato og gjentakelsen kan ikke endres fordi det allerede er opprettet fakturaer. For andre datoer avslutter du denne gjentakende fakturaen og oppretter en ny.",
       "datesInvalid": "Angi en første dato, og en siste dato som ikke er før den",
+      "missed": {
+        "title": "Datoer uten faktura",
+        "count": "Datoer som fortsatt mangler faktura: {count}, den første {from}.",
+        "create": "Opprett et utkast for hver av disse datoene ved neste daglige kjøring",
+        "skip": "Hopp over disse datoene. Neste faktura er for {date}. Dette kan ikke angres.",
+        "skipAndEnd": "Hopp over disse datoene. Det kommer ingen flere fakturaer, fordi siste dato er passert. Dette kan ikke angres."
+      },
       "invoices": "Opprettede fakturaer",
       "save": "Lagre",
       "saved": "Gjentakende faktura lagret",

@@ -16,13 +16,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
+import { isolate } from "@/i18n/isolate";
 import { createInvoiceSchedule, updateInvoiceSchedule } from "@/actions/invoices/invoice-schedules";
 import {
   addDays,
   appToday,
+  missedDates,
   nextScheduleDate,
   SCHEDULE_FREQUENCIES,
   type ScheduleFrequency,
+  type ScheduleRule,
 } from "@/lib/invoices/schedule-dates";
 import { LineItemsEditor, type LineItemRow } from "../../components/line-items-editor";
 import { TotalsPanel } from "../../components/totals-panel";
@@ -37,6 +40,8 @@ interface ScheduleFormProps {
     id: string;
     /** It has invoices already, so the frequency and the start date stay */
     datesFixed: boolean;
+    /** The date it waits at, in the past if dates were missed. None if it is paused or has ended */
+    nextDate: string | null;
     accountId: string;
     seriesId: string | null;
     currency: string;
@@ -50,15 +55,10 @@ interface ScheduleFormProps {
 }
 
 /** The first dates that will get an invoice, so that a start on the 31st or in the past holds no surprise. */
-function firstDates(frequency: ScheduleFrequency, startDate: string, endDate: string): Date[] {
-  const rule = {
-    frequency,
-    startDate: new Date(startDate), // a date without a time is UTC midnight
-    endDate: endDate ? new Date(endDate) : null,
-  };
+function firstDates(rule: ScheduleRule, from: Date): Date[] {
   const dates: Date[] = [];
   if (!(rule.startDate.getUTCFullYear() >= 2000)) return dates; // empty, or a year still being typed
-  let next = nextScheduleDate(rule, appToday(new Date()));
+  let next = nextScheduleDate(rule, from);
   while (next && dates.length < 3) {
     dates.push(next);
     next = nextScheduleDate(rule, addDays(next, 1));
@@ -94,8 +94,21 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
     ]
   );
 
+  const [skipMissed, setSkipMissed] = useState(false);
+
+  const day = (date: Date) => date.toLocaleDateString(locale, { timeZone: "UTC" });
+  const today = appToday(new Date());
+  const rule = {
+    frequency,
+    startDate: new Date(startDate), // a date without a time is UTC midnight
+    endDate: endDate ? new Date(endDate) : null,
+  };
+  const sameRhythm = frequency === initialData?.frequency && startDate === initialData.startDate;
+  // With another rhythm it starts from today, so there is nothing to ask
+  const missed = sameRhythm && initialData.nextDate ? missedDates(rule, new Date(initialData.nextDate), today) : [];
+  const nextAfterSkip = missed.length > 0 ? nextScheduleDate(rule, today) : null;
   const datesFixed = initialData?.datesFixed ?? false;
-  const dates = datesFixed ? [] : firstDates(frequency, startDate, endDate);
+  const dates = datesFixed ? [] : firstDates(rule, skipMissed ? today : (missed[0] ?? today));
 
   const handleSubmit = async () => {
     const lines = lineItems.filter((line) => line.description);
@@ -130,7 +143,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
         })),
       };
       const result = initialData
-        ? await updateInvoiceSchedule(initialData.id, body)
+        ? await updateInvoiceSchedule(initialData.id, { ...body, skipMissed })
         : await createInvoiceSchedule({ ...body, accountId });
 
       if ("error" in result) {
@@ -231,10 +244,41 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
             ? t("recurring.datesFixed")
             : dates.length > 0
               ? t("recurring.firstDates", {
-                  dates: dates.map((date) => date.toLocaleDateString(locale, { timeZone: "UTC" })).join(" · "),
+                  dates: dates.map(day).join(" · "),
                 })
               : t("recurring.noDates")}
         </p>
+
+        {missed.length > 0 && (
+          <fieldset className="space-y-3 rounded-md border p-4 text-sm">
+            <legend className="px-1 font-medium">{t("recurring.missed.title")}</legend>
+            <p>{isolate(t("recurring.missed.count", { count: missed.length, from: day(missed[0]) }), day(missed[0]))}</p>
+            <label className="flex cursor-pointer items-start gap-2">
+              <input
+                type="radio"
+                name="schedule-missed"
+                className="mt-1"
+                checked={!skipMissed}
+                onChange={() => setSkipMissed(false)}
+              />
+              <span>{t("recurring.missed.create")}</span>
+            </label>
+            <label className="flex cursor-pointer items-start gap-2">
+              <input
+                type="radio"
+                name="schedule-missed"
+                className="mt-1"
+                checked={skipMissed}
+                onChange={() => setSkipMissed(true)}
+              />
+              <span>
+                {nextAfterSkip
+                  ? isolate(t("recurring.missed.skip", { date: day(nextAfterSkip) }), day(nextAfterSkip))
+                  : t("recurring.missed.skipAndEnd")}
+              </span>
+            </label>
+          </fieldset>
+        )}
 
         <div>
           <Label className="mb-3 block">{t("form.lineItems")}</Label>
