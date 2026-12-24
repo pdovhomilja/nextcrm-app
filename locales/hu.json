@@ -1398,6 +1398,50 @@
       "resume": "Emlékeztetők folytatása",
       "failed": "A számla emlékeztetőit nem sikerült módosítani. Töltse újra az oldalt, és próbálja újra."
     },
+    "recurring": {
+      "title": "Ismétlődő számlák",
+      "description": "Számlapiszkozatok, amelyeket a NextCRM a megadott napokon magától készít el",
+      "new": "Új ismétlődő számla",
+      "edit": "Ismétlődő számla szerkesztése",
+      "empty": "Még nincs ismétlődő számla",
+      "schedule": "Ismétlődő számla",
+      "frequency": "Gyakoriság",
+      "startDate": "Első dátum",
+      "endDate": "Utolsó dátum (nem kötelező)",
+      "nextInvoice": "Következő számla",
+      "firstDates": "Az első számlák: {dates}",
+      "noDates": "Egyetlen számla sem készülne: az utolsó dátum korábbi, mint a következő számla dátuma.",
+      "datesFixed": "Az első dátum és a gyakoriság már nem módosítható, mert készültek belőle számlák. Ha más dátumokra van szükség, zárja le ezt az ismétlődő számlát, és hozzon létre egy újat.",
+      "datesInvalid": "Adjon meg egy első dátumot, és olyan utolsó dátumot, amely nem korábbi nála",
+      "invoices": "Elkészült számlák",
+      "save": "Mentés",
+      "saved": "Az ismétlődő számla mentve",
+      "saveFailed": "Az ismétlődő számlát nem sikerült menteni",
+      "pause": "Szüneteltetés",
+      "resume": "Folytatás",
+      "deleteConfirm": "Törli ezt az ismétlődő számlát? A belőle készült számlák megmaradnak.",
+      "deleted": "Az ismétlődő számla törölve",
+      "actionFailed": "Az ismétlődő számlát nem sikerült módosítani. Töltse újra az oldalt, és próbálja újra.",
+      "frequencies": {
+        "WEEKLY": "Hetente",
+        "MONTHLY": "Havonta",
+        "QUARTERLY": "Negyedévente",
+        "YEARLY": "Évente"
+      },
+      "status": {
+        "active": "Aktív",
+        "paused": "Szüneteltetve",
+        "ended": "Lezárult"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Szüneteltetve, mert a cég archiválva van",
+        "OWNER_NO_ACCESS": "Nem készül számla: a felelős már nem számlázhat ennek a cégnek. Egy vezető átveheti, ha elmenti.",
+        "TAX_RATE_INACTIVE": "Nem készül számla: az egyik adókulcs ki van kapcsolva. Válasszon másikat.",
+        "SERIES_INACTIVE": "Nem készül számla: a számlasorozat ki van kapcsolva. Válasszon másikat.",
+        "CURRENCY_DISABLED": "Nem készül számla: a pénznem le van tiltva",
+        "FAILED": "A legutóbbi számlát nem sikerült elkészíteni. A NextCRM naponta újra megpróbálja."
+      }
+    },
     "actions": {
       "issue": "Kiállítás",
       "cancel": "Érvénytelenítés",
@@ -1476,6 +1520,7 @@
       "saveFailed": "Az adókulcs mentése nem sikerült",
       "deleteConfirm": "Törli ezt az adókulcsot?",
       "deleted": "Az adókulcs törölve",
+      "taxRateInUse": "Ezt az adókulcsot egy ismétlődő számla használja, ezért nem törölhető. Szerkessze az adókulcsot, és kapcsolja ki az Aktív jelölést.",
       "deleteFailed": "Az adókulcs törlése nem sikerült"
     },
     "series": {
@@ -3173,6 +3218,7 @@
     "regenerating": "Újrakészítés...",
     "regenerateHint": "A PDF újrakészítése a jelenlegi cégbeállításokkal",
     "activityCreated": "A számla létrejött",
+    "activityCreatedBySchedule": "Az ismétlődő számla hozta létre",
     "activitySent": "A számla e-mailben elküldve",
     "activityPaymentAdded": "A befizetés rögzítve",
     "activityPaymentDeleted": "A befizetés törölve",
