@@ -75,7 +75,7 @@
     "cardTitle": "إنشاء حساب جديد",
     "cardDescription": "أنشئ حسابًا بتسجيل الدخول عبر",
     "label": "اللغة",
-    "locale": "{locale, select, de {الألمانية} en {الإنجليزية} cz {التشيكية} uk {الأوكرانية} nb {النرويجية} ar {العربية} sv {السويدية} other {غير معروفة}}"
+    "locale": "{locale, select, de {الألمانية} en {الإنجليزية} cz {التشيكية} uk {الأوكرانية} nb {النرويجية} ar {العربية} sv {السويدية} hu {المجرية} other {غير معروفة}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "المبيعات"
@@ -129,6 +129,7 @@
     "norwegian": "النرويجية",
     "arabic": "العربية",
     "swedish": "السويدية",
+    "hungarian": "المجرية",
     "select": "اختر اللغة",
     "selectPlaceholder": "اختر اللغة...",
     "searchPlaceholder": "ابحث عن لغة...",

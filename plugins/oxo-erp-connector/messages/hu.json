@@ -1,0 +1,131 @@
+{
+  "name": "OXO ERP-összekötő",
+  "admin": {
+    "test": "Kapcsolat tesztelése",
+    "syncNow": "Szinkronizálás most",
+    "loadLists": "Árlisták betöltése",
+    "queued": "Sorba állítva: 5 percen belül elindul.",
+    "listsLoaded": "{count} árlista betöltve az OXO ERP-ből.",
+    "running": "Már fut egy szinkronizálás.",
+    "connected": "Csatlakozva az OXO ERP-hez ({lists} aktív árlista).",
+    "dryRun": "A próbafutás be van kapcsolva: a szinkronizálás csak jelenti, mit változtatna. Olvassa el a lenti jelentést, utána kapcsolja ki a próbafutást a beállításokban.",
+    "lastRun": "Utolsó futás",
+    "never": "még nem volt",
+    "nextRun": "Következő futás",
+    "failed": "Sikertelen: {error}",
+    "customerCounts": "Ügyfelek: {linked} már összekapcsolva, {number} IČO alapján, {vat} DIČ alapján, {name} név és irányítószám alapján párosítva, {created} új, {updated} módosítva, {conflicts} ütközés, {skipped} inaktív, {failed} sikertelen, {externalRefsFilled} external_ref kitöltve",
+    "catalogCounts": "Katalógus: kategóriák – {categoriesMatched} párosítva, {categoriesCreated} új · termékek – {productsUpdated} módosítva, {productsCreated} új, {productsFailed} sikertelen · lecserélt árlisták: {listsReplaced} · beállított cégárlisták: {accountLists}",
+    "orderCounts": "Rendelések: {checked} ellenőrizve, {moved} áthelyezve, {imported} importálva, {updated} módosítva, {pending} az ügyfelére vár",
+    "listsMissing": "Az OXO ERP-ben nem található árlisták: {ids}",
+    "report": "Próbafutás jelentése ({date})",
+    "nameLinks": "Név és irányítószám alapján összekapcsolva (ellenőrizze)",
+    "createdRows": "Ezek jönnének létre",
+    "conflicts": "Több céggel is egyező ügyfelek",
+    "conflictsEmpty": "Nincs ütközés.",
+    "conflictsHelp": "Javítsa a CRM adatait (vonja össze a duplikált céget, vagy javítsa az IČO-t); a következő szinkronizálás összekapcsolja az ügyfelet.",
+    "reason": {
+      "number": "azonos IČO",
+      "vat": "azonos DIČ",
+      "name": "azonos név és irányítószám",
+      "linked": "már másik OXO ERP-ügyfélhez van kapcsolva"
+    },
+    "catalog": "Katalógus",
+    "priceListsHelp": "Az árlistákat a priceLists beállításban választhatja ki: az OXO ERP listaazonosítói vesszővel elválasztva, például 3, 7. Azok a listák is átjönnek, amelyekre ezek épülnek.",
+    "listsLoadedAt": "OXO ERP-árlisták (betöltve: {date})",
+    "listsNotLoaded": "Az OXO ERP árlistáinak megtekintéséhez kattintson az Árlisták betöltése gombra.",
+    "skippedRules": "Szabályok, amelyeket a CRM nem tud használni",
+    "syncQueued": "A szinkronizálás sorba került.",
+    "orders": "Rendelések",
+    "ordersOff": "A rendelések küldése ki van kapcsolva. A READY állapotú rendelések OXO ERP-be küldéséhez kapcsolja be a sendOrders beállítást.",
+    "ordersCounts": "Küldésre vár: {waiting} · az elmúlt 7 napban elküldve: {sent} · sikertelen: {failed}",
+    "ordersPaused": "A küldés {date} óta szünetel: {reason}. Ha az OXO ERP újra fogad rendeléseket, kattintson a Kapcsolat tesztelése gombra.",
+    "pending": "{count} OXO ERP-rendelés vár arra, hogy az ügyfele össze legyen kapcsolva"
+  },
+  "needsOwner": {
+    "title": "Felelős nélküli cégek az OXO ERP-ből",
+    "nav": "Felelősre vár",
+    "help": "Nyissa meg a céget, és állítsa be a felelősét; ezután lekerül erről a listáról.",
+    "empty": "Minden összekapcsolt cégnek van felelőse."
+  },
+  "panel": {
+    "linked": "OXO ERP-ügyfél: #{id}",
+    "synced": "Utoljára szinkronizálva: {date}",
+    "fields": "Az OXO ERP kezeli: név, IČO, DIČ, számlázási cím, e-mail, telefon.",
+    "inactive": "Az OXO ERP-ben inaktív.",
+    "priceList": "Árlista az OXO ERP-ből: {name}",
+    "priceListMissing": "Az OXO ERP #{id} árlistája nincs importálva",
+    "addresses": "Szállítási címek"
+  },
+  "product": {
+    "linked": "OXO ERP-termék: #{id}"
+  },
+  "order": {
+    "linked": "OXO ERP-rendelés: {number}",
+    "state": "Állapot az OXO ERP-ben: {state}",
+    "delivery": {
+      "none": "nincs kiszállítva",
+      "partial": "részben kiszállítva",
+      "full": "kiszállítva"
+    },
+    "deliveries": "Szállítások",
+    "belowList": "Listaár alatt az OXO ERP-ben: {lines}",
+    "waiting": "Az OXO ERP-re vár {date} óta",
+    "lastError": "Utolsó hiba: {error}",
+    "failed": "Nem ment el: {reason}",
+    "missing": "Nem található az OXO ERP-ben",
+    "imported": "Az OXO ERP-ből importálva"
+  },
+  "orders": {
+    "noAccount": "A rendelés cégének nincs neve",
+    "notOxoProduct": "A(z) {product} termék nem az OXO ERP-ből származik",
+    "rejectedCustomer": "Nem ment el: egy vezető elutasította, hogy ez a cég a(z) {customer} OXO ERP-ügyfélhez kapcsolódjon, az OXO ERP pedig erre az ügyfélre tenné a rendelést (azonos IČO, vagy azonos név és irányítószám). Javítsa az ügyfelet az OXO ERP-ben, vagy a cég IČO-ját, nevét vagy irányítószámát a CRM-ben.",
+    "linesMissing": "{count} tétel nem látható: a termékek nincsenek a CRM-ben"
+  },
+  "mail": {
+    "failingSubject": "Az OXO ERP szinkronizálása nem sikerül",
+    "failingText": "Az OXO ERP szinkronizálása egymás után háromszor nem sikerült. Utolsó hiba: {error}",
+    "pausedSubject": "Az OXO ERP nem fogad rendeléseket",
+    "pausedText": "A rendelések küldése az OXO ERP-be szünetel: {error}. Ha az OXO ERP újra fogad rendeléseket, kattintson a Kapcsolat tesztelése gombra.",
+    "orderFailedSubject": "A(z) {number} rendelés nem ment el az OXO ERP-be",
+    "orderFailedText": "A(z) {number} rendelést nem sikerült elküldeni az OXO ERP-be: {error}. Szüntesse meg az okát, utána kattintson a rendelésnél az Újrapróbálkozás gombra.",
+    "rejectedLinkSubject": "A(z) {number} rendelés olyan OXO ERP-ügyfélhez került, amelynek az összekapcsolását a céggel elutasították",
+    "rejectedLinkText": "A(z) {number} rendelés az OXO ERP-ben a(z) {customer} ügyfélnél jött létre, pedig egy vezető elutasította ennek az ügyfélnek az összekapcsolását ezzel a céggel. A CRM nem kapcsolta össze a kettőt. Ellenőrizze a rendelést és az ügyfelet az OXO ERP-ben.",
+    "stuckSubject": "A(z) {number} rendelés egy napja vár az OXO ERP-re",
+    "stuckText": "A(z) {number} rendelés {since} óta arra vár, hogy átkerüljön az OXO ERP-be. Utolsó hiba: {error}. Az összekötő tovább próbálkozik; ellenőrizze az OXO ERP-t.",
+    "missingSubject": "{number} rendelés: nem található az OXO ERP-ben",
+    "missingText": "Az összekötő már nem találja a(z) {number} CRM-rendelést az OXO ERP-ben. A CRM-rendelés állapota nem változik; ha a rendelést eltávolították, mondja le kézzel a CRM-rendelést.",
+    "proposalsSubject": "{count} OXO ERP-ügyfél vár összekapcsolásra",
+    "proposalsText": "A szinkronizálás {count} olyan új OXO ERP-ügyfelet talált, amely egyezik egy CRM-céggel. Az összekapcsolásokat egy vezető erősíti meg vagy utasítja el az Összekapcsolási javaslatok oldalon."
+  },
+  "tab": {
+    "title": "OXO ERP",
+    "notLinked": "Nincs OXO ERP-ügyfélhez kapcsolva",
+    "orders": "Rendelések",
+    "ordersEmpty": "Még nincs rendelés",
+    "number": "Szám",
+    "oxo": "OXO ERP",
+    "date": "Dátum",
+    "total": "Összesen",
+    "status": "Állapot",
+    "delivery": "Szállítás"
+  },
+  "proposals": {
+    "title": "Összekapcsolási javaslatok",
+    "nav": "Összekapcsolási javaslatok",
+    "empty": "Egy ügyfél sem vár összekapcsolásra.",
+    "help": "Egy OXO ERP-ügyfél egyezik egy CRM-céggel. Ha megerősíti, a rendszer összekapcsolja őket (a következő szinkronizálás frissíti a céget); ha elutasítja, az ügyfél saját céget kap. Az elutasított párt a rendszer többé nem javasolja.",
+    "customer": "OXO ERP-ügyfél",
+    "account": "CRM-cég",
+    "reason": "Egyezés",
+    "found": "Megtalálva",
+    "confirm": "Megerősítés",
+    "confirmAll": "Összes megerősítése",
+    "reject": "Elutasítás",
+    "confirmedDone": "Megerősítve. A következő szinkronizálás összekapcsolja a céget.",
+    "confirmedAllDone": "Megerősítve: {confirmed}. Kihagyva: {skipped}. A következő szinkronizálás összekapcsolja a cégeket.",
+    "rejectedDone": "Elutasítva. A következő szinkronizálás céget hoz létre az ügyfélnek.",
+    "gone": "Ez a javaslat már le van zárva. Töltse újra az oldalt.",
+    "taken": "Ez a cég már másik ügyfélhez van kapcsolva.",
+    "linked": "Ez az ügyfél már össze van kapcsolva egy céggel. Töltse újra az oldalt."
+  }
+}

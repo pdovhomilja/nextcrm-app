@@ -12,15 +12,15 @@ describe("the PDF language for a customer's country", () => {
   // the ERP connectors write the ISO code.
   it.each([
     "CZ", "cz", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "CZECH REPUBLIC", " Česko ", "ceska republika",
-    "Česká republika", "ČR", "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "التشيك", "Tjeckien",
-    "SK", "SVK", "Slovakia", "Slovak Republic", "Slovensko", "Slovenská republika", "Slowakei", "Словаччина", "سلوفاكيا", "Slovakien",
+    "Česká republika", "ČR", "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "التشيك", "Tjeckien", "Csehország",
+    "SK", "SVK", "Slovakia", "Slovak Republic", "Slovensko", "Slovenská republika", "Slowakei", "Словаччина", "سلوفاكيا", "Slovakien", "Szlovákia",
     "Slovakia (Slovak Republic)", "Czech Rep.", "Slovak Rep.", "Česko (CZ)", "Česko (ČR)", "Czechia.", "ČR.",
   ])("is Czech for %s", (country) => {
     expect(pdfLanguageForCountry(country)).toBe("cz");
   });
 
   it("is Czech for every name the account form can fill in", () => {
-    for (const locale of ["en", "cs", "de", "uk", "nb", "ar", "sv"]) {
+    for (const locale of ["en", "cs", "de", "uk", "nb", "ar", "sv", "hu"]) {
       const names = new Intl.DisplayNames([locale], { type: "region" });
       expect([locale, pdfLanguageForCountry(names.of("CZ")), pdfLanguageForCountry(names.of("SK"))]).toEqual([locale, "cz", "cz"]);
     }

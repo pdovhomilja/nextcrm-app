@@ -9,6 +9,7 @@ const currencyLocaleMap: Record<string, string> = {
   GBP: "en-GB",
   NOK: "nb-NO",
   SEK: "sv-SE",
+  HUF: "hu-HU",
 };
 
 export type { Rate };
