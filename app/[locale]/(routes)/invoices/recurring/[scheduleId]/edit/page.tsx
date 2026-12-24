@@ -22,6 +22,8 @@ export default async function EditRecurringInvoicePage({ params }: Props) {
         initialData={{
           id: schedule.id,
           datesFixed,
+          // Resume skips the missed dates of a paused one anyway
+          nextDate: (!schedule.paused && schedule.nextRunDate?.toISOString().slice(0, 10)) || null,
           accountId: schedule.accountId,
           seriesId: schedule.seriesId,
           currency: schedule.currency,

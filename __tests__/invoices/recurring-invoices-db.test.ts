@@ -408,6 +408,137 @@ describe("a schedule that cannot go on", () => {
   });
 });
 
+describe("missed dates when it is edited", () => {
+  /** A weekly schedule from Monday 4 January 2027 with a tax rate that is off, tried by the job on `days`. */
+  async function blocked(days: string[], data: object = {}) {
+    const id = await schedule({ frequency: "WEEKLY", startDate: "2027-01-04", lineItems: [line({ taxRateId: VAT_12 })], ...data });
+    await prismadb.invoice_TaxRates.update({ where: { id: VAT_12 }, data: { active: false } });
+    for (const day of days) await runOn(day);
+    expect(await datesOf(id)).toEqual([]);
+    expect(await read(id)).toMatchObject({ next: "2027-01-04", problem: "TAX_RATE_INACTIVE" });
+    return id;
+  }
+  afterEach(() => prismadb.invoice_TaxRates.updateMany({ where: { id: VAT_12 }, data: { active: true } }));
+
+  /** Saves it with a tax rate that is on. */
+  const save = (id: string, now: string, data: object = {}) =>
+    at(now, () => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", ...data })));
+
+  // Monday 1 January 2029 is 104 weeks after Monday 4 January 2027: 105 dates
+  it("two years of a weekly one: 105 drafts, if the user does not skip them", async () => {
+    const id = await blocked(["2027-01-04", "2028-02-29", "2029-01-01"]);
+    expect(await save(id, at5("2029-01-02"), { skipMissed: false })).toEqual({ id });
+    expect(await runOn("2029-01-03")).toEqual({ due: 1, created: 105, failed: [] });
+    const dates = await datesOf(id);
+    expect([dates.length, dates[0], dates[104]]).toEqual([105, "2027-01-04", "2029-01-01"]);
+    expect((await read(id)).next).toBe("2029-01-08");
+  });
+
+  it("two years of a weekly one: none, if the user skips them, and it goes on with the next date", async () => {
+    const id = await blocked(["2027-01-04", "2028-02-29", "2029-01-01"]);
+    expect(await save(id, at5("2029-01-02"), { skipMissed: true })).toEqual({ id });
+    expect(await read(id)).toMatchObject({ next: "2029-01-08", problem: null, paused: false });
+    expect(await runOn("2029-01-03")).toEqual({ due: 0, created: 0, failed: [] });
+    await runOn("2029-01-08");
+    expect(await datesOf(id)).toEqual(["2029-01-08"]);
+  });
+
+  it("without a choice they get their drafts: a skipped date cannot be brought back", async () => {
+    const id = await blocked(["2027-01-04"]);
+    await save(id, at5("2027-01-13"));
+    await runOn("2027-01-14");
+    expect(await datesOf(id)).toEqual(["2027-01-04", "2027-01-11"]);
+  });
+
+  it("skipping leaves the invoices it has, and a date that is still to come", async () => {
+    const id = await schedule({ frequency: "WEEKLY", startDate: "2027-01-04" });
+    await runOn("2027-01-04");
+    as("owner");
+    await save(id, at5("2027-01-05"), { skipMissed: true });
+    expect((await read(id)).next).toBe("2027-01-11");
+    await save(id, at5("2027-01-27"), { skipMissed: true }); // the job did not run since
+    expect((await read(id)).next).toBe("2027-02-01");
+    await runOn("2027-02-01");
+    expect(await datesOf(id)).toEqual(["2027-01-04", "2027-02-01"]);
+  });
+
+  it("today's date is not a missed one, by the day in Prague", async () => {
+    const id = await blocked(["2027-01-04"]);
+    await save(id, "2027-01-11T22:59:00Z", { skipMissed: true });
+    expect((await read(id)).next).toBe("2027-01-11");
+    await save(id, "2027-01-11T23:00:00Z", { skipMissed: true });
+    expect((await read(id)).next).toBe("2027-01-18");
+  });
+
+  it("skipping keeps the rhythm: the 31st, or the last day of a shorter month", async () => {
+    const id = await schedule();
+    as("owner");
+    await at(at5("2027-06-05"), () => updateInvoiceSchedule(id, template({ skipMissed: true })));
+    expect((await read(id)).next).toBe("2027-06-30");
+    await runOn("2027-06-30");
+    expect((await read(id)).next).toBe("2027-07-31");
+  });
+
+  it("with an end date that has passed: the drafts up to it, or none and it ends", async () => {
+    const data = { endDate: "2027-01-18" };
+    const [create, skip] = [await blocked(["2027-01-04"], data), await blocked(["2027-01-04"], data)];
+    await save(create, at5("2027-03-01"), data);
+    await save(skip, at5("2027-03-01"), { ...data, skipMissed: true });
+    expect((await read(skip)).next).toBeNull();
+    await runOn("2027-03-02");
+    expect(await datesOf(create)).toEqual(["2027-01-04", "2027-01-11", "2027-01-18"]);
+    expect((await read(create)).next).toBeNull();
+    expect(await datesOf(skip)).toEqual([]);
+  });
+
+  it("a manager who takes it over has the same choice", async () => {
+    const id = await blocked(["2027-01-04"]);
+    await prismadb.users.update({ where: { id: USERS.owner }, data: { userStatus: "INACTIVE" } });
+    try {
+      as("boss");
+      await save(id, at5("2027-02-03"), { skipMissed: true });
+    } finally {
+      await prismadb.users.update({ where: { id: USERS.owner }, data: { userStatus: "ACTIVE" } });
+    }
+    expect(await read(id)).toMatchObject({ next: "2027-02-08", problem: null, createdBy: USERS.boss });
+  });
+
+  it("a paused one stays paused, and resuming skips them as before", async () => {
+    const id = await blocked(["2027-01-04"]);
+    await setInvoiceSchedulePaused(id, true);
+    await save(id, at5("2027-02-03"));
+    expect(await read(id)).toMatchObject({ next: "2027-01-04", paused: true });
+    await at(at5("2027-02-04"), () => setInvoiceSchedulePaused(id, false));
+    expect(await read(id)).toMatchObject({ next: "2027-02-08", paused: false });
+  });
+
+  it("two people save at once with different choices: skipped, whoever is first", async () => {
+    for (const choices of [[true, false], [false, true]]) {
+      const id = await blocked(["2027-01-04"]);
+      await at(at5("2027-02-03"), () =>
+        Promise.all(choices.map((skipMissed) => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", skipMissed })))));
+      expect((await read(id)).next).toBe("2027-02-08");
+    }
+  });
+
+  it("skipping after the job has created the drafts changes nothing", async () => {
+    const id = await blocked(["2027-01-04"]);
+    await save(id, at5("2027-01-12"));
+    await runOn("2027-01-13");
+    await save(id, at5("2027-01-13"), { skipMissed: true });
+    expect(await datesOf(id)).toEqual(["2027-01-04", "2027-01-11"]);
+    expect((await read(id)).next).toBe("2027-01-18");
+  });
+
+  it("takes only yes or no from the browser", async () => {
+    const id = await blocked(["2027-01-04"]);
+    for (const skipMissed of ["2027-01-11", 3, null]) {
+      await expect(save(id, at5("2027-02-03"), { skipMissed })).rejects.toThrow();
+    }
+    expect((await read(id)).next).toBe("2027-01-04");
+  });
+});
+
 describe("pause and resume", () => {
   it("skips the dates that pass during the pause", async () => {
     const id = await schedule({ frequency: "WEEKLY", startDate: "2027-01-04" });
@@ -560,6 +691,7 @@ describe("creating and changing", () => {
 describe("access", () => {
   const changes: [string, (id: string) => Promise<unknown>][] = [
     ["edit", (id) => updateInvoiceSchedule(id, template({ publicNotes: "Mine" }))],
+    ["skip missed dates", (id) => updateInvoiceSchedule(id, template({ publicNotes: "Mine", skipMissed: true }))],
     ["pause", (id) => setInvoiceSchedulePaused(id, true)],
     ["delete", (id) => deleteInvoiceSchedule(id)],
   ];

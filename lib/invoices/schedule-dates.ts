@@ -40,3 +40,19 @@ export function nextScheduleDate(rule: ScheduleRule, from: Date): Date | null {
   const date = nthDate(rule, n);
   return rule.endDate && date > rule.endDate ? null : date;
 }
+
+/** The dates before `today` that still have no invoice, `next` being the date the schedule waits at. */
+export function missedDates(rule: ScheduleRule, next: Date, today: Date): Date[] {
+  const dates: Date[] = [];
+  let date = nextScheduleDate(rule, next);
+  while (date && date < today) {
+    dates.push(date);
+    date = nextScheduleDate(rule, addDays(date, 1));
+  }
+  return dates;
+}
+
+/** The day to look for the next date from, so that missed dates get no invoice. A date that is today is not missed. */
+export function afterMissedDates(next: Date, today: Date): Date {
+  return next > today ? next : today;
+}

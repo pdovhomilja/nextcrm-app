@@ -1413,6 +1413,13 @@
       "noDates": "Nevznikla by žádná faktura. Poslední termín je dříve než ten příští.",
       "datesFixed": "První termín a opakování už nelze změnit, protože už byly vytvořeny faktury. Pro jiné termíny tuto opakovanou fakturu ukončete a vytvořte novou.",
       "datesInvalid": "Zadejte první termín a poslední termín, který není dříve",
+      "missed": {
+        "title": "Zmeškané termíny",
+        "count": "Termíny zatím bez faktury: {count}, první {from}.",
+        "create": "Při příštím denním běhu vytvořit koncept pro každý z těchto termínů",
+        "skip": "Tyto termíny přeskočit. Příští faktura bude k {date}. Tuto akci nelze vrátit zpět.",
+        "skipAndEnd": "Tyto termíny přeskočit. Žádné další faktury nevzniknou, protože poslední termín už uplynul. Tuto akci nelze vrátit zpět."
+      },
       "invoices": "Vytvořené faktury",
       "save": "Uložit",
       "saved": "Opakovaná faktura uložena",

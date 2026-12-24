@@ -66,13 +66,20 @@ Add the **Line Items** and notes as on an invoice, and click **Save**.
 
 **Delete** stops it. Invoices it created stay, drafts included.
 
-If an invoice cannot be created, the list and the detail page say why. NextCRM tries again every day, and creates the missed invoices once the cause is put right:
+If an invoice cannot be created, the list and the detail page say why. NextCRM tries again every day, and creates a draft for each missed date once the cause is put right:
 
 | Cause | What to do |
 | --- | --- |
 | The tax rate, the series, or the currency is switched off | Choose another one in the recurring invoice |
 | The owner has left or can no longer edit the account | A manager or admin opens it with **Edit** and clicks **Save**. It is then theirs, and so are its next invoices |
 | The account is archived | The recurring invoice is paused. After restoring the account, click **Resume** |
+
+**Missed dates.** If dates have passed without an invoice, **Edit** shows how many and the first of them, and you choose what happens when you click **Save**:
+
+- **Create a draft for each of these dates.** This is preselected. The drafts come with the next daily run.
+- **Skip these dates.** They never get an invoice, and it goes on with the first date from today on.
+
+If nobody saves it, the drafts are created: for example when an admin switches the tax rate on again. After a long time that can be many, a weekly one has 52 dates a year. To avoid them, choose **Skip these dates** before the cause is put right.
 
 You see your own recurring invoices, managers and admins see all, as with invoices.
 

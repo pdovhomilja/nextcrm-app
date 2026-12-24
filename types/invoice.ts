@@ -135,7 +135,7 @@ export const createInvoiceScheduleSchema = scheduleFields
   .extend({ accountId: z.string().uuid("Invalid account ID") })
   .refine(endsAfterStart, "The end date is before the start date");
 
-export const updateInvoiceScheduleSchema = scheduleFields.refine(
-  endsAfterStart,
-  "The end date is before the start date",
-);
+export const updateInvoiceScheduleSchema = scheduleFields
+  // Only the choice: the server works out itself which dates were missed. Without it they get their drafts
+  .extend({ skipMissed: z.boolean().default(false) })
+  .refine(endsAfterStart, "The end date is before the start date");
