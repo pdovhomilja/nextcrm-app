@@ -136,6 +136,9 @@ export const createInvoiceScheduleSchema = scheduleFields
   .refine(endsAfterStart, "The end date is before the start date");
 
 export const updateInvoiceScheduleSchema = scheduleFields
-  // Only the choice: the server works out itself which dates were missed. Without it they get their drafts
-  .extend({ skipMissed: z.boolean().default(false) })
-  .refine(endsAfterStart, "The end date is before the start date");
+  // The choice and the day (Prague) the form was showing: the server works out itself which dates were missed.
+  // Without a choice they get their drafts
+  .extend({ skipMissed: z.boolean().default(false), formDay: calendarDay.optional() })
+  .refine(endsAfterStart, "The end date is before the start date")
+  // Going by the day of the save instead could skip the very date that the form showed as the next one
+  .refine(({ skipMissed, formDay }) => !skipMissed || formDay, "Skipping needs the day the form was showing");
