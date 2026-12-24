@@ -142,6 +142,24 @@ describe("missed dates", () => {
     expect(updateInvoiceSchedule).toHaveBeenCalledWith("s1", expect.objectContaining({ skipMissed: true }));
   });
 
+  it("sends the day it was showing, by the day in Prague, also when it is saved after midnight", async () => {
+    jest.mocked(updateInvoiceSchedule).mockResolvedValue({ id: "s1" });
+    jest.setSystemTime(new Date("2027-02-27T23:30:00Z")); // 28 February, 00:30 in Prague
+    const open = skip(missed);
+    expect(texts(open)[2]).toBe("recurring.missed.skip: 2/28/2027");
+    jest.setSystemTime(new Date("2027-02-28T23:10:00Z")); // 1 March, 00:10
+    buttons(open)[0].props.onClick!();
+    await settle();
+    expect(updateInvoiceSchedule).toHaveBeenLastCalledWith("s1", expect.objectContaining({ skipMissed: true, formDay: "2027-02-28" }));
+
+    // Once something is typed, the page shows the next day, and sends that
+    const later = again(missed);
+    expect(texts(later)[2]).toBe("recurring.missed.skip: 3/31/2027");
+    buttons(later)[0].props.onClick!();
+    await settle();
+    expect(updateInvoiceSchedule).toHaveBeenLastCalledWith("s1", expect.objectContaining({ skipMissed: true, formDay: "2027-03-01" }));
+  });
+
   it("counts up to the last date, and says that skipping ends it once that has passed", () => {
     expect(texts(form({ ...missed, endDate: "2026-12-31" }))).toEqual([
       "recurring.missed.count: 2, 11/30/2026", "recurring.missed.create", "recurring.missed.skipAndEnd",
@@ -180,7 +198,7 @@ it("sends the days as they were typed, without empty lines", async () => {
   await settle();
   expect(updateInvoiceSchedule).toHaveBeenCalledWith("s1", {
     seriesId: null, currency: "USD", frequency: "MONTHLY", startDate: "2026-08-31", endDate: "2027-12-31",
-    publicNotes: null, internalNotes: null, skipMissed: false,
+    publicNotes: null, internalNotes: null, skipMissed: false, formDay: "2027-02-10",
     lineItems: [{ position: 0, productId: null, description: "Support", quantity: 2, unitPrice: 50, discountPercent: 0, taxRateId: null }],
   });
   expect(push).toHaveBeenCalledWith("/invoices/recurring/s1");

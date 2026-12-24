@@ -66,7 +66,7 @@ export async function createInvoiceSchedule(raw: unknown) {
 /** Invoices already created stay as they are; the changes count from the next one. */
 export async function updateInvoiceSchedule(id: string, raw: unknown) {
   const user = await requireAuthenticated().catch(denied);
-  const { lineItems, skipMissed, ...input } = updateInvoiceScheduleSchema.parse(raw);
+  const { lineItems, skipMissed, formDay, ...input } = updateInvoiceScheduleSchema.parse(raw);
   const today = appToday(new Date());
 
   return prismadb.$transaction(async (tx) => {
@@ -87,7 +87,10 @@ export async function updateInvoiceSchedule(id: string, raw: unknown) {
     // An ended schedule goes on from today
     let from = today;
     if (!newRhythm && schedule.nextRunDate) {
-      from = skipMissed ? afterMissedDates(schedule.nextRunDate, today) : schedule.nextRunDate;
+      // A date that came while the form was open was not among the missed ones it showed, so it is not skipped.
+      // A day after today would skip dates that are not missed
+      const skipUntil = formDay && formDay < today ? formDay : today;
+      from = skipMissed ? afterMissedDates(schedule.nextRunDate, skipUntil) : schedule.nextRunDate;
     } else if (last?.scheduledFor && last.scheduledFor >= today) {
       from = addDays(last.scheduledFor, 1);
     }

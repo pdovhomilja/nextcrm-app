@@ -40,9 +40,10 @@ const accounts: string[] = [];
 const VAT_21 = randomUUID();
 const VAT_12 = randomUUID();
 const CURRENCY = "ZQX";
+// Set here: if beforeAll fails, the cleanup still runs, and an undefined id in it would match every row
+const seriesId = randomUUID();
+let productId = randomUUID();
 let accountId: string;
-let seriesId: string;
-let productId = randomUUID(); // set here: an undefined id in the cleanup would delete every product
 
 const as = (who: Who | null) =>
   jest.mocked(getSession).mockResolvedValue((who && { user: { id: USERS[who] } }) as never);
@@ -61,9 +62,19 @@ async function at<T>(now: string, fn: () => Promise<T>): Promise<T> {
 }
 
 type Job = (args: { step: { run: (name: string, fn: () => unknown) => unknown } }) => Promise<{ due: number; created: number; failed: string[] }>;
+/** Of the schedules the job has found, the ones of these tests: a developer's database may hold others that are due. */
+async function ownSchedules(ids: string[]) {
+  const own = await prismadb.invoice_Schedules.findMany({ where: { id: { in: ids }, accountId: { in: accounts } }, select: { id: true } });
+  return ids.filter((id) => own.some((schedule) => schedule.id === id));
+}
 const job = () =>
   (invoicesRecurring as unknown as Job)({
-    step: { run: async (_name, fn) => JSON.parse(JSON.stringify(await fn())) }, // as Inngest hands it over
+    step: {
+      run: async (_name, fn) => {
+        const result = JSON.parse(JSON.stringify(await fn())); // as Inngest hands it over
+        return Array.isArray(result) ? ownSchedules(result) : result; // only the step that finds them gives a list
+      },
+    },
   });
 const at5 = (day: string) => `${day}T05:00:00Z`;
 const runOn = (day: string) => at(at5(day), job);
@@ -114,7 +125,7 @@ async function account(data: object = {}) {
 
 beforeAll(async () => {
   await prismadb.currency.upsert({ where: { code: "USD" }, update: {}, create: { code: "USD", name: "US Dollar", symbol: "$" } });
-  await prismadb.currency.create({ data: { code: CURRENCY, name: "Test", symbol: "Z", isEnabled: false } });
+  await prismadb.currency.create({ data: { code: CURRENCY, name: tag, symbol: "Z", isEnabled: false } });
   await prismadb.users.createMany({
     data: (Object.keys(USERS) as Who[]).map((who) => ({
       id: USERS[who], email: `${who}-${tag}@recurring.test`, name: who, userStatus: "ACTIVE" as const,
@@ -124,11 +135,11 @@ beforeAll(async () => {
   await prismadb.invoice_TaxRates.createMany({
     data: [{ id: VAT_21, name: `21 ${tag}`, rate: 21 }, { id: VAT_12, name: `12 ${tag}`, rate: 12 }],
   });
-  seriesId = (await prismadb.invoice_Series.create({ data: { name: tag, prefixTemplate: `R${tag}-{YYYY}-{####}` } })).id;
+  await prismadb.invoice_Series.create({ data: { id: seriesId, name: tag, prefixTemplate: `R${tag}-{YYYY}-{####}` } });
 });
 
 beforeEach(async () => {
-  productId = randomUUID(); // first: an undefined id in the cleanup would delete every product
+  productId = randomUUID();
   accountId = await account({ partnerUserId: USERS.partner });
   await prismadb.crm_Products.create({
     data: { id: productId, name: `Product ${tag}`, type: "SERVICE", unit_price: 500, currency: "USD", createdBy: USERS.owner },
@@ -149,12 +160,27 @@ afterEach(async () => {
 
 afterAll(async () => {
   await prismadb.crm_Accounts.deleteMany({ where: { id: { in: accounts } } });
-  await prismadb.invoice_Series.delete({ where: { id: seriesId } });
-  await prismadb.currency.delete({ where: { code: CURRENCY } });
+  // deleteMany: one that is missing after a failed beforeAll must not stop the rest
+  await prismadb.invoice_Series.deleteMany({ where: { id: seriesId } });
+  await prismadb.currency.deleteMany({ where: { code: CURRENCY, name: tag } }); // not one that was there before
   await prismadb.users.deleteMany({ where: { id: { in: Object.values(USERS) } } });
   // The tax rates stay, switched off: a parallel suite may have picked one for its own invoices
   await prismadb.invoice_TaxRates.updateMany({ where: { id: { in: [VAT_21, VAT_12] } }, data: { active: false } });
   await prismadb.$disconnect();
+});
+
+describe("these tests", () => {
+  it("run the job only on their own schedules", async () => {
+    const id = await schedule({ startDate: "2027-01-04" });
+    accounts.splice(accounts.indexOf(accountId), 1); // now it is one that was in the database before
+    try {
+      expect(await runOn("2029-01-02")).toEqual({ due: 0, created: 0, failed: [] });
+      expect(await datesOf(id)).toEqual([]);
+      expect(await read(id)).toMatchObject({ next: "2027-01-04", problem: null });
+    } finally {
+      accounts.push(accountId);
+    }
+  });
 });
 
 describe("the job", () => {
@@ -420,9 +446,9 @@ describe("missed dates when it is edited", () => {
   }
   afterEach(() => prismadb.invoice_TaxRates.updateMany({ where: { id: VAT_12 }, data: { active: true } }));
 
-  /** Saves it with a tax rate that is on. */
+  /** Saves it with a tax rate that is on, on the day the form was opened unless `data` has another `formDay`. */
   const save = (id: string, now: string, data: object = {}) =>
-    at(now, () => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", ...data })));
+    at(now, () => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", formDay: now.slice(0, 10), ...data })));
 
   // Monday 1 January 2029 is 104 weeks after Monday 4 January 2027: 105 dates
   it("two years of a weekly one: 105 drafts, if the user does not skip them", async () => {
@@ -466,14 +492,14 @@ describe("missed dates when it is edited", () => {
     const id = await blocked(["2027-01-04"]);
     await save(id, "2027-01-11T22:59:00Z", { skipMissed: true });
     expect((await read(id)).next).toBe("2027-01-11");
-    await save(id, "2027-01-11T23:00:00Z", { skipMissed: true });
+    await save(id, "2027-01-11T23:00:00Z", { skipMissed: true, formDay: "2027-01-12" });
     expect((await read(id)).next).toBe("2027-01-18");
   });
 
   it("skipping keeps the rhythm: the 31st, or the last day of a shorter month", async () => {
     const id = await schedule();
     as("owner");
-    await at(at5("2027-06-05"), () => updateInvoiceSchedule(id, template({ skipMissed: true })));
+    await at(at5("2027-06-05"), () => updateInvoiceSchedule(id, template({ skipMissed: true, formDay: "2027-06-05" })));
     expect((await read(id)).next).toBe("2027-06-30");
     await runOn("2027-06-30");
     expect((await read(id)).next).toBe("2027-07-31");
@@ -516,7 +542,7 @@ describe("missed dates when it is edited", () => {
     for (const choices of [[true, false], [false, true]]) {
       const id = await blocked(["2027-01-04"]);
       await at(at5("2027-02-03"), () =>
-        Promise.all(choices.map((skipMissed) => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", skipMissed })))));
+        Promise.all(choices.map((skipMissed) => updateInvoiceSchedule(id, template({ frequency: "WEEKLY", startDate: "2027-01-04", skipMissed, formDay: "2027-02-03" })))));
       expect((await read(id)).next).toBe("2027-02-08");
     }
   });
@@ -536,6 +562,98 @@ describe("missed dates when it is edited", () => {
       await expect(save(id, at5("2027-02-03"), { skipMissed })).rejects.toThrow();
     }
     expect((await read(id)).next).toBe("2027-01-04");
+  });
+
+  // All Mondays: 4, 11, 18 and 25 January, 1 February 2027
+  describe("in a form that was opened on an earlier day", () => {
+    const AFTER_MIDNIGHT = "2027-01-11T23:30:00Z"; // 12 January, 00:30 in Prague
+    const skipFrom = (formDay: unknown, data: object = {}) => ({ skipMissed: true, formDay, ...data });
+
+    it("saved after midnight, the date it was showing as the next one gets its invoice", async () => {
+      const id = await blocked(["2027-01-04"]);
+      await save(id, AFTER_MIDNIGHT, skipFrom("2027-01-11"));
+      expect((await read(id)).next).toBe("2027-01-11");
+      await runOn("2027-01-12");
+      expect(await datesOf(id)).toEqual(["2027-01-11"]);
+      expect((await read(id)).next).toBe("2027-01-18");
+    });
+
+    it("that date being the last one, it still gets its invoice, and then it ends", async () => {
+      const id = await blocked(["2027-01-04"], { endDate: "2027-01-11" });
+      await save(id, AFTER_MIDNIGHT, skipFrom("2027-01-11", { endDate: "2027-01-11" }));
+      await runOn("2027-01-12");
+      expect(await datesOf(id)).toEqual(["2027-01-11"]);
+      expect((await read(id)).next).toBeNull();
+    });
+
+    it("saved weeks later, only the dates it was showing as missed are skipped", async () => {
+      const id = await blocked(["2027-01-04"]);
+      await save(id, at5("2027-02-03"), skipFrom("2027-01-12"));
+      await runOn("2027-02-04");
+      expect(await datesOf(id)).toEqual(["2027-01-18", "2027-01-25", "2027-02-01"]);
+    });
+
+    it("a day before the first missed date skips nothing", async () => {
+      const id = await blocked(["2027-01-04"]);
+      await save(id, at5("2027-01-13"), skipFrom("2000-01-01"));
+      expect((await read(id)).next).toBe("2027-01-04");
+    });
+
+    it("a day after today counts as today, by the day in Prague: only missed dates can be skipped", async () => {
+      const id = await blocked(["2027-01-04"]);
+      for (const formDay of ["2027-01-12", "2199-12-31"]) {
+        await save(id, "2027-01-11T22:59:00Z", skipFrom(formDay));
+        expect((await read(id)).next).toBe("2027-01-11");
+      }
+    });
+
+    it("no day, or one that does not exist, is refused and changes nothing", async () => {
+      const id = await blocked(["2027-01-04"]);
+      for (const formDay of [undefined, null, "", "2027-02-30", "11.1.2027", "2027-01-11T00:00:00Z", 20270111]) {
+        await expect(save(id, AFTER_MIDNIGHT, skipFrom(formDay, { publicNotes: "New" }))).rejects.toThrow();
+      }
+      expect(await read(id)).toMatchObject({ next: "2027-01-04", problem: "TAX_RATE_INACTIVE" });
+      expect((await prismadb.invoice_Schedules.findUniqueOrThrow({ where: { id } })).publicNotes).toBeNull();
+    });
+
+    it("no date gets a second invoice if the job has created the drafts meanwhile", async () => {
+      const id = await blocked(["2027-01-04"]);
+      await prismadb.invoice_TaxRates.update({ where: { id: VAT_12 }, data: { active: true } });
+      await runOn("2027-01-12");
+      for (const formDay of ["2027-01-11", "2027-01-04"]) {
+        await save(id, at5("2027-01-12"), skipFrom(formDay));
+        expect((await read(id)).next).toBe("2027-01-18");
+      }
+      expect(await runOn("2027-01-18")).toEqual({ due: 1, created: 1, failed: [] });
+      expect(await datesOf(id)).toEqual(["2027-01-04", "2027-01-11", "2027-01-18"]);
+    });
+
+    it("two people save, one form from before midnight and one from after: the later day counts, whoever is first", async () => {
+      for (const days of [["2027-01-11", "2027-01-12"], ["2027-01-12", "2027-01-11"]]) {
+        const id = await blocked(["2027-01-04"]);
+        for (const formDay of days) await save(id, AFTER_MIDNIGHT, skipFrom(formDay));
+        expect((await read(id)).next).toBe("2027-01-18");
+      }
+    });
+
+    it("the day brings no invoices for the past when it goes on from today: with another rhythm, or after it had ended", async () => {
+      const rhythm = await blocked(["2027-01-04"]);
+      await save(rhythm, at5("2027-01-13"), skipFrom("2000-01-01", { startDate: "2027-01-05" })); // Tuesdays
+      expect((await read(rhythm)).next).toBe("2027-01-19");
+
+      const ended = await schedule({ frequency: "WEEKLY", startDate: "2027-01-04" });
+      await runOn("2027-01-04");
+      await save(ended, at5("2027-01-05"), { endDate: "2027-01-10" });
+      expect((await read(ended)).next).toBeNull();
+      await save(ended, at5("2027-01-27"), skipFrom("2027-01-05"));
+      expect((await read(ended)).next).toBe("2027-02-01");
+    });
+
+    it("creating the drafts does not depend on the day", async () => {
+      const id = await blocked(["2027-01-04"]);
+      await save(id, AFTER_MIDNIGHT, { skipMissed: false, formDay: "2027-01-11" });
+      expect((await read(id)).next).toBe("2027-01-04");
+    });
   });
 });
 
@@ -691,7 +809,7 @@ describe("creating and changing", () => {
 describe("access", () => {
   const changes: [string, (id: string) => Promise<unknown>][] = [
     ["edit", (id) => updateInvoiceSchedule(id, template({ publicNotes: "Mine" }))],
-    ["skip missed dates", (id) => updateInvoiceSchedule(id, template({ publicNotes: "Mine", skipMissed: true }))],
+    ["skip missed dates", (id) => updateInvoiceSchedule(id, template({ publicNotes: "Mine", skipMissed: true, formDay: "2027-01-02" }))],
     ["pause", (id) => setInvoiceSchedulePaused(id, true)],
     ["delete", (id) => deleteInvoiceSchedule(id)],
   ];

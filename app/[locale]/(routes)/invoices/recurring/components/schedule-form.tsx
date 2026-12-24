@@ -143,7 +143,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
         })),
       };
       const result = initialData
-        ? await updateInvoiceSchedule(initialData.id, { ...body, skipMissed })
+        ? await updateInvoiceSchedule(initialData.id, { ...body, skipMissed, formDay: today.toISOString().slice(0, 10) })
         : await createInvoiceSchedule({ ...body, accountId });
 
       if ("error" in result) {
