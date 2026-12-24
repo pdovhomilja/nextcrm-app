@@ -42,7 +42,7 @@ const VAT_12 = randomUUID();
 const CURRENCY = "ZQX";
 let accountId: string;
 let seriesId: string;
-let productId: string;
+let productId = randomUUID(); // set here: an undefined id in the cleanup would delete every product
 
 const as = (who: Who | null) =>
   jest.mocked(getSession).mockResolvedValue((who && { user: { id: USERS[who] } }) as never);
