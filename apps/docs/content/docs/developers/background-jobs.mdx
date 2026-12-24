@@ -80,6 +80,7 @@ Pausing a campaign (UI or MCP `campaigns_pause`) sends `campaigns/paused` with i
 | --- | --- | --- |
 | `email-sync-all` | `*/15 * * * *` | Queues sync for all email accounts |
 | `crm-google-calendar-sync-all` | `*/15 * * * *` | Queues sync for all calendar connections |
+| `crm-calendar-outbound-retry` | `*/15 * * * *` | Sends again the meeting changes that Inngest did not take when they were saved |
 | `report-send-scheduled` | `*/15 * * * *` | Sends scheduled reports that are due |
 | `crm-kill-rule` | `0 6 * * *` | Closes stale opportunities as lost (`INACTIVE`) |
 | `crm-recycle-targets` | `30 6 * * *` | Recycles targets whose sequence ended |

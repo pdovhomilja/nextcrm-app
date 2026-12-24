@@ -120,6 +120,10 @@ export const calendarOutboundSync = inngest.createFunction(
       (decision.do === "patch" || decision.do === "delete") &&
       connectionIsUnrelatedSubstitute
     ) {
+      console.warn(
+        `[calendar-outbound-sync] ${decision.do} of activity ${activityId} not pushed: google event ` +
+          `${decision.eventId} belongs to a calendar connection that is disconnected or cannot write.`
+      );
       return { pushed: false, reason: "connection-mismatch" };
     }
 

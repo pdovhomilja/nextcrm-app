@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.2](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.1...v1.6.2) (2026-12-24)
+
+
+### Fixed
+
+* **calendar:** send lost meeting changes again and keep connect tabs apart ([#679](https://github.com/pdovhomilja/nextcrm-app/issues/679)) ([4694b79](https://github.com/pdovhomilja/nextcrm-app/commit/4694b7985d3b8e5f9ea90e4ddf5e9c6fb3d4c388))
+
 ## [1.6.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.0...v1.6.1) (2026-12-24)
 
 
