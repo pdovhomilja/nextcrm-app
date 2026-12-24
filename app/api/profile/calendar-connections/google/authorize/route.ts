@@ -1,7 +1,7 @@
 import { randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth-server";
-import { getGoogleAuthUrl } from "@/lib/crm/calendar/google";
+import { getGoogleAuthUrl, googleStateCookie } from "@/lib/crm/calendar/google";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
   const level = req.nextUrl.searchParams.get("level") === "readwrite" ? "readwrite" : "readonly";
   const state = randomBytes(16).toString("hex");
   const res = NextResponse.redirect(getGoogleAuthUrl(state, level));
-  res.cookies.set("gcal_oauth_state", state, {
+  res.cookies.set(googleStateCookie(state), "1", {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

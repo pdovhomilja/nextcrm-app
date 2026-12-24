@@ -30,6 +30,9 @@ export function scopeLevelFromGrantedScopes(
   return scope?.split(" ").includes(SCOPE_EVENTS) ? "readwrite" : "readonly";
 }
 
+/** One cookie per connect, so that a second open tab does not overwrite the first one's state. */
+export const googleStateCookie = (state: string) => `gcal_oauth_state_${state}`;
+
 export function getGoogleAuthUrl(
   state: string,
   level: CalendarScopeLevel = "readonly"

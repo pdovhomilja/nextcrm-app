@@ -1,4 +1,5 @@
 import { inngest } from "@/inngest/client";
+import { prismadb } from "@/lib/prisma";
 import type { OutboundAction } from "./outbound";
 
 // How long we're willing to let the user's save wait on the Inngest event
@@ -9,16 +10,36 @@ import type { OutboundAction } from "./outbound";
 const EMIT_TIMEOUT_MS = 1500;
 
 // Fire-and-forget: an emit failure (or slowness) must never fail or block
-// the user's activity save.
+// the user's activity save. The change waits in crm_CalendarOutbox until
+// Inngest has it, so a lost one is sent again by crm-calendar-outbound-retry.
 export async function emitCalendarOutbound(
   activityId: string,
   action: OutboundAction
 ): Promise<void> {
   try {
-    const sendPromise = inngest.send({
-      name: "crm/calendar.outbound-sync",
-      data: { activityId, action },
-    });
+    const pending = await prismadb.crm_CalendarOutbox
+      .create({ data: { activityId } })
+      .catch((error) => {
+        console.error(
+          "[calendar-outbound] change not recorded:",
+          error instanceof Error ? error.message : String(error)
+        );
+        return null;
+      });
+
+    const sendPromise = inngest
+      .send({
+        ...(pending && { id: pending.id }),
+        name: "crm/calendar.outbound-sync",
+        data: { activityId, action },
+      })
+      .then(async () => {
+        // The sync reads the meeting's current state, so this event covers older lost changes too
+        if (pending)
+          await prismadb.crm_CalendarOutbox.deleteMany({
+            where: { activityId, createdAt: { lte: pending.createdAt } },
+          });
+      });
 
     // If `sendPromise` rejects after the timeout wins the race, this
     // `catch` still runs (it stays attached to `sendPromise`), so the

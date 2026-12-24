@@ -5,15 +5,15 @@ import { prismadb } from "@/lib/prisma";
 import { encrypt } from "@/lib/email-crypto";
 import {
   getGoogleOAuthClient,
+  googleStateCookie,
   scopeLevelFromGrantedScopes,
 } from "@/lib/crm/calendar/google";
 
-const STATE_COOKIE = "gcal_oauth_state";
 const STATE_COOKIE_PATH = "/api/profile/calendar-connections/google";
 
-function redirectAndClearState(url: string) {
+function redirectAndClear(stateCookie: string, url: string) {
   const res = NextResponse.redirect(url);
-  res.cookies.set(STATE_COOKIE, "", {
+  res.cookies.set(stateCookie, "", {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -30,13 +30,13 @@ export async function GET(req: NextRequest) {
   }
   const code = req.nextUrl.searchParams.get("code");
   const appUrl = process.env.NEXT_PUBLIC_APP_URL!;
-  if (!code) return redirectAndClearState(`${appUrl}/profile?tab=calendar&calendar=error`);
-
-  const cookieState = req.cookies.get(STATE_COOKIE)?.value;
-  const queryState = req.nextUrl.searchParams.get("state");
-  if (!cookieState || !queryState || cookieState !== queryState) {
-    return redirectAndClearState(`${appUrl}/profile?tab=calendar&calendar=state-mismatch`);
+  // The cookie's name holds the state, so finding it proves that this browser started this connect
+  const stateCookie = googleStateCookie(req.nextUrl.searchParams.get("state") ?? "");
+  if (!req.cookies.has(stateCookie)) {
+    return NextResponse.redirect(`${appUrl}/profile?tab=calendar&calendar=state-mismatch`);
   }
+  const redirectAndClearState = (url: string) => redirectAndClear(stateCookie, url);
+  if (!code) return redirectAndClearState(`${appUrl}/profile?tab=calendar&calendar=error`);
 
   try {
     const auth = getGoogleOAuthClient();

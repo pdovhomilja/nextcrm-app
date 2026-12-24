@@ -706,6 +706,7 @@ model crm_Activities {
   updated_by_user Users?              @relation("activity_updated_by", fields: [updatedBy], references: [id])
   links       crm_ActivityLinks[]
   calendar_events crm_CalendarEvents[]
+  calendar_outbox crm_CalendarOutbox[]
 
   @@index([date])
   @@index([type])
@@ -1628,6 +1629,18 @@ model crm_CalendarEvents {
   @@index([iCalUID])
   @@index([activityId])
   @@index([startAt])
+}
+
+/// Meeting changes on their way to Inngest. A row left here was not taken; the retry job sends it again.
+model crm_CalendarOutbox {
+  /// Also the id of the Inngest event
+  id         String   @id @default(uuid()) @db.Uuid
+  activityId String   @db.Uuid
+  createdAt  DateTime @default(now())
+
+  activity crm_Activities @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@index([activityId])
 }
 
 model EmailsToContacts {
