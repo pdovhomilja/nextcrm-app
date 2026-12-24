@@ -7,7 +7,9 @@ import { z } from "zod";
  */
 export function normalizeAmount(text: string): string | null {
   // Spaces (also the no-break ones spreadsheets write) and apostrophes only ever separate thousands.
-  const s = text.trim().replace(/\s*%$/, "").replace(/(?<=\d)[\s'’](?=\d{3}(?!\d))/g, "");
+  const typed = text.trim().replace(/%$/, "").trimEnd(); // not /\s*%$/: it takes seconds on a long run of spaces
+  if (/[.,]\d*[\s'’]/.test(typed)) return null; // "1.250 000"
+  const s = typed.replace(/(?<=\d)[\s'’](?=\d{3}(?!\d))/g, "");
   if (s === "") return text.trim() === "" ? "" : null;
   if (/^-?[1-9]\d{0,2}[.,]\d{3}$/.test(s)) return null;
   if (/^-?(\d+([.,]\d*)?|[.,]\d+)$/.test(s)) return s.replace(",", ".");

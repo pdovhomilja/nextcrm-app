@@ -24,6 +24,16 @@ describe("normalizeAmount", () => {
     expect(normalizeAmount(text)).toBeNull();
   });
 
+  it.each(["1.250 000", "1,250 000", "12,5 000", "1.250'000"])("refuses %j: thousands do not follow a decimal sign", (text) => {
+    expect(normalizeAmount(text)).toBeNull();
+  });
+
+  it("stays fast on a long run of spaces", () => {
+    const start = performance.now();
+    expect(normalizeAmount("1" + " ".repeat(50_000) + "x")).toBeNull();
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
   it.each(["abc", "12abc", "99 USD", "$99", "1,25,000", "1,250.000.000", "1.25,00.5", "12 50", "1 2500", "--5", "-", ",", "%", "1e5", "Infinity", "٣"])(
     "refuses %j: not a number", (text) => {
       expect(normalizeAmount(text)).toBeNull();
