@@ -2918,7 +2918,8 @@
     "lessThan": "Geben Sie eine Zahl kleiner als {n, number} ein.",
     "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
     "url": "Geben Sie eine gültige URL ein.",
-    "option": "Wählen Sie eine der Optionen."
+    "option": "Wählen Sie eine der Optionen.",
+    "amount": "Geben Sie nur die Zahl ohne Tausendertrennzeichen ein, zum Beispiel 1250,50."
   },
   "ActivityForm": {
     "titleRequired": "Titel ist erforderlich.",

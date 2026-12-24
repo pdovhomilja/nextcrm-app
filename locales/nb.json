@@ -2918,7 +2918,8 @@
     "lessThan": "Skriv et tall mindre enn {n, number}.",
     "email": "Skriv en gyldig e-postadresse.",
     "url": "Skriv en gyldig URL.",
-    "option": "Velg et av alternativene."
+    "option": "Velg et av alternativene.",
+    "amount": "Skriv bare tallet, uten tusenskilletegn, for eksempel 1250,50."
   },
   "ActivityForm": {
     "titleRequired": "Tittel må fylles ut.",

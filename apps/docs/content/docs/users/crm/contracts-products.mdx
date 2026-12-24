@@ -45,6 +45,10 @@ Only managers and admins can add, edit, import, or delete products.
 
 Click **+** to open **Create Product**. Fill in **Name**, **SKU**, **Type**, **Status**, **Unit Price**, **Unit Cost**, **Currency**, **Tax Rate (%)**, **Unit**, **Category**, and **Description**. For subscriptions, turn on **Recurring billing** and choose a **Billing Period**: **Monthly**, **Quarterly**, **Annually**, or **One Time**.
 
+### How to write prices
+
+In products, line items, contract values, and custom prices you can use a decimal comma or a decimal point: `1250,00`, `1.250,00`, `1,250.00`, and `1 250,00` are the same price. `1,250` and `1.250` are refused, because they can mean 1250 or 1.25. Write `1250` or `1.25` instead.
+
 ### Import products from CSV (managers and admins)
 
 <Steps>
@@ -61,6 +65,8 @@ Fill in the template and choose it in the file field. A preview of the first row
 Click **Confirm Import**. The dialog reports how many products were imported, how many rows were skipped, and any errors. Click **Done**.
 </Step>
 </Steps>
+
+Prices, costs, and tax rates follow [the same rules](#how-to-write-prices) as in the forms. A row with an amount that can be read two ways is not imported, and the dialog lists its number.
 
 ## Assign a product to a company
 

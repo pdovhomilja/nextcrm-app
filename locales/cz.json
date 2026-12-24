@@ -2918,7 +2918,8 @@
     "lessThan": "Zadejte číslo menší než {n, number}.",
     "email": "Zadejte platnou e-mailovou adresu.",
     "url": "Zadejte platnou adresu URL.",
-    "option": "Vyberte jednu z možností."
+    "option": "Vyberte jednu z možností.",
+    "amount": "Zadejte jen číslo bez oddělovačů tisíců, například 1250,50."
   },
   "ActivityForm": {
     "titleRequired": "Zadejte název.",

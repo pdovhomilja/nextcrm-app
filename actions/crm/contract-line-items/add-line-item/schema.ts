@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { amountText } from "@/lib/amount";
 
 export const AddContractLineItem = z.object({
   contractId: z.string(),
@@ -7,8 +8,8 @@ export const AddContractLineItem = z.object({
   sku: z.string().optional(),
   description: z.string().optional(),
   quantity: z.coerce.number().int().min(1).default(1),
-  unit_price: z.string(),
+  unit_price: amountText,
   discount_type: z.enum(["PERCENTAGE", "FIXED"]).default("PERCENTAGE"),
-  discount_value: z.string().default("0"),
+  discount_value: amountText.default("0"),
   sort_order: z.coerce.number().int().default(0),
 });

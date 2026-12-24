@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { amountText } from "@/lib/amount";
 
 enum crm_Contracts_Status {
   NOTSTARTED = "NOTSTARTED",
@@ -11,7 +12,7 @@ export const UpdateContract = z.object({
   id: z.string(),
   v: z.number(),
   title: z.string().min(3).max(255),
-  value: z.string(),
+  value: amountText,
   startDate: z.date(),
   endDate: z.date(),
   renewalReminderDate: z.date(),

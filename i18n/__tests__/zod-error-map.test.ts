@@ -1,5 +1,6 @@
 import { createTranslator } from "next-intl";
 import { z } from "zod";
+import { amountText } from "@/lib/amount";
 import { zodErrorMap } from "@/i18n/zod-error-map";
 import { intlLocale } from "@/i18n/intl-locale";
 import ar from "@/locales/ar.json";
@@ -26,12 +27,13 @@ const schema = z.object({
   status: z.enum(["ACTIVE", "PENDING"]),
   missing: z.string(),
   labelled: z.string().min(2, "Own message"),
+  value: amountText,
 });
 const messages = (locale: keyof typeof MESSAGES, data: unknown) => {
   const result = schema.safeParse(data, { error: map(locale) });
   return result.success ? {} : result.error.flatten().fieldErrors;
 };
-const bad = { title: "ab", name: "", currency: "EURO", email: "x", website: "x", quantity: 0, price: 0, status: "X", labelled: "a" };
+const bad = { title: "ab", name: "", currency: "EURO", email: "x", website: "x", quantity: 0, price: 0, status: "X", labelled: "a", value: "1,250" };
 
 describe("zodErrorMap", () => {
   it("says in Czech what each failed check needs", () => {
@@ -46,6 +48,7 @@ describe("zodErrorMap", () => {
       status: ["Vyberte jednu z možností."],
       missing: ["Toto pole je povinné."],
       labelled: ["Own message"],
+      value: ["Zadejte jen číslo bez oddělovačů tisíců, například 1250,50."],
     });
   });
 
@@ -56,7 +59,7 @@ describe("zodErrorMap", () => {
 
   it.each(Object.keys(MESSAGES) as (keyof typeof MESSAGES)[])("never shows zod's English default in %s", (locale) => {
     const all = Object.values(messages(locale, bad)).flat();
-    expect(all).toHaveLength(10);
+    expect(all).toHaveLength(11);
     for (const m of all) expect(m).not.toMatch(/Too small|Too big|Invalid (input|email|URL|option)|expected/);
   });
 });

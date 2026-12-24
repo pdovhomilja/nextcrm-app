@@ -2918,7 +2918,8 @@
     "lessThan": "Ennél kisebb számot adjon meg: {n, number}.",
     "email": "Érvényes e-mail-címet adjon meg.",
     "url": "Érvényes URL-t adjon meg.",
-    "option": "Válasszon a lehetőségek közül."
+    "option": "Válasszon a lehetőségek közül.",
+    "amount": "Csak a számot adja meg ezres tagolás nélkül, például 1250,50."
   },
   "ActivityForm": {
     "titleRequired": "A cím megadása kötelező",

@@ -2918,7 +2918,8 @@
     "lessThan": "Ange ett tal mindre än {n, number}.",
     "email": "Ange en giltig e-postadress.",
     "url": "Ange en giltig URL.",
-    "option": "Välj ett av alternativen."
+    "option": "Välj ett av alternativen.",
+    "amount": "Ange bara talet, utan tusentalsavgränsare, till exempel 1250,50."
   },
   "ActivityForm": {
     "titleRequired": "Titel är obligatoriskt",
