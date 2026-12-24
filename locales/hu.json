@@ -1474,6 +1474,7 @@
       }
     },
     "changedMeanwhile": "A számla a kiállítás közben megváltozott, ezért nem lett kiállítva. Töltse újra az oldalt, és állítsa ki újra.",
+    "taxRateDeleted": "Az egyik tétel adókulcsát törölték, ezért a számla nem lett kiállítva. Szerkessze a számlát, ellenőrizze minden tétel adókulcsát, majd mentse el.",
     "types": {
       "INVOICE": "Számla",
       "CREDIT_NOTE": "Jóváíró számla",

@@ -68,6 +68,8 @@ export function InvoiceActions({
           } else if (result.error === "CHANGED_MEANWHILE") {
             toast.error(t("changedMeanwhile"));
             router.refresh();
+          } else if (result.error === "TAX_RATE_DELETED") {
+            toast.error(t("taxRateDeleted"));
           } else {
             toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
           }
