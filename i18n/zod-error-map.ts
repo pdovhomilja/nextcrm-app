@@ -34,6 +34,8 @@ export const zodErrorMap =
         return t("invalid");
       case "invalid_value":
         return t("option");
+      case "custom":
+        return issue.params?.check === "amount" ? t("amount") : undefined;
       default:
         return undefined;
     }

@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { amountText } from "@/lib/amount";
 
 // Not strict: zod strips unknown keys, and lib/crm/contracts/service.ts allow-lists the columns again.
 export const CreateNewContract = z.object({
   title: z.string().min(3).max(255),
-  value: z.string(),
+  value: amountText,
   startDate: z.date(),
   endDate: z.date(),
   renewalReminderDate: z.date(),

@@ -2918,7 +2918,8 @@
     "lessThan": "Enter a number less than {n, number}.",
     "email": "Enter a valid email address.",
     "url": "Enter a valid URL.",
-    "option": "Choose one of the options."
+    "option": "Choose one of the options.",
+    "amount": "Enter only the number, without thousands separators, for example 1250.50."
   },
   "ActivityForm": {
     "titleRequired": "Title is required",

@@ -1,12 +1,16 @@
 "use server";
 import { prismadb } from "@/lib/prisma";
 import Papa from "papaparse";
+import { normalizeAmount } from "@/lib/amount";
 import { writeAuditLog } from "@/lib/audit-log";
 import { revalidatePath } from "next/cache";
 import { requireRole, AuthenticationError, AuthorizationError } from "@/lib/authz";
 
 const REQUIRED_FIELDS = ["name", "type", "unit_price", "currency"];
 const MAX_ROWS = 500;
+
+// NaN for an amount that is not a number or can be read two ways: the row is rejected.
+const parseAmount = (text: string) => parseFloat(normalizeAmount(text) ?? "");
 
 export async function importProducts(
   formData: FormData
@@ -76,7 +80,7 @@ export async function importProducts(
       return;
     }
 
-    const unitPrice = parseFloat(row.unit_price);
+    const unitPrice = parseAmount(row.unit_price);
     if (isNaN(unitPrice) || unitPrice < 0) {
       errors.push(rowNum);
       return;
@@ -84,7 +88,7 @@ export async function importProducts(
 
     let unitCost: number | undefined;
     if (row.unit_cost?.trim()) {
-      unitCost = parseFloat(row.unit_cost);
+      unitCost = parseAmount(row.unit_cost);
       if (isNaN(unitCost) || unitCost < 0) {
         errors.push(rowNum);
         return;
@@ -93,7 +97,7 @@ export async function importProducts(
 
     let taxRate: number | undefined;
     if (row.tax_rate?.trim()) {
-      taxRate = parseFloat(row.tax_rate);
+      taxRate = parseAmount(row.tax_rate);
       if (isNaN(taxRate) || taxRate < 0 || taxRate > 100) {
         errors.push(rowNum);
         return;
