@@ -5,6 +5,7 @@ import nb from "../../locales/nb.json";
 import uk from "../../locales/uk.json";
 import ar from "../../locales/ar.json";
 import sv from "../../locales/sv.json";
+import hu from "../../locales/hu.json";
 
 type Tree = { [key: string]: string | Tree };
 
@@ -26,6 +27,7 @@ const others: Record<string, Record<string, string>> = {
   uk: flatten(uk as Tree),
   ar: flatten(ar as Tree),
   sv: flatten(sv as Tree),
+  hu: flatten(hu as Tree),
 };
 
 // Keys whose value is legitimately the same as English in that language: brand names, codes

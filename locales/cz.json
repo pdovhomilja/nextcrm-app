@@ -75,7 +75,7 @@
     "cardTitle": "Vytvořit nový účet",
     "cardDescription": "Vytvořte si účet přihlášením pomocí",
     "label": "Jazyk",
-    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} ar {Arabština} sv {Švédština} other {Neznámý}}"
+    "locale": "{locale, select, de {Němčina} en {Angličtina} cz {Čeština} uk {Ukrainian} nb {Norština} ar {Arabština} sv {Švédština} hu {Maďarština} other {Neznámý}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Obchod"
@@ -129,6 +129,7 @@
     "norwegian": "Norština",
     "arabic": "Arabština",
     "swedish": "Švédština",
+    "hungarian": "Maďarština",
     "select": "Vyberte jazyk",
     "selectPlaceholder": "Vyberte jazyk...",
     "searchPlaceholder": "Hledat jazyk...",
