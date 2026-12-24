@@ -1,6 +1,8 @@
 // Shared auth and error handling for the opportunity actions. No "use server" here:
 // this helper must not become an endpoint of its own.
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import { normalizeAmount } from "@/lib/amount";
 import { pluginRuleErrorMessage } from "@/lib/plugins/action-errors";
 import { requireAuthenticated, AuthenticationError } from "@/lib/authz";
 import type { AuthzUser } from "@/lib/authz";
@@ -34,4 +36,11 @@ export async function runOpportunityAction<T>(
     console.log(`[${verb.toUpperCase()}_OPPORTUNITY]`, error);
     return { error: `Failed to ${verb} opportunity` };
   }
+}
+
+/** An amount as the form sends it. An empty or missing field is undefined; one that is unclear is refused, and nothing is saved. */
+export async function readAmount(text: string | undefined): Promise<number | undefined> {
+  const amount = normalizeAmount(text ?? "");
+  if (amount === null) throw new OpportunityError("blocked", (await getTranslations("Validation"))("amount"));
+  return amount === "" ? undefined : parseFloat(amount);
 }

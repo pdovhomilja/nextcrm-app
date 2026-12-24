@@ -1,7 +1,7 @@
 "use server";
 import * as svc from "@/lib/crm/opportunities/service";
 import { serializeDecimals } from "@/lib/serialize-decimals";
-import { runOpportunityAction } from "./run";
+import { readAmount, runOpportunityAction } from "./run";
 
 export const updateOpportunity = async (data: {
   id: string;
@@ -45,7 +45,7 @@ export const updateOpportunity = async (data: {
     const opportunity = await svc.updateOpportunity(user, id, {
       account: account || undefined,
       assigned_to: assigned_to || undefined,
-      budget: budget ? parseFloat(budget) : undefined,
+      budget: await readAmount(budget),
       // Not sent = unchanged; "" (empty select) or null clears the link.
       campaign: campaign === undefined ? undefined : campaign || null,
       close_date,
@@ -53,7 +53,7 @@ export const updateOpportunity = async (data: {
       contact: contact || undefined,
       currency: currency || undefined,
       description,
-      expected_revenue: expected_revenue ? parseFloat(expected_revenue) : undefined,
+      expected_revenue: await readAmount(expected_revenue),
       name,
       next_step,
       sales_stage: sales_stage || undefined,

@@ -7,6 +7,8 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { amountText } from "@/lib/amount";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -60,6 +62,7 @@ export function UpdateOpportunityForm({
 }: UpdateOpportunityFormProps) {
   const t = useTranslations("CrmOpportunityForm");
   const c = useTranslations("Common");
+  const v = useTranslations("Validation");
   const locale = useLocale();
 
   const formSchema = z.object({
@@ -72,9 +75,9 @@ export function UpdateOpportunityForm({
     description: z.string().nullable().optional(),
     type: z.string().nullable().optional(),
     sales_stage: z.string().nullable().optional(),
-    budget: z.string().nullable().optional(),
+    budget: amountText.nullable().optional(),
     currency: z.string().nullable().optional(),
-    expected_revenue: z.string().nullable().optional(),
+    expected_revenue: amountText.nullable().optional(),
     next_step: z.string().nullable().optional(),
     assigned_to: z.string().nullable().optional(),
     account: z.string().nullable().optional(),
@@ -85,7 +88,7 @@ export function UpdateOpportunityForm({
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<any>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     // Check on submit: an error shown on blur moved the date buttons under the mouse and lost the click
     defaultValues: {
       ...initialData,
@@ -305,7 +308,8 @@ export function UpdateOpportunityForm({
                       <FormLabel>{t("budget")}</FormLabel>
                       <FormControl>
                         <Input
-                          type={"number"}
+                          type="text"
+                          inputMode="decimal"
                           disabled={form.formState.isSubmitting}
                           placeholder="1000000"
                           {...field}
@@ -347,7 +351,8 @@ export function UpdateOpportunityForm({
                       <FormLabel>{t("expectedRevenue")}</FormLabel>
                       <FormControl>
                         <Input
-                          type="number"
+                          type="text"
+                          inputMode="decimal"
                           disabled={form.formState.isSubmitting}
                           placeholder="500000"
                           {...field}

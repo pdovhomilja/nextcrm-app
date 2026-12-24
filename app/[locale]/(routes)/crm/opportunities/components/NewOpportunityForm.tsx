@@ -8,6 +8,8 @@ import { CalendarIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { dateFnsLocale } from "@/i18n/date-fns-locale";
+import { zodErrorMap } from "@/i18n/zod-error-map";
+import { amountText } from "@/lib/amount";
 import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
@@ -74,6 +76,7 @@ export function NewOpportunityForm({
 }: NewTaskFormProps) {
   const t = useTranslations("CrmOpportunityForm");
   const c = useTranslations("Common");
+  const v = useTranslations("Validation");
   const locale = useLocale();
   const { data: session } = useSession();
 
@@ -112,9 +115,9 @@ export function NewOpportunityForm({
     description: z.string(),
     type: z.string(),
     sales_stage: z.string(),
-    budget: z.string(),
+    budget: amountText,
     currency: z.string(),
-    expected_revenue: z.string(),
+    expected_revenue: amountText,
     next_step: z.string(),
     assigned_to: z.string(),
     account: z.string(),
@@ -125,7 +128,7 @@ export function NewOpportunityForm({
   type NewAccountFormValues = z.infer<typeof formSchema>;
 
   const form = useForm<NewAccountFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema, { error: zodErrorMap(v) }),
     // Check on submit: an error shown on blur moved the date buttons under the mouse and lost the click
     defaultValues: {
       sales_stage: selectedStage ? selectedStage : "",
@@ -362,7 +365,8 @@ export function NewOpportunityForm({
                       <FormLabel>{t("budget")}</FormLabel>
                       <FormControl>
                         <Input
-                          type="number"
+                          type="text"
+                          inputMode="decimal"
                           disabled={form.formState.isSubmitting}
                           placeholder="1000000"
                           {...field}
@@ -404,7 +408,8 @@ export function NewOpportunityForm({
                       <FormLabel>{t("expectedRevenue")}</FormLabel>
                       <FormControl>
                         <Input
-                          type="number"
+                          type="text"
+                          inputMode="decimal"
                           disabled={form.formState.isSubmitting}
                           placeholder="500000"
                           {...field}
