@@ -473,8 +473,11 @@ describe("calendarOutboundSync", () => {
       return connection;
     });
     decide.mockReturnValue({ do: "patch", eventId: "gev1" });
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
     const { result } = run("act1");
     expect(await result).toEqual({ pushed: false, reason: "connection-mismatch" });
+    expect(warn).toHaveBeenCalledWith(expect.stringMatching(/patch.*act1.*gev1/));
+    warn.mockRestore();
     expect(getClient).not.toHaveBeenCalled();
     expect(events.patch).not.toHaveBeenCalled();
   });

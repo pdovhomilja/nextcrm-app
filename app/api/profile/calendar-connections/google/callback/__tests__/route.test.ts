@@ -30,11 +30,11 @@ const READONLY = "https://www.googleapis.com/auth/calendar.readonly";
 const EVENTS = "https://www.googleapis.com/auth/calendar.events";
 const STATE = "s1";
 
-function makeReq() {
+function makeReq(state = STATE, cookieStates = [STATE]) {
   const req = new NextRequest(
-    `http://localhost/api/profile/calendar-connections/google/callback?code=c1&state=${STATE}`
+    `http://localhost/api/profile/calendar-connections/google/callback?code=c1&state=${state}`
   );
-  req.cookies.set("gcal_oauth_state", STATE);
+  for (const s of cookieStates) req.cookies.set(`gcal_oauth_state_${s}`, "1");
   return req;
 }
 
@@ -84,5 +84,25 @@ describe("GET google calendar OAuth callback", () => {
     const res = await GET(makeReq());
     expect(res.headers.get("location")).toContain("calendar=no-refresh-token");
     expect(upsert).not.toHaveBeenCalled();
+  });
+
+  it("accepts either of two connect tabs and leaves the other one's cookie alone", async () => {
+    getToken.mockResolvedValue({
+      tokens: { refresh_token: "rt", access_token: "at", scope: READONLY },
+    });
+
+    const res = await GET(makeReq("s1", ["s1", "s2"]));
+
+    expect(res.headers.get("location")).toContain("calendar=connected");
+    expect(res.cookies.getAll().map((c) => c.name)).toEqual(["gcal_oauth_state_s1"]);
+    expect(res.cookies.get("gcal_oauth_state_s1")?.maxAge).toBe(0);
+  });
+
+  it.each(["", "s3"])("refuses state %p this browser did not start", async (state) => {
+    const res = await GET(makeReq(state, ["s1"]));
+
+    expect(res.headers.get("location")).toContain("calendar=state-mismatch");
+    expect(res.cookies.getAll()).toEqual([]);
+    expect(getToken).not.toHaveBeenCalled();
   });
 });
