@@ -1474,6 +1474,7 @@
       }
     },
     "changedMeanwhile": "Faktura se během vystavování změnila, a proto nebyla vystavena. Obnovte stránku a vystavte ji znovu.",
+    "taxRateDeleted": "Sazba DPH některé položky byla smazána, a proto faktura nebyla vystavena. Upravte fakturu, zkontrolujte sazbu DPH u každé položky a uložte ji.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Dobropis",

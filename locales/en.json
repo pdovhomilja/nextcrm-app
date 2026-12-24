@@ -1474,6 +1474,7 @@
       }
     },
     "changedMeanwhile": "This invoice was changed while it was being issued, so it was not issued. Reload the page and issue it again.",
+    "taxRateDeleted": "The tax rate of an item was deleted, so the invoice was not issued. Edit the invoice, check the tax rate of each item, and save it.",
     "types": {
       "INVOICE": "Invoice",
       "CREDIT_NOTE": "Credit note",
