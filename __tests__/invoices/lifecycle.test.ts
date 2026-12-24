@@ -86,6 +86,8 @@ import { regenerateInvoicePdf } from "@/actions/invoices/regenerate-pdf";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { uploadInvoicePdf } from "@/lib/invoices/storage";
 import { fetchFxRate } from "@/lib/invoices/fx";
+import { isOverdue } from "@/lib/invoices/overdue";
+import { daysPastDue, reminderDayDue } from "@/lib/invoices/reminder-schedule";
 import { prismadb } from "@/lib/prisma";
 
 /* ------------------------------------------------------------------
@@ -366,6 +368,134 @@ describe("Invoice lifecycle", () => {
     expect(dup.status).toBe("DRAFT");
     expect(dup.id).not.toBe(draft.id);
     expect(dup.originalInvoiceId).toBe(draft.id);
+  });
+
+  describe("the due date and variable symbol of a duplicate", () => {
+    let settingsId: string;
+    let defaultDueDays: number;
+    beforeAll(async () => {
+      ({ id: settingsId, defaultDueDays } = await prismadb.invoice_Settings.findFirstOrThrow());
+      await prismadb.invoice_Settings.update({ where: { id: settingsId }, data: { defaultDueDays: 14 } });
+    });
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+    afterAll(async () => {
+      await prismadb.invoice_Settings.update({ where: { id: settingsId }, data: { defaultDueDays } });
+    });
+
+    // Only Date is faked: the DB driver needs real timers
+    const clock = (now: string) =>
+      jest.useFakeTimers({
+        now: new Date(now),
+        doNotFake: ["nextTick", "setImmediate", "clearImmediate", "setTimeout", "clearTimeout", "setInterval",
+          "clearInterval", "queueMicrotask", "hrtime", "performance"],
+      });
+    async function draft(overrides: Record<string, unknown> = {}) {
+      const invoice = await createInvoice(draftPayload({ seriesId: testSeriesId, ...overrides }));
+      createdInvoiceIds.push(invoice.id);
+      return invoice.id;
+    }
+    async function issue(id: string, input: Record<string, unknown> = {}) {
+      const issued = await issueInvoice({ invoiceId: id, ...input });
+      if ("error" in issued) throw new Error(issued.error);
+      return issued;
+    }
+    const day = (date: Date | null) => date && new Date(date).toISOString();
+
+    /** Issued on 1 November, due on 15 November, and duplicated on 23 December at 10:00 in Prague */
+    async function duplicateOfOldInvoice() {
+      clock("2026-11-01T09:00:00Z");
+      const source = await draft({ dueDate: "2026-11-15T00:00:00.000Z", variableSymbol: "20260001" });
+      await issue(source);
+      clock("2026-12-23T09:00:00Z");
+      const dup = await duplicateInvoice(source);
+      createdInvoiceIds.push(dup.id);
+      return { source, dup };
+    }
+
+    it("starts without them, and leaves the original as it is", async () => {
+      const { source, dup } = await duplicateOfOldInvoice();
+
+      expect(dup).toMatchObject({ status: "DRAFT", dueDate: null, variableSymbol: null });
+      const original = await prismadb.invoices.findUniqueOrThrow({ where: { id: source } });
+      expect(day(original.dueDate)).toBe("2026-11-15T00:00:00.000Z");
+      expect(original).toMatchObject({ status: "ISSUED", variableSymbol: "20260001" });
+    });
+
+    it("is due 14 days after its own issue, not overdue, and gets no reminder", async () => {
+      const { dup } = await duplicateOfOldInvoice();
+      jest.mocked(renderInvoicePdf).mockClear();
+      const issued = await issue(dup.id);
+
+      // 23 December + 14 days: 8 days to the 31st, and 6 more
+      expect(day(issued.dueDate)).toBe("2027-01-06T00:00:00.000Z");
+      const now = new Date();
+      expect(isOverdue(issued, now)).toBe(false);
+      expect(daysPastDue(new Date(issued.dueDate!), now)).toBe(-14);
+      expect(reminderDayDue([7, 35], daysPastDue(new Date(issued.dueDate!), now), null)).toBeNull();
+      const pdf = jest.mocked(renderInvoicePdf).mock.calls[0][0];
+      expect(pdf).toMatchObject({ issueDate: "2026-12-23", dueDate: "2027-01-06" });
+      expect(pdf.payment!.variableSymbol).toBeUndefined();
+    });
+
+    it("does not keep an old date that is still ahead either", async () => {
+      clock("2026-12-23T09:00:00Z");
+      const source = await draft({ dueDate: "2026-12-28T00:00:00.000Z" });
+      await issue(source);
+      const dup = await duplicateInvoice(source);
+      createdInvoiceIds.push(dup.id);
+      expect(dup.dueDate).toBeNull();
+      expect(day((await issue(dup.id)).dueDate)).toBe("2027-01-06T00:00:00.000Z");
+    });
+
+    it("counts the 14 days from the day in Prague", async () => {
+      const { dup } = await duplicateOfOldInvoice();
+      // 24 December, 00:30 in Prague; still 23 December in UTC
+      clock("2026-12-23T23:30:00Z");
+      expect(day((await issue(dup.id)).dueDate)).toBe("2027-01-07T00:00:00.000Z");
+    });
+
+    it("keeps what the user enters in the duplicate, also the old date", async () => {
+      const { dup } = await duplicateOfOldInvoice();
+      await updateInvoice(dup.id, { dueDate: "2026-11-15T00:00:00.000Z", variableSymbol: "20260001" });
+      const issued = await issue(dup.id);
+      expect(day(issued.dueDate)).toBe("2026-11-15T00:00:00.000Z");
+      expect(issued.variableSymbol).toBe("20260001");
+    });
+
+    it("still gets the default date after an edit of something else", async () => {
+      const { dup } = await duplicateOfOldInvoice();
+      await updateInvoice(dup.id, { publicNotes: "Corrected address" });
+      expect(day((await issue(dup.id)).dueDate)).toBe("2027-01-06T00:00:00.000Z");
+    });
+
+    it("takes a due date given when issuing", async () => {
+      const { dup } = await duplicateOfOldInvoice();
+      const issued = await issue(dup.id, { dueDate: "2027-02-01T00:00:00.000Z" });
+      expect(day(issued.dueDate)).toBe("2027-02-01T00:00:00.000Z");
+    });
+
+    it("changes nothing for a draft that is not a duplicate", async () => {
+      clock("2026-12-23T09:00:00Z");
+      const id = await draft({ dueDate: "2026-11-15T00:00:00.000Z", variableSymbol: "20260001" });
+      const issued = await issue(id);
+      expect(day(issued.dueDate)).toBe("2026-11-15T00:00:00.000Z");
+      expect(issued.variableSymbol).toBe("20260001");
+    });
+
+    it("does the same for a duplicated credit note", async () => {
+      clock("2026-11-01T09:00:00Z");
+      const source = await draft({
+        type: "CREDIT_NOTE", dueDate: "2026-11-15T00:00:00.000Z", variableSymbol: "20260001",
+      });
+      clock("2026-12-23T09:00:00Z");
+      const dup = await duplicateInvoice(source);
+      createdInvoiceIds.push(dup.id);
+      const issued = await issue(dup.id);
+      expect(issued).toMatchObject({ type: "CREDIT_NOTE", variableSymbol: null });
+      expect(day(issued.dueDate)).toBe("2027-01-06T00:00:00.000Z");
+    });
   });
 
   it("prevents editing an issued invoice", async () => {

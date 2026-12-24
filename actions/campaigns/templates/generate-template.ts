@@ -35,7 +35,8 @@ export const generateTemplate = async (
       },
       signal: controller.signal,
       body: JSON.stringify({
-        model: "gpt-4o-mini",
+        model: "gpt-6-luna",
+        reasoning_effort: "none",
         messages: [
           {
             role: "system",

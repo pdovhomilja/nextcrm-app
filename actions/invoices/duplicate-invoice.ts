@@ -40,6 +40,8 @@ export async function duplicateInvoice(invoiceId: string) {
     throw e;
   }
 
+  // Not copied: the due date and the variable symbol, which belong to the original. The new draft gets its own due
+  // date from the default due days when it is issued, unless someone sets one before.
   const invoice = await prismadb.invoices.create({
     data: {
       type: source.type,
@@ -48,7 +50,6 @@ export async function duplicateInvoice(invoiceId: string) {
       accountId: source.accountId,
       seriesId: source.seriesId,
       currency: source.currency,
-      dueDate: source.dueDate,
       publicNotes: source.publicNotes,
       internalNotes: source.internalNotes,
       pdfLanguage: source.pdfLanguage,
@@ -56,7 +57,6 @@ export async function duplicateInvoice(invoiceId: string) {
       bankAccount: source.bankAccount,
       iban: source.iban,
       swift: source.swift,
-      variableSymbol: source.variableSymbol,
       originalInvoiceId: source.id,
       subtotal: source.subtotal,
       discountTotal: source.discountTotal,

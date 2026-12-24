@@ -41,7 +41,7 @@ The columns are `Unsupported("vector(1536)")` in Prisma, so all reads and writes
 
 To embed records that existed before embeddings were enabled, send the event `crm/backfill.requested` (for example from the Inngest dashboard). `embed-backfill` sends a `crm/<entity>.saved` event for every account, contact, lead and opportunity.
 
-Uploaded documents follow a similar path: `document/uploaded` triggers `document-enrich`, which extracts text, embeds the document and its chunks, and writes a summary and classification with `gpt-4o-mini`.
+Uploaded documents follow a similar path: `document/uploaded` triggers `document-enrich`, which extracts text, embeds the document and its chunks, and writes a summary and classification with `gpt-6-luna`.
 
 ### Querying
 
