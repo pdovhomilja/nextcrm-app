@@ -30,14 +30,14 @@ import { prismadb } from "@/lib/prisma";
 
 const TAG = `line-amounts-${randomUUID()}`;
 const CURRENCIES = ["EUR", "JPY", "KWD"];
-let accountId: string;
+const accountId = randomUUID(); // set here: an undefined id in the cleanup would delete every invoice
 let seriesId: string;
 let addedCurrencies: string[];
 
 beforeAll(async () => {
   const user = await prismadb.users.create({ data: { email: `${TAG}@example.com`, role: "admin" } });
   session.id = user.id;
-  accountId = (await prismadb.crm_Accounts.create({ data: { v: 0, name: TAG } })).id;
+  await prismadb.crm_Accounts.create({ data: { id: accountId, v: 0, name: TAG } });
   seriesId = (await prismadb.invoice_Series.create({ data: { name: TAG, prefixTemplate: `${TAG}-{####}` } })).id;
 
   const known = await prismadb.currency.findMany({ where: { code: { in: CURRENCIES } } });
