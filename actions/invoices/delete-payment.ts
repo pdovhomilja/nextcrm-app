@@ -7,6 +7,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { Decimal } from "decimal.js";
+import { lockInvoice, sumPayments } from "@/lib/invoices/payments";
 
 export async function deletePayment(paymentId: string) {
   let user;
@@ -24,16 +25,15 @@ export async function deletePayment(paymentId: string) {
       select: { invoiceId: true, amount: true },
     });
 
+    await lockInvoice(tx, payment.invoiceId);
     await tx.invoice_Payments.delete({ where: { id: paymentId } });
 
     const invoice = await tx.invoices.findUniqueOrThrow({
       where: { id: payment.invoiceId },
-      select: { grandTotal: true, paidTotal: true, status: true },
+      select: { grandTotal: true, status: true },
     });
 
-    const newPaidTotal = new Decimal(invoice.paidTotal.toString()).sub(
-      new Decimal(payment.amount.toString())
-    );
+    const newPaidTotal = await sumPayments(tx, payment.invoiceId);
     const grandTotal = new Decimal(invoice.grandTotal.toString());
     const newBalanceDue = grandTotal.sub(newPaidTotal);
 
@@ -51,7 +51,7 @@ export async function deletePayment(paymentId: string) {
     const updated = await tx.invoices.update({
       where: { id: payment.invoiceId },
       data: {
-        paidTotal: Decimal.max(newPaidTotal, new Decimal(0)).toString(),
+        paidTotal: newPaidTotal.toString(),
         balanceDue: Decimal.max(newBalanceDue, new Decimal(0)).toString(),
         status: newStatus,
         activity: {
