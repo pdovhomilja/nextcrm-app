@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
+import { isolate } from "@/i18n/isolate";
 import { createInvoiceSchedule, updateInvoiceSchedule } from "@/actions/invoices/invoice-schedules";
 import {
   addDays,
@@ -251,7 +252,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
         {missed.length > 0 && (
           <fieldset className="space-y-3 rounded-md border p-4 text-sm">
             <legend className="px-1 font-medium">{t("recurring.missed.title")}</legend>
-            <p>{t("recurring.missed.count", { count: missed.length, from: day(missed[0]) })}</p>
+            <p>{isolate(t("recurring.missed.count", { count: missed.length, from: day(missed[0]) }), day(missed[0]))}</p>
             <label className="flex cursor-pointer items-start gap-2">
               <input
                 type="radio"
@@ -272,7 +273,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
               />
               <span>
                 {nextAfterSkip
-                  ? t("recurring.missed.skip", { date: day(nextAfterSkip) })
+                  ? isolate(t("recurring.missed.skip", { date: day(nextAfterSkip) }), day(nextAfterSkip))
                   : t("recurring.missed.skipAndEnd")}
               </span>
             </label>

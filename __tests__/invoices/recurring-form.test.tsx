@@ -114,8 +114,10 @@ it("locks the frequency and the first date once there is an invoice", () => {
 describe("missed dates", () => {
   // Today is 10 February 2027. The last days of November, December and January have no invoice
   const missed = { nextDate: "2026-11-30" };
+  const plain = (node: ReactNode): string =>
+    Array.isArray(node) ? node.map(plain).join("") : typeof node === "string" ? node : plain((node as Element).props.children);
   const texts = (node: ReactNode) =>
-    all(node, (el) => el.type === "fieldset").flatMap((box) => all(box, (el) => el.type === "p" || el.type === "span").map((el) => el.props.children));
+    all(node, (el) => el.type === "fieldset").flatMap((box) => all(box, (el) => el.type === "p" || el.type === "span").map((el) => plain(el.props.children)));
   const radios = (node: ReactNode) => all(node, (el) => el.type === "input");
   const skip = (data: Partial<Initial>) => {
     radios(form(data))[1].props.onChange!();
