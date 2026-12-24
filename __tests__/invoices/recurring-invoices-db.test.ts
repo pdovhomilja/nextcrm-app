@@ -128,10 +128,11 @@ beforeAll(async () => {
 });
 
 beforeEach(async () => {
+  productId = randomUUID(); // first: an undefined id in the cleanup would delete every product
   accountId = await account({ partnerUserId: USERS.partner });
-  productId = (await prismadb.crm_Products.create({
-    data: { name: `Product ${tag}`, type: "SERVICE", unit_price: 500, currency: "USD", createdBy: USERS.owner },
-  })).id;
+  await prismadb.crm_Products.create({
+    data: { id: productId, name: `Product ${tag}`, type: "SERVICE", unit_price: 500, currency: "USD", createdBy: USERS.owner },
+  });
   // One row for the whole app, and other suites share this database
   const settings = { baseCurrency: "USD", defaultDueDays: 14, defaultSeriesId: seriesId, bankName: "Bank", iban: "CZ65", swift: "SWFT" };
   jest.spyOn(prismadb.invoice_Settings, "findFirst").mockImplementation((async (args?: { select?: object }) =>
