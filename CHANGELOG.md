@@ -5,6 +5,18 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.5.0...v1.6.0) (2026-12-24)
+
+
+### Added
+
+* **invoices:** choose what happens with the missed dates of a recurring invoice ([#673](https://github.com/pdovhomilja/nextcrm-app/issues/673)) ([eeb6254](https://github.com/pdovhomilja/nextcrm-app/commit/eeb6254dd7ee1fc0302fe725964e62cc1a91127f))
+
+
+### Fixed
+
+* **invoices:** do not issue a draft whose tax rate was deleted ([#674](https://github.com/pdovhomilja/nextcrm-app/issues/674)) ([466eb12](https://github.com/pdovhomilja/nextcrm-app/commit/466eb12cb263a362c720c8ea76449ab6e1ff8ad2))
+
 ## [1.5.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.4.1...v1.5.0) (2026-12-24)
 
 
