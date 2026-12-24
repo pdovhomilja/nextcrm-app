@@ -94,6 +94,10 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
       const res = await fetch(`/api/admin/invoices/tax-rates/${id}`, {
         method: "DELETE",
       });
+      if (res.status === 409) {
+        toast.error(t("taxRateInUse"));
+        return;
+      }
       if (!res.ok) throw new Error(await res.text());
       toast.success(t("deleted"));
       router.refresh();

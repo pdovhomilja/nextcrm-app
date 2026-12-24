@@ -19,6 +19,7 @@ interface ActivityLogProps {
 
 const ACTION_KEYS = {
   CREATED: "activityCreated",
+  CREATED_BY_SCHEDULE: "activityCreatedBySchedule",
   ISSUED: "issued",
   SENT: "activitySent",
   EMAIL_SENT: "activitySent",

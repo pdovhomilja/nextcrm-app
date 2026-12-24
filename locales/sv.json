@@ -1398,6 +1398,50 @@
       "resume": "Återuppta påminnelser",
       "failed": "Det gick inte att ändra påminnelserna för den här fakturan. Ladda om sidan och försök igen."
     },
+    "recurring": {
+      "title": "Återkommande fakturor",
+      "description": "Fakturautkast som NextCRM själv skapar på fasta datum",
+      "new": "Ny återkommande faktura",
+      "edit": "Redigera återkommande faktura",
+      "empty": "Inga återkommande fakturor ännu",
+      "schedule": "Återkommande faktura",
+      "frequency": "Upprepas",
+      "startDate": "Första datum",
+      "endDate": "Sista datum (valfritt)",
+      "nextInvoice": "Nästa faktura",
+      "firstDates": "Första fakturorna: {dates}",
+      "noDates": "Ingen faktura skulle skapas. Sista datum ligger före nästa datum.",
+      "datesFixed": "Första datum och intervallet kan inte ändras eftersom fakturor redan har skapats. För andra datum avslutar du den här återkommande fakturan och skapar en ny.",
+      "datesInvalid": "Ange ett första datum och ett sista datum som inte ligger före det",
+      "invoices": "Skapade fakturor",
+      "save": "Spara",
+      "saved": "Återkommande faktura sparad",
+      "saveFailed": "Det gick inte att spara den återkommande fakturan",
+      "pause": "Pausa",
+      "resume": "Återuppta",
+      "deleteConfirm": "Vill du ta bort den här återkommande fakturan? Fakturorna den har skapat finns kvar.",
+      "deleted": "Återkommande faktura borttagen",
+      "actionFailed": "Det gick inte att ändra den återkommande fakturan. Ladda om sidan och försök igen.",
+      "frequencies": {
+        "WEEKLY": "Varje vecka",
+        "MONTHLY": "Månadsvis",
+        "QUARTERLY": "Kvartalsvis",
+        "YEARLY": "Årligen"
+      },
+      "status": {
+        "active": "Aktiv",
+        "paused": "Pausad",
+        "ended": "Avslutad"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Pausad eftersom företaget är arkiverat",
+        "OWNER_NO_ACCESS": "Ingen faktura: ägaren kan inte längre fakturera det här företaget. En chef tar över den genom att spara den.",
+        "TAX_RATE_INACTIVE": "Ingen faktura: en momssats är inaktiverad. Välj en annan.",
+        "SERIES_INACTIVE": "Ingen faktura: fakturaserien är inaktiverad. Välj en annan.",
+        "CURRENCY_DISABLED": "Ingen faktura: valutan är inaktiverad",
+        "FAILED": "Den senaste fakturan kunde inte skapas. NextCRM försöker igen varje dag."
+      }
+    },
     "actions": {
       "issue": "Utfärda",
       "cancel": "Makulera",
@@ -1476,6 +1520,7 @@
       "saveFailed": "Det gick inte att spara momssatsen",
       "deleteConfirm": "Vill du ta bort den här momssatsen?",
       "deleted": "Momssatsen har tagits bort",
+      "taxRateInUse": "En återkommande faktura använder den här momssatsen, så den kan inte tas bort. Redigera den och inaktivera Aktiv i stället.",
       "deleteFailed": "Det gick inte att ta bort momssatsen"
     },
     "series": {
@@ -3173,6 +3218,7 @@
     "regenerating": "Genererar på nytt...",
     "regenerateHint": "Skapa om PDF med aktuella företagsuppgifter",
     "activityCreated": "Faktura skapad",
+    "activityCreatedBySchedule": "Skapad av den återkommande fakturan",
     "activitySent": "Faktura skickad via e-post",
     "activityPaymentAdded": "Betalning registrerad",
     "activityPaymentDeleted": "Betalning borttagen",

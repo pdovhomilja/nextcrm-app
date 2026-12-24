@@ -6,6 +6,7 @@ jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 jest.mock("next-intl/server", () => ({ getLocale: async () => "en", getTranslations: async () => (key: string) => key }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn(), areRemindersOn: jest.fn(async () => false) }));
+jest.mock("@/app/[locale]/(routes)/invoices/data/get-schedules", () => ({ getScheduleFrequency: jest.fn(async () => null) }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({ ActivityLog: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog", () => ({ SendEmailDialog: () => null }));
@@ -26,6 +27,7 @@ import { SendEmailDialog } from "@/app/[locale]/(routes)/invoices/[invoiceId]/co
 import InvoiceDetailPage from "@/app/[locale]/(routes)/invoices/[invoiceId]/page";
 import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
 import { areRemindersOn, getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
+import { getScheduleFrequency } from "@/app/[locale]/(routes)/invoices/data/get-schedules";
 import { Button } from "@/components/ui/button";
 
 (global as { React?: typeof React }).React = React;
@@ -45,6 +47,21 @@ const pageOf = async (data: object) => {
 
 it("shows the postal code saved at issue", async () => {
   expect(await pageOf({})).toContain("Long Street 5, Sampletown 674 01");
+});
+
+it("links an invoice made by a recurring invoice to it, only if the user may see that one", async () => {
+  const made = { scheduleId: "s1", scheduledFor: new Date("2027-01-31T00:00:00Z") };
+  jest.mocked(getScheduleFrequency).mockResolvedValueOnce("MONTHLY");
+  const html = await pageOf(made);
+  expect(getScheduleFrequency).toHaveBeenLastCalledWith("s1");
+  expect(html).toContain('href="/invoices/recurring/s1"');
+  expect(html).toContain("recurring.frequencies.MONTHLY");
+  expect(html).toContain("2027-01-31");
+
+  const withoutLink = await pageOf(made);
+  expect(withoutLink).toContain("2027-01-31");
+  expect(withoutLink).not.toContain("/invoices/recurring");
+  expect(await pageOf({})).not.toContain("recurring.");
 });
 
 it.each<[string, boolean, object, string[]]>([

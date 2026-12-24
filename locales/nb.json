@@ -1398,6 +1398,50 @@
       "resume": "Gjenoppta påminnelser",
       "failed": "Påminnelsene for denne fakturaen kunne ikke endres. Last inn siden på nytt og prøv igjen."
     },
+    "recurring": {
+      "title": "Gjentakende fakturaer",
+      "description": "Fakturautkast som NextCRM selv oppretter på faste datoer",
+      "new": "Ny gjentakende faktura",
+      "edit": "Rediger gjentakende faktura",
+      "empty": "Ingen gjentakende fakturaer ennå",
+      "schedule": "Gjentakende faktura",
+      "frequency": "Gjentas",
+      "startDate": "Første dato",
+      "endDate": "Siste dato (valgfritt)",
+      "nextInvoice": "Neste faktura",
+      "firstDates": "Første fakturaer: {dates}",
+      "noDates": "Ingen faktura ville blitt opprettet. Siste dato er før den neste.",
+      "datesFixed": "Første dato og gjentakelsen kan ikke endres fordi det allerede er opprettet fakturaer. For andre datoer avslutter du denne gjentakende fakturaen og oppretter en ny.",
+      "datesInvalid": "Angi en første dato, og en siste dato som ikke er før den",
+      "invoices": "Opprettede fakturaer",
+      "save": "Lagre",
+      "saved": "Gjentakende faktura lagret",
+      "saveFailed": "Kunne ikke lagre den gjentakende fakturaen.",
+      "pause": "Sett på pause",
+      "resume": "Gjenoppta",
+      "deleteConfirm": "Slette denne gjentakende fakturaen? Fakturaene den har opprettet, beholdes.",
+      "deleted": "Gjentakende faktura slettet",
+      "actionFailed": "Den gjentakende fakturaen kunne ikke endres. Last inn siden på nytt og prøv igjen.",
+      "frequencies": {
+        "WEEKLY": "Ukentlig",
+        "MONTHLY": "Månedlig",
+        "QUARTERLY": "Kvartalsvis",
+        "YEARLY": "Årlig"
+      },
+      "status": {
+        "active": "Aktiv",
+        "paused": "Satt på pause",
+        "ended": "Avsluttet"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Satt på pause fordi selskapet er arkivert",
+        "OWNER_NO_ACCESS": "Ingen faktura: eieren kan ikke lenger fakturere dette selskapet. En leder overtar den ved å lagre den.",
+        "TAX_RATE_INACTIVE": "Ingen faktura: en MVA-sats er slått av. Velg en annen.",
+        "SERIES_INACTIVE": "Ingen faktura: fakturaserien er slått av. Velg en annen.",
+        "CURRENCY_DISABLED": "Ingen faktura: valutaen er deaktivert",
+        "FAILED": "Den siste fakturaen kunne ikke opprettes. NextCRM prøver på nytt hver dag."
+      }
+    },
     "actions": {
       "issue": "Utsted",
       "cancel": "Kanseller",
@@ -1476,6 +1520,7 @@
       "saveFailed": "Kunne ikke lagre MVA-satsen",
       "deleteConfirm": "Slette denne MVA-satsen?",
       "deleted": "MVA-satsen er slettet",
+      "taxRateInUse": "En gjentakende faktura bruker denne MVA-satsen, så den kan ikke slettes. Rediger den og slå av Aktiv i stedet.",
       "deleteFailed": "Kunne ikke slette MVA-satsen"
     },
     "series": {
@@ -3173,6 +3218,7 @@
     "regenerating": "Genererer på nytt...",
     "regenerateHint": "Gjengi PDF på nytt med gjeldende firmainnstillinger",
     "activityCreated": "Faktura opprettet",
+    "activityCreatedBySchedule": "Opprettet av den gjentakende fakturaen",
     "activitySent": "Faktura sendt på e-post",
     "activityPaymentAdded": "Betaling registrert",
     "activityPaymentDeleted": "Betaling slettet",

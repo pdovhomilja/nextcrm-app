@@ -1398,6 +1398,50 @@
       "resume": "Resume reminders",
       "failed": "The reminders of this invoice could not be changed. Reload the page and try again."
     },
+    "recurring": {
+      "title": "Recurring Invoices",
+      "description": "Draft invoices that NextCRM creates by itself on fixed dates",
+      "new": "New Recurring Invoice",
+      "edit": "Edit Recurring Invoice",
+      "empty": "No recurring invoices yet",
+      "schedule": "Recurring invoice",
+      "frequency": "Repeats",
+      "startDate": "First date",
+      "endDate": "Last date (optional)",
+      "nextInvoice": "Next invoice",
+      "firstDates": "First invoices: {dates}",
+      "noDates": "No invoice would be created. The last date is before the next one.",
+      "datesFixed": "The first date and the rhythm are fixed because invoices were already created. For other dates, end this recurring invoice and create a new one.",
+      "datesInvalid": "Enter a first date, and a last date that is not before it",
+      "invoices": "Created Invoices",
+      "save": "Save",
+      "saved": "Recurring invoice saved",
+      "saveFailed": "Failed to save the recurring invoice",
+      "pause": "Pause",
+      "resume": "Resume",
+      "deleteConfirm": "Delete this recurring invoice? The invoices it created stay.",
+      "deleted": "Recurring invoice deleted",
+      "actionFailed": "The recurring invoice could not be changed. Reload the page and try again.",
+      "frequencies": {
+        "WEEKLY": "Weekly",
+        "MONTHLY": "Monthly",
+        "QUARTERLY": "Quarterly",
+        "YEARLY": "Yearly"
+      },
+      "status": {
+        "active": "Active",
+        "paused": "Paused",
+        "ended": "Ended"
+      },
+      "problems": {
+        "ACCOUNT_ARCHIVED": "Paused because the account is archived",
+        "OWNER_NO_ACCESS": "No invoice: the owner can no longer invoice this account. A manager can take it over by saving it.",
+        "TAX_RATE_INACTIVE": "No invoice: a tax rate is switched off. Choose another one.",
+        "SERIES_INACTIVE": "No invoice: the invoice series is switched off. Choose another one.",
+        "CURRENCY_DISABLED": "No invoice: the currency is disabled",
+        "FAILED": "The last invoice could not be created. NextCRM tries again every day."
+      }
+    },
     "actions": {
       "issue": "Issue",
       "cancel": "Cancel",
@@ -1476,6 +1520,7 @@
       "saveFailed": "Failed to save tax rate",
       "deleteConfirm": "Delete this tax rate?",
       "deleted": "Tax rate deleted",
+      "taxRateInUse": "A recurring invoice uses this tax rate, so it cannot be deleted. Edit it and turn off Active instead.",
       "deleteFailed": "Failed to delete tax rate"
     },
     "series": {
@@ -3173,6 +3218,7 @@
     "regenerating": "Regenerating...",
     "regenerateHint": "Re-render PDF using current company settings",
     "activityCreated": "Invoice created",
+    "activityCreatedBySchedule": "Created by the recurring invoice",
     "activitySent": "Invoice sent by email",
     "activityPaymentAdded": "Payment recorded",
     "activityPaymentDeleted": "Payment deleted",

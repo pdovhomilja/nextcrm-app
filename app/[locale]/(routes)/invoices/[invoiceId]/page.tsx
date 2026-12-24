@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
+import { getScheduleFrequency } from "../data/get-schedules";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
@@ -47,6 +49,8 @@ export default async function InvoiceDetailPage({ params }: Props) {
   const showReminders =
     invoice.type === "INVOICE" &&
     (invoice.reminderCount > 0 || invoice.remindersPaused || (await areRemindersOn()));
+
+  const scheduleFrequency = invoice.scheduleId ? await getScheduleFrequency(invoice.scheduleId) : null;
 
   return (
     <div className="space-y-6">
@@ -131,6 +135,27 @@ export default async function InvoiceDetailPage({ params }: Props) {
               </span>
               <span>{t(`pdfLanguages.${invoicePdfLanguage(invoice)}`)}</span>
             </div>
+            {invoice.scheduledFor && (
+              <div className="grid grid-cols-2 gap-2">
+                <span className="text-muted-foreground">
+                  {t("recurring.schedule")}
+                </span>
+                <span>
+                  {scheduleFrequency && (
+                    <>
+                      <Link
+                        href={`/invoices/recurring/${invoice.scheduleId}`}
+                        className="text-primary hover:underline"
+                      >
+                        {t(`recurring.frequencies.${scheduleFrequency}`)}
+                      </Link>
+                      {" · "}
+                    </>
+                  )}
+                  {invoice.scheduledFor.toISOString().slice(0, 10)}
+                </span>
+              </div>
+            )}
             {showReminders && (
               <div className="grid grid-cols-2 gap-2">
                 <span className="text-muted-foreground">

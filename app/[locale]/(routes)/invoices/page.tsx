@@ -4,7 +4,7 @@ import { getInvoiceAging, getInvoices } from "./data/get-invoices";
 import { InvoicesTable } from "./components/invoices-table";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { Plus, Repeat } from "lucide-react";
 import { AGING_BUCKETS } from "@/lib/invoices/aging";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -18,7 +18,13 @@ export default async function InvoicesPage() {
 
   return (
     <Container title={t("title")} description={t("description")}>
-      <div className="flex justify-end mb-4">
+      <div className="flex justify-end gap-2 mb-4">
+        <Button variant="outline" asChild>
+          <Link href="/invoices/recurring">
+            <Repeat className="me-2 h-4 w-4" />
+            {t("recurring.title")}
+          </Link>
+        </Button>
         <Link href="/invoices/new">
           <Button>
             <Plus className="me-2 h-4 w-4" />
