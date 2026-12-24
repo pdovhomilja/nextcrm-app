@@ -1481,6 +1481,7 @@
       }
     },
     "changedMeanwhile": "Die Rechnung wurde während der Ausstellung geändert und daher nicht ausgestellt. Laden Sie die Seite neu und stellen Sie sie erneut aus.",
+    "taxRateDeleted": "Der Steuersatz einer Position wurde gelöscht, daher wurde die Rechnung nicht ausgestellt. Bearbeiten Sie die Rechnung, prüfen Sie den Steuersatz jeder Position und speichern Sie sie.",
     "types": {
       "INVOICE": "Rechnung",
       "CREDIT_NOTE": "Gutschrift",

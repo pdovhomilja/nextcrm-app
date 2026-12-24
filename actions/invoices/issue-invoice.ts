@@ -49,6 +49,11 @@ export async function issueInvoice(raw: unknown) {
     throw new Error("Invoice must have at least one line item");
   }
 
+  // Deleting a tax rate empties it on the lines of drafts. A line saved without a rate has no VAT
+  if (invoice.lineItems.some((li) => !li.taxRateId && !new Decimal(li.lineVat.toString()).isZero())) {
+    return { error: "TAX_RATE_DELETED" as const };
+  }
+
   const settings = await prismadb.invoice_Settings.findFirst();
   if (!settings) {
     throw new Error("Invoice settings not configured. Please configure in Admin > Invoices.");

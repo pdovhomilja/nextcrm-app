@@ -181,16 +181,30 @@ describe("the lines of an issued invoice", () => {
     expect(before.lines.map((l) => l.slice(1))).toEqual(MIXED_AT_21.lines.map((l) => l.slice(1)));
   });
 
-  it("have no VAT when their rate was deleted", async () => {
+  it("are not issued without VAT when their rate was deleted, until the user decides", async () => {
     const rate = await addRate(21);
     const id = await draft([desk(rate)]);
+    const before = await stored(id);
     await deleteRate(rate);
+    expect(await issueInvoice({ invoiceId: id })).toEqual({ error: "TAX_RATE_DELETED" });
+    expect(await stored(id)).toEqual(before);
+
+    // Saved without a rate: the user wants no VAT
+    await updateInvoice(id, { lineItems: [{ ...desk(rate), taxRateId: null }] });
     await issue(id);
     expect(await stored(id)).toMatchObject({
       lines: [[null, "89.99", "0.00", "89.99"]],
       invoice: ["89.99", "0.00", "89.99"],
     });
-    expect(printed().lines).toEqual([["Desk", "0", "89.99"]]);
+  });
+
+  it("are not issued in a duplicate when the rate of the original was deleted", async () => {
+    const rate = await addRate(21);
+    const original = await draft([desk(rate)]);
+    await issue(original);
+    await deleteRate(rate);
+    const copy = (await duplicateInvoice(original)).id;
+    expect(await issueInvoice({ invoiceId: copy })).toEqual({ error: "TAX_RATE_DELETED" });
   });
 
   it("have the amounts of the new rate in a duplicate, and the original keeps its own", async () => {

@@ -1481,6 +1481,7 @@
       }
     },
     "changedMeanwhile": "Fakturaen ble endret mens den ble utstedt, og ble derfor ikke utstedt. Last inn siden på nytt og utsted den igjen.",
+    "taxRateDeleted": "MVA-satsen for en linje er slettet, og fakturaen ble derfor ikke utstedt. Rediger fakturaen, kontroller MVA-satsen på hver linje og lagre den.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Kreditnota",

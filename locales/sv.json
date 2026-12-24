@@ -1481,6 +1481,7 @@
       }
     },
     "changedMeanwhile": "Den här fakturan ändrades medan den höll på att utfärdas och utfärdades därför inte. Ladda om sidan och utfärda den igen.",
+    "taxRateDeleted": "Momssatsen för en rad har tagits bort och fakturan utfärdades därför inte. Redigera fakturan, kontrollera momssatsen på varje rad och spara den.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Kreditfaktura",
