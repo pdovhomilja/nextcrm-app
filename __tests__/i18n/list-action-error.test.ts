@@ -24,6 +24,7 @@ import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 import nb from "@/locales/nb.json";
 import sv from "@/locales/sv.json";
+import hu from "@/locales/hu.json";
 import { routing } from "@/i18n/routing";
 import uk from "@/locales/uk.json";
 
@@ -120,7 +121,7 @@ describe("listErrorText", () => {
   });
 
   it("has the lock message in every locale", () => {
-    const texts = [en, cz, de, nb, uk, ar, sv].map((messages) => messages.DataTable.errors.campaignLocked);
+    const texts = [en, cz, de, nb, uk, ar, sv, hu].map((messages) => messages.DataTable.errors.campaignLocked);
     expect(new Set(texts).size).toBe(routing.locales.length);
     expect(texts.every(Boolean)).toBe(true);
   });

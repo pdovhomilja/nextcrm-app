@@ -1140,6 +1140,7 @@ enum Language {
   nb
   ar
   sv
+  hu
 }
 
 

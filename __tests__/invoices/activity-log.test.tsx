@@ -29,6 +29,7 @@ it.each([
   ["nb", "PDF generert på nytt", "Forrige fil: <bdi>invoices/i1.pdf</bdi>", "Ny fil: <bdi>invoices/i1/v2.pdf</bdi>"],
   ["ar", "أُعيد إنشاء ملف PDF", "الملف السابق: <bdi>invoices/i1.pdf</bdi>", "الملف الجديد: <bdi>invoices/i1/v2.pdf</bdi>"],
   ["sv", "PDF genererad på nytt", "Föregående fil: <bdi>invoices/i1.pdf</bdi>", "Ny fil: <bdi>invoices/i1/v2.pdf</bdi>"],
+  ["hu", "A PDF újra elkészült", "Előző fájl: <bdi>invoices/i1.pdf</bdi>", "Új fájl: <bdi>invoices/i1/v2.pdf</bdi>"],
 ])("the history shows who regenerated a PDF, when, and both files (%s)", (locale, ...shown) => {
   const html = htmlOf(locale, {});
   for (const part of [...shown, "Jana Vzorová", "2026"]) expect(html).toContain(part);
@@ -62,6 +63,7 @@ it.each([
   ["nb", "Betaling registrert"],
   ["ar", "تم تسجيل الدفعة"],
   ["sv", "Betalning registrerad"],
+  ["hu", "A befizetés rögzítve"],
 ])("shows a payment entry in the viewer's language (%s)", (locale, label) => {
   expect(htmlOf(locale, { action: "PAYMENT_ADDED" } as object)).toContain(label);
 });
@@ -78,6 +80,7 @@ it.each([
   ["nb", "Betalingspåminnelse sendt"],
   ["ar", "أُرسل تذكير بالدفع"],
   ["sv", "Betalningspåminnelse skickad"],
+  ["hu", "Fizetési emlékeztető elküldve"],
 ])("names a payment reminder (%s)", (locale, text) => {
   expect(htmlOf(locale, { action: "REMINDER_SENT", meta: { day: 3 }, actor: null } as object)).toContain(text);
 });

@@ -75,7 +75,7 @@
     "cardTitle": "Skapa nytt konto",
     "cardDescription": "Skapa konto genom att logga in med",
     "label": "Språk",
-    "locale": "{locale, select, de {Tyska} en {Engelska} cz {Tjeckiska} uk {Ukrainska} nb {Norska} ar {Arabiska} sv {Svenska} other {Okänt}}"
+    "locale": "{locale, select, de {Tyska} en {Engelska} cz {Tjeckiska} uk {Ukrainska} nb {Norska} ar {Arabiska} sv {Svenska} hu {Ungerska} other {Okänt}}"
   },
   "CrmModuleMenuComponent": {
     "menuTitle": "Försäljning"
@@ -129,6 +129,7 @@
     "norwegian": "Norska",
     "arabic": "Arabiska",
     "swedish": "Svenska",
+    "hungarian": "Ungerska",
     "select": "Välj språk",
     "selectPlaceholder": "Välj språk...",
     "searchPlaceholder": "Sök språk...",
