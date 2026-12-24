@@ -5,6 +5,19 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.4.1...v1.5.0) (2026-12-24)
+
+
+### Added
+
+* **i18n:** add Hungarian (hu) locale ([#660](https://github.com/pdovhomilja/nextcrm-app/issues/660)) ([7929954](https://github.com/pdovhomilja/nextcrm-app/commit/7929954329b4775aaf007c42e37eac93ff0567de))
+* **invoices:** recurring invoices ([#670](https://github.com/pdovhomilja/nextcrm-app/issues/670)) ([d69c0ce](https://github.com/pdovhomilja/nextcrm-app/commit/d69c0ceeec7eb08d9b38a5c2180a01abbcdc2835))
+
+
+### Fixed
+
+* **invoices:** store the line amounts at the tax rate used when issuing ([#671](https://github.com/pdovhomilja/nextcrm-app/issues/671)) ([377ac73](https://github.com/pdovhomilja/nextcrm-app/commit/377ac7346136c134041b375c71a2e813a15bd7c8))
+
 ## [1.4.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.4.0...v1.4.1) (2026-12-23)
 
 
