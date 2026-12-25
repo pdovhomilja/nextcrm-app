@@ -13,7 +13,6 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
-import { createInvoice } from "@/actions/invoices/create-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
 import { createInvoiceSchedule, updateInvoiceSchedule } from "@/actions/invoices/invoice-schedules";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
@@ -23,6 +22,7 @@ import { POST } from "@/app/api/admin/invoices/tax-rates/route";
 import { runSchedules } from "@/lib/invoices/schedules";
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
+import { createInvoice } from "./saved-invoice";
 
 const TAG = `einvoice-${randomUUID()}`;
 const CURRENCY = "ZQE";

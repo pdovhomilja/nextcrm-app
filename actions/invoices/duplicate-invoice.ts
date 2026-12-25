@@ -7,6 +7,7 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
 import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
 import { serializeDecimals } from "@/lib/serialize-decimals";
@@ -22,7 +23,10 @@ export async function duplicateInvoice(invoiceId: string) {
 
   const source = await prismadb.invoices.findUniqueOrThrow({
     where: { id: invoiceId },
-    include: { lineItems: { orderBy: { position: "asc" } } },
+    include: {
+      lineItems: { orderBy: { position: "asc" } },
+      originalInvoice: { select: { id: true, type: true, number: true } },
+    },
   });
 
   if (
@@ -58,7 +62,8 @@ export async function duplicateInvoice(invoiceId: string) {
       bankAccount: source.bankAccount,
       iban: source.iban,
       swift: source.swift,
-      originalInvoiceId: source.id,
+      // A copied credit note corrects the same invoice. The source of the copy is in its activity
+      originalInvoiceId: creditedInvoice(source)?.id ?? null,
       subtotal: source.subtotal,
       discountTotal: source.discountTotal,
       vatTotal: source.vatTotal,

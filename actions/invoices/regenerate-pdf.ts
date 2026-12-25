@@ -33,6 +33,7 @@ export async function regenerateInvoicePdf(
           orderBy: { position: "asc" },
         },
         account: true,
+        originalInvoice: { select: { type: true, number: true } },
       },
     });
 

@@ -33,6 +33,7 @@ import { UserSearchCombobox } from "@/components/ui/user-search-combobox";
 import { updateAccount } from "@/actions/crm/accounts/update-account";
 import { getIndustries } from "@/actions/crm/get-industries";
 import { getPriceListOptions } from "@/actions/crm/price-lists/queries";
+import { annualRevenueFits, MAX_ANNUAL_REVENUE } from "@/lib/crm/accounts/types";
 import { VatCheckButton } from "./VatCheckButton";
 import { useSession } from "@/lib/auth-client";
 import { isManagerOrAdmin, mapLegacyRole } from "@/lib/authz/roles";
@@ -58,6 +59,7 @@ export function UpdateAccountForm({
   // The client session holds the stored role; legacy `member` means manager.
   const canPickPriceList = isManagerOrAdmin({ id: session?.user?.id ?? "", role: mapLegacyRole(session?.user?.role) });
   const c = useTranslations("Common");
+  const v = useTranslations("Validation");
 
   const [industries, setIndustries] = useState<any[] | null>(null);
   const [isLoadingIndustries, setIsLoadingIndustries] = useState(true);
@@ -98,7 +100,11 @@ export function UpdateAccountForm({
     description: z.string().max(1000).optional().nullable(),
     assigned_to: z.string().optional().nullable(),
     status: z.string().optional().nullable(),
-    annual_revenue: z.string().optional().nullable(),
+    annual_revenue: z
+      .string()
+      .optional()
+      .nullable()
+      .refine((value) => annualRevenueFits(value, initialData?.annual_revenue), v("tooLong", { n: MAX_ANNUAL_REVENUE })),
     member_of: z.string().max(100).optional().nullable(),
     industry: z.string().optional().nullable(),
     pricelist_id: z.string().optional().nullable(),

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { prismadb } from "@/lib/prisma";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
 import { einvoiceFields } from "@/lib/invoices/einvoice";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { InvoiceForm } from "../../components/invoice-form";
@@ -85,6 +86,7 @@ export default async function EditInvoicePage({ params }: Props) {
     publicNotes: invoice.publicNotes,
     internalNotes: invoice.internalNotes,
     pdfLanguage: invoice.pdfLanguage,
+    originalInvoice: creditedInvoice(invoice),
     accountCountry: invoice.account.billing_country,
     lineItems: invoice.lineItems.map((li) => ({
       productId: li.productId,
