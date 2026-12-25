@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.3](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.2...v1.6.3) (2026-12-24)
+
+
+### Fixed
+
+* **crm:** read prices with a decimal comma or thousands separators correctly ([#680](https://github.com/pdovhomilja/nextcrm-app/issues/680)) ([5bffb32](https://github.com/pdovhomilja/nextcrm-app/commit/5bffb32ad2e3f96fdb089ab28b1b0b05914726a3))
+
 ## [1.6.2](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.1...v1.6.2) (2026-12-24)
 
 

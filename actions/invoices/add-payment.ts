@@ -4,6 +4,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
 import { addPaymentSchema } from "@/types/invoice";
+import { lockInvoice, sumPayments } from "@/lib/invoices/payments";
 import { canAddPayment, type InvoiceStatus } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
 import { serializeDecimals } from "@/lib/serialize-decimals";
@@ -13,9 +14,10 @@ export async function addPayment(raw: unknown) {
   const input = addPaymentSchema.parse(raw);
 
   return prismadb.$transaction(async (tx) => {
+    await lockInvoice(tx, input.invoiceId);
     const invoice = await tx.invoices.findUniqueOrThrow({
       where: { id: input.invoiceId },
-      select: { status: true, createdBy: true, grandTotal: true, paidTotal: true },
+      select: { status: true, createdBy: true, grandTotal: true },
     });
 
     if (
@@ -39,9 +41,7 @@ export async function addPayment(raw: unknown) {
       },
     });
 
-    const newPaidTotal = new Decimal(invoice.paidTotal.toString()).add(
-      new Decimal(input.amount)
-    );
+    const newPaidTotal = await sumPayments(tx, input.invoiceId);
     const grandTotal = new Decimal(invoice.grandTotal.toString());
     const newBalanceDue = grandTotal.sub(newPaidTotal);
     const newStatus = newBalanceDue.lte(0) ? "PAID" : "PARTIALLY_PAID";
