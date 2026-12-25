@@ -5,6 +5,15 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.7.0...v1.7.1) (2026-12-25)
+
+
+### Fixed
+
+* **calendar:** meetings from Google belong to the user who connected the calendar ([#693](https://github.com/pdovhomilja/nextcrm-app/issues/693)) ([4cd7de2](https://github.com/pdovhomilja/nextcrm-app/commit/4cd7de283909ea7cb1534a4735c52952fbc3c578))
+* **invoices:** footer text, original invoice of credit notes, payment deletion, annual revenue length ([#694](https://github.com/pdovhomilja/nextcrm-app/issues/694)) ([36d165d](https://github.com/pdovhomilja/nextcrm-app/commit/36d165d3935c6be1e1a3c6dcc3dd99a4d30e5f80))
+* **invoices:** remind for the rest when a credit note covers a part ([#697](https://github.com/pdovhomilja/nextcrm-app/issues/697)) ([c9a2584](https://github.com/pdovhomilja/nextcrm-app/commit/c9a25848a94a8dd10e29560b6aa3b24b798e8fb5))
+
 ## [1.7.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.4...v1.7.0) (2026-12-25)
 
 
