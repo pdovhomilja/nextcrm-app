@@ -64,6 +64,7 @@ type SettingsForPdf = {
   bankName: string | null;
   iban: string | null;
   swift: string | null;
+  footerText: string | null;
 } | null;
 
 function buildSupplier(settings: SettingsForPdf): PdfParty {
@@ -160,5 +161,6 @@ export function buildInvoicePdfData(
       variableSymbol: invoice.variableSymbol ?? undefined,
     },
     publicNotes: invoice.publicNotes ?? undefined,
+    footerText: settings?.footerText ?? undefined,
   };
 }

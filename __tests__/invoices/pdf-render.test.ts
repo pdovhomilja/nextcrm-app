@@ -118,3 +118,21 @@ it("prints the logo when there is one", () => {
   expect(withLogo.images).toBeGreaterThan(0);
   expect(withLogo.text).toContain("INV-2026-0001");
 });
+
+// The words of the footer are all different, so that a lost or a repeated one shows
+const words = (count: number) => Array.from({ length: count }, (_, i) => `f${i}`).join(" ");
+
+it("prints the footer text of the settings once, at the end of the last page", () => {
+  const { text } = render({
+    lineItems: names(...Array.from({ length: 50 }, (_, i) => `Item ${i}`)), publicNotes: "Thank you", footerText: `First line\n${words(200)}`,
+  });
+  const [, last] = text.split("Page 1 of 2");
+  expect(text.match(/First line/g)).toHaveLength(1);
+  expect(last).toMatch(/Item 49[^]*Grand Total[^]*Thank you\s+First line\s+f0 f1 [^]*f199\s+Page 2 of 2/);
+}, 30_000);
+
+it("continues a footer text that does not fit on the page on the next one", () => {
+  const { text } = render({ footerText: Array.from({ length: 200 }, (_, i) => `f${i}`).join("\n") });
+  expect(text.match(/\bf\d+\b/g)).toEqual(Array.from({ length: 200 }, (_, i) => `f${i}`));
+  expect(text).toContain("Page 2 of");
+}, 30_000);
