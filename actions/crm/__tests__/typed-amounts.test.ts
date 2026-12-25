@@ -33,6 +33,8 @@ import { createNewContract } from "@/actions/crm/contracts/create-new-contract";
 import { updateContract } from "@/actions/crm/contracts/update-contract";
 import { assignProduct } from "@/actions/crm/account-products/assign-product";
 import { updateAssignment } from "@/actions/crm/account-products/update-assignment";
+import { createOpportunity } from "@/actions/crm/opportunities/create-opportunity";
+import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 
 const db = prismadb as unknown as Record<string, Record<"findUnique" | "findFirst" | "create" | "update", jest.Mock>>;
 const REFUSED = "Zadejte jen číslo bez oddělovačů tisíců, například 1250,50.";
@@ -109,4 +111,32 @@ it("keeps empty fields as before: no cost, no custom price, the price of the cat
   db.crm_Products.findUnique.mockResolvedValueOnce({ id: "p", name: "Widget", sku: null, status: "ACTIVE", deletedAt: null, unit_price: 750 });
   await addOpportunityLineItem({ ...line, opportunityId: "o", productId: "p", unit_price: "" } as never);
   expect(db.crm_OpportunityLineItems.create.mock.calls[0][0].data).toMatchObject({ unit_price: 750, line_total: 1500 });
+});
+
+describe.each([
+  ["new", createOpportunity, { name: "Deal" }, "create"],
+  ["edited", updateOpportunity, { id: "row", name: "Deal" }, "update"],
+] as const)("%s opportunity", (_, action, rest, write) => {
+  const send = (amounts: object) => action({ ...rest, ...amounts } as never);
+  const saved = () => db.crm_Opportunities[write].mock.calls.map(([args]) => [args.data.budget, args.data.expected_revenue]);
+
+  it.each([
+    ["12,50", 12.5], ["1.250,00", 1250], ["1,250.00", 1250], ["1\u00a0250,00", 1250], ["1250.50", 1250.5], ["0", 0], ["0,00", 0], ["-1.250,00", -1250],
+  ])("saves %j as %d", async (text, amount) => {
+    expect((await send({ budget: text, expected_revenue: "7" })).error).toBeUndefined();
+    expect((await send({ budget: "7", expected_revenue: text })).error).toBeUndefined();
+    expect(saved()).toEqual([[amount, 7], [7, amount]]);
+  });
+
+  it.each(["1,250", "1.250", "12abc", "abc"])("refuses %j, says in Czech how to write it and saves nothing", async (text) => {
+    await expect(send({ budget: text, expected_revenue: "7" })).resolves.toEqual({ error: REFUSED });
+    await expect(send({ budget: "7", expected_revenue: text })).resolves.toEqual({ error: REFUSED });
+    expect(saved()).toEqual([]);
+  });
+
+  it("does not write an empty or missing amount: a new deal gets 0, an edited one keeps what it had", async () => {
+    await send({ budget: "", expected_revenue: "" });
+    await send({});
+    expect(saved()).toEqual([[undefined, undefined], [undefined, undefined]]);
+  });
 });

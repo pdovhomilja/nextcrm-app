@@ -24,7 +24,7 @@ export type OpportunityCreateInput = Omit<OpportunityInput, "status"> & { name: 
 export const OPPORTUNITY_ERROR_CODES = ["notFound", "forbidden", "blocked"] as const;
 export type OpportunityErrorCode = (typeof OPPORTUNITY_ERROR_CODES)[number];
 
-/** Domain error; each caller maps the code to its own response. "blocked" carries the reason: the approval gate's, or why a deal cannot be won. */
+/** Domain error; each caller maps the code to its own response. "blocked" carries the reason: the approval gate's, why a deal cannot be won, or how to write an amount. */
 export class OpportunityError extends Error {
   constructor(public readonly code: OpportunityErrorCode, message?: string) {
     super(message ?? code);

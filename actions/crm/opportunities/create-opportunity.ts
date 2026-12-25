@@ -1,6 +1,6 @@
 "use server";
 import * as svc from "@/lib/crm/opportunities/service";
-import { runOpportunityAction } from "./run";
+import { readAmount, runOpportunityAction } from "./run";
 
 export const createOpportunity = async (data: {
   account?: string;
@@ -40,14 +40,14 @@ export const createOpportunity = async (data: {
     const opportunity = await svc.createOpportunity(user, {
       account: account || undefined,
       assigned_to: assigned_to || undefined,
-      budget: budget ? parseFloat(budget) : undefined,
+      budget: await readAmount(budget),
       campaign: campaign || undefined,
       close_date,
       delivery_deadline,
       contact: contact || undefined,
       currency: currency || undefined,
       description: description || undefined,
-      expected_revenue: expected_revenue ? parseFloat(expected_revenue) : undefined,
+      expected_revenue: await readAmount(expected_revenue),
       name,
       next_step: next_step || undefined,
       sales_stage: sales_stage || undefined,
