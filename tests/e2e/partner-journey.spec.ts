@@ -72,6 +72,7 @@ test.describe.serial("partner journey", () => {
   test.afterAll(async () => {
     const accounts = { OR: [{ id: { in: Object.values(ACC) } }, { partnerUserId: U.A }] };
     const accountIds = (await db.crm_Accounts.findMany({ where: accounts, select: { id: true } })).map((a) => a.id);
+    await db.invoice_Activity.deleteMany({ where: { invoice: { accountId: { in: accountIds } } } });
     await db.invoices.deleteMany({ where: { accountId: { in: accountIds } } });
     await db.crm_Orders.deleteMany({ where: { accountId: { in: accountIds } } });
     await db.numberSeries.deleteMany({ where: { name: name("series") } });

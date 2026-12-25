@@ -24,7 +24,7 @@ export default async function sendEmail(
 
   try {
     await transporter.sendMail(emailOptions);
-    console.log(`Email sent to ${emailOptions.to}`);
+    console.log("Email sent");
     return true;
   } catch (error: any | Error) {
     // Not the error's text: it can hold the recipient's address and the server's answer.
