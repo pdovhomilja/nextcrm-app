@@ -36,11 +36,10 @@ export async function matchCounterparty(emails: string[], scopeUser?: AuthzUser)
     const links: EntityLink[] = [{ entityType: "contact", entityId: contact.id }];
     const accountReadable =
       contact.accountsIDs &&
-      (!scopeUser ||
-        (await prismadb.crm_Accounts.findFirst({
-          where: { id: contact.accountsIDs, ...accountReadScopeWhere(scopeUser) },
-          select: { id: true },
-        })));
+      (await prismadb.crm_Accounts.findFirst({
+        where: within({ id: contact.accountsIDs, deletedAt: null }, accountReadScopeWhere),
+        select: { id: true },
+      }));
     if (contact.accountsIDs && accountReadable) {
       links.push({ entityType: "account", entityId: contact.accountsIDs });
       const open = await prismadb.crm_Opportunities.findMany({

@@ -17,7 +17,10 @@ const leads = prismadb.crm_Leads.findFirst as jest.Mock;
 const opps = prismadb.crm_Opportunities.findMany as jest.Mock;
 const accounts = prismadb.crm_Accounts.findFirst as jest.Mock;
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  accounts.mockResolvedValue({ id: "a1" });
+});
 
 describe("matchCounterparty", () => {
   it("returns [] for empty input without querying", async () => {

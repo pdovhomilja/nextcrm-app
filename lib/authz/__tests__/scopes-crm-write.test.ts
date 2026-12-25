@@ -129,7 +129,9 @@ describe("line-item wrappers delegate to the parent write assert", () => {
       select: { opportunityId: true },
     });
     // parent write assert ran against the resolved opportunityId
-    expect(prismadb.crm_Opportunities.findFirst).toHaveBeenCalled();
+    expect(prismadb.crm_Opportunities.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ id: "opp1" }) })
+    );
   });
 
   it("opportunity line-item: throws when the line item does not exist", async () => {
@@ -149,7 +151,9 @@ describe("line-item wrappers delegate to the parent write assert", () => {
       where: { id: "cli1" },
       select: { contractId: true },
     });
-    expect(prismadb.crm_Contracts.findFirst).toHaveBeenCalled();
+    expect(prismadb.crm_Contracts.findFirst).toHaveBeenCalledWith(
+      expect.objectContaining({ where: expect.objectContaining({ id: "ct1" }) })
+    );
   });
 
   it("contract line-item: throws when the line item does not exist", async () => {

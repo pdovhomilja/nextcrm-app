@@ -42,27 +42,28 @@ You can edit and delete activities you created. Managers and admins can edit and
 
 After you connect Google Calendar in your profile (see [Profile and settings](/docs/users/profile#calendar)), NextCRM reads your calendar every 15 minutes.
 
-For each event, NextCRM looks at the attendees' email addresses:
+For each event, NextCRM looks at the attendees' email addresses (meeting rooms do not count):
 
 1. If an attendee matches a contact, the event becomes a **Meeting** activity on that contact and on the contact's company. If the company has exactly one active opportunity, the meeting is linked to it as well.
 2. Otherwise, if an attendee matches a campaign target, the meeting is linked to the target.
 3. Otherwise, if an attendee matches a lead, the meeting is linked to the lead.
 
-Only contacts, companies, opportunities, targets and leads you can see are matched. Events with no matching attendee are skipped. If the same event already came in through another user's calendar, your copy does not change that user's activity. When an event is moved or its length changes in Google Calendar, the activity date and duration follow. When it is cancelled, the activity status changes to **Cancelled**.
+Only contacts, companies, opportunities, targets and leads you can see are matched. Events with no matching attendee are skipped. The meeting is yours, also when your Google address differs from your NextCRM login, so you can edit it and delete it. If the same event already came in through another user's calendar, your copy does not change that user's activity. When an event is moved or its length changes in Google Calendar, the activity date and duration follow. When it is cancelled, the activity status changes to **Cancelled**.
 
 ### Two-way sync
 
 With **Enable two-way sync** turned on in your profile, meetings also flow the other way:
 
 - When you log a **Meeting** activity with a future date, NextCRM creates the event in your Google Calendar. The linked contact (or target, or lead) is added as an attendee and **receives an invitation from Google**.
-- When you change the meeting's title, notes, date, or duration, the Google event is updated and attendees get an updated invitation.
+- When you change the title, notes, date, or duration of a meeting you logged in NextCRM, the Google event is updated and attendees get an updated invitation.
+- A meeting that came from Google Calendar keeps its title and description in Google. Only a new date or duration is sent there; a new title and your notes stay in NextCRM. If you set such a meeting from **Cancelled** back to **Scheduled**, NextCRM creates a new Google event, and that one gets the title and the notes.
 - When you delete the meeting activity, the Google event is cancelled and attendees are notified.
 
 <Callout type="warn">
 Two-way sync sends real invitations to your customers. Check the date and the linked contact before you save a meeting.
 </Callout>
 
-NextCRM does not push meetings dated in the past, and it does not change events that someone else organized.
+NextCRM does not push meetings dated in the past, and it does not change events that someone else organized. If you delete or cancel such a meeting in NextCRM, it is removed from your own Google Calendar; the organizer's event stays.
 
 ## Company tasks
 

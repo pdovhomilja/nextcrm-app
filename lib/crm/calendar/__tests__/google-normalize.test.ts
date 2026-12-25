@@ -28,7 +28,6 @@ describe("normalizeGoogleEvent", () => {
       connectionId: "conn1",
       title: "Client sync",
       counterpartyEmails: ["jane@client.com"],
-      hostEmail: "rep@example.com",
       status: "scheduled",
     });
     expect((res as { startAt: Date }).startAt.toISOString()).toBe("2026-07-21T08:00:00.000Z");
@@ -47,6 +46,16 @@ describe("normalizeGoogleEvent", () => {
       ],
     });
     expect(normalizeGoogleEvent(declined, OPTS)).toEqual({ skip: "declined" });
+  });
+
+  it("does not count a meeting room as somebody the rep meets", () => {
+    const room = { email: "c_188room@resource.calendar.google.com", resource: true, responseStatus: "accepted" };
+    expect(normalizeGoogleEvent(ev({ attendees: [room, { email: "jane@client.com" }] }), OPTS)).toMatchObject({
+      counterpartyEmails: ["jane@client.com"],
+    });
+    expect(normalizeGoogleEvent(ev({ attendees: [room, { email: "colleague@example.com" }] }), OPTS)).toEqual({
+      skip: "no-counterparty",
+    });
   });
 
   it("skips internal meetings (same-domain attendees only)", () => {
