@@ -36,6 +36,9 @@ export const REASONS = {
   cancelled: "Cancelled by user",
 } as const;
 
+/** A run that is still searching. All attempts of a run fit in an hour; an older row was left behind by a job that died. */
+export const stillRunning = () => ({ status: "RUNNING" as const, updatedAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } });
+
 /** A contact person of a target who is on running since before this was left behind by a job that died, and may be started again. */
 export const leftBehindBefore = () => new Date(Date.now() - 24 * 60 * 60 * 1000);
 
