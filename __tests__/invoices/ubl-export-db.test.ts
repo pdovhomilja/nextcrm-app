@@ -8,7 +8,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn(async () => (session
 jest.mock("@/actions/get-user", () => ({ getUser: jest.fn(async () => session) }));
 jest.mock("@/lib/invoices/fx", () => ({ fetchFxRate: jest.fn(async () => 1) }));
 jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: jest.fn(async () => Buffer.from("pdf")) }));
-jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: jest.fn(async () => "invoices/test.pdf") }));
+jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: jest.fn(async () => "invoices/test.pdf"), getInvoiceLogo: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
 import JSZip from "jszip";
@@ -18,6 +18,7 @@ import { createInvoice } from "@/actions/invoices/create-invoice";
 import { exportInvoicesUbl } from "@/actions/invoices/export-invoices-ubl";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { GET } from "@/app/api/invoices/[invoiceId]/ubl/route";
+import { deleteInvoices } from "./delete-invoices";
 import { prismadb } from "@/lib/prisma";
 
 const TAG = `ubl-${randomUUID()}`;
@@ -51,7 +52,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await prismadb.invoices.deleteMany({ where: { accountId } });
+  await deleteInvoices({ accountId });
   await prismadb.invoice_TaxRates.deleteMany({ where: { name: TAG } });
   await prismadb.invoice_Series.delete({ where: { id: seriesId } });
   await prismadb.crm_Accounts.delete({ where: { id: accountId } });
