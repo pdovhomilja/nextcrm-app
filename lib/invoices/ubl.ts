@@ -78,11 +78,15 @@ const hasVatPrefix = (vatId: string) => [...COUNTRY_CODES, "EL", "XI"].includes(
 // XML 1.0 has no way to write these, not even escaped
 const NOT_IN_XML = new RegExp("[^\\t\\n\\r\\u0020-\\uD7FF\\uE000-\\uFFFD\\u{10000}-\\u{10FFFF}]", "gu");
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
-const escape = (text: string) => text.replace(NOT_IN_XML, "").replace(/[&<>"]/g, (char) => ESCAPES[char]);
+const escape = (text: string) => text.replace(/[&<>"]/g, (char) => ESCAPES[char]);
+/** The text as the file has it, or null when nothing is left of it. */
+const clean = (text: string | null | undefined) => text?.replace(NOT_IN_XML, "").trim() || null;
+
+const NOTE_CODE = new RegExp("^([^#]*#)((?:[^#\\r]|\\r\\n?){3}#)", "u");
 
 /** An element with text, or nothing without a text. */
 function text(name: string, value: string | null | undefined, attribute?: [string, string]): string {
-  const content = escape(value?.trim() ?? "");
+  const content = escape(clean(value) ?? "");
   return content && `<${name}${attribute ? ` ${attribute[0]}="${escape(attribute[1])}"` : ""}>${content}</${name}>`;
 }
 /** An element with elements, or nothing without any. */
@@ -144,7 +148,7 @@ export function buildInvoiceUbl(
       unitPrice: decimal(li.unitPrice),
       discountPercent: decimal(li.discountPercent),
       taxRate: decimal(li.taxRateSnapshot), // issuing leaves it empty on a line without a tax rate, which has no VAT
-      exemptionReason: withReason ? li.exemptionReason?.trim() || null : null,
+      exemptionReason: withReason ? clean(li.exemptionReason) : null,
       vatexCode: withReason ? li.vatexCode : null,
     };
   });
@@ -152,30 +156,32 @@ export function buildInvoiceUbl(
   const notSubjectToVat = categories.has("O");
 
   const seller: Party = {
-    name: settings?.companyName?.trim(),
+    name: clean(settings?.companyName),
     street: settings?.companyAddress,
     city: settings?.companyCity,
     zip: settings?.companyZip,
     country: settings?.companyCountry,
     // BR-O-02 forbids the VAT IDs on an invoice that is not subject to VAT
-    vat_id: notSubjectToVat ? null : settings?.companyVatId?.trim(),
-    tax_id: settings?.companyTaxId?.trim(),
-    registration_id: settings?.companyRegNo?.trim(),
+    vat_id: notSubjectToVat ? null : clean(settings?.companyVatId),
+    tax_id: clean(settings?.companyTaxId),
+    registration_id: clean(settings?.companyRegNo),
   };
   check(seller.name, { code: "SELLER_NAME" }); // BR-06
   check(countryCode(seller.country), { code: "SELLER_COUNTRY" }); // BR-09
   if (seller.vat_id) check(hasVatPrefix(seller.vat_id), { code: "SELLER_VAT_PREFIX" }); // BR-CO-09
   else if (categories.has("G")) check(false, { code: "SELLER_VAT_ID" }); // BR-G-02
-  else if (!notSubjectToVat && !seller.tax_id) check(false, { code: "SELLER_TAX_ID" }); // BR-S-02, BR-Z-02, BR-E-02, BR-AE-02
-  else check(seller.registration_id, { code: "SELLER_REG_NO" }); // BR-CO-26
+  else {
+    check(notSubjectToVat || seller.tax_id, { code: "SELLER_TAX_ID" }); // BR-S-02, BR-Z-02, BR-E-02, BR-AE-02
+    check(seller.registration_id, { code: "SELLER_REG_NO" }); // BR-CO-26
+  }
 
   const snapshot = (invoice.billingSnapshot ?? {}) as Party;
   const buyer: Party = {
     ...snapshot,
-    name: snapshot.name?.trim(),
-    vat_id: notSubjectToVat ? null : snapshot.vat_id?.trim(),
+    name: clean(snapshot.name),
+    vat_id: notSubjectToVat ? null : clean(snapshot.vat_id),
     tax_id: null,
-    registration_id: snapshot.registration_id?.trim(),
+    registration_id: clean(snapshot.registration_id),
   };
   check(buyer.name, { code: "BUYER_NAME" }); // BR-07
   check(countryCode(buyer.country), { code: "BUYER_COUNTRY" }); // BR-11
@@ -184,7 +190,7 @@ export function buildInvoiceUbl(
 
   lines.forEach((li, index) => {
     const at = { line: index + 1, item: li.description };
-    check(li.description.trim(), { code: "LINE_NAME", ...at }); // BR-25
+    check(clean(li.description), { code: "LINE_NAME", ...at }); // BR-25
     check(li.unitCode, { code: "LINE_UNIT", ...at }); // BR-23
     check(li.vatCategory, { code: "LINE_CATEGORY", ...at }); // BR-CO-04
     const problem = vatProblem(li, li.taxRate);
@@ -240,19 +246,22 @@ export function buildInvoiceUbl(
 
   const isCreditNote = invoice.type === "CREDIT_NOTE";
   const kind = isCreditNote ? "CreditNote" : "Invoice";
-  const note = text("cbc:Note", invoice.publicNotes);
+  // BR-CL-08: three characters between the first two # are read as a subject code, as in "Orders #45 #46". With a space
+  // after the first # they are four. The parser reads \r\n as one character
+  const note = text("cbc:Note", clean(invoice.publicNotes)?.replace(NOTE_CODE, "$1 $2"));
   const issueDate = day(invoice.issueDate);
   const taxPointDate = day(invoice.taxableSupplyDate) === issueDate ? "" : text("cbc:TaxPointDate", day(invoice.taxableSupplyDate));
 
   // The IBAN is where the customer pays, so a credit note does not have it. 30 is a credit transfer, 1 "not defined"
-  const iban = isCreditNote ? null : (invoice.iban ?? settings?.iban)?.replace(/\s/g, "");
+  const bank = invoice.iban ? invoice : settings; // as on the PDF
+  const iban = isCreditNote ? null : clean(bank?.iban)?.replace(/\s/g, "");
   const paymentDetails =
     (isCreditNote ? text("cbc:PaymentDueDate", day(invoice.dueDate)) : "") +
     text("cbc:PaymentID", invoice.variableSymbol) +
     group(
       "cac:PayeeFinancialAccount",
       text("cbc:ID", iban),
-      iban ? group("cac:FinancialInstitutionBranch", text("cbc:ID", invoice.swift ?? settings?.swift)) : "",
+      iban ? group("cac:FinancialInstitutionBranch", text("cbc:ID", bank?.swift)) : "",
     );
 
   // Duplicating also fills in originalInvoice, so it counts only from a credit note to an invoice

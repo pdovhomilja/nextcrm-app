@@ -1520,7 +1520,7 @@
     "fromTaxRate": "Podle sazby DPH",
     "exemptionReason": "Důvod osvobození",
     "vatexCode": "Kód VATEX (nepovinný)",
-    "vatexInvalid": "Kód VATEX má tvar například VATEX-EU-132-1B",
+    "vatexInvalid": "Tento kód není v oficiálním seznamu VATEX. Zkontrolujte, zda v něm není překlep; platný kód je například VATEX-EU-132-1B.",
     "units": {
       "C62": "jednotka",
       "H87": "kus",
@@ -1548,7 +1548,7 @@
       "O": "Není předmětem DPH"
     },
     "notExported": "Pro tuto fakturu nelze vytvořit soubor UBL",
-    "issuedHint": "Vystavenou fakturu nelze změnit. Doplňte chybějící údaj u firmy, produktu nebo sazby DPH, aby ho měly další faktury. U této faktury můžete tlačítkem Duplikovat vystavit opravenou kopii a původní fakturu zrušit dobropisem. Nejdřív se poraďte s účetní.",
+    "issuedHint": "Vystavenou fakturu nelze změnit. Tlačítkem Duplikovat můžete vystavit opravenou kopii a původní fakturu zrušit dobropisem, nejdřív se ale poraďte s účetní. Než kopii vystavíte, doplňte chybějící údaj u firmy nebo sazby DPH. Prázdná měrná jednotka zůstane prázdná i v kopii a v opakovaných fakturách, nastavte ji proto přímo u jejich položek. Jednotka u produktu se doplní jen do položek, které vyberete později.",
     "export": {
       "button": "Export UBL",
       "description": "Pro každou fakturu vystavenou v tomto období jeden soubor UBL (EN 16931), vše v jednom souboru ZIP. Koncepty se neexportují.",
@@ -1558,7 +1558,7 @@
       "files": "Stažené soubory: {count}",
       "leftOut": "Vynechané faktury: {count}",
       "empty": "V tomto období nebyla vystavena žádná faktura.",
-      "failed": "Export se nezdařil. Zkuste kratší období."
+      "failed": "Export se nezdařil. Zkuste to znovu."
     },
     "problems": {
       "PROFORMA": "Zálohová faktura není daňový doklad, a proto nemá soubor UBL.",

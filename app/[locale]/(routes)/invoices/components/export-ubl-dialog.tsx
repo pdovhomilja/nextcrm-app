@@ -18,7 +18,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { exportInvoicesUbl } from "@/actions/invoices/export-invoices-ubl";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
-import { IssuedInvoiceHint, saveFile, UblProblems } from "./ubl-problems";
+import { downloadBlob } from "@/lib/spreadsheet/export-targets";
+import { IssuedInvoiceHint, UblProblems } from "./ubl-problems";
 
 /** The first and the last day of the previous month, the one that is usually handed over. */
 function lastMonth() {
@@ -45,7 +46,7 @@ export function ExportUblDialog() {
       const { zip, ...rest } = await exportInvoicesUbl(range);
       if (zip) {
         const bytes = Uint8Array.from(atob(zip), (char) => char.charCodeAt(0));
-        saveFile(new Blob([bytes], { type: "application/zip" }), `invoices-ubl-${range.from}-${range.to}.zip`);
+        downloadBlob(new Blob([bytes], { type: "application/zip" }), `invoices-ubl-${range.from}-${range.to}.zip`);
       }
       setResult(rest);
     } catch {

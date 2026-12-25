@@ -30,12 +30,3 @@ export function IssuedInvoiceHint({ problems }: { problems: UblProblem[] }) {
   const t = useTranslations("EInvoice");
   return problems.some(isOnInvoice) ? <p className="text-sm text-muted-foreground">{t("issuedHint")}</p> : null;
 }
-
-export function saveFile(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
-}

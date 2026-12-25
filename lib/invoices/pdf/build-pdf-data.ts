@@ -127,6 +127,9 @@ export function buildInvoicePdfData(
     }))
   ).vatBreakdown;
 
+  // Never the IBAN of one with the BIC of the other
+  const bank = invoice.iban ? invoice : settings;
+
   return {
     type: invoice.type as InvoicePdfData["type"],
     number: invoice.number,
@@ -151,9 +154,9 @@ export function buildInvoicePdfData(
     grandTotal: String(invoice.grandTotal),
     vatBreakdown,
     payment: {
-      bankName: invoice.bankName ?? settings?.bankName ?? undefined,
-      iban: invoice.iban ?? settings?.iban ?? undefined,
-      swift: invoice.swift ?? settings?.swift ?? undefined,
+      bankName: bank?.bankName ?? undefined,
+      iban: bank?.iban ?? undefined,
+      swift: bank?.swift ?? undefined,
       variableSymbol: invoice.variableSymbol ?? undefined,
     },
     publicNotes: invoice.publicNotes ?? undefined,

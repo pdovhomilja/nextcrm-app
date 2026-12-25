@@ -1520,7 +1520,7 @@
     "fromTaxRate": "Fra MVA-satsen",
     "exemptionReason": "Fritaksgrunn",
     "vatexCode": "VATEX-kode (valgfri)",
-    "vatexInvalid": "En VATEX-kode ser for eksempel slik ut: VATEX-EU-132-1B",
+    "vatexInvalid": "Denne koden finnes ikke i den offisielle VATEX-listen. Se etter skrivefeil; en gyldig kode er for eksempel VATEX-EU-132-1B.",
     "units": {
       "C62": "enhet",
       "H87": "stykk",
@@ -1548,7 +1548,7 @@
       "O": "Utenfor MVA-området"
     },
     "notExported": "Ingen UBL-fil for denne fakturaen",
-    "issuedHint": "En utstedt faktura kan ikke endres. Legg inn det som mangler, på firmaet, produktet eller MVA-satsen, slik at senere fakturaer har det. For denne fakturaen kan du utstede en rettet kopi med Dupliser og kreditere originalen med en kreditnota. Spør regnskapsføreren først.",
+    "issuedHint": "En utstedt faktura kan ikke endres. Du kan utstede en rettet kopi med Dupliser og kreditere originalen med en kreditnota; spør regnskapsføreren først. Legg inn det som mangler, på firmaet eller MVA-satsen før du utsteder kopien. En tom enhet forblir tom i kopien og i gjentakende fakturaer: angi den på linjene der. Enheten på produktet fylles bare inn på linjer du velger senere.",
     "export": {
       "button": "Eksporter UBL",
       "description": "Én UBL-fil (EN 16931) for hver faktura som er utstedt i denne perioden, samlet i én ZIP-fil. Utkast er ikke med.",
@@ -1558,7 +1558,7 @@
       "files": "Nedlastede filer: {count}",
       "leftOut": "Utelatt: {count}",
       "empty": "Ingen fakturaer ble utstedt i denne perioden.",
-      "failed": "Eksporten mislyktes. Prøv en kortere periode."
+      "failed": "Eksporten mislyktes. Prøv igjen."
     },
     "problems": {
       "PROFORMA": "En proforma er ikke en avgiftsfaktura, og har derfor ingen UBL-fil.",

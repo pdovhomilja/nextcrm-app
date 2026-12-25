@@ -15,7 +15,7 @@ const SETTINGS: UblSettings = {
 
 const EMPTY = { vatCategory: null, exemptionReason: null, vatexCode: null };
 const S21 = { rate: 21, vatCategory: "S" };
-const EXEMPT = { rate: 0, vatCategory: "E", exemptionReason: "Insurance, Art. 135", vatexCode: "VATEX-EU-135-1A" };
+const EXEMPT = { rate: 0, vatCategory: "E", exemptionReason: "Insurance, Art. 135", vatexCode: "VATEX-EU-135-1" };
 
 type LineFields = {
   description?: string; quantity?: number | string; unitPrice?: number | string; discountPercent?: number | string;
@@ -72,10 +72,13 @@ function invoice(lines: LineFields[], fields: Partial<UblInvoice> & { paid?: str
   };
 }
 
-const list = (node: any): any[] => (node === undefined ? [] : Array.isArray(node) ? node : [node]);
-const val = (node: any): string => (typeof node === "object" ? node["#"] : node);
-const amount = (node: any) => new Decimal(val(node));
-const sum = (nodes: any[]) => nodes.reduce((total, node) => total.add(val(node)), new Decimal(0));
+/** An element: its text, or what is in it. A repeated one is an array, which only `list` reads. */
+type Xml = string & { [name: string]: Xml };
+
+const list = (node: Xml | undefined): Xml[] => (node === undefined ? [] : Array.isArray(node) ? node : [node]);
+const val = (node: Xml | string): string => (typeof node === "object" ? node["#"] : node);
+const amount = (node: Xml) => new Decimal(val(node));
+const sum = (nodes: Xml[]) => nodes.reduce((total, node) => total.add(val(node)), new Decimal(0));
 
 // The order of the UBL 2.1 schemas, as listed on docs.peppol.eu (elements we never write are left out)
 const ROOT_ORDER = {
@@ -111,7 +114,7 @@ const ORDER: Record<string, string[]> = {
   "cac:AllowanceCharge": ["cbc:ChargeIndicator", "cbc:Amount", "cbc:BaseAmount"],
 };
 
-function checkOrder(node: any, order: string[], name: string) {
+function checkOrder(node: Xml, order: string[], name: string) {
   const children = Object.keys(node).filter((key) => !key.startsWith("@") && key !== "#");
   expect([name, children]).toEqual([name, order.filter((key) => children.includes(key))]);
   for (const child of children) {
@@ -120,10 +123,10 @@ function checkOrder(node: any, order: string[], name: string) {
 }
 
 /** Parses the file, which must be well-formed, and checks the rules that hold for every invoice. */
-function checked(source: UblInvoice, settings = SETTINGS): any {
+function checked(source: UblInvoice, settings = SETTINGS): Xml {
   const result = buildInvoiceUbl(source, settings);
   if ("problems" in result) throw new Error(JSON.stringify(result.problems));
-  const document = convert(result.xml, { format: "object" }) as any;
+  const document = convert(result.xml, { format: "object" }) as unknown as Xml;
   const kind = document.Invoice ? "Invoice" : "CreditNote";
   const doc = document[kind];
   checkOrder(doc, ROOT_ORDER[kind], kind);
@@ -165,7 +168,7 @@ function checked(source: UblInvoice, settings = SETTINGS): any {
   eq(amount(totals["cbc:PayableAmount"]), amount(totals["cbc:TaxInclusiveAmount"]).sub(val(totals["cbc:PrepaidAmount"] ?? "0"))); // BR-CO-16
   if (kind === "Invoice" && amount(totals["cbc:PayableAmount"]).gt(0)) expect(doc["cbc:DueDate"]).toBeTruthy(); // BR-CO-25
 
-  const group = (category: any) => `${category["cbc:ID"]} ${category["cbc:Percent"]}`;
+  const group = (category: Xml) => `${category["cbc:ID"]} ${category["cbc:Percent"]}`;
   const inGroup = (key: string) => lines.filter((l) => group(l["cac:Item"]["cac:ClassifiedTaxCategory"]) === key);
   const groups = subtotals.map((s) => group(s["cac:TaxCategory"]));
   expect(new Set(groups).size).toBe(groups.length); // BR-CO-18, BR-S-01, BR-Z-01, BR-E-01…: each group once
@@ -254,6 +257,13 @@ it("takes the bank account of the invoice before the one of the settings", () =>
   const means = checked(invoice([S21], { iban: "SK3112000000198742637541", swift: "TATRSKBX" }))["cac:PaymentMeans"];
   expect(means["cac:PayeeFinancialAccount"]).toEqual({
     "cbc:ID": "SK3112000000198742637541", "cac:FinancialInstitutionBranch": { "cbc:ID": "TATRSKBX" },
+  });
+  // Never the IBAN of one with the BIC of the other
+  expect(checked(invoice([S21], { iban: "SK3112000000198742637541" }))["cac:PaymentMeans"]["cac:PayeeFinancialAccount"]).toEqual({
+    "cbc:ID": "SK3112000000198742637541",
+  });
+  expect(checked(invoice([S21], { swift: "TATRSKBX" }))["cac:PaymentMeans"]["cac:PayeeFinancialAccount"]).toEqual({
+    "cbc:ID": "CZ6508000000192000145399", "cac:FinancialInstitutionBranch": { "cbc:ID": "GIBACZPX" },
   });
   // BR-49, BR-61: without an account it is no credit transfer
   const none = { ...SETTINGS, iban: null, swift: null };
@@ -381,6 +391,19 @@ it("writes any text as text", () => {
   expect(xml).toContain("<cbc:ID>1&amp;&lt;2&gt;</cbc:ID>");
 });
 
+it.each([
+  ["Orders #45 #46", "Orders # 45 #46"],
+  ["#1, #2, #3", "# 1, #2, #3"],
+  ["#4\r\n5#", "# 4\r\n5#"], // read as #4\n5#
+  ["#AAA# Hello", "# AAA# Hello"], // the code would be valid, but the user has not chosen one
+  ["#😀ab#", "# 😀ab#"],
+  ["Order #45", "Order #45"],
+  ["Orders #1234 #46 #47", "Orders #1234 #46 #47"], // only the first two # count
+])("keeps the note %j from being read as a subject code (BR-CL-08)", (publicNotes, written) => {
+  const { xml } = buildInvoiceUbl(invoice([S21], { publicNotes }), SETTINGS) as { xml: string };
+  expect(xml).toContain(`<cbc:Note>${written}</cbc:Note>`);
+});
+
 it("leaves out a reason that its category cannot have (BR-S-10, BR-Z-10)", () => {
   checked(invoice([{ ...S21, exemptionReason: "Left over" }, S21, { rate: 0, vatCategory: "Z", vatexCode: "VATEX-EU-G" }]));
 });
@@ -411,11 +434,14 @@ describe("missing data", () => {
   it("a due date while something is left to pay (BR-CO-25), and the name of an item (BR-25)", () => {
     expect(codes(invoice([S21], { dueDate: null }))).toEqual(["DUE_DATE"]);
     checked(invoice([S21], { dueDate: null, paid: "121" }));
+    expect(codes(invoice([{ ...S21, description: "\u0001 \u0002" }]))).toEqual(["LINE_NAME"]); // nothing left in XML
+    expect(codes(invoice([{ ...EXEMPT, exemptionReason: "\u0001", vatexCode: null }]))).toEqual(["LINE_REASON"]);
+    expect(codes(invoice([S21]), { ...SETTINGS, companyName: "\u0001" })).toEqual(["SELLER_NAME"]);
     expect(problems(invoice([{ ...S21, description: " " }]))).toEqual([{ code: "LINE_NAME", line: 1, item: " " }]);
   });
 
   it("without any settings", () => {
-    expect(codes(invoice([S21]), null)).toEqual(["SELLER_NAME", "SELLER_COUNTRY", "SELLER_TAX_ID"]);
+    expect(codes(invoice([S21]), null)).toEqual(["SELLER_NAME", "SELLER_COUNTRY", "SELLER_TAX_ID", "SELLER_REG_NO"]);
   });
 
   it("a tax ID stands in for the VAT ID, but not for an export (BR-E-02, BR-G-02, BR-CO-26)", () => {

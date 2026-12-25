@@ -55,7 +55,7 @@ Electronic invoices under the European standard EN 16931 need more than the PDF:
 | Export outside the EU | G | Yes |
 | Not subject to VAT | O | Yes |
 
-For the categories that need a reason, enter the **Exemption reason** as text, a **VATEX code** such as `VATEX-EU-132-1B`, or both. NextCRM does not choose a category for a 0 % rate: several are possible, so ask your accountant.
+For the categories that need a reason, enter the **Exemption reason** as text, a **VATEX code** such as `VATEX-EU-132-1B`, or both. NextCRM accepts only codes of the official VATEX list, so a typo cannot get onto an invoice. NextCRM does not choose a category for a 0 % rate: several are possible, so ask your accountant.
 
 When you click **Issue**, lines without a category of their own get the category and reason of their tax rate as it is at that moment. After that, they stay with the invoice. If no category is set in either place, the invoice is issued without one, as before.
 
@@ -77,7 +77,7 @@ NextCRM can write an issued invoice or credit note as an XML file in the UBL 2.1
 NextCRM only creates the file. It does not send it: not through Peppol, not to your customer, and not to a tax authority. The files do not claim to meet Peppol BIS or the rules of a single country, such as XRechnung or ISDOC. Check with your accountant what your country asks for.
 </Callout>
 
-**What is in the file.** The items, units, VAT categories, rates, and amounts as they were issued, the customer as saved at that moment, and the payments recorded so far. Later changes to a tax rate, a product, or the account do not matter. Your company and the bank account come from the current invoice settings, as on the PDF. A line discount is written as a discount of the unit price. An invoice with items not subject to VAT (O) has no VAT IDs in the file, because the standard does not allow them there.
+**What is in the file.** The items, units, VAT categories, rates, and amounts as they were issued, the customer as saved at that moment, and the payments recorded so far. Later changes to a tax rate, a product, or the account do not matter. Your company comes from the current invoice settings, as on the PDF. So do the bank details, unless the invoice has an IBAN of its own: then the file and the PDF use only the bank details of the invoice. A line discount is written as a discount of the unit price. An invoice with items not subject to VAT (O) has no VAT IDs in the file, because the standard does not allow them there.
 
 **When there is no file.** NextCRM never fills in a guess and never changes an amount. If something is missing, it creates no file and tells you what:
 
@@ -90,7 +90,10 @@ NextCRM only creates the file. It does not send it: not through Peppol, not to y
 | Payments higher than the total, or amounts that do not add up | Enter the invoice in your accounting system by hand |
 | It is a proforma | A proforma is not a tax invoice and never has a file |
 
-For missing data on an issued invoice, first add it to the account, the product, or the tax rate, so that the next invoices have it. If you need the file for this invoice, **Duplicate** it, issue the corrected copy, and cancel the original with a credit note. Ask your accountant first: this gives you two more documents.
+If you need the file for an issued invoice with missing data, **Duplicate** it, issue the corrected copy, and cancel the original with a credit note. Ask your accountant first: this gives you two more documents. Where to add the data:
+
+- **Customer data, VAT category:** on the account or the tax rate, before you issue the copy. Later invoices have it, too.
+- **Unit:** on the items of the copy, because **Duplicate** copies the empty unit. An existing recurring invoice also keeps its empty unit: edit it and set the unit on its items. A unit on the product is filled in only when you pick the product for an item later.
 
 A country can be its two-letter code, such as `SK`, or its name in any language of the app.
 

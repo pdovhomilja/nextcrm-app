@@ -1520,7 +1520,7 @@
     "fromTaxRate": "From the tax rate",
     "exemptionReason": "Exemption reason",
     "vatexCode": "VATEX code (optional)",
-    "vatexInvalid": "A VATEX code looks like VATEX-EU-132-1B",
+    "vatexInvalid": "This code is not in the official VATEX list. Check it for a typo; a valid code is, for example, VATEX-EU-132-1B.",
     "units": {
       "C62": "unit",
       "H87": "piece",
@@ -1548,7 +1548,7 @@
       "O": "Not subject to VAT"
     },
     "notExported": "No UBL file for this invoice",
-    "issuedHint": "An issued invoice cannot be changed. Add what is missing to the account, the product, or the tax rate, so that later invoices have it. For this invoice, you can issue a corrected copy with Duplicate and cancel the original with a credit note. Ask your accountant first.",
+    "issuedHint": "An issued invoice cannot be changed. You can issue a corrected copy with Duplicate and cancel the original with a credit note; ask your accountant first. Before you issue the copy, add what is missing to the account or the tax rate. The copy and your recurring invoices keep an empty unit: set it on their items. A unit on the product only fills in items you pick later.",
     "export": {
       "button": "Export UBL",
       "description": "One UBL file (EN 16931) for each invoice issued in this period, in one ZIP file. Drafts are not included.",
@@ -1558,7 +1558,7 @@
       "files": "Files downloaded: {count}",
       "leftOut": "Left out: {count}",
       "empty": "No invoices were issued in this period.",
-      "failed": "The export failed. Try a shorter period."
+      "failed": "The export failed. Please try again."
     },
     "problems": {
       "PROFORMA": "A proforma is not a tax invoice, so it has no UBL file.",

@@ -27,7 +27,7 @@ function all(node: ReactNode, type: unknown): ReactElement<Props>[] {
   return [...(el.type === type ? [el] : []), ...all(el.props.children, type)];
 }
 
-const EXEMPT = { vatCategory: "E", exemptionReason: "Insurance", vatexCode: "VATEX-EU-135-1A" };
+const EXEMPT = { vatCategory: "E", exemptionReason: "Insurance", vatexCode: "VATEX-EU-135-1" };
 const NONE = { vatCategory: null, exemptionReason: null, vatexCode: null };
 const products = [
   { id: "consulting", name: "Consulting", unit_code: "HUR" },
@@ -122,7 +122,7 @@ it("shows what a draft takes from its tax rate, but on an issued invoice only wh
     } as never);
     return renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));
   };
-  expect(await pageOf("DRAFT")).toContain("vatCategories.E (E) · Insurance · VATEX-EU-135-1A");
+  expect(await pageOf("DRAFT")).toContain("vatCategories.E (E) · Insurance · VATEX-EU-135-1");
   expect(await pageOf("DRAFT")).toContain("units.HUR");
   expect(await pageOf("ISSUED")).not.toContain("vatCategories");
   expect(await pageOf("ISSUED", { ...NONE, vatCategory: "S" })).toContain("vatCategories.S (S)");

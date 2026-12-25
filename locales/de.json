@@ -1520,7 +1520,7 @@
     "fromTaxRate": "Aus dem Steuersatz",
     "exemptionReason": "Befreiungsgrund",
     "vatexCode": "VATEX-Code (optional)",
-    "vatexInvalid": "Ein VATEX-Code sieht zum Beispiel so aus: VATEX-EU-132-1B",
+    "vatexInvalid": "Dieser Code steht nicht in der offiziellen VATEX-Liste. Prüfen Sie ihn auf Tippfehler; gültig ist zum Beispiel VATEX-EU-132-1B.",
     "units": {
       "C62": "Einheit",
       "H87": "Stück",
@@ -1548,7 +1548,7 @@
       "O": "Nicht steuerbar"
     },
     "notExported": "Keine UBL-Datei für diese Rechnung",
-    "issuedHint": "Eine ausgestellte Rechnung kann nicht geändert werden. Ergänzen Sie die fehlende Angabe bei der Firma, dem Produkt oder dem Steuersatz, damit spätere Rechnungen sie enthalten. Für diese Rechnung können Sie mit Duplizieren eine korrigierte Kopie ausstellen und das Original mit einer Gutschrift aufheben. Fragen Sie vorher Ihre Buchhaltung.",
+    "issuedHint": "Eine ausgestellte Rechnung kann nicht geändert werden. Mit Duplizieren können Sie eine korrigierte Kopie ausstellen und das Original mit einer Gutschrift aufheben; fragen Sie vorher Ihre Buchhaltung. Ergänzen Sie vor dem Ausstellen der Kopie die fehlende Angabe bei der Firma oder dem Steuersatz. Eine leere Einheit bleibt in der Kopie und in wiederkehrenden Rechnungen leer: Legen Sie sie dort bei den Positionen fest. Die Einheit am Produkt gilt nur für Positionen, die Sie später auswählen.",
     "export": {
       "button": "UBL exportieren",
       "description": "Eine UBL-Datei (EN 16931) für jede in diesem Zeitraum ausgestellte Rechnung, zusammen in einer ZIP-Datei. Entwürfe sind nicht enthalten.",
@@ -1558,7 +1558,7 @@
       "files": "Heruntergeladene Dateien: {count}",
       "leftOut": "Ausgelassen: {count}",
       "empty": "In diesem Zeitraum wurden keine Rechnungen ausgestellt.",
-      "failed": "Der Export ist fehlgeschlagen. Versuchen Sie es mit einem kürzeren Zeitraum."
+      "failed": "Der Export ist fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "problems": {
       "PROFORMA": "Eine Proformarechnung ist keine Rechnung im Sinne der Umsatzsteuer und hat daher keine UBL-Datei.",

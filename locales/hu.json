@@ -1520,7 +1520,7 @@
     "fromTaxRate": "Az adókulcs szerint",
     "exemptionReason": "Mentesség indoka",
     "vatexCode": "VATEX-kód (nem kötelező)",
-    "vatexInvalid": "A VATEX-kód formája például: VATEX-EU-132-1B",
+    "vatexInvalid": "Ez a kód nem szerepel a hivatalos VATEX-listában. Ellenőrizze, nincs-e elírás; érvényes kód például a VATEX-EU-132-1B.",
     "units": {
       "C62": "egység",
       "H87": "darab",
@@ -1548,7 +1548,7 @@
       "O": "Áfa hatályán kívüli"
     },
     "notExported": "Ehhez a számlához nincs UBL-fájl",
-    "issuedHint": "A kiállított számla nem módosítható. Pótolja a hiányzó adatot az ügyfélnél, a terméknél vagy az adókulcsnál, hogy a későbbi számlákon szerepeljen. Ehhez a számlához a Másolat készítése gombbal kiállíthat egy javított példányt, az eredetit pedig jóváíró számlával érvénytelenítheti. Előbb kérdezze meg a könyvelőjét.",
+    "issuedHint": "A kiállított számla nem módosítható. A Másolat készítése gombbal kiállíthat egy javított példányt, az eredetit pedig jóváíró számlával érvénytelenítheti; előbb kérdezze meg a könyvelőjét. A másolat kiállítása előtt pótolja a hiányzó adatot az ügyfélnél vagy az adókulcsnál. Az üres mértékegység a másolatban és az ismétlődő számlákban is üres marad: adja meg azok tételeinél. A termék mértékegysége csak a később kiválasztott tételekbe kerül be.",
     "export": {
       "button": "UBL exportálása",
       "description": "Egy UBL-fájl (EN 16931) az időszakban kiállított minden számlához, egyetlen ZIP-fájlban. A piszkozatok nem szerepelnek benne.",
@@ -1558,7 +1558,7 @@
       "files": "Letöltött fájlok: {count}",
       "leftOut": "Kihagyva: {count}",
       "empty": "Ebben az időszakban nem állítottak ki számlát.",
-      "failed": "Az exportálás nem sikerült. Próbálja rövidebb időszakkal."
+      "failed": "Az exportálás nem sikerült. Próbálja újra."
     },
     "problems": {
       "PROFORMA": "A díjbekérő nem adóügyi számla, ezért nincs UBL-fájlja.",

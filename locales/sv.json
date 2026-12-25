@@ -1520,7 +1520,7 @@
     "fromTaxRate": "Från momssatsen",
     "exemptionReason": "Skäl till momsundantag",
     "vatexCode": "VATEX-kod (valfri)",
-    "vatexInvalid": "En VATEX-kod ser till exempel ut så här: VATEX-EU-132-1B",
+    "vatexInvalid": "Koden finns inte i den officiella VATEX-listan. Kontrollera om den är felstavad; en giltig kod är till exempel VATEX-EU-132-1B.",
     "units": {
       "C62": "enhet",
       "H87": "styck",
@@ -1548,7 +1548,7 @@
       "O": "Omfattas inte av moms"
     },
     "notExported": "Ingen UBL-fil för den här fakturan",
-    "issuedHint": "En utfärdad faktura kan inte ändras. Lägg till det som saknas på företaget, produkten eller momssatsen så att senare fakturor har det. För den här fakturan kan du utfärda en rättad kopia med Duplicera och kreditera originalet med en kreditfaktura. Fråga din redovisningskonsult först.",
+    "issuedHint": "En utfärdad faktura kan inte ändras. Du kan utfärda en rättad kopia med Duplicera och kreditera originalet med en kreditfaktura; fråga din redovisningskonsult först. Lägg till det som saknas på företaget eller momssatsen innan du utfärdar kopian. En tom enhet förblir tom i kopian och i återkommande fakturor: ange den på raderna där. Enheten på produkten fylls bara i på rader som du väljer senare.",
     "export": {
       "button": "Exportera UBL",
       "description": "En UBL-fil (EN 16931) för varje faktura som utfärdats under perioden, samlade i en ZIP-fil. Utkast ingår inte.",
@@ -1558,7 +1558,7 @@
       "files": "Nedladdade filer: {count}",
       "leftOut": "Utelämnade: {count}",
       "empty": "Inga fakturor utfärdades under perioden.",
-      "failed": "Exporten misslyckades. Prova en kortare period."
+      "failed": "Exporten misslyckades. Försök igen."
     },
     "problems": {
       "PROFORMA": "En proforma är inte en momsfaktura och har därför ingen UBL-fil.",

@@ -60,7 +60,7 @@ const RATE_URL = "http://localhost/api/admin/invoices/tax-rates";
 const send = (method: string, body?: object) => new NextRequest(RATE_URL, { method, body: body && JSON.stringify(body) });
 const withId = (id: string) => ({ params: Promise.resolve({ id }) });
 
-const EXEMPT = { vatCategory: "E", exemptionReason: "Insurance, Art. 135", vatexCode: "VATEX-EU-135-1A" };
+const EXEMPT = { vatCategory: "E", exemptionReason: "Insurance, Art. 135", vatexCode: "VATEX-EU-135-1" };
 const REVERSE = { vatCategory: "AE", exemptionReason: "Reverse charge", vatexCode: "VATEX-EU-AE" };
 const EMPTY = { vatCategory: null, exemptionReason: null, vatexCode: null };
 

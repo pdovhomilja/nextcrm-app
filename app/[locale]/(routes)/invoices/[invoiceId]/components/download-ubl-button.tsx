@@ -7,7 +7,8 @@ import { FileCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { UblProblem } from "@/lib/invoices/ubl";
-import { IssuedInvoiceHint, saveFile, UblProblems } from "../../components/ubl-problems";
+import { downloadBlob } from "@/lib/spreadsheet/export-targets";
+import { IssuedInvoiceHint, UblProblems } from "../../components/ubl-problems";
 
 export function DownloadUblButton({ invoiceId }: { invoiceId: string }) {
   const t = useTranslations("InvoicesPage");
@@ -26,7 +27,7 @@ export function DownloadUblButton({ invoiceId }: { invoiceId: string }) {
       }
       if (!response.ok) throw new Error(String(response.status));
       const name = response.headers.get("Content-Disposition")!.split("''")[1];
-      saveFile(await response.blob(), decodeURIComponent(name));
+      downloadBlob(await response.blob(), decodeURIComponent(name));
     } catch {
       toast.error(td("actionFailed"));
     } finally {
