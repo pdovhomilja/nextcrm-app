@@ -21,6 +21,7 @@ import { randomUUID } from "crypto";
 import { Prisma } from "@prisma/client";
 import * as React from "react";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 import { getUser } from "@/actions/get-user";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
@@ -127,8 +128,8 @@ beforeEach(() => {
 
 afterEach(async () => {
   jest.restoreAllMocks();
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts }, originalInvoiceId: { not: null } } });
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts } } });
+  await deleteInvoices({ accountId: { in: accounts }, originalInvoiceId: { not: null } });
+  await deleteInvoices({ accountId: { in: accounts } });
 });
 
 afterAll(async () => {
@@ -283,7 +284,7 @@ describe("skipped invoices", () => {
 
   it("one that is deleted while the job runs", async () => {
     const id = await invoice();
-    const remove = () => prismadb.invoices.delete({ where: { id } });
+    const remove = () => deleteInvoices({ id });
     expect((await runOn(DAY_3, { [`claim-${id}`]: remove })).sent).toBe(0);
     expect(send).not.toHaveBeenCalled();
   });

@@ -31,7 +31,7 @@ export class AgentEnrichmentStrategy {
     onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void
   ): Promise<RowEnrichmentResult> {
     const email = row[emailColumn];
-    console.log(`[AgentEnrichmentStrategy] Starting enrichment for email: ${email}`);
+    console.log(`[AgentEnrichmentStrategy] Starting enrichment`);
     console.log(`[AgentEnrichmentStrategy] Requested fields: ${fields.map(f => f.name).join(', ')}`);
 
     if (email) {
@@ -39,7 +39,7 @@ export class AgentEnrichmentStrategy {
       const skipList = await loadSkipList();
       if (shouldSkipEmail(email, skipList)) {
         const skipReason = getSkipReason(email, skipList);
-        console.log(`[AgentEnrichmentStrategy] Skipping email ${email}: ${skipReason}`);
+        console.log(`[AgentEnrichmentStrategy] Skipping email: ${skipReason}`);
         return {
           rowIndex: 0,
           originalData: row,

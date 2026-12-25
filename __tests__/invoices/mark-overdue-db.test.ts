@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { InvoicesTable } from "@/app/[locale]/(routes)/invoices/components/invoices-table";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 import { markOverdueInvoices } from "@/lib/invoices/mark-overdue";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { getUser } from "@/actions/get-user";
@@ -54,7 +55,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await prismadb.invoices.deleteMany({ where: { accountId } });
+  await deleteInvoices({ accountId });
   await prismadb.crm_Accounts.delete({ where: { id: accountId } });
   await prismadb.users.delete({ where: { id: userId } });
   await prismadb.$disconnect();
