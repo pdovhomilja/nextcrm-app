@@ -2,7 +2,7 @@
 
 import { prismadb } from "@/lib/prisma";
 import { requireAuthenticated } from "@/lib/authz";
-import { creditableWhere } from "@/lib/invoices/credit-note";
+import { creditableWhere } from "@/lib/invoices/creditable";
 
 /** What the form of a credit note offers as the original invoice, the newest first. */
 export async function getCreditableInvoices(accountId: string) {

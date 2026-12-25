@@ -12,15 +12,16 @@ jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: jest.fn(async () 
 
 import { randomUUID } from "node:crypto";
 import type { Prisma } from "@prisma/client";
-import { createInvoice } from "@/actions/invoices/create-invoice";
+import { createInvoice as createAction } from "@/actions/invoices/create-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
 import { getCreditableInvoices } from "@/actions/invoices/get-creditable-invoices";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { regenerateInvoicePdf } from "@/actions/invoices/regenerate-pdf";
-import { updateInvoice } from "@/actions/invoices/update-invoice";
+import { updateInvoice as updateAction } from "@/actions/invoices/update-invoice";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
+import { saved } from "./saved-invoice";
 
 const TAG = `original-invoice-${randomUUID()}`;
 const CURRENCY = "ZQO";
@@ -29,6 +30,7 @@ const customer = randomUUID();
 const otherCustomer = randomUUID();
 const users = { user: randomUUID(), other: randomUUID(), manager: randomUUID() };
 const seriesId = randomUUID();
+const creditSeriesId = randomUUID();
 
 const as = (who: keyof typeof users) => Object.assign(session, { id: users[who], role: who === "manager" ? "manager" : "user" });
 
@@ -41,7 +43,12 @@ beforeAll(async () => {
   await prismadb.crm_Accounts.createMany({
     data: [customer, otherCustomer].map((id) => ({ id, v: 0, name: TAG, assigned_to: users.user })),
   });
-  await prismadb.invoice_Series.create({ data: { id: seriesId, name: TAG, prefixTemplate: `${TAG}/{####}` } });
+  await prismadb.invoice_Series.createMany({
+    data: [
+      { id: seriesId, name: TAG, prefixTemplate: `${TAG}/{####}` },
+      { id: creditSeriesId, name: `${TAG}-credit`, prefixTemplate: `${TAG}/CN{####}` },
+    ],
+  });
   await prismadb.currency.create({ data: { code: CURRENCY, name: CURRENCY, symbol: CURRENCY } });
   // The suites beside this one share the only row of settings
   jest.spyOn(prismadb.invoice_Settings, "findFirst").mockResolvedValue({ baseCurrency: CURRENCY, defaultDueDays: 14 } as never);
@@ -51,7 +58,7 @@ afterAll(async () => {
   const accountId = { in: [customer, otherCustomer] };
   await deleteInvoices({ accountId, originalInvoiceId: { not: null } });
   await deleteInvoices({ accountId });
-  await prismadb.invoice_Series.deleteMany({ where: { id: seriesId } });
+  await prismadb.invoice_Series.deleteMany({ where: { id: { in: [seriesId, creditSeriesId] } } });
   await prismadb.crm_Accounts.deleteMany({ where: { id: accountId } });
   await prismadb.users.deleteMany({ where: { id: { in: Object.values(users) } } });
   await prismadb.currency.delete({ where: { code: CURRENCY } });
@@ -69,11 +76,13 @@ const stored = (data: Partial<Prisma.InvoicesUncheckedCreateInput> = {}) =>
       createdBy: users.user, accountId: customer, currency: CURRENCY, ...data,
     },
   });
-const create = (originalInvoiceId: string | null, fields: object = {}) =>
-  createInvoice({
-    type: "CREDIT_NOTE", accountId: customer, seriesId, currency: CURRENCY, originalInvoiceId,
-    lineItems: [{ position: 0, description: "Item", quantity: 1, unitPrice: 100, discountPercent: 0 }], ...fields,
-  });
+const REFUSAL = { error: "ORIGINAL_NOT_AVAILABLE" };
+const draft = (originalInvoiceId: string | null, fields: object = {}) => ({
+  type: "CREDIT_NOTE", accountId: customer, seriesId, currency: CURRENCY, originalInvoiceId,
+  lineItems: [{ position: 0, description: "Item", quantity: 1, unitPrice: 100, discountPercent: 0 }], ...fields,
+});
+const create = async (...args: Parameters<typeof draft>) => saved(await createAction(draft(...args)));
+const updateInvoice = async (...args: Parameters<typeof updateAction>) => saved(await updateAction(...args));
 const original = async (id: string) => (await prismadb.invoices.findUniqueOrThrow({ where: { id } })).originalInvoiceId;
 
 // Every invoice a credit note must not name, for the action and for the list of the form
@@ -102,20 +111,20 @@ describe("the invoice a credit note names", () => {
 
   it.each(REFUSED)("cannot be one %s", async (_, make) => {
     const { id: refused } = await make();
-    await expect(create(refused)).rejects.toThrow("cannot name this invoice");
+    expect(await createAction(draft(refused))).toEqual(REFUSAL);
     const { id } = await create(null);
-    await expect(updateInvoice(id, { originalInvoiceId: refused })).rejects.toThrow("cannot name this invoice");
+    expect(await updateAction(id, { originalInvoiceId: refused })).toEqual(REFUSAL);
     expect(await original(id)).toBeNull();
     expect((await getCreditableInvoices(customer)).map((i) => i.id)).not.toContain(refused);
   });
 
   it("cannot be the credit note itself", async () => {
     const { id } = await create(null);
-    await expect(updateInvoice(id, { originalInvoiceId: id })).rejects.toThrow("cannot name this invoice");
+    expect(await updateAction(id, { originalInvoiceId: id })).toEqual(REFUSAL);
   });
 
   it.each(["INVOICE", "PROFORMA"])("is only for credit notes, not for a new %s", async (type) => {
-    await expect(create((await stored()).id, { type })).rejects.toThrow("cannot name this invoice");
+    expect(await createAction(draft((await stored()).id, { type }))).toEqual(REFUSAL);
   });
 
   it("goes when the type or the customer changes, unless a fitting one comes with it", async () => {
@@ -123,12 +132,12 @@ describe("the invoice a credit note names", () => {
     const typeChanged = await create(invoice.id);
     await updateInvoice(typeChanged.id, { type: "INVOICE" });
     expect(await prismadb.invoices.findUniqueOrThrow({ where: { id: typeChanged.id } })).toMatchObject({ type: "INVOICE", originalInvoiceId: null });
-    await expect(updateInvoice(typeChanged.id, { originalInvoiceId: invoice.id })).rejects.toThrow("cannot name this invoice");
+    expect(await updateAction(typeChanged.id, { originalInvoiceId: invoice.id })).toEqual(REFUSAL);
     await updateInvoice(typeChanged.id, { type: "CREDIT_NOTE", originalInvoiceId: invoice.id });
     expect(await original(typeChanged.id)).toBe(invoice.id);
 
     const customerChanged = await create(invoice.id);
-    await expect(updateInvoice(customerChanged.id, { accountId: otherCustomer, originalInvoiceId: invoice.id })).rejects.toThrow("cannot name this invoice");
+    expect(await updateAction(customerChanged.id, { accountId: otherCustomer, originalInvoiceId: invoice.id })).toEqual(REFUSAL);
     await updateInvoice(customerChanged.id, { accountId: otherCustomer });
     expect(await original(customerChanged.id)).toBeNull();
   });
@@ -182,5 +191,31 @@ describe("a duplicate", () => {
     expect(await duplicateInvoice(olderCopy.id)).toMatchObject({ originalInvoiceId: null });
     const olderCreditNote = await stored({ type: "CREDIT_NOTE", originalInvoiceId: (await stored({ type: "CREDIT_NOTE" })).id });
     expect(await duplicateInvoice(olderCreditNote.id)).toMatchObject({ originalInvoiceId: null });
+  });
+});
+
+describe("the number series of a draft", () => {
+  const seriesOf = async (id: string) => (await prismadb.invoices.findUniqueOrThrow({ where: { id } })).seriesId;
+
+  it("can be changed with the type, and gives the number", async () => {
+    const { id } = await create(null, { type: "INVOICE" });
+    await updateInvoice(id, { ...draft(null), seriesId: creditSeriesId });
+    await issueInvoice({ invoiceId: id });
+    expect(await prismadb.invoices.findUniqueOrThrow({ where: { id } })).toMatchObject({ type: "CREDIT_NOTE", seriesId: creditSeriesId, number: `${TAG}/CN0001` });
+
+    expect(await updateAction(id, { seriesId })).toEqual({ error: "NOT_DRAFT" });
+    expect(await seriesOf(id)).toBe(creditSeriesId);
+  });
+
+  it("stays when it is not sent, is taken out, and does not stop saving after it was switched off", async () => {
+    const { id } = await create(null, { seriesId: creditSeriesId });
+    await prismadb.invoice_Series.update({ where: { id: creditSeriesId }, data: { active: false } });
+    await updateInvoice(id, { publicNotes: "Hello" });
+    expect(await seriesOf(id)).toBe(creditSeriesId);
+    await updateInvoice(id, { publicNotes: "Hi", seriesId: creditSeriesId });
+    expect(await seriesOf(id)).toBe(creditSeriesId);
+    await updateInvoice(id, { seriesId: null });
+    expect(await seriesOf(id)).toBeNull();
+    await prismadb.invoice_Series.update({ where: { id: creditSeriesId }, data: { active: true } });
   });
 });

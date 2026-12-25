@@ -19,7 +19,7 @@ import { AlertDialogAction, AlertDialogDescription } from "@/components/ui/alert
 
 (global as { React?: typeof React }).React = React;
 
-type Props = Record<string, any>;
+type Props = { children?: ReactNode; paymentId?: string; onClick?: () => unknown };
 function all(node: ReactNode, type: unknown): ReactElement<Props>[] {
   if (Array.isArray(node)) return node.flatMap((n) => all(n, type));
   if (!node || typeof node !== "object" || !("props" in node)) return [];
@@ -39,7 +39,7 @@ it("offers to delete each payment only to those who can", () => {
 const dialog = () => DeletePaymentButton(all(list(true), DeletePaymentButton)[0].props as Parameters<typeof DeletePaymentButton>[0]);
 const confirm = async () => {
   jest.clearAllMocks();
-  await all(dialog(), AlertDialogAction)[0].props.onClick();
+  await all(dialog(), AlertDialogAction)[0].props.onClick!();
   await new Promise((resolve) => setTimeout(resolve));
 };
 

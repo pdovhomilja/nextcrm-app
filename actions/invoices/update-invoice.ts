@@ -3,7 +3,7 @@
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
-import { assertCreditable } from "@/lib/invoices/credit-note";
+import { isCreditable } from "@/lib/invoices/creditable";
 import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { updateInvoiceSchema } from "@/types/invoice";
@@ -52,8 +52,12 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
   const { type = existing.type, accountId = existing.accountId } = input;
   const saved = type === existing.type && accountId === existing.accountId ? existing.originalInvoiceId : null;
   const { originalInvoiceId = saved } = input;
-  if (originalInvoiceId && originalInvoiceId !== saved) {
-    await assertCreditable(originalInvoiceId, { type, accountId }, { id: user.id, role: mapLegacyRole(user.role) });
+  if (
+    originalInvoiceId &&
+    originalInvoiceId !== saved &&
+    !(await isCreditable(originalInvoiceId, { type, accountId }, { id: user.id, role: mapLegacyRole(user.role) }))
+  ) {
+    return { error: "ORIGINAL_NOT_AVAILABLE" as const };
   }
 
   // If lineItems provided, recompute totals
@@ -146,6 +150,7 @@ function buildUpdateData(input: Record<string, unknown>) {
   const fields = [
     "type",
     "accountId",
+    "seriesId",
     "currency",
     "issueDate",
     "taxableSupplyDate",

@@ -1369,6 +1369,8 @@
       "originalInvoice": "Opprinnelig faktura",
       "originalInvoicePlaceholder": "Velg faktura…",
       "originalInvoiceEmpty": "Denne kunden har ingen utstedte fakturaer",
+      "originalInvoiceLoadFailed": "Fakturaene kunne ikke lastes inn. Last siden på nytt og prøv igjen.",
+      "originalInvoiceGone": "Kreditnotaen ble ikke lagret: Den opprinnelige fakturaen kan ikke lenger brukes. Noen kan ha kansellert den i mellomtiden. Velg en annen eller ingen.",
       "accountRequired": "Velg et selskap.",
       "lineItemRequired": "Minst én linje er påkrevd.",
       "created": "Faktura opprettet.",

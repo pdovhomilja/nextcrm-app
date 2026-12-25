@@ -1369,6 +1369,8 @@
       "originalInvoice": "Ursprüngliche Rechnung",
       "originalInvoicePlaceholder": "Rechnung auswählen…",
       "originalInvoiceEmpty": "Dieser Kunde hat keine ausgestellten Rechnungen",
+      "originalInvoiceLoadFailed": "Die Rechnungen konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "originalInvoiceGone": "Die Gutschrift wurde nicht gespeichert: Die ursprüngliche Rechnung kann nicht mehr verwendet werden. Möglicherweise wurde sie inzwischen storniert. Wählen Sie eine andere oder keine.",
       "accountRequired": "Bitte wählen Sie ein Unternehmen aus.",
       "lineItemRequired": "Mindestens eine Position ist erforderlich.",
       "created": "Rechnung erstellt.",

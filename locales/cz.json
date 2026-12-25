@@ -1369,6 +1369,8 @@
       "originalInvoice": "Původní faktura",
       "originalInvoicePlaceholder": "Vyberte fakturu…",
       "originalInvoiceEmpty": "Tento zákazník nemá žádné vystavené faktury",
+      "originalInvoiceLoadFailed": "Faktury se nepodařilo načíst. Obnovte stránku a zkuste to znovu.",
+      "originalInvoiceGone": "Dobropis nebyl uložen: původní fakturu už nelze použít. Někdo ji mezitím mohl zrušit. Vyberte jinou, nebo žádnou.",
       "accountRequired": "Vyberte firmu.",
       "lineItemRequired": "Je potřeba alespoň jedna položka.",
       "created": "Faktura byla vytvořena.",

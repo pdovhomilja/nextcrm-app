@@ -39,7 +39,7 @@ You need an account and at least one line item to save.
 
 ## Credit notes
 
-When the **Type** is **CREDIT NOTE**, the form also has **Original invoice**: the invoice that the credit note corrects. You can choose any issued invoice of the selected account that you can see. The field is optional, and drafts, cancelled invoices, proformas, and other credit notes are not offered. If you change the account or the type, the choice is cleared.
+When the **Type** is **CREDIT NOTE**, the form also has **Original invoice**: the invoice that the credit note corrects. You can choose any issued invoice of the selected account that you can see. The field is optional, and drafts, cancelled invoices, proformas, and other credit notes are not offered. If the chosen invoice is cancelled before you save, a message asks you to choose another one, and nothing is saved. If you change the account or the type, the choice is cleared.
 
 The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl). Once the credit note is issued, the original invoice gets no more [payment reminders](#payment-reminders). Nothing else is taken from it: enter the items and amounts yourself. The balance of the original invoice does not change either.
 
@@ -194,7 +194,7 @@ Names, addresses, product descriptions, and notes are printed as you typed them.
 
 The buttons at the top of the invoice detail page depend on its status.
 
-- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and nothing is changed. If someone edited the draft while you were issuing it, issuing fails and the invoice stays a draft; check it and click **Issue** again.
+- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. You can also change the type and the **Invoice Series**: the number comes from the series that is saved when you click **Issue**, so if you turn an invoice into a credit note, choose the series of your credit notes too. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and nothing is changed. If someone edited the draft while you were issuing it, issuing fails and the invoice stays a draft; check it and click **Issue** again.
 - **Send by Email**: issued, sent, or overdue invoices. Enter the recipient in **To** (prefilled with the account's email), and optionally a **Subject (optional)** and **Message (optional)**. The PDF is attached. If the email cannot be sent, you see an error and the invoice keeps its status.
 - **Add Payment**: issued, sent, partially paid, or overdue invoices.
 - **Duplicate**: copies the invoice into a new draft, without its number, dates, payments, and variable symbol. When you issue the draft, it is due after the default number of days from the invoice settings. To use another due date, or a variable symbol, click **Edit** first. A copied credit note keeps its **Original invoice**; change it with **Edit** if the copy is for another one.

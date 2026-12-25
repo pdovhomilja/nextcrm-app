@@ -1369,6 +1369,8 @@
       "originalInvoice": "Eredeti számla",
       "originalInvoicePlaceholder": "Válasszon számlát...",
       "originalInvoiceEmpty": "Ennek az ügyfélnek nincs kiállított számlája",
+      "originalInvoiceLoadFailed": "A számlákat nem sikerült betölteni. Töltse újra az oldalt, és próbálja újra.",
+      "originalInvoiceGone": "A jóváíró számla nem lett mentve: az eredeti számla már nem használható. Lehet, hogy időközben valaki sztornózta. Válasszon másikat, vagy egyet se.",
       "accountRequired": "Válasszon céget",
       "lineItemRequired": "Legalább egy tételt meg kell adni",
       "created": "A számla létrejött",

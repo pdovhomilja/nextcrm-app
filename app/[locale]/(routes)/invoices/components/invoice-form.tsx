@@ -259,7 +259,7 @@ export function InvoiceForm({
         : await createInvoice(body);
 
       if ("error" in result) {
-        toast.error(t("notDraft"));
+        toast.error(t(result.error === "ORIGINAL_NOT_AVAILABLE" ? "form.originalInvoiceGone" : "notDraft"));
         return;
       }
       toast.success(isEdit ? t("form.updated") : t("form.created"));

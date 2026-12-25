@@ -181,6 +181,15 @@ describe("the original invoice of a credit note", () => {
     expect(lastSaved()).toMatchObject({ type: "CREDIT_NOTE", originalInvoiceId: "o2" });
   });
 
+  it("says so when it can no longer be named, and stays on the form", async () => {
+    jest.mocked(updateInvoice).mockResolvedValueOnce({ error: "ORIGINAL_NOT_AVAILABLE" } as never);
+    await open(creditNote).save();
+    expect(toast.error).toHaveBeenLastCalledWith("form.originalInvoiceGone");
+    jest.mocked(updateInvoice).mockResolvedValueOnce({ error: "NOT_DRAFT" });
+    await open(creditNote).save();
+    expect(toast.error).toHaveBeenLastCalledWith("notDraft");
+  });
+
   it("is filled in on a saved draft and can be taken out", async () => {
     const form = open(creditNote);
     expect(form.original()).toMatchObject({ value: "o1", saved: creditNote.originalInvoice });
