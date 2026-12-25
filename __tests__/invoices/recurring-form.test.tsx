@@ -65,8 +65,10 @@ const initialData: Initial = {
   id: "s1", datesFixed: false, nextDate: "2027-02-28", accountId: "a1", seriesId: null, currency: "USD", frequency: "MONTHLY",
   startDate: "2026-08-31", endDate: "", publicNotes: "", internalNotes: "",
   lineItems: [
-    { productId: "", description: "Support", quantity: 2, unitPrice: 50, discountPercent: 0, taxRateId: "" },
-    { productId: "", description: "", quantity: 1, unitPrice: 0, discountPercent: 0, taxRateId: "" },
+    { productId: "", description: "Support", quantity: 2, unitPrice: 50, discountPercent: 0, taxRateId: "",
+      unitCode: "HUR", vatCategory: "O", exemptionReason: "Outside the scope", vatexCode: "" },
+    { productId: "", description: "", quantity: 1, unitPrice: 0, discountPercent: 0, taxRateId: "",
+      unitCode: "", vatCategory: "", exemptionReason: "", vatexCode: "" },
   ],
 };
 /** The form as it is now, after what was clicked in it. */
@@ -199,7 +201,8 @@ it("sends the days as they were typed, without empty lines", async () => {
   expect(updateInvoiceSchedule).toHaveBeenCalledWith("s1", {
     seriesId: null, currency: "USD", frequency: "MONTHLY", startDate: "2026-08-31", endDate: "2027-12-31",
     publicNotes: null, internalNotes: null, skipMissed: false, formDay: "2027-02-10",
-    lineItems: [{ position: 0, productId: null, description: "Support", quantity: 2, unitPrice: 50, discountPercent: 0, taxRateId: null }],
+    lineItems: [{ position: 0, productId: null, description: "Support", quantity: 2, unitPrice: 50, discountPercent: 0, taxRateId: null,
+      unitCode: "HUR", vatCategory: "O", exemptionReason: "Outside the scope", vatexCode: null }],
   });
   expect(push).toHaveBeenCalledWith("/invoices/recurring/s1");
 });

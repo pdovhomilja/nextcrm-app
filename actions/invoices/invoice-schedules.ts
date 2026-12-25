@@ -9,6 +9,7 @@ import {
   AuthorizationError,
   type AuthzUser,
 } from "@/lib/authz";
+import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { canEditInvoice, invoiceReadScopeWhere } from "@/lib/invoices/permissions";
 import { addDays, afterMissedDates, appToday, nextScheduleDate } from "@/lib/invoices/schedule-dates";
 import { lockSchedule, ownerCanInvoice } from "@/lib/invoices/schedules";
@@ -45,6 +46,7 @@ function lineItemData(lineItems: z.infer<typeof updateInvoiceScheduleSchema>["li
     unitPrice: line.unitPrice,
     discountPercent: line.discountPercent,
     taxRateId: line.taxRateId ?? null,
+    ...einvoiceFields(line),
   }));
 }
 

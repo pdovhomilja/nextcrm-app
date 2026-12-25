@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { amountText } from "@/lib/amount";
+import { UNIT_CODES } from "@/lib/invoices/einvoice";
 import { billingPeriod, productStatus, productType } from "@/lib/crm/products/types";
 
 // The fields the product forms send. Strict: a server action takes whatever the
@@ -17,6 +18,7 @@ const productFields = z.strictObject({
   currency: z.string().length(3),
   tax_rate: amountText.optional(),
   unit: z.string().max(50).optional(),
+  unit_code: z.enum(UNIT_CODES).optional().nullable(),
   is_recurring: z.boolean(),
   billing_period: billingPeriod.optional(),
   categoryId: z.string().optional(),

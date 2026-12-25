@@ -29,7 +29,7 @@ const find = (node: unknown, match: (p: Record<string, unknown>) => boolean): El
 
 const PRODUCT = {
   id: "P", name: "Widget", description: "Old", sku: "W-1", type: "PRODUCT", status: "ACTIVE", unit_price: 10,
-  unit_cost: 4, currency: "USD", tax_rate: 21, unit: "pcs", is_recurring: false, billing_period: null,
+  unit_cost: 4, currency: "USD", tax_rate: 21, unit: "pcs", unit_code: "H87", is_recurring: false, billing_period: null,
   category: { id: "C", name: "Tools" },
 };
 
@@ -74,4 +74,15 @@ it("opens a product without a category on the no-category choice", () => {
   const select = find(tree, (p) => p.id === "categoryId")!;
   const none = (select.props.data as { id: string }[])[0];
   expect(select.props.defaultValue).toBe(none.id);
+});
+
+it("opens on the unit code of the product and sends no code as null", async () => {
+  const tree = UpdateProductForm({ onOpen: true, setOpen: () => undefined, product: PRODUCT, categories: [] });
+  const select = find(tree, (p) => p.id === "unit_code")!;
+  expect(select.props.defaultValue).toBe("H87");
+  const none = (select.props.data as { id: string }[])[0];
+  const values = { name: "Widget", type: "PRODUCT", status: "ACTIVE", unit_price: "10", currency: "USD" };
+  expect(await submit({ ...values, unit_code: none.id })).toMatchObject({ unit_code: null });
+  execute.mockClear();
+  expect(await submit({ ...values, unit_code: "HUR" })).toMatchObject({ unit_code: "HUR" });
 });

@@ -5,6 +5,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { prismadb } from "@/lib/prisma";
+import { vatTreatmentSchema } from "@/types/invoice";
 
 async function ensureAdmin(): Promise<NextResponse | null> {
   try {
@@ -41,12 +42,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "name and rate are required" }, { status: 400 });
   }
 
+  const treatment = vatTreatmentSchema.safeParse(body);
+  if (!treatment.success) {
+    return NextResponse.json({ error: "Invalid VAT category or VATEX code" }, { status: 400 });
+  }
+
   const taxRate = await prismadb.invoice_TaxRates.create({
     data: {
       name,
       rate,
       isDefault: isDefault ?? false,
       active: active ?? true,
+      ...treatment.data,
     },
   });
 

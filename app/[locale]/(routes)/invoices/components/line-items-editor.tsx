@@ -11,13 +11,16 @@ import {
 } from "@/components/ui/select";
 import { Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { einvoiceInputs, UNIT_CODES, type VatTreatment } from "@/lib/invoices/einvoice";
+import { EInvoiceField, useVatCategoryName, VatTreatmentFields } from "./vat-treatment";
 
 interface Product {
   id: string;
   name: string;
+  unit_code: string | null;
 }
 
-interface TaxRate {
+interface TaxRate extends VatTreatment {
   id: string;
   name: string;
   rate: string;
@@ -30,6 +33,11 @@ export interface LineItemRow {
   unitPrice: number;
   discountPercent: number;
   taxRateId: string;
+  unitCode: string;
+  /** Empty: as on the tax rate */
+  vatCategory: string;
+  exemptionReason: string;
+  vatexCode: string;
 }
 
 interface LineItemsEditorProps {
@@ -70,6 +78,8 @@ export function LineItemsEditor({
   labels,
 }: LineItemsEditorProps) {
   const t = useTranslations("InvoicesPage");
+  const tEInvoice = useTranslations("EInvoice");
+  const categoryName = useVatCategoryName();
   const locale = useLocale();
   const percent = (rate: string) => (parseFloat(rate) / 100).toLocaleString(locale, { style: "percent", maximumFractionDigits: 2 });
   const updateItem = (index: number, patch: Partial<LineItemRow>) => {
@@ -93,14 +103,19 @@ export function LineItemsEditor({
         unitPrice: 0,
         discountPercent: 0,
         taxRateId: "",
+        ...einvoiceInputs(),
       },
     ]);
   };
 
   const handleProductSelect = (index: number, productId: string) => {
     const product = products.find((p) => p.id === productId);
+    const { productId: previousId, unitCode } = items[index];
+    // A unit the user chose stays; one that came with the previous product goes with it
+    const fromPrevious = unitCode === products.find((p) => p.id === previousId)?.unit_code;
     updateItem(index, {
       productId,
+      unitCode: unitCode && !fromPrevious ? unitCode : (product?.unit_code ?? ""),
       description: product?.name ?? items[index].description,
     });
   };
@@ -132,6 +147,8 @@ export function LineItemsEditor({
           item.discountPercent,
           getTaxRateValue(item.taxRateId)
         );
+
+        const taxRate = taxRates.find((tr) => tr.id === item.taxRateId);
 
         return (
           <div
@@ -239,6 +256,41 @@ export function LineItemsEditor({
             >
               <Trash2 className="h-4 w-4" />
             </Button>
+
+            <div className="col-span-full mb-3 grid grid-cols-[11rem_1fr] gap-2">
+              <EInvoiceField label={tEInvoice("unit")}>
+                <Select
+                  value={item.unitCode || "none"}
+                  onValueChange={(v) =>
+                    updateItem(index, { unitCode: v === "none" ? "" : v })
+                  }
+                >
+                  <SelectTrigger className="h-9 w-full text-xs text-foreground">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">-</SelectItem>
+                    {UNIT_CODES.map((code) => (
+                      <SelectItem key={code} value={code}>
+                        {tEInvoice(`units.${code}`)} ({code})
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </EInvoiceField>
+              <VatTreatmentFields
+                value={item}
+                onChange={(change) => updateItem(index, change)}
+                taxRate={taxRate}
+                emptyLabel={
+                  !item.taxRateId
+                    ? tEInvoice("noCategory")
+                    : taxRate?.vatCategory
+                      ? `${tEInvoice("fromTaxRate")}: ${categoryName(taxRate.vatCategory)}`
+                      : tEInvoice("fromTaxRate")
+                }
+              />
+            </div>
           </div>
         );
       })}

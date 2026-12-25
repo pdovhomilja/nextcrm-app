@@ -1,6 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { Decimal } from "decimal.js";
 import { assertCanWriteAccount, AuthorizationError, mapLegacyRole } from "@/lib/authz";
+import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { addDays, appToday, nextScheduleDate } from "@/lib/invoices/schedule-dates";
 import { prismadb } from "@/lib/prisma";
@@ -117,6 +118,7 @@ async function createNextDraft(id: string, today: Date, bank: BankDetails | null
             unitPrice: line.unitPrice,
             discountPercent: line.discountPercent,
             taxRateId: line.taxRateId,
+            ...einvoiceFields(line),
             lineSubtotal: lines[i].lineSubtotal.toString(),
             lineVat: lines[i].lineVat.toString(),
             lineTotal: lines[i].lineTotal.toString(),

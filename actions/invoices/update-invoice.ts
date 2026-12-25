@@ -3,6 +3,7 @@
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
+import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { updateInvoiceSchema } from "@/types/invoice";
 import { canEditInvoice } from "@/lib/invoices/permissions";
@@ -97,6 +98,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
                 unitPrice: l.unitPrice,
                 discountPercent: l.discountPercent,
                 taxRateId: l.taxRateId ?? null,
+                ...einvoiceFields(l),
                 lineSubtotal: lt.lineSubtotal.toString(),
                 lineVat: lt.lineVat.toString(),
                 lineTotal: lt.lineTotal.toString(),

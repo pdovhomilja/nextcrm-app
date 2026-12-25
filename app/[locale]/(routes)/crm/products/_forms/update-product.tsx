@@ -16,6 +16,7 @@ import FormSheetNoTrigger from "@/components/sheets/form-sheet-no-trigger";
 import { FormSubmit } from "@/components/form/form-submit";
 import { FormTextarea } from "@/components/form/form-textarea";
 import { FormSelect } from "@/components/form/from-select";
+import { NO_UNIT_CODE, UNIT_CODES, type UnitCode } from "@/lib/invoices/einvoice";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -35,6 +36,7 @@ interface UpdateProductFormProps {
     currency: string;
     tax_rate: number | null;
     unit: string | null;
+    unit_code: string | null;
     is_recurring: boolean;
     billing_period: string | null;
     category: { id: string; name: string } | null;
@@ -57,6 +59,7 @@ const UpdateProductForm = ({
   const t = useTranslations("ProductsPage");
   const f = useTranslations("ProductsPage.form");
   const c = useTranslations("Common");
+  const tEInvoice = useTranslations("EInvoice");
   const [isRecurring, setIsRecurring] = useState(product.is_recurring);
 
   const { execute, fieldErrors, isLoading } = useAction(updateProduct, {
@@ -85,6 +88,8 @@ const UpdateProductForm = ({
     const currency = (formData.get("currency") as string) || undefined;
     const tax_rate = formData.get("tax_rate") as string;
     const unit = formData.get("unit") as string;
+    const unitCode = formData.get("unit_code") as UnitCode | typeof NO_UNIT_CODE;
+    const unit_code = unitCode !== NO_UNIT_CODE ? unitCode : null;
     const category = formData.get("categoryId") as string;
     const categoryId = category && category !== NO_CATEGORY ? category : null;
     const description = formData.get("description") as string;
@@ -108,6 +113,7 @@ const UpdateProductForm = ({
       currency,
       tax_rate,
       unit,
+      unit_code,
       is_recurring: isRecurring,
       billing_period,
       categoryId,
@@ -205,6 +211,17 @@ const UpdateProductForm = ({
             defaultValue={product.unit ?? ""}
           />
         </div>
+        <FormSelect
+          id="unit_code"
+          label={tEInvoice("unitCode")}
+          type="hidden"
+          data={[
+            { id: NO_UNIT_CODE, name: tEInvoice("noUnit") },
+            ...UNIT_CODES.map((code) => ({ id: code, name: `${tEInvoice(`units.${code}`)} (${code})` })),
+          ]}
+          errors={fieldErrors}
+          defaultValue={product.unit_code ?? NO_UNIT_CODE}
+        />
         <FormSelect
           id="categoryId"
           label={f("category")}

@@ -6,6 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
+import { vatTreatment, type UnitCode } from "@/lib/invoices/einvoice";
+import { VatTreatmentText } from "../../components/vat-treatment";
 import { InvoicesTable } from "../../components/invoices-table";
 import { getScheduleById } from "../../data/get-schedules";
 import { ScheduleActions } from "../components/schedule-actions";
@@ -18,6 +20,7 @@ interface Props {
 export default async function RecurringInvoicePage({ params }: Props) {
   const { scheduleId } = await params;
   const t = await getTranslations("InvoicesPage");
+  const tEInvoice = await getTranslations("EInvoice");
   const locale = intlLocale(appLocale(await getLocale()));
   const schedule = await getScheduleById(scheduleId);
   if (!schedule) notFound();
@@ -86,13 +89,21 @@ export default async function RecurringInvoicePage({ params }: Props) {
               {schedule.lineItems.map((line) => (
                 <TableRow key={line.id}>
                   <TableCell>{line.description}</TableCell>
-                  <TableCell className="text-end font-mono">{line.quantity.toString()}</TableCell>
+                  <TableCell className="text-end font-mono">
+                    {line.quantity.toString()}
+                    {line.unitCode && (
+                      <div className="font-sans text-xs text-muted-foreground">
+                        {tEInvoice(`units.${line.unitCode as UnitCode}`)}
+                      </div>
+                    )}
+                  </TableCell>
                   <TableCell className="text-end font-mono">{money(line.unitPrice)}</TableCell>
                   <TableCell className="text-end">
                     {line.discountPercent.isZero() ? "-" : `${line.discountPercent}%`}
                   </TableCell>
                   <TableCell className="text-end">
                     {line.taxRate ? `${line.taxRate.name} (${line.taxRate.rate}%)` : "-"}
+                    <VatTreatmentText {...vatTreatment(line)} />
                   </TableCell>
                   <TableCell className="text-end font-mono">{money(line.lineTotal)}</TableCell>
                 </TableRow>
