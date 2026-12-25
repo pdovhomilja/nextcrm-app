@@ -230,7 +230,7 @@ An admin can remove a payment that was entered by mistake: in the **Payments** s
 
 ## Payment reminders
 
-An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. If credit notes were issued for the invoice, their totals are taken off that balance, and the email lists their numbers. A credit note counts in full also when it is marked as paid. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
+An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. If credit notes were issued for the invoice, their totals are taken off that balance, and the email lists their numbers. A credit note counts in full also when it is marked as paid, so do not record it as a payment on the original invoice too: it would be taken off twice. The email goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
 
 Each reminder is sent once. Nothing is sent when:
 
