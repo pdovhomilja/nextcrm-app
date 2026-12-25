@@ -22,6 +22,7 @@ describe("isPartnerAllowedPath (partner route allow-list, deny by default)", () 
     "/en/sign-in",
     "/api/auth/sign-out",
     "/api/invoices/abc/pdf",
+    "/api/invoices/abc/ubl",
     "/api/documents/abc/file",
   ])("allows %s", (path) => {
     expect(isPartnerAllowedPath(path)).toBe(true);

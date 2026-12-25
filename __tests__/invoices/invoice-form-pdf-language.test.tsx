@@ -146,3 +146,17 @@ it("saves only a language the user picked", async () => {
   await form.save();
   expect(updateInvoice).toHaveBeenLastCalledWith("i1", expect.objectContaining({ pdfLanguage: "en" }));
 });
+
+it("takes the bank details of the settings only as a set, for an invoice without an IBAN", () => {
+  const settings = { bankName: "Our bank", iban: "CZ11", swift: "OURSWIFT" } as FormProps["settings"];
+  const bankDetails = (initialData: FormProps["initialData"]) => {
+    slots = [];
+    slot = 0;
+    const form = InvoiceForm({ products: [], taxRates: [], series: [], currencies: [], settings, initialData });
+    const values = all(form, (el) => typeof el.props.value === "string").map((el) => el.props.value);
+    return ["Our bank", "CZ11", "OURSWIFT", "SK22"].filter((value) => values.includes(value));
+  };
+  expect(bankDetails(undefined)).toEqual(["Our bank", "CZ11", "OURSWIFT"]);
+  expect(bankDetails(invoice)).toEqual(["Our bank", "CZ11", "OURSWIFT"]);
+  expect(bankDetails({ ...invoice, iban: "SK22" })).toEqual(["SK22"]);
+});

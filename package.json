@@ -107,6 +107,7 @@
     "input-otp": "^1.4.2",
     "ipaddr.js": "^2.4.0",
     "jotai": "^2.18.0",
+    "jszip": "^3.10.2",
     "lucide-react": "^0.574.0",
     "mailparser": "^3.9.3",
     "mailtrap": "^4.7.0",

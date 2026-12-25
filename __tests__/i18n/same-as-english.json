@@ -67,7 +67,8 @@
     "EInvoice.units.KGM",
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
-    "EInvoice.units.KWH"
+    "EInvoice.units.KWH",
+    "EInvoice.export.button"
   ],
   "de": [
     "RootLayout.title",

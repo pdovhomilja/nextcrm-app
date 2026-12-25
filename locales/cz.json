@@ -1456,6 +1456,7 @@
       "duplicate": "Duplikovat",
       "send": "Odeslat e-mailem",
       "downloadPdf": "Stáhnout PDF",
+      "downloadUbl": "Stáhnout UBL",
       "addPayment": "Přidat platbu",
       "edit": "Upravit",
       "delete": "Smazat"
@@ -1483,6 +1484,8 @@
     },
     "changedMeanwhile": "Faktura se během vystavování změnila, a proto nebyla vystavena. Obnovte stránku a vystavte ji znovu.",
     "taxRateDeleted": "Sazba DPH některé položky byla smazána, a proto faktura nebyla vystavena. Upravte fakturu, zkontrolujte sazbu DPH u každé položky a uložte ji.",
+    "vatRateMismatch": "Položka {line} ({item}): kategorie DPH neodpovídá sazbě DPH, a proto faktura nebyla vystavena. Kategorie S vyžaduje sazbu vyšší než 0 %, všechny ostatní kategorie sazbu 0 %. Klikněte na Upravit a změňte u této položky sazbu nebo kategorii DPH.",
+    "vatReasonMissing": "Položka {line} ({item}): kategorie DPH vyžaduje důvod osvobození, a proto faktura nebyla vystavena. Klikněte na Upravit, vyberte u této položky kategorii DPH a zadejte důvod nebo kód VATEX. Aby byl na každé faktuře, může ho administrátor doplnit k sazbě DPH.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Dobropis",
@@ -1518,7 +1521,7 @@
     "fromTaxRate": "Podle sazby DPH",
     "exemptionReason": "Důvod osvobození",
     "vatexCode": "Kód VATEX (nepovinný)",
-    "vatexInvalid": "Kód VATEX má tvar například VATEX-EU-132-1B",
+    "vatexInvalid": "Tento kód není v oficiálním seznamu VATEX. Zkontrolujte, zda v něm není překlep; platný kód je například VATEX-EU-132-1B.",
     "units": {
       "C62": "jednotka",
       "H87": "kus",
@@ -1544,6 +1547,44 @@
       "K": "Dodání do jiného členského státu EU",
       "G": "Vývoz mimo EU",
       "O": "Není předmětem DPH"
+    },
+    "notExported": "Pro tuto fakturu nelze vytvořit soubor UBL",
+    "issuedHint": "Vystavenou fakturu nelze změnit. Tlačítkem Duplikovat můžete vystavit opravenou kopii a původní fakturu zrušit dobropisem, nejdřív se ale poraďte s účetní. Než kopii vystavíte, doplňte chybějící údaj u firmy nebo sazby DPH. Prázdná měrná jednotka zůstane prázdná i v kopii a v opakovaných fakturách, nastavte ji proto přímo u jejich položek. Jednotka u produktu se doplní jen do položek, které vyberete později.",
+    "export": {
+      "button": "Export UBL",
+      "description": "Pro každou fakturu vystavenou v tomto období jeden soubor UBL (EN 16931), vše v jednom souboru ZIP. Koncepty se neexportují.",
+      "from": "Vystaveno od",
+      "to": "Vystaveno do",
+      "submit": "Stáhnout ZIP",
+      "files": "Stažené soubory: {count}",
+      "leftOut": "Vynechané faktury: {count}",
+      "empty": "V tomto období nebyla vystavena žádná faktura.",
+      "failed": "Export se nezdařil. Zkuste to znovu."
+    },
+    "problems": {
+      "PROFORMA": "Zálohová faktura není daňový doklad, a proto nemá soubor UBL.",
+      "DUE_DATE": "Faktura nemá datum splatnosti, ale část částky ještě není uhrazena.",
+      "AMOUNTS": "Uložené částky faktury na sebe nenavazují. Export částky nikdy nemění, proto zadejte tuto fakturu do účetního systému ručně.",
+      "VAT_ROUNDING": "DPH se zaokrouhlovala po položkách a součet se příliš liší od DPH z celé částky. Zadejte tuto fakturu do účetního systému ručně.",
+      "OVERPAID": "Zaznamenané platby jsou vyšší než celková částka. Norma to neumí vyjádřit, proto zadejte tuto fakturu do účetního systému ručně.",
+      "DELIVERY_COUNTRY": "Dodání do jiného členského státu EU (K) vyžaduje zemi dodání, kterou NextCRM neukládá. Vytvořte tento soubor v účetním systému.",
+      "MIXED_WITH_O": "Položky, které nejsou předmětem DPH (O), nemohou být v jednom souboru s položkami jiné kategorie DPH. Fakturujte je zvlášť.",
+      "MIXED_REASONS": "Položky kategorie {category} mají různé důvody osvobození. Soubor může mít pro každou kategorii jen jeden. Použijte stejný důvod, nebo je fakturujte zvlášť.",
+      "SELLER_NAME": "Chybí název vaší společnosti. Administrátor ho zadá v části Nastavení → Faktury → Nastavení.",
+      "SELLER_COUNTRY": "Země vaší společnosti chybí nebo ji NextCRM nezná. Administrátor zadá její název nebo dvoupísmenný kód v části Nastavení → Faktury → Nastavení.",
+      "SELLER_VAT_ID": "Chybí DIČ vaší společnosti. Administrátor ho zadá v části Nastavení → Faktury → Nastavení.",
+      "SELLER_TAX_ID": "Chybí DIČ vaší společnosti. Administrátor ho zadá v části Nastavení → Faktury → Nastavení. Pokud společnost DIČ nemá, zadá daňové ID.",
+      "SELLER_REG_NO": "Chybí IČO vaší společnosti. Administrátor ho zadá v části Nastavení → Faktury → Nastavení.",
+      "SELLER_VAT_PREFIX": "DIČ vaší společnosti musí začínat kódem země, například CZ. Administrátor ho opraví v části Nastavení → Faktury → Nastavení.",
+      "BUYER_NAME": "Faktura byla vystavena bez názvu zákazníka.",
+      "BUYER_COUNTRY": "Země zákazníka při vystavení faktury chyběla nebo ji NextCRM nezná.",
+      "BUYER_ID": "Přenesená daňová povinnost (AE) vyžaduje DIČ nebo IČO zákazníka. Při vystavení faktury firma neměla ani jedno.",
+      "BUYER_VAT_PREFIX": "DIČ zákazníka na této faktuře nezačíná kódem země, například DE.",
+      "LINE_NAME": "Položka {line} nemá popis.",
+      "LINE_UNIT": "Položka {line} ({item}) nemá měrnou jednotku.",
+      "LINE_CATEGORY": "Položka {line} ({item}) nemá kategorii DPH.",
+      "LINE_RATE": "Položka {line} ({item}): kategorie DPH neodpovídá sazbě DPH.",
+      "LINE_REASON": "Položka {line} ({item}) nemá důvod osvobození."
     }
   },
   "InvoicesAdminPage": {

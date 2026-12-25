@@ -1456,6 +1456,7 @@
       "duplicate": "Duplicera",
       "send": "Skicka via e-post",
       "downloadPdf": "Ladda ner PDF",
+      "downloadUbl": "Ladda ner UBL",
       "addPayment": "Lägg till betalning",
       "edit": "Redigera",
       "delete": "Ta bort"
@@ -1483,6 +1484,8 @@
     },
     "changedMeanwhile": "Den här fakturan ändrades medan den höll på att utfärdas och utfärdades därför inte. Ladda om sidan och utfärda den igen.",
     "taxRateDeleted": "Momssatsen för en rad har tagits bort och fakturan utfärdades därför inte. Redigera fakturan, kontrollera momssatsen på varje rad och spara den.",
+    "vatRateMismatch": "Rad {line} ({item}): momskategorin passar inte momssatsen och därför utfärdades inte fakturan. Kategori S kräver en momssats över 0 %, alla andra kategorier kräver 0 %. Klicka på Redigera och ändra momssatsen eller momskategorin på raden.",
+    "vatReasonMissing": "Rad {line} ({item}): momskategorin kräver ett skäl till momsundantag och därför utfärdades inte fakturan. Klicka på Redigera, välj momskategorin på raden och ange skälet eller en VATEX-kod. En administratör kan lägga till det på momssatsen så att det finns på varje faktura.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Kreditfaktura",
@@ -1518,7 +1521,7 @@
     "fromTaxRate": "Från momssatsen",
     "exemptionReason": "Skäl till momsundantag",
     "vatexCode": "VATEX-kod (valfri)",
-    "vatexInvalid": "En VATEX-kod ser till exempel ut så här: VATEX-EU-132-1B",
+    "vatexInvalid": "Koden finns inte i den officiella VATEX-listan. Kontrollera om den är felstavad; en giltig kod är till exempel VATEX-EU-132-1B.",
     "units": {
       "C62": "enhet",
       "H87": "styck",
@@ -1544,6 +1547,44 @@
       "K": "Unionsintern leverans",
       "G": "Export utanför EU",
       "O": "Omfattas inte av moms"
+    },
+    "notExported": "Ingen UBL-fil för den här fakturan",
+    "issuedHint": "En utfärdad faktura kan inte ändras. Du kan utfärda en rättad kopia med Duplicera och kreditera originalet med en kreditfaktura; fråga din redovisningskonsult först. Lägg till det som saknas på företaget eller momssatsen innan du utfärdar kopian. En tom enhet förblir tom i kopian och i återkommande fakturor: ange den på raderna där. Enheten på produkten fylls bara i på rader som du väljer senare.",
+    "export": {
+      "button": "Exportera UBL",
+      "description": "En UBL-fil (EN 16931) för varje faktura som utfärdats under perioden, samlade i en ZIP-fil. Utkast ingår inte.",
+      "from": "Utfärdade från",
+      "to": "Utfärdade till",
+      "submit": "Ladda ner ZIP",
+      "files": "Nedladdade filer: {count}",
+      "leftOut": "Utelämnade: {count}",
+      "empty": "Inga fakturor utfärdades under perioden.",
+      "failed": "Exporten misslyckades. Försök igen."
+    },
+    "problems": {
+      "PROFORMA": "En proforma är inte en momsfaktura och har därför ingen UBL-fil.",
+      "DUE_DATE": "Fakturan har inget förfallodatum, men en del av den är fortfarande obetald.",
+      "AMOUNTS": "Fakturans sparade belopp stämmer inte överens. Exporten ändrar aldrig belopp, så för in fakturan i bokföringssystemet för hand.",
+      "VAT_ROUNDING": "Momsen avrundades på varje rad, och summan skiljer sig för mycket från momsen på hela beloppet. För in fakturan i bokföringssystemet för hand.",
+      "OVERPAID": "De registrerade betalningarna är högre än totalbeloppet. Standarden kan inte visa det, så för in fakturan i bokföringssystemet för hand.",
+      "DELIVERY_COUNTRY": "En unionsintern leverans (K) kräver leveranslandet, som NextCRM inte sparar. Skapa filen i bokföringssystemet.",
+      "MIXED_WITH_O": "Rader som inte omfattas av moms (O) kan inte finnas i samma fil som rader med en annan momskategori. Fakturera dem separat.",
+      "MIXED_REASONS": "Rader i kategorin {category} har olika skäl till momsundantag. Filen kan bara innehålla ett för varje kategori. Använd samma skäl eller fakturera dem separat.",
+      "SELLER_NAME": "Ditt företags namn saknas. En administratör kan ange det under Administration → Fakturor → Inställningar.",
+      "SELLER_COUNTRY": "Ditt företags land saknas eller kändes inte igen. En administratör kan ange namnet eller koden med två bokstäver under Administration → Fakturor → Inställningar.",
+      "SELLER_VAT_ID": "Ditt företags momsregistreringsnummer saknas. En administratör kan ange det under Administration → Fakturor → Inställningar.",
+      "SELLER_TAX_ID": "Ditt företags momsregistreringsnummer saknas. En administratör kan ange det under Administration → Fakturor → Inställningar, eller skatte-ID om företaget inte har något momsregistreringsnummer.",
+      "SELLER_REG_NO": "Ditt företags organisationsnummer saknas. En administratör kan ange det under Administration → Fakturor → Inställningar.",
+      "SELLER_VAT_PREFIX": "Ditt företags momsregistreringsnummer måste börja med en landskod, till exempel SE. En administratör kan rätta det under Administration → Fakturor → Inställningar.",
+      "BUYER_NAME": "Fakturan utfärdades utan kundens namn.",
+      "BUYER_COUNTRY": "Kundens land saknades eller kändes inte igen när fakturan utfärdades.",
+      "BUYER_ID": "Omvänd betalningsskyldighet (AE) kräver kundens momsregistreringsnummer eller organisationsnummer. Båda saknades när fakturan utfärdades.",
+      "BUYER_VAT_PREFIX": "Kundens momsregistreringsnummer på fakturan börjar inte med en landskod, till exempel DE.",
+      "LINE_NAME": "Rad {line} har ingen beskrivning.",
+      "LINE_UNIT": "Rad {line} ({item}) har ingen enhet.",
+      "LINE_CATEGORY": "Rad {line} ({item}) har ingen momskategori.",
+      "LINE_RATE": "Rad {line} ({item}): momskategorin passar inte momssatsen.",
+      "LINE_REASON": "Rad {line} ({item}) har inget skäl till momsundantag."
     }
   },
   "InvoicesAdminPage": {

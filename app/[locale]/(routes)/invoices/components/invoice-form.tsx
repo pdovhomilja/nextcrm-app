@@ -140,15 +140,10 @@ export function InvoiceForm({
     }
     return "";
   });
-  const [bankName, setBankName] = useState(
-    initialData?.bankName ?? settings?.bankName ?? ""
-  );
-  const [iban, setIban] = useState(
-    initialData?.iban ?? settings?.iban ?? ""
-  );
-  const [swift, setSwift] = useState(
-    initialData?.swift ?? settings?.swift ?? ""
-  );
+  const bank = initialData?.iban ? initialData : settings; // as on the PDF
+  const [bankName, setBankName] = useState(bank?.bankName ?? "");
+  const [iban, setIban] = useState(bank?.iban ?? "");
+  const [swift, setSwift] = useState(bank?.swift ?? "");
   const [variableSymbol, setVariableSymbol] = useState(
     initialData?.variableSymbol ?? ""
   );
