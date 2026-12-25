@@ -3,6 +3,7 @@ import { emailTranslator } from "@/lib/email-i18n";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
 import { assertCanWriteAccount, assertCanWriteLead, DELETED_ROW, PARTNER_EDIT } from "@/lib/authz/scopes/crm";
+import { partnerAccountWhere } from "@/lib/authz/scopes/partner";
 import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
@@ -108,7 +109,8 @@ const plain = (row: unknown): Record<string, unknown> => JSON.parse(JSON.stringi
  * Converts a lead to a deal: the lead's account, else a new one, a contact on it and a deal in the entry stage, as
  * convertTargetToDeal does for a target. It needs the permissions of editing the lead and of creating the deal, and
  * either everything is written or nothing. The row lock makes a second call wait: it gets the same deal back. A lead
- * whose deal was deleted can be converted again. The deal goes to the lead's assignee if active, else to the caller.
+ * whose deal was deleted can be converted again. The deal goes to the lead's assignee if active and, for a
+ * partner, if the account is theirs, else to the caller.
  */
 export async function convertLead(user: AuthzUser, id: string): Promise<{ opportunityId: string }> {
   await guard(() => assertCanWriteLead(user, id, PARTNER_EDIT));
@@ -144,11 +146,14 @@ export async function convertLead(user: AuthzUser, id: string): Promise<{ opport
     }, tx));
     // Entry stage = lowest order.
     const stage = await db.crm_Opportunities_Sales_Stages.findFirst({ orderBy: { order: "asc" }, select: { id: true } });
-    const assignee = lead.assigned_to && (await db.users.findFirst({ where: { id: lead.assigned_to, userStatus: "ACTIVE" }, select: { id: true } }));
+    const assignee = lead.assigned_to && (await db.users.findFirst({ where: { id: lead.assigned_to, userStatus: "ACTIVE" }, select: { id: true, role: true } }));
+    // A partner whose account it is not could not open the deal, but would get its name by mail.
+    const canOpen = assignee && (assignee.role !== "partner" ||
+      (await db.crm_Accounts.findFirst({ where: { id: account, ...partnerAccountWhere(assignee.id) }, select: { id: true } })));
     const deal = await createOpportunity(user, {
       name: lead.company?.trim() || [firstName, lastName].filter(Boolean).join(" "),
       description: lead.description, account, contact: contact.id, sales_stage: stage?.id,
-      assigned_to: assignee ? assignee.id : undefined,
+      assigned_to: canOpen ? assignee.id : undefined,
     }, tx);
 
     const converted = await db.crm_Leads.update({

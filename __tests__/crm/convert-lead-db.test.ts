@@ -20,6 +20,7 @@ import { prismadb } from "@/lib/prisma";
 import { getSession } from "@/lib/auth-server";
 import { inngest } from "@/inngest/client";
 import sendEmail from "@/lib/sendmail";
+import { invalidatePluginCache } from "@/lib/plugins/state";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 import { createOpportunity } from "@/lib/crm/opportunities/service";
 import { convertLeadToDeal } from "@/actions/crm/leads/convert-lead-to-deal";
@@ -234,6 +235,15 @@ describe("convertLeadToDeal", () => {
     }
   });
 
+  it("gives a deal to a partner only on their own account", async () => {
+    as("manager");
+    const theirs = await addAccount({ partnerUserId: U.partner });
+    expect(await deal(await convert(await addLead({ assigned_to: U.partner, accountsIDs: theirs })))).toMatchObject({ assigned_to: U.partner });
+    (sendEmail as jest.Mock).mockClear();
+    expect(await deal(await convert(await addLead({ assigned_to: U.partner, accountsIDs: await addAccount() })))).toMatchObject({ assigned_to: U.manager });
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
   it.each<[string, "rep" | "partner", () => Promise<LeadData>, LeadData]>([
     ["reassigned to a colleague", "rep", async () => ({ assigned_to: U.rep }), { assigned_to: U.owner }],
     ["unlinked from the partner's account", "partner", async () => ({ accountsIDs: await addAccount({ partnerUserId: U.partner }) }), { accountsIDs: null }],
@@ -260,6 +270,7 @@ describe("convertLeadToDeal", () => {
 
   it("converts more leads at once than the pool has connections", async () => {
     const ids = await Promise.all(Array.from({ length: 25 }, () => addLead({ assigned_to: U.rep })));
+    invalidatePluginCache();
     expect(new Set(await Promise.all(ids.map(convert))).size).toBe(25);
   });
 });

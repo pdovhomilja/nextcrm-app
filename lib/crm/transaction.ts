@@ -1,4 +1,5 @@
 import { prismadb } from "@/lib/prisma";
+import { getPluginStates } from "@/lib/plugins/state";
 
 type TxClient = Parameters<Parameters<typeof prismadb.$transaction>[0]>[0];
 
@@ -25,6 +26,8 @@ export function dbOf(tx: CrmTx | undefined) {
  */
 export async function crmTransaction<T>(fn: (tx: CrmTx) => Promise<T>): Promise<T> {
   const after: CrmTx["after"] = [];
+  // A CRM write reads the plugin list when its cache has expired. Here, or each open transaction would take a second connection.
+  await getPluginStates();
   const result = await prismadb.$transaction((db) => fn({ db, after }));
   for (const run of after) {
     try {
