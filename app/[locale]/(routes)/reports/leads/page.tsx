@@ -47,10 +47,11 @@ export default async function LeadsReportPage({ searchParams }: Props) {
     >
       <Card><CardContent className="p-4">
         <p className="text-sm text-muted-foreground">{t("leads.conversionRate")}</p>
-        <p className="text-2xl font-bold mt-1">{(conversion.rate / 100).toLocaleString(locale, { style: "percent" })}</p>
+        <p className="text-2xl font-bold mt-1">{conversion.rate === null ? "—" : (conversion.rate / 100).toLocaleString(locale, { style: "percent" })}</p>
         <p className="text-xs text-muted-foreground mt-1">
           {t("leads.converted", { converted: conversion.converted, leads: conversion.leads })}
         </p>
+        <p className="text-xs text-muted-foreground mt-1">{t("leads.conversionHint")}</p>
       </CardContent></Card>
       <ReportChart data={withMonthNames(newLeads, locale)} titleKey="newLeads" type="area" />
       <ReportChart data={withNames(leadSources, { Unknown: t("unknown") })} titleKey="leadSources" type="bar" />

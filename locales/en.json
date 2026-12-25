@@ -1160,7 +1160,8 @@
       "title": "Leads & Contacts Reports",
       "description": "Lead generation and contact analytics",
       "conversionRate": "Conversion Rate",
-      "converted": "{converted} / {leads} converted"
+      "converted": "{converted} / {leads} converted",
+      "conversionHint": "Leads created in this period that were converted with “Convert to deal”. Opportunities added in any other way are not counted."
     },
     "accounts": {
       "title": "Accounts Reports",
@@ -2217,6 +2218,7 @@
       "targetNotFound": "Target not found",
       "convertNeedsName": "Target needs a company name or last name to convert",
       "convertTarget": "Failed to convert target",
+      "convertLead": "Failed to convert lead",
       "createProject": "Failed to create project",
       "updateProject": "Failed to update project",
       "createSection": "Failed to create section",
@@ -2781,6 +2783,7 @@
       "converted_account_id": "Converted to account",
       "converted_at": "Converted on",
       "converted_contact_id": "Converted to contact",
+      "converted_opportunity_id": "Converted to deal",
       "count": "Count",
       "country": "Country",
       "created_by": "Created by",
@@ -3161,7 +3164,10 @@
     "updateDescription": "Update lead details",
     "name": "Name",
     "companyName": "Company name",
-    "referredBy": "Referred by"
+    "referredBy": "Referred by",
+    "convertToDeal": "Convert to deal",
+    "converted": "Lead converted — deal created.",
+    "openDeal": "Open deal"
   },
   "CrmOpportunityDetail": {
     "notFound": "Opportunity not found",

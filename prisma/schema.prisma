@@ -115,6 +115,12 @@ model crm_Leads {
   assigned_accounts crm_Accounts?      @relation(fields: [accountsIDs], references: [id])
   documents         DocumentsToLeads[]
   embedding         crm_Embeddings_Leads?
+
+  // Conversion tracking
+  converted_at             DateTime?
+  converted_opportunity_id String?            @db.Uuid
+  converted_opportunity    crm_Opportunities? @relation("lead_converted_opportunity", fields: [converted_opportunity_id], references: [id], onDelete: SetNull)
+
   deletedAt         DateTime?
   deletedBy         String?   @db.Uuid
 
@@ -125,6 +131,7 @@ model crm_Leads {
   @@index([lead_source_id])
   @@index([lead_status_id])
   @@index([lead_type_id])
+  @@index([converted_opportunity_id])
   @@index([createdAt])
   @@index([deletedAt])
 }
@@ -265,6 +272,7 @@ model crm_Opportunities {
   embedding            crm_Embeddings_Opportunities?
   lineItems            crm_OpportunityLineItems[]
   tasks                crm_Accounts_Tasks[]
+  converted_leads      crm_Leads[]                     @relation("lead_converted_opportunity")
   deletedAt            DateTime?
   deletedBy            String?   @db.Uuid
 

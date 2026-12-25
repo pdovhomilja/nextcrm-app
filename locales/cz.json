@@ -1160,7 +1160,8 @@
       "title": "Reporty leadů a kontaktů",
       "description": "Analýza získávání leadů a kontaktů",
       "conversionRate": "Míra konverze",
-      "converted": "{converted} / {leads} převedeno"
+      "converted": "{converted} / {leads} převedeno",
+      "conversionHint": "Leady vytvořené v tomto období, které byly převedeny tlačítkem „Převést na obchod“. Příležitosti přidané jiným způsobem se nepočítají."
     },
     "accounts": {
       "title": "Reporty firem",
@@ -2217,6 +2218,7 @@
       "targetNotFound": "Cílová osoba nebyla nalezena",
       "convertNeedsName": "Pro převod musí mít cílová osoba vyplněnou firmu nebo příjmení",
       "convertTarget": "Cílovou osobu se nepodařilo převést",
+      "convertLead": "Lead se nepodařilo převést",
       "createProject": "Projekt se nepodařilo vytvořit.",
       "updateProject": "Projekt se nepodařilo aktualizovat.",
       "createSection": "Sekci se nepodařilo vytvořit.",
@@ -2781,6 +2783,7 @@
       "converted_account_id": "Převedeno na firmu",
       "converted_at": "Datum převodu",
       "converted_contact_id": "Převedeno na kontakt",
+      "converted_opportunity_id": "Převedeno na obchod",
       "count": "Počet",
       "country": "Země",
       "created_by": "Vytvořil(a)",
@@ -3161,7 +3164,10 @@
     "updateDescription": "Upravit údaje leadu",
     "name": "Jméno",
     "companyName": "Název firmy",
-    "referredBy": "Doporučil(a)"
+    "referredBy": "Doporučil(a)",
+    "convertToDeal": "Převést na obchod",
+    "converted": "Lead byl převeden, obchod byl vytvořen.",
+    "openDeal": "Otevřít obchod"
   },
   "CrmOpportunityDetail": {
     "notFound": "Obchodní příležitost nenalezena",

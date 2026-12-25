@@ -1160,7 +1160,8 @@
       "title": "تقارير العملاء المحتملين وجهات الاتصال",
       "description": "تحليلات توليد العملاء المحتملين وجهات الاتصال",
       "conversionRate": "معدل التحويل",
-      "converted": "حُوِّل {converted} من أصل {leads}"
+      "converted": "حُوِّل {converted} من أصل {leads}",
+      "conversionHint": "العملاء المحتملون الذين أُنشئوا في هذه الفترة وحُوِّلوا باستخدام «تحويل إلى صفقة». لا تُحتسب الفرص المضافة بأي طريقة أخرى."
     },
     "accounts": {
       "title": "تقارير الحسابات",
@@ -2217,6 +2218,7 @@
       "targetNotFound": "لم يتم العثور على الهدف",
       "convertNeedsName": "يحتاج الهدف إلى اسم شركة أو اسم عائلة لتحويله",
       "convertTarget": "تعذّر تحويل الهدف",
+      "convertLead": "تعذّر تحويل العميل المحتمل",
       "createProject": "تعذّر إنشاء المشروع.",
       "updateProject": "تعذّر تحديث المشروع.",
       "createSection": "تعذّر إنشاء القسم.",
@@ -2781,6 +2783,7 @@
       "converted_account_id": "حُوّل إلى حساب",
       "converted_at": "تاريخ التحويل",
       "converted_contact_id": "حُوّل إلى جهة اتصال",
+      "converted_opportunity_id": "حُوِّل إلى صفقة",
       "count": "العدد",
       "country": "البلد",
       "created_by": "أنشأه",
@@ -3161,7 +3164,10 @@
     "updateDescription": "تحديث بيانات العميل المحتمل",
     "name": "الاسم",
     "companyName": "اسم الشركة",
-    "referredBy": "تمت الإحالة بواسطة"
+    "referredBy": "تمت الإحالة بواسطة",
+    "convertToDeal": "تحويل إلى صفقة",
+    "converted": "تم تحويل العميل المحتمل — تم إنشاء الصفقة.",
+    "openDeal": "فتح الصفقة"
   },
   "CrmOpportunityDetail": {
     "notFound": "لم يتم العثور على فرصة البيع",

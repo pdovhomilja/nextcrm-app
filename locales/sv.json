@@ -1160,7 +1160,8 @@
       "title": "Rapporter för leads och kontakter",
       "description": "Analys av leadgenerering och kontakter",
       "conversionRate": "Konverteringsgrad",
-      "converted": "{converted} / {leads} konverterat"
+      "converted": "{converted} / {leads} konverterat",
+      "conversionHint": "Leads som skapades under perioden och konverterades med ”Konvertera till affär”. Affärsmöjligheter som lagts till på annat sätt räknas inte."
     },
     "accounts": {
       "title": "Företagsrapporter",
@@ -2217,6 +2218,7 @@
       "targetNotFound": "Målet hittades inte",
       "convertNeedsName": "Målet behöver ett företagsnamn eller efternamn för att kunna konverteras",
       "convertTarget": "Det gick inte att konvertera målet",
+      "convertLead": "Det gick inte att konvertera leadet",
       "createProject": "Det gick inte att skapa projektet",
       "updateProject": "Det gick inte att uppdatera projektet",
       "createSection": "Det gick inte att skapa sektionen",
@@ -2781,6 +2783,7 @@
       "converted_account_id": "Konverterat till företag",
       "converted_at": "Konverterat den",
       "converted_contact_id": "Konverterat till kontakt",
+      "converted_opportunity_id": "Konverterat till affär",
       "count": "Antal",
       "country": "Land",
       "created_by": "Skapad av",
@@ -3161,7 +3164,10 @@
     "updateDescription": "Uppdatera uppgifter om leadet",
     "name": "Namn",
     "companyName": "Företagsnamn",
-    "referredBy": "Hänvisad av"
+    "referredBy": "Hänvisad av",
+    "convertToDeal": "Konvertera till affär",
+    "converted": "Leadet har konverterats – affär skapad.",
+    "openDeal": "Öppna affären"
   },
   "CrmOpportunityDetail": {
     "notFound": "Affärsmöjligheten hittades inte",

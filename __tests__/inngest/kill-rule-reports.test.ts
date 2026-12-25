@@ -40,7 +40,7 @@ jest.mock("@/lib/prisma", () => {
         },
       },
       crm_Activities: { findFirst: async () => null },
-      crm_Leads: { count: async () => 4 },
+      crm_Leads: { count: async ({ where }: { where: Row }) => (where.converted_opportunity_id ? 0 : 4) },
       crm_Contacts: none, users: none, tasks: none, crm_campaign_sends: none, crm_Accounts: none, crm_Contracts: none,
       exchangeRate: { findMany: async () => [] },
     },
@@ -122,7 +122,7 @@ it("still counts a closed deal as won, next to a killed one and an open one", as
   expect(await getSalesCycleLength(filters)).toBe(20);
   expect(await getPipelineValue(filters, "EUR")).toBe(20000);
   expect(await kpi("totalRevenue")).toBe(30000);
-  expect(await kpi("conversionRate")).toBe(25);
+  expect(await kpi("conversionRate")).toBe(0); // 4 new leads, none converted: a won deal alone is no conversion
 });
 
 it.each([

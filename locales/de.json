@@ -1160,7 +1160,8 @@
       "title": "Berichte zu Leads und Kontakten",
       "description": "Analyse von Leadgewinnung und Kontakten",
       "conversionRate": "Konversionsrate",
-      "converted": "{converted} / {leads} umgewandelt"
+      "converted": "{converted} / {leads} umgewandelt",
+      "conversionHint": "In diesem Zeitraum erstellte Leads, die mit „In Deal umwandeln“ umgewandelt wurden. Auf andere Weise angelegte Verkaufschancen zählen nicht mit."
     },
     "accounts": {
       "title": "Unternehmensberichte",
@@ -2217,6 +2218,7 @@
       "targetNotFound": "Zielperson nicht gefunden",
       "convertNeedsName": "Zum Umwandeln braucht die Zielperson einen Unternehmensnamen oder Nachnamen",
       "convertTarget": "Die Zielperson konnte nicht umgewandelt werden",
+      "convertLead": "Der Lead konnte nicht umgewandelt werden",
       "createProject": "Das Projekt konnte nicht erstellt werden.",
       "updateProject": "Das Projekt konnte nicht aktualisiert werden.",
       "createSection": "Der Abschnitt konnte nicht erstellt werden.",
@@ -2781,6 +2783,7 @@
       "converted_account_id": "Umgewandelt in Unternehmen",
       "converted_at": "Umgewandelt am",
       "converted_contact_id": "Umgewandelt in Kontakt",
+      "converted_opportunity_id": "Umgewandelt in Deal",
       "count": "Anzahl",
       "country": "Land",
       "created_by": "Erstellt von",
@@ -3161,7 +3164,10 @@
     "updateDescription": "Lead-Daten aktualisieren",
     "name": "Name",
     "companyName": "Firmenname",
-    "referredBy": "Empfohlen von"
+    "referredBy": "Empfohlen von",
+    "convertToDeal": "In Deal umwandeln",
+    "converted": "Lead umgewandelt – Deal erstellt.",
+    "openDeal": "Deal öffnen"
   },
   "CrmOpportunityDetail": {
     "notFound": "Verkaufschance nicht gefunden",

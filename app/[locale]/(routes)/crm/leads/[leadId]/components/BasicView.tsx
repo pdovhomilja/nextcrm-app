@@ -32,6 +32,7 @@ import Link from "next/link";
 import { EnvelopeClosedIcon, LightningBoltIcon } from "@radix-ui/react-icons";
 import { LucideLandmark } from "lucide-react";
 import { LeadDetailActions } from "./LeadDetailActions";
+import ConvertToDealButton from "./ConvertToDealButton";
 import { getAllCrmData } from "@/actions/crm/get-crm-data";
 
 interface OppsViewProps {
@@ -60,12 +61,18 @@ export async function BasicView({ data }: OppsViewProps) {
               </CardTitle>
               <CardDescription>{isolate(td("idLabel", { id: data.id }), data.id)}</CardDescription>
             </div>
-            <LeadDetailActions
-              lead={data}
-              leadSources={leadSources}
-              leadStatuses={leadStatuses}
-              leadTypes={leadTypes}
-            />
+            <div className="flex items-center gap-2">
+              <ConvertToDealButton
+                leadId={data.id}
+                opportunityId={data.converted_opportunity?.deletedAt ? undefined : data.converted_opportunity?.id}
+              />
+              <LeadDetailActions
+                lead={data}
+                leadSources={leadSources}
+                leadStatuses={leadStatuses}
+                leadTypes={leadTypes}
+              />
+            </div>
           </div>
         </CardHeader>
         <CardContent>

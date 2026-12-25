@@ -11,6 +11,9 @@ export type CrmTx = { db: TxClient; after: (() => Promise<void>)[] };
 /** A client that can read accounts: `prismadb`, or a transaction's client that also sees its uncommitted rows. */
 export type AccountsReader = Pick<typeof prismadb, "crm_Accounts">;
 
+/** The same for contacts. */
+export type ContactsReader = Pick<typeof prismadb, "crm_Contacts">;
+
 /** The client a service writes through: the transaction's, or `prismadb` outside one. */
 export function dbOf(tx: CrmTx | undefined) {
   return tx?.db ?? prismadb;
