@@ -28,7 +28,6 @@ describe("normalizeGoogleEvent", () => {
       connectionId: "conn1",
       title: "Client sync",
       counterpartyEmails: ["jane@client.com"],
-      hostEmail: "rep@example.com",
       status: "scheduled",
     });
     expect((res as { startAt: Date }).startAt.toISOString()).toBe("2026-07-21T08:00:00.000Z");

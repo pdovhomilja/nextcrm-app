@@ -8,6 +8,7 @@ export type CalendarEventInput = {
   startAt: Date;
   endAt?: Date | null;
   counterpartyEmails: string[];
+  /** Calendly only: a Google meeting belongs to the connection owner. */
   hostEmail?: string | null;
   status: "scheduled" | "cancelled";
   rawPayload?: unknown;

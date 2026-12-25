@@ -20,7 +20,6 @@ export function normalizeGoogleEvent(
       startAt: ev.start?.dateTime ? new Date(ev.start.dateTime) : new Date(0),
       endAt: null,
       counterpartyEmails: [],
-      hostEmail: opts.accountEmail,
       status: "cancelled",
       rawPayload: ev,
     };
@@ -49,7 +48,6 @@ export function normalizeGoogleEvent(
     startAt: new Date(ev.start.dateTime),
     endAt: ev.end?.dateTime ? new Date(ev.end.dateTime) : null,
     counterpartyEmails: counterparty,
-    hostEmail: opts.accountEmail,
     status: "scheduled",
     rawPayload: ev,
   };
