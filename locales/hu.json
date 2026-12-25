@@ -1585,6 +1585,9 @@
       "example": "például {value}",
       "selectTaxRate": "Válasszon adókulcsot...",
       "footerPlaceholder": "A számlák alján megjelenő szöveg",
+      "logo": "Logó",
+      "logoHelp": "A PDF-számlák tetején jelenik meg. PNG, JPEG vagy WebP, legfeljebb 500 KB.",
+      "logoInvalid": "Válasszon egy legfeljebb 500 KB méretű PNG-, JPEG- vagy WebP-képet.",
       "saved": "A beállítások elmentve",
       "saveFailed": "A beállítások mentése nem sikerült"
     },

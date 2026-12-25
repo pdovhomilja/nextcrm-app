@@ -1,5 +1,6 @@
 import {
   Document,
+  Image as PdfImage,
   Page,
   Text,
   View,
@@ -55,6 +56,8 @@ export interface InvoicePdfData {
   locale: string;
   currency: string;
 
+  /** Data URL of a PNG */
+  logo?: string;
   supplier: PdfParty;
   customer: PdfParty;
 
@@ -76,6 +79,7 @@ export interface InvoicePdfData {
 const s = StyleSheet.create({
   page: { padding: 40, fontSize: 9, fontFamily: PDF_FONTS },
   header: { flexDirection: "row", justifyContent: "space-between", marginBottom: 20 },
+  logo: { maxWidth: 200, maxHeight: 60, alignSelf: "flex-start", marginBottom: 10 },
   title: { fontSize: 18, fontWeight: 700 },
   metaLabel: { fontSize: 8, color: "#666" },
   metaValue: { fontSize: 10, fontWeight: 700 },
@@ -180,6 +184,7 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
         {/* Header */}
         <View style={s.header}>
           <View>
+            {data.logo && <PdfImage src={data.logo} style={s.logo} />}
             <Text style={s.title}>{typeTitle(data.type, t)}</Text>
             <Text style={s.metaValue}>{data.number}</Text>
           </View>

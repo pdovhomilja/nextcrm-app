@@ -11,7 +11,7 @@ import { fetchFxRate } from "@/lib/invoices/fx";
 import { issueInvoiceSchema } from "@/types/invoice";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
-import { uploadInvoicePdf } from "@/lib/invoices/storage";
+import { getInvoiceLogo, uploadInvoicePdf } from "@/lib/invoices/storage";
 import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
@@ -192,7 +192,7 @@ export async function issueInvoice(raw: unknown) {
   // After transaction: generate PDF (non-blocking for the legal issuance)
   try {
     const pdfData = buildInvoicePdfData(result, settings, invoicePdfLanguage(result));
-    const pdfBuffer = await renderInvoicePdf(pdfData);
+    const pdfBuffer = await renderInvoicePdf({ ...pdfData, logo: await getInvoiceLogo(settings.logoKey) });
     const storageKey = await uploadInvoicePdf(result.id, pdfBuffer);
 
     // A regenerated PDF may be there already, and it is the newer one

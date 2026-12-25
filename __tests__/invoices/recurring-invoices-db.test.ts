@@ -8,7 +8,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { createFunction: (_config: unknown, handler: unknown) => handler } }));
 jest.mock("@/lib/invoices/fx", () => ({ fetchFxRate: async () => "1" }));
 jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: async () => Buffer.from("pdf") }));
-jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: async () => "invoice.pdf" }));
+jest.mock("@/lib/invoices/storage", () => ({ getInvoiceLogo: jest.fn(), uploadInvoicePdf: async () => "invoice.pdf" }));
 
 import { randomUUID } from "crypto";
 import { NextRequest } from "next/server";

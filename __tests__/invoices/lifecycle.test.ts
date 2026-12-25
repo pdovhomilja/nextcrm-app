@@ -56,7 +56,7 @@ jest.mock("@/lib/invoices/pdf/render", () => ({
 }));
 
 jest.mock("@/lib/invoices/storage", () => ({
-  uploadInvoicePdf: jest.fn().mockResolvedValue("invoices/test/fake.pdf"),
+  getInvoiceLogo: jest.fn(), uploadInvoicePdf: jest.fn().mockResolvedValue("invoices/test/fake.pdf"),
   getInvoicePdfStream: jest.fn(async () => [new Uint8Array([1])]),
 }));
 

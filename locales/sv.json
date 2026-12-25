@@ -1585,6 +1585,9 @@
       "example": "t.ex. {value}",
       "selectTaxRate": "Välj momssats...",
       "footerPlaceholder": "Text som visas längst ner på fakturor",
+      "logo": "Logotyp",
+      "logoHelp": "Skrivs ut högst upp på faktura-PDF:er. PNG, JPEG eller WebP, högst 500 kB.",
+      "logoInvalid": "Välj en PNG-, JPEG- eller WebP-bild på högst 500 kB.",
       "saved": "Inställningarna har sparats",
       "saveFailed": "Det gick inte att spara inställningarna"
     },

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { saveInvoiceSettings } from "../_actions/invoice-settings";
 import type { InvoiceSettingsInput, FieldErrors } from "../_actions/invoice-settings";
 import { mappedErrorText } from "@/lib/list-action-error";
+import { MAX_LOGO_BYTES } from "@/lib/invoices/logo-size";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,6 +64,8 @@ interface Settings {
 
 interface Props {
   settings: Settings | null;
+  /** Data URL of the saved logo */
+  logo?: string;
   currencies: Currency[];
   series: Series[];
   taxRates: TaxRate[];
@@ -70,6 +73,7 @@ interface Props {
 
 export function InvoiceSettingsForm({
   settings,
+  logo,
   currencies,
   series,
   taxRates,
@@ -128,6 +132,9 @@ export function InvoiceSettingsForm({
   const [companyWebsite, setCompanyWebsite] = useState(settings?.companyWebsite ?? "");
 
   // One field for the whole list, so an error of any entry ("reminderDays.1") belongs to it
+  // undefined: keep the saved logo, null: remove it
+  const [newLogo, setNewLogo] = useState<File | null>();
+  const logoInput = useRef<HTMLInputElement>(null);
   const isReminderField = (field: string) => field.startsWith("reminderDays");
   const hasReminderError = Object.keys(errors).some(isReminderField);
 
@@ -156,10 +163,17 @@ export function InvoiceSettingsForm({
       companyWebsite: companyWebsite || null,
     };
 
+    // Checked here too: Next.js refuses a larger request before the action sees it
+    if (newLogo && newLogo.size > MAX_LOGO_BYTES) {
+      setErrors({ logo: t("logoInvalid") });
+      return;
+    }
     setErrors({});
     startTransition(async () => {
-      const res = await saveInvoiceSettings(payload);
+      const res = await saveInvoiceSettings(payload, newLogo);
       if (res.ok) {
+        setNewLogo(undefined);
+        if (logoInput.current) logoInput.current.value = "";
         toast.success(t("saved"));
         router.refresh();
       } else {
@@ -313,6 +327,31 @@ export function InvoiceSettingsForm({
               placeholder={example("https://acme.com")}
             />
           </div>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="invoice-logo">{t("logo")}</Label>
+          {logo && newLogo === undefined && (
+            <div className="flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a data URL */}
+              <img src={logo} alt={t("logo")} className="max-h-16 max-w-52 rounded border bg-white p-1" />
+              <Button type="button" variant="outline" size="sm" onClick={() => setNewLogo(null)}>
+                {tc("remove")}
+              </Button>
+            </div>
+          )}
+          <Input
+            id="invoice-logo"
+            ref={logoInput}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={(e) => {
+              setNewLogo(e.target.files?.[0]);
+              clearError("logo");
+            }}
+            aria-invalid={!!errors.logo}
+          />
+          <p className="text-xs text-muted-foreground">{t("logoHelp")}</p>
+          {errors.logo && <p className="text-xs text-destructive">{errors.logo}</p>}
         </div>
       </div>
 

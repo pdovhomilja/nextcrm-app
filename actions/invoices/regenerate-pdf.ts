@@ -7,7 +7,7 @@ import { mapLegacyRole } from "@/lib/authz";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
-import { uploadInvoicePdf } from "@/lib/invoices/storage";
+import { getInvoiceLogo, uploadInvoicePdf } from "@/lib/invoices/storage";
 import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 
 export type RegenerateResult =
@@ -68,7 +68,7 @@ export async function regenerateInvoicePdf(
       invoicePdfLanguage(invoice)
     );
 
-    const pdfBuffer = await renderInvoicePdf(pdfData);
+    const pdfBuffer = await renderInvoicePdf({ ...pdfData, logo: await getInvoiceLogo(settings?.logoKey) });
     const storageKey = await uploadInvoicePdf(invoice.id, pdfBuffer);
 
     const pdfGeneratedAt = new Date();

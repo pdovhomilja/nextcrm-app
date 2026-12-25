@@ -2175,6 +2175,8 @@ model Invoice_Settings {
   companyEmail        String?
   companyPhone        String?
   companyWebsite      String?
+  /// Storage key of the logo printed on invoice PDFs
+  logoKey             String?
   updatedAt           DateTime @updatedAt
 }
 
