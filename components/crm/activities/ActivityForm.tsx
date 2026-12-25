@@ -35,6 +35,12 @@ const DEFAULT_STATUS: Record<ActivityType, ActivityStatus> = {
   visit: "scheduled",
 };
 
+/** The value of a datetime-local input: local time, to the minute. */
+const toLocalInput = (value: Date) => {
+  const date = new Date(value);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+};
+
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -50,9 +56,7 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
   const [type, setType] = useState<ActivityType>(activity?.type ?? "call");
   const [title, setTitle] = useState(activity?.title ?? "");
   const [description, setDescription] = useState(activity?.description ?? "");
-  const [date, setDate] = useState(
-    activity ? new Date(activity.date).toISOString().slice(0, 16) : ""
-  );
+  const [date, setDate] = useState(activity ? toLocalInput(activity.date) : "");
   const [status, setStatus] = useState<ActivityStatus>(activity?.status ?? "scheduled");
   const [duration, setDuration] = useState(activity?.duration?.toString() ?? "");
   const [outcome, setOutcome] = useState(activity?.outcome ?? "");
@@ -96,7 +100,8 @@ export function ActivityForm({ open, onOpenChange, entityType, entityId, activit
       type,
       title: title.trim(),
       description: description.trim() || undefined,
-      date: new Date(date),
+      // The input holds no seconds: an untouched date goes back as it came.
+      date: activity && date === toLocalInput(activity.date) ? new Date(activity.date) : new Date(date),
       duration: showDuration && duration ? parseInt(duration, 10) : undefined,
       outcome: showOutcome && outcome.trim() ? outcome.trim() : undefined,
       status,
