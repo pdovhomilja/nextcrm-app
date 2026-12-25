@@ -1509,6 +1509,43 @@
       "failed": "Kunne ikke sende e-posten."
     }
   },
+  "EInvoice": {
+    "unit": "Enhet",
+    "unitCode": "Enhetskode for fakturaer",
+    "noUnit": "Ikke angitt",
+    "vatCategory": "MVA-kategori",
+    "noCategory": "Ikke angitt",
+    "fromTaxRate": "Fra MVA-satsen",
+    "exemptionReason": "Fritaksgrunn",
+    "vatexCode": "VATEX-kode (valgfri)",
+    "vatexInvalid": "En VATEX-kode ser for eksempel slik ut: VATEX-EU-132-1B",
+    "units": {
+      "C62": "enhet",
+      "H87": "stykk",
+      "HUR": "time",
+      "DAY": "dag",
+      "MON": "måned",
+      "ANN": "år",
+      "LS": "fastpris",
+      "KGM": "kg",
+      "TNE": "tonn",
+      "LTR": "liter",
+      "MTR": "meter",
+      "KMT": "kilometer",
+      "MTK": "m²",
+      "MTQ": "m³",
+      "KWH": "kWh"
+    },
+    "vatCategories": {
+      "S": "Alminnelig eller redusert sats",
+      "Z": "Nullsats",
+      "E": "Unntatt fra MVA",
+      "AE": "Omvendt avgiftsplikt",
+      "K": "Levering til et annet EU-land",
+      "G": "Eksport ut av EU",
+      "O": "Utenfor MVA-området"
+    }
+  },
   "InvoicesAdminPage": {
     "title": "Fakturainnstillinger",
     "description": "Konfigurer standardverdier og valg for fakturaer",
@@ -1586,6 +1623,9 @@
       "example": "f.eks. {value}",
       "selectTaxRate": "Velg skattesats...",
       "footerPlaceholder": "Tekst som vises nederst på fakturaer",
+      "logo": "Logo",
+      "logoHelp": "Skrives ut øverst på faktura-PDF-er. PNG, JPEG eller WebP, maks. 500 kB.",
+      "logoInvalid": "Velg et PNG-, JPEG- eller WebP-bilde på maks. 500 kB.",
       "saved": "Innstillingene er lagret",
       "saveFailed": "Kunne ikke lagre innstillingene"
     },
@@ -2807,6 +2847,7 @@
       "title": "Tittel",
       "type": "Type",
       "unit": "Enhet",
+      "unit_code": "Enhetskode",
       "unit_cost": "Enhetskostnad",
       "unit_price": "Enhetspris",
       "value": "Verdi",

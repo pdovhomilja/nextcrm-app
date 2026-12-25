@@ -20,6 +20,7 @@
     "InvoicesPage.payment.reference",
     "InvoicesPage.payment.methods.payPal",
     "InvoicesAdminPage.settings.iban",
+    "InvoicesAdminPage.settings.logo",
     "InvoicesAdminPage.settings.swift",
     "OrdersPage.sourceCRM",
     "PriceListsPage.sourceCrm",
@@ -62,7 +63,11 @@
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
     "ProfilePage.llms.providers.GROQ.name",
-    "NotificationEmails.inviteUser.appLabel"
+    "NotificationEmails.inviteUser.appLabel",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "de": [
     "RootLayout.title",
@@ -115,6 +120,7 @@
     "InvoicesAdminPage.taxRates.name",
     "InvoicesAdminPage.series.name",
     "InvoicesAdminPage.settings.iban",
+    "InvoicesAdminPage.settings.logo",
     "InvoicesAdminPage.settings.swift",
     "CommandComponent.dashboard",
     "Plugins.admin.title",
@@ -191,7 +197,11 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "nb": [
     "RootLayout.title",
@@ -231,6 +241,7 @@
     "InvoicesPage.types.PROFORMA",
     "InvoicesPage.email.send",
     "InvoicesAdminPage.settings.iban",
+    "InvoicesAdminPage.settings.logo",
     "InvoicesAdminPage.settings.swift",
     "OrdersPage.system",
     "OrdersPage.status",
@@ -286,7 +297,11 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "uk": [
     "RootLayout.title",
@@ -463,7 +478,11 @@
     "CrmContractDetail.pageDescription",
     "CrmProductDetail.pageDescription",
     "InvoiceDetail.bank",
-    "DataboxPage.title"
+    "DataboxPage.title",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "hu": [
     "RootLayout.title",
@@ -519,6 +538,10 @@
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
     "InvoiceDetail.bank",
-    "DataboxPage.title"
+    "DataboxPage.title",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ]
 }

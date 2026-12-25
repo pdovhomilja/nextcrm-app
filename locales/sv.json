@@ -1509,6 +1509,43 @@
       "failed": "Det gick inte att skicka e-postmeddelandet"
     }
   },
+  "EInvoice": {
+    "unit": "Enhet",
+    "unitCode": "Enhetskod för fakturor",
+    "noUnit": "Inte angiven",
+    "vatCategory": "Momskategori",
+    "noCategory": "Inte angiven",
+    "fromTaxRate": "Från momssatsen",
+    "exemptionReason": "Skäl till momsundantag",
+    "vatexCode": "VATEX-kod (valfri)",
+    "vatexInvalid": "En VATEX-kod ser till exempel ut så här: VATEX-EU-132-1B",
+    "units": {
+      "C62": "enhet",
+      "H87": "styck",
+      "HUR": "timme",
+      "DAY": "dag",
+      "MON": "månad",
+      "ANN": "år",
+      "LS": "klumpsumma",
+      "KGM": "kg",
+      "TNE": "ton",
+      "LTR": "liter",
+      "MTR": "meter",
+      "KMT": "kilometer",
+      "MTK": "m²",
+      "MTQ": "m³",
+      "KWH": "kWh"
+    },
+    "vatCategories": {
+      "S": "Normal eller reducerad momssats",
+      "Z": "Nollsats",
+      "E": "Undantaget från moms",
+      "AE": "Omvänd betalningsskyldighet",
+      "K": "Unionsintern leverans",
+      "G": "Export utanför EU",
+      "O": "Omfattas inte av moms"
+    }
+  },
   "InvoicesAdminPage": {
     "title": "Fakturainställningar",
     "description": "Konfigurera standardvärden och alternativ för fakturor",
@@ -1586,6 +1623,9 @@
       "example": "t.ex. {value}",
       "selectTaxRate": "Välj momssats...",
       "footerPlaceholder": "Text som visas längst ner på fakturor",
+      "logo": "Logotyp",
+      "logoHelp": "Skrivs ut högst upp på faktura-PDF:er. PNG, JPEG eller WebP, högst 500 kB.",
+      "logoInvalid": "Välj en PNG-, JPEG- eller WebP-bild på högst 500 kB.",
       "saved": "Inställningarna har sparats",
       "saveFailed": "Det gick inte att spara inställningarna"
     },
@@ -2807,6 +2847,7 @@
       "title": "Titel",
       "type": "Typ",
       "unit": "Enhet",
+      "unit_code": "Enhetskod",
       "unit_cost": "Enhetskostnad",
       "unit_price": "Enhetspris",
       "value": "Värde",

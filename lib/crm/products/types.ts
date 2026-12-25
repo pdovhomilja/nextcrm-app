@@ -18,6 +18,7 @@ export interface ProductInput {
   currency?: string;
   tax_rate?: number | null;
   unit?: string | null;
+  unit_code?: string | null;
   is_recurring?: boolean;
   billing_period?: crm_Billing_Period | null;
   categoryId?: string | null;
@@ -31,7 +32,7 @@ export type ProductCreateInput = ProductInput & { name: string; type: crm_Produc
  */
 const FIELDS: Record<keyof ProductInput, true> = {
   name: true, description: true, sku: true, type: true, status: true, unit_price: true, unit_cost: true,
-  currency: true, tax_rate: true, unit: true, is_recurring: true, billing_period: true, categoryId: true,
+  currency: true, tax_rate: true, unit: true, unit_code: true, is_recurring: true, billing_period: true, categoryId: true,
 };
 export const PRODUCT_FIELDS = Object.keys(FIELDS) as (keyof ProductInput)[];
 

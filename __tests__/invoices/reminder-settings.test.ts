@@ -4,6 +4,7 @@ jest.mock("@/lib/authz", () => ({
   AuthenticationError: class extends Error {},
   AuthorizationError: class extends Error {},
 }));
+jest.mock("@/lib/invoices/storage", () => ({ uploadInvoiceLogo: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("next-intl/server", () => ({ getTranslations: async () => (key: string) => key }));
 

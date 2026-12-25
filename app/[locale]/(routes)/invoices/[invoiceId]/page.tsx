@@ -15,6 +15,8 @@ import {
 import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
 import { getScheduleFrequency } from "../data/get-schedules";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
+import { vatTreatment, type UnitCode } from "@/lib/invoices/einvoice";
+import { VatTreatmentText } from "../components/vat-treatment";
 import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
 import { PaymentList } from "./components/payment-list";
@@ -33,6 +35,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
   const locale = await getLocale();
   const t = await getTranslations("InvoicesPage");
   const td = await getTranslations("InvoiceDetail");
+  const tEInvoice = await getTranslations("EInvoice");
   const invoice = await getInvoiceById(invoiceId);
 
   if (!invoice) {
@@ -300,6 +303,11 @@ export default async function InvoiceDetailPage({ params }: Props) {
                   </TableCell>
                   <TableCell className="text-end font-mono">
                     {li.quantity.toString()}
+                    {li.unitCode && (
+                      <div className="font-sans text-xs text-muted-foreground">
+                        {tEInvoice(`units.${li.unitCode as UnitCode}`)}
+                      </div>
+                    )}
                   </TableCell>
                   <TableCell className="text-end font-mono">
                     {money(li.unitPrice.toString())}
@@ -313,6 +321,10 @@ export default async function InvoiceDetailPage({ params }: Props) {
                     {li.taxRate
                       ? `${li.taxRate.name} (${li.taxRate.rate}%)`
                       : "-"}
+                    {/* Issuing copies it from the tax rate; after that, a change of the rate does not count */}
+                    <VatTreatmentText
+                      {...vatTreatment(invoice.status === "DRAFT" ? li : { ...li, taxRate: null })}
+                    />
                   </TableCell>
                   <TableCell className="text-end font-mono font-medium">
                     {money(li.lineTotal.toString())}

@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { LineItemsEditor, LineItemRow } from "./line-items-editor";
+import { einvoiceFields, einvoiceInputs, VATEX_CODE, type VatTreatment } from "@/lib/invoices/einvoice";
 import { TotalsPanel } from "./totals-panel";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
 import { INVOICE_TYPES } from "@/types/invoice";
@@ -32,9 +33,10 @@ import { formatInAppTimeZone } from "@/i18n/time-zone";
 interface Product {
   id: string;
   name: string;
+  unit_code: string | null;
 }
 
-interface TaxRate {
+interface TaxRate extends VatTreatment {
   id: string;
   name: string;
   rate: string;
@@ -83,13 +85,14 @@ interface InvoiceFormProps {
     internalNotes: string | null;
     pdfLanguage: PdfLanguage | null;
     accountCountry: string | null;
-    lineItems: Array<{
+    lineItems: Array<VatTreatment & {
       productId: string | null;
       description: string;
       quantity: string;
       unitPrice: string;
       discountPercent: string;
       taxRateId: string | null;
+      unitCode: string | null;
     }>;
   };
 }
@@ -106,6 +109,7 @@ export function InvoiceForm({
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("InvoicesPage");
+  const tEInvoice = useTranslations("EInvoice");
   const [saving, setSaving] = useState(false);
   const isEdit = !!initialData;
 
@@ -166,6 +170,7 @@ export function InvoiceForm({
         unitPrice: parseFloat(li.unitPrice) || 0,
         discountPercent: parseFloat(li.discountPercent) || 0,
         taxRateId: li.taxRateId ?? "",
+        ...einvoiceInputs(li),
       }));
     }
     return [
@@ -176,6 +181,7 @@ export function InvoiceForm({
         unitPrice: 0,
         discountPercent: 0,
         taxRateId: defaultTaxRateId,
+        ...einvoiceInputs(),
       },
     ];
   });
@@ -209,6 +215,10 @@ export function InvoiceForm({
       toast.error(t("form.lineItemRequired"));
       return;
     }
+    if (lineItems.some((l) => l.vatexCode && !VATEX_CODE.test(l.vatexCode))) {
+      toast.error(tEInvoice("vatexInvalid"));
+      return;
+    }
 
     setSaving(true);
     try {
@@ -235,6 +245,7 @@ export function InvoiceForm({
             unitPrice: l.unitPrice,
             discountPercent: l.discountPercent,
             taxRateId: l.taxRateId || null,
+            ...einvoiceFields(l),
           })),
       };
 

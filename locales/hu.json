@@ -1509,6 +1509,43 @@
       "failed": "Az e-mail küldése nem sikerült"
     }
   },
+  "EInvoice": {
+    "unit": "Egység",
+    "unitCode": "Mértékegységkód számlákhoz",
+    "noUnit": "Nincs megadva",
+    "vatCategory": "Áfakategória",
+    "noCategory": "Nincs megadva",
+    "fromTaxRate": "Az adókulcs szerint",
+    "exemptionReason": "Mentesség indoka",
+    "vatexCode": "VATEX-kód (nem kötelező)",
+    "vatexInvalid": "A VATEX-kód formája például: VATEX-EU-132-1B",
+    "units": {
+      "C62": "egység",
+      "H87": "darab",
+      "HUR": "óra",
+      "DAY": "nap",
+      "MON": "hónap",
+      "ANN": "év",
+      "LS": "átalány",
+      "KGM": "kg",
+      "TNE": "tonna",
+      "LTR": "liter",
+      "MTR": "méter",
+      "KMT": "kilométer",
+      "MTK": "m²",
+      "MTQ": "m³",
+      "KWH": "kWh"
+    },
+    "vatCategories": {
+      "S": "Általános vagy kedvezményes áfakulcs",
+      "Z": "Nulla százalékos áfakulcs",
+      "E": "Áfamentes",
+      "AE": "Fordított adózás",
+      "K": "Közösségen belüli termékértékesítés",
+      "G": "Export az EU-n kívülre",
+      "O": "Áfa hatályán kívüli"
+    }
+  },
   "InvoicesAdminPage": {
     "title": "Számlabeállítások",
     "description": "A számlák alapértékeinek és beállításainak megadása",
@@ -1586,6 +1623,9 @@
       "example": "például {value}",
       "selectTaxRate": "Válasszon adókulcsot...",
       "footerPlaceholder": "A számlák alján megjelenő szöveg",
+      "logo": "Logó",
+      "logoHelp": "A PDF-számlák tetején jelenik meg. PNG, JPEG vagy WebP, legfeljebb 500 KB.",
+      "logoInvalid": "Válasszon egy legfeljebb 500 KB méretű PNG-, JPEG- vagy WebP-képet.",
       "saved": "A beállítások elmentve",
       "saveFailed": "A beállítások mentése nem sikerült"
     },
@@ -2807,6 +2847,7 @@
       "title": "Megnevezés",
       "type": "Típus",
       "unit": "Mértékegység",
+      "unit_code": "Mértékegységkód",
       "unit_cost": "Egységköltség",
       "unit_price": "Egységár",
       "value": "Érték",

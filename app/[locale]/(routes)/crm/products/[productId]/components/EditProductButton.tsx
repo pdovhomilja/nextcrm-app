@@ -20,6 +20,7 @@ interface EditProductButtonProps {
     currency: string;
     tax_rate: number | null;
     unit: string | null;
+    unit_code: string | null;
     is_recurring: boolean;
     billing_period: string | null;
     category: { id: string; name: string } | null;

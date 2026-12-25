@@ -24,14 +24,18 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Pencil, Trash2 } from "lucide-react";
+import { useVatCategoryName, VatTreatmentFields } from "@/app/[locale]/(routes)/invoices/components/vat-treatment";
+import { VATEX_CODE, type VatTreatment } from "@/lib/invoices/einvoice";
 
-interface TaxRate {
+interface TaxRate extends VatTreatment {
   id: string;
   name: string;
   rate: string;
   isDefault: boolean;
   active: boolean;
 }
+
+const NO_TREATMENT = { vatCategory: "", exemptionReason: "", vatexCode: "" };
 
 interface TaxRatesTableProps {
   rates: TaxRate[];
@@ -41,6 +45,8 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
   const t = useTranslations("InvoicesAdminPage.taxRates");
   const tInvoices = useTranslations("InvoicesAdminPage.table");
   const tCommon = useTranslations("Common");
+  const tEInvoice = useTranslations("EInvoice");
+  const categoryName = useVatCategoryName();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [editId, setEditId] = useState<string | null>(null);
@@ -48,6 +54,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
   const [rate, setRate] = useState("");
   const [isDefault, setIsDefault] = useState(false);
   const [active, setActive] = useState(true);
+  const [treatment, setTreatment] = useState(NO_TREATMENT);
 
   const resetForm = () => {
     setEditId(null);
@@ -55,6 +62,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
     setRate("");
     setIsDefault(false);
     setActive(true);
+    setTreatment(NO_TREATMENT);
   };
 
   const openEdit = (r: TaxRate) => {
@@ -63,11 +71,28 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
     setRate(r.rate);
     setIsDefault(r.isDefault);
     setActive(r.active);
+    setTreatment({
+      vatCategory: r.vatCategory ?? "",
+      exemptionReason: r.exemptionReason ?? "",
+      vatexCode: r.vatexCode ?? "",
+    });
     setOpen(true);
   };
 
   const handleSave = async () => {
-    const body = { name, rate: parseFloat(rate), isDefault, active };
+    if (treatment.vatexCode && !VATEX_CODE.test(treatment.vatexCode)) {
+      toast.error(tEInvoice("vatexInvalid"));
+      return;
+    }
+    const body = {
+      name,
+      rate: parseFloat(rate),
+      isDefault,
+      active,
+      vatCategory: treatment.vatCategory || null,
+      exemptionReason: treatment.exemptionReason.trim() || null,
+      vatexCode: treatment.vatexCode || null,
+    };
     try {
       const url = editId
         ? `/api/admin/invoices/tax-rates/${editId}`
@@ -113,6 +138,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
           <TableRow>
             <TableHead>{t("name")}</TableHead>
             <TableHead>{t("rate")}</TableHead>
+            <TableHead>{tEInvoice("vatCategory")}</TableHead>
             <TableHead>{t("isDefault")}</TableHead>
             <TableHead>{t("active")}</TableHead>
             <TableHead className="w-20">{tInvoices("actions")}</TableHead>
@@ -123,6 +149,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
             <TableRow key={r.id} className={!r.active ? "opacity-50" : ""}>
               <TableCell className="font-medium">{r.name}</TableCell>
               <TableCell>{r.rate}%</TableCell>
+              <TableCell>{r.vatCategory ? categoryName(r.vatCategory) : "-"}</TableCell>
               <TableCell>{r.isDefault ? tInvoices("yes") : tInvoices("no")}</TableCell>
               <TableCell>{r.active ? t("active") : tInvoices("inactive")}</TableCell>
               <TableCell>
@@ -148,7 +175,7 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
           ))}
           {rates.length === 0 && (
             <TableRow>
-              <TableCell colSpan={5} className="text-center text-muted-foreground">
+              <TableCell colSpan={6} className="text-center text-muted-foreground">
                 {t("empty")}
               </TableCell>
             </TableRow>
@@ -193,6 +220,11 @@ export function TaxRatesTable({ rates }: TaxRatesTableProps) {
                 onChange={(e) => setRate(e.target.value)}
               />
             </div>
+            <VatTreatmentFields
+              value={treatment}
+              onChange={(change) => setTreatment({ ...treatment, ...change })}
+              emptyLabel={tEInvoice("noCategory")}
+            />
             <div className="flex items-center gap-2">
               <Switch checked={isDefault} onCheckedChange={setIsDefault} />
               <Label>{t("isDefault")}</Label>

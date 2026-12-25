@@ -31,7 +31,8 @@ type Props = Record<string, any>;
 type FormProps = Parameters<typeof InvoiceForm>[0];
 
 const lineItems = [
-  { productId: null, description: "Chair", quantity: "1", unitPrice: "10", discountPercent: "0", taxRateId: null },
+  { productId: null, description: "Chair", quantity: "1", unitPrice: "10", discountPercent: "0", taxRateId: null,
+    unitCode: null, vatCategory: null, exemptionReason: null, vatexCode: null },
 ];
 const invoice: NonNullable<FormProps["initialData"]> = {
   id: "i1", type: "INVOICE", accountId: "czech", seriesId: null, currency: "EUR", dueDate: null, bankName: null,

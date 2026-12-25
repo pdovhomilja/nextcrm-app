@@ -1509,6 +1509,43 @@
       "failed": "Failed to send email"
     }
   },
+  "EInvoice": {
+    "unit": "Unit",
+    "unitCode": "Unit code for invoices",
+    "noUnit": "Not set",
+    "vatCategory": "VAT category",
+    "noCategory": "Not set",
+    "fromTaxRate": "From the tax rate",
+    "exemptionReason": "Exemption reason",
+    "vatexCode": "VATEX code (optional)",
+    "vatexInvalid": "A VATEX code looks like VATEX-EU-132-1B",
+    "units": {
+      "C62": "unit",
+      "H87": "piece",
+      "HUR": "hour",
+      "DAY": "day",
+      "MON": "month",
+      "ANN": "year",
+      "LS": "lump sum",
+      "KGM": "kg",
+      "TNE": "tonne",
+      "LTR": "litre",
+      "MTR": "metre",
+      "KMT": "kilometre",
+      "MTK": "m²",
+      "MTQ": "m³",
+      "KWH": "kWh"
+    },
+    "vatCategories": {
+      "S": "Standard or reduced rate",
+      "Z": "Zero rated",
+      "E": "Exempt from VAT",
+      "AE": "Reverse charge",
+      "K": "Intra-Community supply",
+      "G": "Export outside the EU",
+      "O": "Not subject to VAT"
+    }
+  },
   "InvoicesAdminPage": {
     "title": "Invoice Settings",
     "description": "Configure invoice defaults and options",
@@ -1586,6 +1623,9 @@
       "example": "e.g. {value}",
       "selectTaxRate": "Select tax rate...",
       "footerPlaceholder": "Text displayed at the bottom of invoices",
+      "logo": "Logo",
+      "logoHelp": "Printed at the top of invoice PDFs. PNG, JPEG, or WebP, up to 500 KB.",
+      "logoInvalid": "Choose a PNG, JPEG, or WebP image of up to 500 KB.",
       "saved": "Settings saved",
       "saveFailed": "Failed to save settings"
     },
@@ -2807,6 +2847,7 @@
       "title": "Title",
       "type": "Type",
       "unit": "Unit",
+      "unit_code": "Unit code",
       "unit_cost": "Unit cost",
       "unit_price": "Unit price",
       "value": "Value",

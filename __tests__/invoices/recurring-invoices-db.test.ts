@@ -8,12 +8,13 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { createFunction: (_config: unknown, handler: unknown) => handler } }));
 jest.mock("@/lib/invoices/fx", () => ({ fetchFxRate: async () => "1" }));
 jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: async () => Buffer.from("pdf") }));
-jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: async () => "invoice.pdf" }));
+jest.mock("@/lib/invoices/storage", () => ({ getInvoiceLogo: jest.fn(), uploadInvoicePdf: async () => "invoice.pdf" }));
 
 import { randomUUID } from "crypto";
 import { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 import {
   createInvoiceSchedule,
   deleteInvoiceSchedule,
@@ -152,8 +153,8 @@ beforeEach(async () => {
 
 afterEach(async () => {
   jest.restoreAllMocks();
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts }, originalInvoiceId: { not: null } } });
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts } } });
+  await deleteInvoices({ accountId: { in: accounts }, originalInvoiceId: { not: null } });
+  await deleteInvoices({ accountId: { in: accounts } });
   await prismadb.invoice_Schedules.deleteMany({ where: { accountId: { in: accounts } } });
   await prismadb.crm_Products.deleteMany({ where: { id: productId } });
 });
@@ -224,11 +225,15 @@ describe("the job", () => {
     expect(lineItems).toEqual([
       {
         id: expect.any(String), invoiceId, position: 0, productId, description: "Support", quantity: "3", unitPrice: "49.99",
-        discountPercent: "10", taxRateId: VAT_21, taxRateSnapshot: null, lineSubtotal: "134.97", lineVat: "28.34", lineTotal: "163.31",
+        discountPercent: "10", taxRateId: VAT_21, taxRateSnapshot: null,
+        unitCode: null, vatCategory: null, exemptionReason: null, vatexCode: null,
+        lineSubtotal: "134.97", lineVat: "28.34", lineTotal: "163.31",
       },
       {
         id: expect.any(String), invoiceId, position: 1, productId: null, description: "Hosting", quantity: "1", unitPrice: "200",
-        discountPercent: "0", taxRateId: VAT_12, taxRateSnapshot: null, lineSubtotal: "200", lineVat: "24", lineTotal: "224",
+        discountPercent: "0", taxRateId: VAT_12, taxRateSnapshot: null,
+        unitCode: null, vatCategory: null, exemptionReason: null, vatexCode: null,
+        lineSubtotal: "200", lineVat: "24", lineTotal: "224",
       },
     ]);
     expect(activity).toEqual([
