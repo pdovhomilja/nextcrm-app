@@ -51,16 +51,16 @@ async function assertLinkableContact(user: AuthzUser, contactId: string, ...db: 
 }
 
 // Stages and types are rows in admin-managed lookup tables. A wrong id is notFound, not an FK error.
-async function assertOpportunityOptions(input: OpportunityInput) {
-  if (input.sales_stage && !(await prismadb.crm_Opportunities_Sales_Stages.findUnique({ where: { id: input.sales_stage } })))
+async function assertOpportunityOptions(input: OpportunityInput, tx?: CrmTx) {
+  if (input.sales_stage && !(await dbOf(tx).crm_Opportunities_Sales_Stages.findUnique({ where: { id: input.sales_stage } })))
     throw new OpportunityError("notFound", "Sales stage");
-  if (input.type && !(await prismadb.crm_Opportunities_Type.findUnique({ where: { id: input.type } })))
+  if (input.type && !(await dbOf(tx).crm_Opportunities_Type.findUnique({ where: { id: input.type } })))
     throw new OpportunityError("notFound", "Opportunity type");
 }
 
 // Spec §3.5: a deal enters a "qualified" stage only with an approved quote.
-async function assertStageAllowed(fromStage: string | null, toStage: string | null | undefined, approvalStatus: string) {
-  const reason = await qualifiedEntryBlockReason({ fromStage, toStage: toStage ?? null, approvalStatus });
+async function assertStageAllowed(fromStage: string | null, toStage: string | null | undefined, approvalStatus: string, tx?: CrmTx) {
+  const reason = await qualifiedEntryBlockReason({ fromStage, toStage: toStage ?? null, approvalStatus }, dbOf(tx));
   if (reason) throw new OpportunityError("blocked", reason);
 }
 
@@ -97,7 +97,8 @@ const plain = (obj: unknown) =>
  * Unassigned input goes to the caller. A partner always assigns to himself and must link one of his
  * accounts; a linked contact must be his too. A new deal has no approved quote, so it cannot start in a
  * qualified stage. With `tx` the row is written in that transaction and the stage event, the mail, the audit
- * row and crm/opportunity.saved wait for its commit.
+ * row and crm/opportunity.saved wait for its commit. The checks read through it too: a second connection for each
+ * open transaction would use up the pool.
  */
 export async function createOpportunity(user: AuthzUser, input: OpportunityCreateInput, tx?: CrmTx) {
   const partner = user.role === "partner";
@@ -107,9 +108,9 @@ export async function createOpportunity(user: AuthzUser, input: OpportunityCreat
   if (input.contact) await assertLinkableContact(user, input.contact, ...db);
   if (input.campaign) { const campaign = input.campaign; await guard(() => assertCanReadCampaign(user, campaign)); }
   const assignee = partner ? user.id : input.assigned_to || user.id;
-  if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
-  await assertOpportunityOptions(input);
-  await assertStageAllowed(null, input.sales_stage, "NONE");
+  if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee, ...db));
+  await assertOpportunityOptions(input, tx);
+  await assertStageAllowed(null, input.sales_stage, "NONE", tx);
   const opportunity = await dbOf(tx).crm_Opportunities.create({
     data: {
       ...input,

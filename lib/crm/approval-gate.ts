@@ -9,12 +9,12 @@ export async function qualifiedEntryBlockReason(opts: {
   fromStage: string | null;
   toStage: string | null;
   approvalStatus: string;
-}): Promise<string | null> {
+}, db: Pick<typeof prismadb, "crm_Opportunities_Sales_Stages"> = prismadb): Promise<string | null> {
   const { fromStage, toStage, approvalStatus } = opts;
   if (!toStage || toStage === fromStage) return null;
   if (approvalStatus === "APPROVED") return null;
 
-  const target = await prismadb.crm_Opportunities_Sales_Stages.findUnique({
+  const target = await db.crm_Opportunities_Sales_Stages.findUnique({
     where: { id: toStage },
     select: { stage_kind: true },
   });

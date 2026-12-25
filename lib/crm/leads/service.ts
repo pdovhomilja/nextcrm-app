@@ -108,13 +108,15 @@ const plain = (row: unknown): Record<string, unknown> => JSON.parse(JSON.stringi
  * Converts a lead to a deal: the lead's account, else a new one, a contact on it and a deal in the entry stage, as
  * convertTargetToDeal does for a target. It needs the permissions of editing the lead and of creating the deal, and
  * either everything is written or nothing. The row lock makes a second call wait: it gets the same deal back. A lead
- * whose deal was deleted can be converted again.
+ * whose deal was deleted can be converted again. The deal goes to the lead's assignee if active, else to the caller.
  */
 export async function convertLead(user: AuthzUser, id: string): Promise<{ opportunityId: string }> {
   await guard(() => assertCanWriteLead(user, id, PARTNER_EDIT));
   return crmTransaction(async (tx) => {
     const { db } = tx;
     await db.$queryRaw`SELECT id FROM "crm_Leads" WHERE id = ${id}::uuid FOR UPDATE`;
+    // Again: the lead may have been reassigned or unlinked while this call waited for the lock.
+    await guard(() => assertCanWriteLead(user, id, PARTNER_EDIT, db));
     const lead = await db.crm_Leads.findUnique({ where: { id, deletedAt: null } });
     if (!lead) throw new LeadError("forbidden");
     if (lead.converted_opportunity_id) {
@@ -142,9 +144,11 @@ export async function convertLead(user: AuthzUser, id: string): Promise<{ opport
     }, tx));
     // Entry stage = lowest order.
     const stage = await db.crm_Opportunities_Sales_Stages.findFirst({ orderBy: { order: "asc" }, select: { id: true } });
+    const assignee = lead.assigned_to && (await db.users.findFirst({ where: { id: lead.assigned_to, userStatus: "ACTIVE" }, select: { id: true } }));
     const deal = await createOpportunity(user, {
       name: lead.company?.trim() || [firstName, lastName].filter(Boolean).join(" "),
       description: lead.description, account, contact: contact.id, sales_stage: stage?.id,
+      assigned_to: assignee ? assignee.id : undefined,
     }, tx);
 
     const converted = await db.crm_Leads.update({

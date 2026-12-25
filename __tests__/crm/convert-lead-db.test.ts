@@ -8,6 +8,7 @@
  */
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { send: jest.fn(async () => undefined) } }));
+jest.mock("@/lib/sendmail", () => ({ __esModule: true, default: jest.fn(async () => undefined) }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("@/lib/crm/opportunities/service", () => {
   const actual = jest.requireActual("@/lib/crm/opportunities/service");
@@ -18,6 +19,7 @@ import { randomUUID } from "crypto";
 import { prismadb } from "@/lib/prisma";
 import { getSession } from "@/lib/auth-server";
 import { inngest } from "@/inngest/client";
+import sendEmail from "@/lib/sendmail";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 import { createOpportunity } from "@/lib/crm/opportunities/service";
 import { convertLeadToDeal } from "@/actions/crm/leads/convert-lead-to-deal";
@@ -63,6 +65,7 @@ beforeAll(async () => {
 beforeEach(() => {
   as("owner");
   (inngest.send as jest.Mock).mockClear();
+  (sendEmail as jest.Mock).mockClear();
 });
 
 afterAll(async () => {
@@ -216,6 +219,48 @@ describe("convertLeadToDeal", () => {
     const id = await addLead({ accountsIDs: account });
     as("partner");
     expect(await deal(await convert(id))).toMatchObject({ account, assigned_to: U.partner, createdBy: U.partner });
+  });
+
+  it("gives the deal to the lead's assignee, and to the caller if the assignee is not active", async () => {
+    as("manager");
+    const forRep = await deal(await convert(await addLead({ assigned_to: U.rep })));
+    expect(forRep).toMatchObject({ assigned_to: U.rep, createdBy: U.manager });
+    expect((sendEmail as jest.Mock).mock.calls.map(([m]) => m.to)).toEqual([`rep-${tag}@convert.test`]);
+    await prismadb.users.update({ where: { id: U.rep }, data: { userStatus: "INACTIVE" } });
+    try {
+      expect(await deal(await convert(await addLead({ assigned_to: U.rep })))).toMatchObject({ assigned_to: U.manager });
+    } finally {
+      await prismadb.users.update({ where: { id: U.rep }, data: { userStatus: "ACTIVE" } });
+    }
+  });
+
+  it.each<[string, "rep" | "partner", () => Promise<LeadData>, LeadData]>([
+    ["reassigned to a colleague", "rep", async () => ({ assigned_to: U.rep }), { assigned_to: U.owner }],
+    ["unlinked from the partner's account", "partner", async () => ({ accountsIDs: await addAccount({ partnerUserId: U.partner }) }), { accountsIDs: null }],
+  ])("refuses a lead that is %s while the conversion waits for the lock", async (_name, who, data, change) => {
+    const id = await addLead(await data());
+    const before = await rowCounts();
+    as(who);
+    let pending!: Promise<unknown>;
+    await prismadb.$transaction(async (db) => {
+      await db.crm_Leads.update({ where: { id }, data: change as never });
+      pending = convertLeadToDeal(id);
+      for (let i = 0; ; i++) {
+        const [{ n }] = await prismadb.$queryRaw<{ n: number }[]>`
+          SELECT count(*)::int AS n FROM pg_stat_activity
+          WHERE datname = current_database() AND wait_event_type = 'Lock' AND query LIKE '%crm_Leads%FOR UPDATE%'`;
+        if (n === 1) break;
+        if (i === 100) throw new Error("the conversion never waited for the lock");
+        await new Promise((r) => setTimeout(r, 20));
+      }
+    });
+    expect(await pending).toEqual({ error: "Forbidden" });
+    expect(await rowCounts()).toEqual(before);
+  });
+
+  it("converts more leads at once than the pool has connections", async () => {
+    const ids = await Promise.all(Array.from({ length: 25 }, () => addLead({ assigned_to: U.rep })));
+    expect(new Set(await Promise.all(ids.map(convert))).size).toBe(25);
   });
 });
 

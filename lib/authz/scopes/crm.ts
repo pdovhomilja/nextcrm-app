@@ -470,11 +470,12 @@ export async function assertCanWriteLead(
   user: AuthzUser,
   leadId: string,
   opts?: WriteOptions,
+  db: Pick<typeof prismadb, "crm_Leads"> = prismadb,
 ): Promise<void> {
   assertIdString(leadId);
   if (user.role === "partner") {
     return partnerCanWrite(user, opts, (account) =>
-      prismadb.crm_Leads.findFirst({
+      db.crm_Leads.findFirst({
         where: { id: leadId, deletedAt: null, assigned_accounts: account },
         select: { id: true },
       }),
@@ -485,7 +486,7 @@ export async function assertCanWriteLead(
     isManagerOrAdmin(user)
       ? { id: leadId, ...live(opts) }
       : { id: leadId, ...live(opts), OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
-  const row = await prismadb.crm_Leads.findFirst({ where, select: { id: true } });
+  const row = await db.crm_Leads.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
 
