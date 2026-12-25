@@ -28,7 +28,7 @@ const customer = `jane-${tag}@client.example`;
 const loginOf = (id: string) => `${id}@crm.example`;
 
 const job = (fn: unknown, data: object) =>
-  (fn as (ctx: unknown) => Promise<any>)({ event: { data }, step: { run: (_id: string, f: () => unknown) => f() } });
+  (fn as (ctx: unknown) => Promise<unknown>)({ event: { data }, step: { run: (_id: string, f: () => unknown) => f() } });
 const connect = (over: object = {}) =>
   prismadb.calendarConnection.create({
     data: { userId: rep, provider: "google", accountEmail: `rep-${tag}@google.example`, refreshTokenEncrypted: "x", scopeLevel: "readwrite", ...over },
@@ -106,6 +106,17 @@ describe("a meeting from Google belongs to the user who connected the calendar",
     expect(await read(id, googleEvent(moved))).toMatchObject({ created: 0, updated: 0, skipped: 1 });
     expect(await meetings()).toHaveLength(1);
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("and keeps the guests Google has when he moves it", async () => {
+    const guests = [{ email: customer }, { email: `cto-${tag}@client.example` }, { email: `partner-${tag}@agency.example` }];
+    await read((await connect()).id, googleEvent(inDays(3), { attendees: guests }));
+    const [meeting] = await meetings();
+    await updateActivity({ id: meeting.id, date: inDays(5) });
+    await job(calendarOutboundSync, send.mock.calls[0][0].data);
+    // Google replaces the whole list with the one it gets and keeps its own when it gets none.
+    expect(google.patch).toHaveBeenCalledTimes(1);
+    expect(google.patch.mock.calls[0][0].requestBody).not.toHaveProperty("attendees");
   });
 
   it("also when he was deactivated since: the calendar is still his", async () => {
