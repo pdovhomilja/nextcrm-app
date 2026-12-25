@@ -1622,6 +1622,9 @@
       "example": "z. B. {value}",
       "selectTaxRate": "Steuersatz auswählen...",
       "footerPlaceholder": "Text am Ende der Rechnungen",
+      "logo": "Logo",
+      "logoHelp": "Wird oben auf den Rechnungs-PDFs gedruckt. PNG, JPEG oder WebP, höchstens 500 KB.",
+      "logoInvalid": "Wählen Sie ein PNG-, JPEG- oder WebP-Bild mit höchstens 500 KB.",
       "saved": "Einstellungen gespeichert",
       "saveFailed": "Die Einstellungen konnten nicht gespeichert werden"
     },

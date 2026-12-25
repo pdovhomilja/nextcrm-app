@@ -8,12 +8,13 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("@/inngest/client", () => ({ inngest: { createFunction: (_config: unknown, handler: unknown) => handler } }));
 jest.mock("@/lib/invoices/fx", () => ({ fetchFxRate: async () => "1" }));
 jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: async () => Buffer.from("pdf") }));
-jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: async () => "invoice.pdf" }));
+jest.mock("@/lib/invoices/storage", () => ({ getInvoiceLogo: jest.fn(), uploadInvoicePdf: async () => "invoice.pdf" }));
 
 import { randomUUID } from "crypto";
 import { NextRequest } from "next/server";
 import { getSession } from "@/lib/auth-server";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 import {
   createInvoiceSchedule,
   deleteInvoiceSchedule,
@@ -152,8 +153,8 @@ beforeEach(async () => {
 
 afterEach(async () => {
   jest.restoreAllMocks();
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts }, originalInvoiceId: { not: null } } });
-  await prismadb.invoices.deleteMany({ where: { accountId: { in: accounts } } });
+  await deleteInvoices({ accountId: { in: accounts }, originalInvoiceId: { not: null } });
+  await deleteInvoices({ accountId: { in: accounts } });
   await prismadb.invoice_Schedules.deleteMany({ where: { accountId: { in: accounts } } });
   await prismadb.crm_Products.deleteMany({ where: { id: productId } });
 });

@@ -1622,6 +1622,9 @@
       "example": "مثال: {value}",
       "selectTaxRate": "اختر معدل الضريبة...",
       "footerPlaceholder": "نص يظهر أسفل الفواتير",
+      "logo": "الشعار",
+      "logoHelp": "يُطبع أعلى الفواتير بصيغة PDF. ‏PNG أو JPEG أو WebP بحجم لا يتجاوز 500 كيلوبايت.",
+      "logoInvalid": "اختر صورة PNG أو JPEG أو WebP لا يتجاوز حجمها 500 كيلوبايت.",
       "saved": "تم حفظ الإعدادات",
       "saveFailed": "تعذّر حفظ الإعدادات"
     },

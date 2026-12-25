@@ -10,6 +10,9 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
+import { normalizeLogo } from "@/lib/invoices/logo";
+import { MAX_LOGO_BYTES } from "@/lib/invoices/logo-size";
+import { uploadInvoiceLogo } from "@/lib/invoices/storage";
 
 const requiredStr = (max: number) => z.string().trim().min(1).max(max);
 
@@ -70,8 +73,10 @@ export type ActionResult<T = unknown> =
   | { ok: true; data: T }
   | { ok: false; error: string; fieldErrors?: FieldErrors };
 
+/** `logo`: a new image, null to remove the current one, undefined to leave it as it is. */
 export async function saveInvoiceSettings(
-  input: InvoiceSettingsInput
+  input: InvoiceSettingsInput,
+  logo?: File | null
 ): Promise<ActionResult> {
   try {
     await requireRole(["admin"]);
@@ -94,9 +99,21 @@ export async function saveInvoiceSettings(
       fieldErrors,
     };
   }
-  const data = parsed.data;
+
+  let png: Buffer | null = null;
+  if (logo) {
+    png = logo.size <= MAX_LOGO_BYTES ? await normalizeLogo(Buffer.from(await logo.arrayBuffer())) : null;
+    if (!png) {
+      const t = await getTranslations("InvoicesAdminPage.settings");
+      return { ok: false, error: "Please fix the highlighted fields", fieldErrors: { logo: t("logoInvalid") } };
+    }
+  }
 
   try {
+    const data = {
+      ...parsed.data,
+      ...(logo !== undefined && { logoKey: png && (await uploadInvoiceLogo(png)) }),
+    };
     const existing = await prismadb.invoice_Settings.findFirst();
     const settings = existing
       ? await prismadb.invoice_Settings.update({

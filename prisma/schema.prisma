@@ -2088,7 +2088,7 @@ model Invoice_ScheduleLineItems {
 model Invoice_Payments {
   id          String   @id @default(uuid()) @db.Uuid
   invoiceId   String   @db.Uuid
-  invoice     Invoices @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoice     Invoices @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
   paidAt      DateTime
   amount      Decimal  @db.Decimal(14, 2)
   method      String?
@@ -2120,7 +2120,7 @@ model Invoice_Attachments {
 model Invoice_Activity {
   id          String   @id @default(uuid()) @db.Uuid
   invoiceId   String   @db.Uuid
-  invoice     Invoices @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoice     Invoices @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
   /// Null: done by the system, such as the daily overdue job
   actorId     String?  @db.Uuid
   actor       Users?   @relation("InvoiceActivityActor", fields: [actorId], references: [id], onDelete: Restrict)
@@ -2193,6 +2193,8 @@ model Invoice_Settings {
   companyEmail        String?
   companyPhone        String?
   companyWebsite      String?
+  /// Storage key of the logo printed on invoice PDFs
+  logoKey             String?
   updatedAt           DateTime @updatedAt
 }
 

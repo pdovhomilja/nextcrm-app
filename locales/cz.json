@@ -1622,6 +1622,9 @@
       "example": "např. {value}",
       "selectTaxRate": "Vyberte sazbu DPH…",
       "footerPlaceholder": "Text zobrazený v patičce faktur",
+      "logo": "Logo",
+      "logoHelp": "Tiskne se v záhlaví faktur v PDF. PNG, JPEG nebo WebP, nejvýše 500 kB.",
+      "logoInvalid": "Vyberte obrázek PNG, JPEG nebo WebP o velikosti nejvýše 500 kB.",
       "saved": "Nastavení bylo uloženo",
       "saveFailed": "Nastavení se nepodařilo uložit"
     },

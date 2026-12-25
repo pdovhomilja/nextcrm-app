@@ -176,3 +176,14 @@ describe("an invoice that lost a payment before", () => {
     expect(await stored(id)).toMatchObject({ paid: 300, due: 700, status: "PARTIALLY_PAID" });
   });
 });
+
+it("keeps an invoice that has payments or activity", async () => {
+  const { id, paymentIds } = await invoiceWith([400]);
+  await prismadb.invoice_Activity.create({ data: { invoiceId: id, actorId: userId, action: "CREATED" } });
+  const remove = () => prismadb.invoices.delete({ where: { id } });
+
+  await expect(remove()).rejects.toMatchObject({ code: "P2003" });
+  await prismadb.invoice_Payments.delete({ where: { id: paymentIds[0] } });
+  await expect(remove()).rejects.toMatchObject({ code: "P2003" });
+  expect(await stored(id)).toMatchObject({ payments: [] });
+});

@@ -1622,6 +1622,9 @@
       "example": "e.g. {value}",
       "selectTaxRate": "Select tax rate...",
       "footerPlaceholder": "Text displayed at the bottom of invoices",
+      "logo": "Logo",
+      "logoHelp": "Printed at the top of invoice PDFs. PNG, JPEG, or WebP, up to 500 KB.",
+      "logoInvalid": "Choose a PNG, JPEG, or WebP image of up to 500 KB.",
       "saved": "Settings saved",
       "saveFailed": "Failed to save settings"
     },

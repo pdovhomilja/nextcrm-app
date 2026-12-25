@@ -13,7 +13,7 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn(async () => ({ user:
 jest.mock("@/actions/get-user", () => ({ getUser: jest.fn(async () => ({ ...session, role: "admin" })) }));
 jest.mock("@/lib/invoices/fx", () => ({ fetchFxRate: jest.fn(async () => 1) }));
 jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: jest.fn(async () => Buffer.from("pdf")) }));
-jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: jest.fn(async () => "invoices/test.pdf") }));
+jest.mock("@/lib/invoices/storage", () => ({ getInvoiceLogo: jest.fn(), uploadInvoicePdf: jest.fn(async () => "invoices/test.pdf") }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
@@ -27,6 +27,7 @@ import { DELETE, PATCH } from "@/app/api/admin/invoices/tax-rates/[id]/route";
 import { fetchFxRate } from "@/lib/invoices/fx";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 
 const TAG = `line-amounts-${randomUUID()}`;
 const CURRENCIES = ["EUR", "JPY", "KWD"];
@@ -52,7 +53,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await prismadb.invoices.deleteMany({ where: { accountId } });
+  await deleteInvoices({ accountId });
   await prismadb.invoice_TaxRates.deleteMany({ where: { name: TAG } });
   await prismadb.invoice_Series.delete({ where: { id: seriesId } });
   await prismadb.crm_Accounts.delete({ where: { id: accountId } });

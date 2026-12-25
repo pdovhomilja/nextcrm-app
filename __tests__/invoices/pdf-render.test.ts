@@ -17,7 +17,7 @@ const DATA: InvoicePdfData = {
   vatBreakdown: [],
 };
 
-function render(overrides: Partial<InvoicePdfData>): { text: string; fonts: string[] } {
+function render(overrides: Partial<InvoicePdfData>): { text: string; fonts: string[]; images: number } {
   const script = path.join(__dirname, "render-pdf-text.mts");
   const out = execFileSync(process.execPath, ["--import", "tsx", script], {
     input: JSON.stringify({ ...DATA, ...overrides }),
@@ -110,3 +110,11 @@ it("keeps the English dates and amounts, with two decimals everywhere", () => {
     "Subtotal 2339.84 EUR", "VAT 21% 459.38 EUR", "VAT 0% 0.00 EUR", "Grand Total 12345678.90 EUR",
   ]));
 }, 30_000);
+
+it("prints the logo when there is one", () => {
+  const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+  expect(render({}).images).toBe(0);
+  const withLogo = render({ logo: `data:image/png;base64,${png}` });
+  expect(withLogo.images).toBeGreaterThan(0);
+  expect(withLogo.text).toContain("INV-2026-0001");
+});

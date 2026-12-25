@@ -51,3 +51,23 @@ export async function uploadInvoiceAttachment(
   );
   return key;
 }
+
+export async function uploadInvoiceLogo(png: Buffer): Promise<string> {
+  const key = `invoices/logo/${randomUUID()}.png`;
+  await minioClient.send(
+    new PutObjectCommand({ Bucket: MINIO_BUCKET, Key: key, Body: png, ContentType: "image/png" }),
+  );
+  return key;
+}
+
+/** The logo as a data URL. Undefined when there is none or it cannot be read: an invoice is never held up by its logo. */
+export async function getInvoiceLogo(key: string | null | undefined): Promise<string | undefined> {
+  if (!key) return undefined;
+  try {
+    const res = await minioClient.send(new GetObjectCommand({ Bucket: MINIO_BUCKET, Key: key }));
+    return `data:image/png;base64,${await res.Body!.transformToString("base64")}`;
+  } catch (err) {
+    console.error("[INVOICE_LOGO] could not be read:", err);
+    return undefined;
+  }
+}
