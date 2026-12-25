@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Reporty firem",
-      "description": "Růst a segmentace firem"
+      "description": "Růst a segmentace firem",
+      "unclearRevenue": "{count, plural, one {# firma v seznamu chybí, protože její roční obrat není jednoznačné číslo.} few {# firmy v seznamu chybí, protože jejich roční obrat není jednoznačné číslo.} other {# firem v seznamu chybí, protože jejich roční obrat není jednoznačné číslo.}}"
     },
     "activity": {
       "title": "Reporty aktivity",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ChartDataPoint } from "@/actions/reports/types";
@@ -12,9 +12,10 @@ type ReportTableProps = {
   titleKey: string;
   nameColumnKey?: string;
   valueColumnKey?: string;
+  note?: string;
 };
 
-export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColumnKey = "value" }: ReportTableProps) {
+export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColumnKey = "value", note }: ReportTableProps) {
   const t = useTranslations("ReportsPage.charts");
   const locale = useLocale();
   const [sortAsc, setSortAsc] = useState(false);
@@ -23,7 +24,10 @@ export function ReportTable({ data, titleKey, nameColumnKey = "name", valueColum
 
   return (
     <Card>
-      <CardHeader><CardTitle className="text-base">{t(titleKey)}</CardTitle></CardHeader>
+      <CardHeader>
+        <CardTitle className="text-base">{t(titleKey)}</CardTitle>
+        {note && <CardDescription>{note}</CardDescription>}
+      </CardHeader>
       <CardContent>
       <table className="w-full">
         <thead>

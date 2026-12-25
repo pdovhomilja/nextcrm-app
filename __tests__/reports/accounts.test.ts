@@ -48,10 +48,13 @@ describe("accounts report actions", () => {
         { name: "Small LLC", annual_revenue: "50000" },
       ]);
       const result = await getTopAccountsByRevenue(baseFilters);
-      expect(result).toEqual([
-        { name: "Big Corp", Number: 1000000 },
-        { name: "Small LLC", Number: 50000 },
-      ]);
+      expect(result).toEqual({
+        rows: [
+          { name: "Big Corp", Number: 1000000 },
+          { name: "Small LLC", Number: 50000 },
+        ],
+        unclear: 0,
+      });
     });
   });
 

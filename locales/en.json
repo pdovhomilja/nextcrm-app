@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Accounts Reports",
-      "description": "Account growth and segmentation"
+      "description": "Account growth and segmentation",
+      "unclearRevenue": "{count, plural, one {# account is not listed because its annual revenue is not a clear number.} other {# accounts are not listed because their annual revenue is not a clear number.}}"
     },
     "activity": {
       "title": "Activity Reports",
