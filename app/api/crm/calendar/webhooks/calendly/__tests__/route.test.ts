@@ -97,6 +97,19 @@ describe("POST /api/crm/calendar/webhooks/calendly", () => {
     );
   });
 
+  it.each([
+    ["invitee uri", { uri: undefined }],
+    ["start time", { scheduled_event: { ...CREATED.payload.scheduled_event, start_time: undefined } }],
+    ["scheduled event", { scheduled_event: undefined }],
+  ])("drops a booking without its %s: ACKs 200 and logs it", async (_label, missing) => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const res = await POST(makeReq({ ...CREATED, payload: { ...CREATED.payload, ...missing } }));
+    expect(res.status).toBe(200);
+    expect(send).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("missing uri/start_time"), "invitee.created");
+    warn.mockRestore();
+  });
+
   it("ACKs 200 for unhandled event types without sending", async () => {
     const res = await POST(makeReq({ event: "routing_form_submission.created", payload: {} }));
     expect(res.status).toBe(200);

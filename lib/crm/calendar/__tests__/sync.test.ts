@@ -207,6 +207,7 @@ describe("upsertCalendarEvent", () => {
     );
     expect(res).toEqual({ action: "skipped", reason: "no-match" });
     expect(createTarget).not.toHaveBeenCalled();
+    expect(findUser).not.toHaveBeenCalled();
   });
 
   it("creates a Target for unmatched calendly invitees, assigned to the host rep", async () => {

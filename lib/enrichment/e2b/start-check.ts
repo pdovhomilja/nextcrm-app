@@ -1,13 +1,12 @@
 import { prismadb } from "@/lib/prisma";
 import { getApiKey } from "@/lib/api-keys";
-import { REASONS } from "@/lib/enrichment/runs";
+import { REASONS, stillRunning } from "@/lib/enrichment/runs";
 import { BULK_TARGET_CHOICES, BULK_TARGET_FIELDS, CONTACTS_OPTION } from "@/lib/enrichment/presets/target-fields";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
 import type { AgentOutput } from "@/lib/enrichment/e2b/apply-result";
 import type { AgentEnv } from "@/lib/enrichment/e2b/agent-script";
 
-const HOUR_MS = 60 * 60 * 1000;
-const SEVEN_DAYS_MS = 7 * 24 * HOUR_MS;
+const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Why no agent was paid for. `reason` is shown to the user. */
 export interface AgentStop {
@@ -73,8 +72,7 @@ export async function planTargetRun(db: Pick<typeof prismadb, "crm_Targets" | "c
         { OR: [{ fields: { equals: null } }, { fields: { isEmpty: true } }, { fields: { hasEvery: wanted } }] },
         {
           OR: [
-            // All attempts of a run fit in an hour; an older row was left behind by a job that died.
-            { status: "RUNNING", updatedAt: { gte: new Date(Date.now() - HOUR_MS) } },
+            stillRunning(),
             // Finished while this one waited: the same start twice, forced or not.
             ...(self ? [{ status: "COMPLETED" as const, updatedAt: { gte: self.createdAt } }] : []),
             ...(force ? [] : [{ status: "COMPLETED" as const, createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) } }]),

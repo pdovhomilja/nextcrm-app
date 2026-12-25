@@ -20,7 +20,6 @@ export function normalizeGoogleEvent(
       startAt: ev.start?.dateTime ? new Date(ev.start.dateTime) : new Date(0),
       endAt: null,
       counterpartyEmails: [],
-      hostEmail: opts.accountEmail,
       status: "cancelled",
       rawPayload: ev,
     };
@@ -34,6 +33,7 @@ export function normalizeGoogleEvent(
 
   const repDomain = opts.accountEmail.split("@")[1]?.toLowerCase();
   const counterparty = attendees
+    .filter((a) => !a.resource) // meeting rooms and equipment
     .map((a) => a.email?.toLowerCase())
     .filter((e): e is string => Boolean(e))
     .filter((e) => e !== opts.accountEmail.toLowerCase())
@@ -49,7 +49,6 @@ export function normalizeGoogleEvent(
     startAt: new Date(ev.start.dateTime),
     endAt: ev.end?.dateTime ? new Date(ev.end.dateTime) : null,
     counterpartyEmails: counterparty,
-    hostEmail: opts.accountEmail,
     status: "scheduled",
     rawPayload: ev,
   };

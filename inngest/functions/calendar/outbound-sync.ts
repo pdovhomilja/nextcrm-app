@@ -52,6 +52,7 @@ export const calendarOutboundSync = inngest.createFunction(
         externalId: true,
         status: true,
         startAt: true,
+        endAt: true,
         connectionId: true,
         rawPayload: true,
       },
@@ -211,7 +212,7 @@ export const calendarOutboundSync = inngest.createFunction(
             calendarId: "primary",
             eventId: decision.eventId,
             sendUpdates: "all",
-            requestBody: patchBody,
+            requestBody: decision.timeOnly ? { start: body.start, end: body.end } : patchBody,
           });
           return null;
         });
@@ -317,20 +318,12 @@ export const calendarOutboundSync = inngest.createFunction(
           return "other-connection" as const;
         }
 
-        console.error(
-          `[calendar-outbound-sync] mapping conflict on google event ${inserted.id}: ` +
-            `it was claimed by activity ${conflicting.activityId} while pushing activity ` +
-            `${activityId} (inbound poller raced the insert). Repointed the mapping to ` +
-            `${activityId} and soft-deleted activity ${conflicting.activityId}, which is a ` +
-            `duplicate of this meeting created by that race.`
-        );
         // Both writes go in ONE transaction. Committing the repoint without
         // the soft-delete is unrecoverable on retry: the retried step's
         // `create` fails P2002 again, but `findUnique` now reports the row as
         // ours, so the `conflicting.activityId === activityId` early return
         // above fires and the soft-delete is never reattempted — leaving the
-        // duplicate alive (reopening the second-invite path) while the
-        // already-emitted operator log claims it was soft-deleted.
+        // duplicate alive (reopening the second-invite path).
         await prismadb.$transaction([
           prismadb.crm_CalendarEvents.update({
             where: { id: conflicting.id },
@@ -360,6 +353,13 @@ export const calendarOutboundSync = inngest.createFunction(
             data: { deletedAt: new Date() },
           }),
         ]);
+        console.error(
+          `[calendar-outbound-sync] mapping conflict on google event ${inserted.id}: ` +
+            `it was claimed by activity ${conflicting.activityId} while pushing activity ` +
+            `${activityId} (inbound poller raced the insert). Repointed the mapping to ` +
+            `${activityId} and soft-deleted activity ${conflicting.activityId}, which is a ` +
+            `duplicate of this meeting created by that race.`
+        );
       }
     });
     if (mapped === "other-connection") return { pushed: true, did: "insert", reason: mapped };
