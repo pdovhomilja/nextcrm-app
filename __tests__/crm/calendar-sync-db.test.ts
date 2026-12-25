@@ -12,11 +12,14 @@ jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn() }));
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
+import { createActivity } from "@/actions/crm/activities/create-activity";
+import { deleteActivity } from "@/actions/crm/activities/delete-activity";
 import { updateActivity } from "@/actions/crm/activities/update-activity";
 import { calendarOutboundSync } from "@/inngest/functions/calendar/outbound-sync";
 import { googleCalendarSyncConnection } from "@/inngest/functions/calendar/google-sync-connection";
 import { getSession } from "@/lib/auth-server";
 import { upsertCalendarEvent } from "@/lib/crm/calendar/sync";
+import { crmActivityTools } from "@/lib/mcp/tools/crm-activities";
 import { prismadb } from "@/lib/prisma";
 
 const tag = randomUUID().slice(0, 8);
@@ -54,7 +57,9 @@ const meetings = () =>
   prismadb.crm_Activities.findMany({ where: { calendar_events: { some: { externalId: { endsWith: tag } } } }, include: { links: true } });
 
 const clean = async () => {
-  await prismadb.crm_Activities.deleteMany({ where: { calendar_events: { some: { externalId: { endsWith: tag } } } } });
+  await prismadb.crm_Activities.deleteMany({
+    where: { OR: [{ calendar_events: { some: { externalId: { endsWith: tag } } } }, { createdBy: { in: [rep, colleague] } }] },
+  });
   await prismadb.calendarConnection.deleteMany({ where: { userId: { in: [rep, colleague] } } });
   await prismadb.crm_Opportunities.deleteMany({ where: { account } });
   await prismadb.crm_Contacts.deleteMany({ where: { id: contact } });
@@ -121,5 +126,56 @@ describe("a meeting from Google belongs to the user who connected the calendar",
     const { id } = await connect();
     expect(await read(id, googleEvent(inDays(3), { attendees: [{ email: `nobody-${tag}@client.example` }] }))).toMatchObject({ created: 0, skipped: 1 });
     expect(await meetings()).toEqual([]);
+  });
+});
+
+it("reads the whole window again when Google no longer accepts the sync token", async () => {
+  const { id } = await connect({ syncToken: "old" });
+  google.list
+    .mockRejectedValueOnce(Object.assign(new Error("Sync token is no longer valid"), { code: 410 }))
+    .mockResolvedValueOnce({ data: { items: [googleEvent()], nextSyncToken: "new" } });
+
+  expect(await job(googleCalendarSyncConnection, { connectionId: id })).toMatchObject({ events: 1, created: 1 });
+
+  const [[first], [second]] = google.list.mock.calls;
+  expect(first).toMatchObject({ syncToken: "old" });
+  expect(second).toMatchObject({ timeMin: expect.any(String), timeMax: expect.any(String) });
+  expect(second).not.toHaveProperty("syncToken");
+  expect(await prismadb.calendarConnection.findUnique({ where: { id } })).toMatchObject({ syncToken: "new", isActive: true, lastSyncError: null });
+});
+
+describe("a meeting changed in the CRM is announced to the calendar sync", () => {
+  const tool = (name: string, args: object) =>
+    (crmActivityTools.find((t) => t.name === name)!.handler as (...a: unknown[]) => Promise<unknown>)(args, rep, { id: rep, role: "user" });
+  const meeting = (type = "meeting") =>
+    prismadb.crm_Activities.create({ data: { type: type as "meeting", title: "Demo", date: inDays(3), createdBy: rep } });
+  const created = { title: "Demo", status: "scheduled" as const, links: [] };
+  const newest = async () => (await prismadb.crm_Activities.findFirstOrThrow({ where: { createdBy: rep }, orderBy: { createdAt: "desc" } })).id;
+
+  it.each<[string, string, (id: string) => Promise<unknown>]>([
+    ["the update action", "upsert", (id) => updateActivity({ id, title: "Moved" })],
+    ["the update action, cancelling", "cancel", (id) => updateActivity({ id, status: "cancelled" })],
+    ["the delete action", "cancel", (id) => deleteActivity(id)],
+    ["crm_update_activity", "upsert", (id) => tool("crm_update_activity", { id, title: "Moved" })],
+    ["crm_update_activity, cancelling", "cancel", (id) => tool("crm_update_activity", { id, status: "cancelled" })],
+    ["crm_delete_activity", "cancel", (id) => tool("crm_delete_activity", { id })],
+  ])("by %s, a call is not", async (_label, action, change) => {
+    await change((await meeting("call")).id);
+    expect(send).not.toHaveBeenCalled();
+    const { id } = await meeting();
+    await change(id);
+    expect(send.mock.calls).toEqual([[expect.objectContaining({ name: "crm/calendar.outbound-sync", data: { activityId: id, action } })]]);
+  });
+
+  it.each<[string, (type: "meeting" | "call") => Promise<unknown>]>([
+    ["the create action", (type) => createActivity({ ...created, type, date: inDays(3) })],
+    ["crm_create_activity", (type) => tool("crm_create_activity", { ...created, type, date: inDays(3).toISOString() })],
+  ])("by %s, a call is not", async (_label, create) => {
+    await create("call");
+    expect(send).not.toHaveBeenCalled();
+    await create("meeting");
+    expect(send.mock.calls).toEqual([
+      [expect.objectContaining({ name: "crm/calendar.outbound-sync", data: { activityId: await newest(), action: "upsert" } })],
+    ]);
   });
 });

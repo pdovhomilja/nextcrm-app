@@ -40,7 +40,7 @@ export function decideOutboundAction(input: {
     // tell a genuine reschedule (startAt !== activity.date) from a non-date
     // edit on an already-past meeting (startAt === activity.date) — see the
     // live-mapping branch below.
-    startAt?: Date | null;
+    startAt: Date;
     rawPayload?: unknown;
   } | null;
   hasWriteConnection: boolean;
@@ -111,8 +111,7 @@ export function decideOutboundAction(input: {
   //     already in the past. Skip it.
   if (
     activity.date.getTime() < (input.now ?? new Date()).getTime() &&
-    mapping.startAt != null &&
-    new Date(mapping.startAt).getTime() === activity.date.getTime()
+    mapping.startAt.getTime() === activity.date.getTime()
   ) {
     return { do: "skip", reason: "in-the-past" };
   }
