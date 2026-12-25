@@ -1755,6 +1755,8 @@ model crm_Products {
   currency       String              @db.VarChar(3)
   tax_rate       Decimal?            @db.Decimal(5, 2)
   unit           String?
+  /// UN/ECE Recommendation 20 code, for the invoice lines of this product
+  unit_code      String?             @db.VarChar(3)
   is_recurring   Boolean             @default(false)
   billing_period crm_Billing_Period?
 
@@ -1995,6 +1997,12 @@ model Invoice_LineItems {
   taxRateId       String?    @db.Uuid
   taxRate         Invoice_TaxRates? @relation(fields: [taxRateId], references: [id])
   taxRateSnapshot Decimal?   @db.Decimal(5, 2)
+  /// UN/ECE Recommendation 20 code of the unit
+  unitCode        String?    @db.VarChar(3)
+  /// UNCL 5305 code. With its reason and code, null on a draft means: as on the tax rate. Issuing fills it in
+  vatCategory     String?    @db.VarChar(2)
+  exemptionReason String?
+  vatexCode       String?    @db.VarChar(40)
   lineSubtotal    Decimal    @db.Decimal(14, 2)
   lineVat         Decimal    @db.Decimal(14, 2)
   lineTotal       Decimal    @db.Decimal(14, 2)
@@ -2065,6 +2073,12 @@ model Invoice_ScheduleLineItems {
   taxRateId       String?           @db.Uuid
   /// Restrict: without its rate the line would be invoiced without VAT from then on
   taxRate         Invoice_TaxRates? @relation(fields: [taxRateId], references: [id], onDelete: Restrict)
+  /// UN/ECE Recommendation 20 code of the unit
+  unitCode        String?           @db.VarChar(3)
+  /// UNCL 5305 code. With its reason and code, null means: as on the tax rate
+  vatCategory     String?           @db.VarChar(2)
+  exemptionReason String?
+  vatexCode       String?           @db.VarChar(40)
 
   @@index([scheduleId])
   @@index([productId])
@@ -2123,6 +2137,10 @@ model Invoice_TaxRates {
   rate        Decimal  @db.Decimal(5, 2)
   isDefault   Boolean  @default(false)
   active      Boolean  @default(true)
+  /// UNCL 5305 code
+  vatCategory     String? @db.VarChar(2)
+  exemptionReason String?
+  vatexCode       String? @db.VarChar(40)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { UNIT_CODES, VAT_CATEGORIES, VATEX_CODE } from "@/lib/invoices/einvoice";
 import { PDF_LANGUAGES } from "@/lib/invoices/pdf/i18n";
 import { SCHEDULE_FREQUENCIES } from "@/lib/invoices/schedule-dates";
 
@@ -17,6 +18,12 @@ export const INVOICE_TYPES = ["INVOICE", "CREDIT_NOTE", "PROFORMA"] as const;
 /*  Line item schema                                                   */
 /* ------------------------------------------------------------------ */
 
+export const vatTreatmentSchema = z.object({
+  vatCategory: z.enum(VAT_CATEGORIES).optional().nullable(),
+  exemptionReason: z.string().optional().nullable(),
+  vatexCode: z.string().max(40).regex(VATEX_CODE).optional().nullable(),
+});
+
 export const lineItemInputSchema = z.object({
   position: z.number().int().min(0),
   productId: z.string().uuid().optional().nullable(),
@@ -25,6 +32,8 @@ export const lineItemInputSchema = z.object({
   unitPrice: z.number().min(0, "Unit price must be >= 0"),
   discountPercent: z.number().min(0).max(100).default(0),
   taxRateId: z.string().uuid().optional().nullable(),
+  unitCode: z.enum(UNIT_CODES).optional().nullable(),
+  ...vatTreatmentSchema.shape,
 });
 
 export type LineItemInput = z.infer<typeof lineItemInputSchema>;

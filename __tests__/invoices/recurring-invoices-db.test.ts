@@ -225,11 +225,15 @@ describe("the job", () => {
     expect(lineItems).toEqual([
       {
         id: expect.any(String), invoiceId, position: 0, productId, description: "Support", quantity: "3", unitPrice: "49.99",
-        discountPercent: "10", taxRateId: VAT_21, taxRateSnapshot: null, lineSubtotal: "134.97", lineVat: "28.34", lineTotal: "163.31",
+        discountPercent: "10", taxRateId: VAT_21, taxRateSnapshot: null,
+        unitCode: null, vatCategory: null, exemptionReason: null, vatexCode: null,
+        lineSubtotal: "134.97", lineVat: "28.34", lineTotal: "163.31",
       },
       {
         id: expect.any(String), invoiceId, position: 1, productId: null, description: "Hosting", quantity: "1", unitPrice: "200",
-        discountPercent: "0", taxRateId: VAT_12, taxRateSnapshot: null, lineSubtotal: "200", lineVat: "24", lineTotal: "224",
+        discountPercent: "0", taxRateId: VAT_12, taxRateSnapshot: null,
+        unitCode: null, vatCategory: null, exemptionReason: null, vatexCode: null,
+        lineSubtotal: "200", lineVat: "24", lineTotal: "224",
       },
     ]);
     expect(activity).toEqual([

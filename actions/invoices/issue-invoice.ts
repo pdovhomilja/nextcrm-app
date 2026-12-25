@@ -3,6 +3,7 @@
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
+import { vatTreatment } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { canIssueInvoice } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
@@ -108,8 +109,8 @@ export async function issueInvoice(raw: unknown) {
       }));
       const totals = computeInvoiceTotals(lineInputs);
 
-      // Update each line item with taxRateSnapshot, and with its amounts at that rate: the rate may have changed since
-      // the draft was saved, and the totals above already use the current one
+      // Update each line item with taxRateSnapshot, with its VAT category, and with its amounts at that rate: the rate
+      // may have changed since the draft was saved, and the totals above already use the current one
       for (let i = 0; i < invoice.lineItems.length; i++) {
         const li = invoice.lineItems[i];
         const snapshotRate = li.taxRate ? li.taxRate.rate : null;
@@ -118,6 +119,7 @@ export async function issueInvoice(raw: unknown) {
           where: { id: li.id },
           data: {
             taxRateSnapshot: snapshotRate,
+            ...vatTreatment(li),
             lineSubtotal: lt.lineSubtotal.toString(),
             lineVat: lt.lineVat.toString(),
             lineTotal: lt.lineTotal.toString(),

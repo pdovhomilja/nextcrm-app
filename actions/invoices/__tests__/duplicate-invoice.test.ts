@@ -60,6 +60,7 @@ describe("duplicateInvoice", () => {
     ci.mockResolvedValue({ id: "new" } as any);
     const line = {
       position: 0, productId: "p1", description: "Support", quantity: "2", unitPrice: "50", discountPercent: "10",
+      unitCode: "HUR", vatCategory: "E", exemptionReason: "Article 135", vatexCode: "VATEX-EU-135-1A",
       taxRateId: "t1", lineSubtotal: "90", lineVat: "18.9", lineTotal: "108.9",
     };
     const copied = {

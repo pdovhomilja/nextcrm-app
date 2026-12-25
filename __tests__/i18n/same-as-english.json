@@ -63,7 +63,11 @@
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
     "ProfilePage.llms.providers.GROQ.name",
-    "NotificationEmails.inviteUser.appLabel"
+    "NotificationEmails.inviteUser.appLabel",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "de": [
     "RootLayout.title",
@@ -193,7 +197,11 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "nb": [
     "RootLayout.title",
@@ -289,7 +297,11 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "uk": [
     "RootLayout.title",
@@ -466,7 +478,11 @@
     "CrmContractDetail.pageDescription",
     "CrmProductDetail.pageDescription",
     "InvoiceDetail.bank",
-    "DataboxPage.title"
+    "DataboxPage.title",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ],
   "hu": [
     "RootLayout.title",
@@ -522,6 +538,10 @@
     "CrmAccountDetail.partner",
     "CrmContactDetail.instagram",
     "InvoiceDetail.bank",
-    "DataboxPage.title"
+    "DataboxPage.title",
+    "EInvoice.units.KGM",
+    "EInvoice.units.MTK",
+    "EInvoice.units.MTQ",
+    "EInvoice.units.KWH"
   ]
 }

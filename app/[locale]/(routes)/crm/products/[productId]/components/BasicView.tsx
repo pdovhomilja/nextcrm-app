@@ -18,6 +18,7 @@ import {
   Ruler,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import type { UnitCode } from "@/lib/invoices/einvoice";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
@@ -36,6 +37,7 @@ interface BasicViewProps {
     currency: string;
     tax_rate: number | null;
     unit: string | null;
+    unit_code: string | null;
     is_recurring: boolean;
     billing_period: string | null;
     category: { id: string; name: string } | null;
@@ -55,6 +57,7 @@ export function BasicView({ data }: BasicViewProps) {
   const t = useTranslations("ProductsPage");
   const tp = useTranslations("CrmProductDetail");
   const td = useTranslations("CrmDetail");
+  const tEInvoice = useTranslations("EInvoice");
   const locale = intlLocale(appLocale(useLocale()));
   const formatDate = (date: Date | null | undefined) =>
     date ? formatInAppTimeZone(date, "YYYY-MM-DD") : td("notAvailable");
@@ -215,6 +218,11 @@ export function BasicView({ data }: BasicViewProps) {
                   <p className="text-sm text-muted-foreground">
                     {data.unit ?? td("notAvailable")}
                   </p>
+                  {data.unit_code && (
+                    <p className="text-xs text-muted-foreground">
+                      {tEInvoice("unitCode")}: {tEInvoice(`units.${data.unit_code as UnitCode}`)} ({data.unit_code})
+                    </p>
+                  )}
                 </div>
               </div>
 

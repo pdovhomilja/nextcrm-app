@@ -27,12 +27,13 @@ import {
   type ScheduleFrequency,
   type ScheduleRule,
 } from "@/lib/invoices/schedule-dates";
+import { einvoiceFields, einvoiceInputs, VATEX_CODE, type VatTreatment } from "@/lib/invoices/einvoice";
 import { LineItemsEditor, type LineItemRow } from "../../components/line-items-editor";
 import { TotalsPanel } from "../../components/totals-panel";
 
 interface ScheduleFormProps {
-  products: { id: string; name: string }[];
-  taxRates: { id: string; name: string; rate: string }[];
+  products: { id: string; name: string; unit_code: string | null }[];
+  taxRates: ({ id: string; name: string; rate: string } & VatTreatment)[];
   series: { id: string; name: string }[];
   currencies: { code: string; name: string }[];
   settings: { baseCurrency: string; defaultSeriesId: string | null; defaultTaxRateId: string | null } | null;
@@ -70,6 +71,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
   const router = useRouter();
   const locale = useLocale();
   const t = useTranslations("InvoicesPage");
+  const tEInvoice = useTranslations("EInvoice");
   const [saving, setSaving] = useState(false);
   const [accountId, setAccountId] = useState(initialData?.accountId ?? "");
   const [seriesId, setSeriesId] = useState((initialData ? initialData.seriesId : settings?.defaultSeriesId) ?? "");
@@ -90,6 +92,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
         unitPrice: 0,
         discountPercent: 0,
         taxRateId: settings?.defaultTaxRateId ?? "",
+        ...einvoiceInputs(),
       },
     ]
   );
@@ -120,6 +123,10 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
       toast.error(t("form.lineItemRequired"));
       return;
     }
+    if (lines.some((line) => line.vatexCode && !VATEX_CODE.test(line.vatexCode))) {
+      toast.error(tEInvoice("vatexInvalid"));
+      return;
+    }
     if (!startDate || (endDate && endDate < startDate)) {
       toast.error(t("recurring.datesInvalid"));
       return;
@@ -140,6 +147,7 @@ export function ScheduleForm({ products, taxRates, series, currencies, settings,
           position,
           productId: line.productId || null,
           taxRateId: line.taxRateId || null,
+          ...einvoiceFields(line),
         })),
       };
       const result = initialData

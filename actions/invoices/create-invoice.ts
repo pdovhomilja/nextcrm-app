@@ -8,6 +8,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { Decimal } from "decimal.js";
+import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { createInvoiceSchema } from "@/types/invoice";
 import { serializeDecimals } from "@/lib/serialize-decimals";
@@ -86,6 +87,7 @@ export async function createInvoice(raw: unknown) {
             unitPrice: l.unitPrice,
             discountPercent: l.discountPercent,
             taxRateId: l.taxRateId ?? null,
+            ...einvoiceFields(l),
             lineSubtotal: lt.lineSubtotal.toString(),
             lineVat: lt.lineVat.toString(),
             lineTotal: lt.lineTotal.toString(),

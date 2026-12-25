@@ -7,6 +7,7 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
+import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { canReadInvoice, type InvoiceStatus } from "@/lib/invoices/permissions";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
@@ -72,6 +73,7 @@ export async function duplicateInvoice(invoiceId: string) {
           unitPrice: li.unitPrice,
           discountPercent: li.discountPercent,
           taxRateId: li.taxRateId,
+          ...einvoiceFields(li),
           lineSubtotal: li.lineSubtotal,
           lineVat: li.lineVat,
           lineTotal: li.lineTotal,

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { einvoiceInputs } from "@/lib/invoices/einvoice";
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { getScheduleById, getScheduleFormOptions, hasScheduledInvoice } from "../../../data/get-schedules";
 import { ScheduleForm } from "../../components/schedule-form";
@@ -39,6 +40,7 @@ export default async function EditRecurringInvoicePage({ params }: Props) {
             unitPrice: line.unitPrice.toNumber(),
             discountPercent: line.discountPercent.toNumber(),
             taxRateId: line.taxRateId ?? "",
+            ...einvoiceInputs(line),
           })),
         }}
       />

@@ -62,12 +62,12 @@ export async function getScheduleFormOptions() {
   await requireAuthenticated();
   const [products, taxRates, series, currencies, settings] = await Promise.all([
     prismadb.crm_Products.findMany({
-      select: { id: true, name: true },
+      select: { id: true, name: true, unit_code: true },
       where: { status: "ACTIVE", deletedAt: null },
       orderBy: { name: "asc" },
     }),
     prismadb.invoice_TaxRates.findMany({
-      select: { id: true, name: true, rate: true },
+      select: { id: true, name: true, rate: true, vatCategory: true, exemptionReason: true, vatexCode: true },
       where: { active: true },
       orderBy: { rate: "desc" },
     }),

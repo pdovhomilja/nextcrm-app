@@ -11,7 +11,7 @@ export default async function NewInvoicePage() {
   const [products, taxRates, series, currencies, settings] =
     await Promise.all([
       prismadb.crm_Products.findMany({
-        select: { id: true, name: true },
+        select: { id: true, name: true, unit_code: true },
         where: { status: "ACTIVE", deletedAt: null },
         orderBy: { name: "asc" },
       }),

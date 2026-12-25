@@ -92,6 +92,7 @@ const ProductPage = async (props: ProductDetailPageProps) => {
     currency: serializedProduct.currency,
     tax_rate: serializedProduct.tax_rate as unknown as number | null,
     unit: serializedProduct.unit,
+    unit_code: serializedProduct.unit_code,
     is_recurring: serializedProduct.is_recurring,
     billing_period: serializedProduct.billing_period,
     category: serializedProduct.category,

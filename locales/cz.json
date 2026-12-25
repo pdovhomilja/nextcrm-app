@@ -1508,6 +1508,43 @@
       "failed": "E-mail se nepodařilo odeslat."
     }
   },
+  "EInvoice": {
+    "unit": "Měrná jednotka",
+    "unitCode": "Kód měrné jednotky pro faktury",
+    "noUnit": "Nenastaveno",
+    "vatCategory": "Kategorie DPH",
+    "noCategory": "Nenastaveno",
+    "fromTaxRate": "Podle sazby DPH",
+    "exemptionReason": "Důvod osvobození",
+    "vatexCode": "Kód VATEX (nepovinný)",
+    "vatexInvalid": "Kód VATEX má tvar například VATEX-EU-132-1B",
+    "units": {
+      "C62": "jednotka",
+      "H87": "kus",
+      "HUR": "hodina",
+      "DAY": "den",
+      "MON": "měsíc",
+      "ANN": "rok",
+      "LS": "paušál",
+      "KGM": "kg",
+      "TNE": "tuna",
+      "LTR": "litr",
+      "MTR": "metr",
+      "KMT": "kilometr",
+      "MTK": "m²",
+      "MTQ": "m³",
+      "KWH": "kWh"
+    },
+    "vatCategories": {
+      "S": "Základní nebo snížená sazba",
+      "Z": "Nulová sazba",
+      "E": "Osvobozeno od DPH",
+      "AE": "Přenesená daňová povinnost",
+      "K": "Dodání do jiného členského státu EU",
+      "G": "Vývoz mimo EU",
+      "O": "Není předmětem DPH"
+    }
+  },
   "InvoicesAdminPage": {
     "title": "Nastavení faktur",
     "description": "Konfigurace výchozích hodnot a možností fakturace",
@@ -2809,6 +2846,7 @@
       "title": "Název",
       "type": "Typ",
       "unit": "Jednotka",
+      "unit_code": "Kód měrné jednotky",
       "unit_cost": "Náklady na jednotku",
       "unit_price": "Jednotková cena",
       "value": "Hodnota",

@@ -16,6 +16,7 @@ import FormSheet from "@/components/sheets/form-sheet";
 import { FormSubmit } from "@/components/form/form-submit";
 import { FormTextarea } from "@/components/form/form-textarea";
 import { FormSelect } from "@/components/form/from-select";
+import { NO_UNIT_CODE, UNIT_CODES, type UnitCode } from "@/lib/invoices/einvoice";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
@@ -31,6 +32,7 @@ const CreateProductForm = ({
   const t = useTranslations("ProductsPage");
   const f = useTranslations("ProductsPage.form");
   const c = useTranslations("Common");
+  const tEInvoice = useTranslations("EInvoice");
   const closeRef = useRef<HTMLButtonElement>(null);
   const [isRecurring, setIsRecurring] = useState(false);
 
@@ -55,6 +57,8 @@ const CreateProductForm = ({
     const currency = formData.get("currency") as string;
     const tax_rate = (formData.get("tax_rate") as string) || undefined;
     const unit = (formData.get("unit") as string) || undefined;
+    const unitCode = formData.get("unit_code") as UnitCode | typeof NO_UNIT_CODE;
+    const unit_code = unitCode !== NO_UNIT_CODE ? unitCode : null;
     const categoryId = (formData.get("categoryId") as string) || undefined;
     const description = (formData.get("description") as string) || undefined;
     const billing_period = isRecurring
@@ -76,6 +80,7 @@ const CreateProductForm = ({
       currency,
       tax_rate,
       unit,
+      unit_code,
       is_recurring: isRecurring,
       billing_period,
       categoryId,
@@ -163,6 +168,17 @@ const CreateProductForm = ({
             errors={fieldErrors}
           />
         </div>
+        <FormSelect
+          id="unit_code"
+          label={tEInvoice("unitCode")}
+          type="hidden"
+          data={[
+            { id: NO_UNIT_CODE, name: tEInvoice("noUnit") },
+            ...UNIT_CODES.map((code) => ({ id: code, name: `${tEInvoice(`units.${code}`)} (${code})` })),
+          ]}
+          errors={fieldErrors}
+          defaultValue={NO_UNIT_CODE}
+        />
         <FormSelect
           id="categoryId"
           label={f("category")}
