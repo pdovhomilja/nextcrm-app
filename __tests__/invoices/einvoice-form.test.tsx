@@ -51,6 +51,10 @@ function editor(item: Partial<LineItemRow>) {
       all(tree, Select)[0].props.onValueChange!(id);
       return onChange.mock.lastCall[0][0] as LineItemRow;
     },
+    pickTaxRate: (id: string) => {
+      all(tree, Select)[1].props.onValueChange!(id);
+      return onChange.mock.lastCall[0][0] as LineItemRow;
+    },
     pickCategory: (category: string) => {
       all(VatTreatmentFields(vat.props), Select)[0].props.onValueChange!(category);
       return onChange.mock.lastCall[0][0] as LineItemRow;
@@ -58,6 +62,23 @@ function editor(item: Partial<LineItemRow>) {
     emptyLabel: vat.props.emptyLabel,
   };
 }
+
+describe("picking a tax rate", () => {
+  const OWN = { vatCategory: "AE", exemptionReason: "Reverse charge", vatexCode: "" };
+
+  it("drops the VAT treatment that is the one of the tax rate before", () => {
+    expect(editor({ taxRateId: "exempt", ...EXEMPT }).pickTaxRate("plain")).toMatchObject({
+      taxRateId: "plain", vatCategory: "", exemptionReason: "", vatexCode: "",
+    });
+  });
+
+  it.each([
+    ["another category", OWN],
+    ["another reason", { ...EXEMPT, exemptionReason: "Education" }],
+  ])("keeps %s the user chose", (_name, own) => {
+    expect(editor({ taxRateId: "exempt", ...own }).pickTaxRate("plain")).toMatchObject({ taxRateId: "plain", ...own });
+  });
+});
 
 describe("picking a product", () => {
   it.each([

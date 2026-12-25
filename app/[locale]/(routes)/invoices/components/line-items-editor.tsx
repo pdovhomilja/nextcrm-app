@@ -120,6 +120,20 @@ export function LineItemsEditor({
     });
   };
 
+  const handleTaxRateSelect = (index: number, taxRateId: string) => {
+    const item = items[index];
+    const previous = einvoiceInputs(taxRates.find((tr) => tr.id === item.taxRateId));
+    // A VAT treatment the user chose stays; one that is the same as on the previous rate goes with it
+    const fromPrevious =
+      item.vatCategory === previous.vatCategory &&
+      item.exemptionReason === previous.exemptionReason &&
+      item.vatexCode === previous.vatexCode;
+    updateItem(index, {
+      taxRateId,
+      ...(fromPrevious && { vatCategory: "", exemptionReason: "", vatexCode: "" }),
+    });
+  };
+
   const getTaxRateValue = (taxRateId: string) => {
     const tr = taxRates.find((t) => t.id === taxRateId);
     return tr ? parseFloat(tr.rate) : 0;
@@ -225,9 +239,7 @@ export function LineItemsEditor({
 
             <Select
               value={item.taxRateId || "none"}
-              onValueChange={(v) =>
-                updateItem(index, { taxRateId: v === "none" ? "" : v })
-              }
+              onValueChange={(v) => handleTaxRateSelect(index, v === "none" ? "" : v)}
             >
               <SelectTrigger className="h-9 text-xs">
                 <SelectValue placeholder={t("form.taxPlaceholder")} />

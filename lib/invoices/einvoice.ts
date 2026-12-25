@@ -43,7 +43,7 @@ export function einvoiceFields(line: { [K in keyof EInvoiceFields]?: string | nu
 }
 
 /** The same as text for a form. Without a line: those of a new one. */
-export const einvoiceInputs = (line?: EInvoiceFields) => ({
+export const einvoiceInputs = (line?: VatTreatment & { unitCode?: string | null }) => ({
   unitCode: line?.unitCode ?? "",
   vatCategory: line?.vatCategory ?? "",
   exemptionReason: line?.exemptionReason ?? "",

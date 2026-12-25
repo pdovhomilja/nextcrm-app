@@ -89,8 +89,8 @@ async function both(viaAction: () => Promise<unknown>, viaMcp: () => Promise<unk
 
 it("create: the same columns, one audit row and crm/product.saved", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
-    () => createProduct({ name: "Gadget", type: "SERVICE", unit_price: "12.5", currency: "EUR", status: "DRAFT", is_recurring: true, billing_period: "MONTHLY", categoryId: CAT }),
-    () => mcp("crm_create_product", { name: "Gadget", type: "SERVICE", unit_price: 12.5, currency: "EUR", is_recurring: true, billing_period: "MONTHLY", categoryId: CAT }),
+    () => createProduct({ name: "Gadget", type: "SERVICE", unit_price: "12.5", currency: "EUR", status: "DRAFT", is_recurring: true, billing_period: "MONTHLY", unit_code: "HUR", categoryId: CAT }),
+    () => mcp("crm_create_product", { name: "Gadget", type: "SERVICE", unit_price: 12.5, currency: "EUR", is_recurring: true, billing_period: "MONTHLY", unit_code: "HUR", categoryId: CAT }),
   );
   expect(fromMcp).toEqual(fromAction);
   expect(fromAction).toEqual({
@@ -100,25 +100,25 @@ it("create: the same columns, one audit row and crm/product.saved", async () => 
   expect(mcpWrite).toEqual(actionWrite);
   expect(actionWrite[0]).toEqual({
     name: "Gadget", type: "SERVICE", unit_price: 12.5, currency: "EUR", status: "DRAFT", is_recurring: true,
-    billing_period: "MONTHLY", categoryId: CAT, createdBy: BOSS.id, updatedBy: BOSS.id,
+    billing_period: "MONTHLY", unit_code: "HUR", categoryId: CAT, createdBy: BOSS.id, updatedBy: BOSS.id,
   });
 });
 
 it("update: the same columns, an audit diff of what changed and crm/product.saved", async () => {
   const { fromAction, fromMcp, actionWrite, mcpWrite } = await both(
-    () => updateProduct({ id: PR, name: "Renamed", unit_price: "11" }),
-    () => mcp("crm_update_product", { id: PR, name: "Renamed", unit_price: 11 }),
+    () => updateProduct({ id: PR, name: "Renamed", unit_price: "11", unit_code: "DAY" }),
+    () => mcp("crm_update_product", { id: PR, name: "Renamed", unit_price: 11, unit_code: "DAY" }),
   );
   expect(fromMcp).toEqual(fromAction);
   expect(fromAction).toEqual({
     audit: [{
       entityType: "product", entityId: PR, action: "updated", userId: BOSS.id,
-      changes: [{ field: "name", old: "Widget", new: "Renamed" }, { field: "unit_price", old: 10, new: 11 }],
+      changes: [{ field: "name", old: "Widget", new: "Renamed" }, { field: "unit_price", old: 10, new: 11 }, { field: "unit_code", old: null, new: "DAY" }],
     }],
     events: [{ name: "crm/product.saved", data: { record_id: PR } }],
   });
   expect(mcpWrite).toEqual(actionWrite);
-  expect(actionWrite[0]).toEqual({ name: "Renamed", unit_price: 11, updatedBy: BOSS.id, v: { increment: 1 } });
+  expect(actionWrite[0]).toEqual({ name: "Renamed", unit_price: 11, unit_code: "DAY", updatedBy: BOSS.id, v: { increment: 1 } });
 });
 
 it("update: an emptied optional text field is cleared (null), as create leaves it unset", async () => {

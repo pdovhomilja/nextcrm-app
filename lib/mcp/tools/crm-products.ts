@@ -2,6 +2,7 @@ import { z } from "zod";
 import { prismadb } from "@/lib/prisma";
 import type { AuthzUser } from "@/lib/authz";
 import { createProduct, deleteProduct, updateProduct } from "@/lib/crm/products/service";
+import { UNIT_CODES } from "@/lib/invoices/einvoice";
 import { ProductError, billingPeriod, productStatus, productType } from "@/lib/crm/products/types";
 import {
   paginationSchema,
@@ -41,6 +42,7 @@ const createSchema = z.object({
   currency: z.string().length(3),
   tax_rate: z.number().min(0).max(100).optional(),
   unit: z.string().optional(),
+  unit_code: z.enum(UNIT_CODES).optional().describe("Unit for e-invoices, UN/ECE Recommendation 20 code"),
   is_recurring: z.boolean().optional(),
   billing_period: billingPeriod.optional(),
   categoryId: z.string().uuid().optional(),
@@ -61,6 +63,7 @@ const updateSchema = z.object({
   currency: z.string().length(3).optional(),
   tax_rate: z.number().min(0).max(100).nullable().optional(),
   unit: z.string().nullable().optional(),
+  unit_code: z.enum(UNIT_CODES).nullable().optional().describe("Unit for e-invoices, UN/ECE Recommendation 20 code"),
   is_recurring: z.boolean().optional(),
   billing_period: billingPeriod.nullable().optional(),
   categoryId: z.string().uuid().nullable().optional(),
