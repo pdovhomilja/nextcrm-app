@@ -108,6 +108,7 @@ const NOTHING_SENT = { reminderCount: 0, lastReminderAt: null, lastReminderDay: 
 
 beforeAll(async () => {
   await prismadb.currency.upsert({ where: { code: "USD" }, update: {}, create: { code: "USD", name: "US Dollar", symbol: "$" } });
+  await prismadb.currency.upsert({ where: { code: "EUR" }, update: {}, create: { code: "EUR", name: "Euro", symbol: "€" } });
   await prismadb.users.create({ data: { id: userId, email: `${userId}@reminders.test`, role: "user" } });
   await prismadb.crm_Accounts.create({ data: { id: accountId, v: 0, name: "Customer", email: "customer@x.example" } });
 });
@@ -253,6 +254,100 @@ describe("payments", () => {
   });
 });
 
+describe("credit notes", () => {
+  const pay = (invoiceId: string, amount: number) => addPayment({ invoiceId, amount, paidAt: new Date(), method: "Cash" });
+  const credit = (originalInvoiceId: string, grandTotal: number, data: object = {}) =>
+    invoice({ type: "CREDIT_NOTE", status: "ISSUED", originalInvoiceId, grandTotal, balanceDue: grandTotal, ...data });
+  const html = () => send.mock.calls[0][0].html.replace(/\u00a0/g, " ");
+
+  it("lower what the reminder asks for, and the email names them", async () => {
+    const id = await invoice({ grandTotal: 100.3, balanceDue: 100.3 });
+    await credit(id, 30.1, { number: "CN-1" });
+    expect(await runOn(DAY_3)).toEqual({ due: 1, sent: 1, noEmail: 0 });
+    expect(html()).toContain("The remaining balance is 70.20 USD.");
+    expect(html()).toContain("This amount is already reduced by credit note CN-1; the attached invoice shows the original total.");
+    expect((await read(id)).activity).toMatchObject([{ meta: { balance: "70.2" } }]);
+  });
+
+  it("are all named, also in Czech", async () => {
+    const id = await invoice({ pdfLanguage: "cz", balanceDue: 1500 });
+    await credit(id, 200, { number: "CN-2" });
+    await credit(id, 100, { number: "CN-1" });
+    await runOn(DAY_3);
+    expect(html()).toContain("Zbývá uhradit 1 200,00 USD.");
+    expect(html()).toContain("Částka je už snížena o dobropisy CN-1, CN-2; přiložená faktura uvádí původní celkovou částku.");
+  });
+
+  it("are not mentioned when there are none", async () => {
+    await invoice();
+    await runOn(DAY_3);
+    expect(html()).not.toContain("credit note");
+  });
+
+  it.each([
+    ["one over the whole amount", [100]],
+    ["one over more than the whole amount", [120]],
+    ["two that add up to the whole amount", [33.3, 66.7]],
+  ])("stop the reminders: %s", async (_, amounts) => {
+    const id = await invoice();
+    for (const amount of amounts) await credit(id, amount);
+    expect((await runOn(DAY_3)).due).toBe(0);
+  });
+
+  it("count together with a part payment", async () => {
+    const id = await invoice();
+    await credit(id, 30);
+    await pay(id, 20);
+    await markOverdueInvoices(new Date(`${DAY_3}T12:00:00Z`));
+    await runOn(DAY_3);
+    expect(html()).toContain("The remaining balance is 50.00 USD.");
+
+    await pay(id, 50);
+    await markOverdueInvoices(new Date(`${DAY_7}T12:00:00Z`));
+    expect((await runOn(DAY_7)).due).toBe(0);
+  });
+
+  it("count in full when they were paid out or set off", async () => {
+    const id = await invoice();
+    await credit(id, 40, { status: "PAID", paidTotal: 40, balanceDue: 0 });
+    await runOn(DAY_3);
+    expect(html()).toContain("60.00 USD");
+  });
+
+  it.each(["DRAFT", "CANCELLED"] as const)("do not count while in status %s", async (status) => {
+    const id = await invoice();
+    await credit(id, 100, { status });
+    await runOn(DAY_3);
+    expect(html()).toContain("100.00 USD");
+    expect(html()).not.toContain("credit note");
+  });
+
+  it("stop the reminders in another currency, whatever the amount", async () => {
+    const id = await invoice();
+    await credit(id, 10);
+    await credit(id, 1, { currency: "EUR" });
+    expect((await runOn(DAY_3)).due).toBe(0);
+  });
+
+  it("count when they are issued while the job runs", async () => {
+    const id = await invoice();
+    await runOn(DAY_3, { [`send-${id}`]: () => credit(id, 25) });
+    expect(html()).toContain("75.00 USD");
+
+    send.mockClear();
+    const other = await invoice();
+    expect(await runOn(DAY_3, { [`send-${other}`]: () => credit(other, 100) })).toMatchObject({ due: 1, sent: 0 });
+    expect(send).not.toHaveBeenCalled();
+    expect(await read(other)).toEqual(NOTHING_SENT);
+  });
+
+  it("over the whole amount leave nobody to look an email up for", async () => {
+    const id = await invoice({ accountId: await account({ email: null }) });
+    await credit(id, 100);
+    expect(await runOn(DAY_3)).toEqual({ due: 0, sent: 0, noEmail: 0 });
+  });
+});
+
 describe("skipped invoices", () => {
   it.each(["DRAFT", "ISSUED", "SENT", "PARTIALLY_PAID", "PAID", "CANCELLED", "DISPUTED", "REFUNDED", "WRITTEN_OFF"])("%s", async (status) => {
     await invoice({ status: status as never });
@@ -269,12 +364,6 @@ describe("skipped invoices", () => {
   ])("%s", async (_, data) => {
     await invoice(data);
     expect((await runOn(DAY_3)).due).toBe(0);
-  });
-
-  it.each([["ISSUED", 0], ["DRAFT", 1], ["CANCELLED", 1]] as const)("one with a credit note in status %s: %i due", async (status, due) => {
-    const id = await invoice();
-    await invoice({ type: "CREDIT_NOTE", status, originalInvoiceId: id });
-    expect((await runOn(DAY_3)).due).toBe(due);
   });
 
   it("one of an archived account", async () => {
