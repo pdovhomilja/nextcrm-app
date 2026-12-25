@@ -24,6 +24,7 @@ export default async function AccountsReportPage({ searchParams }: Props) {
   const filters = parseSearchParamsToFilters(params);
   const scope = getReportScope(await requireAuthenticated());
   const t = await getTranslations("ReportsPage");
+  const v = await getTranslations("Validation");
   const locale = await getLocale();
 
   const [newAccounts, byIndustry, topByRevenue, bySize] = await Promise.all([
@@ -42,7 +43,11 @@ export default async function AccountsReportPage({ searchParams }: Props) {
     >
       <ReportChart data={withMonthNames(newAccounts, locale)} titleKey="newAccounts" type="area" />
       <ReportChart data={withNames(byIndustry, { Unknown: t("unknown") })} titleKey="byIndustry" type="bar" />
-      <ReportTable data={topByRevenue} titleKey="topByRevenue" />
+      <ReportTable
+        data={topByRevenue.rows}
+        titleKey="topByRevenue"
+        note={topByRevenue.unclear > 0 ? `${t("accounts.unclearRevenue", { count: topByRevenue.unclear })} ${v("amount")}` : undefined}
+      />
       <ReportChart data={withNames(bySize, { Unknown: t("unknown") })} titleKey="bySize" type="bar" />
     </ReportPageLayout>
   );

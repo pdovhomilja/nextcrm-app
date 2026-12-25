@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Kunderapporter",
-      "description": "Kundevekst og segmentering"
+      "description": "Kundevekst og segmentering",
+      "unclearRevenue": "{count, plural, one {# kunde mangler i listen fordi den årlige omsetningen ikke er et entydig tall.} other {# kunder mangler i listen fordi den årlige omsetningen ikke er et entydig tall.}}"
     },
     "activity": {
       "title": "Aktivitetsrapporter",

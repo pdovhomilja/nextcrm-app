@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Företagsrapporter",
-      "description": "Företagstillväxt och segmentering"
+      "description": "Företagstillväxt och segmentering",
+      "unclearRevenue": "{count, plural, one {# företag saknas i listan eftersom den årliga omsättningen inte är ett entydigt tal.} other {# företag saknas i listan eftersom den årliga omsättningen inte är ett entydigt tal.}}"
     },
     "activity": {
       "title": "Aktivitetsrapporter",

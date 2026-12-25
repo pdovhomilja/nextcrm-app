@@ -47,6 +47,12 @@ You mark a deal as won or lost on the [pipeline board](/docs/users/crm/leads-opp
 
 A deal belongs to the period in which it was **created**, not the one in which it was won: a deal created in November and won in December counts in November.
 
+### Top accounts by revenue
+
+**Top Accounts by Revenue** on the **Accounts** report lists the ten accounts with the highest **Annual revenue** among those created in the selected period.
+
+**Annual revenue** is a text field. An amount is read by [the same rules](/docs/users/crm/contracts-products#how-to-write-prices) as prices: `1200000`, `1.200.000`, and `1,200,000` are the same. An account whose text is not a number (`$2M`) or can be read two ways (`900.000` can mean 900000 or 900) is not listed. The table then says how many are missing. To list such an account, write the number without separators: `900000`.
+
 ## Export a report
 
 On any detailed report, click **Export CSV** or **Export PDF**. The file covers the date range you have selected. In the CSV file, a name that a spreadsheet would run as a formula gets an apostrophe in front; the numbers are written as they are. The headings, months, and placeholder names such as "Unassigned" in the files are in English in every language. If the export fails, a message says so and no file is saved.

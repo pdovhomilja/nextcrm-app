@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Cégriportok",
-      "description": "A cégállomány növekedése és szegmentálása"
+      "description": "A cégállomány növekedése és szegmentálása",
+      "unclearRevenue": "{count, plural, one {# cég nem szerepel a listában, mert az éves árbevétele nem egyértelmű szám.} other {# cég nem szerepel a listában, mert az éves árbevételük nem egyértelmű szám.}}"
     },
     "activity": {
       "title": "Tevékenységriportok",
