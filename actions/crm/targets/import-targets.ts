@@ -1,4 +1,5 @@
 "use server";
+import type { Prisma } from "@prisma/client";
 import { prismadb } from "@/lib/prisma";
 import { parseSpreadsheetFile } from "@/lib/spreadsheet/parse";
 import { requireAuthenticated } from "@/lib/authz";
@@ -18,7 +19,7 @@ export async function importTargets(
 
   const data = await parseSpreadsheetFile(file);
 
-  const valid: any[] = [];
+  const valid: Prisma.crm_TargetsCreateManyInput[] = [];
   // Row numbers of rejected rows; the UI shows a translated summary.
   const errors: number[] = [];
 

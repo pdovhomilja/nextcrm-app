@@ -37,7 +37,7 @@ import { requireAuthenticated } from "@/lib/authz";
 import { assertCanWriteOpportunity } from "@/lib/authz/scopes/crm";
 import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 
-describe("updateOpportunity currency handling", () => {
+describe("updateOpportunity saved fields", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (getSession as jest.Mock).mockResolvedValue({ user: { id: "u1" } });
@@ -59,6 +59,13 @@ describe("updateOpportunity currency handling", () => {
     await updateOpportunity({ id: "opp-1", name: "Deal", currency: "USD" } as any);
     const data = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0].data;
     expect(data.currency).toBe("USD");
+  });
+
+  it("saves the delivery deadline", async () => {
+    const deadline = new Date("2026-09-30");
+    await updateOpportunity({ id: "opp-1", name: "Deal", delivery_deadline: deadline } as any);
+    const data = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0].data;
+    expect(data.delivery_deadline).toEqual(deadline);
   });
 });
 
