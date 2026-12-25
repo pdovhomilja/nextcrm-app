@@ -5,6 +5,21 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.4...v1.7.0) (2026-12-25)
+
+
+### Added
+
+* **invoices:** export issued invoices as UBL (EN 16931), check VAT at issuing ([#691](https://github.com/pdovhomilja/nextcrm-app/issues/691)) ([52c52a7](https://github.com/pdovhomilja/nextcrm-app/commit/52c52a71ee95f94af0d476053c534a4599b0fefa))
+* **invoices:** print the company logo on invoice PDFs ([#687](https://github.com/pdovhomilja/nextcrm-app/issues/687)) ([f21c19c](https://github.com/pdovhomilja/nextcrm-app/commit/f21c19ca9b7967fbc5be34556976588952f73779))
+* **invoices:** store the unit code and VAT category of invoice lines ([#688](https://github.com/pdovhomilja/nextcrm-app/issues/688)) ([c5ea454](https://github.com/pdovhomilja/nextcrm-app/commit/c5ea454202880dfa0612d3457c99fe5bfef49689))
+
+
+### Fixed
+
+* **privacy:** keep email addresses out of logs and keep the history of invoices ([#686](https://github.com/pdovhomilja/nextcrm-app/issues/686)) ([7744d56](https://github.com/pdovhomilja/nextcrm-app/commit/7744d56e7fcce3130b1cfe3920897ccab851da51))
+* **reports:** read the annual revenue before choosing the top accounts ([#689](https://github.com/pdovhomilja/nextcrm-app/issues/689)) ([95fca1e](https://github.com/pdovhomilja/nextcrm-app/commit/95fca1ef617c2b50895f5a8a669d980e43d7089b))
+
 ## [1.6.4](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.3...v1.6.4) (2026-12-25)
 
 
