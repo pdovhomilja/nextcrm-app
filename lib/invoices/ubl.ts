@@ -1,6 +1,7 @@
 import { Decimal } from "decimal.js";
 import type { Prisma } from "@prisma/client";
 import { COUNTRY_CODES, countryCode } from "@/lib/invoices/country";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
 import { needsExemptionReason, vatProblem } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 
@@ -264,8 +265,7 @@ export function buildInvoiceUbl(
       iban ? group("cac:FinancialInstitutionBranch", text("cbc:ID", bank?.swift)) : "",
     );
 
-  // Duplicating also fills in originalInvoice, so it counts only from a credit note to an invoice
-  const original = isCreditNote && invoice.originalInvoice?.type === "INVOICE" ? invoice.originalInvoice : null;
+  const original = creditedInvoice(invoice);
 
   const content = [
     text("cbc:CustomizationID", "urn:cen.eu:en16931:2017"),

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { LineItemsEditor, LineItemRow } from "./line-items-editor";
 import { einvoiceFields, einvoiceInputs, VATEX_CODE, type VatTreatment } from "@/lib/invoices/einvoice";
+import { OriginalInvoiceSelect } from "./original-invoice-select";
 import { TotalsPanel } from "./totals-panel";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
 import { INVOICE_TYPES } from "@/types/invoice";
@@ -84,6 +85,7 @@ interface InvoiceFormProps {
     publicNotes: string | null;
     internalNotes: string | null;
     pdfLanguage: PdfLanguage | null;
+    originalInvoice: { id: string; number: string } | null;
     accountCountry: string | null;
     lineItems: Array<VatTreatment & {
       productId: string | null;
@@ -115,6 +117,7 @@ export function InvoiceForm({
 
   const [type, setType] = useState(initialData?.type ?? "INVOICE");
   const [accountId, setAccountId] = useState(initialData?.accountId ?? "");
+  const [originalInvoiceId, setOriginalInvoiceId] = useState(initialData?.originalInvoice?.id ?? "");
   const [countries, setCountries] = useState<Record<string, string | null>>(
     initialData ? { [initialData.accountId]: initialData.accountCountry } : {}
   );
@@ -195,10 +198,16 @@ export function InvoiceForm({
 
   const handleAccountChange = async (id: string) => {
     setAccountId(id);
+    setOriginalInvoiceId("");
     if (!id) return;
     // Without an answer the form shows English; issuing reads the country again
     const account = await getAccountById(id).catch(() => null);
     if (account) setCountries((prev) => ({ ...prev, [id]: account.billing_country }));
+  };
+
+  const handleTypeChange = (value: string) => {
+    setType(value);
+    setOriginalInvoiceId("");
   };
 
   const handleSubmit = async () => {
@@ -230,6 +239,7 @@ export function InvoiceForm({
         publicNotes: publicNotes || null,
         internalNotes: internalNotes || null,
         pdfLanguage,
+        originalInvoiceId: originalInvoiceId || null,
         lineItems: lineItems
           .filter((l) => l.description)
           .map((l, i) => ({
@@ -249,7 +259,7 @@ export function InvoiceForm({
         : await createInvoice(body);
 
       if ("error" in result) {
-        toast.error(t("notDraft"));
+        toast.error(t(result.error === "ORIGINAL_NOT_AVAILABLE" ? "form.originalInvoiceGone" : "notDraft"));
         return;
       }
       toast.success(isEdit ? t("form.updated") : t("form.created"));
@@ -271,7 +281,7 @@ export function InvoiceForm({
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label>{l.type ?? t("form.type")}</Label>
-            <Select value={type} onValueChange={setType}>
+            <Select value={type} onValueChange={handleTypeChange}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
@@ -293,6 +303,16 @@ export function InvoiceForm({
               placeholder={t("form.accountPlaceholder")}
             />
           </div>
+
+          {type === "CREDIT_NOTE" && (
+            <OriginalInvoiceSelect
+              key={accountId}
+              accountId={accountId}
+              value={originalInvoiceId}
+              onChange={setOriginalInvoiceId}
+              saved={accountId === initialData?.accountId ? initialData.originalInvoice : null}
+            />
+          )}
 
           <div className="space-y-2">
             <Label>{l.series ?? t("form.series")}</Label>

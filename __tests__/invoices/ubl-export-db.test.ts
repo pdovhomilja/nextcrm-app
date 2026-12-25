@@ -14,11 +14,11 @@ import { randomUUID } from "node:crypto";
 import JSZip from "jszip";
 import { NextRequest } from "next/server";
 import { addPayment } from "@/actions/invoices/add-payment";
-import { createInvoice } from "@/actions/invoices/create-invoice";
 import { exportInvoicesUbl } from "@/actions/invoices/export-invoices-ubl";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { GET } from "@/app/api/invoices/[invoiceId]/ubl/route";
 import { deleteInvoices } from "./delete-invoices";
+import { createInvoice } from "./saved-invoice";
 import { prismadb } from "@/lib/prisma";
 
 const TAG = `ubl-${randomUUID()}`;

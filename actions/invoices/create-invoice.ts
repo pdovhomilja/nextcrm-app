@@ -8,6 +8,7 @@ import {
   AuthorizationError,
 } from "@/lib/authz";
 import { Decimal } from "decimal.js";
+import { isCreditable } from "@/lib/invoices/creditable";
 import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { createInvoiceSchema } from "@/types/invoice";
@@ -28,6 +29,10 @@ export async function createInvoice(raw: unknown) {
   } catch (e) {
     if (e instanceof AuthorizationError) throw new Error("Forbidden");
     throw e;
+  }
+
+  if (input.originalInvoiceId && !(await isCreditable(input.originalInvoiceId, input, user))) {
+    return { error: "ORIGINAL_NOT_AVAILABLE" as const };
   }
 
   const taxRates = await prismadb.invoice_TaxRates.findMany({

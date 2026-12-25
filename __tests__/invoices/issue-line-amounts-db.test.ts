@@ -18,7 +18,6 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
 import { NextRequest } from "next/server";
-import { createInvoice } from "@/actions/invoices/create-invoice";
 import { duplicateInvoice } from "@/actions/invoices/duplicate-invoice";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { regenerateInvoicePdf } from "@/actions/invoices/regenerate-pdf";
@@ -28,6 +27,7 @@ import { fetchFxRate } from "@/lib/invoices/fx";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
+import { createInvoice } from "./saved-invoice";
 
 const TAG = `line-amounts-${randomUUID()}`;
 const CURRENCIES = ["EUR", "JPY", "KWD"];

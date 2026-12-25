@@ -50,6 +50,8 @@ export interface PdfPaymentInfo {
 export interface InvoicePdfData {
   type: "INVOICE" | "CREDIT_NOTE" | "PROFORMA";
   number: string;
+  /** On a credit note: the invoice it corrects */
+  originalInvoiceNumber?: string;
   issueDate: string;
   dueDate?: string;
   taxableSupplyDate?: string;
@@ -70,6 +72,7 @@ export interface InvoicePdfData {
 
   payment?: PdfPaymentInfo;
   publicNotes?: string;
+  footerText?: string;
 }
 
 /* ------------------------------------------------------------------ */
@@ -130,6 +133,7 @@ const s = StyleSheet.create({
   paymentTitle: { fontSize: 10, fontWeight: 700, marginBottom: 4 },
   paymentLine: { fontSize: 9, marginBottom: 1 },
   notes: { marginTop: 12, fontSize: 8, color: "#555" },
+  footerText: { marginTop: "auto", paddingTop: 16, fontSize: 7, color: "#555" },
   footer: { position: "absolute", bottom: 20, left: 40, right: 40, fontSize: 7, color: "#999", textAlign: "center" },
 });
 
@@ -187,6 +191,12 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
             {data.logo && <PdfImage src={data.logo} style={s.logo} />}
             <Text style={s.title}>{typeTitle(data.type, t)}</Text>
             <Text style={s.metaValue}>{data.number}</Text>
+            {data.originalInvoiceNumber && (
+              <>
+                <Text style={s.metaLabel}>{t.originalInvoice}</Text>
+                <Text style={s.metaValue}>{data.originalInvoiceNumber}</Text>
+              </>
+            )}
           </View>
           <View>
             <Text style={s.metaLabel}>{t.issueDate}</Text>
@@ -280,6 +290,11 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
         {/* Notes */}
         {data.publicNotes && (
           <Text style={[s.notes, textDirection(data.publicNotes)]}>{data.publicNotes}</Text>
+        )}
+
+        {/* The footer text of the settings: at the bottom of the last page, and in the flow, so that it covers nothing */}
+        {data.footerText && (
+          <Text style={[s.footerText, textDirection(data.footerText)]}>{data.footerText}</Text>
         )}
 
         {/* Footer with page numbers */}

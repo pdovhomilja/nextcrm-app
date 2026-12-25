@@ -4,6 +4,7 @@ export interface PdfStrings {
   invoice: string;
   creditNote: string;
   proforma: string;
+  originalInvoice: string;
   issueDate: string;
   dueDate: string;
   taxableSupplyDate: string;
@@ -33,6 +34,7 @@ const EN: PdfStrings = {
   invoice: "Invoice",
   creditNote: "Credit Note",
   proforma: "Proforma Invoice",
+  originalInvoice: "Original Invoice",
   issueDate: "Issue Date",
   dueDate: "Due Date",
   taxableSupplyDate: "Taxable Supply Date",
@@ -62,6 +64,7 @@ const CZ: PdfStrings = {
   invoice: "Faktura",
   creditNote: "Dobropis",
   proforma: "Proforma faktura",
+  originalInvoice: "Původní faktura",
   issueDate: "Datum vystavení",
   dueDate: "Datum splatnosti",
   taxableSupplyDate: "Datum zdanitelného plnění",

@@ -48,8 +48,14 @@ const FIELDS: Record<keyof AccountInput, true> = {
 };
 export const ACCOUNT_FIELDS = Object.keys(FIELDS) as (keyof AccountInput)[];
 
-export const ACCOUNT_ERROR_CODES = ["notFound", "forbidden"] as const;
+export const ACCOUNT_ERROR_CODES = ["notFound", "forbidden", "invalid"] as const;
 export type AccountErrorCode = (typeof ACCOUNT_ERROR_CODES)[number];
+
+export const MAX_ANNUAL_REVENUE = 100;
+
+/** Whether an annual revenue is short enough. A longer one that is `stored` already may stay: the form resends it on every save. */
+export const annualRevenueFits = (value: string | null | undefined, stored?: string | null) =>
+  !value || value.length <= MAX_ANNUAL_REVENUE || value === stored;
 
 /** Domain error; each caller maps the code to its own response. */
 export class AccountError extends Error {
@@ -59,7 +65,8 @@ export class AccountError extends Error {
   }
 }
 
-/** The server actions' message for an AccountError: "Price list not found" for a wrong price list id, else "Forbidden". */
+/** The server actions' message for an AccountError: "Price list not found" for a wrong price list id, "Invalid input", else "Forbidden". */
 export function accountErrorMessage(e: AccountError): string {
+  if (e.code === "invalid") return "Invalid input";
   return e.code === "notFound" ? `${e.message} not found` : "Forbidden";
 }
