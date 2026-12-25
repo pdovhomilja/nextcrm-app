@@ -1,3 +1,4 @@
+import { normalizeAmount } from "@/lib/amount";
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, ChartDataPoint } from "./types";
 import { groupedToChartData, reportMonth } from "./types";
@@ -39,17 +40,30 @@ export async function getAccountsByIndustry(
   return groupedToChartData(grouped);
 }
 
+/**
+ * The ten accounts with the highest annual revenue. The field is free text ("1.200.000", "900,000", "$2M"), so the
+ * database cannot sort it: every value is read first. `unclear` counts the accounts left out because their text is
+ * not a number or can be read two ways.
+ */
 export async function getTopAccountsByRevenue(
   filters: ReportFilters,
   scope: ReportScope = DEFAULT_SCOPE,
-): Promise<ChartDataPoint[]> {
+): Promise<{ rows: ChartDataPoint[]; unclear: number }> {
   const accounts = await prismadb.crm_Accounts.findMany({
     where: { createdAt: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, annual_revenue: { not: null }, ...scope.account },
     select: { name: true, annual_revenue: true },
-    orderBy: { annual_revenue: "desc" },
-    take: 10,
   });
-  return accounts.map((a: { name: string; annual_revenue: string | null }) => ({ name: a.name, Number: parseInt(a.annual_revenue ?? "0", 10) }));
+  const read: ChartDataPoint[] = [];
+  let unclear = 0;
+  for (const a of accounts) {
+    const amount = normalizeAmount(a.annual_revenue ?? "");
+    if (amount === "") continue; // the form saves an emptied field as ""
+    const value = amount === null ? NaN : Number(amount);
+    if (Number.isFinite(value)) read.push({ name: a.name, Number: value });
+    else unclear++;
+  }
+  const rows = read.sort((a, b) => b.Number - a.Number || a.name.localeCompare(b.name)).slice(0, 10);
+  return { rows, unclear };
 }
 
 export async function getAccountsBySize(

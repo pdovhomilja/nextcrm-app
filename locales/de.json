@@ -1164,7 +1164,8 @@
     },
     "accounts": {
       "title": "Unternehmensberichte",
-      "description": "Wachstum und Segmentierung der Unternehmen"
+      "description": "Wachstum und Segmentierung der Unternehmen",
+      "unclearRevenue": "{count, plural, one {# Unternehmen fehlt in der Liste, weil sein Jahresumsatz keine eindeutige Zahl ist.} other {# Unternehmen fehlen in der Liste, weil ihr Jahresumsatz keine eindeutige Zahl ist.}}"
     },
     "activity": {
       "title": "Aktivitätsberichte",
