@@ -18,16 +18,33 @@ const UNPAID = {
   remindersPaused: false,
 } satisfies Prisma.InvoicesWhereInput;
 
-/**
- * Who may be reminded. The balance does not include credit notes, so with one on the invoice we do not know what
- * the customer owes. Without a PDF there is nothing to attach.
- */
+/** Who may be reminded, if `amountOwed` leaves something to pay. Without a PDF there is nothing to attach. */
 const REMINDABLE = {
   ...UNPAID,
   pdfStorageKey: { not: null },
   account: { deletedAt: null },
-  creditNotes: { none: { type: "CREDIT_NOTE", status: { notIn: ["DRAFT", "CANCELLED"] } } },
 } satisfies Prisma.InvoicesWhereInput;
+
+const OWED = {
+  balanceDue: true,
+  currency: true,
+  creditNotes: {
+    where: { type: "CREDIT_NOTE", status: { notIn: ["DRAFT", "CANCELLED"] } },
+    orderBy: { number: "asc" },
+    select: { number: true, currency: true, grandTotal: true },
+  },
+} satisfies Prisma.InvoicesSelect;
+
+/**
+ * What the customer owes: the balance does not include credit notes, so their totals come off. The total and not the
+ * balance of a credit note, which is also zero when it was set off. Null: nothing to ask for, or not known, because a
+ * credit note is in another currency.
+ */
+function amountOwed(invoice: Prisma.InvoicesGetPayload<{ select: typeof OWED }>): Prisma.Decimal | null {
+  if (invoice.creditNotes.some((note) => note.currency !== invoice.currency)) return null;
+  const owed = invoice.creditNotes.reduce((rest, note) => rest.minus(note.grandTotal), invoice.balanceDue);
+  return owed.gt(0) ? owed : null;
+}
 
 /** The latest email of the invoice sent from the app. Its `to` is stored only once Resend took the mail. */
 const LAST_SENT = {
@@ -65,7 +82,7 @@ export async function findDueReminders(now: Date): Promise<{ due: DueReminder[];
   const invoices = await prismadb.invoices.findMany({
     where: { ...REMINDABLE, dueDate: { gte: oldest } },
     select: {
-      id: true, dueDate: true, lastReminderDay: true, account: { select: { email: true } }, activity: LAST_SENT,
+      id: true, dueDate: true, lastReminderDay: true, account: { select: { email: true } }, activity: LAST_SENT, ...OWED,
     },
     orderBy: { dueDate: "asc" },
   });
@@ -75,7 +92,7 @@ export async function findDueReminders(now: Date): Promise<{ due: DueReminder[];
   for (const invoice of invoices) {
     const { id, dueDate, lastReminderDay: lastDay } = invoice;
     const day = reminderDayDue(schedule, daysPastDue(dueDate!, now), lastDay);
-    if (day === null) continue;
+    if (day === null || !amountOwed(invoice)) continue;
     if (reminderRecipient(invoice)) due.push({ invoiceId: id, day, lastDay });
     else noEmail.push(id);
   }
@@ -84,7 +101,7 @@ export async function findDueReminders(now: Date): Promise<{ due: DueReminder[];
 
 /**
  * Takes the reminder before it is sent: of two overlapping runs only one gets it, because the write asks for the
- * `lastReminderDay` this run has read. sendReminder checks the other conditions of REMINDABLE again.
+ * `lastReminderDay` this run has read. sendReminder checks the other conditions of REMINDABLE and the amount again.
  */
 export async function claimReminder({ invoiceId, day, lastDay }: DueReminder): Promise<boolean> {
   const { count } = await prismadb.invoices.updateMany({
@@ -104,27 +121,29 @@ export async function releaseReminder({ invoiceId, day, lastDay }: DueReminder):
 
 /**
  * Sends a claimed reminder. Null: not sent, because Resend refused it, because of another error before the send or
- * because the invoice was paid meanwhile. Throws when the send may have gone out (no answer, a 5xx): the step then
+ * because the invoice was paid or credited meanwhile. Throws when the send may have gone out (no answer, a 5xx): the step then
  * tries again within minutes under the same idempotency key, so Resend sends it at most once.
  */
 export async function sendReminder({ invoiceId, day }: DueReminder): Promise<{ to: string; balance: string } | null> {
   const invoice = await prismadb.invoices.findFirst({
     where: { ...REMINDABLE, id: invoiceId, lastReminderDay: day },
     select: {
-      number: true, status: true, dueDate: true, balanceDue: true, currency: true,
+      number: true, status: true, dueDate: true, ...OWED,
       pdfLanguage: true, pdfStorageKey: true, billingSnapshot: true,
       account: { select: { email: true, billing_country: true } },
       activity: LAST_SENT,
     },
   });
   const to = invoice && reminderRecipient(invoice);
-  if (!invoice || !to) return null;
+  const owed = invoice && amountOwed(invoice);
+  if (!invoice || !to || !owed) return null;
 
   const settings = await prismadb.invoice_Settings.findFirst({ select: { companyName: true, companyEmail: true } });
-  const balance = invoice.balanceDue.toString();
+  const balance = owed.toString();
   const texts = {
     number: invoice.number ?? "",
     balance,
+    creditNotes: invoice.creditNotes.map((note) => note.number ?? ""),
     currency: invoice.currency,
     dueDate: invoice.dueDate!.toISOString().slice(0, 10),
     companyName: settings?.companyName ?? null,

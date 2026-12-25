@@ -41,7 +41,7 @@ You need an account and at least one line item to save.
 
 When the **Type** is **CREDIT NOTE**, the form also has **Original invoice**: the invoice that the credit note corrects. You can choose any issued invoice of the selected account that you can see. The field is optional, and drafts, cancelled invoices, proformas, and other credit notes are not offered. If the chosen invoice is cancelled before you save, a message asks you to choose another one, and nothing is saved. If you change the account or the type, the choice is cleared.
 
-The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl). Once the credit note is issued, the original invoice gets no more [payment reminders](#payment-reminders). Nothing else is taken from it: enter the items and amounts yourself. The balance of the original invoice does not change either.
+The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl). Once the credit note is issued, [payment reminders](#payment-reminders) of the original invoice ask for that much less, and stop when nothing is left to pay. Nothing else is taken from it: enter the items and amounts yourself. The balance and the status of the original invoice do not change either.
 
 After the credit note is issued, the original invoice can no longer be added or changed.
 
@@ -230,12 +230,13 @@ An admin can remove a payment that was entered by mistake: in the **Payments** s
 
 ## Payment reminders
 
-An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
+An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. If credit notes were issued for the invoice, their totals are taken off that balance, and the email lists their numbers. A credit note counts in full also when it is marked as paid. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
 
 Each reminder is sent once. Nothing is sent when:
 
 - the invoice is paid, or has any status other than **Overdue**. After a part payment, later reminders ask for the rest.
-- it is a proforma or a credit note, or a credit note was issued that names it as the **Original invoice**.
+- the issued credit notes that name it as the **Original invoice** cover the whole balance, or one of them is in another currency.
+- it is a proforma or a credit note.
 - the invoice was never emailed from NextCRM and the account has no email, or the account is archived, or the invoice has no PDF.
 - someone clicked **Pause reminders** on the invoice, for example because the customer disputes it. **Resume reminders** continues with the next one. The creator of the invoice, managers, and admins can do this.
 
