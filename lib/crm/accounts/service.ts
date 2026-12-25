@@ -7,7 +7,7 @@ import { isManagerOrAdmin } from "@/lib/authz/roles";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import { afterCommit, dbOf, type CrmTx } from "@/lib/crm/transaction";
-import { ACCOUNT_FIELDS, AccountError, type AccountCreateInput, type AccountInput } from "./types";
+import { ACCOUNT_FIELDS, AccountError, annualRevenueFits, type AccountCreateInput, type AccountInput } from "./types";
 
 // Account writes for every caller: server actions and MCP tools. Permission
 // checks, the audit log, crm/account.saved and crm/account.deleted live here;
@@ -62,6 +62,7 @@ function emit(name: "crm/account.saved" | "crm/account.deleted", accountId: stri
 export async function createAccount(user: AuthzUser, input: AccountCreateInput, tx?: CrmTx) {
   const partner = user.role === "partner";
   const data = fields(input) as AccountCreateInput;
+  if (!annualRevenueFits(data.annual_revenue)) throw new AccountError("invalid");
   const assignee = partner ? null : data.assigned_to || user.id;
   if (assignee && assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
   await assertPriceListChoice(user, data.pricelist_id);
@@ -93,6 +94,7 @@ export async function updateAccount(user: AuthzUser, id: string, input: AccountI
   await guard(() => assertCanWriteAccount(user, id, PARTNER_EDIT));
   const before = await liveAccount(id);
   const data = fields(input);
+  if (!annualRevenueFits(data.annual_revenue, before.annual_revenue)) throw new AccountError("invalid");
   if (user.role === "partner") delete data.assigned_to;
   const { assigned_to } = data;
   if (assigned_to && assigned_to !== before.assigned_to && assigned_to !== user.id)

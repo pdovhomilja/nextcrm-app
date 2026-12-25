@@ -259,3 +259,27 @@ describe("restoreAccount after a parallel restore won", () => {
     expect(inngest.send).not.toHaveBeenCalled();
   });
 });
+
+describe("the length of the annual revenue", () => {
+  const LONG = "9".repeat(101);
+  const store = (annual_revenue: string | null) => db.crm_Accounts.findUnique.mockResolvedValue({ ...STORED, annual_revenue });
+
+  it("is limited to 100 characters on create and update", async () => {
+    expect(await code(svc.createAccount(USER, { name: "X", annual_revenue: LONG }))).toBe("invalid");
+    expect(db.crm_Accounts.create).not.toHaveBeenCalled();
+    expect(await code(svc.createAccount(USER, { name: "X", annual_revenue: "9".repeat(100) }))).toBe("ok");
+
+    store("1000");
+    const err = await svc.updateAccount(USER, "A", { annual_revenue: LONG }).catch((e) => e);
+    expect(accountErrorMessage(err)).toBe("Invalid input");
+    expect(db.crm_Accounts.update).not.toHaveBeenCalled();
+  });
+
+  it("does not keep an account with a longer value from being saved", async () => {
+    store(LONG);
+    expect(await code(svc.updateAccount(USER, "A", { name: "Y", annual_revenue: LONG }))).toBe("ok");
+    expect(await code(svc.updateAccount(USER, "A", { annual_revenue: `${LONG}9` }))).toBe("invalid");
+    expect(await code(svc.updateAccount(USER, "A", { annual_revenue: "1000" }))).toBe("ok");
+    expect(await code(svc.updateAccount(USER, "A", { annual_revenue: null }))).toBe("ok");
+  });
+});
