@@ -44,7 +44,6 @@ export class EnrichmentStrategy {
     let isPersonalEmail = false;
     
     if (emailField && emailField[1]) {
-      console.log(`[EnrichmentStrategy] Parsing email: ${emailField[1]}`);
       const parsedEmail = parseEmail(emailField[1]);
       if (parsedEmail) {
         searchQueries = generateSearchQueriesFromEmail(parsedEmail);

@@ -89,6 +89,7 @@ import { fetchFxRate } from "@/lib/invoices/fx";
 import { isOverdue } from "@/lib/invoices/overdue";
 import { daysPastDue, reminderDayDue } from "@/lib/invoices/reminder-schedule";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 
 /* ------------------------------------------------------------------
  * Helpers
@@ -631,7 +632,7 @@ describe("Invoice PDF", () => {
   });
 
   afterAll(async () => {
-    await prismadb.invoices.deleteMany({ where: { accountId: czechAccountId } });
+    await deleteInvoices({ accountId: czechAccountId });
     await prismadb.crm_Accounts.delete({ where: { id: czechAccountId } });
   });
 
@@ -838,7 +839,7 @@ describe("a number that an invoice already has", () => {
   beforeAll(() => jest.useFakeTimers({ doNotFake: [...REAL_TIMERS] }));
   afterAll(async () => {
     jest.useRealTimers();
-    await prismadb.invoices.deleteMany({ where: { seriesId: { in: seriesIds } } });
+    await deleteInvoices({ seriesId: { in: seriesIds } });
     await prismadb.invoice_Series.deleteMany({ where: { id: { in: seriesIds } } });
   });
 

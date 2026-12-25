@@ -45,7 +45,7 @@ export class AgentOrchestrator {
     let emailContext = this.extractEmailContext(email);
 
     const displayIdentity = emailContext.companyNameGuess || emailContext.domain || email;
-    console.log(`[Orchestrator] Starting enrichment — email: ${email}`);
+    console.log(`[Orchestrator] Starting enrichment`);
     console.log(`[Orchestrator] Email context: domain=${emailContext.domain}, company=${emailContext.companyNameGuess || 'unknown'}`);
 
     try {
@@ -401,9 +401,7 @@ export class AgentOrchestrator {
     onAgentProgress?: (message: string, type: 'info' | 'success' | 'warning' | 'agent') => void
   ): Promise<Record<string, unknown>> {
     console.log('[AGENT-DISCOVERY] Starting Discovery Phase');
-    const ctxEmail = context['email'] as string;
     const ctxEmailContext = context['emailContext'] as EmailContext;
-    console.log(`[AGENT-DISCOVERY] Email: ${ctxEmail}`);
     console.log(`[AGENT-DISCOVERY] Domain: ${ctxEmailContext.domain}`);
     console.log(`[AGENT-DISCOVERY] Fields to discover: ${fields.map(f => f.name).join(', ')}`);
     

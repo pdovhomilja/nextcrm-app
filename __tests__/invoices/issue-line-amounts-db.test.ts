@@ -27,6 +27,7 @@ import { DELETE, PATCH } from "@/app/api/admin/invoices/tax-rates/[id]/route";
 import { fetchFxRate } from "@/lib/invoices/fx";
 import { renderInvoicePdf } from "@/lib/invoices/pdf/render";
 import { prismadb } from "@/lib/prisma";
+import { deleteInvoices } from "./delete-invoices";
 
 const TAG = `line-amounts-${randomUUID()}`;
 const CURRENCIES = ["EUR", "JPY", "KWD"];
@@ -52,7 +53,7 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await prismadb.invoices.deleteMany({ where: { accountId } });
+  await deleteInvoices({ accountId });
   await prismadb.invoice_TaxRates.deleteMany({ where: { name: TAG } });
   await prismadb.invoice_Series.delete({ where: { id: seriesId } });
   await prismadb.crm_Accounts.delete({ where: { id: accountId } });
