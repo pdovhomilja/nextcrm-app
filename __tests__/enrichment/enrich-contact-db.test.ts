@@ -91,6 +91,25 @@ describe("the queued job", () => {
     expect(search).not.toHaveBeenCalled();
   });
 
+  it("pays for one search when two runs for the contact get their turn at once", async () => {
+    search.mockImplementation(() => new Promise((found) => setTimeout(() => found(FOUND), 100)));
+    // Several rounds: a missing lock does not show in every one.
+    for (let round = 1; round <= 5; round++) {
+      await prismadb.crm_Contact_Enrichment.deleteMany({ where: { contactId: ID } });
+      const ended = await Promise.all([run(), run()]);
+      expect(ended.map((r) => r!.status).sort()).toEqual(["COMPLETED", "SKIPPED"]);
+      expect(search).toHaveBeenCalledTimes(round);
+    }
+  });
+
+  it("is skipped while another run searches, but not for a run that died more than an hour ago", async () => {
+    const other = await row({ status: "RUNNING" });
+    expect(await run()).toEqual({ status: "SKIPPED", error: "The same search is already running" });
+    expect(search).not.toHaveBeenCalled();
+    await prismadb.crm_Contact_Enrichment.update({ where: { id: other.id }, data: { updatedAt: new Date(Date.now() - 61 * 60 * 1000) } });
+    expect((await run())!.status).toBe("COMPLETED");
+  });
+
   it("shows a search that failed as failed, so that it can be started again", async () => {
     search.mockResolvedValueOnce({ status: "error", error: "sk-secret", enrichments: {} });
     expect(await run()).toEqual(FAILED);

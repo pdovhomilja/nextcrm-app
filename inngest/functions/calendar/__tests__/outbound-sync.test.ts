@@ -666,6 +666,24 @@ describe("calendarOutboundSync", () => {
       errorLog.mockRestore();
     });
 
+    it("does not claim the repoint when its transaction fails", async () => {
+      decide.mockReturnValue({ do: "insert" });
+      createMapping.mockRejectedValue(p2002());
+      findMappingByExternalId.mockResolvedValue({
+        id: "map-inbound",
+        activityId: "act-duplicate",
+        connectionId: "conn1",
+      });
+      transaction.mockRejectedValueOnce(new Error("db down"));
+      const errorLog = jest.spyOn(console, "error").mockImplementation(() => {});
+
+      const { result } = run("act1");
+      await expect(result).rejects.toThrow("db down");
+
+      expect(errorLog).not.toHaveBeenCalled();
+      errorLog.mockRestore();
+    });
+
     it("does not soft-delete anything when the conflicting row is already ours", async () => {
       decide.mockReturnValue({ do: "insert" });
       createMapping.mockRejectedValue(p2002());

@@ -37,7 +37,7 @@ import { requireAuthenticated } from "@/lib/authz";
 import { assertCanWriteOpportunity } from "@/lib/authz/scopes/crm";
 import { updateOpportunity } from "@/actions/crm/opportunities/update-opportunity";
 
-describe("updateOpportunity currency handling", () => {
+describe("updateOpportunity saved fields", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     (getSession as jest.Mock).mockResolvedValue({ user: { id: "u1" } });
@@ -50,15 +50,22 @@ describe("updateOpportunity currency handling", () => {
   it("omits currency when the form sends an empty string (no-currency deal)", async () => {
     // The update form defaults null FK fields to "" — writing "" to the
     // Currency FK column fails; it must be dropped like the other FKs.
-    await updateOpportunity({ id: "opp-1", name: "Deal", currency: "" } as any);
+    await updateOpportunity({ id: "opp-1", name: "Deal", currency: "" });
     const data = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0].data;
     expect(data.currency).toBeUndefined();
   });
 
   it("passes currency through when set", async () => {
-    await updateOpportunity({ id: "opp-1", name: "Deal", currency: "USD" } as any);
+    await updateOpportunity({ id: "opp-1", name: "Deal", currency: "USD" });
     const data = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0].data;
     expect(data.currency).toBe("USD");
+  });
+
+  it("saves the delivery deadline", async () => {
+    const deadline = new Date("2026-09-30");
+    await updateOpportunity({ id: "opp-1", name: "Deal", delivery_deadline: deadline });
+    const data = (prismadb.crm_Opportunities.update as jest.Mock).mock.calls[0][0].data;
+    expect(data.delivery_deadline).toEqual(deadline);
   });
 });
 
@@ -78,7 +85,7 @@ describe("updateOpportunity approval gate", () => {
     });
     const res = await updateOpportunity({
       id: "opp-1", name: "Deal", sales_stage: "s-qualified",
-    } as any);
+    });
     expect(res.error).toContain("approval");
     expect(prismadb.crm_Opportunities.update).not.toHaveBeenCalled();
   });
@@ -92,7 +99,7 @@ describe("updateOpportunity approval gate", () => {
     });
     const res = await updateOpportunity({
       id: "opp-1", name: "Deal", sales_stage: "s-qualified",
-    } as any);
+    });
     expect(res.error).toBeUndefined();
   });
 });

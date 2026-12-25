@@ -135,18 +135,18 @@ export async function upsertCalendarEvent(input: CalendarEventInput): Promise<Up
     if (duplicate) return { action: "skipped", reason: "duplicate-of-calendly" };
   }
 
-  const hostUserId = await resolveHostUserId(input.hostEmail);
-  let matched: EntityLink[] = [];
+  let hostUserId: string | null;
+  let matched: EntityLink[];
   if (input.source === "google") {
-    // Google sync is per user: link only records the connection owner can read.
+    // Google sync is per user: the meeting is the connection owner's, whatever
+    // his Google address is, and links only records he can read.
     const owner = await connectionOwner(input.connectionId);
-    if (owner) matched = await matchCounterparty(input.counterpartyEmails, owner);
+    matched = owner ? await matchCounterparty(input.counterpartyEmails, owner) : [];
+    if (!owner || matched.length === 0) return { action: "skipped", reason: "no-match" };
+    hostUserId = owner.id;
   } else {
+    hostUserId = await resolveHostUserId(input.hostEmail);
     matched = await matchCounterparty(input.counterpartyEmails);
-  }
-
-  if (matched.length === 0 && input.source === "google") {
-    return { action: "skipped", reason: "no-match" };
   }
 
   try {

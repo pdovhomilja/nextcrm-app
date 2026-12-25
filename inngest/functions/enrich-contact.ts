@@ -2,7 +2,7 @@ import { inngest } from "@/inngest/client";
 import { prismadb } from "@/lib/prisma";
 import { AgentEnrichmentStrategy } from "@/lib/enrichment/strategies/agent-enrichment-strategy";
 import { isFieldEmpty } from "@/lib/enrichment/utils/field-utils";
-import { CONTACT_RUN_LIMIT, REASONS } from "@/lib/enrichment/runs";
+import { CONTACT_RUN_LIMIT, REASONS, stillRunning } from "@/lib/enrichment/runs";
 import { getApiKey } from "@/lib/api-keys";
 import type { EnrichmentField } from "@/lib/enrichment/types";
 import type { StoredEnrichmentResult } from "@/lib/enrichment/types/stored-result";
@@ -69,36 +69,44 @@ export const enrichContact = inngest.createFunction(
         return end("FAILED", REASONS.noContactKeys);
       }
 
-      await prismadb.crm_Contact_Enrichment.update({ where: { id: enrichmentId }, data: { status: "RUNNING" } });
+      // The lock on the contact lets only one of two runs through when both get their turn at once, as for targets.
+      const start = await prismadb.$transaction(async (tx) => {
+        await tx.$queryRaw`SELECT id FROM "crm_Contacts" WHERE id = ${contactId}::uuid FOR UPDATE`;
+        const contact = await tx.crm_Contacts.findFirst({
+          where: { id: contactId, deletedAt: null },
+          select: {
+            email: true,
+            position: true,
+            website: true,
+            social_linkedin: true,
+            social_twitter: true,
+            social_facebook: true,
+            social_instagram: true,
+            description: true,
+            office_phone: true,
+            mobile_phone: true,
+          },
+        });
+        if (!contact?.email) return contact ? REASONS.contactNoEmail : REASONS.contactArchived;
 
-      const contact = await prismadb.crm_Contacts.findFirst({
-        where: { id: contactId, deletedAt: null },
-        select: {
-          email: true,
-          position: true,
-          website: true,
-          social_linkedin: true,
-          social_twitter: true,
-          social_facebook: true,
-          social_instagram: true,
-          description: true,
-          office_phone: true,
-          mobile_phone: true,
-        },
-      });
-      if (!contact?.email) return end("SKIPPED", contact ? REASONS.contactNoEmail : REASONS.contactArchived);
+        if (await tx.crm_Contact_Enrichment.findFirst({ where: { contactId, id: { not: enrichmentId }, ...stillRunning() }, select: { id: true } })) {
+          return REASONS.alreadyRunning;
+        }
+        // 7-day dedup check
+        const recentEnrichment = await tx.crm_Contact_Enrichment.findFirst({
+          where: {
+            contactId,
+            status: "COMPLETED",
+            createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) },
+          },
+          select: { createdAt: true },
+        });
+        if (shouldSkipBulkEnrichment(recentEnrichment?.createdAt ?? null)) return REASONS.enrichedRecently;
 
-      // 7-day dedup check
-      const recentEnrichment = await prismadb.crm_Contact_Enrichment.findFirst({
-        where: {
-          contactId,
-          status: "COMPLETED",
-          createdAt: { gte: new Date(Date.now() - SEVEN_DAYS_MS) },
-        },
-        select: { createdAt: true },
+        await tx.crm_Contact_Enrichment.update({ where: { id: enrichmentId }, data: { status: "RUNNING" } });
+        return contact;
       });
-      if (shouldSkipBulkEnrichment(recentEnrichment?.createdAt ?? null)) return end("SKIPPED", REASONS.enrichedRecently);
-      return contact;
+      return typeof start === "string" ? end("SKIPPED", start) : start;
     });
     if (!contact) return { enriched: false };
 
