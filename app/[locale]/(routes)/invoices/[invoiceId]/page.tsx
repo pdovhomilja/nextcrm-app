@@ -15,6 +15,8 @@ import {
 import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
 import { getScheduleFrequency } from "../data/get-schedules";
 import { requireAuthenticated } from "@/lib/authz";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
+import { canReadInvoice } from "@/lib/invoices/permissions";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { vatTreatment, type UnitCode } from "@/lib/invoices/einvoice";
 import { VatTreatmentText } from "../components/vat-treatment";
@@ -54,6 +56,8 @@ export default async function InvoiceDetailPage({ params }: Props) {
   const showReminders =
     invoice.type === "INVOICE" &&
     (invoice.reminderCount > 0 || invoice.remindersPaused || (await areRemindersOn()));
+
+  const original = creditedInvoice(invoice);
 
   const scheduleFrequency = invoice.scheduleId ? await getScheduleFrequency(invoice.scheduleId) : null;
 
@@ -103,6 +107,22 @@ export default async function InvoiceDetailPage({ params }: Props) {
                   {billing.street}
                   {billing.city ? `, ${billing.city}` : ""}
                   {billing.zip ? ` ${billing.zip}` : ""}
+                </span>
+              </div>
+            )}
+            {original && (
+              <div className="grid grid-cols-2 gap-2">
+                <span className="text-muted-foreground">
+                  {t("form.originalInvoice")}
+                </span>
+                <span>
+                  {canReadInvoice(original, user) ? (
+                    <Link href={`/invoices/${original.id}`} className="text-primary hover:underline">
+                      {original.number}
+                    </Link>
+                  ) : (
+                    original.number
+                  )}
                 </span>
               </div>
             )}

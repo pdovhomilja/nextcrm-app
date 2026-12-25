@@ -16,6 +16,7 @@ jest.mock("next-intl", () => ({ useLocale: () => "en", useTranslations: () => (k
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("@/components/ui/account-search-combobox", () => ({ AccountSearchCombobox: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/components/line-items-editor", () => ({ LineItemsEditor: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/components/original-invoice-select", () => ({ OriginalInvoiceSelect: () => null }));
 jest.mock("@/actions/invoices/create-invoice", () => ({ createInvoice: jest.fn(async () => ({ id: "i1" })) }));
 jest.mock("@/actions/invoices/update-invoice", () => ({ updateInvoice: jest.fn(async () => ({ id: "i1" })) }));
 jest.mock("@/actions/crm/accounts/get-account-by-id", () => ({ getAccountById: jest.fn() }));
@@ -24,8 +25,10 @@ import { toast } from "sonner";
 import { getAccountById } from "@/actions/crm/accounts/get-account-by-id";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
 import { InvoiceForm } from "@/app/[locale]/(routes)/invoices/components/invoice-form";
+import { OriginalInvoiceSelect } from "@/app/[locale]/(routes)/invoices/components/original-invoice-select";
 import { AccountSearchCombobox } from "@/components/ui/account-search-combobox";
 import { Button } from "@/components/ui/button";
+import { SelectItem } from "@/components/ui/select";
 
 type Props = Record<string, any>;
 type FormProps = Parameters<typeof InvoiceForm>[0];
@@ -37,7 +40,7 @@ const lineItems = [
 const invoice: NonNullable<FormProps["initialData"]> = {
   id: "i1", type: "INVOICE", accountId: "czech", seriesId: null, currency: "EUR", dueDate: null, bankName: null,
   iban: null, swift: null, variableSymbol: null, publicNotes: null, internalNotes: null, pdfLanguage: null,
-  accountCountry: "Česko", lineItems,
+  originalInvoice: null, accountCountry: "Česko", lineItems,
 };
 
 function all(node: ReactNode, match: (el: ReactElement<Props>) => boolean): ReactElement<Props>[] {
@@ -69,6 +72,9 @@ function open(initialData?: FormProps["initialData"]) {
     canPick: (code: string) => languageField().props.value !== code,
     pickLanguage: (code: string) => languageField().props.onValueChange(code),
     pickCustomer: (id: string) => all(tree(), (el) => el.type === AccountSearchCombobox)[0].props.onChange(id),
+    original: () => all(tree(), (el) => el.type === OriginalInvoiceSelect)[0]?.props,
+    pickType: (type: string) =>
+      all(tree(), (el) => !!el.props.onValueChange && all(el, (e) => e.type === SelectItem && e.props.value === type).length > 0)[0].props.onValueChange(type),
     save: () => all(tree(), (el) => el.type === Button)[0].props.onClick(),
   };
 }
@@ -159,4 +165,44 @@ it("takes the bank details of the settings only as a set, for an invoice without
   expect(bankDetails(undefined)).toEqual(["Our bank", "CZ11", "OURSWIFT"]);
   expect(bankDetails(invoice)).toEqual(["Our bank", "CZ11", "OURSWIFT"]);
   expect(bankDetails({ ...invoice, iban: "SK22" })).toEqual(["SK22"]);
+});
+
+describe("the original invoice of a credit note", () => {
+  const creditNote = { ...invoice, type: "CREDIT_NOTE", originalInvoice: { id: "o1", number: "2026-1" } };
+  const lastSaved = () => jest.mocked(updateInvoice).mock.lastCall![1];
+
+  it("is asked for only on a credit note, among the invoices of its customer", async () => {
+    const form = open(invoice);
+    expect(form.original()).toBeUndefined();
+    form.pickType("CREDIT_NOTE");
+    expect(form.original()).toMatchObject({ accountId: "czech", value: "" });
+    form.original()!.onChange("o2");
+    await form.save();
+    expect(lastSaved()).toMatchObject({ type: "CREDIT_NOTE", originalInvoiceId: "o2" });
+  });
+
+  it("is filled in on a saved draft and can be taken out", async () => {
+    const form = open(creditNote);
+    expect(form.original()).toMatchObject({ value: "o1", saved: creditNote.originalInvoice });
+    await form.save();
+    expect(lastSaved()).toMatchObject({ originalInvoiceId: "o1" });
+    form.original()!.onChange("");
+    await form.save();
+    expect(lastSaved()).toMatchObject({ originalInvoiceId: null });
+  });
+
+  it("goes with another type or customer", async () => {
+    const otherType = open(creditNote);
+    otherType.pickType("INVOICE");
+    await otherType.save();
+    expect(lastSaved()).toMatchObject({ type: "INVOICE", originalInvoiceId: null });
+    otherType.pickType("CREDIT_NOTE");
+    expect(otherType.original()).toMatchObject({ value: "" });
+
+    const otherCustomer = open(creditNote);
+    await otherCustomer.pickCustomer("german");
+    expect(otherCustomer.original()).toMatchObject({ accountId: "german", value: "", saved: null });
+    await otherCustomer.save();
+    expect(lastSaved()).toMatchObject({ accountId: "german", originalInvoiceId: null });
+  });
 });

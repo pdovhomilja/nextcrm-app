@@ -56,6 +56,21 @@ it.each([["admin", true], ["manager", false], ["user", false]] as const)("lets a
   expect(await pageOf({})).toContain(`delete:${canDelete}`);
 });
 
+it("names the invoice of a credit note, as a link only if the user may see that one", async () => {
+  const originalInvoice = { id: "o1", type: "INVOICE", number: "2026-0", status: "PAID", createdBy: "u2" };
+  const link = '<a class="text-primary hover:underline" href="/invoices/o1">2026-0</a>';
+  expect(await pageOf({ type: "CREDIT_NOTE", originalInvoice })).toContain(link);
+
+  jest.mocked(requireAuthenticated).mockResolvedValueOnce({ id: "u1", role: "user" });
+  const withoutLink = await pageOf({ type: "CREDIT_NOTE", originalInvoice });
+  expect(withoutLink).toContain("<span>2026-0</span>");
+  expect(withoutLink).not.toContain("/invoices/o1");
+
+  // What older versions stored on duplicates
+  expect(await pageOf({ type: "INVOICE", originalInvoice })).not.toContain("originalInvoice");
+  expect(await pageOf({ type: "CREDIT_NOTE", originalInvoice: { ...originalInvoice, type: "CREDIT_NOTE" } })).not.toContain("originalInvoice");
+});
+
 it("links an invoice made by a recurring invoice to it, only if the user may see that one", async () => {
   const made = { scheduleId: "s1", scheduledFor: new Date("2027-01-31T00:00:00Z") };
   jest.mocked(getScheduleFrequency).mockResolvedValueOnce("MONTHLY");

@@ -368,7 +368,7 @@ describe("Invoice lifecycle", () => {
 
     expect(dup.status).toBe("DRAFT");
     expect(dup.id).not.toBe(draft.id);
-    expect(dup.originalInvoiceId).toBe(draft.id);
+    expect(dup.originalInvoiceId).toBeNull();
   });
 
   describe("the due date and variable symbol of a duplicate", () => {

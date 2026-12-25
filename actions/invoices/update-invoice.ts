@@ -3,6 +3,7 @@
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
+import { assertCreditable } from "@/lib/invoices/credit-note";
 import { einvoiceFields } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { updateInvoiceSchema } from "@/types/invoice";
@@ -21,7 +22,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
 
   const existing = await prismadb.invoices.findUniqueOrThrow({
     where: { id: invoiceId },
-    select: { status: true, createdBy: true, paidTotal: true },
+    select: { status: true, createdBy: true, paidTotal: true, type: true, accountId: true, originalInvoiceId: true },
   });
 
   if (
@@ -44,6 +45,15 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
       if (e instanceof AuthorizationError) throw new Error("Forbidden");
       throw e;
     }
+  }
+
+  // The saved original invoice stays only with the same type and customer. It was checked when it was chosen, maybe by
+  // a manager who can read more invoices
+  const { type = existing.type, accountId = existing.accountId } = input;
+  const saved = type === existing.type && accountId === existing.accountId ? existing.originalInvoiceId : null;
+  const { originalInvoiceId = saved } = input;
+  if (originalInvoiceId && originalInvoiceId !== saved) {
+    await assertCreditable(originalInvoiceId, { type, accountId }, { id: user.id, role: mapLegacyRole(user.role) });
   }
 
   // If lineItems provided, recompute totals
@@ -80,6 +90,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
         where: { id: invoiceId, status: "DRAFT" },
         data: {
           ...buildUpdateData(input),
+          originalInvoiceId,
           subtotal: totals.subtotal.toString(),
           discountTotal: totals.discountTotal.toString(),
           vatTotal: totals.vatTotal.toString(),
@@ -120,6 +131,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
     where: { id: invoiceId, status: "DRAFT" },
     data: {
       ...buildUpdateData(input),
+      originalInvoiceId,
       activity: {
         create: { actorId: user.id, action: "UPDATED" },
       },
@@ -132,6 +144,7 @@ export async function updateInvoice(invoiceId: string, raw: unknown) {
 function buildUpdateData(input: Record<string, unknown>) {
   const data: Record<string, unknown> = {};
   const fields = [
+    "type",
     "accountId",
     "currency",
     "issueDate",

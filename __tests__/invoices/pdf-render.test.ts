@@ -136,3 +136,10 @@ it("continues a footer text that does not fit on the page on the next one", () =
   expect(text.match(/\bf\d+\b/g)).toEqual(Array.from({ length: 200 }, (_, i) => `f${i}`));
   expect(text).toContain("Page 2 of");
 }, 30_000);
+
+it("prints the number of the original invoice under the number of a credit note", () => {
+  const creditNote = { type: "CREDIT_NOTE", number: "CN-1", originalInvoiceNumber: "INV-7" } as const;
+  expect(render({ ...creditNote, locale: "cz" }).text).toMatch(/Dobropis\s+CN-1\s+Původní faktura\s+INV-7/);
+  expect(render(creditNote).text).toMatch(/Credit Note\s+CN-1\s+Original Invoice\s+INV-7/);
+  expect(render({}).text).not.toContain("Original");
+}, 30_000);

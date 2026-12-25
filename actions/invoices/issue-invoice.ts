@@ -164,6 +164,7 @@ export async function issueInvoice(raw: unknown) {
         include: {
           lineItems: { include: { taxRate: true }, orderBy: { position: "asc" } },
           account: true,
+          originalInvoice: { select: { type: true, number: true } },
         },
       });
 

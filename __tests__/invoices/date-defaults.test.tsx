@@ -18,6 +18,7 @@ jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }))
 jest.mock("@/actions/invoices/add-payment", () => ({ addPayment: jest.fn() }));
 jest.mock("@/components/ui/account-search-combobox", () => ({ AccountSearchCombobox: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/components/line-items-editor", () => ({ LineItemsEditor: () => null }));
+jest.mock("@/actions/invoices/get-creditable-invoices", () => ({ getCreditableInvoices: jest.fn() }));
 jest.mock("@/actions/invoices/create-invoice", () => ({ createInvoice: jest.fn() }));
 jest.mock("@/actions/invoices/update-invoice", () => ({ updateInvoice: jest.fn() }));
 jest.mock("@/actions/crm/accounts/get-account-by-id", () => ({ getAccountById: jest.fn() }));

@@ -50,6 +50,8 @@ export interface PdfPaymentInfo {
 export interface InvoicePdfData {
   type: "INVOICE" | "CREDIT_NOTE" | "PROFORMA";
   number: string;
+  /** On a credit note: the invoice it corrects */
+  originalInvoiceNumber?: string;
   issueDate: string;
   dueDate?: string;
   taxableSupplyDate?: string;
@@ -189,6 +191,12 @@ export function InvoicePdf({ data }: { data: InvoicePdfData }) {
             {data.logo && <PdfImage src={data.logo} style={s.logo} />}
             <Text style={s.title}>{typeTitle(data.type, t)}</Text>
             <Text style={s.metaValue}>{data.number}</Text>
+            {data.originalInvoiceNumber && (
+              <>
+                <Text style={s.metaLabel}>{t.originalInvoice}</Text>
+                <Text style={s.metaValue}>{data.originalInvoiceNumber}</Text>
+              </>
+            )}
           </View>
           <View>
             <Text style={s.metaLabel}>{t.issueDate}</Text>

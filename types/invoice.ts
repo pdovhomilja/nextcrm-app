@@ -69,6 +69,7 @@ export type CreateInvoiceInput = z.infer<typeof createInvoiceSchema>;
 /* ------------------------------------------------------------------ */
 
 export const updateInvoiceSchema = z.object({
+  type: z.enum(INVOICE_TYPES).optional(),
   accountId: z.string().uuid().optional(),
   currency: z.string().length(3).optional(),
   issueDate: z.coerce.date().optional().nullable(),
@@ -83,6 +84,7 @@ export const updateInvoiceSchema = z.object({
   internalNotes: z.string().optional().nullable(),
   pdfLanguage: z.enum(PDF_LANGUAGES).optional().nullable(),
   lineItems: z.array(lineItemInputSchema).min(1).optional(),
+  originalInvoiceId: z.string().uuid().optional().nullable(),
 });
 
 export type UpdateInvoiceInput = z.infer<typeof updateInvoiceSchema>;
