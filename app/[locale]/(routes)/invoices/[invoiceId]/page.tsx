@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
 import { getScheduleFrequency } from "../data/get-schedules";
+import { requireAuthenticated } from "@/lib/authz";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { vatTreatment, type UnitCode } from "@/lib/invoices/einvoice";
 import { VatTreatmentText } from "../components/vat-treatment";
@@ -36,6 +37,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
   const t = await getTranslations("InvoicesPage");
   const td = await getTranslations("InvoiceDetail");
   const tEInvoice = await getTranslations("EInvoice");
+  const user = await requireAuthenticated();
   const invoice = await getInvoiceById(invoiceId);
 
   if (!invoice) {
@@ -380,6 +382,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
             payments={JSON.parse(JSON.stringify(invoice.payments))}
             currency={invoice.currency}
             locale={locale}
+            canDelete={user.role === "admin"}
           />
         </CardContent>
       </Card>

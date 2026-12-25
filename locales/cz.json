@@ -1473,6 +1473,10 @@
       "record": "Zaznamenat platbu",
       "recorded": "Platba byla zaznamenána.",
       "failed": "Platbu se nepodařilo přidat.",
+      "delete": "Smazat platbu",
+      "deleteConfirm": "Smazat platbu {amount} ze dne {date}? Zbývající částka a stav faktury se přepočítají. Tuto akci nelze vrátit zpět.",
+      "gone": "Tato platba už byla smazána.",
+      "deleteForbidden": "Platby může mazat jen administrátor.",
       "methods": {
         "bankTransfer": "Bankovní převod",
         "cash": "Hotově",

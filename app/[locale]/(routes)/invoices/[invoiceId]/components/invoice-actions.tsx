@@ -170,6 +170,7 @@ export function InvoiceActions({
 
       {canPay && (
         <AddPaymentDialog
+          key={balanceDue} // it suggests the balance as the amount
           invoiceId={invoiceId}
           balanceDue={balanceDue}
           currency={currency}

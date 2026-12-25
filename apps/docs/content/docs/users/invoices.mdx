@@ -210,6 +210,16 @@ Optionally add a **Reference** (for example the transaction ID) and a **Note**. 
 
 The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section.
 
+### Delete a payment
+
+An admin can remove a payment that was entered by mistake: in the **Payments** section, click the bin next to it and confirm. **Balance Due** and the status follow from the payments that are left:
+
+- The invoice becomes **Partially Paid**, or stays **Paid** if the others cover the total.
+- Without any payment it goes back to **Sent** if it was emailed from NextCRM, otherwise to **Issued**.
+- An **Overdue** invoice stays overdue until it is paid in full. One that was paid and is past its due date becomes **Overdue** at the next daily check.
+
+**Activity** keeps the entries of the payment and of its deletion. To correct an amount, delete the payment and add it again.
+
 ## Payment reminders
 
 An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.

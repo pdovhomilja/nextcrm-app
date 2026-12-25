@@ -1473,6 +1473,10 @@
       "record": "Registrera betalning",
       "recorded": "Betalning registrerad",
       "failed": "Det gick inte att lägga till betalningen",
+      "delete": "Ta bort betalning",
+      "deleteConfirm": "Ta bort betalningen på {amount} från {date}? Beloppet att betala och fakturans status uppdateras. Det går inte att ångra.",
+      "gone": "Betalningen är redan borttagen.",
+      "deleteForbidden": "Endast en administratör kan ta bort betalningar.",
       "methods": {
         "bankTransfer": "Banköverföring",
         "cash": "Kontant",

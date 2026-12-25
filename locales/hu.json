@@ -1473,6 +1473,10 @@
       "record": "Befizetés rögzítése",
       "recorded": "A befizetés rögzítve",
       "failed": "A befizetés rögzítése nem sikerült",
+      "delete": "Befizetés törlése",
+      "deleteConfirm": "Törli a(z) {date} napi, {amount} összegű befizetést? A fizetendő egyenleg és a számla állapota frissül. Ez nem vonható vissza.",
+      "gone": "Ezt a befizetést már törölték.",
+      "deleteForbidden": "Csak adminisztrátor törölhet befizetést.",
       "methods": {
         "bankTransfer": "Banki átutalás",
         "cash": "Készpénz",

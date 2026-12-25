@@ -1473,6 +1473,10 @@
       "record": "Record Payment",
       "recorded": "Payment recorded",
       "failed": "Failed to add payment",
+      "delete": "Delete payment",
+      "deleteConfirm": "Delete the payment of {amount} from {date}? The balance due and the status of the invoice are updated. This cannot be undone.",
+      "gone": "This payment was already deleted.",
+      "deleteForbidden": "Only an admin can delete payments.",
       "methods": {
         "bankTransfer": "Bank Transfer",
         "cash": "Cash",

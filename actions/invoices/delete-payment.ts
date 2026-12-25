@@ -8,6 +8,11 @@ import {
 } from "@/lib/authz";
 import { Decimal } from "decimal.js";
 import { lockInvoice, sumPayments } from "@/lib/invoices/payments";
+import { OPEN_STATUSES } from "@/lib/invoices/overdue";
+import { serializeDecimals } from "@/lib/serialize-decimals";
+
+/** Payments decide these statuses. The others, as CANCELLED, were set for another reason and stay. */
+const PAYMENT_STATUSES: readonly string[] = [...OPEN_STATUSES, "OVERDUE", "PAID"];
 
 export async function deletePayment(paymentId: string) {
   let user;
@@ -15,18 +20,22 @@ export async function deletePayment(paymentId: string) {
     user = await requireRole(["admin"]);
   } catch (e) {
     if (e instanceof AuthenticationError) throw new Error("Unauthorized");
-    if (e instanceof AuthorizationError) throw new Error("Only admins can delete payments");
+    if (e instanceof AuthorizationError) return { error: "FORBIDDEN" as const };
     throw e;
   }
 
   return prismadb.$transaction(async (tx) => {
-    const payment = await tx.invoice_Payments.findUniqueOrThrow({
+    const payment = await tx.invoice_Payments.findUnique({
       where: { id: paymentId },
       select: { invoiceId: true, amount: true },
     });
 
+    if (!payment) return { error: "PAYMENT_GONE" as const };
+
     await lockInvoice(tx, payment.invoiceId);
-    await tx.invoice_Payments.delete({ where: { id: paymentId } });
+    // None if another admin deleted it while this one waited
+    const { count } = await tx.invoice_Payments.deleteMany({ where: { id: paymentId } });
+    if (count === 0) return { error: "PAYMENT_GONE" as const };
 
     const invoice = await tx.invoices.findUniqueOrThrow({
       where: { id: payment.invoiceId },
@@ -38,14 +47,21 @@ export async function deletePayment(paymentId: string) {
     const newBalanceDue = grandTotal.sub(newPaidTotal);
 
     let newStatus = invoice.status;
-    if (newPaidTotal.lte(0)) {
-      // Revert to the most recent non-payment status
-      // If it was PAID or PARTIALLY_PAID, go back to SENT or ISSUED
-      if (invoice.status === "PAID" || invoice.status === "PARTIALLY_PAID") {
-        newStatus = "ISSUED";
+    if (PAYMENT_STATUSES.includes(invoice.status)) {
+      if (newPaidTotal.lte(0)) {
+        // Revert to the most recent non-payment status
+        // If it was PAID or PARTIALLY_PAID, go back to SENT or ISSUED
+        if (invoice.status === "PAID" || invoice.status === "PARTIALLY_PAID") {
+          const emails = await tx.invoice_Activity.count({
+            where: { invoiceId: payment.invoiceId, action: { in: ["SENT", "EMAIL_SENT"] } },
+          });
+          newStatus = emails > 0 ? "SENT" : "ISSUED";
+        }
+      } else if (newBalanceDue.lte(0)) {
+        newStatus = "PAID";
+      } else if (invoice.status !== "OVERDUE") {
+        newStatus = "PARTIALLY_PAID";
       }
-    } else if (newBalanceDue.gt(0)) {
-      newStatus = "PARTIALLY_PAID";
     }
 
     const updated = await tx.invoices.update({
@@ -64,6 +80,6 @@ export async function deletePayment(paymentId: string) {
       },
     });
 
-    return updated;
+    return serializeDecimals(updated);
   });
 }

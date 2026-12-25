@@ -1473,6 +1473,10 @@
       "record": "Zahlung erfassen",
       "recorded": "Zahlung erfasst.",
       "failed": "Die Zahlung konnte nicht hinzugefügt werden.",
+      "delete": "Zahlung löschen",
+      "deleteConfirm": "Zahlung über {amount} vom {date} löschen? Der offene Betrag und der Status der Rechnung werden aktualisiert. Das kann nicht rückgängig gemacht werden.",
+      "gone": "Diese Zahlung wurde bereits gelöscht.",
+      "deleteForbidden": "Nur ein Administrator kann Zahlungen löschen.",
       "methods": {
         "bankTransfer": "Banküberweisung",
         "cash": "Bar",

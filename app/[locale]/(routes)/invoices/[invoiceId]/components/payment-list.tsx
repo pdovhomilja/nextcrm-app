@@ -6,6 +6,7 @@ import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 import { PAYMENT_METHODS } from "./add-payment-dialog";
+import { DeletePaymentButton } from "./delete-payment-button";
 import {
   Table,
   TableBody,
@@ -28,9 +29,10 @@ interface PaymentListProps {
   payments: Payment[];
   currency: string;
   locale: string;
+  canDelete: boolean;
 }
 
-export function PaymentList({ payments, currency, locale }: PaymentListProps) {
+export function PaymentList({ payments, currency, locale, canDelete }: PaymentListProps) {
   const t = useTranslations("InvoicesPage");
   const td = useTranslations("InvoiceDetail");
   const methodText = (m: string | null) => {
@@ -58,6 +60,7 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
           <TableHead>{t("payment.method")}</TableHead>
           <TableHead>{t("payment.reference")}</TableHead>
           <TableHead>{t("payment.note")}</TableHead>
+          {canDelete && <TableHead className="w-12" />}
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -70,6 +73,15 @@ export function PaymentList({ payments, currency, locale }: PaymentListProps) {
             <TableCell>{methodText(p.method)}</TableCell>
             <TableCell>{p.reference ?? "-"}</TableCell>
             <TableCell>{p.note ?? "-"}</TableCell>
+            {canDelete && (
+              <TableCell>
+                <DeletePaymentButton
+                  paymentId={p.id}
+                  amount={fmt(p.amount)}
+                  date={formatInAppTimeZone(p.paidAt, "YYYY-MM-DD")}
+                />
+              </TableCell>
+            )}
           </TableRow>
         ))}
       </TableBody>

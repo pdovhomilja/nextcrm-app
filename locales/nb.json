@@ -1473,6 +1473,10 @@
       "record": "Registrer betaling",
       "recorded": "Betaling registrert.",
       "failed": "Kunne ikke legge til betalingen.",
+      "delete": "Slett betaling",
+      "deleteConfirm": "Vil du slette betalingen på {amount} fra {date}? Utestående beløp og fakturaens status oppdateres. Dette kan ikke angres.",
+      "gone": "Denne betalingen er allerede slettet.",
+      "deleteForbidden": "Bare en administrator kan slette betalinger.",
       "methods": {
         "bankTransfer": "Bankoverføring",
         "cash": "Kontant",
