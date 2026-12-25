@@ -1,4 +1,5 @@
 import { Decimal } from "decimal.js";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
 import { computeInvoiceTotals } from "@/lib/invoices/totals";
 import type {
   InvoicePdfData,
@@ -32,6 +33,7 @@ type InvoiceForPdf = {
   swift: string | null;
   variableSymbol: string | null;
   publicNotes: string | null;
+  originalInvoice: { type: string; number: string | null } | null;
   account: {
     name: string;
     billing_street: string | null;
@@ -64,6 +66,7 @@ type SettingsForPdf = {
   bankName: string | null;
   iban: string | null;
   swift: string | null;
+  footerText: string | null;
 } | null;
 
 function buildSupplier(settings: SettingsForPdf): PdfParty {
@@ -133,6 +136,7 @@ export function buildInvoicePdfData(
   return {
     type: invoice.type as InvoicePdfData["type"],
     number: invoice.number,
+    originalInvoiceNumber: creditedInvoice(invoice)?.number ?? undefined,
     issueDate: invoice.issueDate.toISOString().slice(0, 10),
     dueDate: invoice.dueDate?.toISOString().slice(0, 10),
     taxableSupplyDate: invoice.taxableSupplyDate?.toISOString().slice(0, 10),
@@ -160,5 +164,6 @@ export function buildInvoicePdfData(
       variableSymbol: invoice.variableSymbol ?? undefined,
     },
     publicNotes: invoice.publicNotes ?? undefined,
+    footerText: settings?.footerText ?? undefined,
   };
 }

@@ -4,10 +4,11 @@ jest.mock("react", () => ({ ...jest.requireActual("react"), useState: (initial: 
 jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh }), notFound: jest.fn() }));
 jest.mock("next-intl", () => ({ useTranslations: () => (key: string) => key }));
 jest.mock("next-intl/server", () => ({ getLocale: async () => "en", getTranslations: async () => (key: string) => key }));
+jest.mock("@/lib/authz", () => ({ requireAuthenticated: jest.fn(async () => ({ id: "u1", role: "admin" })) }));
 jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn(), areRemindersOn: jest.fn(async () => false) }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-schedules", () => ({ getScheduleFrequency: jest.fn(async () => null) }));
-jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: ({ canDelete }: { canDelete: boolean }) => `delete:${canDelete}` }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({ ActivityLog: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog", () => ({ SendEmailDialog: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/add-payment-dialog", () => ({ AddPaymentDialog: () => null }));
@@ -20,6 +21,7 @@ jest.mock("@/actions/invoices/regenerate-pdf", () => ({ regenerateInvoicePdf: je
 import React, { type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { toast } from "sonner";
+import { requireAuthenticated } from "@/lib/authz";
 import { cancelInvoice } from "@/actions/invoices/cancel-invoice";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { InvoiceActions } from "@/app/[locale]/(routes)/invoices/[invoiceId]/components/invoice-actions";
@@ -47,6 +49,26 @@ const pageOf = async (data: object) => {
 
 it("shows the postal code saved at issue", async () => {
   expect(await pageOf({})).toContain("Long Street 5, Sampletown 674 01");
+});
+
+it.each([["admin", true], ["manager", false], ["user", false]] as const)("lets a %s delete payments: %s", async (role, canDelete) => {
+  jest.mocked(requireAuthenticated).mockResolvedValueOnce({ id: "u1", role });
+  expect(await pageOf({})).toContain(`delete:${canDelete}`);
+});
+
+it("names the invoice of a credit note, as a link only if the user may see that one", async () => {
+  const originalInvoice = { id: "o1", type: "INVOICE", number: "2026-0", status: "PAID", createdBy: "u2" };
+  const link = '<a class="text-primary hover:underline" href="/invoices/o1">2026-0</a>';
+  expect(await pageOf({ type: "CREDIT_NOTE", originalInvoice })).toContain(link);
+
+  jest.mocked(requireAuthenticated).mockResolvedValueOnce({ id: "u1", role: "user" });
+  const withoutLink = await pageOf({ type: "CREDIT_NOTE", originalInvoice });
+  expect(withoutLink).toContain("<span>2026-0</span>");
+  expect(withoutLink).not.toContain("/invoices/o1");
+
+  // What older versions stored on duplicates
+  expect(await pageOf({ type: "INVOICE", originalInvoice })).not.toContain("originalInvoice");
+  expect(await pageOf({ type: "CREDIT_NOTE", originalInvoice: { ...originalInvoice, type: "CREDIT_NOTE" } })).not.toContain("originalInvoice");
 });
 
 it("links an invoice made by a recurring invoice to it, only if the user may see that one", async () => {

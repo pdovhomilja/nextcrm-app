@@ -34,6 +34,7 @@ export async function getInvoiceById(id: string) {
       attachments: true,
       account: true,
       series: true,
+      originalInvoice: { select: { id: true, type: true, number: true, status: true, createdBy: true } },
     },
   });
 }

@@ -75,7 +75,6 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 
 import { NextRequest } from "next/server";
 import { DELETE, PATCH } from "@/app/api/admin/invoices/series/[id]/route";
-import { createInvoice } from "@/actions/invoices/create-invoice";
 import { sendInvoiceEmail } from "@/actions/invoices/send-invoice-email";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
@@ -90,6 +89,7 @@ import { isOverdue } from "@/lib/invoices/overdue";
 import { daysPastDue, reminderDayDue } from "@/lib/invoices/reminder-schedule";
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
+import { createInvoice } from "./saved-invoice";
 
 /* ------------------------------------------------------------------
  * Helpers
@@ -368,7 +368,7 @@ describe("Invoice lifecycle", () => {
 
     expect(dup.status).toBe("DRAFT");
     expect(dup.id).not.toBe(draft.id);
-    expect(dup.originalInvoiceId).toBe(draft.id);
+    expect(dup.originalInvoiceId).toBeNull();
   });
 
   describe("the due date and variable symbol of a duplicate", () => {

@@ -30,6 +30,7 @@ import { UserSearchCombobox } from "@/components/ui/user-search-combobox";
 import { getPriceListOptions } from "@/actions/crm/price-lists/queries";
 import { createAccount } from "@/actions/crm/accounts/create-account";
 import { getRegistryCountries, lookupCompany } from "@/actions/crm/accounts/lookup-company";
+import { MAX_ANNUAL_REVENUE } from "@/lib/crm/accounts/types";
 import { VatCheckButton } from "./VatCheckButton";
 import { useSession } from "@/lib/auth-client";
 import { isManagerOrAdmin, mapLegacyRole } from "@/lib/authz/roles";
@@ -49,6 +50,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
   const t = useTranslations("CrmAccountForm");
   const c = useTranslations("Common");
   const p = useTranslations("Plugins");
+  const v = useTranslations("Validation");
   const locale = useLocale();
   const { data: session } = useSession();
   // The client session holds the stored role; legacy `member` means manager.
@@ -75,7 +77,7 @@ export function NewAccountForm({ industries, onFinish }: Props) {
     description: z.string().max(1000).optional(),
     assigned_to: z.string().optional(),
     status: z.string().optional(),
-    annual_revenue: z.string().optional(),
+    annual_revenue: z.string().max(MAX_ANNUAL_REVENUE, v("tooLong", { n: MAX_ANNUAL_REVENUE })).optional(),
     member_of: z.string().max(100).optional(),
     industry: z.string().optional(),
     pricelist_id: z.string().optional(),

@@ -16,7 +16,7 @@ The **Receivables aging** table groups remaining balances by due date and curren
 Click **New Invoice**.
 </Step>
 <Step>
-Choose the **Type** (**INVOICE**, **CREDIT NOTE**, or **PROFORMA**), the **Account**, the **Invoice Series**, and the **Currency**. Set the **Due Date**.
+Choose the **Type** (**INVOICE**, **CREDIT NOTE**, or **PROFORMA**), the **Account**, the **Invoice Series**, and the **Currency**. Set the **Due Date**. For a credit note, see [Credit notes](#credit-notes).
 </Step>
 <Step>
 Check the **PDF language**: English or Czech. It is preselected from the country in the account's billing address. See [PDF language](#pdf-language).
@@ -36,6 +36,14 @@ Click **Save Draft**.
 </Steps>
 
 You need an account and at least one line item to save.
+
+## Credit notes
+
+When the **Type** is **CREDIT NOTE**, the form also has **Original invoice**: the invoice that the credit note corrects. You can choose any issued invoice of the selected account that you can see. The field is optional, and drafts, cancelled invoices, proformas, and other credit notes are not offered. If the chosen invoice is cancelled before you save, a message asks you to choose another one, and nothing is saved. If you change the account or the type, the choice is cleared.
+
+The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl). Once the credit note is issued, the original invoice gets no more [payment reminders](#payment-reminders). Nothing else is taken from it: enter the items and amounts yourself. The balance of the original invoice does not change either.
+
+After the credit note is issued, the original invoice can no longer be added or changed.
 
 ## Unit and VAT category
 
@@ -186,10 +194,10 @@ Names, addresses, product descriptions, and notes are printed as you typed them.
 
 The buttons at the top of the invoice detail page depend on its status.
 
-- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and nothing is changed. If someone edited the draft while you were issuing it, issuing fails and the invoice stays a draft; check it and click **Issue** again.
+- **Edit**, **Issue**, **Cancel**: drafts only. Editing opens the same form, with **Update Draft** to save. You can also change the type and the **Invoice Series**: the number comes from the series that is saved when you click **Issue**, so if you turn an invoice into a credit note, choose the series of your credit notes too. If someone else issued or cancelled the invoice in the meantime, a message says that it is no longer a draft, and nothing is changed. If someone edited the draft while you were issuing it, issuing fails and the invoice stays a draft; check it and click **Issue** again.
 - **Send by Email**: issued, sent, or overdue invoices. Enter the recipient in **To** (prefilled with the account's email), and optionally a **Subject (optional)** and **Message (optional)**. The PDF is attached. If the email cannot be sent, you see an error and the invoice keeps its status.
 - **Add Payment**: issued, sent, partially paid, or overdue invoices.
-- **Duplicate**: copies the invoice into a new draft, without its number, dates, payments, and variable symbol. When you issue the draft, it is due after the default number of days from the invoice settings. To use another due date, or a variable symbol, click **Edit** first.
+- **Duplicate**: copies the invoice into a new draft, without its number, dates, payments, and variable symbol. When you issue the draft, it is due after the default number of days from the invoice settings. To use another due date, or a variable symbol, click **Edit** first. A copied credit note keeps its **Original invoice**; change it with **Edit** if the copy is for another one.
 - **Download PDF**: opens the PDF.
 - **Download UBL**: issued invoices. Downloads the [electronic invoice](#electronic-invoices-ubl).
 - **Regenerate PDF**: issued invoices. Makes a new PDF with the current company settings, in the [PDF language](#pdf-language) of the invoice. The customer's details, the items, the VAT rates, and the totals stay as they were issued. A PDF made by an older version can look different afterwards: the amounts are the same, but all have two decimals, and the lines are numbered from 1. The earlier file is kept in the storage, and **Activity** shows who made the new one, when, and the names of both files. **Download PDF** and **Send by Email** always use the newest file.
@@ -210,6 +218,16 @@ Optionally add a **Reference** (for example the transaction ID) and a **Note**. 
 
 The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section.
 
+### Delete a payment
+
+An admin can remove a payment that was entered by mistake: in the **Payments** section, click the bin next to it and confirm. **Balance Due** and the status follow from the payments that are left:
+
+- The invoice becomes **Partially Paid**, or stays **Paid** if the others cover the total.
+- Without any payment it goes back to **Sent** if it was emailed from NextCRM, otherwise to **Issued**.
+- An **Overdue** invoice stays overdue until it is paid in full. One that was paid and is past its due date becomes **Overdue** at the next daily check.
+
+**Activity** keeps the entries of the payment and of its deletion. To correct an amount, delete the payment and add it again.
+
 ## Payment reminders
 
 An admin can switch on reminders: the customer of an overdue invoice then gets an email on the chosen days after the due date, for example after 3, 7, and 14 days. Reminders are off until the days are set. The email names the due date and the balance that is still open, and has the invoice PDF attached. It goes to the address the invoice was last emailed to with **Send by Email**, so it reaches the same inbox as the invoice; for an invoice never emailed from NextCRM, to the email of the account. It is written in the [PDF language](#pdf-language) of the invoice.
@@ -217,7 +235,7 @@ An admin can switch on reminders: the customer of an overdue invoice then gets a
 Each reminder is sent once. Nothing is sent when:
 
 - the invoice is paid, or has any status other than **Overdue**. After a part payment, later reminders ask for the rest.
-- it is a proforma or a credit note, or a credit note was issued for it.
+- it is a proforma or a credit note, or a credit note was issued that names it as the **Original invoice**.
 - the invoice was never emailed from NextCRM and the account has no email, or the account is archived, or the invoice has no PDF.
 - someone clicked **Pause reminders** on the invoice, for example because the customer disputes it. **Resume reminders** continues with the next one. The creator of the invoice, managers, and admins can do this.
 
@@ -227,7 +245,7 @@ The detail page shows how many reminders were sent and when the last one went ou
 
 Besides the actions, the detail page shows:
 
-- **Details**: account, address, issue and due dates, variable symbol, series, and PDF language.
+- **Details**: account, address, original invoice of a credit note, issue and due dates, variable symbol, series, and PDF language.
 - **Financial Summary**: **Subtotal**, **Discount**, **VAT**, **Grand Total**, **Paid**, and **Balance Due**, plus bank details.
 - **Line Items**, **Public Notes**, and **Internal Notes**.
 - **Payments**: the payments recorded so far.

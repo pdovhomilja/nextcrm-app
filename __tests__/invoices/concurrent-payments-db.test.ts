@@ -11,6 +11,7 @@ jest.mock("@/actions/get-user", () => ({ getUser: jest.fn(async () => ({ ...sess
 import { randomUUID } from "node:crypto";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { deletePayment } from "@/actions/invoices/delete-payment";
+import type { InvoiceStatus } from "@/lib/invoices/permissions";
 import { prismadb } from "@/lib/prisma";
 
 const TAG = `concurrent-payments-${randomUUID()}`;
@@ -158,8 +159,74 @@ describe("a payment deleted at the same moment", () => {
 
   it("twice is taken off once", async () => {
     const { id, paymentIds: [a] } = await invoiceWith([300, 500]);
-    expect(accepted(await atOnce(id, () => deletePayment(a), () => deletePayment(a)))).toBe(1);
+    const [first, second] = await atOnce(id, () => deletePayment(a), () => deletePayment(a));
+    expect(first).toMatchObject({ value: { paidTotal: 500 } });
+    expect(second).toEqual({ status: "fulfilled", value: { error: "PAYMENT_GONE" } });
     expect(await stored(id)).toEqual({ payments: [500], paid: 500, due: 500, status: "PARTIALLY_PAID", logged: 1 });
+  });
+});
+
+describe("deleting a payment", () => {
+  /** An invoice of 1000 with these payments and this status; `log`: what its activity says it went through */
+  async function invoiceIn(status: InvoiceStatus, payments: number[], log: string[] = []) {
+    const invoice = await invoiceWith(payments);
+    await prismadb.invoices.update({
+      where: { id: invoice.id },
+      data: { status, activity: { create: log.map((action) => ({ actorId: userId, action })) } },
+    });
+    return invoice;
+  }
+
+  it.each<[InvoiceStatus, number[], InvoiceStatus]>([
+    // The first payment is deleted
+    ["PAID", [1000], "ISSUED"],
+    ["PAID", [400, 600], "PARTIALLY_PAID"],
+    ["PAID", [100, 400, 600], "PAID"],
+    ["PARTIALLY_PAID", [400], "ISSUED"],
+    ["PARTIALLY_PAID", [100, 400], "PARTIALLY_PAID"],
+    // Fully paid by the others, but left open by an older version
+    ["PARTIALLY_PAID", [100, 400, 600], "PAID"],
+    ["OVERDUE", [100, 400, 600], "PAID"],
+    // Still late
+    ["OVERDUE", [400], "OVERDUE"],
+    ["OVERDUE", [100, 400], "OVERDUE"],
+    // Closed by a decision, not by a payment
+    ["CANCELLED", [100, 400], "CANCELLED"],
+    ["CANCELLED", [1000], "CANCELLED"],
+    ["WRITTEN_OFF", [100, 400], "WRITTEN_OFF"],
+  ])("of a %s invoice paid by %j makes it %s", async (status, payments, expected) => {
+    const { id, paymentIds } = await invoiceIn(status, payments);
+    await deletePayment(paymentIds[0]);
+    const rest = payments.slice(1).reduce((sum, amount) => sum + amount, 0);
+    expect(await stored(id)).toMatchObject({ status: expected, paid: rest, due: Math.max(1000 - rest, 0) });
+  });
+
+  it.each(["SENT", "EMAIL_SENT"])("makes an invoice that went out by email Sent again (%s)", async (action) => {
+    const { id, paymentIds } = await invoiceIn("PAID", [1000], [action]);
+    await deletePayment(paymentIds[0]);
+    expect(await stored(id)).toMatchObject({ status: "SENT", due: 1000 });
+  });
+
+  it("answers with plain data and records who deleted what", async () => {
+    const { id, paymentIds } = await invoiceIn("PAID", [1000]);
+    const result = await deletePayment(paymentIds[0]);
+    expect(result).toMatchObject({ id, paidTotal: 0, balanceDue: 1000 });
+    expect(await prismadb.invoice_Activity.findMany({ where: { invoiceId: id } })).toMatchObject([
+      { action: "PAYMENT_DELETED", actorId: userId, meta: { paymentId: paymentIds[0], amount: "1000" } },
+    ]);
+  });
+
+  it("says so when there is no such payment any more", async () => {
+    expect(await deletePayment(randomUUID())).toEqual({ error: "PAYMENT_GONE" });
+  });
+
+  it.each(["manager", "user"] as const)("is refused for a %s", async (role) => {
+    const { id, paymentIds } = await invoiceIn("PAID", [1000]);
+    await prismadb.users.update({ where: { id: userId }, data: { role } });
+    const result = await deletePayment(paymentIds[0]).finally(() =>
+      prismadb.users.update({ where: { id: userId }, data: { role: "admin" } }));
+    expect(result).toEqual({ error: "FORBIDDEN" });
+    expect(await stored(id)).toMatchObject({ payments: [1000], status: "PAID", logged: 0 });
   });
 });
 

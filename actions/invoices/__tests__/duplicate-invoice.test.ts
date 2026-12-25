@@ -83,7 +83,7 @@ describe("duplicateInvoice", () => {
     // The whole object: a field added to the copy has to be added here on purpose
     expect(ci.mock.calls[0][0]).toEqual({
       data: {
-        ...copied, status: "DRAFT", createdBy: "u", originalInvoiceId: "src", balanceDue: "108.9",
+        ...copied, status: "DRAFT", createdBy: "u", originalInvoiceId: null, balanceDue: "108.9",
         lineItems: { create: [line] },
         activity: { create: { actorId: "u", action: "DUPLICATED", meta: { sourceInvoiceId: "src" } } },
       },
