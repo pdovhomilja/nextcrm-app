@@ -25,7 +25,7 @@ Check the **PDF language**: English or Czech. It is preselected from the country
 Optionally fill in bank details: **Variable Symbol**, **Bank Name**, **IBAN**, and **SWIFT**.
 </Step>
 <Step>
-Under **Line Items**, click **Add Line** for each item. Pick a **Product** or type a **Description**, then set **Quantity**, **Unit Price**, **Discount %**, and **Tax Rate**. The line **Total** is calculated for you.
+Under **Line Items**, click **Add Line** for each item. Pick a **Product** or type a **Description**, then set **Quantity**, **Unit Price**, **Discount %**, and **Tax Rate**. The line **Total** is calculated for you. **Unit** and **VAT category** are optional. See [Unit and VAT category](#unit-and-vat-category).
 </Step>
 <Step>
 Add **Public Notes** (printed on the PDF) and **Internal Notes** (for your team) if needed.
@@ -36,6 +36,30 @@ Click **Save Draft**.
 </Steps>
 
 You need an account and at least one line item to save.
+
+## Unit and VAT category
+
+Electronic invoices under the European standard EN 16931 need more than the PDF: a unit code on each line, and a VAT category with the reason when no VAT is charged. You can fill these in on every line. They are optional, they do not change any amount, and they are not printed on the PDF. NextCRM does not export electronic invoices yet.
+
+**Unit.** Picking a **Product** fills in the unit code of the product. A unit you chose yourself stays when you pick another product. If the product changes later, the lines that already use it keep their unit.
+
+**VAT category.** The box below the line starts with the category of the tax rate, for example **From the tax rate: Reverse charge (AE)**. Pick another category only if this line differs. What you pick is not replaced by the one of the tax rate. To go back, pick **From the tax rate** again.
+
+| Category | Code | Reason needed |
+| --- | --- | --- |
+| Standard or reduced rate | S | No |
+| Zero rated | Z | No |
+| Exempt from VAT | E | Yes |
+| Reverse charge | AE | Yes |
+| Intra-Community supply | K | Yes |
+| Export outside the EU | G | Yes |
+| Not subject to VAT | O | Yes |
+
+For the categories that need a reason, enter the **Exemption reason** as text, a **VATEX code** such as `VATEX-EU-132-1B`, or both. NextCRM does not check that the category fits the percentage of the tax rate, and it does not choose one for a 0 % rate: several are possible, so ask your accountant.
+
+When you click **Issue**, lines without a category of their own get the category and reason of their tax rate as it is at that moment. After that, they stay with the invoice. If no category is set in either place, the invoice is issued without one, as before.
+
+A [recurring invoice](#recurring-invoices) passes these fields on to its drafts. **Duplicate** copies them as well; from an issued invoice it copies the category and reason it was issued with.
 
 ## Recurring invoices
 

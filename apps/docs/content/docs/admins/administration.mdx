@@ -88,7 +88,9 @@ Invoice PDFs are stored in object storage. Regenerating a PDF adds a new file an
 
 If you change the percentage of a tax rate, drafts that use it get the new percentage and new amounts when they are issued. Until then, the page of the draft shows the old amounts. The amounts of issued invoices do not change.
 
-If you delete a tax rate, a draft that had VAT from it cannot be issued until someone edits it and saves it with another rate, or without one.
+A tax rate can also have a **VAT category**, and an exemption reason for the categories that need one. Invoice lines with this rate take them over when the invoice is issued, unless the user picked another category on the line. Set the category once for each rate. For a 0 % rate there are several, so NextCRM does not choose one: create a rate for each case you use, for example one for exempt services and one for reverse charge. If you turn a rate into another kind, for example from 0 % to 21 %, change its category too. Drafts with a category of their own keep it. See [Unit and VAT category](/docs/users/invoices#unit-and-vat-category).
+
+If you delete a tax rate, its category is lost for drafts that relied on it. A draft that had VAT from it cannot be issued until someone edits it and saves it with another rate, or without one.
 
 ### Invoice series
 

@@ -26,6 +26,8 @@ The whole schema lives in one file, `prisma/schema.prisma`. Prisma 7 reads the d
 
 Many-to-many links use explicit junction models such as `DocumentsToAccounts` or `ContactsToOpportunities`, with a composite `@@id`. Activities link to any CRM record through `crm_ActivityLinks` (`entityType` + `entityId`).
 
+Invoice lines, recurring invoice lines and tax rates hold a VAT category (UNCL 5305), an exemption reason and a VATEX code; lines and products also hold a unit code (UN/ECE Recommendation 20). The codes on offer are in `lib/invoices/einvoice.ts`. On a draft line an empty `vatCategory` means "as on the tax rate"; issuing copies the values to the line, next to `taxRateSnapshot`. On an issued invoice read only the line.
+
 ## Conventions
 
 ### IDs
