@@ -1585,6 +1585,9 @@
       "example": "f.eks. {value}",
       "selectTaxRate": "Velg skattesats...",
       "footerPlaceholder": "Tekst som vises nederst på fakturaer",
+      "logo": "Logo",
+      "logoHelp": "Skrives ut øverst på faktura-PDF-er. PNG, JPEG eller WebP, maks. 500 kB.",
+      "logoInvalid": "Velg et PNG-, JPEG- eller WebP-bilde på maks. 500 kB.",
       "saved": "Innstillingene er lagret",
       "saveFailed": "Kunne ikke lagre innstillingene"
     },

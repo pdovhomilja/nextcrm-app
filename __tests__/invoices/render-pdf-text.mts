@@ -14,4 +14,5 @@ const data = JSON.parse(readFileSync(0, "utf8")) as InvoicePdfData;
 const pdf: Buffer = await renderInvoicePdf(data);
 const { text } = await new PDFParse({ data: new Uint8Array(pdf) }).getText();
 const fonts = Array.from(new Set(Array.from(pdf.toString("latin1").matchAll(/\/BaseFont \/(?:[A-Z]{6}\+)?([\w-]+)/g), (m) => m[1])));
-console.log(JSON.stringify({ text, fonts }));
+const images = pdf.toString("latin1").split("/Subtype /Image").length - 1;
+console.log(JSON.stringify({ text, fonts, images }));
