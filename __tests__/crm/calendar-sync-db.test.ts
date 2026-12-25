@@ -179,3 +179,21 @@ describe("a meeting changed in the CRM is announced to the calendar sync", () =>
     ]);
   });
 });
+
+describe("a Calendly booking of a known contact", () => {
+  const book = async () => {
+    await upsertCalendarEvent({
+      source: "calendly", externalId: `booking-${tag}`, title: "Intro", startAt: inDays(3), counterpartyEmails: [customer], status: "scheduled",
+    });
+    return (await meetings())[0].links.map((l) => [l.entityType, l.entityId]).sort();
+  };
+
+  it("is linked to the contact's account, also when it has no open opportunity", async () => {
+    expect(await book()).toEqual([["account", account], ["contact", contact]]);
+  });
+
+  it("is not linked to an archived account", async () => {
+    await prismadb.crm_Accounts.update({ where: { id: account }, data: { deletedAt: new Date() } });
+    expect(await book()).toEqual([["contact", contact]]);
+  });
+});
