@@ -140,6 +140,79 @@ describe("a meeting from Google belongs to the user who connected the calendar",
   });
 });
 
+describe("what a change in the CRM sends to Google", () => {
+  /** Saves the change the way the form does and runs the job it starts. */
+  const change = async (id: string, data: Omit<Parameters<typeof updateActivity>[0], "id">) => {
+    send.mockClear();
+    expect(await updateActivity({ id, ...data })).toHaveProperty("data");
+    return job(calendarOutboundSync, send.mock.calls[0][0].data);
+  };
+  const sent = () => google.patch.mock.calls.map(([call]) => call.requestBody);
+  const times = (start: Date, minutes: number) => ({
+    start: { dateTime: start.toISOString() },
+    end: { dateTime: new Date(start.getTime() + minutes * 60_000).toISOString() },
+  });
+
+  describe("for a meeting that came from Google", () => {
+    const start = inDays(3);
+    const fromGoogle = async (over: object = {}) => {
+      await read((await connect()).id, googleEvent(start, { description: "Agenda", ...over }));
+      return (await meetings())[0].id;
+    };
+
+    it.each([
+      ["with an end", {}],
+      ["without an end", { end: undefined }],
+      ["that ends when it starts", { end: { dateTime: start.toISOString() } }],
+      ["of a length that is not in whole minutes", { end: { dateTime: new Date(start.getTime() + 1_830_000).toISOString() } }],
+    ])("nothing when only the title and the notes change: one %s", async (_label, over) => {
+      const id = await fromGoogle(over);
+      expect(await change(id, { title: "Renamed", description: "Internal note", date: start })).toEqual({ pushed: false, reason: "time-unchanged" });
+      expect(google.patch).not.toHaveBeenCalled();
+    });
+
+    it("only the time when it moves or its length changes, and nothing again for the next note", async () => {
+      const id = await fromGoogle();
+      const moved = inDays(5);
+      await change(id, { title: "Renamed", description: "Internal note", date: moved });
+      await change(id, { duration: 45 });
+      expect(sent()).toEqual([times(moved, 30), times(moved, 45)]);
+      await change(id, { description: "Another note" });
+      expect(google.patch).toHaveBeenCalledTimes(2);
+    });
+
+    it("also when the mark of its origin was overwritten", async () => {
+      const id = await fromGoogle();
+      expect(await change(id, { title: "Renamed", metadata: { subject: "typed as an email" } })).toMatchObject({ pushed: false });
+    });
+  });
+
+  describe("for a meeting created in the CRM", () => {
+    const start = inDays(3);
+    const inCrm = async () => {
+      await createActivity({ type: "meeting", title: "Demo", status: "scheduled", links: [], date: start, duration: 30 });
+      await job(calendarOutboundSync, send.mock.calls[0][0].data);
+      return (await prismadb.crm_Activities.findFirstOrThrow({ where: { createdBy: rep, deletedAt: null } })).id;
+    };
+
+    it.each([
+      ["", false],
+      [", also when the calendar was read before the event was recorded", true],
+    ])("the title and the notes too%s", async (_label, readInBetween) => {
+      const { id: connectionId } = await connect();
+      google.insert.mockImplementation(async () => {
+        if (readInBetween) await read(connectionId, googleEvent(start));
+        return { data: googleEvent(start) };
+      });
+      jest.spyOn(console, "error").mockImplementation(() => {});
+      const id = await inCrm();
+      expect(await prismadb.crm_Activities.count({ where: { createdBy: rep } })).toBe(readInBetween ? 2 : 1);
+      await change(id, { title: "Renamed", description: "Bring the offer" });
+      expect(sent()).toEqual([{ summary: "Renamed", description: "Bring the offer", ...times(start, 30) }]);
+    });
+  });
+});
+
 it("reads the whole window again when Google no longer accepts the sync token", async () => {
   const { id } = await connect({ syncToken: "old" });
   google.list

@@ -26,8 +26,10 @@ beforeEach(() => jest.clearAllMocks());
 const MEETING = {
   type: "meeting",
   date: new Date("2099-07-25T10:00:00Z"),
+  duration: 30,
   status: "scheduled",
   deletedAt: null,
+  metadata: null,
 };
 
 describe("decideOutboundAction", () => {
@@ -39,7 +41,7 @@ describe("decideOutboundAction", () => {
       decideOutboundAction({ action: "upsert", activity: { ...MEETING, type: "call" }, mapping: null, hasWriteConnection: true })
     ).toEqual({ do: "skip", reason: "not-a-meeting" });
     expect(
-      decideOutboundAction({ action: "upsert", activity: MEETING, mapping: { source: "calendly", externalId: "x", status: "scheduled", startAt: MEETING.date }, hasWriteConnection: true })
+      decideOutboundAction({ action: "upsert", activity: MEETING, mapping: { source: "calendly", externalId: "x", status: "scheduled", startAt: MEETING.date, endAt: null }, hasWriteConnection: true })
     ).toEqual({ do: "skip", reason: "calendly-owned" });
     expect(
       decideOutboundAction({ action: "upsert", activity: MEETING, mapping: null, hasWriteConnection: false })
@@ -51,13 +53,13 @@ describe("decideOutboundAction", () => {
       decideOutboundAction({ action: "upsert", activity: MEETING, mapping: null, hasWriteConnection: true })
     ).toEqual({ do: "insert" });
     expect(
-      decideOutboundAction({ action: "upsert", activity: MEETING, mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date }, hasWriteConnection: true })
+      decideOutboundAction({ action: "upsert", activity: MEETING, mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null }, hasWriteConnection: true })
     ).toEqual({ do: "patch", eventId: "ev1" });
   });
 
   it("cancel deletes when mapped to google, skips when never pushed", () => {
     expect(
-      decideOutboundAction({ action: "cancel", activity: MEETING, mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date }, hasWriteConnection: true })
+      decideOutboundAction({ action: "cancel", activity: MEETING, mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null }, hasWriteConnection: true })
     ).toEqual({ do: "delete", eventId: "ev1" });
     expect(
       decideOutboundAction({ action: "cancel", activity: MEETING, mapping: null, hasWriteConnection: true })
@@ -69,7 +71,7 @@ describe("decideOutboundAction", () => {
       decideOutboundAction({
         action: "upsert",
         activity: { ...MEETING, status: "cancelled" },
-        mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date },
+        mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null },
         hasWriteConnection: true,
       })
     ).toEqual({ do: "delete", eventId: "ev1" });
@@ -91,7 +93,7 @@ describe("decideOutboundAction", () => {
       decideOutboundAction({
         action: "upsert",
         activity: MEETING,
-        mapping: { source: "google", externalId: "ev1", status: "cancelled", startAt: MEETING.date },
+        mapping: { source: "google", externalId: "ev1", status: "cancelled", startAt: MEETING.date, endAt: null },
         hasWriteConnection: true,
       })
     ).toEqual({ do: "insert" });
@@ -102,7 +104,7 @@ describe("decideOutboundAction", () => {
       decideOutboundAction({
         action: "upsert",
         activity: MEETING,
-        mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date },
+        mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null },
         hasWriteConnection: true,
       })
     ).toEqual({ do: "patch", eventId: "ev1" });
@@ -115,7 +117,7 @@ describe("decideOutboundAction", () => {
   });
 
   describe("already-happened meetings are never re-pushed", () => {
-    const GOOGLE_MAPPING = { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date };
+    const GOOGLE_MAPPING = { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null };
 
     it("skips a completed meeting instead of patching it (logging an outcome must not email the customer)", () => {
       expect(
@@ -252,7 +254,7 @@ describe("decideOutboundAction", () => {
             source: "google",
             externalId: "ev1",
             status: "scheduled",
-            startAt: MEETING.date,
+            startAt: MEETING.date, endAt: null,
             rawPayload: { organizer: { email: "jane@client.com" } },
           },
           hasWriteConnection: true,
@@ -269,7 +271,7 @@ describe("decideOutboundAction", () => {
             source: "google",
             externalId: "ev1",
             status: "scheduled",
-            startAt: MEETING.date,
+            startAt: MEETING.date, endAt: null,
             rawPayload: { organizer: { email: "rep@acme.com", self: true } },
           },
           hasWriteConnection: true,
@@ -282,7 +284,7 @@ describe("decideOutboundAction", () => {
         decideOutboundAction({
           action: "upsert",
           activity: MEETING,
-          mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, rawPayload: {} },
+          mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null, rawPayload: {} },
           hasWriteConnection: true,
         })
       ).toEqual({ do: "patch", eventId: "ev1" });
@@ -290,7 +292,7 @@ describe("decideOutboundAction", () => {
         decideOutboundAction({
           action: "upsert",
           activity: MEETING,
-          mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, rawPayload: null },
+          mapping: { source: "google", externalId: "ev1", status: "scheduled", startAt: MEETING.date, endAt: null, rawPayload: null },
           hasWriteConnection: true,
         })
       ).toEqual({ do: "patch", eventId: "ev1" });
@@ -305,7 +307,7 @@ describe("decideOutboundAction", () => {
             source: "google",
             externalId: "ev1",
             status: "scheduled",
-            startAt: MEETING.date,
+            startAt: MEETING.date, endAt: null,
             rawPayload: { organizer: { email: "jane@client.com" } },
           },
           hasWriteConnection: true,

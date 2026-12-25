@@ -6,7 +6,7 @@ export type OutboundAction = "upsert" | "cancel";
 export type OutboundDecision =
   | { do: "skip"; reason: string }
   | { do: "insert" }
-  | { do: "patch"; eventId: string }
+  | { do: "patch"; eventId: string; timeOnly?: true }
   | { do: "delete"; eventId: string };
 
 const DEFAULT_DURATION_MINUTES = 30;
@@ -29,9 +29,38 @@ function isOrganizedBySelf(rawPayload: unknown): boolean {
   return organizer.self === true;
 }
 
+// The inbound sync marks a meeting it creates with metadata.calendarSource; a
+// meeting created in the CRM has no metadata, also after its mapping was
+// repointed. Other metadata may have replaced the mark (the edit form can do
+// that), so it counts as Google's too: then nothing in Google is overwritten.
+function cameFromGoogle(metadata: unknown): boolean {
+  return Object.keys(metadata ?? {}).length > 0;
+}
+
+// Compared with the time Google has. No duration in the CRM means nobody set
+// one, and Google's length is not always whole minutes.
+function timeChanged(
+  activity: { date: Date; duration: number | null },
+  mapping: { startAt: Date; endAt: Date | null }
+): boolean {
+  if (activity.date.getTime() !== mapping.startAt.getTime()) return true;
+  if (!activity.duration) return false;
+  return (
+    !mapping.endAt ||
+    Math.round((mapping.endAt.getTime() - mapping.startAt.getTime()) / 60000) !== activity.duration
+  );
+}
+
 export function decideOutboundAction(input: {
   action: OutboundAction;
-  activity: { type: string; date: Date | null; status: string; deletedAt: Date | null } | null;
+  activity: {
+    type: string;
+    date: Date | null;
+    duration: number | null;
+    status: string;
+    deletedAt: Date | null;
+    metadata: unknown;
+  } | null;
   mapping: {
     source: string;
     externalId: string;
@@ -41,6 +70,7 @@ export function decideOutboundAction(input: {
     // edit on an already-past meeting (startAt === activity.date) — see the
     // live-mapping branch below.
     startAt: Date;
+    endAt: Date | null;
     rawPayload?: unknown;
   } | null;
   hasWriteConnection: boolean;
@@ -121,6 +151,14 @@ export function decideOutboundAction(input: {
   // guaranteed 403 forbiddenForNonOrganizer.
   if (!isOrganizedBySelf(mapping.rawPayload)) {
     return { do: "skip", reason: "not-organizer" };
+  }
+
+  // The title and the notes of a meeting from Google are Google's: the CRM does
+  // not follow later changes there and would overwrite them.
+  if (cameFromGoogle(activity.metadata)) {
+    return timeChanged({ date: activity.date, duration: activity.duration }, mapping)
+      ? { do: "patch", eventId: mapping.externalId, timeOnly: true }
+      : { do: "skip", reason: "time-unchanged" };
   }
 
   return { do: "patch", eventId: mapping.externalId };

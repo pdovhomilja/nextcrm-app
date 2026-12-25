@@ -52,6 +52,7 @@ export const calendarOutboundSync = inngest.createFunction(
         externalId: true,
         status: true,
         startAt: true,
+        endAt: true,
         connectionId: true,
         rawPayload: true,
       },
@@ -211,7 +212,7 @@ export const calendarOutboundSync = inngest.createFunction(
             calendarId: "primary",
             eventId: decision.eventId,
             sendUpdates: "all",
-            requestBody: patchBody,
+            requestBody: decision.timeOnly ? { start: body.start, end: body.end } : patchBody,
           });
           return null;
         });
