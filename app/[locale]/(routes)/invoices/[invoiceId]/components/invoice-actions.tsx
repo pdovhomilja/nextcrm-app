@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SendEmailDialog } from "./send-email-dialog";
 import { AddPaymentDialog } from "./add-payment-dialog";
+import { DownloadUblButton } from "./download-ubl-button";
 import {
   Pencil,
   Copy,
@@ -70,8 +71,11 @@ export function InvoiceActions({
             router.refresh();
           } else if (result.error === "TAX_RATE_DELETED") {
             toast.error(t("taxRateDeleted"));
-          } else {
+          } else if (result.error === "FX_RATE_UNAVAILABLE") {
             toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
+          } else {
+            const message = result.error === "LINE_RATE" ? "vatRateMismatch" : "vatReasonMissing";
+            toast.error(t(message, { line: result.line, item: result.item }), { duration: 15000 });
           }
           return;
         }
@@ -208,6 +212,8 @@ export function InvoiceActions({
           {t("actions.downloadPdf")}
         </Button>
       </a>
+
+      {!isDraft && status !== "CANCELLED" && <DownloadUblButton invoiceId={invoiceId} />}
 
       {!isDraft && (
         <Button

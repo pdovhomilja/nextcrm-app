@@ -3,7 +3,7 @@
 import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { Decimal } from "decimal.js";
-import { vatTreatment } from "@/lib/invoices/einvoice";
+import { vatProblem, vatTreatment } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { canIssueInvoice } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
@@ -31,7 +31,7 @@ export async function issueInvoice(raw: unknown) {
   const invoice = await prismadb.invoices.findUniqueOrThrow({
     where: { id: input.invoiceId },
     include: {
-      lineItems: { include: { taxRate: true } },
+      lineItems: { include: { taxRate: true }, orderBy: { position: "asc" } },
       account: true,
     },
   });
@@ -53,6 +53,12 @@ export async function issueInvoice(raw: unknown) {
   // Deleting a tax rate empties it on the lines of drafts. A line saved without a rate has no VAT
   if (invoice.lineItems.some((li) => !li.taxRateId && !new Decimal(li.lineVat.toString()).isZero())) {
     return { error: "TAX_RATE_DELETED" as const };
+  }
+
+  // The VAT category the line would be issued with. A line without one is issued as it is
+  for (const [index, li] of Array.from(invoice.lineItems.entries())) {
+    const problem = vatProblem(vatTreatment(li), li.taxRate?.rate ?? 0);
+    if (problem) return { error: problem, line: index + 1, item: li.description };
   }
 
   const settings = await prismadb.invoice_Settings.findFirst();

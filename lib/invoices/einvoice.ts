@@ -30,6 +30,14 @@ export function vatTreatment(line: VatTreatment & { taxRate: VatTreatment | null
   return { vatCategory, exemptionReason, vatexCode };
 }
 
+/** What is wrong between the VAT category of a line, its rate, and its exemption reason. Nothing without a category. */
+export function vatProblem(line: VatTreatment, rate: { toString(): string }): "LINE_RATE" | "LINE_REASON" | null {
+  if (!line.vatCategory) return null;
+  if ((line.vatCategory === "S") !== Number(rate) > 0) return "LINE_RATE";
+  const missing = needsExemptionReason(line.vatCategory) && !line.exemptionReason?.trim() && !line.vatexCode;
+  return missing ? "LINE_REASON" : null;
+}
+
 type EInvoiceFields = VatTreatment & { unitCode: string | null };
 
 /** The fields of a line as they are stored. */

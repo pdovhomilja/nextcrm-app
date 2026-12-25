@@ -1455,6 +1455,7 @@
       "duplicate": "Másolat készítése",
       "send": "Küldés e-mailben",
       "downloadPdf": "PDF letöltése",
+      "downloadUbl": "UBL letöltése",
       "addPayment": "Befizetés rögzítése",
       "edit": "Szerkesztés",
       "delete": "Törlés"
@@ -1482,6 +1483,8 @@
     },
     "changedMeanwhile": "A számla a kiállítás közben megváltozott, ezért nem lett kiállítva. Töltse újra az oldalt, és állítsa ki újra.",
     "taxRateDeleted": "Az egyik tétel adókulcsát törölték, ezért a számla nem lett kiállítva. Szerkessze a számlát, ellenőrizze minden tétel adókulcsát, majd mentse el.",
+    "vatRateMismatch": "{line}. tétel ({item}): az áfakategória nem illik az adókulcshoz, ezért a számla nem lett kiállítva. Az S kategóriához 0 % feletti adókulcs kell, minden más kategóriához 0 %. Kattintson a Szerkesztés gombra, és módosítsa a tétel adókulcsát vagy áfakategóriáját.",
+    "vatReasonMissing": "{line}. tétel ({item}): az áfakategóriához meg kell adni a mentesség indokát, ezért a számla nem lett kiállítva. Kattintson a Szerkesztés gombra, válassza ki a tétel áfakategóriáját, és adja meg az indokot vagy egy VATEX-kódot. Hogy minden számlán szerepeljen, egy adminisztrátor az adókulcshoz is felveheti.",
     "types": {
       "INVOICE": "Számla",
       "CREDIT_NOTE": "Jóváíró számla",
@@ -1543,6 +1546,44 @@
       "K": "Közösségen belüli termékértékesítés",
       "G": "Export az EU-n kívülre",
       "O": "Áfa hatályán kívüli"
+    },
+    "notExported": "Ehhez a számlához nincs UBL-fájl",
+    "issuedHint": "A kiállított számla nem módosítható. Pótolja a hiányzó adatot az ügyfélnél, a terméknél vagy az adókulcsnál, hogy a későbbi számlákon szerepeljen. Ehhez a számlához a Másolat készítése gombbal kiállíthat egy javított példányt, az eredetit pedig jóváíró számlával érvénytelenítheti. Előbb kérdezze meg a könyvelőjét.",
+    "export": {
+      "button": "UBL exportálása",
+      "description": "Egy UBL-fájl (EN 16931) az időszakban kiállított minden számlához, egyetlen ZIP-fájlban. A piszkozatok nem szerepelnek benne.",
+      "from": "Kiállítva ettől",
+      "to": "Kiállítva eddig",
+      "submit": "ZIP letöltése",
+      "files": "Letöltött fájlok: {count}",
+      "leftOut": "Kihagyva: {count}",
+      "empty": "Ebben az időszakban nem állítottak ki számlát.",
+      "failed": "Az exportálás nem sikerült. Próbálja rövidebb időszakkal."
+    },
+    "problems": {
+      "PROFORMA": "A díjbekérő nem adóügyi számla, ezért nincs UBL-fájlja.",
+      "DUE_DATE": "A számlának nincs fizetési határideje, pedig egy része még kifizetetlen.",
+      "AMOUNTS": "A számla tárolt összegei nem egyeznek. Az exportálás soha nem módosít összeget, ezért rögzítse ezt a számlát kézzel a könyvelőrendszerben.",
+      "VAT_ROUNDING": "Az áfa tételenként lett kerekítve, és az összege túlságosan eltér a teljes összeg áfájától. Rögzítse ezt a számlát kézzel a könyvelőrendszerben.",
+      "OVERPAID": "A rögzített fizetések meghaladják a végösszeget. A szabvány ezt nem tudja kifejezni, ezért rögzítse ezt a számlát kézzel a könyvelőrendszerben.",
+      "DELIVERY_COUNTRY": "A közösségen belüli termékértékesítéshez (K) kell a szállítás országa, amelyet a NextCRM nem tárol. Készítse el ezt a fájlt a könyvelőrendszerben.",
+      "MIXED_WITH_O": "Az áfa hatályán kívüli tételek (O) nem lehetnek egy fájlban más áfakategóriájú tételekkel. Számlázza ki őket külön.",
+      "MIXED_REASONS": "A(z) {category} kategória tételeinél eltér a mentesség indoka. A fájlban kategóriánként csak egy lehet. Használja ugyanazt az indokot, vagy számlázza ki őket külön.",
+      "SELLER_NAME": "Hiányzik a cégének neve. Egy adminisztrátor megadhatja itt: Adminisztráció → Számlák → Beállítások.",
+      "SELLER_COUNTRY": "A cégének országa hiányzik vagy nem ismerhető fel. Egy adminisztrátor megadhatja a nevét vagy a kétbetűs kódját itt: Adminisztráció → Számlák → Beállítások.",
+      "SELLER_VAT_ID": "Hiányzik a cégének közösségi adószáma. Egy adminisztrátor megadhatja itt: Adminisztráció → Számlák → Beállítások.",
+      "SELLER_TAX_ID": "Hiányzik a cégének közösségi adószáma. Egy adminisztrátor megadhatja itt: Adminisztráció → Számlák → Beállítások, vagy az adószámot, ha a cégnek nincs közösségi adószáma.",
+      "SELLER_REG_NO": "Hiányzik a cégének cégjegyzékszáma. Egy adminisztrátor megadhatja itt: Adminisztráció → Számlák → Beállítások.",
+      "SELLER_VAT_PREFIX": "A cégének közösségi adószáma országkóddal kell kezdődjön, például HU. Egy adminisztrátor kijavíthatja itt: Adminisztráció → Számlák → Beállítások.",
+      "BUYER_NAME": "A számlát az ügyfél neve nélkül állították ki.",
+      "BUYER_COUNTRY": "Az ügyfél országa hiányzott vagy nem volt felismerhető a számla kiállításakor.",
+      "BUYER_ID": "A fordított adózáshoz (AE) kell az ügyfél közösségi adószáma vagy cégjegyzékszáma. A számla kiállításakor egyik sem volt megadva.",
+      "BUYER_VAT_PREFIX": "Az ügyfél közösségi adószáma ezen a számlán nem országkóddal kezdődik, például DE.",
+      "LINE_NAME": "A(z) {line}. tételnek nincs leírása.",
+      "LINE_UNIT": "A(z) {line}. tételnek ({item}) nincs egysége.",
+      "LINE_CATEGORY": "A(z) {line}. tételnek ({item}) nincs áfakategóriája.",
+      "LINE_RATE": "{line}. tétel ({item}): az áfakategória nem illik az adókulcshoz.",
+      "LINE_REASON": "A(z) {line}. tételnél ({item}) nincs megadva a mentesség indoka."
     }
   },
   "InvoicesAdminPage": {

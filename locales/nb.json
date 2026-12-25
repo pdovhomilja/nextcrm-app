@@ -1455,6 +1455,7 @@
       "duplicate": "Dupliser",
       "send": "Send på e-post",
       "downloadPdf": "Last ned PDF",
+      "downloadUbl": "Last ned UBL",
       "addPayment": "Registrer betaling",
       "edit": "Rediger",
       "delete": "Slett"
@@ -1482,6 +1483,8 @@
     },
     "changedMeanwhile": "Fakturaen ble endret mens den ble utstedt, og ble derfor ikke utstedt. Last inn siden på nytt og utsted den igjen.",
     "taxRateDeleted": "MVA-satsen for en linje er slettet, og fakturaen ble derfor ikke utstedt. Rediger fakturaen, kontroller MVA-satsen på hver linje og lagre den.",
+    "vatRateMismatch": "Linje {line} ({item}): MVA-kategorien passer ikke til MVA-satsen, og fakturaen ble derfor ikke utstedt. Kategori S krever en sats over 0 %, alle andre kategorier krever 0 %. Klikk på Rediger og endre MVA-satsen eller MVA-kategorien på denne linjen.",
+    "vatReasonMissing": "Linje {line} ({item}): MVA-kategorien krever en fritaksgrunn, og fakturaen ble derfor ikke utstedt. Klikk på Rediger, velg MVA-kategorien på denne linjen, og skriv inn grunnen eller en VATEX-kode. En administrator kan legge den til på MVA-satsen, slik at den kommer med på hver faktura.",
     "types": {
       "INVOICE": "Faktura",
       "CREDIT_NOTE": "Kreditnota",
@@ -1543,6 +1546,44 @@
       "K": "Levering til et annet EU-land",
       "G": "Eksport ut av EU",
       "O": "Utenfor MVA-området"
+    },
+    "notExported": "Ingen UBL-fil for denne fakturaen",
+    "issuedHint": "En utstedt faktura kan ikke endres. Legg inn det som mangler, på firmaet, produktet eller MVA-satsen, slik at senere fakturaer har det. For denne fakturaen kan du utstede en rettet kopi med Dupliser og kreditere originalen med en kreditnota. Spør regnskapsføreren først.",
+    "export": {
+      "button": "Eksporter UBL",
+      "description": "Én UBL-fil (EN 16931) for hver faktura som er utstedt i denne perioden, samlet i én ZIP-fil. Utkast er ikke med.",
+      "from": "Utstedt fra",
+      "to": "Utstedt til",
+      "submit": "Last ned ZIP",
+      "files": "Nedlastede filer: {count}",
+      "leftOut": "Utelatt: {count}",
+      "empty": "Ingen fakturaer ble utstedt i denne perioden.",
+      "failed": "Eksporten mislyktes. Prøv en kortere periode."
+    },
+    "problems": {
+      "PROFORMA": "En proforma er ikke en avgiftsfaktura, og har derfor ingen UBL-fil.",
+      "DUE_DATE": "Fakturaen har ingen forfallsdato, men en del av den er fortsatt ubetalt.",
+      "AMOUNTS": "De lagrede beløpene på fakturaen stemmer ikke overens. Eksporten endrer aldri beløp, så før denne fakturaen inn i regnskapssystemet for hånd.",
+      "VAT_ROUNDING": "MVA ble avrundet på hver linje, og summen avviker for mye fra MVA av hele beløpet. Før denne fakturaen inn i regnskapssystemet for hånd.",
+      "OVERPAID": "De registrerte betalingene er høyere enn totalen. Standarden kan ikke vise det, så før denne fakturaen inn i regnskapssystemet for hånd.",
+      "DELIVERY_COUNTRY": "Levering til et annet EU-land (K) krever leveringslandet, som NextCRM ikke lagrer. Lag denne filen i regnskapssystemet.",
+      "MIXED_WITH_O": "Linjer utenfor MVA-området (O) kan ikke stå i samme fil som linjer med en annen MVA-kategori. Fakturer dem hver for seg.",
+      "MIXED_REASONS": "Linjer i kategorien {category} har ulike fritaksgrunner. Filen kan bare ha én for hver kategori. Bruk samme grunn, eller fakturer dem hver for seg.",
+      "SELLER_NAME": "Navnet på firmaet ditt mangler. En administrator kan legge det inn under Administrasjon → Fakturaer → Innstillinger.",
+      "SELLER_COUNTRY": "Landet til firmaet ditt mangler eller ble ikke gjenkjent. En administrator kan legge inn navnet eller tobokstavskoden under Administrasjon → Fakturaer → Innstillinger.",
+      "SELLER_VAT_ID": "MVA-nummeret til firmaet ditt mangler. En administrator kan legge det inn under Administrasjon → Fakturaer → Innstillinger.",
+      "SELLER_TAX_ID": "MVA-nummeret til firmaet ditt mangler. En administrator kan legge det inn under Administrasjon → Fakturaer → Innstillinger, eller skatte-ID-en hvis firmaet ikke har MVA-nummer.",
+      "SELLER_REG_NO": "Registreringsnummeret til firmaet ditt mangler. En administrator kan legge det inn under Administrasjon → Fakturaer → Innstillinger.",
+      "SELLER_VAT_PREFIX": "MVA-nummeret til firmaet ditt må begynne med en landkode, for eksempel CZ. En administrator kan rette det under Administrasjon → Fakturaer → Innstillinger.",
+      "BUYER_NAME": "Fakturaen ble utstedt uten navnet på kunden.",
+      "BUYER_COUNTRY": "Landet til kunden manglet eller ble ikke gjenkjent da fakturaen ble utstedt.",
+      "BUYER_ID": "Omvendt avgiftsplikt (AE) krever kundens MVA-nummer eller registreringsnummer. Begge manglet da fakturaen ble utstedt.",
+      "BUYER_VAT_PREFIX": "Kundens MVA-nummer på denne fakturaen begynner ikke med en landkode, for eksempel DE.",
+      "LINE_NAME": "Linje {line} har ingen beskrivelse.",
+      "LINE_UNIT": "Linje {line} ({item}) har ingen enhet.",
+      "LINE_CATEGORY": "Linje {line} ({item}) har ingen MVA-kategori.",
+      "LINE_RATE": "Linje {line} ({item}): MVA-kategorien passer ikke til MVA-satsen.",
+      "LINE_REASON": "Linje {line} ({item}) har ingen fritaksgrunn."
     }
   },
   "InvoicesAdminPage": {

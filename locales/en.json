@@ -1455,6 +1455,7 @@
       "duplicate": "Duplicate",
       "send": "Send by Email",
       "downloadPdf": "Download PDF",
+      "downloadUbl": "Download UBL",
       "addPayment": "Add Payment",
       "edit": "Edit",
       "delete": "Delete"
@@ -1482,6 +1483,8 @@
     },
     "changedMeanwhile": "This invoice was changed while it was being issued, so it was not issued. Reload the page and issue it again.",
     "taxRateDeleted": "The tax rate of an item was deleted, so the invoice was not issued. Edit the invoice, check the tax rate of each item, and save it.",
+    "vatRateMismatch": "Item {line} ({item}): its VAT category does not fit its tax rate, so the invoice was not issued. Category S needs a rate above 0 %, every other category needs 0 %. Click Edit and change the tax rate or the VAT category of this item.",
+    "vatReasonMissing": "Item {line} ({item}): its VAT category needs an exemption reason, so the invoice was not issued. Click Edit, select the VAT category on this item, and enter the reason or a VATEX code. To have it on every invoice, an admin can add it to the tax rate.",
     "types": {
       "INVOICE": "Invoice",
       "CREDIT_NOTE": "Credit note",
@@ -1543,6 +1546,44 @@
       "K": "Intra-Community supply",
       "G": "Export outside the EU",
       "O": "Not subject to VAT"
+    },
+    "notExported": "No UBL file for this invoice",
+    "issuedHint": "An issued invoice cannot be changed. Add what is missing to the account, the product, or the tax rate, so that later invoices have it. For this invoice, you can issue a corrected copy with Duplicate and cancel the original with a credit note. Ask your accountant first.",
+    "export": {
+      "button": "Export UBL",
+      "description": "One UBL file (EN 16931) for each invoice issued in this period, in one ZIP file. Drafts are not included.",
+      "from": "Issued from",
+      "to": "Issued to",
+      "submit": "Download ZIP",
+      "files": "Files downloaded: {count}",
+      "leftOut": "Left out: {count}",
+      "empty": "No invoices were issued in this period.",
+      "failed": "The export failed. Try a shorter period."
+    },
+    "problems": {
+      "PROFORMA": "A proforma is not a tax invoice, so it has no UBL file.",
+      "DUE_DATE": "The invoice has no due date, but a part of it is still unpaid.",
+      "AMOUNTS": "The stored amounts of the invoice do not add up. The export never changes amounts, so enter this invoice in your accounting system by hand.",
+      "VAT_ROUNDING": "The VAT was rounded on each item, and the sum differs too much from the VAT of the whole amount. Enter this invoice in your accounting system by hand.",
+      "OVERPAID": "The recorded payments are higher than the total. The standard has no way to show that, so enter this invoice in your accounting system by hand.",
+      "DELIVERY_COUNTRY": "An intra-Community supply (K) needs the country of delivery, which NextCRM does not store. Create this file in your accounting system.",
+      "MIXED_WITH_O": "Items not subject to VAT (O) cannot be in one file with items of another VAT category. Invoice them separately.",
+      "MIXED_REASONS": "Items of the category {category} have different exemption reasons. The file can hold only one for each category. Use the same reason, or invoice them separately.",
+      "SELLER_NAME": "The name of your company is missing. An admin can enter it in Administration → Invoices → Settings.",
+      "SELLER_COUNTRY": "The country of your company is missing or not recognized. An admin can enter its name or two-letter code in Administration → Invoices → Settings.",
+      "SELLER_VAT_ID": "The VAT ID of your company is missing. An admin can enter it in Administration → Invoices → Settings.",
+      "SELLER_TAX_ID": "The VAT ID of your company is missing. An admin can enter it in Administration → Invoices → Settings, or the tax ID if the company has no VAT ID.",
+      "SELLER_REG_NO": "The registration number of your company is missing. An admin can enter it in Administration → Invoices → Settings.",
+      "SELLER_VAT_PREFIX": "The VAT ID of your company must start with a country code, for example CZ. An admin can correct it in Administration → Invoices → Settings.",
+      "BUYER_NAME": "The invoice was issued without the name of the customer.",
+      "BUYER_COUNTRY": "The country of the customer was missing or not recognized when the invoice was issued.",
+      "BUYER_ID": "Reverse charge (AE) needs the VAT ID or the registration number of the customer. The account had neither when the invoice was issued.",
+      "BUYER_VAT_PREFIX": "The VAT ID of the customer on this invoice does not start with a country code, for example DE.",
+      "LINE_NAME": "Item {line} has no description.",
+      "LINE_UNIT": "Item {line} ({item}) has no unit.",
+      "LINE_CATEGORY": "Item {line} ({item}) has no VAT category.",
+      "LINE_RATE": "Item {line} ({item}): the VAT category does not fit the tax rate.",
+      "LINE_REASON": "Item {line} ({item}) has no exemption reason."
     }
   },
   "InvoicesAdminPage": {

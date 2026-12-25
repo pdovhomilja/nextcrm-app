@@ -121,13 +121,13 @@ describe("the VAT category of a line", () => {
 
   it("entered by the user is never replaced by the one of the tax rate", async () => {
     const taxRateId = await addRate(0, EXEMPT);
-    const id = await draftOf([{ taxRateId, ...REVERSE }, { taxRateId, vatCategory: "O" }]);
+    const id = await draftOf([{ taxRateId, ...REVERSE }, { taxRateId, vatCategory: "O", vatexCode: "VATEX-EU-O" }]);
     await changeRate(taxRateId, { active: true });
     await changeRate(taxRateId, { active: false, exemptionReason: "Another" });
     await issue(id);
     expect(await storedLines(id)).toEqual([
       { unitCode: null, ...REVERSE },
-      { unitCode: null, ...EMPTY, vatCategory: "O" }, // not the reason of the other category
+      { unitCode: null, ...EMPTY, vatCategory: "O", vatexCode: "VATEX-EU-O" }, // not the reason of the other category
     ]);
   });
 

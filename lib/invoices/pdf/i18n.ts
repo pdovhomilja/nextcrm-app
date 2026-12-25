@@ -1,3 +1,5 @@
+import { countryCode } from "@/lib/invoices/country";
+
 export interface PdfStrings {
   invoice: string;
   creditNote: string;
@@ -95,33 +97,9 @@ export function getPdfStrings(language: string): PdfStrings {
   return bundles[language as PdfLanguage] ?? EN;
 }
 
-/** Lower case without diacritics, so "ČESKÁ REPUBLIKA" and "ceska republika" are the same. */
-const normalize = (country: string) =>
-  country.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
-
-// Czechia and Slovakia as codes and as names in the languages of the app
-const CZECH_PDF_COUNTRIES = new Set(
-  [
-    "CZ", "CZE", "Czechia", "Czech Republic", "The Czech Republic", "Czech Rep", "Česko", "Česká republika",
-    "Tschechien", "Tschechische Republik", "Чехія", "Чеська Республіка", "Tsjekkia", "Den tsjekkiske republikk",
-    "التشيك", "جمهورية التشيك", "Tjeckien", "Tjeckiska republiken", "Csehország", "Cseh Köztársaság",
-    "SK", "SVK", "Slovakia", "Slovak Republic", "The Slovak Republic", "Slovak Rep", "Slovensko", "Slovenská republika",
-    "Slowakei", "Slowakische Republik", "Словаччина", "Словацька Республіка", "Den slovakiske republikk",
-    "سلوفاكيا", "جمهورية سلوفاكيا", "Slovakien", "Slovakiska republiken", "Szlovákia", "Szlovák Köztársaság",
-  ].map(normalize),
-);
-
-function isCzechPdfCountry(name: string): boolean {
-  const country = name.trim().replace(/\.$/, "");
-  // "ČR" is checked with its diacritic: CR is the code of Costa Rica
-  return country.normalize("NFC").toLowerCase() === "čr" || CZECH_PDF_COUNTRIES.has(normalize(country));
-}
-
 /** The country of an account is free text. An unknown or missing one gives English. */
 export function pdfLanguageForCountry(country: string | null | undefined): PdfLanguage {
-  // "Slovakia (Slovak Republic)", "Česko (CZ)": the name and the one in brackets must both be known
-  const [, name, other] = country?.trim().match(/^([^()]+)(?:\(([^()]+)\))?$/) ?? [];
-  return name && isCzechPdfCountry(name) && (!other || isCzechPdfCountry(other)) ? "cz" : "en";
+  return ["CZ", "SK"].includes(countryCode(country) ?? "") ? "cz" : "en";
 }
 
 /**

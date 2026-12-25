@@ -1455,6 +1455,7 @@
       "duplicate": "Duplizieren",
       "send": "Per E-Mail senden",
       "downloadPdf": "PDF herunterladen",
+      "downloadUbl": "UBL herunterladen",
       "addPayment": "Zahlung hinzufügen",
       "edit": "Bearbeiten",
       "delete": "Löschen"
@@ -1482,6 +1483,8 @@
     },
     "changedMeanwhile": "Die Rechnung wurde während der Ausstellung geändert und daher nicht ausgestellt. Laden Sie die Seite neu und stellen Sie sie erneut aus.",
     "taxRateDeleted": "Der Steuersatz einer Position wurde gelöscht, daher wurde die Rechnung nicht ausgestellt. Bearbeiten Sie die Rechnung, prüfen Sie den Steuersatz jeder Position und speichern Sie sie.",
+    "vatRateMismatch": "Position {line} ({item}): Die Umsatzsteuerkategorie passt nicht zum Steuersatz, daher wurde die Rechnung nicht ausgestellt. Kategorie S braucht einen Satz über 0 %, alle anderen Kategorien brauchen 0 %. Klicken Sie auf Bearbeiten und ändern Sie den Steuersatz oder die Umsatzsteuerkategorie dieser Position.",
+    "vatReasonMissing": "Position {line} ({item}): Die Umsatzsteuerkategorie braucht einen Befreiungsgrund, daher wurde die Rechnung nicht ausgestellt. Klicken Sie auf Bearbeiten, wählen Sie bei dieser Position die Umsatzsteuerkategorie und geben Sie den Grund oder einen VATEX-Code ein. Damit er auf jeder Rechnung steht, kann ein Administrator ihn beim Steuersatz ergänzen.",
     "types": {
       "INVOICE": "Rechnung",
       "CREDIT_NOTE": "Gutschrift",
@@ -1543,6 +1546,44 @@
       "K": "Innergemeinschaftliche Lieferung",
       "G": "Ausfuhr in ein Drittland",
       "O": "Nicht steuerbar"
+    },
+    "notExported": "Keine UBL-Datei für diese Rechnung",
+    "issuedHint": "Eine ausgestellte Rechnung kann nicht geändert werden. Ergänzen Sie die fehlende Angabe bei der Firma, dem Produkt oder dem Steuersatz, damit spätere Rechnungen sie enthalten. Für diese Rechnung können Sie mit Duplizieren eine korrigierte Kopie ausstellen und das Original mit einer Gutschrift aufheben. Fragen Sie vorher Ihre Buchhaltung.",
+    "export": {
+      "button": "UBL exportieren",
+      "description": "Eine UBL-Datei (EN 16931) für jede in diesem Zeitraum ausgestellte Rechnung, zusammen in einer ZIP-Datei. Entwürfe sind nicht enthalten.",
+      "from": "Ausgestellt von",
+      "to": "Ausgestellt bis",
+      "submit": "ZIP herunterladen",
+      "files": "Heruntergeladene Dateien: {count}",
+      "leftOut": "Ausgelassen: {count}",
+      "empty": "In diesem Zeitraum wurden keine Rechnungen ausgestellt.",
+      "failed": "Der Export ist fehlgeschlagen. Versuchen Sie es mit einem kürzeren Zeitraum."
+    },
+    "problems": {
+      "PROFORMA": "Eine Proformarechnung ist keine Rechnung im Sinne der Umsatzsteuer und hat daher keine UBL-Datei.",
+      "DUE_DATE": "Die Rechnung hat kein Fälligkeitsdatum, obwohl ein Teil noch offen ist.",
+      "AMOUNTS": "Die gespeicherten Beträge der Rechnung passen nicht zusammen. Der Export ändert nie Beträge. Erfassen Sie diese Rechnung von Hand in Ihrer Buchhaltungssoftware.",
+      "VAT_ROUNDING": "Die Umsatzsteuer wurde je Position gerundet, und die Summe weicht zu stark von der Steuer auf den Gesamtbetrag ab. Erfassen Sie diese Rechnung von Hand in Ihrer Buchhaltungssoftware.",
+      "OVERPAID": "Die erfassten Zahlungen sind höher als der Gesamtbetrag. Die Norm kann das nicht abbilden. Erfassen Sie diese Rechnung von Hand in Ihrer Buchhaltungssoftware.",
+      "DELIVERY_COUNTRY": "Eine innergemeinschaftliche Lieferung (K) braucht das Lieferland, das NextCRM nicht speichert. Erstellen Sie diese Datei in Ihrer Buchhaltungssoftware.",
+      "MIXED_WITH_O": "Nicht steuerbare Positionen (O) können nicht mit Positionen einer anderen Umsatzsteuerkategorie in einer Datei stehen. Stellen Sie sie getrennt in Rechnung.",
+      "MIXED_REASONS": "Positionen der Kategorie {category} haben verschiedene Befreiungsgründe. Die Datei kann je Kategorie nur einen enthalten. Verwenden Sie denselben Grund oder stellen Sie sie getrennt in Rechnung.",
+      "SELLER_NAME": "Der Name Ihres Unternehmens fehlt. Ein Administrator kann ihn unter Einstellungen → Rechnungen → Einstellungen eingeben.",
+      "SELLER_COUNTRY": "Das Land Ihres Unternehmens fehlt oder wurde nicht erkannt. Ein Administrator kann den Namen oder den zweistelligen Code unter Einstellungen → Rechnungen → Einstellungen eingeben.",
+      "SELLER_VAT_ID": "Die USt-IdNr. Ihres Unternehmens fehlt. Ein Administrator kann sie unter Einstellungen → Rechnungen → Einstellungen eingeben.",
+      "SELLER_TAX_ID": "Die USt-IdNr. Ihres Unternehmens fehlt. Ein Administrator kann sie unter Einstellungen → Rechnungen → Einstellungen eingeben, oder die Steuernummer, wenn das Unternehmen keine USt-IdNr. hat.",
+      "SELLER_REG_NO": "Die Registernummer Ihres Unternehmens fehlt. Ein Administrator kann sie unter Einstellungen → Rechnungen → Einstellungen eingeben.",
+      "SELLER_VAT_PREFIX": "Die USt-IdNr. Ihres Unternehmens muss mit einem Ländercode beginnen, zum Beispiel DE. Ein Administrator kann sie unter Einstellungen → Rechnungen → Einstellungen korrigieren.",
+      "BUYER_NAME": "Die Rechnung wurde ohne den Namen des Kunden ausgestellt.",
+      "BUYER_COUNTRY": "Das Land des Kunden fehlte bei der Ausstellung der Rechnung oder wurde nicht erkannt.",
+      "BUYER_ID": "Die Steuerschuldnerschaft des Leistungsempfängers (AE) braucht die USt-IdNr. oder die Registernummer des Kunden. Bei der Ausstellung der Rechnung fehlte beides.",
+      "BUYER_VAT_PREFIX": "Die USt-IdNr. des Kunden auf dieser Rechnung beginnt nicht mit einem Ländercode, zum Beispiel DE.",
+      "LINE_NAME": "Position {line} hat keine Beschreibung.",
+      "LINE_UNIT": "Position {line} ({item}) hat keine Einheit.",
+      "LINE_CATEGORY": "Position {line} ({item}) hat keine Umsatzsteuerkategorie.",
+      "LINE_RATE": "Position {line} ({item}): Die Umsatzsteuerkategorie passt nicht zum Steuersatz.",
+      "LINE_REASON": "Position {line} ({item}) hat keinen Befreiungsgrund."
     }
   },
   "InvoicesAdminPage": {

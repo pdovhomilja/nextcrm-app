@@ -17,6 +17,7 @@ export const PARTNER_ROUTES = [
   "/sign-in",
   "/api/auth",
   "/api/invoices/*/pdf",
+  "/api/invoices/*/ubl",
   "/api/documents/*/file",
 ];
 
