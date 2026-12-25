@@ -5,6 +5,14 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.4](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.3...v1.6.4) (2026-12-25)
+
+
+### Fixed
+
+* **crm:** read the budget and expected revenue of an opportunity correctly ([#685](https://github.com/pdovhomilja/nextcrm-app/issues/685)) ([51209e9](https://github.com/pdovhomilja/nextcrm-app/commit/51209e9529942d903430e4435cc54582bad14aa6))
+* **invoices:** count both payments when two are saved at the same moment ([#683](https://github.com/pdovhomilja/nextcrm-app/issues/683)) ([f833120](https://github.com/pdovhomilja/nextcrm-app/commit/f833120055bb5e55b564c384b45f6c63efd4319c))
+
 ## [1.6.3](https://github.com/pdovhomilja/nextcrm-app/compare/v1.6.2...v1.6.3) (2026-12-24)
 
 
