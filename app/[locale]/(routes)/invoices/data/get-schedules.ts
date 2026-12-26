@@ -1,6 +1,7 @@
 import { prismadb } from "@/lib/prisma";
 import { requireAuthenticated } from "@/lib/authz";
 import { invoiceReadScopeWhere } from "@/lib/invoices/permissions";
+import { OWED } from "@/lib/invoices/owed";
 import { scheduleAmounts, type ScheduleProblem } from "@/lib/invoices/schedules";
 
 export async function getSchedules() {
@@ -28,7 +29,9 @@ export async function getScheduleById(id: string) {
       invoices: {
         where: invoiceReadScopeWhere(user),
         orderBy: { scheduledFor: "desc" },
-        include: { account: { select: { id: true, name: true } }, series: { select: { id: true, name: true } } },
+        include: {
+          account: { select: { id: true, name: true } }, series: { select: { id: true, name: true } }, creditNotes: OWED.creditNotes,
+        },
       },
     },
   });

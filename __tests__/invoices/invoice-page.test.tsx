@@ -50,7 +50,7 @@ const pageOf = async (data: object) => {
   jest.mocked(getInvoiceById).mockResolvedValue({
     id: "i1", number: "2026-1", type: "INVOICE", status: "ISSUED", currency: "EUR", pdfLanguage: null,
     billingSnapshot: { name: "Customer", street: "Long Street 5", city: "Sampletown", zip: "674 01" },
-    account: { name: "Customer" }, lineItems: [], payments: [], activity: [],
+    account: { name: "Customer" }, lineItems: [], payments: [], activity: [], creditNotes: [],
     issueDate: null, dueDate: null, taxableSupplyDate: null,
     subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
     reminderCount: 0, lastReminderAt: null, remindersPaused: false,
@@ -83,6 +83,18 @@ it("shows the panels of plugins, with buttons that belong to this invoice", asyn
   expect(getInvoicePanels).toHaveBeenLastCalledWith(expect.objectContaining({ type: "INVOICE", status: "ISSUED", createdBy: "u2" }), expect.objectContaining({ id: "u1", role: "admin" }));
   expect(html).toContain("Panel of i1");
   expect(html).toContain('{"pluginId":"gateway","invoiceId":"i1","action":"link","input":{"a":"1"},"label":"Create"}');
+});
+
+it("shows what credit notes take off, and the balance without it; as stored when one is in another currency", async () => {
+  const note = (grandTotal: string, currency = "EUR") => ({ number: "C1", currency, grandTotal });
+  const paid = { status: "PAID", grandTotal: "1210.00", paidTotal: "999.45", balanceDue: "210.55" };
+  const summary = async (data: object) =>
+    Array.from((await pageOf({ ...paid, ...data })).matchAll(/<span[^>]*>(credited|balanceDue)<\/span><span[^>]*>([^<]*)<\/span>/g), ([, label, amount]) => [label, amount]);
+
+  expect(await summary({ creditNotes: [note("200.00"), note("10.55")] })).toEqual([["credited", "€210.55 EUR"], ["balanceDue", "€0 EUR"]]);
+  expect(await summary({ status: "PARTIALLY_PAID", creditNotes: [note("100.00")] })).toEqual([["credited", "€100 EUR"], ["balanceDue", "€110.55 EUR"]]);
+  expect(await summary({ creditNotes: [note("210.55", "CZK")] })).toEqual([["balanceDue", "€210.55 EUR"]]);
+  expect(await summary({ creditNotes: [] })).toEqual([["balanceDue", "€210.55 EUR"]]);
 });
 
 it("names the invoice of a credit note, as a link only if the user may see that one", async () => {
@@ -138,7 +150,7 @@ it.each([false, true])("switches the reminders of the invoice (paused: %s)", asy
 it("shows the issue and due dates as the stored UTC day, like the list and the PDF", async () => {
   jest.mocked(getInvoiceById).mockResolvedValue({
     id: "i1", number: "2026-1", type: "INVOICE", status: "ISSUED", currency: "EUR", pdfLanguage: null,
-    billingSnapshot: { name: "Customer" }, account: { name: "Customer" }, lineItems: [], payments: [], activity: [],
+    billingSnapshot: { name: "Customer" }, account: { name: "Customer" }, lineItems: [], payments: [], activity: [], creditNotes: [],
     issueDate: new Date("2026-03-01T23:30:00.000Z"), dueDate: new Date("2026-03-15T23:30:00.000Z"), taxableSupplyDate: null,
     subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
   } as never);

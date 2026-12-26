@@ -8,11 +8,12 @@ import {
 } from "@/lib/authz";
 import { Decimal } from "decimal.js";
 import { lockInvoice, sumPayments } from "@/lib/invoices/payments";
-import { OPEN_STATUSES } from "@/lib/invoices/overdue";
+import { UNPAID_STATUSES } from "@/lib/invoices/overdue";
+import { OWED, isCovered } from "@/lib/invoices/owed";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 
-/** Payments decide these statuses. The others, as CANCELLED, were set for another reason and stay. */
-const PAYMENT_STATUSES: readonly string[] = [...OPEN_STATUSES, "OVERDUE", "PAID"];
+/** Payments and credit notes decide these statuses. The others, as CANCELLED, were set for another reason and stay. */
+const PAYMENT_STATUSES: readonly string[] = [...UNPAID_STATUSES, "PAID"];
 
 export async function deletePayment(paymentId: string) {
   let user;
@@ -43,7 +44,7 @@ export async function deletePayment(paymentId: string) {
 
     const invoice = await tx.invoices.findUniqueOrThrow({
       where: { id: payment.invoiceId },
-      select: { grandTotal: true, status: true },
+      select: { grandTotal: true, status: true, ...OWED },
     });
 
     const newPaidTotal = await sumPayments(tx, payment.invoiceId);
@@ -52,7 +53,9 @@ export async function deletePayment(paymentId: string) {
 
     let newStatus = invoice.status;
     if (PAYMENT_STATUSES.includes(invoice.status)) {
-      if (newPaidTotal.lte(0)) {
+      if (isCovered({ ...invoice, balanceDue: newBalanceDue })) {
+        newStatus = "PAID";
+      } else if (newPaidTotal.lte(0)) {
         // Revert to the most recent non-payment status
         // If it was PAID or PARTIALLY_PAID, go back to SENT or ISSUED
         if (invoice.status === "PAID" || invoice.status === "PARTIALLY_PAID") {
@@ -61,8 +64,6 @@ export async function deletePayment(paymentId: string) {
           });
           newStatus = emails > 0 ? "SENT" : "ISSUED";
         }
-      } else if (newBalanceDue.lte(0)) {
-        newStatus = "PAID";
       } else if (invoice.status !== "OVERDUE") {
         newStatus = "PARTIALLY_PAID";
       }

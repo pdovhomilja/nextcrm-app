@@ -3320,6 +3320,7 @@
     "financialSummary": "Financial Summary",
     "vat": "VAT",
     "grandTotal": "Grand Total",
+    "credited": "Credited",
     "balanceDue": "Balance Due",
     "bank": "Bank",
     "payments": "Payments",

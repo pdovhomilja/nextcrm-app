@@ -4,6 +4,7 @@ import { prismadb } from "@/lib/prisma";
 import { getUser } from "@/actions/get-user";
 import { addPaymentSchema } from "@/types/invoice";
 import { lockInvoice, recordPayment } from "@/lib/invoices/payments";
+import { OWED } from "@/lib/invoices/owed";
 import { canAddPayment, type InvoiceStatus } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
 import { serializeDecimals } from "@/lib/serialize-decimals";
@@ -16,7 +17,7 @@ export async function addPayment(raw: unknown) {
     await lockInvoice(tx, input.invoiceId);
     const invoice = await tx.invoices.findUniqueOrThrow({
       where: { id: input.invoiceId },
-      select: { id: true, status: true, createdBy: true, grandTotal: true },
+      select: { id: true, status: true, createdBy: true, grandTotal: true, ...OWED },
     });
 
     if (

@@ -3320,6 +3320,7 @@
     "financialSummary": "Finanzübersicht",
     "vat": "MwSt.",
     "grandTotal": "Gesamtbetrag",
+    "credited": "Gutgeschrieben",
     "balanceDue": "Offener Betrag",
     "bank": "Bank",
     "payments": "Zahlungen",

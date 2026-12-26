@@ -432,7 +432,7 @@ describe("Invoice lifecycle", () => {
       // 23 December + 14 days: 8 days to the 31st, and 6 more
       expect(day(issued.dueDate)).toBe("2027-01-06T00:00:00.000Z");
       const now = new Date();
-      expect(isOverdue(issued, now)).toBe(false);
+      expect(isOverdue({ ...issued, creditNotes: [] }, now)).toBe(false);
       expect(daysPastDue(new Date(issued.dueDate!), now)).toBe(-14);
       expect(reminderDayDue([7, 35], daysPastDue(new Date(issued.dueDate!), now), null)).toBeNull();
       const pdf = jest.mocked(renderInvoicePdf).mock.calls[0][0];

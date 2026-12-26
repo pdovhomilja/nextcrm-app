@@ -12,7 +12,7 @@ const YESTERDAY = "2026-02-28T00:00:00.000Z";
 // As the page passes them: Prisma decimals arrive as strings.
 const row = (fields: Record<string, unknown>) => ({
   id: "i1", number: "1", type: "INVOICE", status: "SENT", issueDate: "2026-02-01T00:00:00.000Z", dueDate: YESTERDAY,
-  grandTotal: "100", balanceDue: "100", currency: "USD", account: null, series: null, ...fields,
+  grandTotal: "100", balanceDue: "100", currency: "USD", account: null, series: null, creditNotes: [], ...fields,
 });
 
 function highlighted(fields: Record<string, unknown>, now = "2026-03-01T12:00:00Z") {
@@ -40,6 +40,9 @@ it.each<[string, Record<string, unknown>, boolean]>([
   ["a disputed one", { status: "DISPUTED" }, false],
   ["one with nothing left to pay", { balanceDue: "0.00" }, false],
   ["a marked one paid since, before the next run", { status: "OVERDUE", balanceDue: "0" }, false],
+  ["one covered by a payment and a credit note", { status: "OVERDUE", balanceDue: "60", creditNotes: [{ currency: "USD", grandTotal: "60" }] }, false],
+  ["one with a cent left after a credit note", { creditNotes: [{ currency: "USD", grandTotal: "99.99" }] }, true],
+  ["one with a credit note in another currency", { creditNotes: [{ currency: "EUR", grandTotal: "100" }] }, true],
   ["one due tomorrow", { dueDate: "2026-03-02T00:00:00.000Z" }, false],
   ["one without a due date", { dueDate: null }, false],
 ])("%s: %s", (_, fields, red) => {

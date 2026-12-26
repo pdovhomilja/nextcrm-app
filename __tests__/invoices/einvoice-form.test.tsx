@@ -119,7 +119,7 @@ it("shows what a draft takes from its tax rate, but on an issued invoice only wh
     };
     jest.mocked(getInvoiceById).mockResolvedValue({
       id: "i1", number: "1", type: "INVOICE", status, currency: "EUR", pdfLanguage: null, billingSnapshot: null,
-      account: { name: "Customer" }, lineItems: [line], payments: [], activity: [],
+      account: { name: "Customer" }, lineItems: [line], payments: [], activity: [], creditNotes: [],
       subtotal: 0, discountTotal: 0, vatTotal: 0, grandTotal: 0, paidTotal: 0, balanceDue: 0,
     } as never);
     return renderToStaticMarkup(await InvoiceDetailPage({ params: Promise.resolve({ invoiceId: "i1" }) }));

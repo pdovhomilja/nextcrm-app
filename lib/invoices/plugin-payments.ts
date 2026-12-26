@@ -56,7 +56,7 @@ export async function pluginRecordPayment(pluginId: string, input: InvoicePaymen
       await lockInvoice(tx, input.invoiceId);
       const invoice = await tx.invoices.findUnique({
         where: { id: input.invoiceId },
-        select: { id: true, type: true, status: true, grandTotal: true, paidTotal: true, ...OWED },
+        select: { id: true, status: true, grandTotal: true, paidTotal: true, ...OWED },
       });
       if (!invoice) throw new PaymentRefusedError("not_found", `Invoice not found: ${input.invoiceId}`);
       if (invoice.currency !== input.currency) {

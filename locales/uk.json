@@ -3320,6 +3320,7 @@
     "financialSummary": "Фінансовий підсумок",
     "vat": "ПДВ",
     "grandTotal": "Загальна сума",
+    "credited": "За кредит-нотами",
     "balanceDue": "Залишок до сплати",
     "bank": "Банк",
     "payments": "Платежі",

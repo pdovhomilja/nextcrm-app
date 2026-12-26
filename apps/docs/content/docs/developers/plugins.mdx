@@ -147,7 +147,7 @@ There is no delete: archive a product with `status: "ARCHIVED"`.
 
 #### Invoices and payments (SDK 0.2.8)
 
-A plugin for a payment gateway reads invoices and records the payments that arrived. It cannot change amounts, lines or the status: the paid total, the balance and the status follow from the payments, as they do for a payment recorded by hand.
+A plugin for a payment gateway reads invoices and records the payments that arrived. It cannot change amounts, lines or the status: the paid total and the balance follow from the payments, the status from the payments and the credit notes, as they do for a payment recorded by hand. So an invoice can be `PAID` with a `balanceDue` above zero.
 
 - `invoices.get(id)` and `invoices.find({ where, orderBy, take, skip })` return only `id`, `number`, `type`, `status`, `accountId`, `currency`, `grandTotal`, `paidTotal`, `balanceDue`, `amountOwed` and `dueDate`. They filter and sort only on these, except `amountOwed`, which is computed. Amounts are strings with two decimals.
 - `amountOwed` is what the customer still owes: the balance less the credit notes of the invoice, without drafts and cancelled ones. **A payment link must use `amountOwed`, never `balanceDue`**, which does not include credit notes. `null` means no payment link: nothing is owed, the invoice takes no payment, or a credit note is in another currency and the amount is not known. A link you already created must be switched off or replaced when `amountOwed` changes.

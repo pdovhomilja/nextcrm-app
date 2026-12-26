@@ -16,6 +16,7 @@ import { areRemindersOn, getInvoiceById } from "../data/get-invoices";
 import { getScheduleFrequency } from "../data/get-schedules";
 import { requireAuthenticated } from "@/lib/authz";
 import { creditedInvoice } from "@/lib/invoices/credit-note";
+import { amountOwed, credited } from "@/lib/invoices/owed";
 import { canReadInvoice } from "@/lib/invoices/permissions";
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { vatTreatment, type UnitCode } from "@/lib/invoices/einvoice";
@@ -63,6 +64,10 @@ export default async function InvoiceDetailPage({ params }: Props) {
 
   const original = creditedInvoice(invoice);
 
+  // The stored balance does not include credit notes. In another currency they are not known, so the balance stays
+  const credit = credited(invoice);
+  const balance = (credit?.gt(0) ? (amountOwed(invoice) ?? 0) : invoice.balanceDue).toString();
+
   const scheduleFrequency = invoice.scheduleId ? await getScheduleFrequency(invoice.scheduleId) : null;
 
   const panels = await getInvoicePanels(invoice, user);
@@ -86,7 +91,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
         <InvoiceActions
           invoiceId={invoice.id}
           status={invoice.status}
-          balanceDue={invoice.balanceDue.toString()}
+          balanceDue={balance}
           currency={invoice.currency}
           accountEmail={accountEmail}
           remindersPaused={showReminders ? invoice.remindersPaused : undefined}
@@ -255,10 +260,16 @@ export default async function InvoiceDetailPage({ params }: Props) {
                 {money(invoice.paidTotal.toString())}
               </span>
             </div>
+            {credit?.gt(0) && (
+              <div className="grid grid-cols-2 gap-2">
+                <span className="text-muted-foreground">{td("credited")}</span>
+                <span className="font-mono text-green-600">{money(credit)}</span>
+              </div>
+            )}
             <div className="grid grid-cols-2 gap-2 font-semibold">
               <span>{td("balanceDue")}</span>
               <span className="font-mono">
-                {money(invoice.balanceDue.toString())}
+                {money(balance)}
               </span>
             </div>
             {invoice.bankName && (
