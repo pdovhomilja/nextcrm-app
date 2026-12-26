@@ -1,0 +1,62 @@
+{
+  "panel": {
+    "title": "Online fizetés",
+    "testMode": "Teszt mód",
+    "none": "Az ügyfél kártyával fizetheti ki ezt a számlát egy Stripe-oldalon. Tartozás:",
+    "changed": "A tartozás megváltozott, a korábbi link már nem megfelelő. Jelenlegi tartozás:",
+    "amount": "Összeg:",
+    "create": "Fizetési link létrehozása",
+    "copy": "Link másolása",
+    "copied": "Másolva",
+    "hint": "Küldje el ezt a linket az ügyfélnek. Egyszer lehet vele fizetni. A befizetés 15 percen belül megjelenik a számlán.",
+    "noKey": "Előbb egy rendszergazdának meg kell adnia a Stripe-kulcsot a bővítmény beállításaiban.",
+    "created": "A fizetési link elkészült",
+    "exists": "Ennek a számlának már van fizetési linkje"
+  },
+  "error": {
+    "off": "Az online fizetés ki van kapcsolva.",
+    "busy": "Ehhez a számlához éppen készül egy fizetési link. Töltse be újra az oldalt egy kis idő múlva.",
+    "nothingOwed": "Ezen a számlán nincs tartozás, vagy egy jóváíró számla más pénznemű, és az összeg nem ismert.",
+    "amount": "A Stripe nem tudja beszedni ezt az összeget: {amount}. A pénznemet nem támogatja, vagy abban csak egész összeget fogad el.",
+    "arriving": "Az ügyfél már fizetett a korábbi linkkel. A befizetés 15 percen belül megjelenik a számlán.",
+    "stripe": "A Stripe elutasította a kérést. Az okot a rendszergazda a bővítmény naplójában találja.",
+    "stripeLater": "A Stripe nem érhető el. Próbálja újra egy kis idő múlva."
+  },
+  "link": {
+    "name": "{number} számla"
+  },
+  "reason": {
+    "mismatch": "a Stripe-nál szereplő számlaszám nem egyezik a fizetési linkkel",
+    "invalid_input": "az összeg vagy a dátum nem tárolható a számlán",
+    "not_found": "a számla már nem létezik",
+    "not_payable": "a számla nem fogad befizetést, például mert sztornózták",
+    "wrong_currency": "a számla más pénznemű",
+    "external_id_used": "ez a befizetés már szerepel egy másik számlánál vagy más összeggel"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Túlfizetés: {number} számla",
+      "text": "A(z) {number} számlára {amount} kártyás befizetés érkezett, és rögzítettük. A túlfizetés összege most {overpaid}.\n\nEllenőrizze a számlát, és szükség esetén térítse vissza a különbséget az ügyfélnek. A NextCRM magától semmit sem térít vissza.\n\nStripe-fizetés: {payment}"
+    },
+    "overpaidUnknown": {
+      "subject": "Ellenőrizze a befizetéseket: {number} számla",
+      "text": "A(z) {number} számlára {amount} kártyás befizetés érkezett, és rögzítettük. A számla egyik jóváíró számlája más pénznemű, ezért a NextCRM nem tudja megállapítani, van-e túlfizetés.\n\nEllenőrizze a számlát és a jóváíró számláit.\n\nStripe-fizetés: {payment}"
+    },
+    "refused": {
+      "subject": "Nem rögzített befizetés: {number} számla",
+      "text": "A Stripe-hoz {amount} kártyás befizetés érkezett a(z) {number} számlára, de a NextCRM nem tudta rögzíteni: {reason}.\n\nKeresse meg a befizetést a Stripe-ban, és adja hozzá kézzel a megfelelő számlához, vagy térítse vissza az ügyfélnek. A NextCRM nem próbálja újra.\n\nStripe-fizetés: {payment}"
+    },
+    "refund": {
+      "subject": "Visszatérítés: {number} számla",
+      "text": "A(z) {number} számla kártyás befizetéséből {amount} visszatérítése történt a Stripe-ban (állapot: {status}).\n\nA NextCRM-ben semmi sem változott. Szükség esetén javítsa a befizetést a számlán.\n\nStripe-fizetés: {payment}"
+    },
+    "dispute": {
+      "subject": "Vitatott befizetés: {number} számla",
+      "text": "Az ügyfél vitatja a(z) {number} számla {amount} összegű kártyás befizetését (ok: {reason}).\n\nVálaszoljon a vitára a Stripe-ban a határidő előtt. A NextCRM-ben semmi sem változott.\n\nStripe-fizetés: {payment}"
+    },
+    "failing": {
+      "subject": "A kártyás befizetések ellenőrzése nem működik",
+      "text": "A Stripe elutasítja a Stripe payments bővítmény kéréseit: {error}.\n\nAmíg ez nem oldódik meg, a befizetések lehet, hogy nem jelennek meg a számlákon. Ellenőrizze a Stripe-kulcsot és a jogosultságait a bővítmény beállításaiban. Az időközben érkező befizetéseket utólag rögzítjük."
+    }
+  }
+}

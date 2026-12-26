@@ -1,0 +1,90 @@
+---
+title: "Stripe payments"
+description: "Let customers pay an invoice by card through a Stripe payment link, and have the payment recorded on the invoice."
+---
+
+The **Stripe payments** plugin (`stripe-payments`) adds an **Online payment** panel to issued invoices. A user creates a payment link there and sends it to the customer, who pays by card on a page of Stripe. Every 15 minutes the plugin asks Stripe what was paid and records it on the invoice. NextCRM never sees card numbers.
+
+For what users do, see [Online payment by card](/docs/users/invoices#online-payment-by-card).
+
+## Before you start
+
+- **A Stripe account of the company that issues the invoices.** The money goes to that account. One NextCRM instance uses one account.
+- **Inngest must be running**, as for all scheduled jobs. Without it, payments are not recorded.
+- **Outgoing email must work**, because alerts are sent by email to all active admins. They are in English.
+
+## Create the key
+
+In the Stripe Dashboard, open **Developers → API keys**, click **Create secret key**, and assign custom permissions. Do not choose full access: the plugin takes only a restricted key, which starts with `rk_live_` or `rk_test_`. Create a key only for NextCRM and set these permissions, everything else to **None**:
+
+| Permission in the [Stripe reference](https://docs.stripe.com/keys/permissions-reference) | Access | Used to |
+|---|---|---|
+| `payment_links_write` | Write | create a payment link and switch it off |
+| `checkout_session_read` | Read | see which links were paid |
+| `charge_read` | Read | read the time of a payment, and refunds |
+| `dispute_read` | Read | read disputes |
+
+The key must not have write access to charges, refunds, payouts, or anything that moves money. The plugin only reads refunds and disputes.
+
+<Callout type="info">
+The permissions come from the Stripe reference of 26 December 2026. The plugin sends the invoice number and the amount together with the link, and Stripe creates a price and a product from them. The reference does not say whether that needs more than `payment_links_write`. If it does, creating a link fails and the plugin log names the missing permission when Stripe does. Try it with a test key first.
+</Callout>
+
+## Set up the plugin
+
+<Steps>
+<Step>
+Open **Administration → Plugins → Stripe payments**, enter the key in `apiKey`, and install the plugin. You can also install it without a key and add the key later.
+</Step>
+<Step>
+Turn on `enabled` and click **Save settings**. After the installation it is off, and nobody sees the panel.
+</Step>
+</Steps>
+
+| Setting | Default | Effect |
+|---|---|---|
+| `enabled` | off | Users can create payment links. When you turn it off, existing links are switched off by the next check, and payments that already arrived are still recorded. |
+| `apiKey` (secret) | none | The restricted Stripe key. It is stored encrypted and is never shown again, logged, or sent by email. |
+
+### Try it in test mode
+
+With a key that starts with `rk_test_`, the panel shows **Test mode** and customers cannot pay real money. Pay the link with the [test card](https://docs.stripe.com/testing) `4242 4242 4242 4242`.
+
+<Callout type="warn">
+A test payment is recorded on the invoice like a real one. Use a test invoice, or a separate test instance.
+</Callout>
+
+To go live, replace the key with one that starts with `rk_live_`. Links of test mode are then ignored, and users create new ones.
+
+When you replace a key, use one of the same Stripe account. The plugin cannot see the links of another account, so payments with them would not be recorded.
+
+## How payments are recorded
+
+- The link asks for the amount owed: the total less payments and credit notes. It can be paid once, and only by card (including Apple Pay and Google Pay, if they are on in Stripe).
+- A payment is recorded only when Stripe reports it as paid, with the method **Card** and the Stripe number (`pi_…`) as its reference. It is recorded once. If an admin deletes it, the plugin does not add it again.
+- When the amount owed changes or the invoice is cancelled, the next check switches the link off. Until then, up to 15 minutes, a customer can still pay the old amount. The plugin keeps watching a link that is off until nobody can be on its payment page any more, so such a payment is recorded too, and you get an alert if the invoice is overpaid.
+- Stripe's fee is not on the invoice. The invoice is paid in full, and the fee belongs in your accounting.
+- The panel offers no link for an amount Stripe cannot charge, such as part of a yen, or in a currency with three decimals. Stripe also has a [smallest amount](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts), for example 0.50 EUR or 15 CZK: for less, creating the link fails.
+
+Do not switch a link on again in Stripe, and do not change its metadata there. A payment whose invoice number does not match is not recorded, and you get an alert.
+
+## Alerts
+
+Each alert is sent once, to all active admins. If no email can be sent, the next check tries again.
+
+| Subject | What happened | What to do |
+|---|---|---|
+| Invoice … is overpaid | The payment was recorded, and the invoice now has more payments and credit notes than its total. Often the customer also paid by bank transfer. | Compare the payments on the invoice. Return the difference in Stripe or by bank transfer, then correct the payments on the invoice. |
+| Check the payments of invoice … | The payment was recorded. A credit note is in another currency, so NextCRM cannot tell whether too much was paid. | Compare the invoice with its credit notes yourself. |
+| Payment for invoice … was not recorded | The money arrived at Stripe, but the invoice does not take it, for example because it was cancelled. The email gives the reason. NextCRM does not try again. | Find the payment in Stripe by the number in the email. Add it to the right invoice with **Add Payment**, or refund it in Stripe. |
+| Refund for invoice … | Somebody returned money in Stripe. Nothing changed in NextCRM. | If the invoice should be open again, delete the payment on it. After a refund of a part, add a payment for the rest. |
+| Disputed payment for invoice … | The customer disputes the payment with his bank. Nothing changed in NextCRM. | Answer the dispute in Stripe before its deadline. If you lose it, delete the payment on the invoice. |
+| Card payments are not being checked | Stripe refuses the key, a permission is missing, or a link belongs to another account. | Check the key and its permissions. Payments made in the meantime are recorded once the check works again. You get this alert again only if it fails again later. |
+
+A short outage of Stripe or the network sends no alert: the next check tries again. The plugin log lists every failure.
+
+## Disable and uninstall
+
+**Disable** on the plugin page stops the check completely, but the links stay active in Stripe. Customers can still pay, and their payments are recorded only after you enable the plugin again. To stop online payments, turn off the setting `enabled` instead.
+
+**Uninstall** switches off all links in Stripe and deletes what the plugin remembers. Recorded payments stay. Turn off `enabled` a day before you uninstall, so that no customer is still paying: payments that arrive after the plugin was removed are not recorded.

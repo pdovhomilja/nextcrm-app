@@ -1,0 +1,62 @@
+{
+  "panel": {
+    "title": "Nettbetaling",
+    "testMode": "Testmodus",
+    "none": "Kunden kan betale denne fakturaen med kort på en Stripe-side. Skyldig beløp:",
+    "changed": "Det skyldige beløpet er endret, så den forrige lenken passer ikke lenger. Skyldig nå:",
+    "amount": "Beløp:",
+    "create": "Opprett betalingslenke",
+    "copy": "Kopier lenke",
+    "copied": "Kopiert",
+    "hint": "Send denne lenken til kunden. Den kan betales én gang. Betalingen vises på fakturaen innen 15 minutter.",
+    "noKey": "En administrator må først legge inn Stripe-nøkkelen i innstillingene for programtillegget.",
+    "created": "Betalingslenken er opprettet",
+    "exists": "Denne fakturaen har allerede en betalingslenke"
+  },
+  "error": {
+    "off": "Nettbetaling er slått av.",
+    "busy": "En betalingslenke for denne fakturaen opprettes akkurat nå. Last inn siden på nytt om litt.",
+    "nothingOwed": "Det er ikke noe å betale på denne fakturaen, eller en kreditnota er i en annen valuta og beløpet er ukjent.",
+    "amount": "Stripe kan ikke belaste {amount}: valutaen støttes ikke, eller bare hele beløp godtas.",
+    "arriving": "Kunden har allerede betalt med den forrige lenken. Betalingen vises på fakturaen innen 15 minutter.",
+    "stripe": "Stripe avviste forespørselen. En administrator finner årsaken i loggen for programtillegget.",
+    "stripeLater": "Fikk ikke kontakt med Stripe. Prøv igjen om litt."
+  },
+  "link": {
+    "name": "Faktura {number}"
+  },
+  "reason": {
+    "mismatch": "fakturanummeret hos Stripe stemmer ikke med betalingslenken",
+    "invalid_input": "beløpet eller datoen kan ikke lagres på en faktura",
+    "not_found": "fakturaen finnes ikke lenger",
+    "not_payable": "fakturaen tar ikke imot betaling, for eksempel fordi den er kansellert",
+    "wrong_currency": "fakturaen er i en annen valuta",
+    "external_id_used": "denne betalingen er allerede registrert med en annen faktura eller et annet beløp"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Faktura {number} er overbetalt",
+      "text": "En kortbetaling på {amount} kom inn for faktura {number} og ble registrert. Fakturaen er nå overbetalt med {overpaid}.\n\nKontroller fakturaen og betal tilbake differansen til kunden ved behov. NextCRM betaler ikke tilbake noe av seg selv.\n\nStripe-betaling: {payment}"
+    },
+    "overpaidUnknown": {
+      "subject": "Kontroller betalingene for faktura {number}",
+      "text": "En kortbetaling på {amount} kom inn for faktura {number} og ble registrert. En kreditfaktura til fakturaen er i en annen valuta, så NextCRM kan ikke avgjøre om fakturaen er overbetalt.\n\nKontroller fakturaen og kreditnotaene.\n\nStripe-betaling: {payment}"
+    },
+    "refused": {
+      "subject": "Betalingen for faktura {number} ble ikke registrert",
+      "text": "En kortbetaling på {amount} kom inn hos Stripe for faktura {number}, men NextCRM kunne ikke registrere den: {reason}.\n\nFinn betalingen i Stripe og legg den til på riktig faktura for hånd, eller betal den tilbake til kunden. NextCRM prøver ikke igjen.\n\nStripe-betaling: {payment}"
+    },
+    "refund": {
+      "subject": "Tilbakebetaling for faktura {number}",
+      "text": "{amount} av en kortbetaling for faktura {number} ble tilbakebetalt i Stripe (status: {status}).\n\nIngenting ble endret i NextCRM. Rett betalingen på fakturaen ved behov.\n\nStripe-betaling: {payment}"
+    },
+    "dispute": {
+      "subject": "Omstridt betaling for faktura {number}",
+      "text": "Kunden bestrider en kortbetaling på {amount} for faktura {number} (årsak: {reason}).\n\nSvar på tvisten i Stripe før fristen. Ingenting ble endret i NextCRM.\n\nStripe-betaling: {payment}"
+    },
+    "failing": {
+      "subject": "Kortbetalinger blir ikke kontrollert",
+      "text": "Stripe avviser forespørslene fra programtillegget Stripe payments: {error}.\n\nBetalinger vises kanskje ikke på fakturaene før dette er rettet. Kontroller Stripe-nøkkelen og tillatelsene i innstillingene for programtillegget. Betalinger som kommer inn i mellomtiden, registreres etterpå."
+    }
+  }
+}

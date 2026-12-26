@@ -1,0 +1,62 @@
+{
+  "panel": {
+    "title": "Online platba",
+    "testMode": "Testovací režim",
+    "none": "Zákazník může fakturu zaplatit kartou na stránce Stripe. Dlužná částka:",
+    "changed": "Dlužná částka se změnila, předchozí odkaz už neodpovídá. Nyní zbývá zaplatit:",
+    "amount": "Částka:",
+    "create": "Vytvořit platební odkaz",
+    "copy": "Kopírovat odkaz",
+    "copied": "Zkopírováno",
+    "hint": "Odkaz pošlete zákazníkovi. Zaplatit jím jde jednou. Platba se u faktury objeví do 15 minut.",
+    "noKey": "Správce musí nejdřív zadat klíč Stripe v nastavení pluginu.",
+    "created": "Platební odkaz je vytvořený",
+    "exists": "Tato faktura už platební odkaz má"
+  },
+  "error": {
+    "off": "Online platby jsou vypnuté.",
+    "busy": "Platební odkaz pro tuto fakturu se právě vytváří. Za chvíli stránku načtěte znovu.",
+    "nothingOwed": "Na faktuře není co platit, nebo je dobropis v jiné měně a částka není známá.",
+    "amount": "Stripe nemůže přijmout {amount}: tuto měnu nepodporuje, nebo v ní bere jen celé částky.",
+    "arriving": "Zákazník už zaplatil předchozím odkazem. Platba se u faktury objeví do 15 minut.",
+    "stripe": "Stripe požadavek odmítl. Důvod najde správce v záznamu pluginu.",
+    "stripeLater": "Stripe není dostupný. Zkuste to za chvíli znovu."
+  },
+  "link": {
+    "name": "Faktura {number}"
+  },
+  "reason": {
+    "mismatch": "číslo faktury ve Stripe nesouhlasí s platebním odkazem",
+    "invalid_input": "částku nebo datum nelze u faktury uložit",
+    "not_found": "faktura už neexistuje",
+    "not_payable": "faktura nepřijímá platby, například protože byla stornována",
+    "wrong_currency": "faktura je v jiné měně",
+    "external_id_used": "tato platba je už zapsaná u jiné faktury nebo s jinou částkou"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Faktura {number} je přeplacená",
+      "text": "K faktuře {number} přišla platba kartou {amount} a byla zapsána. Faktura je teď přeplacená o {overpaid}.\n\nZkontrolujte fakturu a rozdíl případně vraťte zákazníkovi. NextCRM sám nic nevrací.\n\nPlatba ve Stripe: {payment}"
+    },
+    "overpaidUnknown": {
+      "subject": "Zkontrolujte platby faktury {number}",
+      "text": "K faktuře {number} přišla platba kartou {amount} a byla zapsána. Dobropis k této faktuře je v jiné měně, takže NextCRM nepozná, jestli je faktura přeplacená.\n\nZkontrolujte fakturu a její dobropisy.\n\nPlatba ve Stripe: {payment}"
+    },
+    "refused": {
+      "subject": "Platba faktury {number} nebyla zapsána",
+      "text": "Do Stripe přišla platba kartou {amount} za fakturu {number}, ale NextCRM ji nemohl zapsat: {reason}.\n\nNajděte platbu ve Stripe a ručně ji přidejte ke správné faktuře, nebo ji vraťte zákazníkovi. NextCRM to znovu zkoušet nebude.\n\nPlatba ve Stripe: {payment}"
+    },
+    "refund": {
+      "subject": "Vrácení peněz k faktuře {number}",
+      "text": "Z platby kartou za fakturu {number} bylo ve Stripe vráceno {amount} (stav: {status}).\n\nV NextCRM se nic nezměnilo. Platbu u faktury případně opravte.\n\nPlatba ve Stripe: {payment}"
+    },
+    "dispute": {
+      "subject": "Reklamovaná platba faktury {number}",
+      "text": "Zákazník reklamuje platbu kartou {amount} za fakturu {number} (důvod: {reason}).\n\nNa reklamaci odpovězte ve Stripe před termínem. V NextCRM se nic nezměnilo.\n\nPlatba ve Stripe: {payment}"
+    },
+    "failing": {
+      "subject": "Platby kartou se nekontrolují",
+      "text": "Stripe odmítá požadavky pluginu Stripe payments: {error}.\n\nDokud se to nevyřeší, platby se u faktur nemusí objevit. Zkontrolujte klíč Stripe a jeho oprávnění v nastavení pluginu. Platby, které mezitím přijdou, se zapíšou dodatečně."
+    }
+  }
+}

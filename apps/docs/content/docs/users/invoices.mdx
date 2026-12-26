@@ -234,6 +234,26 @@ Optionally add a **Reference** (for example the transaction ID) and a **Note**. 
 
 The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section. A plugin can record payments too: **Activity** then shows its name, and **Reference** the number the payment has at the payment gateway.
 
+### Online payment by card
+
+If your administrator has set up [Stripe payments](/docs/admins/plugins/stripe-payments), an issued invoice has an **Online payment** panel. You see it on invoices you may add a payment to, while something is owed.
+
+<Steps>
+<Step>
+Click **Create payment link**. The link asks for exactly what the customer still owes: payments and credit notes are taken off.
+</Step>
+<Step>
+Click **Copy link** and send it to the customer, for example by email. NextCRM does not send it.
+</Step>
+<Step>
+The customer pays by card on a page of Stripe. Within 15 minutes the payment appears under **Payments**, and the status changes.
+</Step>
+</Steps>
+
+Each invoice has one link at a time, and it can be paid once. If the amount owed changes, for example after a bank transfer or a credit note, the old link is switched off within 15 minutes. Click **Create payment link** again to get one for the new amount; this switches the old one off at once. If the customer has just paid the old link, a message says so and no new link is created.
+
+There is no link when nothing is owed, or when a credit note is in another currency, because the amount is not known then. If Stripe does not support the currency or the amount, the panel or a message says so.
+
 ### Delete a payment
 
 An admin can remove a payment that was entered by mistake: in the **Payments** section, click the bin next to it and confirm. **Balance Due** and the status follow from the payments that are left:

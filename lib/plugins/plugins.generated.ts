@@ -36,10 +36,20 @@ import public_registry_ares_nb from "@/plugins/registry-ares/messages/nb.json";
 import public_registry_ares_ar from "@/plugins/registry-ares/messages/ar.json";
 import public_registry_ares_sv from "@/plugins/registry-ares/messages/sv.json";
 import public_registry_ares_hu from "@/plugins/registry-ares/messages/hu.json";
+import public_stripe_payments from "@/plugins/stripe-payments/plugin";
+import public_stripe_payments_en from "@/plugins/stripe-payments/messages/en.json";
+import public_stripe_payments_cz from "@/plugins/stripe-payments/messages/cz.json";
+import public_stripe_payments_de from "@/plugins/stripe-payments/messages/de.json";
+import public_stripe_payments_uk from "@/plugins/stripe-payments/messages/uk.json";
+import public_stripe_payments_nb from "@/plugins/stripe-payments/messages/nb.json";
+import public_stripe_payments_ar from "@/plugins/stripe-payments/messages/ar.json";
+import public_stripe_payments_sv from "@/plugins/stripe-payments/messages/sv.json";
+import public_stripe_payments_hu from "@/plugins/stripe-payments/messages/hu.json";
 
 export const generatedPlugins: GeneratedPluginEntry[] = [
   { source: "public", definition: public_account_protection, messages: { en: public_account_protection_en, cz: public_account_protection_cz, de: public_account_protection_de, uk: public_account_protection_uk, nb: public_account_protection_nb, ar: public_account_protection_ar, sv: public_account_protection_sv, hu: public_account_protection_hu } },
   { source: "public", definition: public_odoo_connector, messages: { en: public_odoo_connector_en, cz: public_odoo_connector_cz, de: public_odoo_connector_de, uk: public_odoo_connector_uk, nb: public_odoo_connector_nb, ar: public_odoo_connector_ar, sv: public_odoo_connector_sv, hu: public_odoo_connector_hu } },
   { source: "public", definition: public_oxo_erp_connector, messages: { en: public_oxo_erp_connector_en, cz: public_oxo_erp_connector_cz, de: public_oxo_erp_connector_de, uk: public_oxo_erp_connector_uk, nb: public_oxo_erp_connector_nb, ar: public_oxo_erp_connector_ar, sv: public_oxo_erp_connector_sv, hu: public_oxo_erp_connector_hu } },
   { source: "public", definition: public_registry_ares, messages: { en: public_registry_ares_en, cz: public_registry_ares_cz, de: public_registry_ares_de, uk: public_registry_ares_uk, nb: public_registry_ares_nb, ar: public_registry_ares_ar, sv: public_registry_ares_sv, hu: public_registry_ares_hu } },
+  { source: "public", definition: public_stripe_payments, messages: { en: public_stripe_payments_en, cz: public_stripe_payments_cz, de: public_stripe_payments_de, uk: public_stripe_payments_uk, nb: public_stripe_payments_nb, ar: public_stripe_payments_ar, sv: public_stripe_payments_sv, hu: public_stripe_payments_hu } },
 ];

@@ -1,0 +1,62 @@
+{
+  "panel": {
+    "title": "Online payment",
+    "testMode": "Test mode",
+    "none": "The customer can pay this invoice by card on a Stripe page. Amount owed:",
+    "changed": "The amount owed has changed, so the previous link no longer fits. Amount owed now:",
+    "amount": "Amount:",
+    "create": "Create payment link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "hint": "Send this link to the customer. It can be paid once. The payment appears on the invoice within 15 minutes.",
+    "noKey": "An administrator has to enter the Stripe key in the plugin settings first.",
+    "created": "Payment link created",
+    "exists": "This invoice already has a payment link"
+  },
+  "error": {
+    "off": "Online payments are switched off.",
+    "busy": "A payment link for this invoice is just being created. Reload the page in a moment.",
+    "nothingOwed": "Nothing is owed on this invoice, or a credit note is in another currency and the amount is not known.",
+    "amount": "Stripe cannot charge {amount}: it does not support this currency, or it takes only whole amounts in it.",
+    "arriving": "The customer has already paid with the previous link. The payment appears on the invoice within 15 minutes.",
+    "stripe": "Stripe refused the request. An administrator finds the reason in the plugin log.",
+    "stripeLater": "Stripe could not be reached. Try again in a moment."
+  },
+  "link": {
+    "name": "Invoice {number}"
+  },
+  "reason": {
+    "mismatch": "the invoice number at Stripe does not match the payment link",
+    "invalid_input": "the amount or date cannot be stored on an invoice",
+    "not_found": "the invoice no longer exists",
+    "not_payable": "the invoice takes no payment, for example because it was cancelled",
+    "wrong_currency": "the invoice is in another currency",
+    "external_id_used": "this payment is already recorded with another invoice or amount"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Invoice {number} is overpaid",
+      "text": "A card payment of {amount} arrived for invoice {number} and was recorded. The invoice is now overpaid by {overpaid}.\n\nCheck the invoice and return the difference to the customer if needed. NextCRM returns nothing by itself.\n\nStripe payment: {payment}"
+    },
+    "overpaidUnknown": {
+      "subject": "Check the payments of invoice {number}",
+      "text": "A card payment of {amount} arrived for invoice {number} and was recorded. A credit note of this invoice is in another currency, so NextCRM cannot tell whether the invoice is overpaid.\n\nCheck the invoice and its credit notes.\n\nStripe payment: {payment}"
+    },
+    "refused": {
+      "subject": "Payment for invoice {number} was not recorded",
+      "text": "A card payment of {amount} arrived at Stripe for invoice {number}, but NextCRM could not record it: {reason}.\n\nFind the payment in Stripe, then add it to the right invoice by hand or return it to the customer. NextCRM will not try again.\n\nStripe payment: {payment}"
+    },
+    "refund": {
+      "subject": "Refund for invoice {number}",
+      "text": "{amount} of a card payment for invoice {number} was refunded in Stripe (status: {status}).\n\nNothing was changed in NextCRM. Correct the payment on the invoice if needed.\n\nStripe payment: {payment}"
+    },
+    "dispute": {
+      "subject": "Disputed payment for invoice {number}",
+      "text": "The customer disputes a card payment of {amount} for invoice {number} (reason: {reason}).\n\nAnswer the dispute in Stripe before its deadline. Nothing was changed in NextCRM.\n\nStripe payment: {payment}"
+    },
+    "failing": {
+      "subject": "Card payments are not being checked",
+      "text": "Stripe refuses the requests of the Stripe payments plugin: {error}.\n\nPayments may not appear on invoices until this is fixed. Check the Stripe key and its permissions in the plugin settings. Payments that arrive in the meantime are recorded afterwards."
+    }
+  }
+}
