@@ -2,6 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import { requireAuthenticated } from "@/lib/authz";
 import { invoiceReadScopeWhere } from "@/lib/invoices/permissions";
 import { summarizeInvoiceAging } from "@/lib/invoices/aging";
+import { OWED } from "@/lib/invoices/owed";
 import { OPEN_STATUSES, OVERDUE_TYPE } from "@/lib/invoices/overdue";
 
 export async function getInvoices() {
@@ -26,7 +27,7 @@ export async function getInvoiceById(id: string) {
         include: { product: true, taxRate: true },
         orderBy: { position: "asc" },
       },
-      payments: { orderBy: { paidAt: "desc" } },
+      payments: { where: { deletedAt: null }, orderBy: { paidAt: "desc" } },
       activity: {
         include: { actor: { select: { name: true } } },
         orderBy: { createdAt: "desc" },
@@ -34,6 +35,7 @@ export async function getInvoiceById(id: string) {
       attachments: true,
       account: true,
       series: true,
+      creditNotes: OWED.creditNotes,
       originalInvoice: { select: { id: true, type: true, number: true, status: true, createdBy: true } },
     },
   });

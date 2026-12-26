@@ -1,6 +1,7 @@
 import type { AppRole } from "@/lib/authz";
 import { isManagerOrAdmin } from "@/lib/authz/roles";
 import { partnerVisibleAccountWhere } from "@/lib/authz/scopes/partner";
+import { amountOwed, type OwedInvoice } from "@/lib/invoices/owed";
 import { NO_ROWS } from "@/lib/authz/scopes/unhandled-role";
 
 export type InvoiceStatus =
@@ -55,6 +56,18 @@ const PAYMENT_ALLOWED: ReadonlySet<InvoiceStatus> = new Set<InvoiceStatus>([
 export function canAddPayment(invoice: InvoiceCtx, user: UserCtx): boolean {
   if (!PAYMENT_ALLOWED.has(invoice.status)) return false;
   return isOwnerOrPrivileged(invoice, user);
+}
+
+// Money that arrived is a fact, so a plugin also records it on an invoice that is already paid.
+export function takesPluginPayment(invoice: { type: string; status: InvoiceStatus }): boolean {
+  return invoice.type !== "CREDIT_NOTE" && (PAYMENT_ALLOWED.has(invoice.status) || invoice.status === "PAID");
+}
+
+export type PanelInvoice = InvoiceCtx & { type: string } & OwedInvoice;
+
+// The panels plugins put on an invoice are about paying it, and their actions follow the same rule.
+export function canUseInvoicePanels(invoice: PanelInvoice, user: UserCtx): boolean {
+  return takesPluginPayment(invoice) && canAddPayment(invoice, user) && amountOwed(invoice) !== null;
 }
 
 // Reminders matter only while the invoice can still be paid.

@@ -81,6 +81,12 @@ function assertFilter(value: unknown, allowed: Set<string>): void {
   }
 }
 
+function safeArgs({ where, orderBy, take, skip }: FindArgs = {}, allowed: Set<string>) {
+  assertFilter(where, allowed);
+  assertFilter(orderBy, allowed);
+  return { where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip };
+}
+
 export function createDataApi(pluginId: string, permissions: Permission[]): DataApi {
   const need = (p: Permission) => {
     if (!permissions.includes(p)) throw new PluginPermissionError(pluginId, p);
@@ -94,13 +100,9 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
       const args = model === "users" ? { where: { id }, omit: { password: true } } : { where: { id } };
       return (await (await db())[model].findUnique(args)) as RecordData | null;
     },
-    async find(args: FindArgs = {}) {
+    async find(args?: FindArgs) {
       need(perm);
-      const { where, orderBy, take, skip } = args;
-      const allowed = scalarFields(model);
-      assertFilter(where, allowed);
-      assertFilter(orderBy, allowed);
-      const safe = { where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip };
+      const safe = safeArgs(args, scalarFields(model));
       return (await (await db())[model].findMany(model === "users" ? { ...safe, omit: { password: true } } : safe)) as RecordData[];
     },
   });
@@ -164,6 +166,27 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
         const row = (await runAsActor({ type: "plugin", pluginId }, () => pluginUpdateOrder(pluginId, id, data))) as unknown as RecordData;
         await emitSaved(pluginId, "crm_Orders", id);
         return row;
+      },
+    },
+    invoices: {
+      async get(id) {
+        need("invoices:read");
+        const { prismadb } = await import("@/lib/prisma");
+        const { INVOICE_SELECT, invoiceRecord } = await import("@/lib/invoices/plugin-payments");
+        const row = await prismadb.invoices.findUnique({ where: { id }, select: INVOICE_SELECT });
+        return row && invoiceRecord(row);
+      },
+      async find(args) {
+        need("invoices:read");
+        const { prismadb } = await import("@/lib/prisma");
+        const { INVOICE_FIELDS, INVOICE_SELECT, invoiceRecord } = await import("@/lib/invoices/plugin-payments");
+        const rows = await prismadb.invoices.findMany({ ...safeArgs(args, new Set(Object.keys(INVOICE_FIELDS))), select: INVOICE_SELECT });
+        return rows.map(invoiceRecord);
+      },
+      async recordPayment(payment) {
+        need("payments:create");
+        const { pluginRecordPayment } = await import("@/lib/invoices/plugin-payments");
+        return runAsActor({ type: "plugin", pluginId }, () => pluginRecordPayment(pluginId, payment));
       },
     },
     activities: {

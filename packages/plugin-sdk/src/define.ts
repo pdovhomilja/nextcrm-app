@@ -31,10 +31,10 @@ export function definePlugin<S extends z.ZodObject<any>, K extends z.ZodObject<a
   }
 
   const ext: PluginExtensions = {
-    rules: [], afters: [], events: [], crons: [], accountTabs: [], accountPanels: [], orderPanels: [], productPanels: [],
-    pages: [], adminSections: [], adminActions: [], pageActions: [], companyRegistries: [],
+    rules: [], afters: [], events: [], crons: [], accountTabs: [], accountPanels: [], orderPanels: [], productPanels: [], invoicePanels: [],
+    pages: [], adminSections: [], adminActions: [], pageActions: [], invoiceActions: [], companyRegistries: [],
   };
-  const ids = { cron: new Set<string>(), event: new Set<string>(), tab: new Set<string>(), panel: new Set<string>(), orderPanel: new Set<string>(), productPanel: new Set<string>(), page: new Set<string>(), adminAction: new Set<string>(), pageAction: new Set<string>() };
+  const ids = { cron: new Set<string>(), event: new Set<string>(), tab: new Set<string>(), panel: new Set<string>(), orderPanel: new Set<string>(), productPanel: new Set<string>(), invoicePanel: new Set<string>(), page: new Set<string>(), adminAction: new Set<string>(), pageAction: new Set<string>(), invoiceAction: new Set<string>() };
 
   const x: ExtensionBuilder<z.infer<S>, z.infer<K>> = {
     rule: (entity, operation, handler, options) =>
@@ -46,6 +46,7 @@ export function definePlugin<S extends z.ZodObject<any>, K extends z.ZodObject<a
     accountPanel: (panel) => { unique(ids.panel, panel.id, "Duplicate account panel id"); ext.accountPanels.push({ ...panel, roles: panel.roles ?? ALL_ROLES }); },
     orderPanel: (panel) => { unique(ids.orderPanel, panel.id, "Duplicate order panel id"); ext.orderPanels.push({ ...panel, roles: panel.roles ?? ALL_ROLES }); },
     productPanel: (panel) => { unique(ids.productPanel, panel.id, "Duplicate product panel id"); ext.productPanels.push({ ...panel, roles: panel.roles ?? ALL_ROLES }); },
+    invoicePanel: (panel) => { unique(ids.invoicePanel, panel.id, "Duplicate invoice panel id"); ext.invoicePanels.push(panel); },
     page: (page) => { unique(ids.page, page.path, "Duplicate page path"); ext.pages.push({ ...page, roles: page.roles ?? ALL_ROLES }); },
     adminSection: (component) => ext.adminSections.push(component),
     adminAction: (action) => { unique(ids.adminAction, action.id, "Duplicate admin action id"); ext.adminActions.push(action); },
@@ -54,6 +55,7 @@ export function definePlugin<S extends z.ZodObject<any>, K extends z.ZodObject<a
       unique(ids.pageAction, action.id, "Duplicate page action id");
       ext.pageActions.push(action);
     },
+    invoiceAction: (action) => { unique(ids.invoiceAction, action.id, "Duplicate invoice action id"); ext.invoiceActions.push(action); },
     companyRegistry: (provider) => ext.companyRegistries.push(provider),
   };
   manifest.extensions(x);

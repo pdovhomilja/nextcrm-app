@@ -2103,10 +2103,17 @@ model Invoice_Payments {
   method      String?
   reference   String?
   note        String?
-  createdBy   String   @db.Uuid
-  createdByUser Users  @relation("InvoicePaymentCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict)
+  /// The user or the plugin that recorded it: exactly one is set (CHECK in the database)
+  createdBy   String?  @db.Uuid
+  createdByUser Users? @relation("InvoicePaymentCreatedBy", fields: [createdBy], references: [id], onDelete: Restrict)
+  pluginId    String?
+  /// The plugin's own number of the payment, such as the one of the payment gateway. Set for every plugin payment
+  externalId  String?
   createdAt   DateTime @default(now())
+  /// Plugin payments only: the row stays, so that the plugin does not record the payment again
+  deletedAt   DateTime?
 
+  @@unique([pluginId, externalId])
   @@index([invoiceId])
 }
 

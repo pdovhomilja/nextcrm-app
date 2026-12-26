@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "En regel fra et programtillegg er utilgjengelig. Endringen ble ikke lagret.",
     "sectionUnavailable": "Denne delen fra programtillegget er utilgjengelig.",
+    "actionFailed": "Handlingen mislyktes. Prøv igjen senere, eller be en administrator om å se i loggen til programtillegget.",
     "loadFromRegistry": "Hent fra registeret",
     "registryNotFound": "Fant ikke bedriften i registeret.",
     "checkVat": "Kontroller MVA-nummer",

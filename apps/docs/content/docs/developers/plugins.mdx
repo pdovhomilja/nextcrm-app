@@ -14,7 +14,7 @@ For a step-by-step example, see [Build a plugin](/docs/developers/plugin-tutoria
 - **One public API.** Plugins import only `@nextcrm/plugin-sdk` (in `packages/plugin-sdk`). The core never imports plugin code except through the generated registry.
 - **No database tables.** Plugins keep state in a key-value store backed by the core `PluginData` table.
 
-SDK version: `0.1.1` (`SDK_VERSION` in `packages/plugin-sdk/src/version.ts`).
+SDK version: `0.2.8` (`SDK_VERSION` in `packages/plugin-sdk/src/version.ts`).
 
 ## Repository layout
 
@@ -88,6 +88,8 @@ The SDK re-exports `z` from zod. Use it so your schemas match the host's zod ver
 | --- | --- |
 | `accounts:read`, `contacts:read`, `leads:read`, `opportunities:read` | `get` and `find` on that entity in `ctx.data` |
 | `accounts:write`, `contacts:write`, `leads:write`, `opportunities:write` | `create` and `update` on that entity |
+| `invoices:read` | `ctx.data.invoices.get` and `find` |
+| `payments:create` | `ctx.data.invoices.recordPayment` |
 | `activities:read` | `ctx.data.activities.find` and `findForRecord` |
 | `users:read` | `ctx.data.users.get` and `find` (never returns the password hash) |
 | `products:read` | `ctx.data.products.get`, `find` and `findExternal`; `ctx.data.prices.get` |
@@ -142,6 +144,34 @@ A plugin that syncs a catalog from another system writes only **external** rows,
 - `prices.get({ priceListId, productId, quantity })` prices a product with the CRM's pricing engine and returns `{ price, currency, ruleId }`.
 
 There is no delete: archive a product with `status: "ARCHIVED"`.
+
+#### Invoices and payments (SDK 0.2.8)
+
+A plugin for a payment gateway reads invoices and records the payments that arrived. It cannot change amounts, lines or the status: the paid total, the balance and the status follow from the payments, as they do for a payment recorded by hand.
+
+- `invoices.get(id)` and `invoices.find({ where, orderBy, take, skip })` return only `id`, `number`, `type`, `status`, `accountId`, `currency`, `grandTotal`, `paidTotal`, `balanceDue`, `amountOwed` and `dueDate`. They filter and sort only on these, except `amountOwed`, which is computed. Amounts are strings with two decimals.
+- `amountOwed` is what the customer still owes: the balance less the credit notes of the invoice, without drafts and cancelled ones. **A payment link must use `amountOwed`, never `balanceDue`**, which does not include credit notes. `null` means no payment link: nothing is owed, the invoice takes no payment, or a credit note is in another currency and the amount is not known. A link you already created must be switched off or replaced when `amountOwed` changes.
+- `invoices.recordPayment({ invoiceId, externalId, amount, currency, paidAt, method })` returns `{ status, paymentId, overpaid }`. `externalId` is the payment's number at the gateway, at most 255 characters. `amount` is more than 0, in plain digits with at most two decimals (`1210.5` or `"1210.50"`), not in cents. `paidAt` is a `Date` from 2000 to tomorrow: a gateway that sends seconds needs `new Date(seconds * 1000)`.
+
+| `status` | Meaning |
+| --- | --- |
+| `recorded` | The payment was added. The invoice history shows the plugin's name as its author. |
+| `already_recorded` | This plugin recorded that `externalId` before, with the same invoice and amount. Nothing was written, so a job can safely report the same payment again. Calls at the same moment also write one payment. |
+| `deleted` | The payment was recorded and an admin deleted it since. Nothing was written. Do not try to add it another way. |
+
+`overpaid` is by how much the payments and credit notes of the invoice are more than its total by now, `"0.00"` when they are not. It is `null` when a credit note is in another currency, because the amount is not known then. A payment on an invoice that is already paid or credited is recorded, because the money did arrive: alert an admin whenever `overpaid` is not `"0.00"`, so also when it is `null`. `already_recorded` returns it too, so an alert is not lost when a job stops halfway; remember in the store which ones you sent.
+
+When the payment cannot be recorded, the call throws a `PaymentRefusedError` and writes nothing. Trying again will not help, so alert a person. Its `code` says why:
+
+| `code` | Reason |
+| --- | --- |
+| `invalid_input` | The amount, `externalId`, `method` or `paidAt` can never be recorded, or the payments would come to more than an invoice can hold. |
+| `not_found` | There is no such invoice. |
+| `not_payable` | A credit note, or an invoice that takes no payment, such as a draft or a cancelled one. |
+| `wrong_currency` | The invoice is in another currency. |
+| `external_id_used` | This plugin recorded the `externalId` for another invoice or amount. |
+
+Any other error, such as a lost database connection, can be tried again. Refunds and disputes are not recorded.
 
 ### Store
 
@@ -220,6 +250,16 @@ Adds a tab or a panel to the account detail page. `title` is a message key. `com
 
 `x.orderPanel({ id, component, roles? })` and `x.productPanel({ id, component, roles? })` add a panel to the order or product detail page; the component receives `{ orderId, ctx }` or `{ productId, ctx }`.
 
+### `x.invoicePanel({ id, component })` and `x.invoiceAction({ id, handler })`
+
+A panel on the invoice detail page, for example to create a payment link (SDK 0.2.8). The component receives `{ invoiceId, ctx, actionButton }`. The panel has no `roles`: it is shown to the people who may add a payment to that invoice, so not to partners, not to a user who did not create the invoice, not on drafts, paid or cancelled invoices and credit notes, and not when `amountOwed` is `null`.
+
+`actionButton({ action, input, label })` renders a button that runs the invoice action with the `id` in `action`. On click the host checks on the server that the user may add a payment to this invoice, then runs `handler(ctx, invoiceId, input)` as that user and shows the returned text. Use the `invoiceId` the handler gets. The host did not check `input`: treat it as untrusted, and never take an invoice id from it. Do not use a page action here, because the host checks only the role for those.
+
+An invoice action should not record payments itself: the history would show only the plugin, not the person who clicked. Record payments in a job that reads them from the gateway. People record theirs with **Add Payment**.
+
+When a page or invoice action throws, the user sees the message of the error, so write it for users. A database error is the exception: the user sees a general message, and the plugin log has the detail.
+
 ### `x.page({ path, title, component, roles?, nav? })`
 
 A standalone page at `/<locale>/p/<pluginId>/<path>`. `path` must have at least one segment and may contain `/`. The component receives `{ path, searchParams, ctx, actionButton }`. With `nav: { label }` the page gets a sidebar item in a **Plugins** group. `label` is a message key. The item is shown only to the page's `roles` and only while the plugin is enabled. Without `nav`, link to the page yourself.
@@ -268,7 +308,7 @@ Every lifecycle action writes an audit log entry with `entityType: "plugin"`. Th
 
 ## Limits in SDK 0.1
 
-- Slots exist only on accounts. No tabs or panels on contacts, leads or opportunities yet.
+- Slots exist only on accounts, orders, products and invoices. No tabs or panels on contacts, leads or opportunities yet.
 - Menu items only for plugin pages, in the **Plugins** group, without icons.
 - No plugin-defined database tables or custom fields in core forms.
 - Plugins cannot register MCP tools.

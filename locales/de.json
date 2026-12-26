@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "Eine Plugin-Regel ist nicht verfügbar. Die Änderung wurde nicht gespeichert.",
     "sectionUnavailable": "Dieser Plugin-Bereich ist nicht verfügbar.",
+    "actionFailed": "Die Aktion ist fehlgeschlagen. Versuchen Sie es später erneut oder bitten Sie einen Administrator, im Plugin-Protokoll nachzusehen.",
     "loadFromRegistry": "Aus Register laden",
     "registryNotFound": "Unternehmen im Register nicht gefunden.",
     "checkVat": "USt-IdNr. prüfen",

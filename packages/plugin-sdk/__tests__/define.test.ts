@@ -73,3 +73,12 @@ it("registers page actions with their roles and refuses duplicate ids", () => {
 it("refuses a page action that lists partner", () => {
   expect(() => definePlugin({ ...base, extensions: (x) => x.pageAction({ id: "a", roles: ["manager", "partner"], handler: async () => {} }) })).toThrow("Page actions never run for partners");
 });
+
+it("registers invoice panels and invoice actions, each id once", () => {
+  const panel = { id: "pay", component: () => null };
+  const action = { id: "createLink", handler: async () => "done" };
+  const def = definePlugin({ ...base, extensions: (x) => { x.invoicePanel(panel); x.invoiceAction(action); } });
+  expect([def.extensions.invoicePanels, def.extensions.invoiceActions]).toEqual([[panel], [action]]);
+  expect(() => definePlugin({ ...base, extensions: (x) => { x.invoicePanel(panel); x.invoicePanel(panel); } })).toThrow("Duplicate invoice panel id: pay");
+  expect(() => definePlugin({ ...base, extensions: (x) => { x.invoiceAction(action); x.invoiceAction(action); } })).toThrow("Duplicate invoice action id: createLink");
+});
