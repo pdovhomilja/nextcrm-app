@@ -1,6 +1,6 @@
 import { PaymentRefusedError, type MessageParams } from "@nextcrm/plugin-sdk";
 import { fromMinor } from "./amounts";
-import { findLink, forgetLink, isCurrent, paymentKey, storedLinks, switchOff, type Link } from "./links";
+import { findLink, forgetLink, isCurrent, joinNames, paymentKey, storedLinks, switchOff, type Link } from "./links";
 import { mode, type Ctx } from "./settings";
 import { sessionsOf, stripeClient, StripeError, type Stripe, type StripeCharge, type StripeDispute, type StripeRefund, type StripeSession } from "./stripe";
 
@@ -66,7 +66,7 @@ export async function check(ctx: Ctx): Promise<void> {
     }
     const lost = await ctx.store.list("lost:");
     if (lost.length) {
-      await queueAlert(ctx, lost[0].key, "unreachable", { invoices: lost.map((e) => e.value).sort().join(", ") });
+      await queueAlert(ctx, lost[0].key, "unreachable", { invoices: joinNames(lost.map((e) => e.value as string)) });
       for (const { key } of lost) await ctx.store.delete(key);
     }
     await sendAlerts(ctx);

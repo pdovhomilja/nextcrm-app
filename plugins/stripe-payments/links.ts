@@ -27,8 +27,9 @@ export const forgetLink = (ctx: Ctx, link: Link) => ctx.store.delete(linkKey(lin
 export async function storedLinks(ctx: Ctx, invoiceId?: string): Promise<Link[]> {
   return (await ctx.store.list(`link:${invoiceId ? `${invoiceId}:` : ""}`)).map((e) => e.value as Link);
 }
-/** For alerts */
+/** For alerts. An invoice can have more than one link. */
 export const linkName = (link: Link) => `${link.number} (${link.mode})`;
+export const joinNames = (names: string[]) => Array.from(new Set(names)).sort().join(", ");
 
 /** Set once a payment was dealt with, with its invoice, so that a refund or dispute can be matched to it. */
 export const paymentKey = (paymentIntent: string | null) => `payment:${paymentIntent}`;
@@ -141,5 +142,5 @@ export async function switchAllOff(ctx: Ctx): Promise<void> {
     if (!stripe) left.push(linkName(link));
     else await switchOff(ctx, stripe, link).catch(() => left.push(linkName(link)));
   }
-  if (left.length) await ctx.notify({ roles: ["admin"], subject: ctx.t("alert.leftOn.subject"), text: ctx.t("alert.leftOn.text", { invoices: left.join(", ") }) });
+  if (left.length) await ctx.notify({ roles: ["admin"], subject: ctx.t("alert.leftOn.subject"), text: ctx.t("alert.leftOn.text", { invoices: joinNames(left) }) });
 }

@@ -194,6 +194,7 @@ describe("a link nobody should pay any more", () => {
     expect(t.recordPayment).toHaveBeenCalledTimes(1);
     expect(t.mails).toEqual([]);
     expect(await t.create()).toBe("Payment link created"); // the customer can pay again
+    expect(t.stripe.links.map((l) => l.active)).toEqual([false, true]);
   });
 });
 
@@ -254,6 +255,18 @@ describe("alerts", () => {
     expect(t.mails).toHaveLength(2);
     expect(t.invoice).toEqual(paid);
     expect(t.stripe.calls("POST")).toHaveLength(2); // the link: created, switched off
+  });
+
+  it("a refund made during a long outage is told after it", async () => {
+    stopClock();
+    const t = await paidLink();
+    await t.check();
+    t.stripe.fail = down;
+    t.stripe.refund(t.session);
+    for (let i = 0; i < 6; i++) { later(15); await t.check(); }
+    t.stripe.fail = null;
+    await t.check();
+    expect(t.mails).toMatchObject([{ subject: "Refund for invoice 2026-001" }]);
   });
 
   it("a refund among more than 100 is found, also weeks after the payment", async () => {
@@ -344,6 +357,14 @@ describe("errors", () => {
     for (let i = 0; i < 20; i++) { await t.check(); later(15); }
     expect(t.mails).toEqual([{ roles: ["admin"], subject: "Card payments are not being checked", text: expect.stringContaining(text) }]);
     expect(t.mails[0].text).not.toContain("SELECT");
+  });
+
+  it("an outage with changing errors is one problem", async () => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    for (let i = 0; i < 30; i++) { t.stripe.fail = i % 2 ? down : () => error(500, "api_error", "Oops"); await t.check(); later(15); }
+    expect(t.mails).toHaveLength(1);
   });
 
   it("short outages one after another are not told", async () => {
@@ -450,6 +471,18 @@ describe("a link the key cannot reach", () => {
     await t.check();
     expect(t.mails).toMatchObject([{ text: expect.stringContaining(`2026-001 (${before})`) }]);
     expect(other.calls("GET /payment_links")).toEqual([]);
+  });
+
+  it("is not told again after one more change of account, and an invoice is named once", async () => {
+    const t = await start();
+    t.invoice.balanceDue = "1000.00";
+    await t.create(); // the first link is off, but not forgotten yet
+    t.useKey(testKey(), new FakeStripe(""));
+    await t.check();
+    t.useKey(testKey(), new FakeStripe(""));
+    await t.check();
+    expect(t.mails).toHaveLength(1);
+    expect(t.mails[0].text).toContain(": 2026-001 (test), 2026-002 (test).");
   });
 
   it("is watched again when the old key comes back", async () => {
