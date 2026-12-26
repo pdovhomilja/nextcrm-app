@@ -453,6 +453,25 @@ describe("errors", () => {
     expect(t.mails).toHaveLength(3);
   });
 
+  it.each([
+    ["refuses the key", () => error(401, "api_key_expired", "Expired")],
+    ["is down", down],
+  ])("a problem that comes back within a day (Stripe %s) and stays is mailed again after the day", async (_, fail) => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    const checks = async (hours: number) => { for (let i = 0; i < hours * 4; i++) { await t.check(); later(15); } };
+    t.stripe.fail = fail;
+    await checks(3);
+    t.stripe.fail = null;
+    await checks(1);
+    t.stripe.fail = fail;
+    await checks(19);
+    expect(t.mails).toHaveLength(1);
+    await checks(48);
+    expect(t.mails).toHaveLength(2);
+  });
+
   it("checks that are all cut off still get to every link, and tell what is wrong", async () => {
     const t = setup([1, 2, 3].map((n) => invoiceRow({ id: `inv-${n}`, number: `2026-00${n}` })));
     for (const n of [1, 2, 3]) await t.create(`inv-${n}`);

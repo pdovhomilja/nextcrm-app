@@ -78,8 +78,8 @@ async function tellAdmins(ctx: Ctx): Promise<void> {
   }
   const name = (p: Problem) => `${p.what}: ${p.error}`;
   const due = (await ctx.store.list("problem:")).map((e) => ({ key: e.key, problem: e.value as Problem }))
-    .filter(({ problem: p }) => !p.told && (p.permanent || p.last - p.since >= PATIENCE_MS));
-  const lines = due.map((d) => name(d.problem)).filter((line) => !told.has(`told:${line}`));
+    .filter(({ problem: p }) => !p.told && !told.has(`told:${name(p)}`) && (p.permanent || p.last - p.since >= PATIENCE_MS));
+  const lines = due.map((d) => name(d.problem));
   if (lines.length) await queueAlert(ctx, `failing:${randomUUID()}`, "failing", { error: [...lines.slice(0, 20), ...(lines.length > 20 ? ["…"] : [])].join("\n") });
   for (const line of lines) await ctx.store.set(`told:${line}`, Date.now());
   for (const { key, problem } of due) await ctx.store.set(key, { ...problem, told: true });
