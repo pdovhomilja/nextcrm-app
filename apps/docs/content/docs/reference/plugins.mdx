@@ -93,3 +93,20 @@ Loads Czech companies from ARES and checks EU VAT numbers in VIES.
 ### Settings
 
 No input fields.
+
+## Stripe payments
+
+Creates a Stripe payment link for an issued invoice and records the card payment on the invoice.
+
+| | |
+| --- | --- |
+| Id | `stripe-payments` |
+| Version | `0.1.0` |
+| SDK | `^0.2.8` |
+| Permissions | `http`, `invoices:read`, `notify`, `payments:create` |
+
+### Settings
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `enabled` | `boolean` | no | `false` |  |

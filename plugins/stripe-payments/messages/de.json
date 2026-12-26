@@ -1,0 +1,71 @@
+{
+  "panel": {
+    "title": "Online-Zahlung",
+    "testMode": "Testmodus",
+    "none": "Der Kunde kann diese Rechnung per Karte auf einer Stripe-Seite bezahlen. Offener Betrag:",
+    "changed": "Der offene Betrag hat sich geändert, der bisherige Link passt nicht mehr. Jetzt offen:",
+    "amount": "Betrag:",
+    "create": "Zahlungslink erstellen",
+    "copy": "Link kopieren",
+    "copied": "Kopiert",
+    "hint": "Senden Sie diesen Link an den Kunden. Über den Link kann nur einmal bezahlt werden. Die Zahlung erscheint innerhalb von 15 Minuten in der Rechnung.",
+    "noKey": "Ein Administrator muss zuerst den Stripe-Schlüssel in den Plugin-Einstellungen eintragen.",
+    "created": "Zahlungslink erstellt",
+    "exists": "Für diese Rechnung gibt es bereits einen Zahlungslink"
+  },
+  "error": {
+    "off": "Online-Zahlungen sind ausgeschaltet.",
+    "busy": "Für diese Rechnung wird gerade ein Zahlungslink erstellt. Laden Sie die Seite gleich neu.",
+    "nothingOwed": "Bei dieser Rechnung ist nichts offen, oder eine Gutschrift hat eine andere Währung und der Betrag ist nicht bekannt.",
+    "amount": "Stripe kann {amount} nicht einziehen: Die Währung wird nicht unterstützt, oder es sind nur ganze Beträge möglich.",
+    "arriving": "Der Kunde hat bereits über den bisherigen Link bezahlt. Die Zahlung erscheint innerhalb von 15 Minuten in der Rechnung.",
+    "stripe": "Stripe hat die Anfrage abgelehnt. Den Grund findet ein Administrator im Plugin-Protokoll.",
+    "stripeLater": "Stripe ist nicht erreichbar. Versuchen Sie es gleich noch einmal.",
+    "changed": "Der offene Betrag hat sich gerade geändert. Versuchen Sie es noch einmal."
+  },
+  "link": {
+    "name": "Rechnung {number}"
+  },
+  "reason": {
+    "mismatch": "die Rechnung bei Stripe passt nicht zum Zahlungslink",
+    "invalid_input": "der Betrag oder das Datum kann in einer Rechnung nicht gespeichert werden",
+    "not_found": "die Rechnung gibt es nicht mehr",
+    "not_payable": "die Rechnung nimmt keine Zahlung an, zum Beispiel weil sie storniert wurde",
+    "wrong_currency": "die Rechnung hat eine andere Währung",
+    "external_id_used": "diese Zahlung ist bereits mit einer anderen Rechnung oder einem anderen Betrag erfasst"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Rechnung {number} ist überzahlt",
+      "text": "Für Rechnung {number} ist eine Kartenzahlung über {amount} eingegangen und erfasst worden. Die Rechnung ist jetzt um {overpaid} überzahlt.\n\nPrüfen Sie die Rechnung und erstatten Sie dem Kunden bei Bedarf die Differenz. NextCRM erstattet nichts von selbst.\n\nStripe-Zahlung: {payment}"
+    },
+    "overpaidUnknown": {
+      "subject": "Zahlungen der Rechnung {number} prüfen",
+      "text": "Für Rechnung {number} ist eine Kartenzahlung über {amount} eingegangen und erfasst worden. Eine Gutschrift zu dieser Rechnung hat eine andere Währung, daher kann NextCRM nicht feststellen, ob die Rechnung überzahlt ist.\n\nPrüfen Sie die Rechnung und ihre Gutschriften.\n\nStripe-Zahlung: {payment}"
+    },
+    "refused": {
+      "subject": "Zahlung für Rechnung {number} wurde nicht erfasst",
+      "text": "Bei Stripe ist eine Kartenzahlung über {amount} für Rechnung {number} eingegangen, aber NextCRM konnte sie nicht erfassen: {reason}.\n\nSuchen Sie die Zahlung in Stripe und tragen Sie sie von Hand bei der richtigen Rechnung ein, oder erstatten Sie sie dem Kunden. NextCRM versucht es nicht noch einmal.\n\nStripe-Zahlung: {payment}"
+    },
+    "refund": {
+      "subject": "Erstattung zu Rechnung {number}",
+      "text": "Von einer Kartenzahlung für Rechnung {number} wurden in Stripe {amount} erstattet (Status: {status}).\n\nIn NextCRM wurde nichts geändert. Korrigieren Sie bei Bedarf die Zahlung in der Rechnung.\n\nStripe-Zahlung: {payment}"
+    },
+    "dispute": {
+      "subject": "Angefochtene Zahlung für Rechnung {number}",
+      "text": "Der Kunde ficht eine Kartenzahlung über {amount} für Rechnung {number} an (Grund: {reason}).\n\nAntworten Sie in Stripe vor Ablauf der Frist. In NextCRM wurde nichts geändert.\n\nStripe-Zahlung: {payment}"
+    },
+    "failing": {
+      "subject": "Kartenzahlungen werden nicht geprüft",
+      "text": "Das Plugin Stripe payments kann die Kartenzahlungen nicht vollständig prüfen:\n\n{error}\n\nBis das behoben ist, erscheinen Zahlungen möglicherweise nicht in den Rechnungen. Wenn Stripe eine Anfrage ablehnt oder ein verwendbarer Schlüssel fehlt, prüfen Sie den Stripe-Schlüssel und seine Berechtigungen in den Plugin-Einstellungen. Zahlungen, die in der Zwischenzeit eingehen, werden danach erfasst."
+    },
+    "unreachable": {
+      "subject": "Zahlungslinks, die NextCRM nicht mehr überwacht",
+      "text": "Der aktuelle Stripe-Schlüssel hat keinen Zugriff auf die Zahlungslinks dieser Rechnungen: {invoices}.\n\nSie wurden in einem anderen Stripe-Konto oder im anderen Modus (Test oder Live) erstellt. Kunden können dort möglicherweise weiterhin darüber bezahlen, und NextCRM erfasst das nicht.\n\nSchalten Sie die Links in Stripe in dem Konto und Modus aus, in dem sie erstellt wurden, und prüfen Sie dort, ob sie bezahlt wurden. Oder geben Sie wieder den vorherigen Schlüssel ein."
+    },
+    "leftOn": {
+      "subject": "Zahlungslinks sind noch aktiv",
+      "text": "Das Plugin Stripe payments wurde entfernt, aber diese Rechnungen haben in Stripe noch einen aktiven Zahlungslink: {invoices}\n\nNextCRM erfasst Zahlungen darüber nicht. Schalten Sie die Links im Stripe-Dashboard aus."
+    }
+  }
+}
