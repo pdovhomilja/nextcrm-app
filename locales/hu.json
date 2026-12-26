@@ -1160,7 +1160,8 @@
       "title": "Érdeklődők és kapcsolattartók riportjai",
       "description": "Az érdeklődőszerzés és a kapcsolattartók elemzése",
       "conversionRate": "Konverziós arány",
-      "converted": "{leads} érdeklődőből {converted} konvertálva"
+      "converted": "{leads} érdeklődőből {converted} konvertálva",
+      "conversionHint": "Az időszakban létrehozott érdeklődők, akiket az „Átalakítás ügyletté” gombbal alakítottak át. A más módon felvett ügyletek nem számítanak bele."
     },
     "accounts": {
       "title": "Cégriportok",
@@ -2226,6 +2227,7 @@
       "targetNotFound": "A célügyfél nem található",
       "convertNeedsName": "Az átalakításhoz a célügyfélnek cégnév vagy vezetéknév kell",
       "convertTarget": "A célügyfél átalakítása nem sikerült",
+      "convertLead": "Az érdeklődő átalakítása nem sikerült",
       "createProject": "A projekt létrehozása nem sikerült",
       "updateProject": "A projekt módosítása nem sikerült",
       "createSection": "A szakasz létrehozása nem sikerült",
@@ -2790,6 +2792,7 @@
       "converted_account_id": "Ebből lett cég",
       "converted_at": "Átalakítva",
       "converted_contact_id": "Ebből lett kapcsolattartó",
+      "converted_opportunity_id": "Ügyletté alakítva",
       "count": "Darabszám",
       "country": "Ország",
       "created_by": "Létrehozta",
@@ -3170,7 +3173,10 @@
     "updateDescription": "Az érdeklődő adatainak módosítása",
     "name": "Név",
     "companyName": "Cégnév",
-    "referredBy": "Ajánlotta"
+    "referredBy": "Ajánlotta",
+    "convertToDeal": "Átalakítás ügyletté",
+    "converted": "Az érdeklődő átalakítva – az ügylet létrejött.",
+    "openDeal": "Ügylet megnyitása"
   },
   "CrmOpportunityDetail": {
     "notFound": "Az ügylet nem található",

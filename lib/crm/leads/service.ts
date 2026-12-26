@@ -3,10 +3,15 @@ import { emailTranslator } from "@/lib/email-i18n";
 import type { AuthzUser } from "@/lib/authz/session";
 import { AuthorizationError } from "@/lib/authz/errors";
 import { assertCanWriteAccount, assertCanWriteLead, DELETED_ROW, PARTNER_EDIT } from "@/lib/authz/scopes/crm";
+import { partnerAccountWhere } from "@/lib/authz/scopes/partner";
 import { assertAssignableUser } from "@/lib/authz/assignable-user";
 import { writeAuditLog, diffObjects } from "@/lib/audit-log";
 import { inngest } from "@/inngest/client";
 import sendEmail from "@/lib/sendmail";
+import { crmTransaction } from "@/lib/crm/transaction";
+import { createAccount } from "@/lib/crm/accounts/service";
+import { createContact } from "@/lib/crm/contacts/service";
+import { createOpportunity } from "@/lib/crm/opportunities/service";
 import { LeadError, type LeadCreateInput, type LeadInput } from "./types";
 
 // Lead writes for every caller: server actions, MCP tools and the web-form route.
@@ -95,6 +100,72 @@ export async function updateLead(user: AuthzUser, id: string, input: LeadInput) 
   await writeAuditLog({ entityType: "lead", entityId: id, action: "updated", changes, userId: user.id });
   emitSaved(id);
   return lead;
+}
+
+// Dates as the audit diff stores them.
+const plain = (row: unknown): Record<string, unknown> => JSON.parse(JSON.stringify(row));
+
+/**
+ * Converts a lead to a deal: the lead's account, else a new one, a contact on it and a deal in the entry stage, as
+ * convertTargetToDeal does for a target. It needs the permissions of editing the lead and of creating the deal, and
+ * either everything is written or nothing. The row lock makes a second call wait: it gets the same deal back. A lead
+ * whose deal was deleted can be converted again. The deal goes to the lead's assignee if active and, for a
+ * partner, if the account is theirs, else to the caller.
+ */
+export async function convertLead(user: AuthzUser, id: string): Promise<{ opportunityId: string }> {
+  await guard(() => assertCanWriteLead(user, id, PARTNER_EDIT));
+  return crmTransaction(async (tx) => {
+    const { db } = tx;
+    await db.$queryRaw`SELECT id FROM "crm_Leads" WHERE id = ${id}::uuid FOR UPDATE`;
+    // Again: the lead may have been reassigned or unlinked while this call waited for the lock.
+    await guard(() => assertCanWriteLead(user, id, PARTNER_EDIT, db));
+    const lead = await db.crm_Leads.findUnique({ where: { id, deletedAt: null } });
+    if (!lead) throw new LeadError("forbidden");
+    if (lead.converted_opportunity_id) {
+      const deal = await db.crm_Opportunities.findUnique({ where: { id: lead.converted_opportunity_id, deletedAt: null }, select: { id: true } });
+      if (deal) return { opportunityId: deal.id };
+    }
+
+    const { firstName, lastName, email } = lead;
+    // createContact and createOpportunity refuse a linked account that is deleted or that the user may not edit.
+    const account = lead.accountsIDs ?? (await createAccount(user, { name: lead.company?.trim() || lastName }, tx)).id;
+    // The same person on that account is not added twice, if the user may link that contact. Not "equals": with mode
+    // insensitive it is an ILIKE, where _ and % are wildcards.
+    const known = await db.crm_Contacts.findFirst({
+      where: {
+        accountsIDs: account,
+        deletedAt: null,
+        ...(email ? { email: { in: [email], mode: "insensitive" as const } } : { first_name: firstName, last_name: lastName }),
+        ...(user.role === "user" && { OR: [{ assigned_to: user.id }, { createdBy: user.id }] }),
+      },
+      orderBy: { created_on: "asc" },
+      select: { id: true },
+    });
+    const contact = known ?? (await createContact(user, {
+      first_name: firstName, last_name: lastName, email, office_phone: lead.phone, position: lead.jobTitle, accountsIDs: account,
+    }, tx));
+    // Entry stage = lowest order.
+    const stage = await db.crm_Opportunities_Sales_Stages.findFirst({ orderBy: { order: "asc" }, select: { id: true } });
+    const assignee = lead.assigned_to && (await db.users.findFirst({ where: { id: lead.assigned_to, userStatus: "ACTIVE" }, select: { id: true, role: true } }));
+    // A partner whose account it is not could not open the deal, but would get its name by mail.
+    const canOpen = assignee && (assignee.role !== "partner" ||
+      (await db.crm_Accounts.findFirst({ where: { id: account, ...partnerAccountWhere(assignee.id) }, select: { id: true } })));
+    const deal = await createOpportunity(user, {
+      name: lead.company?.trim() || [firstName, lastName].filter(Boolean).join(" "),
+      description: lead.description, account, contact: contact.id, sales_stage: stage?.id,
+      assigned_to: canOpen ? assignee.id : undefined,
+    }, tx);
+
+    const converted = await db.crm_Leads.update({
+      where: { id },
+      data: { converted_at: new Date(), converted_opportunity_id: deal.id, accountsIDs: account, updatedBy: user.id },
+    });
+    tx.after.push(async () => {
+      await writeAuditLog({ entityType: "lead", entityId: id, action: "updated", changes: diffObjects(plain(lead), plain(converted)), userId: user.id });
+      emitSaved(id);
+    });
+    return { opportunityId: deal.id };
+  });
 }
 
 /** Soft delete. Partners are refused (no PARTNER_EDIT). */

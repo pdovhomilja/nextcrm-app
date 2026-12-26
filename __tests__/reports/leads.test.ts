@@ -41,11 +41,11 @@ describe("leads report actions", () => {
   });
 
   describe("getConversionRate", () => {
-    it("returns leads count, converted count, and rate", async () => {
-      (prismadb.crm_Leads.count as jest.Mock).mockResolvedValue(100);
-      (prismadb.crm_Opportunities.count as jest.Mock).mockResolvedValue(25);
+    it("returns leads count, converted leads count, and rate", async () => {
+      (prismadb.crm_Leads.count as jest.Mock).mockImplementation(async ({ where }) => (where.converted_opportunity_id ? 25 : 100));
       const result = await getConversionRate(baseFilters);
       expect(result).toEqual({ leads: 100, converted: 25, rate: 25 });
+      expect(prismadb.crm_Opportunities.count).not.toHaveBeenCalled();
     });
   });
 

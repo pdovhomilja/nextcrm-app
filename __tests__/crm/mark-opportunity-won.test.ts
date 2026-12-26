@@ -54,7 +54,7 @@ jest.mock("@/lib/prisma", () => {
       },
       crm_Opportunities_Sales_Stages: { findUnique: async ({ where }: { where: Row }) => ({ id: where.id, stage_kind: where.id }) },
       crm_Activities: { findFirst: async () => null },
-      crm_Leads: { count: async () => 4 },
+      crm_Leads: { count: async ({ where }: { where: Row }) => (where.converted_opportunity_id ? 0 : 4) },
       users: { ...none, findUnique: async ({ where }: { where: Row }) => mockUsers.find((u) => u.id === where.id) ?? null },
       crm_Contacts: none, tasks: none, crm_campaign_sends: none, crm_Accounts: none, crm_Contracts: none,
       exchangeRate: { findMany: async () => [{ fromCurrency: "USD", toCurrency: "EUR", rate: "0.5" }] },
@@ -250,7 +250,7 @@ describe("the reports", () => {
     expect(await getSalesCycleLength(december)).toBe(10);
     expect((await kpi("totalRevenue")).value).toBe(30000);
     expect((await kpi("pipelineValue")).value).toBe(20000);
-    expect((await kpi("conversionRate")).value).toBe(25); // 1 won, 4 new leads
+    expect((await kpi("conversionRate")).value).toBe(0); // 4 new leads, none converted: a won deal alone is no conversion
   });
 
   it("converts the budget as before", async () => {

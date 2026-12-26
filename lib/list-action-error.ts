@@ -72,6 +72,7 @@ const KEY_BY_MESSAGE = new Map<string, ListErrorKey>([
   ["Target not found", "targetNotFound"],
   ["Target needs a company name or last name to convert", "convertNeedsName"],
   ["Failed to convert target", "convertTarget"],
+  ["Failed to convert lead", "convertLead"],
   ["Failed to create project", "createProject"],
   ["Failed to update project", "updateProject"],
   ["Flag the account as a case-study candidate first.", "caseStudyNeedsCandidate"],

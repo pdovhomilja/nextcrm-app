@@ -4,10 +4,12 @@ import { revalidatePath } from "next/cache";
 import { pluginRuleErrorMessage } from "@/lib/plugins/action-errors";
 import { requireAuthenticated, AuthenticationError } from "@/lib/authz";
 import type { AuthzUser } from "@/lib/authz";
+import { ContactError, contactErrorMessage } from "@/lib/crm/contacts/types";
 import { LeadError, leadErrorMessage } from "@/lib/crm/leads/types";
+import { OpportunityError, opportunityErrorMessage } from "@/lib/crm/opportunities/types";
 
 type Options = {
-  verb: "create" | "update" | "delete" | "restore";
+  verb: "create" | "update" | "delete" | "restore" | "convert";
   auth?: Parameters<typeof requireAuthenticated>[0];
   pluginRules?: boolean;
   alsoRevalidate?: string;
@@ -29,6 +31,8 @@ export async function runLeadAction<T>(
     return result as T & { error?: undefined };
   } catch (error) {
     if (error instanceof LeadError) return { error: leadErrorMessage(error) };
+    if (error instanceof ContactError) return { error: contactErrorMessage(error) };
+    if (error instanceof OpportunityError) return { error: opportunityErrorMessage(error) };
     const ruleMessage = pluginRules ? await pluginRuleErrorMessage(error) : null;
     if (ruleMessage) return { error: ruleMessage };
     console.log(`[${verb.toUpperCase()}_LEAD]`, error);

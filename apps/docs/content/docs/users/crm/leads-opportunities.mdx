@@ -24,6 +24,16 @@ Click **Create lead**.
 
 The list shows each lead's status and can be filtered by it. An admin sets the statuses in **CRM Settings**; a new installation has **New**, **Contacted**, **Qualified** and **Lost**. The lead page shows the lead's details, **Activities**, **Find Similar**, and the **History** tab.
 
+## Convert a lead to a deal
+
+On the lead page, click **Convert to deal**. NextCRM creates an opportunity in the first sales stage and opens it. The opportunity is assigned to the person the lead is assigned to, or to you if there is nobody, their account is not active, or they are a partner and the company is not theirs. If a partner converts the lead, it is always assigned to that partner. It uses the company the lead is linked to, or creates one from the lead's **Company** (without one, from the last name). The person becomes a contact of that company, unless you already have a contact with the same email there.
+
+The new deal has no **Budget** and no **Expected close date**: click **Update** on the deal to add them.
+
+A converted lead shows **Open deal** instead. A lead has one deal at a time. If that deal is deleted, you can convert the lead again.
+
+You need to be allowed to edit the lead and the company it is linked to. Otherwise you see "Forbidden". The [conversion rate](/docs/users/reports#conversion-rate) in the reports counts converted leads.
+
 ## Add an opportunity
 
 <Steps>

@@ -44,17 +44,20 @@ export async function getLeadSources(
   return groupedToChartData(grouped);
 }
 
+/**
+ * Of the leads created in the period, how many were converted to a deal that still exists. The overview card and the
+ * leads report both show this. Without leads there is no rate: null.
+ */
 export async function getConversionRate(
-  filters: ReportFilters,
+  { dateFrom, dateTo }: Pick<ReportFilters, "dateFrom" | "dateTo">,
   scope: ReportScope = DEFAULT_SCOPE,
-): Promise<{ leads: number; converted: number; rate: number }> {
-  const leads = await prismadb.crm_Leads.count({
-    where: { createdAt: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, ...scope.lead },
-  });
-  const converted = await prismadb.crm_Opportunities.count({
-    where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, ...scope.opportunity },
-  });
-  return { leads, converted, rate: leads > 0 ? Math.round((converted / leads) * 100) : 0 };
+): Promise<{ leads: number; converted: number; rate: number | null }> {
+  const where = { createdAt: { gte: dateFrom, lte: dateTo }, deletedAt: null, ...scope.lead };
+  const [leads, converted] = await Promise.all([
+    prismadb.crm_Leads.count({ where }),
+    prismadb.crm_Leads.count({ where: { ...where, converted_opportunity_id: { not: null }, converted_opportunity: { deletedAt: null } } }),
+  ]);
+  return { leads, converted, rate: leads > 0 ? Math.round((converted / leads) * 100) : null };
 }
 
 export async function getNewContacts(

@@ -6,7 +6,8 @@ import { ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 import type { KPIData } from "@/actions/reports/types";
 import { useLocale, useTranslations } from "next-intl";
 
-function formatValue(value: number, label: string, currency: string, locale: string): string {
+function formatValue(value: number | null, label: string, currency: string, locale: string): string {
+  if (value === null) return "—";
   if (label === "totalRevenue" || label === "pipelineValue") {
     return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
   }

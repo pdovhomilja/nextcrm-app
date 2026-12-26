@@ -17,6 +17,7 @@ import sendEmail from "@/lib/sendmail";
 import { getSnapshotRate, getDefaultCurrency } from "@/lib/currency";
 import { handleStageTransition } from "@/lib/crm/stage-transition";
 import { qualifiedEntryBlockReason } from "@/lib/crm/approval-gate";
+import { afterCommit, dbOf, type AccountsReader, type ContactsReader, type CrmTx } from "@/lib/crm/transaction";
 import {
   OpportunityError,
   type OpportunityCreateInput,
@@ -36,30 +37,30 @@ async function guard(check: () => Promise<void>) {
 }
 
 // Linking to a soft-deleted account or contact is refused like an out-of-scope one,
-// so the answer does not tell a deleted row from a foreign one.
-async function assertLinkableAccount(user: AuthzUser, accountId: string) {
-  const row = await prismadb.crm_Accounts.findFirst({ where: { id: accountId, deletedAt: null }, select: { id: true } });
+// so the answer does not tell a deleted row from a foreign one. `db` lets a transaction link the rows it has just created.
+async function assertLinkableAccount(user: AuthzUser, accountId: string, ...db: [AccountsReader?]) {
+  const row = await (db[0] ?? prismadb).crm_Accounts.findFirst({ where: { id: accountId, deletedAt: null }, select: { id: true } });
   if (!row) throw new OpportunityError("forbidden");
-  await guard(() => assertCanWriteAccount(user, accountId, PARTNER_EDIT));
+  await guard(() => assertCanWriteAccount(user, accountId, PARTNER_EDIT, ...db));
 }
 
-async function assertLinkableContact(user: AuthzUser, contactId: string) {
-  const row = await prismadb.crm_Contacts.findFirst({ where: { id: contactId, deletedAt: null }, select: { id: true } });
+async function assertLinkableContact(user: AuthzUser, contactId: string, ...db: [ContactsReader?]) {
+  const row = await (db[0] ?? prismadb).crm_Contacts.findFirst({ where: { id: contactId, deletedAt: null }, select: { id: true } });
   if (!row) throw new OpportunityError("forbidden");
-  await guard(() => assertCanWriteContact(user, contactId, PARTNER_EDIT));
+  await guard(() => assertCanWriteContact(user, contactId, PARTNER_EDIT, ...db));
 }
 
 // Stages and types are rows in admin-managed lookup tables. A wrong id is notFound, not an FK error.
-async function assertOpportunityOptions(input: OpportunityInput) {
-  if (input.sales_stage && !(await prismadb.crm_Opportunities_Sales_Stages.findUnique({ where: { id: input.sales_stage } })))
+async function assertOpportunityOptions(input: OpportunityInput, tx?: CrmTx) {
+  if (input.sales_stage && !(await dbOf(tx).crm_Opportunities_Sales_Stages.findUnique({ where: { id: input.sales_stage } })))
     throw new OpportunityError("notFound", "Sales stage");
-  if (input.type && !(await prismadb.crm_Opportunities_Type.findUnique({ where: { id: input.type } })))
+  if (input.type && !(await dbOf(tx).crm_Opportunities_Type.findUnique({ where: { id: input.type } })))
     throw new OpportunityError("notFound", "Opportunity type");
 }
 
 // Spec §3.5: a deal enters a "qualified" stage only with an approved quote.
-async function assertStageAllowed(fromStage: string | null, toStage: string | null | undefined, approvalStatus: string) {
-  const reason = await qualifiedEntryBlockReason({ fromStage, toStage: toStage ?? null, approvalStatus });
+async function assertStageAllowed(fromStage: string | null, toStage: string | null | undefined, approvalStatus: string, tx?: CrmTx) {
+  const reason = await qualifiedEntryBlockReason({ fromStage, toStage: toStage ?? null, approvalStatus }, dbOf(tx));
   if (reason) throw new OpportunityError("blocked", reason);
 }
 
@@ -95,19 +96,22 @@ const plain = (obj: unknown) =>
 /**
  * Unassigned input goes to the caller. A partner always assigns to himself and must link one of his
  * accounts; a linked contact must be his too. A new deal has no approved quote, so it cannot start in a
- * qualified stage.
+ * qualified stage. With `tx` the row is written in that transaction and the stage event, the mail, the audit
+ * row and crm/opportunity.saved wait for its commit. The checks read through it too: a second connection for each
+ * open transaction would use up the pool.
  */
-export async function createOpportunity(user: AuthzUser, input: OpportunityCreateInput) {
+export async function createOpportunity(user: AuthzUser, input: OpportunityCreateInput, tx?: CrmTx) {
   const partner = user.role === "partner";
   if (partner && !input.account) throw new OpportunityError("forbidden");
-  if (input.account) await assertLinkableAccount(user, input.account);
-  if (input.contact) await assertLinkableContact(user, input.contact);
+  const db: [CrmTx["db"]?] = tx ? [tx.db] : [];
+  if (input.account) await assertLinkableAccount(user, input.account, ...db);
+  if (input.contact) await assertLinkableContact(user, input.contact, ...db);
   if (input.campaign) { const campaign = input.campaign; await guard(() => assertCanReadCampaign(user, campaign)); }
   const assignee = partner ? user.id : input.assigned_to || user.id;
-  if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee));
-  await assertOpportunityOptions(input);
-  await assertStageAllowed(null, input.sales_stage, "NONE");
-  const opportunity = await prismadb.crm_Opportunities.create({
+  if (assignee !== user.id) await guard(() => assertAssignableUser(user, assignee, ...db));
+  await assertOpportunityOptions(input, tx);
+  await assertStageAllowed(null, input.sales_stage, "NONE", tx);
+  const opportunity = await dbOf(tx).crm_Opportunities.create({
     data: {
       ...input,
       ...(await snapshotRate(input.currency)),
@@ -119,10 +123,14 @@ export async function createOpportunity(user: AuthzUser, input: OpportunityCreat
       status: "ACTIVE",
     },
   });
-  await handleStageTransition({ opportunityId: opportunity.id, fromStage: null, toStage: opportunity.sales_stage ?? null });
-  if (assignee !== user.id) await notifyAssignee(opportunity, assignee);
-  await writeAuditLog({ entityType: "opportunity", entityId: opportunity.id, action: "created", changes: null, userId: user.id });
-  emitSaved(opportunity.id);
+  await afterCommit(tx, async () => {
+    await handleStageTransition({ opportunityId: opportunity.id, fromStage: null, toStage: opportunity.sales_stage ?? null });
+  });
+  await afterCommit(tx, async () => {
+    if (assignee !== user.id) await notifyAssignee(opportunity, assignee);
+    await writeAuditLog({ entityType: "opportunity", entityId: opportunity.id, action: "created", changes: null, userId: user.id });
+    emitSaved(opportunity.id);
+  });
   return opportunity;
 }
 

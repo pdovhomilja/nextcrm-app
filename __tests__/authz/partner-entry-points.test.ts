@@ -41,6 +41,7 @@ const PARTNER_ENTRY_POINTS = [
   "actions/crm/get-opportunities-with-includes-by-contactId.ts",
   "actions/crm/get-opportunities-with-includes.ts",
   "actions/crm/get-opportunity.ts",
+  "actions/crm/leads/convert-lead-to-deal.ts",
   "actions/crm/leads/create-lead.ts",
   "actions/crm/leads/update-lead.ts",
   "actions/crm/opportunities/create-opportunity.ts",

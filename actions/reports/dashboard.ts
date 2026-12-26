@@ -1,5 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import type { ReportFilters, KPIData } from "./types";
+import { getConversionRate } from "./leads";
 import { CAMPAIGN_NOT_DELETED, TASK_NOT_ON_DELETED_BOARD } from "./types";
 import { getExchangeRates, convertAmount } from "@/lib/currency";
 import { Decimal } from "@prisma/client/runtime/client";
@@ -34,8 +35,6 @@ export async function getDashboardKPIs(
     revOppsPrev,
     pipeOppsCurr,
     pipeOppsPrev,
-    leadsCurr,
-    leadsPrev,
     convCurr,
     convPrev,
     contactsCurr,
@@ -71,20 +70,9 @@ export async function getDashboardKPIs(
       where: { created_on: { gte: prev.dateFrom, lte: prev.dateTo }, deletedAt: null, status: "ACTIVE", ...scope.opportunity },
       select: { budget: true, currency: true },
     }),
-    // newLeads
-    prismadb.crm_Leads.count({
-      where: { createdAt: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, ...scope.lead },
-    }),
-    prismadb.crm_Leads.count({
-      where: { createdAt: { gte: prev.dateFrom, lte: prev.dateTo }, deletedAt: null, ...scope.lead },
-    }),
-    // conversionRate: closed opps count
-    prismadb.crm_Opportunities.count({
-      where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, status: "CLOSED", ...scope.opportunity },
-    }),
-    prismadb.crm_Opportunities.count({
-      where: { created_on: { gte: prev.dateFrom, lte: prev.dateTo }, deletedAt: null, status: "CLOSED", ...scope.opportunity },
-    }),
+    // newLeads and conversionRate
+    getConversionRate(filters, scope),
+    getConversionRate(prev, scope),
     // newContacts (crm_Contacts has created_on)
     prismadb.crm_Contacts.count({
       where: { created_on: { gte: filters.dateFrom, lte: filters.dateTo }, deletedAt: null, ...scope.contact },
@@ -175,22 +163,19 @@ export async function getDashboardKPIs(
     },
     {
       label: "newLeads",
-      value: leadsCurr,
-      previousValue: leadsPrev,
-      changePercent: calcChange(leadsCurr, leadsPrev),
+      value: convCurr.leads,
+      previousValue: convPrev.leads,
+      changePercent: calcChange(convCurr.leads, convPrev.leads),
       sparkline: [],
       href: "/reports/leads",
     },
     {
       label: "conversionRate",
-      value: leadsCurr > 0 ? Math.round((convCurr / leadsCurr) * 100) : 0,
-      previousValue: leadsPrev > 0 ? Math.round((convPrev / leadsPrev) * 100) : 0,
-      changePercent: calcChange(
-        leadsCurr > 0 ? Math.round((convCurr / leadsCurr) * 100) : 0,
-        leadsPrev > 0 ? Math.round((convPrev / leadsPrev) * 100) : 0
-      ),
+      value: convCurr.rate,
+      previousValue: convPrev.rate ?? 0,
+      changePercent: convCurr.rate === null ? 0 : calcChange(convCurr.rate, convPrev.rate ?? 0),
       sparkline: [],
-      href: "/reports/sales",
+      href: "/reports/leads",
     },
     {
       label: "newContacts",

@@ -12,11 +12,12 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function assertAssignableUser(
   user: AuthzUser,
   assigneeId: string,
+  db: Pick<typeof prismadb, "users"> = prismadb,
 ): Promise<void> {
   assertIdString(assigneeId);
   if (!UUID.test(assigneeId)) throw new AuthorizationError();
   if (user.role === "partner" && assigneeId !== user.id) throw new AuthorizationError();
-  const row = await prismadb.users.findFirst({
+  const row = await db.users.findFirst({
     where: { id: assigneeId, userStatus: "ACTIVE" },
     select: { id: true },
   });

@@ -22,7 +22,8 @@ export type ChartDataPoint = { name: string; Number: number };
 
 export type KPIData = {
   label: string;
-  value: number;
+  /** null: nothing to work the figure out from. */
+  value: number | null;
   previousValue: number;
   changePercent: number;
   sparkline: number[];

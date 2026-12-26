@@ -6,7 +6,7 @@ import { isManagerOrAdmin } from "../roles";
 import { NO_ROWS, assertHandledRole, isUnhandledRole } from "./unhandled-role";
 import { partnerAccountWhere, partnerVisibleAccountWhere } from "./partner";
 import { CAMPAIGN_NOT_DELETED } from "./campaign-not-deleted";
-import type { AccountsReader } from "@/lib/crm/transaction";
+import type { AccountsReader, ContactsReader } from "@/lib/crm/transaction";
 
 // Partner writes (spec § Writes). A partner may create and edit contacts,
 // leads, opportunities, CRM tasks and activities on his partner accounts and
@@ -69,15 +69,15 @@ export async function tryScopedUpdateContact(
 
 // Phase B1 write scope helper (kept for assertCanWriteContact).
 // Read path now uses contactReadScopeWhere (D2) which adds linked-account scope.
-async function findContactInScope(user: AuthzUser, contactId: string) {
+async function findContactInScope(user: AuthzUser, contactId: string, db: ContactsReader) {
   if (isUnhandledRole(user)) return null;
   if (isManagerOrAdmin(user)) {
-    return prismadb.crm_Contacts.findFirst({
+    return db.crm_Contacts.findFirst({
       where: { id: contactId },
       select: { id: true },
     });
   }
-  return prismadb.crm_Contacts.findFirst({
+  return db.crm_Contacts.findFirst({
     where: {
       id: contactId,
       OR: [
@@ -119,17 +119,18 @@ export async function assertCanWriteContact(
   user: AuthzUser,
   contactId: string,
   opts?: WriteOptions,
+  db: ContactsReader = prismadb,
 ): Promise<void> {
   assertIdString(contactId);
   if (user.role === "partner") {
     return partnerCanWrite(user, opts, (account) =>
-      prismadb.crm_Contacts.findFirst({
+      db.crm_Contacts.findFirst({
         where: { id: contactId, deletedAt: null, assigned_accounts: account },
         select: { id: true },
       }),
     );
   }
-  const row = await findContactInScope(user, contactId);
+  const row = await findContactInScope(user, contactId, db);
   if (!row) throw new AuthorizationError();
 }
 
@@ -469,11 +470,12 @@ export async function assertCanWriteLead(
   user: AuthzUser,
   leadId: string,
   opts?: WriteOptions,
+  db: Pick<typeof prismadb, "crm_Leads"> = prismadb,
 ): Promise<void> {
   assertIdString(leadId);
   if (user.role === "partner") {
     return partnerCanWrite(user, opts, (account) =>
-      prismadb.crm_Leads.findFirst({
+      db.crm_Leads.findFirst({
         where: { id: leadId, deletedAt: null, assigned_accounts: account },
         select: { id: true },
       }),
@@ -484,7 +486,7 @@ export async function assertCanWriteLead(
     isManagerOrAdmin(user)
       ? { id: leadId, ...live(opts) }
       : { id: leadId, ...live(opts), OR: [{ assigned_to: user.id }, { createdBy: user.id }] };
-  const row = await prismadb.crm_Leads.findFirst({ where, select: { id: true } });
+  const row = await db.crm_Leads.findFirst({ where, select: { id: true } });
   if (!row) throw new AuthorizationError();
 }
 

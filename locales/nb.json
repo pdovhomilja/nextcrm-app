@@ -1160,7 +1160,8 @@
       "title": "Rapporter for leads og kontakter",
       "description": "Analyse av leadgenerering og kontakter",
       "conversionRate": "Konverteringsrate",
-      "converted": "{converted} / {leads} konvertert"
+      "converted": "{converted} / {leads} konvertert",
+      "conversionHint": "Leads opprettet i denne perioden som ble konvertert med «Konverter til avtale». Salgsmuligheter som er lagt til på andre måter, telles ikke med."
     },
     "accounts": {
       "title": "Kunderapporter",
@@ -2226,6 +2227,7 @@
       "targetNotFound": "Fant ikke målet",
       "convertNeedsName": "Målet må ha bedriftsnavn eller etternavn for å kunne konverteres",
       "convertTarget": "Kunne ikke konvertere målet",
+      "convertLead": "Kunne ikke konvertere leaden",
       "createProject": "Kunne ikke opprette prosjektet.",
       "updateProject": "Kunne ikke oppdatere prosjektet.",
       "createSection": "Kunne ikke opprette seksjonen.",
@@ -2790,6 +2792,7 @@
       "converted_account_id": "Konvertert til kunde",
       "converted_at": "Konvertert dato",
       "converted_contact_id": "Konvertert til kontakt",
+      "converted_opportunity_id": "Konvertert til avtale",
       "count": "Antall",
       "country": "Land",
       "created_by": "Opprettet av",
@@ -3170,7 +3173,10 @@
     "updateDescription": "Oppdater leaddetaljer",
     "name": "Navn",
     "companyName": "Firmanavn",
-    "referredBy": "Henvist av"
+    "referredBy": "Henvist av",
+    "convertToDeal": "Konverter til avtale",
+    "converted": "Leaden er konvertert – avtale opprettet.",
+    "openDeal": "Åpne avtalen"
   },
   "CrmOpportunityDetail": {
     "notFound": "Salgsmuligheten ble ikke funnet",

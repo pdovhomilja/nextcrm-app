@@ -1,4 +1,5 @@
 import { prismadb } from "@/lib/prisma";
+import { getPluginStates } from "@/lib/plugins/state";
 
 type TxClient = Parameters<Parameters<typeof prismadb.$transaction>[0]>[0];
 
@@ -11,6 +12,9 @@ export type CrmTx = { db: TxClient; after: (() => Promise<void>)[] };
 /** A client that can read accounts: `prismadb`, or a transaction's client that also sees its uncommitted rows. */
 export type AccountsReader = Pick<typeof prismadb, "crm_Accounts">;
 
+/** The same for contacts. */
+export type ContactsReader = Pick<typeof prismadb, "crm_Contacts">;
+
 /** The client a service writes through: the transaction's, or `prismadb` outside one. */
 export function dbOf(tx: CrmTx | undefined) {
   return tx?.db ?? prismadb;
@@ -22,6 +26,8 @@ export function dbOf(tx: CrmTx | undefined) {
  */
 export async function crmTransaction<T>(fn: (tx: CrmTx) => Promise<T>): Promise<T> {
   const after: CrmTx["after"] = [];
+  // A CRM write reads the plugin list when its cache has expired. Here, or each open transaction would take a second connection.
+  await getPluginStates();
   const result = await prismadb.$transaction((db) => fn({ db, after }));
   for (const run of after) {
     try {
