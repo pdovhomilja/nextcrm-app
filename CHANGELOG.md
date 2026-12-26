@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.7.1...v1.8.0) (2026-12-26)
+
+
+### Added
+
+* **crm:** convert a lead to a deal and count converted leads in the conversion rate ([#695](https://github.com/pdovhomilja/nextcrm-app/issues/695)) ([dbfdff6](https://github.com/pdovhomilja/nextcrm-app/commit/dbfdff6f01afaa8000a15e4dadac017b9918c62c))
+
 ## [1.7.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.7.0...v1.7.1) (2026-12-25)
 
 
