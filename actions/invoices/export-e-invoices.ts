@@ -3,14 +3,15 @@
 import JSZip from "jszip";
 import { requireAuthenticated } from "@/lib/authz";
 import { invoiceReadScopeWhere } from "@/lib/invoices/permissions";
-import { buildInvoiceUbl, ISSUED_WHERE, ublFileName, UBL_INCLUDE, type UblProblem } from "@/lib/invoices/ubl";
+import { E_INVOICE_FORMATS, eInvoiceFileName } from "@/lib/invoices/einvoice-files";
+import { ISSUED_WHERE, UBL_INCLUDE, type EInvoiceProblem } from "@/lib/invoices/ubl";
 import { prismadb } from "@/lib/prisma";
-import { exportInvoicesUblSchema } from "@/types/invoice";
+import { exportEInvoicesSchema } from "@/types/invoice";
 
-/** The UBL files of the invoices issued from one day to another, both included, as a ZIP in base64. */
-export async function exportInvoicesUbl(raw: unknown) {
+/** The UBL or ISDOC files of the invoices issued from one day to another, both included, as a ZIP in base64. */
+export async function exportEInvoices(raw: unknown) {
   const user = await requireAuthenticated();
-  const { from, to } = exportInvoicesUblSchema.parse(raw);
+  const { from, to, format } = exportEInvoicesSchema.parse(raw);
   const afterLastDay = new Date(to);
   afterLastDay.setUTCDate(afterLastDay.getUTCDate() + 1);
 
@@ -25,17 +26,17 @@ export async function exportInvoicesUbl(raw: unknown) {
 
   const zip = new JSZip();
   let exported = 0;
-  const leftOut: { id: string; number: string; problems: UblProblem[] }[] = [];
+  const leftOut: { id: string; number: string; problems: EInvoiceProblem[] }[] = [];
   for (const invoice of invoices) {
     const number = invoice.number!;
-    const result = buildInvoiceUbl(invoice, settings);
+    const result = E_INVOICE_FORMATS[format].build(invoice, settings);
     if ("problems" in result) {
       leftOut.push({ id: invoice.id, number, problems: result.problems });
       continue;
     }
     // A number is unique only in its series
-    let name = ublFileName(number);
-    for (let i = 2; zip.file(name); i++) name = ublFileName(`${number}-${i}`);
+    let name = eInvoiceFileName(number, format);
+    for (let i = 2; zip.file(name); i++) name = eInvoiceFileName(`${number}-${i}`, format);
     zip.file(name, result.xml);
     exported++;
   }

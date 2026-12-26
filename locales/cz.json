@@ -1463,6 +1463,7 @@
       "send": "Odeslat e-mailem",
       "downloadPdf": "Stáhnout PDF",
       "downloadUbl": "Stáhnout UBL",
+      "downloadIsdoc": "Stáhnout ISDOC",
       "addPayment": "Přidat platbu",
       "edit": "Upravit",
       "delete": "Smazat"
@@ -1558,11 +1559,14 @@
       "G": "Vývoz mimo EU",
       "O": "Není předmětem DPH"
     },
-    "notExported": "Pro tuto fakturu nelze vytvořit soubor UBL",
+    "notExported": "Tuto fakturu nelze v tomto formátu vytvořit",
     "issuedHint": "Vystavenou fakturu nelze změnit. Tlačítkem Duplikovat můžete vystavit opravenou kopii a původní fakturu zrušit dobropisem, nejdřív se ale poraďte s účetní. Než kopii vystavíte, doplňte chybějící údaj u firmy nebo sazby DPH. Prázdná měrná jednotka zůstane prázdná i v kopii a v opakovaných fakturách, nastavte ji proto přímo u jejich položek. Jednotka u produktu se doplní jen do položek, které vyberete později.",
     "export": {
-      "button": "Export UBL",
-      "description": "Pro každou fakturu vystavenou v tomto období jeden soubor UBL (EN 16931), vše v jednom souboru ZIP. Koncepty se neexportují.",
+      "button": "Export e-faktur",
+      "description": "Pro každou fakturu vystavenou v tomto období jeden soubor, vše v jednom souboru ZIP. Koncepty se neexportují.",
+      "format": "Formát",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Česko)",
       "from": "Vystaveno od",
       "to": "Vystaveno do",
       "submit": "Stáhnout ZIP",
@@ -1572,7 +1576,7 @@
       "failed": "Export se nezdařil. Zkuste to znovu."
     },
     "problems": {
-      "PROFORMA": "Zálohová faktura není daňový doklad, a proto nemá soubor UBL.",
+      "PROFORMA": "Zálohová faktura není daňový doklad, a proto nemá soubor e-faktury.",
       "DUE_DATE": "Faktura nemá datum splatnosti, ale část částky ještě není uhrazena.",
       "AMOUNTS": "Uložené částky faktury na sebe nenavazují. Export částky nikdy nemění, proto zadejte tuto fakturu do účetního systému ručně.",
       "VAT_ROUNDING": "DPH se zaokrouhlovala po položkách a součet se příliš liší od DPH z celé částky. Zadejte tuto fakturu do účetního systému ručně.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "Země zákazníka při vystavení faktury chyběla nebo ji NextCRM nezná.",
       "BUYER_ID": "Přenesená daňová povinnost (AE) vyžaduje DIČ nebo IČO zákazníka. Při vystavení faktury firma neměla ani jedno.",
       "BUYER_VAT_PREFIX": "DIČ zákazníka na této faktuře nezačíná kódem země, například DE.",
+      "ORIGINAL_INVOICE": "Dobropis musí v ISDOC odkazovat na fakturu, kterou opravuje, a u tohoto dobropisu chybí.",
+      "EXCHANGE_RATE": "U faktury není uložený směnný kurz, takže nejsou známé částky v domácí měně.",
       "LINE_NAME": "Položka {line} nemá popis.",
       "LINE_UNIT": "Položka {line} ({item}) nemá měrnou jednotku.",
       "LINE_CATEGORY": "Položka {line} ({item}) nemá kategorii DPH.",

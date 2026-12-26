@@ -1463,6 +1463,7 @@
       "send": "Skicka via e-post",
       "downloadPdf": "Ladda ner PDF",
       "downloadUbl": "Ladda ner UBL",
+      "downloadIsdoc": "Ladda ner ISDOC",
       "addPayment": "Lägg till betalning",
       "edit": "Redigera",
       "delete": "Ta bort"
@@ -1558,11 +1559,14 @@
       "G": "Export utanför EU",
       "O": "Omfattas inte av moms"
     },
-    "notExported": "Ingen UBL-fil för den här fakturan",
+    "notExported": "Ingen fil i det här formatet för den här fakturan",
     "issuedHint": "En utfärdad faktura kan inte ändras. Du kan utfärda en rättad kopia med Duplicera och kreditera originalet med en kreditfaktura; fråga din redovisningskonsult först. Lägg till det som saknas på företaget eller momssatsen innan du utfärdar kopian. En tom enhet förblir tom i kopian och i återkommande fakturor: ange den på raderna där. Enheten på produkten fylls bara i på rader som du väljer senare.",
     "export": {
-      "button": "Exportera UBL",
-      "description": "En UBL-fil (EN 16931) för varje faktura som utfärdats under perioden, samlade i en ZIP-fil. Utkast ingår inte.",
+      "button": "Exportera e-fakturor",
+      "description": "En fil för varje faktura som utfärdats under perioden, samlade i en ZIP-fil. Utkast ingår inte.",
+      "format": "Format",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Tjeckien)",
       "from": "Utfärdade från",
       "to": "Utfärdade till",
       "submit": "Ladda ner ZIP",
@@ -1572,7 +1576,7 @@
       "failed": "Exporten misslyckades. Försök igen."
     },
     "problems": {
-      "PROFORMA": "En proforma är inte en momsfaktura och har därför ingen UBL-fil.",
+      "PROFORMA": "En proforma är inte en momsfaktura och har därför ingen e-fakturafil.",
       "DUE_DATE": "Fakturan har inget förfallodatum, men en del av den är fortfarande obetald.",
       "AMOUNTS": "Fakturans sparade belopp stämmer inte överens. Exporten ändrar aldrig belopp, så för in fakturan i bokföringssystemet för hand.",
       "VAT_ROUNDING": "Momsen avrundades på varje rad, och summan skiljer sig för mycket från momsen på hela beloppet. För in fakturan i bokföringssystemet för hand.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "Kundens land saknades eller kändes inte igen när fakturan utfärdades.",
       "BUYER_ID": "Omvänd betalningsskyldighet (AE) kräver kundens momsregistreringsnummer eller organisationsnummer. Båda saknades när fakturan utfärdades.",
       "BUYER_VAT_PREFIX": "Kundens momsregistreringsnummer på fakturan börjar inte med en landskod, till exempel DE.",
+      "ORIGINAL_INVOICE": "En kreditfaktura i ISDOC måste ange fakturan som den rättar, och det saknas på den här.",
+      "EXCHANGE_RATE": "Fakturan har ingen sparad växelkurs, så beloppen i inhemsk valuta är okända.",
       "LINE_NAME": "Rad {line} har ingen beskrivning.",
       "LINE_UNIT": "Rad {line} ({item}) har ingen enhet.",
       "LINE_CATEGORY": "Rad {line} ({item}) har ingen momskategori.",

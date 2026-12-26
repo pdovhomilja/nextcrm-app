@@ -128,7 +128,7 @@ const calendarDay = z.iso
   .refine((day) => day >= "2000-01-01" && day <= "2199-12-31", "Date out of range")
   .transform((day) => new Date(`${day}T00:00:00Z`));
 
-export const exportInvoicesUblSchema = z.object({ from: calendarDay, to: calendarDay });
+export const exportEInvoicesSchema = z.object({ from: calendarDay, to: calendarDay, format: z.enum(["ubl", "isdoc"]) });
 
 /** The account cannot be changed later, so only creating takes it. */
 const scheduleFields = z.object({
