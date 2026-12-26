@@ -232,7 +232,7 @@ Optionally add a **Reference** (for example the transaction ID) and a **Note**. 
 </Step>
 </Steps>
 
-The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section.
+The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section. A plugin can record payments too: **Activity** then shows its name, and **Reference** the number the payment has at the payment gateway.
 
 ### Delete a payment
 
@@ -243,6 +243,8 @@ An admin can remove a payment that was entered by mistake: in the **Payments** s
 - An **Overdue** invoice stays overdue until it is paid in full. One that was paid and is past its due date becomes **Overdue** at the next daily check.
 
 **Activity** keeps the entries of the payment and of its deletion. To correct an amount, delete the payment and add it again.
+
+A payment recorded by a plugin, for example one that connects a payment gateway, can be deleted in the same way. The plugin does not record that payment again. If you deleted it by mistake, add it with **Add Payment**.
 
 ## Payment reminders
 

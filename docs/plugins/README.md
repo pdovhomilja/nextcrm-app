@@ -24,6 +24,8 @@ After adding or removing a plugin run `pnpm plugins:generate --public-only` and 
 - `ctx.data.<entity>.find()` filters (`where`, `orderBy`) may use only the model's own scalar fields plus `AND`/`OR`/`NOT`, never `password`. Relation filters throw `Invalid filter field: <key>`. `take` is capped at 100 rows.
 - `ctx.data.opportunities.create/update` set the campaign only as `campaign: <id>` or `null`, and the campaign must exist and not be deleted, else they throw `Invalid campaign` before writing (an update re-sending the stored campaign is allowed).
 - `ctx.data.opportunities.update` sets `stage_entered_at` to now when `sales_stage` changes to another id, unless you send your own; `create` does not set it.
+- `ctx.data.invoices` reads a fixed set of invoice fields and adds payments with `recordPayment`; it never changes amounts, lines or the status. The same `externalId` is recorded once, also after an admin deleted the payment. Refusals throw `PaymentRefusedError` with a `code`; when `overpaid` in the result is not `"0.00"`, alert an admin.
+- Buttons on an invoice panel run an `invoiceAction`, for which the host checks that the user may add a payment to that invoice. A `pageAction` checks only the role.
 - `crm/*.saved` events carry `source: <pluginId>` when the write came from a plugin's `ctx.data`, and a plugin's own `on` handlers skip events it caused.
 - Rules run inside the user's write and have 500 ms. `onError` defaults to `"allow"`; use `"block"` only when skipping the rule would break a guarantee (e.g. ownership protection). A blocking rule that throws or times out rejects the write with the core "rule unavailable" message.
 - Writes you make via `ctx.data` do not trigger your own rules; other plugins' rules still apply. Rule recursion depth is capped at 3.
@@ -36,7 +38,7 @@ After adding or removing a plugin run `pnpm plugins:generate --public-only` and 
 
 ## Extension points (SDK 0.1)
 
-`rule` · `after` · `on` · `cron` · `accountTab` · `accountPanel` · `page` · `adminSection` · `companyRegistry`. See `packages/plugin-sdk/src/types.ts` and the spec `docs/superpowers/specs/2026-10-04-plugin-system-design.md`.
+`rule` · `after` · `on` · `cron` · `accountTab` · `accountPanel` · `page` · `adminSection` · `companyRegistry` · `invoicePanel` · `invoiceAction` (SDK 0.2.8). See `packages/plugin-sdk/src/types.ts` and the spec `docs/superpowers/specs/2026-10-04-plugin-system-design.md`.
 
 ## Testing
 
