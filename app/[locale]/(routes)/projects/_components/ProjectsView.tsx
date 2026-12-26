@@ -21,15 +21,15 @@ const ProjectsView = async () => {
 
   const userId = session.user.id;
 
-  const boards: any = await getBoards(userId!);
+  const boards = await getBoards(userId!);
 
   return (
     <>
       <div className="flex gap-2 py-10">
         <NewProjectDialog
           templates={boards
-            .filter((board: any) => board.isTemplate)
-            .map(({ id, title }: any) => ({ id, title }))}
+            .filter((board) => board.isTemplate)
+            .map(({ id, title }) => ({ id, title }))}
         />
         <NewTaskDialog boards={boards} />
         <Button asChild>

@@ -100,6 +100,8 @@ const NewProjectDialog = ({ templates }: Props) => {
     } finally {
       setIsLoading(false);
       setOpen(false);
+      // The form keeps its values, and the template may be gone when the dialog opens again.
+      form.setValue("templateId", undefined);
       router.refresh();
     }
   };
