@@ -23,6 +23,7 @@ import sendEmail from "@/lib/sendmail";
 import { invalidatePluginCache } from "@/lib/plugins/state";
 import { getReportScope } from "@/lib/authz/scopes/report-scope";
 import { createOpportunity } from "@/lib/crm/opportunities/service";
+import { getLead } from "@/actions/crm/get-lead";
 import { convertLeadToDeal } from "@/actions/crm/leads/convert-lead-to-deal";
 import { deleteLead } from "@/actions/crm/leads/delete-lead";
 import { restoreLead } from "@/actions/crm/leads/restore-lead";
@@ -266,6 +267,19 @@ describe("convertLeadToDeal", () => {
     });
     expect(await pending).toEqual({ error: "Forbidden" });
     expect(await rowCounts()).toEqual(before);
+  });
+
+  it("offers the deal on the lead page only to those who may open it", async () => {
+    const id = await addLead({ assigned_to: U.rep });
+    expect((await getLead(id))?.canOpenDeal).toBeUndefined();
+    as("manager");
+    await convert(id);
+    expect((await getLead(id))?.canOpenDeal).toBe(true);
+    as("rep");
+    expect((await getLead(id))?.canOpenDeal).toBe(true);
+    // The owner created the lead and still sees it, but the deal is the rep's.
+    as("owner");
+    expect((await getLead(id))?.canOpenDeal).toBe(false);
   });
 
   it("converts more leads at once than the pool has connections", async () => {

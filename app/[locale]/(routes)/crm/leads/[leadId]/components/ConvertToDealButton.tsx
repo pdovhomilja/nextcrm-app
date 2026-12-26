@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Handshake, Loader2 } from "lucide-react";
 import { convertLeadToDeal } from "@/actions/crm/leads/convert-lead-to-deal";
 
-/** `opportunityId`: the deal this lead was converted to, unless that deal was deleted. */
-const ConvertToDealButton = ({ leadId, opportunityId }: { leadId: string; opportunityId?: string }) => {
+/** `opportunityId`: the deal this lead was converted to, unless that deal was deleted. Shown only if the user may open it. */
+const ConvertToDealButton = ({ leadId, opportunityId, canOpenDeal }: { leadId: string; opportunityId?: string; canOpenDeal?: boolean }) => {
   const router = useRouter();
   const t = useTranslations("CrmLeadDetail");
   const tError = useTranslations("DataTable");
@@ -33,6 +33,8 @@ const ConvertToDealButton = ({ leadId, opportunityId }: { leadId: string; opport
       setIsLoading(false);
     }
   };
+
+  if (opportunityId && !canOpenDeal) return null;
 
   if (opportunityId) {
     return (
