@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.8.0...v1.8.1) (2026-12-26)
+
+
+### Fixed
+
+* **crm:** show Open deal only to those who may open the deal ([#699](https://github.com/pdovhomilja/nextcrm-app/issues/699)) ([b3526aa](https://github.com/pdovhomilja/nextcrm-app/commit/b3526aa76e131fe8fef21591b62799d55483f79f))
+
 ## [1.8.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.7.1...v1.8.0) (2026-12-26)
 
 
