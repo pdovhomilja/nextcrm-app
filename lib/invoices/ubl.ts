@@ -59,19 +59,19 @@ export type UblSettings = Record<
   string | null
 >;
 
-/** Why an invoice has no UBL file. The texts are in `EInvoice.problems`. */
-export type UblProblem =
+/** Why an invoice has no UBL or ISDOC file. The texts are in `EInvoice.problems`. */
+export type EInvoiceProblem =
   | {
       code:
         | "PROFORMA" | "DUE_DATE" | "AMOUNTS" | "VAT_ROUNDING" | "OVERPAID" | "DELIVERY_COUNTRY" | "MIXED_WITH_O"
         | "SELLER_NAME" | "SELLER_COUNTRY" | "SELLER_VAT_ID" | "SELLER_TAX_ID" | "SELLER_REG_NO" | "SELLER_VAT_PREFIX"
-        | "BUYER_NAME" | "BUYER_COUNTRY" | "BUYER_ID" | "BUYER_VAT_PREFIX";
+        | "BUYER_NAME" | "BUYER_COUNTRY" | "BUYER_ID" | "BUYER_VAT_PREFIX" | "ORIGINAL_INVOICE" | "EXCHANGE_RATE";
     }
   | { code: "LINE_NAME" | "LINE_UNIT" | "LINE_CATEGORY" | "LINE_RATE" | "LINE_REASON"; line: number; item: string }
   | { code: "MIXED_REASONS"; category: string };
 
-const decimal = (value: Amount | null) => new Decimal(value?.toString() ?? 0);
-const day = (date: Date | null) => date?.toISOString().slice(0, 10);
+export const decimal = (value: Amount | null) => new Decimal(value?.toString() ?? 0);
+export const day = (date: Date | null) => date?.toISOString().slice(0, 10);
 
 // VAT IDs of Greece and of Northern Ireland do not start with an ISO code
 const hasVatPrefix = (vatId: string) => [...COUNTRY_CODES, "EL", "XI"].includes(vatId.slice(0, 2));
@@ -81,24 +81,24 @@ const NOT_IN_XML = new RegExp("[^\\t\\n\\r\\u0020-\\uD7FF\\uE000-\\uFFFD\\u{1000
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 const escape = (text: string) => text.replace(/[&<>"]/g, (char) => ESCAPES[char]);
 /** The text as the file has it, or null when nothing is left of it. */
-const clean = (text: string | null | undefined) => text?.replace(NOT_IN_XML, "").trim() || null;
+export const clean = (text: string | null | undefined) => text?.replace(NOT_IN_XML, "").trim() || null;
 
 const NOTE_CODE = new RegExp("^([^#]*#)((?:[^#\\r]|\\r\\n?){3}#)", "u");
 
 /** An element with text, or nothing without a text. */
-function text(name: string, value: string | null | undefined, attribute?: [string, string]): string {
+export function text(name: string, value: string | null | undefined, attribute?: [string, string]): string {
   const content = escape(clean(value) ?? "");
   return content && `<${name}${attribute ? ` ${attribute[0]}="${escape(attribute[1])}"` : ""}>${content}</${name}>`;
 }
 /** An element with elements, or nothing without any. */
-function group(name: string, ...children: string[]): string {
+export function group(name: string, ...children: string[]): string {
   const content = children.join("");
   return content && `<${name}>${content}</${name}>`;
 }
 
 const taxScheme = (id: string) => group("cac:TaxScheme", text("cbc:ID", id));
 
-interface Party {
+export interface Party {
   name?: string | null;
   street?: string | null;
   city?: string | null;
@@ -126,6 +126,23 @@ const party = (p: Party) =>
     group("cac:PartyLegalEntity", text("cbc:RegistrationName", p.name), text("cbc:CompanyID", p.registration_id)),
   );
 
+/** Whether the stored amounts follow from the lines, as they do since issuing computes them. */
+export function amountsAddUp(
+  invoice: Pick<UblInvoice, "subtotal" | "vatTotal" | "grandTotal">,
+  lines: (Parameters<typeof computeLineTotal>[0] & { lineSubtotal: Amount; lineVat: Amount })[],
+): boolean {
+  const totals = computeInvoiceTotals(lines);
+  return (
+    totals.subtotal.eq(invoice.subtotal.toString()) &&
+    totals.vatTotal.eq(invoice.vatTotal.toString()) &&
+    totals.grandTotal.eq(invoice.grandTotal.toString()) &&
+    lines.every((li) => {
+      const { lineSubtotal, lineVat } = computeLineTotal(li);
+      return lineSubtotal.eq(li.lineSubtotal.toString()) && lineVat.eq(li.lineVat.toString());
+    })
+  );
+}
+
 /**
  * The UBL 2.1 file of an issued invoice after EN 16931, or everything that keeps it from being one. Nothing is
  * guessed, and no amount is changed: the BR codes are the rules of the standard.
@@ -133,11 +150,11 @@ const party = (p: Party) =>
 export function buildInvoiceUbl(
   invoice: UblInvoice,
   settings: UblSettings | null,
-): { xml: string } | { problems: UblProblem[] } {
+): { xml: string } | { problems: EInvoiceProblem[] } {
   if (invoice.type === "PROFORMA") return { problems: [{ code: "PROFORMA" }] };
 
-  const problems: UblProblem[] = [];
-  const check = (ok: unknown, problem: UblProblem) => {
+  const problems: EInvoiceProblem[] = [];
+  const check = (ok: unknown, problem: EInvoiceProblem) => {
     if (!ok) problems.push(problem);
   };
 
@@ -200,20 +217,14 @@ export function buildInvoiceUbl(
   check(!categories.has("K"), { code: "DELIVERY_COUNTRY" }); // BR-IC-12
   check(!notSubjectToVat || categories.size === 1, { code: "MIXED_WITH_O" }); // BR-O-11 to BR-O-14
 
-  // BR-CO-10 to BR-CO-16: the stored amounts must follow from each other, as they do since issuing computes them
-  const totals = computeInvoiceTotals(lines);
+  // BR-CO-10 to BR-CO-16: the stored amounts must follow from each other
   const paid = decimal(invoice.paidTotal);
   const overpaid = paid.gt(invoice.grandTotal.toString());
   check(!overpaid, { code: "OVERPAID" });
   const consistent =
-    totals.subtotal.eq(invoice.subtotal.toString()) &&
-    totals.vatTotal.eq(invoice.vatTotal.toString()) &&
-    totals.grandTotal.eq(invoice.grandTotal.toString()) &&
-    (overpaid || totals.grandTotal.sub(paid).eq(invoice.balanceDue.toString())) &&
-    lines.every((li) => {
-      const { lineSubtotal, lineVat } = computeLineTotal(li);
-      return !li.unitPrice.isNegative() && lineSubtotal.eq(li.lineSubtotal.toString()) && lineVat.eq(li.lineVat.toString());
-    });
+    amountsAddUp(invoice, lines) &&
+    (overpaid || decimal(invoice.grandTotal).sub(paid).eq(invoice.balanceDue.toString())) &&
+    lines.every((li) => !li.unitPrice.isNegative());
   check(consistent, { code: "AMOUNTS" });
 
   check(invoice.dueDate || decimal(invoice.balanceDue).lte(0), { code: "DUE_DATE" }); // BR-CO-25
@@ -346,6 +357,3 @@ export function buildInvoiceUbl(
       `xmlns:cbc="${ns}CommonBasicComponents-2">${content}</${kind}>\n`,
   };
 }
-
-/** "2026/001" as "2026-001.xml": numbers may hold characters that file names cannot. */
-export const ublFileName = (number: string) => `${number.replace(new RegExp("[^\\p{L}\\p{N}._-]+", "gu"), "-")}.xml`;

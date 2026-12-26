@@ -1,7 +1,7 @@
 import Container from "@/app/[locale]/(routes)/components/ui/Container";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { getInvoiceAging, getInvoices } from "./data/get-invoices";
-import { ExportUblDialog } from "./components/export-ubl-dialog";
+import { ExportEInvoicesDialog } from "./components/export-e-invoices-dialog";
 import { InvoicesTable } from "./components/invoices-table";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export default async function InvoicesPage() {
   return (
     <Container title={t("title")} description={t("description")}>
       <div className="flex flex-wrap justify-end gap-2 mb-4">
-        <ExportUblDialog />
+        <ExportEInvoicesDialog />
         <Button variant="outline" asChild>
           <Link href="/invoices/recurring">
             <Repeat className="me-2 h-4 w-4" />

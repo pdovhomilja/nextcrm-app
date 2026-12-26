@@ -87,6 +87,7 @@ const PARTNER_ENTRY_POINTS = [
   "app/[locale]/(routes)/page.tsx",
   "app/api/documents/[documentId]/file/route.ts",
   "app/api/invoices/[invoiceId]/pdf/route.ts",
+  "app/api/invoices/[invoiceId]/isdoc/route.ts",
   "app/api/invoices/[invoiceId]/ubl/route.ts",
 ];
 
