@@ -52,7 +52,14 @@ export const getColumns = (t: Translate): ColumnDef<Task>[] => [
     ),
     cell: ({ row }) => (
       <Link href={`/projects/boards/${row.original.id}`}>
-        <div className="w-[300px]">{row.getValue("title")}</div>
+        <div className="w-[300px]">
+          {row.getValue("title")}
+          {row.original.isTemplate && (
+            <Badge variant="secondary" className="ms-2">
+              {t("ProjectsPage.newProject.templateLabel")}
+            </Badge>
+          )}
+        </div>
       </Link>
     ),
   },

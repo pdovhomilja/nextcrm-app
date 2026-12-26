@@ -748,6 +748,7 @@ model Boards {
   user              String    @db.Uuid
   visibility        String?
   sharedWith        String[]  @db.Uuid
+  isTemplate        Boolean   @default(false)
   createdAt         DateTime? @default(now())
   createdBy         String?   @db.Uuid
   updatedAt         DateTime? @updatedAt

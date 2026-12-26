@@ -977,7 +977,11 @@
       "successMsg": "Prosjektet er opprettet",
       "created": "Prosjektet {title} er opprettet.",
       "updated": "Prosjektet {title} er oppdatert.",
-      "visibilityPlaceholder": "Velg synlighet"
+      "visibilityPlaceholder": "Velg synlighet",
+      "templateLabel": "Mal",
+      "noTemplate": "Ingen mal",
+      "templateHint": "Kopierer seksjonene og oppgavene fra malen, uten tildelinger, frister, kommentarer og dokumenter.",
+      "useAsTemplate": "Bruk dette prosjektet som mal"
     },
     "newSection": {
       "trigger": "Ny seksjon",

@@ -13,6 +13,7 @@ export const updateProject = async (data: {
   title: string;
   description: string;
   visibility: string;
+  isTemplate?: boolean;
 }) => {
   let user;
   try {
@@ -22,7 +23,7 @@ export const updateProject = async (data: {
     throw e;
   }
 
-  const { id, title, description, visibility } = data;
+  const { id, title, description, visibility, isTemplate } = data;
   if (!title) return { error: "Missing project name" };
   if (!description) return { error: "Missing project description" };
 
@@ -40,6 +41,7 @@ export const updateProject = async (data: {
         title,
         description,
         visibility,
+        isTemplate,
         updatedBy: user.id,
         updatedAt: new Date(),
       },

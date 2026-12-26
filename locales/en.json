@@ -977,7 +977,11 @@
       "successMsg": "Project created successfully",
       "created": "New project: {title}, created successfully",
       "updated": "Project: {title}, updated successfully",
-      "visibilityPlaceholder": "Select visibility"
+      "visibilityPlaceholder": "Select visibility",
+      "templateLabel": "Template",
+      "noTemplate": "No template",
+      "templateHint": "Copies the sections and tasks of the template, without assignees, due dates, comments and documents.",
+      "useAsTemplate": "Use this project as a template"
     },
     "newSection": {
       "trigger": "New section",
