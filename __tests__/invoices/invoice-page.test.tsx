@@ -9,7 +9,18 @@ jest.mock("sonner", () => ({ toast: { success: jest.fn(), error: jest.fn() } }))
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn(), areRemindersOn: jest.fn(async () => false) }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-schedules", () => ({ getScheduleFrequency: jest.fn(async () => null) }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: ({ canDelete }: { canDelete: boolean }) => `delete:${canDelete}` }));
-jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({ ActivityLog: () => null }));
+jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/activity-log", () => ({
+  ActivityLog: ({ activities }: { activities: { actor: { name: string } | null }[] }) => `by:${activities.map((a) => a.actor?.name)}`,
+}));
+jest.mock("@/lib/plugins/registry", () => ({
+  findPlugin: (id: string) => (id === "gateway" ? { definition: { name: "Card payments" } } : undefined),
+}));
+jest.mock("@/lib/plugins/slots", () => ({ getInvoicePanels: jest.fn(async () => []) }));
+// The slot is an async component, which renderToStaticMarkup cannot render: its panel is drawn at once
+jest.mock("@/lib/plugins/ui/PluginSlot", () => ({ PluginSlot: ({ render }: { render: (ctx: object) => unknown }) => render({}) }));
+jest.mock("@/app/[locale]/(routes)/p/_components/PluginPageActionButton", () => ({
+  PluginPageActionButton: (props: object) => JSON.stringify(props),
+}));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/send-email-dialog", () => ({ SendEmailDialog: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/add-payment-dialog", () => ({ AddPaymentDialog: () => null }));
 jest.mock("@/actions/invoices/issue-invoice", () => ({ issueInvoice: jest.fn() }));
@@ -30,6 +41,7 @@ import InvoiceDetailPage from "@/app/[locale]/(routes)/invoices/[invoiceId]/page
 import { setRemindersPaused } from "@/actions/invoices/set-reminders-paused";
 import { areRemindersOn, getInvoiceById } from "@/app/[locale]/(routes)/invoices/data/get-invoices";
 import { getScheduleFrequency } from "@/app/[locale]/(routes)/invoices/data/get-schedules";
+import { getInvoicePanels } from "@/lib/plugins/slots";
 import { Button } from "@/components/ui/button";
 
 (global as { React?: typeof React }).React = React;
@@ -54,6 +66,23 @@ it("shows the postal code saved at issue", async () => {
 it.each([["admin", true], ["manager", false], ["user", false]] as const)("lets a %s delete payments: %s", async (role, canDelete) => {
   jest.mocked(requireAuthenticated).mockResolvedValueOnce({ id: "u1", role });
   expect(await pageOf({})).toContain(`delete:${canDelete}`);
+});
+
+it("names the plugin that recorded a payment in the history, by its id once it is gone", async () => {
+  const entry = (pluginId: string) => ({ id: pluginId, action: "PAYMENT_ADDED", actor: null, meta: { pluginId } });
+  const activity = [entry("gateway"), entry("gone"), { id: "a", actor: { name: "Jana" }, meta: null }, { id: "b", actor: null, meta: null }];
+  expect(await pageOf({ activity })).toContain("by:Card payments,gone,Jana,<");
+});
+
+it("shows the panels of plugins, with buttons that belong to this invoice", async () => {
+  jest.mocked(getInvoicePanels).mockResolvedValueOnce([{
+    plugin: { definition: { id: "gateway" } },
+    panel: { id: "pay", component: ({ invoiceId, actionButton }) => <>{`Panel of ${invoiceId}`}{actionButton({ action: "link", input: { a: "1" }, label: "Create" })}</> },
+  }] as Awaited<ReturnType<typeof getInvoicePanels>>);
+  const html = (await pageOf({ createdBy: "u2" })).replaceAll("&quot;", '"');
+  expect(getInvoicePanels).toHaveBeenLastCalledWith(expect.objectContaining({ type: "INVOICE", status: "ISSUED", createdBy: "u2" }), expect.objectContaining({ id: "u1", role: "admin" }));
+  expect(html).toContain("Panel of i1");
+  expect(html).toContain('{"pluginId":"gateway","invoiceId":"i1","action":"link","input":{"a":"1"},"label":"Create"}');
 });
 
 it("names the invoice of a credit note, as a link only if the user may see that one", async () => {

@@ -1,4 +1,4 @@
-import type { DataApi, EntityApi, FindArgs, Permission, ReadApi, RecordData } from "@nextcrm/plugin-sdk";
+import type { DataApi, EntityApi, FindArgs, InvoiceRecord, Permission, ReadApi, RecordData } from "@nextcrm/plugin-sdk";
 import { Prisma } from "@prisma/client";
 import { PluginPermissionError } from "./errors";
 import { runAsActor } from "./actor";
@@ -34,6 +34,17 @@ const AUDIT_TYPE: Record<string, AuditEntityType> = {
   crm_Leads: "lead",
   crm_Opportunities: "opportunity",
 };
+
+/** All a plugin can read of an invoice, and filter on. No lines, notes, bank details or customer address. */
+const INVOICE_FIELDS = {
+  id: true, number: true, type: true, status: true, accountId: true, currency: true,
+  grandTotal: true, paidTotal: true, balanceDue: true, dueDate: true,
+} satisfies Record<keyof InvoiceRecord, true>;
+
+function invoiceRecord(row: RecordData): InvoiceRecord {
+  const money = (field: string) => (row[field] as Prisma.Decimal).toFixed(2);
+  return { ...row, grandTotal: money("grandTotal"), paidTotal: money("paidTotal"), balanceDue: money("balanceDue") } as InvoiceRecord;
+}
 
 const LOGICAL = new Set(["AND", "OR", "NOT"]);
 const MAX_TAKE = 100;
@@ -164,6 +175,28 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
         const row = (await runAsActor({ type: "plugin", pluginId }, () => pluginUpdateOrder(pluginId, id, data))) as unknown as RecordData;
         await emitSaved(pluginId, "crm_Orders", id);
         return row;
+      },
+    },
+    invoices: {
+      async get(id) {
+        need("invoices:read");
+        const row = await (await db()).invoices.findUnique({ where: { id }, select: INVOICE_FIELDS });
+        return row ? invoiceRecord(row as RecordData) : null;
+      },
+      async find({ where, orderBy, take, skip } = {}) {
+        need("invoices:read");
+        const allowed = new Set(Object.keys(INVOICE_FIELDS));
+        assertFilter(where, allowed);
+        assertFilter(orderBy, allowed);
+        const rows = await (await db()).invoices.findMany({
+          where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip, select: INVOICE_FIELDS,
+        });
+        return (rows as RecordData[]).map(invoiceRecord);
+      },
+      async recordPayment(payment) {
+        need("payments:create");
+        const { pluginRecordPayment } = await import("@/lib/invoices/plugin-payments");
+        return runAsActor({ type: "plugin", pluginId }, () => pluginRecordPayment(pluginId, payment));
       },
     },
     activities: {

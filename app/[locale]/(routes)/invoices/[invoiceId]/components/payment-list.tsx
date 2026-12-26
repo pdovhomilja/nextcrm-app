@@ -22,6 +22,7 @@ interface Payment {
   amount: string;
   method: string | null;
   reference: string | null;
+  externalId?: string | null;
   note: string | null;
 }
 
@@ -71,7 +72,7 @@ export function PaymentList({ payments, currency, locale, canDelete }: PaymentLi
             </TableCell>
             <TableCell className="font-mono">{fmt(p.amount)}</TableCell>
             <TableCell>{methodText(p.method)}</TableCell>
-            <TableCell>{p.reference ?? "-"}</TableCell>
+            <TableCell>{p.reference ?? p.externalId ?? "-"}</TableCell>
             <TableCell>{p.note ?? "-"}</TableCell>
             {canDelete && (
               <TableCell>

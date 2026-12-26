@@ -1,6 +1,7 @@
-import type { ActivityQuery, Actor, Entity, EntityApi, ExternalProductInput, ExternalRuleInput, FindArgs, NotifyInput, OrdersApi, PluginContext, PluginStore, PriceQuote, RecordData, RecordStore } from "./types";
+import { PaymentRefusedError } from "./types";
+import type { ActivityQuery, Actor, Entity, EntityApi, ExternalProductInput, ExternalRuleInput, FindArgs, InvoicePaymentInput, InvoicePaymentResult, InvoicesApi, NotifyInput, OrdersApi, PluginContext, PluginStore, PriceQuote, RecordData, RecordStore } from "./types";
 
-type Tables = "accounts" | "contacts" | "leads" | "opportunities" | "orders" | "users" | "products" | "activities" | "productCategories" | "priceLists" | "priceListRules";
+type Tables = "accounts" | "contacts" | "leads" | "opportunities" | "orders" | "invoices" | "users" | "products" | "activities" | "productCategories" | "priceLists" | "priceListRules";
 
 function matchValue(actual: unknown, v: unknown): boolean {
   if (v === null) return actual == null; // an unset column is null in the database
@@ -70,6 +71,37 @@ function activities(rows: RecordData[]) {
       linked.sort((a, b) => new Date(b.date as string).getTime() - new Date(a.date as string).getTime());
       const skip = q.skip ?? 0;
       return linked.slice(skip, skip + Math.min(q.take ?? 100, 100));
+    },
+  };
+}
+
+/** Refuses and counts as the host does. A payment cannot be deleted here. */
+function invoices(rows: RecordData[]): InvoicesApi {
+  const { get, find } = table(rows);
+  const payments: (InvoicePaymentInput & { id: string })[] = [];
+  return {
+    get: get as InvoicesApi["get"],
+    find: find as unknown as InvoicesApi["find"],
+    async recordPayment(input) {
+      const invoice = rows.find((r) => r.id === input.invoiceId);
+      if (!invoice) throw new PaymentRefusedError("not_found", `Invoice not found: ${input.invoiceId}`);
+      if (invoice.currency !== input.currency) throw new PaymentRefusedError("wrong_currency", `The invoice is in ${invoice.currency}`);
+      const result = (status: InvoicePaymentResult["status"], paymentId: string) =>
+        ({ status, paymentId, overpaid: Math.max(Number(invoice.paidTotal) - Number(invoice.grandTotal), 0).toFixed(2) });
+      const known = payments.find((p) => p.externalId === input.externalId);
+      if (known) {
+        if (known.invoiceId !== input.invoiceId || Number(known.amount) !== Number(input.amount)) throw new PaymentRefusedError("external_id_used", `Payment ${input.externalId} is already recorded`);
+        return result("already_recorded", known.id);
+      }
+      if (invoice.type === "CREDIT_NOTE" || !["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE", "PAID"].includes(invoice.status as string)) {
+        throw new PaymentRefusedError("not_payable", `A ${invoice.status} ${invoice.type} takes no payment`);
+      }
+      const id = `payment-${payments.length + 1}`;
+      payments.push({ ...input, id });
+      const paid = Number(invoice.paidTotal) + Number(input.amount);
+      const due = Math.max(Number(invoice.grandTotal) - paid, 0);
+      Object.assign(invoice, { paidTotal: paid.toFixed(2), balanceDue: due.toFixed(2), status: due > 0 ? "PARTIALLY_PAID" : "PAID" });
+      return result("recorded", id);
     },
   };
 }
@@ -154,6 +186,7 @@ export function createTestContext(opts: {
       leads: table(d.leads ?? []),
       opportunities: table(d.opportunities ?? []),
       orders: table(d.orders ?? []) as unknown as OrdersApi,
+      invoices: invoices(d.invoices ?? []),
       users: table(d.users ?? []),
       products: externalProducts(d.products ?? []),
       productCategories: externalCategories(d.productCategories ?? []),

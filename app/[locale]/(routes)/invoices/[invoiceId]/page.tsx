@@ -24,6 +24,10 @@ import { StatusBadge } from "../components/status-badge";
 import { InvoiceActions } from "./components/invoice-actions";
 import { PaymentList } from "./components/payment-list";
 import { ActivityLog } from "./components/activity-log";
+import { findPlugin } from "@/lib/plugins/registry";
+import { getInvoicePanels } from "@/lib/plugins/slots";
+import { PluginSlot } from "@/lib/plugins/ui/PluginSlot";
+import { PluginPageActionButton } from "../../p/_components/PluginPageActionButton";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";
@@ -60,6 +64,13 @@ export default async function InvoiceDetailPage({ params }: Props) {
   const original = creditedInvoice(invoice);
 
   const scheduleFrequency = invoice.scheduleId ? await getScheduleFrequency(invoice.scheduleId) : null;
+
+  const panels = await getInvoicePanels(invoice, user);
+  // What a plugin did has no user as its actor
+  const activity = invoice.activity.map((a) => {
+    const pluginId = (a.meta as { pluginId?: string } | null)?.pluginId;
+    return a.actor || !pluginId ? a : { ...a, actor: { name: findPlugin(pluginId)?.definition.name ?? pluginId } };
+  });
 
   return (
     <div className="space-y-6">
@@ -407,6 +418,12 @@ export default async function InvoiceDetailPage({ params }: Props) {
         </CardContent>
       </Card>
 
+      {panels.map(({ plugin, panel }) => (
+        <PluginSlot key={`${plugin.definition.id}:${panel.id}`} plugin={plugin} actor={{ type: "user", userId: user.id, role: user.role }}
+          render={(ctx) => panel.component({ invoiceId: invoice.id, ctx,
+            actionButton: (b) => <PluginPageActionButton key={`${b.action}:${JSON.stringify(b.input)}`} pluginId={plugin.definition.id} invoiceId={invoice.id} {...b} /> })} />
+      ))}
+
       {/* Activity */}
       <Card>
         <CardHeader className="pb-3">
@@ -414,7 +431,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
         </CardHeader>
         <CardContent>
           <ActivityLog
-            activities={JSON.parse(JSON.stringify(invoice.activity))}
+            activities={JSON.parse(JSON.stringify(activity))}
           />
         </CardContent>
       </Card>

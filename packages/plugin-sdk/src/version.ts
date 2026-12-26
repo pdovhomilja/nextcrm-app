@@ -1,4 +1,4 @@
-export const SDK_VERSION = "0.2.7";
+export const SDK_VERSION = "0.2.8";
 
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 

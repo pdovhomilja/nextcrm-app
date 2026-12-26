@@ -26,15 +26,19 @@ export async function deletePayment(paymentId: string) {
 
   return prismadb.$transaction(async (tx) => {
     const payment = await tx.invoice_Payments.findUnique({
-      where: { id: paymentId },
-      select: { invoiceId: true, amount: true },
+      where: { id: paymentId, deletedAt: null },
+      select: { invoiceId: true, amount: true, pluginId: true },
     });
 
     if (!payment) return { error: "PAYMENT_GONE" as const };
 
     await lockInvoice(tx, payment.invoiceId);
     // None if another admin deleted it while this one waited
-    const { count } = await tx.invoice_Payments.deleteMany({ where: { id: paymentId } });
+    const where = { id: paymentId, deletedAt: null };
+    // The row of a plugin payment stays: without it, the plugin's next check would record the payment again
+    const { count } = payment.pluginId
+      ? await tx.invoice_Payments.updateMany({ where, data: { deletedAt: new Date() } })
+      : await tx.invoice_Payments.deleteMany({ where });
     if (count === 0) return { error: "PAYMENT_GONE" as const };
 
     const invoice = await tx.invoices.findUniqueOrThrow({

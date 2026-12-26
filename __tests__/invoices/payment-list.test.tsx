@@ -73,3 +73,8 @@ it("says so when the deletion fails", async () => {
   await confirm();
   expect(toast.error).toHaveBeenCalledWith("InvoiceDetail.actionFailed");
 });
+
+it("shows the number a plugin payment has at the gateway", () => {
+  const html = renderToStaticMarkup(PaymentList({ payments: [{ ...payment, externalId: "pay_123" }], currency: "EUR", locale: "en", canDelete: false }));
+  expect(html).toContain(">pay_123</td>");
+});

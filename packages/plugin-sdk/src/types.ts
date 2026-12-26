@@ -19,6 +19,7 @@ export const PERMISSIONS = [
   "leads:read", "leads:write",
   "opportunities:read", "opportunities:write",
   "orders:read", "orders:write",
+  "invoices:read", "payments:create",
   "activities:read", "users:read", "products:read", "products:write", "priceLists:read", "priceLists:write",
   "notify", "http",
 ] as const;
@@ -76,6 +77,62 @@ export interface OrdersApi extends ReadApi {
   update(id: string, data: OrderUpdateInput): Promise<RecordData>;
 }
 
+/** What a payment plugin needs to know about an invoice. Amounts have two decimals, such as "1210.00". */
+export interface InvoiceRecord {
+  id: string;
+  /** Null for a draft. */
+  number: string | null;
+  type: "INVOICE" | "CREDIT_NOTE" | "PROFORMA";
+  status: "DRAFT" | "ISSUED" | "SENT" | "PARTIALLY_PAID" | "PAID" | "OVERDUE" | "CANCELLED" | "DISPUTED" | "REFUNDED" | "WRITTEN_OFF";
+  accountId: string;
+  currency: string;
+  grandTotal: string;
+  paidTotal: string;
+  /** Never negative, also when more was paid. */
+  balanceDue: string;
+  dueDate: Date | null;
+}
+export interface InvoicePaymentInput {
+  invoiceId: string;
+  /** The payment's number at the gateway. Each plugin can use a number for one payment only. */
+  externalId: string;
+  /** More than 0, at most two decimals. */
+  amount: number | string;
+  /** ISO 4217, upper case. Must be the currency of the invoice. */
+  currency: string;
+  paidAt: Date;
+  /** "Bank Transfer", "Card", "Cash", "Check", "PayPal" and "Other" are shown translated, anything else as it is. */
+  method: string;
+}
+export interface InvoicePaymentResult {
+  /** `already_recorded`: this call wrote nothing. `deleted`: nor did it, because an admin deleted the payment. */
+  status: "recorded" | "already_recorded" | "deleted";
+  paymentId: string;
+  /** How much more than its total has been paid on the invoice by now; "0.00" when it is not overpaid. */
+  overpaid: string;
+}
+/**
+ * - `not_found`: no such invoice
+ * - `not_payable`: a credit note, or a status that takes no payment (draft, cancelled…)
+ * - `wrong_currency`: the invoice is in another currency
+ * - `external_id_used`: this plugin recorded that number for another invoice or amount
+ */
+export type PaymentRefusal = "not_found" | "not_payable" | "wrong_currency" | "external_id_used";
+/** `recordPayment` wrote nothing, and trying again will not help: a person has to look at it. */
+export class PaymentRefusedError extends Error {
+  constructor(public readonly code: PaymentRefusal, message: string) {
+    super(message);
+    this.name = "PaymentRefusedError";
+  }
+}
+/** Plugins read invoices and add payments; amounts, lines and status follow from the payments. */
+export interface InvoicesApi {
+  get(id: string): Promise<InvoiceRecord | null>;
+  /** Filters and sorts on the fields of InvoiceRecord only. */
+  find(args?: FindArgs): Promise<InvoiceRecord[]>;
+  recordPayment(payment: InvoicePaymentInput): Promise<InvoicePaymentResult>;
+}
+
 export interface ActivityQuery {
   types?: string[];
   status?: "scheduled" | "completed" | "cancelled";
@@ -130,6 +187,7 @@ export interface DataApi {
   leads: EntityApi;
   opportunities: EntityApi;
   orders: OrdersApi;
+  invoices: InvoicesApi;
   activities: ActivitiesApi;
   users: ReadApi;
   products: ProductsApi;
@@ -238,6 +296,13 @@ export interface ProductSlotProps<S = RecordData, K = RecordData> {
   ctx: PluginContext<S, K>;
 }
 
+export interface InvoiceSlotProps<S = RecordData, K = RecordData> {
+  invoiceId: string;
+  ctx: PluginContext<S, K>;
+  /** A button that runs one of the plugin's invoice actions for this invoice with `input`. */
+  actionButton: (button: { action: string; input: Record<string, string>; label: string }) => ReactNode;
+}
+
 export interface PageProps<S = RecordData, K = RecordData> {
   path: string[];
   searchParams: Record<string, string | string[] | undefined>;
@@ -274,11 +339,15 @@ export interface AccountTabRegistration { id: string; title: string; component: 
 export interface AccountPanelRegistration { id: string; component: ServerComponent<AccountSlotProps<any, any>>; roles: Role[] }
 export interface OrderPanelRegistration { id: string; component: ServerComponent<OrderSlotProps<any, any>>; roles: Role[] }
 export interface ProductPanelRegistration { id: string; component: ServerComponent<ProductSlotProps<any, any>>; roles: Role[] }
+/** Shown to those who may add a payment to the invoice, never to partners. Not on drafts, paid or cancelled invoices and credit notes. */
+export interface InvoicePanelRegistration { id: string; component: ServerComponent<InvoiceSlotProps<any, any>> }
 export interface PageRegistration { path: string; title: string; component: ServerComponent<PageProps<any, any>>; roles: Role[]; nav?: { label: string } }
 /** A button on the plugin's admin page; the host runs the handler with the plugin's context and shows the returned text. */
 export interface AdminActionRegistration { id: string; label: string; handler: (ctx: PluginContext<any, any>) => Promise<string | void> }
 /** A button on a plugin page; the host runs the handler only for the listed roles (never partners) and shows the returned text. */
 export interface PageActionRegistration { id: string; roles: Role[]; handler: (ctx: PluginContext<any, any>, input: Record<string, string>) => Promise<string | void> }
+/** A button on an invoice panel; the host runs the handler only for a user who is shown the panel of that invoice, and shows the returned text. */
+export interface InvoiceActionRegistration { id: string; handler: (ctx: PluginContext<any, any>, invoiceId: string, input: Record<string, string>) => Promise<string | void> }
 
 export interface PluginExtensions {
   rules: RuleRegistration[];
@@ -289,10 +358,12 @@ export interface PluginExtensions {
   accountPanels: AccountPanelRegistration[];
   orderPanels: OrderPanelRegistration[];
   productPanels: ProductPanelRegistration[];
+  invoicePanels: InvoicePanelRegistration[];
   pages: PageRegistration[];
   adminSections: ServerComponent<AdminSectionProps<any, any>>[];
   adminActions: AdminActionRegistration[];
   pageActions: PageActionRegistration[];
+  invoiceActions: InvoiceActionRegistration[];
   companyRegistries: CompanyRegistryProvider<any, any>[];
 }
 
@@ -305,10 +376,12 @@ export interface ExtensionBuilder<S, K> {
   accountPanel(panel: { id: string; component: ServerComponent<AccountSlotProps<S, K>>; roles?: Role[] }): void;
   orderPanel(panel: { id: string; component: ServerComponent<OrderSlotProps<S, K>>; roles?: Role[] }): void;
   productPanel(panel: { id: string; component: ServerComponent<ProductSlotProps<S, K>>; roles?: Role[] }): void;
+  invoicePanel(panel: { id: string; component: ServerComponent<InvoiceSlotProps<S, K>> }): void;
   page(page: { path: string; title: string; component: ServerComponent<PageProps<S, K>>; roles?: Role[]; nav?: { label: string } }): void;
   adminSection(component: ServerComponent<AdminSectionProps<S, K>>): void;
   adminAction(action: { id: string; label: string; handler: (ctx: PluginContext<S, K>) => Promise<string | void> }): void;
   pageAction(action: { id: string; roles: Role[]; handler: (ctx: PluginContext<S, K>, input: Record<string, string>) => Promise<string | void> }): void;
+  invoiceAction(action: { id: string; handler: (ctx: PluginContext<S, K>, invoiceId: string, input: Record<string, string>) => Promise<string | void> }): void;
   companyRegistry(provider: CompanyRegistryProvider<S, K>): void;
 }
 

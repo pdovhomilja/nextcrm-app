@@ -57,6 +57,16 @@ export function canAddPayment(invoice: InvoiceCtx, user: UserCtx): boolean {
   return isOwnerOrPrivileged(invoice, user);
 }
 
+// Money that arrived is a fact, so a plugin also records it on an invoice that is already paid.
+export function takesPluginPayment(invoice: { type: string; status: InvoiceStatus }): boolean {
+  return invoice.type !== "CREDIT_NOTE" && (PAYMENT_ALLOWED.has(invoice.status) || invoice.status === "PAID");
+}
+
+// The panels plugins put on an invoice are about paying it, and their actions follow the same rule.
+export function canUseInvoicePanels(invoice: InvoiceCtx & { type: string }, user: UserCtx): boolean {
+  return takesPluginPayment(invoice) && canAddPayment(invoice, user);
+}
+
 // Reminders matter only while the invoice can still be paid.
 export function canPauseReminders(invoice: InvoiceCtx, user: UserCtx): boolean {
   return canAddPayment(invoice, user);

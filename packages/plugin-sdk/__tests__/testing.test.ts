@@ -42,3 +42,22 @@ it("matches a list ignoring case only when the filter asks for it", async () => 
   expect(await find({ in: ["rep@X.example"], mode: "insensitive" })).toHaveLength(1);
   expect(await find({ in: ["rep@X.example"] })).toHaveLength(0);
 });
+
+it("records invoice payments by the rules of the host", async () => {
+  const invoice = { id: "i1", type: "INVOICE", status: "ISSUED", currency: "EUR", grandTotal: "100.00", paidTotal: "0.00", balanceDue: "100.00" };
+  const { invoices } = createTestContext({ data: { invoices: [invoice, { ...invoice, id: "draft", status: "DRAFT" }] } }).data;
+  const payment = { invoiceId: "i1", externalId: "pay_1", amount: 60, currency: "EUR", paidAt: new Date(), method: "Card" };
+
+  expect(await invoices.recordPayment(payment)).toMatchObject({ status: "recorded", overpaid: "0.00" });
+  expect(await invoices.get("i1")).toMatchObject({ status: "PARTIALLY_PAID", paidTotal: "60.00", balanceDue: "40.00" });
+  expect(await invoices.recordPayment(payment)).toMatchObject({ status: "already_recorded" });
+  expect(await invoices.recordPayment({ ...payment, externalId: "pay_2" })).toMatchObject({ status: "recorded", overpaid: "20.00" });
+  expect(await invoices.get("i1")).toMatchObject({ status: "PAID", paidTotal: "120.00", balanceDue: "0.00" });
+
+  for (const [change, code] of [
+    [{ invoiceId: "none" }, "not_found"], [{ currency: "CZK" }, "wrong_currency"], [{ amount: 61 }, "external_id_used"],
+    [{ invoiceId: "draft", externalId: "pay_3" }, "not_payable"],
+  ] as const) {
+    await expect(invoices.recordPayment({ ...payment, ...change })).rejects.toMatchObject({ code });
+  }
+});

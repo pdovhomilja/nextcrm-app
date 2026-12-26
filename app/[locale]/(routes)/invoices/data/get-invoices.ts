@@ -26,7 +26,7 @@ export async function getInvoiceById(id: string) {
         include: { product: true, taxRate: true },
         orderBy: { position: "asc" },
       },
-      payments: { orderBy: { paidAt: "desc" } },
+      payments: { where: { deletedAt: null }, orderBy: { paidAt: "desc" } },
       activity: {
         include: { actor: { select: { name: true } } },
         orderBy: { createdAt: "desc" },
