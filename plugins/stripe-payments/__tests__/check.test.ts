@@ -367,6 +367,20 @@ describe("errors", () => {
     expect(t.mails).toHaveLength(1);
   });
 
+  it("an outage that was told does not hide a key that is refused after it", async () => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    t.stripe.fail = down;
+    for (let i = 0; i < 10; i++) { await t.check(); later(15); }
+    expect(t.mails).toHaveLength(1);
+    t.stripe.fail = () => error(401, "api_key_expired", "Expired");
+    await t.check();
+    await t.check();
+    expect(t.mails).toHaveLength(2);
+    expect(t.mails[1].text).toContain("Stripe answered 401, api_key_expired");
+  });
+
   it("short outages one after another are not told", async () => {
     stopClock();
     const t = setup();
