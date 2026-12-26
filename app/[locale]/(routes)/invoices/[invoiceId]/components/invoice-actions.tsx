@@ -8,7 +8,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SendEmailDialog } from "./send-email-dialog";
 import { AddPaymentDialog } from "./add-payment-dialog";
-import { DownloadUblButton } from "./download-ubl-button";
+import { DownloadEInvoiceButton } from "./download-e-invoice-button";
 import {
   Pencil,
   Copy,
@@ -214,7 +214,12 @@ export function InvoiceActions({
         </Button>
       </a>
 
-      {!isDraft && status !== "CANCELLED" && <DownloadUblButton invoiceId={invoiceId} />}
+      {!isDraft && status !== "CANCELLED" && (
+        <>
+          <DownloadEInvoiceButton invoiceId={invoiceId} format="ubl" />
+          <DownloadEInvoiceButton invoiceId={invoiceId} format="isdoc" />
+        </>
+      )}
 
       {!isDraft && (
         <Button

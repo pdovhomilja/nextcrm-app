@@ -1463,6 +1463,7 @@
       "send": "Send by Email",
       "downloadPdf": "Download PDF",
       "downloadUbl": "Download UBL",
+      "downloadIsdoc": "Download ISDOC",
       "addPayment": "Add Payment",
       "edit": "Edit",
       "delete": "Delete"
@@ -1558,11 +1559,14 @@
       "G": "Export outside the EU",
       "O": "Not subject to VAT"
     },
-    "notExported": "No UBL file for this invoice",
+    "notExported": "This invoice has no file in this format",
     "issuedHint": "An issued invoice cannot be changed. You can issue a corrected copy with Duplicate and cancel the original with a credit note; ask your accountant first. Before you issue the copy, add what is missing to the account or the tax rate. The copy and your recurring invoices keep an empty unit: set it on their items. A unit on the product only fills in items you pick later.",
     "export": {
-      "button": "Export UBL",
-      "description": "One UBL file (EN 16931) for each invoice issued in this period, in one ZIP file. Drafts are not included.",
+      "button": "Export e-invoices",
+      "description": "One file for each invoice issued in this period, in one ZIP file. Drafts are not included.",
+      "format": "Format",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Czechia)",
       "from": "Issued from",
       "to": "Issued to",
       "submit": "Download ZIP",
@@ -1572,7 +1576,7 @@
       "failed": "The export failed. Please try again."
     },
     "problems": {
-      "PROFORMA": "A proforma is not a tax invoice, so it has no UBL file.",
+      "PROFORMA": "A proforma is not a tax invoice, so it has no e-invoice file.",
       "DUE_DATE": "The invoice has no due date, but a part of it is still unpaid.",
       "AMOUNTS": "The stored amounts of the invoice do not add up. The export never changes amounts, so enter this invoice in your accounting system by hand.",
       "VAT_ROUNDING": "The VAT was rounded on each item, and the sum differs too much from the VAT of the whole amount. Enter this invoice in your accounting system by hand.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "The country of the customer was missing or not recognized when the invoice was issued.",
       "BUYER_ID": "Reverse charge (AE) needs the VAT ID or the registration number of the customer. The account had neither when the invoice was issued.",
       "BUYER_VAT_PREFIX": "The VAT ID of the customer on this invoice does not start with a country code, for example DE.",
+      "ORIGINAL_INVOICE": "A credit note in ISDOC must name the invoice it corrects, and this one does not.",
+      "EXCHANGE_RATE": "The invoice has no exchange rate stored, so the amounts in the domestic currency are unknown.",
       "LINE_NAME": "Item {line} has no description.",
       "LINE_UNIT": "Item {line} ({item}) has no unit.",
       "LINE_CATEGORY": "Item {line} ({item}) has no VAT category.",

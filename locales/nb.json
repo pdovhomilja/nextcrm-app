@@ -1463,6 +1463,7 @@
       "send": "Send på e-post",
       "downloadPdf": "Last ned PDF",
       "downloadUbl": "Last ned UBL",
+      "downloadIsdoc": "Last ned ISDOC",
       "addPayment": "Registrer betaling",
       "edit": "Rediger",
       "delete": "Slett"
@@ -1558,11 +1559,14 @@
       "G": "Eksport ut av EU",
       "O": "Utenfor MVA-området"
     },
-    "notExported": "Ingen UBL-fil for denne fakturaen",
+    "notExported": "Ingen fil i dette formatet for denne fakturaen",
     "issuedHint": "En utstedt faktura kan ikke endres. Du kan utstede en rettet kopi med Dupliser og kreditere originalen med en kreditnota; spør regnskapsføreren først. Legg inn det som mangler, på firmaet eller MVA-satsen før du utsteder kopien. En tom enhet forblir tom i kopien og i gjentakende fakturaer: angi den på linjene der. Enheten på produktet fylles bare inn på linjer du velger senere.",
     "export": {
-      "button": "Eksporter UBL",
-      "description": "Én UBL-fil (EN 16931) for hver faktura som er utstedt i denne perioden, samlet i én ZIP-fil. Utkast er ikke med.",
+      "button": "Eksporter e-fakturaer",
+      "description": "Én fil for hver faktura som er utstedt i denne perioden, samlet i én ZIP-fil. Utkast er ikke med.",
+      "format": "Format",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Tsjekkia)",
       "from": "Utstedt fra",
       "to": "Utstedt til",
       "submit": "Last ned ZIP",
@@ -1572,7 +1576,7 @@
       "failed": "Eksporten mislyktes. Prøv igjen."
     },
     "problems": {
-      "PROFORMA": "En proforma er ikke en avgiftsfaktura, og har derfor ingen UBL-fil.",
+      "PROFORMA": "En proforma er ikke en avgiftsfaktura, og har derfor ingen e-fakturafil.",
       "DUE_DATE": "Fakturaen har ingen forfallsdato, men en del av den er fortsatt ubetalt.",
       "AMOUNTS": "De lagrede beløpene på fakturaen stemmer ikke overens. Eksporten endrer aldri beløp, så før denne fakturaen inn i regnskapssystemet for hånd.",
       "VAT_ROUNDING": "MVA ble avrundet på hver linje, og summen avviker for mye fra MVA av hele beløpet. Før denne fakturaen inn i regnskapssystemet for hånd.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "Landet til kunden manglet eller ble ikke gjenkjent da fakturaen ble utstedt.",
       "BUYER_ID": "Omvendt avgiftsplikt (AE) krever kundens MVA-nummer eller registreringsnummer. Begge manglet da fakturaen ble utstedt.",
       "BUYER_VAT_PREFIX": "Kundens MVA-nummer på denne fakturaen begynner ikke med en landkode, for eksempel DE.",
+      "ORIGINAL_INVOICE": "En kreditnota i ISDOC må vise til fakturaen den korrigerer, og det mangler på denne.",
+      "EXCHANGE_RATE": "Fakturaen har ingen lagret valutakurs, så beløpene i innenlandsk valuta er ukjente.",
       "LINE_NAME": "Linje {line} har ingen beskrivelse.",
       "LINE_UNIT": "Linje {line} ({item}) har ingen enhet.",
       "LINE_CATEGORY": "Linje {line} ({item}) har ingen MVA-kategori.",

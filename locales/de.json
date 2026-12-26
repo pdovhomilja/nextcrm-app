@@ -1463,6 +1463,7 @@
       "send": "Per E-Mail senden",
       "downloadPdf": "PDF herunterladen",
       "downloadUbl": "UBL herunterladen",
+      "downloadIsdoc": "ISDOC herunterladen",
       "addPayment": "Zahlung hinzufügen",
       "edit": "Bearbeiten",
       "delete": "Löschen"
@@ -1558,11 +1559,14 @@
       "G": "Ausfuhr in ein Drittland",
       "O": "Nicht steuerbar"
     },
-    "notExported": "Keine UBL-Datei für diese Rechnung",
+    "notExported": "Keine Datei in diesem Format für diese Rechnung",
     "issuedHint": "Eine ausgestellte Rechnung kann nicht geändert werden. Mit Duplizieren können Sie eine korrigierte Kopie ausstellen und das Original mit einer Gutschrift aufheben; fragen Sie vorher Ihre Buchhaltung. Ergänzen Sie vor dem Ausstellen der Kopie die fehlende Angabe bei der Firma oder dem Steuersatz. Eine leere Einheit bleibt in der Kopie und in wiederkehrenden Rechnungen leer: Legen Sie sie dort bei den Positionen fest. Die Einheit am Produkt gilt nur für Positionen, die Sie später auswählen.",
     "export": {
-      "button": "UBL exportieren",
-      "description": "Eine UBL-Datei (EN 16931) für jede in diesem Zeitraum ausgestellte Rechnung, zusammen in einer ZIP-Datei. Entwürfe sind nicht enthalten.",
+      "button": "E-Rechnungen exportieren",
+      "description": "Eine Datei für jede in diesem Zeitraum ausgestellte Rechnung, zusammen in einer ZIP-Datei. Entwürfe sind nicht enthalten.",
+      "format": "Format",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Tschechien)",
       "from": "Ausgestellt von",
       "to": "Ausgestellt bis",
       "submit": "ZIP herunterladen",
@@ -1572,7 +1576,7 @@
       "failed": "Der Export ist fehlgeschlagen. Bitte versuchen Sie es erneut."
     },
     "problems": {
-      "PROFORMA": "Eine Proformarechnung ist keine Rechnung im Sinne der Umsatzsteuer und hat daher keine UBL-Datei.",
+      "PROFORMA": "Eine Proformarechnung ist keine Rechnung im Sinne der Umsatzsteuer und hat daher keine E-Rechnungsdatei.",
       "DUE_DATE": "Die Rechnung hat kein Fälligkeitsdatum, obwohl ein Teil noch offen ist.",
       "AMOUNTS": "Die gespeicherten Beträge der Rechnung passen nicht zusammen. Der Export ändert nie Beträge. Erfassen Sie diese Rechnung von Hand in Ihrer Buchhaltungssoftware.",
       "VAT_ROUNDING": "Die Umsatzsteuer wurde je Position gerundet, und die Summe weicht zu stark von der Steuer auf den Gesamtbetrag ab. Erfassen Sie diese Rechnung von Hand in Ihrer Buchhaltungssoftware.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "Das Land des Kunden fehlte bei der Ausstellung der Rechnung oder wurde nicht erkannt.",
       "BUYER_ID": "Die Steuerschuldnerschaft des Leistungsempfängers (AE) braucht die USt-IdNr. oder die Registernummer des Kunden. Bei der Ausstellung der Rechnung fehlte beides.",
       "BUYER_VAT_PREFIX": "Die USt-IdNr. des Kunden auf dieser Rechnung beginnt nicht mit einem Ländercode, zum Beispiel DE.",
+      "ORIGINAL_INVOICE": "Eine Gutschrift muss in ISDOC die Rechnung nennen, die sie korrigiert. Bei dieser fehlt sie.",
+      "EXCHANGE_RATE": "Zur Rechnung ist kein Wechselkurs gespeichert, daher sind die Beträge in der Landeswährung nicht bekannt.",
       "LINE_NAME": "Position {line} hat keine Beschreibung.",
       "LINE_UNIT": "Position {line} ({item}) hat keine Einheit.",
       "LINE_CATEGORY": "Position {line} ({item}) hat keine Umsatzsteuerkategorie.",

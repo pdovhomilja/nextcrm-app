@@ -6,21 +6,22 @@ import { toast } from "sonner";
 import { FileCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import type { UblProblem } from "@/lib/invoices/ubl";
+import type { EInvoiceFormat } from "@/lib/invoices/einvoice-files";
+import type { EInvoiceProblem } from "@/lib/invoices/ubl";
 import { downloadBlob } from "@/lib/spreadsheet/export-targets";
-import { IssuedInvoiceHint, UblProblems } from "../../components/ubl-problems";
+import { EInvoiceProblems, IssuedInvoiceHint } from "../../components/e-invoice-problems";
 
-export function DownloadUblButton({ invoiceId }: { invoiceId: string }) {
+export function DownloadEInvoiceButton({ invoiceId, format }: { invoiceId: string; format: EInvoiceFormat }) {
   const t = useTranslations("InvoicesPage");
   const td = useTranslations("InvoiceDetail");
   const te = useTranslations("EInvoice");
   const [loading, setLoading] = useState(false);
-  const [problems, setProblems] = useState<UblProblem[] | null>(null);
+  const [problems, setProblems] = useState<EInvoiceProblem[] | null>(null);
 
   const handleDownload = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`/api/invoices/${invoiceId}/ubl`);
+      const response = await fetch(`/api/invoices/${invoiceId}/${format}`);
       if (response.status === 422) {
         setProblems((await response.json()).problems);
         return;
@@ -39,7 +40,7 @@ export function DownloadUblButton({ invoiceId }: { invoiceId: string }) {
     <>
       <Button variant="outline" size="sm" onClick={handleDownload} disabled={loading}>
         <FileCode className="me-2 h-4 w-4" />
-        {t("actions.downloadUbl")}
+        {t(format === "ubl" ? "actions.downloadUbl" : "actions.downloadIsdoc")}
       </Button>
       <Dialog open={problems !== null} onOpenChange={() => setProblems(null)}>
         <DialogContent>
@@ -47,7 +48,7 @@ export function DownloadUblButton({ invoiceId }: { invoiceId: string }) {
             <DialogTitle>{te("notExported")}</DialogTitle>
           </DialogHeader>
           <div className="max-h-[60vh] space-y-4 overflow-y-auto">
-            <UblProblems problems={problems ?? []} />
+            <EInvoiceProblems problems={problems ?? []} />
             <IssuedInvoiceHint problems={problems ?? []} />
           </div>
         </DialogContent>
