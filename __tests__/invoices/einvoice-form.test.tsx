@@ -4,6 +4,7 @@ jest.mock("next-intl/server", () => ({ getLocale: async () => "en", getTranslati
 jest.mock("next/navigation", () => ({ notFound: jest.fn() }));
 jest.mock("@/lib/authz", () => ({ requireAuthenticated: jest.fn(async () => ({ id: "u1", role: "admin" })) }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-invoices", () => ({ getInvoiceById: jest.fn(), areRemindersOn: jest.fn(async () => false) }));
+jest.mock("@/lib/plugins/slots", () => ({ getInvoicePanels: jest.fn(async () => []) }));
 jest.mock("@/app/[locale]/(routes)/invoices/data/get-schedules", () => ({ getScheduleFrequency: jest.fn() }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/invoice-actions", () => ({ InvoiceActions: () => null }));
 jest.mock("@/app/[locale]/(routes)/invoices/[invoiceId]/components/payment-list", () => ({ PaymentList: () => null }));
