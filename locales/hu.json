@@ -977,7 +977,11 @@
       "successMsg": "A projekt létrejött",
       "created": "Az új projekt létrejött: {title}",
       "updated": "A projekt módosítva: {title}",
-      "visibilityPlaceholder": "Válasszon láthatóságot"
+      "visibilityPlaceholder": "Válasszon láthatóságot",
+      "templateLabel": "Sablon",
+      "noTemplate": "Nincs sablon",
+      "templateHint": "Átmásolja a sablon szakaszait és feladatait, a felelősök, határidők, megjegyzések és dokumentumok nélkül.",
+      "useAsTemplate": "A projekt használata sablonként"
     },
     "newSection": {
       "trigger": "Új szakasz",

@@ -977,7 +977,11 @@
       "successMsg": "Projekt úspěšně vytvořen",
       "created": "Projekt {title} byl úspěšně vytvořen.",
       "updated": "Projekt {title} byl úspěšně aktualizován.",
-      "visibilityPlaceholder": "Vyberte viditelnost"
+      "visibilityPlaceholder": "Vyberte viditelnost",
+      "templateLabel": "Šablona",
+      "noTemplate": "Bez šablony",
+      "templateHint": "Zkopíruje sekce a úkoly ze šablony, bez přiřazených uživatelů, termínů, komentářů a dokumentů.",
+      "useAsTemplate": "Používat tento projekt jako šablonu"
     },
     "newSection": {
       "trigger": "Nová sekce",

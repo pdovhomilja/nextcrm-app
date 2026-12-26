@@ -1,0 +1,1 @@
+ALTER TABLE "Boards" ADD COLUMN "isTemplate" BOOLEAN NOT NULL DEFAULT false;

@@ -14,6 +14,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -40,7 +41,13 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { createProject } from "@/actions/projects/create-project";
 
-const NewProjectDialog = () => {
+type Props = {
+  templates: { id: string; title: string }[];
+};
+
+const NO_TEMPLATE = "none";
+
+const NewProjectDialog = ({ templates }: Props) => {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -56,6 +63,7 @@ const NewProjectDialog = () => {
     title: z.string().min(3).max(255),
     description: z.string().min(3).max(500),
     visibility: z.string().min(3).max(255),
+    templateId: z.string().optional(),
   });
 
   type NewAccountFormValues = z.infer<typeof formSchema>;
@@ -78,7 +86,10 @@ const NewProjectDialog = () => {
     console.log(data);
     setIsLoading(true);
     try {
-      const result = await createProject(data);
+      const result = await createProject({
+        ...data,
+        templateId: data.templateId === NO_TEMPLATE ? undefined : data.templateId,
+      });
       if (result?.error) {
         toast.error(listErrorText(tTable, result.error));
       } else {
@@ -89,6 +100,8 @@ const NewProjectDialog = () => {
     } finally {
       setIsLoading(false);
       setOpen(false);
+      // The form keeps its values, and the template may be gone when the dialog opens again.
+      form.setValue("templateId", undefined);
       router.refresh();
     }
   };
@@ -176,6 +189,37 @@ const NewProjectDialog = () => {
                     </FormItem>
                   )}
                 />
+                {templates.length > 0 && (
+                  <FormField
+                    control={form.control}
+                    name="templateId"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("newProject.templateLabel")}</FormLabel>
+                        <Select
+                          onValueChange={field.onChange}
+                          defaultValue={field.value ?? NO_TEMPLATE}
+                        >
+                          <FormControl>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectItem value={NO_TEMPLATE}>{t("newProject.noTemplate")}</SelectItem>
+                            {templates.map((template) => (
+                              <SelectItem key={template.id} value={template.id}>
+                                {template.title}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormDescription>{t("newProject.templateHint")}</FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
               </div>
               <DialogFooter>
                 <Button

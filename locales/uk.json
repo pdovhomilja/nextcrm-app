@@ -977,7 +977,11 @@
       "successMsg": "Проект успішно створено",
       "created": "Проєкт {title} створено.",
       "updated": "Проєкт {title} оновлено.",
-      "visibilityPlaceholder": "Виберіть видимість"
+      "visibilityPlaceholder": "Виберіть видимість",
+      "templateLabel": "Шаблон",
+      "noTemplate": "Без шаблону",
+      "templateHint": "Копіює розділи та завдання шаблону без виконавців, термінів виконання, коментарів і документів.",
+      "useAsTemplate": "Використовувати цей проект як шаблон"
     },
     "newSection": {
       "trigger": "Новий розділ",

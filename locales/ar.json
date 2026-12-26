@@ -977,7 +977,11 @@
       "successMsg": "تم إنشاء المشروع بنجاح",
       "created": "تم إنشاء المشروع {title} بنجاح.",
       "updated": "تم تحديث المشروع {title} بنجاح.",
-      "visibilityPlaceholder": "اختر مستوى الظهور"
+      "visibilityPlaceholder": "اختر مستوى الظهور",
+      "templateLabel": "القالب",
+      "noTemplate": "بدون قالب",
+      "templateHint": "ينسخ أقسام القالب ومهامه، دون المُسند إليهم وتواريخ الاستحقاق والتعليقات والمستندات.",
+      "useAsTemplate": "استخدام هذا المشروع كقالب"
     },
     "newSection": {
       "trigger": "قسم جديد",

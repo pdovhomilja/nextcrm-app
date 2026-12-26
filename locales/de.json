@@ -977,7 +977,11 @@
       "successMsg": "Projekt erfolgreich erstellt",
       "created": "Projekt {title} wurde erstellt.",
       "updated": "Projekt {title} wurde aktualisiert.",
-      "visibilityPlaceholder": "Sichtbarkeit auswählen"
+      "visibilityPlaceholder": "Sichtbarkeit auswählen",
+      "templateLabel": "Vorlage",
+      "noTemplate": "Keine Vorlage",
+      "templateHint": "Kopiert die Abschnitte und Aufgaben der Vorlage, ohne Zuweisungen, Fälligkeitsdaten, Kommentare und Dokumente.",
+      "useAsTemplate": "Dieses Projekt als Vorlage verwenden"
     },
     "newSection": {
       "trigger": "Neuer Abschnitt",
