@@ -19,6 +19,7 @@ import { issueInvoice } from "@/actions/invoices/issue-invoice";
 import { updateInvoice } from "@/actions/invoices/update-invoice";
 import { DELETE, PATCH } from "@/app/api/admin/invoices/tax-rates/[id]/route";
 import { POST } from "@/app/api/admin/invoices/tax-rates/route";
+import { appToday } from "@/lib/invoices/schedule-dates";
 import { runSchedules } from "@/lib/invoices/schedules";
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
@@ -174,7 +175,7 @@ it("copies the fields into a duplicate, also of an issued credit note", async ()
 
 it("puts the fields of a recurring invoice on its drafts", async () => {
   const taxRateId = (await prismadb.invoice_TaxRates.create({ data: { name: TAG, rate: 0, ...EXEMPT } })).id;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = appToday(new Date()).toISOString().slice(0, 10);
   const input = { currency: CURRENCY, frequency: "MONTHLY", startDate: today };
   const created = await createInvoiceSchedule({ ...input, accountId, lineItems: [line({ taxRateId, unitCode: "MON", ...REVERSE })] });
   if ("error" in created) throw new Error(created.error);
@@ -183,8 +184,7 @@ it("puts the fields of a recurring invoice on its drafts", async () => {
   const changed = await updateInvoiceSchedule(inherited.id, { ...input, lineItems: [line({ taxRateId, unitCode: "ANN" })] });
   expect(changed).toEqual({ id: inherited.id });
 
-  // Two days on: today may still be yesterday in the time zone of the app
-  expect((await runSchedules([created.id, inherited.id], new Date(Date.now() + 2 * 86400000))).failed).toEqual([]);
+  expect((await runSchedules([created.id, inherited.id], new Date())).failed).toEqual([]);
   const own = await prismadb.invoices.findFirstOrThrow({ where: { scheduleId: created.id } });
   const from = await prismadb.invoices.findFirstOrThrow({ where: { scheduleId: inherited.id } });
   expect(await stored(own.id)).toEqual({ unitCode: "MON", ...REVERSE });

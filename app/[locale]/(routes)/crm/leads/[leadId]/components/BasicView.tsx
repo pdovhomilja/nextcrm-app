@@ -65,6 +65,7 @@ export async function BasicView({ data }: OppsViewProps) {
               <ConvertToDealButton
                 leadId={data.id}
                 opportunityId={data.converted_opportunity?.deletedAt ? undefined : data.converted_opportunity?.id}
+                canOpenDeal={data.canOpenDeal}
               />
               <LeadDetailActions
                 lead={data}

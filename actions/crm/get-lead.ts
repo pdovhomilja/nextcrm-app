@@ -2,6 +2,7 @@ import { prismadb } from "@/lib/prisma";
 import {
   requireAuthenticated,
   assertCanReadLead,
+  assertCanReadOpportunity,
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
@@ -70,5 +71,16 @@ export const getLead = async (leadId: string) => {
       },
     },
   });
-  return data;
+  // The deal may belong to someone else than the lead: then its page is not found for this user.
+  let canOpenDeal: boolean | undefined;
+  if (data?.converted_opportunity) {
+    try {
+      await assertCanReadOpportunity(user, data.converted_opportunity.id);
+      canOpenDeal = true;
+    } catch (e) {
+      if (!(e instanceof AuthorizationError)) throw e;
+      canOpenDeal = false;
+    }
+  }
+  return data && { ...data, canOpenDeal };
 };
