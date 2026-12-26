@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { definePlugin, type Role } from "@nextcrm/plugin-sdk";
 const Comp = () => null;
 const plugins = [
@@ -38,13 +39,18 @@ it("shows a partner no plugin tab, panel or page unless a plugin lists the role"
   expect(await findPluginPage("p-one", ["a", "b"], "partner")).toBeNull();
 });
 
+const money = (n: number) => new Prisma.Decimal(n);
 it("shows invoice panels only to those who may add a payment to the invoice", async () => {
   const panels = async (role: Role, invoice: object = {}) =>
-    (await getInvoicePanels({ type: "INVOICE", status: "ISSUED", createdBy: "u1", ...invoice }, { id: "u1", role })).map((p) => p.panel.id);
+    (await getInvoicePanels({ type: "INVOICE", status: "ISSUED", createdBy: "u1", currency: "EUR", balanceDue: money(100), creditNotes: [], ...invoice }, { id: "u1", role })).map((p) => p.panel.id);
   for (const role of ["user", "manager", "admin"] as const) expect(await panels(role)).toEqual(["pay"]);
   expect(await panels("partner")).toEqual([]);
   expect(await panels("user", { createdBy: "u2" })).toEqual([]);
   expect(await panels("manager", { createdBy: "u2" })).toEqual(["pay"]);
   for (const status of ["DRAFT", "PAID", "CANCELLED"]) expect(await panels("admin", { status })).toEqual([]);
   expect(await panels("admin", { type: "CREDIT_NOTE" })).toEqual([]);
+  const credited = (grandTotal: number, currency = "EUR") => ({ creditNotes: [{ number: "C1", currency, grandTotal: money(grandTotal) }] });
+  expect(await panels("admin", credited(40))).toEqual(["pay"]);
+  expect(await panels("admin", credited(100))).toEqual([]);
+  expect(await panels("admin", credited(1, "CZK"))).toEqual([]);
 });

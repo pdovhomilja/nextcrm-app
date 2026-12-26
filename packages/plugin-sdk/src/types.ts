@@ -88,18 +88,25 @@ export interface InvoiceRecord {
   currency: string;
   grandTotal: string;
   paidTotal: string;
-  /** Never negative, also when more was paid. */
+  /** As stored: without the credit notes. Never negative. What can still be asked for is `amountOwed`. */
   balanceDue: string;
+  /**
+   * What the customer still owes: the balance less the credit notes of the invoice. A payment link must use this amount.
+   * Null: no payment link. Nothing is owed, the invoice takes no payment, or a credit note is in another currency.
+   * Computed, so `find` cannot filter or sort on it.
+   */
+  amountOwed: string | null;
   dueDate: Date | null;
 }
 export interface InvoicePaymentInput {
   invoiceId: string;
-  /** The payment's number at the gateway. Each plugin can use a number for one payment only. */
+  /** The payment's number at the gateway, at most 255 characters. Each plugin can use a number for one payment only. */
   externalId: string;
-  /** More than 0, at most two decimals. */
+  /** More than 0, in plain digits with at most two decimals, such as 1210.5 or "1210.50". */
   amount: number | string;
   /** ISO 4217, upper case. Must be the currency of the invoice. */
   currency: string;
+  /** From 2000 to tomorrow. */
   paidAt: Date;
   /** "Bank Transfer", "Card", "Cash", "Check", "PayPal" and "Other" are shown translated, anything else as it is. */
   method: string;
@@ -108,16 +115,20 @@ export interface InvoicePaymentResult {
   /** `already_recorded`: this call wrote nothing. `deleted`: nor did it, because an admin deleted the payment. */
   status: "recorded" | "already_recorded" | "deleted";
   paymentId: string;
-  /** How much more than its total has been paid on the invoice by now; "0.00" when it is not overpaid. */
-  overpaid: string;
+  /**
+   * By how much the payments and credit notes of the invoice are more than its total by now; "0.00" when they are not.
+   * Null: not known, because a credit note is in another currency. Alert a person unless it is "0.00".
+   */
+  overpaid: string | null;
 }
 /**
+ * - `invalid_input`: an amount, number, method or date that can never be recorded, or more than an invoice can hold
  * - `not_found`: no such invoice
  * - `not_payable`: a credit note, or a status that takes no payment (draft, cancelled…)
  * - `wrong_currency`: the invoice is in another currency
  * - `external_id_used`: this plugin recorded that number for another invoice or amount
  */
-export type PaymentRefusal = "not_found" | "not_payable" | "wrong_currency" | "external_id_used";
+export type PaymentRefusal = "invalid_input" | "not_found" | "not_payable" | "wrong_currency" | "external_id_used";
 /** `recordPayment` wrote nothing, and trying again will not help: a person has to look at it. */
 export class PaymentRefusedError extends Error {
   constructor(public readonly code: PaymentRefusal, message: string) {
@@ -128,7 +139,7 @@ export class PaymentRefusedError extends Error {
 /** Plugins read invoices and add payments; amounts, lines and status follow from the payments. */
 export interface InvoicesApi {
   get(id: string): Promise<InvoiceRecord | null>;
-  /** Filters and sorts on the fields of InvoiceRecord only. */
+  /** Filters and sorts on the fields of InvoiceRecord only, except `amountOwed`. */
   find(args?: FindArgs): Promise<InvoiceRecord[]>;
   recordPayment(payment: InvoicePaymentInput): Promise<InvoicePaymentResult>;
 }

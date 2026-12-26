@@ -1,5 +1,5 @@
 import type { AccountPanelRegistration, AccountTabRegistration, CompanyRegistryProvider, InvoicePanelRegistration, OrderPanelRegistration, PageRegistration, ProductPanelRegistration, Role } from "@nextcrm/plugin-sdk";
-import { canUseInvoicePanels, type InvoiceCtx, type UserCtx } from "@/lib/invoices/permissions";
+import { canUseInvoicePanels, type PanelInvoice, type UserCtx } from "@/lib/invoices/permissions";
 import type { RegisteredPlugin } from "./registry";
 import { getEnabledPlugins } from "./state";
 
@@ -35,7 +35,7 @@ export async function getProductPanels(role: Role) {
   return out;
 }
 
-export async function getInvoicePanels(invoice: InvoiceCtx & { type: string }, user: UserCtx) {
+export async function getInvoicePanels(invoice: PanelInvoice, user: UserCtx) {
   const out: { plugin: RegisteredPlugin; panel: InvoicePanelRegistration }[] = [];
   if (!canUseInvoicePanels(invoice, user)) return out;
   for (const plugin of await getEnabledPlugins()) {

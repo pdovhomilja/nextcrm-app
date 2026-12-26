@@ -149,8 +149,9 @@ There is no delete: archive a product with `status: "ARCHIVED"`.
 
 A plugin for a payment gateway reads invoices and records the payments that arrived. It cannot change amounts, lines or the status: the paid total, the balance and the status follow from the payments, as they do for a payment recorded by hand.
 
-- `invoices.get(id)` and `invoices.find({ where, orderBy, take, skip })` return only `id`, `number`, `type`, `status`, `accountId`, `currency`, `grandTotal`, `paidTotal`, `balanceDue` and `dueDate`, and filter and sort only on these. Amounts are strings with two decimals.
-- `invoices.recordPayment({ invoiceId, externalId, amount, currency, paidAt, method })` returns `{ status, paymentId, overpaid }`. `externalId` is the payment's number at the gateway. `amount` is more than 0 with at most two decimals.
+- `invoices.get(id)` and `invoices.find({ where, orderBy, take, skip })` return only `id`, `number`, `type`, `status`, `accountId`, `currency`, `grandTotal`, `paidTotal`, `balanceDue`, `amountOwed` and `dueDate`. They filter and sort only on these, except `amountOwed`, which is computed. Amounts are strings with two decimals.
+- `amountOwed` is what the customer still owes: the balance less the credit notes of the invoice, without drafts and cancelled ones. **A payment link must use `amountOwed`, never `balanceDue`**, which does not include credit notes. `null` means no payment link: nothing is owed, the invoice takes no payment, or a credit note is in another currency and the amount is not known. A link you already created must be switched off or replaced when `amountOwed` changes.
+- `invoices.recordPayment({ invoiceId, externalId, amount, currency, paidAt, method })` returns `{ status, paymentId, overpaid }`. `externalId` is the payment's number at the gateway, at most 255 characters. `amount` is more than 0, in plain digits with at most two decimals (`1210.5` or `"1210.50"`), not in cents. `paidAt` is a `Date` from 2000 to tomorrow: a gateway that sends seconds needs `new Date(seconds * 1000)`.
 
 | `status` | Meaning |
 | --- | --- |
@@ -158,12 +159,13 @@ A plugin for a payment gateway reads invoices and records the payments that arri
 | `already_recorded` | This plugin recorded that `externalId` before, with the same invoice and amount. Nothing was written, so a job can safely report the same payment again. Calls at the same moment also write one payment. |
 | `deleted` | The payment was recorded and an admin deleted it since. Nothing was written. Do not try to add it another way. |
 
-`overpaid` is how much more than its total has been paid on the invoice by now, `"0.00"` when it is not overpaid. A payment on an invoice that is already paid is recorded, because the money did arrive: alert an admin when `overpaid` is not zero. `already_recorded` returns it too, so an alert is not lost when a job stops halfway; remember in the store which ones you sent.
+`overpaid` is by how much the payments and credit notes of the invoice are more than its total by now, `"0.00"` when they are not. It is `null` when a credit note is in another currency, because the amount is not known then. A payment on an invoice that is already paid or credited is recorded, because the money did arrive: alert an admin whenever `overpaid` is not `"0.00"`, so also when it is `null`. `already_recorded` returns it too, so an alert is not lost when a job stops halfway; remember in the store which ones you sent.
 
 When the payment cannot be recorded, the call throws a `PaymentRefusedError` and writes nothing. Trying again will not help, so alert a person. Its `code` says why:
 
 | `code` | Reason |
 | --- | --- |
+| `invalid_input` | The amount, `externalId`, `method` or `paidAt` can never be recorded, or the payments would come to more than an invoice can hold. |
 | `not_found` | There is no such invoice. |
 | `not_payable` | A credit note, or an invoice that takes no payment, such as a draft or a cancelled one. |
 | `wrong_currency` | The invoice is in another currency. |
@@ -250,9 +252,13 @@ Adds a tab or a panel to the account detail page. `title` is a message key. `com
 
 ### `x.invoicePanel({ id, component })` and `x.invoiceAction({ id, handler })`
 
-A panel on the invoice detail page, for example to create a payment link (SDK 0.2.8). The component receives `{ invoiceId, ctx, actionButton }`. The panel has no `roles`: it is shown to the people who may add a payment to that invoice, so not to partners, not to a user who did not create the invoice, and not on drafts, paid or cancelled invoices and credit notes.
+A panel on the invoice detail page, for example to create a payment link (SDK 0.2.8). The component receives `{ invoiceId, ctx, actionButton }`. The panel has no `roles`: it is shown to the people who may add a payment to that invoice, so not to partners, not to a user who did not create the invoice, not on drafts, paid or cancelled invoices and credit notes, and not when `amountOwed` is `null`.
 
 `actionButton({ action, input, label })` renders a button that runs the invoice action with the `id` in `action`. On click the host checks on the server that the user may add a payment to this invoice, then runs `handler(ctx, invoiceId, input)` as that user and shows the returned text. Use the `invoiceId` the handler gets. The host did not check `input`: treat it as untrusted, and never take an invoice id from it. Do not use a page action here, because the host checks only the role for those.
+
+An invoice action should not record payments itself: the history would show only the plugin, not the person who clicked. Record payments in a job that reads them from the gateway. People record theirs with **Add Payment**.
+
+When a page or invoice action throws, the user sees the message of the error, so write it for users. A database error is the exception: the user sees a general message, and the plugin log has the detail.
 
 ### `x.page({ path, title, component, roles?, nav? })`
 

@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "En regel från ett tillägg är otillgänglig. Ändringen sparades inte.",
     "sectionUnavailable": "Det här avsnittet från tillägget är otillgängligt.",
+    "actionFailed": "Åtgärden misslyckades. Försök igen senare eller be en administratör att titta i tilläggets logg.",
     "loadFromRegistry": "Hämta från register",
     "registryNotFound": "Företaget hittades inte i registret.",
     "checkVat": "Kontrollera momsnummer",

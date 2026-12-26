@@ -33,7 +33,7 @@ beforeAll(async () => {
   session.id = userId;
   await prismadb.users.create({ data: { id: userId, email: `${TAG}@example.com`, role: "admin" } });
   await prismadb.crm_Accounts.create({ data: { id: accountId, v: 0, name: TAG } });
-  await prismadb.currency.createMany({ data: [{ code: "EUR", name: "Euro", symbol: "€" }], skipDuplicates: true });
+  await prismadb.currency.createMany({ data: [{ code: "EUR", name: "Euro", symbol: "€" }, { code: "CZK", name: "Czech koruna", symbol: "Kč" }], skipDuplicates: true });
 });
 
 afterAll(async () => {
@@ -137,12 +137,91 @@ describe("a payment from a plugin", () => {
     expect(await stored(id)).toMatchObject({ payments: [], logged: [] });
   });
 
-  it.each([0, -5, "10.005", "abc", NaN, Infinity])("of %p is an error", async (amount) => {
+  it.each<[string, object]>([
+    ...[0, "0.00", -5, "10.005", "abc", "", " 5", "0x10", "1_0", "1e3", "+5", ".5", NaN, Infinity, 1e21, "1000000000000", undefined, null]
+      .map((amount): [string, object] => [`amount ${amount}`, { amount }]),
+    ["no number", { externalId: "" }],
+    ["a blank number", { externalId: "  " }],
+    ["a number that is not text", { externalId: 7 }],
+    ["a number of 256 characters", { externalId: "x".repeat(256) }],
+    ["a control character in the number", { externalId: "pay\u0000_1" }],
+    ["no method", { method: "" }],
+    ["a control character in the method", { method: "Card\u0000" }],
+    ["no date", { paidAt: undefined }],
+    ["an invalid date", { paidAt: new Date("x") }],
+    ["seconds passed as milliseconds", { paidAt: new Date(1_798_300_000) }],
+    ["a date after tomorrow", { paidAt: new Date(Date.now() + 49 * 3_600_000) }],
+  ])("with %s will never be accepted", async (_, bad) => {
     const id = await newInvoice();
-    await expect(invoices.recordPayment(paid(id, { amount }))).rejects.toThrow();
+    await refused(paid(id, bad), "invalid_input");
     expect(await stored(id)).toMatchObject({ payments: [], logged: [] });
   });
+
+  it("can have a number of 255 characters and a date up to tomorrow", async () => {
+    const more = { externalId: `${randomUUID()}${"x".repeat(219)}`, paidAt: new Date(Date.now() + 23 * 3_600_000) };
+    expect(await invoices.recordPayment(paid(await newInvoice(), more))).toMatchObject({ status: "recorded" });
+  });
+
+  it("is refused for good when the paid total would no longer fit in the database", async () => {
+    const id = await newInvoice();
+    await invoices.recordPayment(paid(id, { amount: "999999999999.99" }));
+    await refused(paid(id, { amount: "0.01" }), "invalid_input");
+    expect(await stored(id)).toMatchObject({ payments: [999999999999.99], logged: ["PAYMENT_ADDED"] });
+  });
 });
+
+describe("credit notes", () => {
+  const credit = (originalInvoiceId: string, grandTotal: number, more: object = {}) =>
+    newInvoice({ type: "CREDIT_NOTE", originalInvoiceId, grandTotal, balanceDue: grandTotal, ...more });
+  const owed = async (id: string) => (await invoices.get(id))?.amountOwed;
+
+  it("come off what is owed, and the balance stays as it is stored", async () => {
+    const id = await newInvoice();
+    expect(await owed(id)).toBe("1000.00");
+    await credit(id, 200);
+    await credit(id, 50.5, { status: "PAID", balanceDue: 0 });
+    expect(await invoices.get(id)).toMatchObject({ amountOwed: "749.50", balanceDue: "1000.00" });
+    expect((await invoices.find({ where: { id } })).map((i) => i.amountOwed)).toEqual(["749.50"]);
+    expect(await invoices.get(id)).not.toHaveProperty("creditNotes");
+  });
+
+  it("make a payment of the full total an overpayment", async () => {
+    const id = await newInvoice();
+    await credit(id, 200);
+    const input = paid(id);
+    expect(await invoices.recordPayment(input)).toMatchObject({ status: "recorded", overpaid: "200.00" });
+    expect(await invoices.recordPayment(input)).toMatchObject({ status: "already_recorded", overpaid: "200.00" });
+    expect(await owed(id)).toBeNull();
+  });
+
+  it("leave nothing to pay when they cover the total", async () => {
+    const id = await newInvoice();
+    await credit(id, 1000);
+    expect(await owed(id)).toBeNull();
+    expect(await invoices.recordPayment(paid(id, { amount: 10 }))).toMatchObject({ status: "recorded", overpaid: "10.00" });
+  });
+
+  it("do not count as a draft or cancelled", async () => {
+    const id = await newInvoice();
+    await credit(id, 200, { status: "DRAFT" });
+    await credit(id, 300, { status: "CANCELLED", currency: "CZK" });
+    expect(await owed(id)).toBe("1000.00");
+    expect(await invoices.recordPayment(paid(id))).toMatchObject({ overpaid: "0.00" });
+  });
+
+  it("in another currency leave it open what is owed and overpaid, and the payment is still recorded", async () => {
+    const id = await newInvoice();
+    await credit(id, 200, { currency: "CZK" });
+    expect(await owed(id)).toBeNull();
+    expect(await invoices.recordPayment(paid(id))).toMatchObject({ status: "recorded", overpaid: null });
+    expect(await stored(id)).toMatchObject({ payments: [1000], status: "PAID" });
+  });
+});
+
+it.each([{ status: "DRAFT" }, { status: "CANCELLED" }, { status: "PAID", balanceDue: 0 }, { type: "CREDIT_NOTE" }])(
+  "nothing is owed on %j", async (data) => {
+    expect((await invoices.get(await newInvoice(data)))?.amountOwed).toBeNull();
+  });
 
 describe("the same payment number", () => {
   it("is recorded once", async () => {
@@ -248,7 +327,7 @@ describe("reading invoices", () => {
     const id = await newInvoice({ number: `${TAG}-1`, dueDate: new Date("2026-12-31"), internalNotes: "secret", iban: "CZ00" });
     const expected = {
       id, number: `${TAG}-1`, type: "INVOICE", status: "ISSUED", accountId, currency: "EUR",
-      grandTotal: "1000.00", paidTotal: "0.00", balanceDue: "1000.00", dueDate: new Date("2026-12-31"),
+      grandTotal: "1000.00", paidTotal: "0.00", balanceDue: "1000.00", amountOwed: "1000.00", dueDate: new Date("2026-12-31"),
     };
     expect(await invoices.get(id)).toEqual(expected);
     expect(await invoices.find({ where: { id: { in: [id] }, balanceDue: { gt: 0 } }, orderBy: { dueDate: "asc" } })).toEqual([expected]);
@@ -259,6 +338,8 @@ describe("reading invoices", () => {
     await expect(invoices.find({ where: { internalNotes: { contains: "s" } } })).rejects.toThrow("Invalid filter field: internalNotes");
     await expect(invoices.find({ where: { payments: { some: {} } } })).rejects.toThrow("Invalid filter field: payments");
     await expect(invoices.find({ orderBy: { iban: "asc" } })).rejects.toThrow("Invalid filter field: iban");
+    await expect(invoices.find({ where: { amountOwed: { not: null } } })).rejects.toThrow("Invalid filter field: amountOwed");
+    await expect(invoices.find({ where: { creditNotes: { some: {} } } })).rejects.toThrow("Invalid filter field: creditNotes");
   });
 });
 
@@ -289,7 +370,9 @@ describe("an action started from the panel on the invoice", () => {
       extensions: (x) => x.invoiceAction({
         id: "createLink",
         handler: async (ctx, invoiceId, input) => {
-          ran(ctx.actor, input);
+          ran(ctx.actor, input, invoiceId);
+          if (input.fail === "database") await prismadb.installedPlugin.create({ data: { id: GATEWAY, version: "1" } });
+          if (input.fail) throw new Error(input.fail);
           return `Link for ${(await ctx.data.invoices.get(invoiceId))?.balanceDue}`;
         },
       }),
@@ -310,8 +393,32 @@ describe("an action started from the panel on the invoice", () => {
     const id = await newInvoice({ createdBy: people.owner });
     for (const who of [people.owner, people.manager]) {
       expect(await run(who, id)).toEqual({ ok: true, message: "Link for 1000.00" });
-      expect(ran).toHaveBeenLastCalledWith(expect.objectContaining({ type: "user", userId: who }), { note: "x" });
+      expect(ran).toHaveBeenLastCalledWith(expect.objectContaining({ type: "user", userId: who }), { note: "x" }, id);
     }
+  });
+
+  it("gets the id as it is stored, however the browser wrote it", async () => {
+    const id = await newInvoice();
+    expect(await run(people.manager, id.toUpperCase())).toMatchObject({ ok: true });
+    expect(ran).toHaveBeenLastCalledWith(expect.anything(), expect.anything(), id);
+  });
+
+  it("shows what the plugin says went wrong, but nothing of a database error, which goes to the plugin log", async () => {
+    const id = await newInvoice();
+    expect(await run(people.manager, id, "createLink", { fail: "The gateway is closed" })).toEqual({ ok: false, error: "The gateway is closed" });
+    expect(await run(people.manager, id, "createLink", { fail: "database" }))
+      .toEqual({ ok: false, error: "The action failed. Try again later, or ask an admin to look in the plugin log." });
+    for (const end = Date.now() + 5000; Date.now() < end; await new Promise((resolve) => setTimeout(resolve, 20))) {
+      if (await prismadb.pluginLog.count({ where: { pluginId: GATEWAY, message: { contains: "Unique constraint" } } })) return;
+    }
+    throw new Error("The plugin log should have the detail");
+  });
+
+  it("is refused when credit notes leave nothing to pay", async () => {
+    const id = await newInvoice();
+    await newInvoice({ type: "CREDIT_NOTE", originalInvoiceId: id });
+    expect(await run(people.manager, id)).toEqual({ ok: false, error: "Forbidden" });
+    expect(ran).not.toHaveBeenCalled();
   });
 
   it("is refused for an external partner and for a user who did not create the invoice", async () => {

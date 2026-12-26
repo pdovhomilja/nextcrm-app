@@ -3,7 +3,7 @@ jest.mock("@/lib/prisma", () => ({ prismadb: { users: { findUnique: jest.fn() } 
 jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("next-intl/server", () => ({ getLocale: jest.fn(async () => "en") }));
 jest.mock("@/lib/plugins/state", () => ({ getPluginState: jest.fn() }));
-jest.mock("@/lib/plugins/registry", () => ({ findPlugin: jest.fn() }));
+jest.mock("@/lib/plugins/registry", () => ({ findPlugin: jest.fn(), getRegistry: () => [] }));
 jest.mock("@/lib/plugins/context", () => ({ createPluginContext: jest.fn(async () => ({ id: "ctx" })) }));
 jest.mock("@/lib/plugins/log", () => ({ writePluginLog: jest.fn() }));
 
@@ -55,6 +55,14 @@ it("refuses partners and input that is not a flat object of strings", async () =
     await expect(runPluginPageActionAction("p", "confirm", bad as never)).resolves.toEqual({ ok: false, error: "Invalid input" });
   }
   expect(handler).not.toHaveBeenCalled();
+});
+
+it("does not show a database error to the user", async () => {
+  as("admin");
+  handler.mockRejectedValueOnce(Object.assign(new Error("Invalid `prisma` invocation in /app/lib/x.ts:33:50"), { name: "PrismaClientKnownRequestError" }));
+  const res = await runPluginPageActionAction("p", "confirm", { id: "7" });
+  expect(res).toEqual({ ok: false, error: "The action failed. Try again later, or ask an admin to look in the plugin log." });
+  expect(writePluginLog).toHaveBeenCalledWith("p", "error", expect.stringContaining("/app/lib/x.ts:33:50"));
 });
 
 it("reports and logs a failing action", async () => {

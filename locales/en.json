@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "A plugin rule is unavailable. The change was not saved.",
     "sectionUnavailable": "This plugin section is unavailable.",
+    "actionFailed": "The action failed. Try again later, or ask an admin to look in the plugin log.",
     "loadFromRegistry": "Load from registry",
     "registryNotFound": "Company not found in the registry.",
     "checkVat": "Check VAT number",

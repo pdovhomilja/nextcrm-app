@@ -27,7 +27,7 @@ import { ActivityLog } from "./components/activity-log";
 import { findPlugin } from "@/lib/plugins/registry";
 import { getInvoicePanels } from "@/lib/plugins/slots";
 import { PluginSlot } from "@/lib/plugins/ui/PluginSlot";
-import { PluginPageActionButton } from "../../p/_components/PluginPageActionButton";
+import { PluginPageActionButton } from "@/app/[locale]/(routes)/p/_components/PluginPageActionButton";
 import { Decimal } from "@prisma/client/runtime/client";
 import { formatCurrency } from "@/lib/currency-format";
 import { appLocale, intlLocale } from "@/i18n/intl-locale";

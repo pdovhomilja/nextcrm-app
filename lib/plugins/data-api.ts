@@ -1,4 +1,4 @@
-import type { DataApi, EntityApi, FindArgs, InvoiceRecord, Permission, ReadApi, RecordData } from "@nextcrm/plugin-sdk";
+import type { DataApi, EntityApi, FindArgs, Permission, ReadApi, RecordData } from "@nextcrm/plugin-sdk";
 import { Prisma } from "@prisma/client";
 import { PluginPermissionError } from "./errors";
 import { runAsActor } from "./actor";
@@ -34,17 +34,6 @@ const AUDIT_TYPE: Record<string, AuditEntityType> = {
   crm_Leads: "lead",
   crm_Opportunities: "opportunity",
 };
-
-/** All a plugin can read of an invoice, and filter on. No lines, notes, bank details or customer address. */
-const INVOICE_FIELDS = {
-  id: true, number: true, type: true, status: true, accountId: true, currency: true,
-  grandTotal: true, paidTotal: true, balanceDue: true, dueDate: true,
-} satisfies Record<keyof InvoiceRecord, true>;
-
-function invoiceRecord(row: RecordData): InvoiceRecord {
-  const money = (field: string) => (row[field] as Prisma.Decimal).toFixed(2);
-  return { ...row, grandTotal: money("grandTotal"), paidTotal: money("paidTotal"), balanceDue: money("balanceDue") } as InvoiceRecord;
-}
 
 const LOGICAL = new Set(["AND", "OR", "NOT"]);
 const MAX_TAKE = 100;
@@ -92,6 +81,12 @@ function assertFilter(value: unknown, allowed: Set<string>): void {
   }
 }
 
+function safeArgs({ where, orderBy, take, skip }: FindArgs = {}, allowed: Set<string>) {
+  assertFilter(where, allowed);
+  assertFilter(orderBy, allowed);
+  return { where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip };
+}
+
 export function createDataApi(pluginId: string, permissions: Permission[]): DataApi {
   const need = (p: Permission) => {
     if (!permissions.includes(p)) throw new PluginPermissionError(pluginId, p);
@@ -105,13 +100,9 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
       const args = model === "users" ? { where: { id }, omit: { password: true } } : { where: { id } };
       return (await (await db())[model].findUnique(args)) as RecordData | null;
     },
-    async find(args: FindArgs = {}) {
+    async find(args?: FindArgs) {
       need(perm);
-      const { where, orderBy, take, skip } = args;
-      const allowed = scalarFields(model);
-      assertFilter(where, allowed);
-      assertFilter(orderBy, allowed);
-      const safe = { where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip };
+      const safe = safeArgs(args, scalarFields(model));
       return (await (await db())[model].findMany(model === "users" ? { ...safe, omit: { password: true } } : safe)) as RecordData[];
     },
   });
@@ -180,18 +171,17 @@ export function createDataApi(pluginId: string, permissions: Permission[]): Data
     invoices: {
       async get(id) {
         need("invoices:read");
-        const row = await (await db()).invoices.findUnique({ where: { id }, select: INVOICE_FIELDS });
-        return row ? invoiceRecord(row as RecordData) : null;
+        const { prismadb } = await import("@/lib/prisma");
+        const { INVOICE_SELECT, invoiceRecord } = await import("@/lib/invoices/plugin-payments");
+        const row = await prismadb.invoices.findUnique({ where: { id }, select: INVOICE_SELECT });
+        return row && invoiceRecord(row);
       },
-      async find({ where, orderBy, take, skip } = {}) {
+      async find(args) {
         need("invoices:read");
-        const allowed = new Set(Object.keys(INVOICE_FIELDS));
-        assertFilter(where, allowed);
-        assertFilter(orderBy, allowed);
-        const rows = await (await db()).invoices.findMany({
-          where, orderBy, take: Math.max(-MAX_TAKE, Math.min(take ?? MAX_TAKE, MAX_TAKE)), skip, select: INVOICE_FIELDS,
-        });
-        return (rows as RecordData[]).map(invoiceRecord);
+        const { prismadb } = await import("@/lib/prisma");
+        const { INVOICE_FIELDS, INVOICE_SELECT, invoiceRecord } = await import("@/lib/invoices/plugin-payments");
+        const rows = await prismadb.invoices.findMany({ ...safeArgs(args, new Set(Object.keys(INVOICE_FIELDS))), select: INVOICE_SELECT });
+        return rows.map(invoiceRecord);
       },
       async recordPayment(payment) {
         need("payments:create");

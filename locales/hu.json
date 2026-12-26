@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "A bővítmény egyik szabálya nem érhető el. A módosítás nem lett elmentve.",
     "sectionUnavailable": "A bővítménynek ez a része nem érhető el.",
+    "actionFailed": "A művelet nem sikerült. Próbálja újra később, vagy kérjen meg egy rendszergazdát, hogy nézze meg a bővítmény naplóját.",
     "loadFromRegistry": "Betöltés a cégnyilvántartásból",
     "registryNotFound": "A cég nem található a cégnyilvántartásban.",
     "checkVat": "Közösségi adószám ellenőrzése",

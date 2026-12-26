@@ -1717,6 +1717,7 @@
   "Plugins": {
     "ruleUnavailable": "Pravidlo pluginu není dostupné. Změna nebyla uložena.",
     "sectionUnavailable": "Tato část pluginu není dostupná.",
+    "actionFailed": "Akce se nezdařila. Zkuste to později, nebo požádejte správce, ať se podívá do protokolu pluginu.",
     "loadFromRegistry": "Načíst z registru",
     "registryNotFound": "Firma v registru nenalezena.",
     "checkVat": "Ověřit DIČ",

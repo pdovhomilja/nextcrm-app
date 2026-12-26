@@ -6,6 +6,7 @@ import { InvoiceReminderEmail, reminderSubject } from "@/emails/InvoiceReminderE
 import { invoicePdfLanguage } from "@/lib/invoices/pdf/i18n";
 import { getInvoicePdfStream } from "@/lib/invoices/storage";
 import { startOfUtcDay } from "@/lib/invoices/overdue";
+import { OWED, amountOwed } from "@/lib/invoices/owed";
 import { daysPastDue, reminderDayDue, REMINDER_GRACE_DAYS } from "@/lib/invoices/reminder-schedule";
 
 /** Each reminder takes up to three Inngest steps, and a run may have 1000. The rest follow the next day. */
@@ -24,27 +25,6 @@ const REMINDABLE = {
   pdfStorageKey: { not: null },
   account: { deletedAt: null },
 } satisfies Prisma.InvoicesWhereInput;
-
-const OWED = {
-  balanceDue: true,
-  currency: true,
-  creditNotes: {
-    where: { type: "CREDIT_NOTE", status: { notIn: ["DRAFT", "CANCELLED"] } },
-    orderBy: { number: "asc" },
-    select: { number: true, currency: true, grandTotal: true },
-  },
-} satisfies Prisma.InvoicesSelect;
-
-/**
- * What the customer owes: the balance does not include credit notes, so their totals come off. The total and not the
- * balance of a credit note, which is also zero when it was set off. Null: nothing to ask for, or not known, because a
- * credit note is in another currency.
- */
-function amountOwed(invoice: Prisma.InvoicesGetPayload<{ select: typeof OWED }>): Prisma.Decimal | null {
-  if (invoice.creditNotes.some((note) => note.currency !== invoice.currency)) return null;
-  const owed = invoice.creditNotes.reduce((rest, note) => rest.minus(note.grandTotal), invoice.balanceDue);
-  return owed.gt(0) ? owed : null;
-}
 
 /** The latest email of the invoice sent from the app. Its `to` is stored only once Resend took the mail. */
 const LAST_SENT = {

@@ -1,5 +1,5 @@
 import { PaymentRefusedError } from "./types";
-import type { ActivityQuery, Actor, Entity, EntityApi, ExternalProductInput, ExternalRuleInput, FindArgs, InvoicePaymentInput, InvoicePaymentResult, InvoicesApi, NotifyInput, OrdersApi, PluginContext, PluginStore, PriceQuote, RecordData, RecordStore } from "./types";
+import type { ActivityQuery, Actor, Entity, EntityApi, ExternalProductInput, ExternalRuleInput, FindArgs, InvoicePaymentInput, InvoicePaymentResult, InvoiceRecord, InvoicesApi, NotifyInput, OrdersApi, PluginContext, PluginStore, PriceQuote, RecordData, RecordStore } from "./types";
 
 type Tables = "accounts" | "contacts" | "leads" | "opportunities" | "orders" | "invoices" | "users" | "products" | "activities" | "productCategories" | "priceLists" | "priceListRules";
 
@@ -75,25 +75,42 @@ function activities(rows: RecordData[]) {
   };
 }
 
-/** Refuses and counts as the host does. A payment cannot be deleted here. */
+/**
+ * Refuses and counts as the host does, but checks only the amount of the input. A credit note is a row with
+ * `originalInvoiceId`; `amountOwed` is computed from the rows. A payment cannot be deleted here.
+ */
 function invoices(rows: RecordData[]): InvoicesApi {
   const { get, find } = table(rows);
   const payments: (InvoicePaymentInput & { id: string })[] = [];
+  const credited = (invoice: RecordData) => {
+    const notes = rows.filter((r) => r.type === "CREDIT_NOTE" && r.originalInvoiceId === invoice.id && !["DRAFT", "CANCELLED"].includes(r.status as string));
+    return notes.some((n) => n.currency !== invoice.currency) ? null : notes.reduce((sum, n) => sum + Number(n.grandTotal), 0);
+  };
+  const takesPayment = (invoice: RecordData) =>
+    invoice.type !== "CREDIT_NOTE" && ["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE", "PAID"].includes(invoice.status as string);
+  const record = ({ originalInvoiceId: _, ...row }: RecordData) => {
+    const credit = credited(row);
+    const owed = credit === null || !takesPayment(row) ? 0 : Number(row.balanceDue) - credit;
+    return { ...row, amountOwed: owed > 0 ? owed.toFixed(2) : null } as unknown as InvoiceRecord;
+  };
   return {
-    get: get as InvoicesApi["get"],
-    find: find as unknown as InvoicesApi["find"],
+    async get(id) { const row = await get(id); return row && record(row); },
+    async find(args) { return (await find(args)).map(record); },
     async recordPayment(input) {
+      if (!/^\d+(\.\d{1,2})?$/.test(String(input.amount)) || Number(input.amount) <= 0) throw new PaymentRefusedError("invalid_input", `Invalid payment amount: ${input.amount}`);
       const invoice = rows.find((r) => r.id === input.invoiceId);
       if (!invoice) throw new PaymentRefusedError("not_found", `Invoice not found: ${input.invoiceId}`);
       if (invoice.currency !== input.currency) throw new PaymentRefusedError("wrong_currency", `The invoice is in ${invoice.currency}`);
-      const result = (status: InvoicePaymentResult["status"], paymentId: string) =>
-        ({ status, paymentId, overpaid: Math.max(Number(invoice.paidTotal) - Number(invoice.grandTotal), 0).toFixed(2) });
+      const result = (status: InvoicePaymentResult["status"], paymentId: string) => {
+        const credit = credited(invoice);
+        return { status, paymentId, overpaid: credit === null ? null : Math.max(Number(invoice.paidTotal) + credit - Number(invoice.grandTotal), 0).toFixed(2) };
+      };
       const known = payments.find((p) => p.externalId === input.externalId);
       if (known) {
         if (known.invoiceId !== input.invoiceId || Number(known.amount) !== Number(input.amount)) throw new PaymentRefusedError("external_id_used", `Payment ${input.externalId} is already recorded`);
         return result("already_recorded", known.id);
       }
-      if (invoice.type === "CREDIT_NOTE" || !["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE", "PAID"].includes(invoice.status as string)) {
+      if (!takesPayment(invoice)) {
         throw new PaymentRefusedError("not_payable", `A ${invoice.status} ${invoice.type} takes no payment`);
       }
       const id = `payment-${payments.length + 1}`;

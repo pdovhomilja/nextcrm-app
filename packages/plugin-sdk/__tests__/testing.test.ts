@@ -61,3 +61,20 @@ it("records invoice payments by the rules of the host", async () => {
     await expect(invoices.recordPayment({ ...payment, ...change })).rejects.toMatchObject({ code });
   }
 });
+
+it("takes credit notes off what is owed, as the host does", async () => {
+  const invoice = { type: "INVOICE", status: "ISSUED", currency: "EUR", grandTotal: "100.00", paidTotal: "0.00", balanceDue: "100.00" };
+  const note = { ...invoice, type: "CREDIT_NOTE", grandTotal: "30.00", balanceDue: "30.00" };
+  const { invoices } = createTestContext({ data: { invoices: [
+    { ...invoice, id: "partly" }, { ...note, id: "n1", originalInvoiceId: "partly" }, { ...note, id: "n2", originalInvoiceId: "partly", status: "DRAFT" },
+    { ...invoice, id: "fully" }, { ...note, id: "n3", originalInvoiceId: "fully", grandTotal: "100.00" },
+    { ...invoice, id: "unknown" }, { ...note, id: "n4", originalInvoiceId: "unknown", currency: "CZK" },
+  ] } }).data;
+  const pay = (invoiceId: string) => invoices.recordPayment({ invoiceId, externalId: invoiceId, amount: 100, currency: "EUR", paidAt: new Date(), method: "Card" });
+
+  expect((await invoices.find({ where: { type: "INVOICE" } })).map((i) => i.amountOwed)).toEqual(["70.00", null, null]);
+  expect((await invoices.get("n1"))?.amountOwed).toBeNull();
+  expect([(await pay("partly")).overpaid, (await pay("fully")).overpaid, (await pay("unknown")).overpaid]).toEqual(["30.00", "100.00", null]);
+  await expect(invoices.recordPayment({ invoiceId: "partly", externalId: "x", amount: "0x10", currency: "EUR", paidAt: new Date(), method: "Card" }))
+    .rejects.toMatchObject({ code: "invalid_input" });
+});
