@@ -91,6 +91,7 @@ export class FakeStripe {
     if (!table) return error(404, "resource_missing", "Unrecognized request URL");
     if (path === "/checkout/sessions" && !this.links.some((l) => l.id === p.payment_link))
       return this.foreignList === "error" ? error(404, "resource_missing", "No such payment link") : { status: 200, body: { object: "list", data: [], has_more: false } };
+    if (/refunds|disputes/.test(path) && p.payment_intent && !this.charges.some((c) => c.payment_intent === p.payment_intent)) return error(404, "resource_missing", "No such payment_intent");
     const rows = table.filter((r) =>
       (!p.payment_link || r.payment_link === p.payment_link) && (!p.status || r.status === p.status) && (!p.payment_intent || r.payment_intent === p.payment_intent)
       && (!p["created[gte]"] || r.created >= Number(p["created[gte]"]))).reverse(); // newest first

@@ -1,7 +1,8 @@
+import { randomUUID } from "node:crypto";
 import { PaymentRefusedError, type MessageParams } from "@nextcrm/plugin-sdk";
 import { fromMinor } from "./amounts";
-import { findLink, forgetLink, isCurrent, joinNames, paymentKey, storedLinks, switchOff, type Link } from "./links";
-import { mode, type Ctx } from "./settings";
+import { findLink, forgetLink, isCurrent, isWatched, joinNames, paymentKey, storedLinks, switchOff, type Link } from "./links";
+import { keyId, mode, type Ctx } from "./settings";
 import { sessionsOf, stripeClient, StripeError, type Stripe, type StripeCharge, type StripeDispute, type StripeRefund, type StripeSession } from "./stripe";
 
 /** Shorter than the time between two checks, so that a killed one does not hold up the next. */
@@ -10,17 +11,19 @@ const LOCK_MS = 14 * 60_000;
 const WORK_MS = 10 * 60_000;
 /** An outage is told when it lasts longer. */
 const PATIENCE_MS = 2 * 3_600_000;
+const DAY_MS = 24 * 3_600_000;
 
 /** Something the check could not do. It is kept until it works again, so that it is told once. */
-interface Problem { error: string; since: number; told: boolean }
+interface Problem { what: string; error: string; permanent: boolean; since: number; last: number; told: boolean }
 
 /** The scheduled job: records what customers paid, switches off links nobody should pay any more, and tells admins what a person has to do. */
 export async function check(ctx: Ctx): Promise<void> {
   const startedAt = Date.now();
   if (!(await ctx.store.claim("checking", LOCK_MS))) return;
   try {
+    // What a check that was cut off could not tell
+    await tellAdmins(ctx);
     const known = new Map((await ctx.store.list("problem:")).map((e) => [e.key, e.value as Problem]));
-    const toTell: { key: string; line: string; problem: Problem }[] = [];
     /** What fails is tried again by the next check, and does not stop the rest. */
     const attempt = async (what: string, run: () => Promise<void>) => {
       const key = `problem:${what}`;
@@ -33,9 +36,7 @@ export async function check(ctx: Ctx): Promise<void> {
         ctx.log.error(`${what}: ${error}`);
         const permanent = e instanceof StripeError && e.permanent;
         const isNew = !before || (permanent && error !== before.error);
-        const problem: Problem = { error: isNew ? error : before.error, since: before?.since ?? startedAt, told: !isNew && before.told };
-        await ctx.store.set(key, problem);
-        if (!problem.told && (permanent || startedAt - problem.since >= PATIENCE_MS)) toTell.push({ key, line: `${what}: ${error}`, problem });
+        await ctx.store.set(key, { what, error: isNew ? error : before.error, permanent, since: before?.since ?? startedAt, last: startedAt, told: !isNew && before.told } satisfies Problem);
       }
     };
 
@@ -49,31 +50,46 @@ export async function check(ctx: Ctx): Promise<void> {
       links.sort((a, b) => (a.id < b.id ? -1 : 1));
       const from = await ctx.store.get<string>("next");
       const first = Math.max(0, links.findIndex((l) => l.id >= (from ?? "")));
-      let next = "";
-      for (const link of [...links.slice(first), ...links.slice(0, first)]) {
-        if (Date.now() - startedAt > WORK_MS) { next = link.id; break; }
+      const queue = [...links.slice(first), ...links.slice(0, first)];
+      for (let i = 0; i < queue.length; i++) {
+        const link = queue[i];
+        if (Date.now() - startedAt > WORK_MS) break;
+        // Before the link, so that one which stops the server does not stop every check
+        await ctx.store.set("next", queue[i + 1]?.id ?? "");
         await attempt(`Link ${link.id} of invoice ${link.number}`, () => checkLink(ctx, stripe, link));
       }
-      await ctx.store.set("next", next);
       await attempt("Refunds", () => reportReturned<StripeRefund>(ctx, stripe, "refund", startedAt, (r) => ({ status: r.status })));
       await attempt("Disputes", () => reportReturned<StripeDispute>(ctx, stripe, "dispute", startedAt, (d) => ({ reason: d.reason })));
     }
 
-    if (toTell.length) {
-      const lines = toTell.map((t) => t.line);
-      await queueAlert(ctx, `failing:${startedAt}`, "failing", { error: [...lines.slice(0, 20), ...(lines.length > 20 ? ["…"] : [])].join("\n") });
-      for (const { key, problem } of toTell) await ctx.store.set(key, { ...problem, told: true });
-    }
-    const lost = await ctx.store.list("lost:");
-    if (lost.length) {
-      await queueAlert(ctx, lost[0].key, "unreachable", { invoices: joinNames(lost.map((e) => e.value as string)) });
-      for (const { key } of lost) await ctx.store.delete(key);
-    }
-    await sendAlerts(ctx);
+    await tellAdmins(ctx);
   } finally {
     // Later the lock may be the one of the next check
     if (Date.now() - startedAt < LOCK_MS) await ctx.store.delete("checking");
   }
+}
+
+/** Mails what admins do not know yet. The same problem is mailed once a day at most, also when it comes and goes. */
+async function tellAdmins(ctx: Ctx): Promise<void> {
+  const told = new Map<string, number>();
+  for (const { key, value } of await ctx.store.list("told:")) {
+    if (Date.now() - (value as number) < DAY_MS) told.set(key, value as number);
+    else await ctx.store.delete(key);
+  }
+  const name = (p: Problem) => `${p.what}: ${p.error}`;
+  const due = (await ctx.store.list("problem:")).map((e) => ({ key: e.key, problem: e.value as Problem }))
+    .filter(({ problem: p }) => !p.told && (p.permanent || p.last - p.since >= PATIENCE_MS));
+  const lines = due.map((d) => name(d.problem)).filter((line) => !told.has(`told:${line}`));
+  if (lines.length) await queueAlert(ctx, `failing:${randomUUID()}`, "failing", { error: [...lines.slice(0, 20), ...(lines.length > 20 ? ["…"] : [])].join("\n") });
+  for (const line of lines) await ctx.store.set(`told:${line}`, Date.now());
+  for (const { key, problem } of due) await ctx.store.set(key, { ...problem, told: true });
+
+  const lost = await ctx.store.list("lost:");
+  if (lost.length) {
+    await queueAlert(ctx, lost[0].key, "unreachable", { invoices: joinNames(lost.map((e) => e.value as string)) });
+    for (const { key } of lost) await ctx.store.delete(key);
+  }
+  await sendAlerts(ctx);
 }
 
 async function checkLink(ctx: Ctx, stripe: Stripe, stored: Link): Promise<void> {
@@ -89,8 +105,10 @@ async function checkLink(ctx: Ctx, stripe: Stripe, stored: Link): Promise<void> 
     return;
   }
   const invoice = ctx.settings.enabled ? await ctx.data.invoices.get(link.invoiceId) : null;
+  // A link that could not be reached for a while may have been replaced
+  const hasOther = (await storedLinks(ctx, link.invoiceId)).some((l) => l.id !== link.id && isWatched(ctx, l) && isCurrent(l, invoice));
   // A customer may pay meanwhile: the next check reads all visits of a link that is off
-  if (paid.length || !isCurrent(link, invoice)) await switchOff(ctx, stripe, link);
+  if (paid.length || hasOther || !isCurrent(link, invoice)) await switchOff(ctx, stripe, link);
 }
 
 /** Records a payment once. An alert is stored before the payment is marked as dealt with, so neither can get lost. */
@@ -140,15 +158,25 @@ async function reportReturned<T extends StripeRefund | StripeDispute>(ctx: Ctx, 
       await ctx.store.set(`${kind}:${row.id}`, true);
     }
   };
+  let failed: unknown;
   for (const { key, value } of await ctx.store.list(`new-${kind}:`)) {
-    await report({ payment_intent: value as string });
+    try {
+      await report({ payment_intent: value as string });
+    } catch (e) {
+      // A payment of another account cannot be looked up; anything else is tried again
+      if (!(e instanceof StripeError && e.missing)) { failed = e; continue; }
+    }
     await ctx.store.delete(key);
   }
   // An hour back, in case the clocks differ
   const from = Math.floor(startedAt / 1000) - 3600;
-  const sinceKey = `since-${kind}:${mode(ctx)}`;
-  await report({ "created[gte]": String((await ctx.store.get<number>(sinceKey)) ?? from) });
-  await ctx.store.set(sinceKey, from);
+  // Per key: under the key of another account nothing is seen of this one. A new key begins where the oldest one is.
+  const cursors = `since-${kind}:${mode(ctx)}:`;
+  const all = (await ctx.store.list(cursors)).map((e) => e.value as number);
+  const since = (await ctx.store.get<number>(cursors + keyId(ctx))) ?? Math.min(from, ...all);
+  await report({ "created[gte]": String(since) });
+  await ctx.store.set(cursors + keyId(ctx), from);
+  if (failed) throw failed;
 }
 
 type AlertKind = "overpaid" | "overpaidUnknown" | "refused" | "refund" | "dispute" | "failing" | "unreachable";

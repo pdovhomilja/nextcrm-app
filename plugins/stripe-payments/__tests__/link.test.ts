@@ -115,6 +115,16 @@ describe("the payment link", () => {
     expect(stripe.links.map((l) => [l.amount, l.active])).toEqual([[121000, false], [100000, false], [121000, true]]);
   });
 
+  it("is one, also when it could not be stored", async () => {
+    const { stripe, create, ctx } = setup();
+    const { set } = ctx.store;
+    ctx.store.set = async (key, value) => { if (key.startsWith("link:")) throw new Error("connection lost"); return set(key, value); };
+    await expect(create()).rejects.toThrow("connection lost");
+    ctx.store.set = set;
+    expect(await create()).toBe("Payment link created");
+    expect(stripe.links).toHaveLength(1);
+  });
+
   it("can be created for another amount after a lost answer", async () => {
     const { stripe, create, invoice } = setup();
     stripe.loseAnswer = true;

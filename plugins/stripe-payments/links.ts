@@ -41,11 +41,10 @@ export const isCurrent = (link: Link, invoice: InvoiceRecord | null) =>
 /** Whether the present key was seen to reach the link. After a change of key that is not known until Stripe was asked. */
 export const isWatched = (ctx: Ctx, link: Link) => link.keyId === keyId(ctx) && !link.unreachable;
 
-/** Asks Stripe whether the present key reaches the link. When it does not, nobody notices a payment: admins are told once. */
+/** Asks Stripe whether the present key reaches the link, until it does. While it does not, nobody notices a payment: admins are told once. */
 export async function findLink(ctx: Ctx, stripe: Stripe, link: Link): Promise<Link> {
-  if (link.unreachable && link.keyId === keyId(ctx)) return link;
+  if (isWatched(ctx, link)) return link;
   const unreachable = link.mode !== mode(ctx) || !(await stripe.hasLink(link.id));
-  if (!unreachable && isWatched(ctx, link)) return link;
   if (unreachable && !link.unreachable) await ctx.store.set(`lost:${link.id}`, linkName(link));
   const found = { ...link, keyId: keyId(ctx), unreachable };
   await saveLink(ctx, found);
@@ -105,6 +104,7 @@ export async function createLink(ctx: Ctx, invoiceId: string): Promise<string> {
       id, url, invoiceId, number: invoice.number, amount: invoice.amountOwed, currency: invoice.currency,
       mode: mode(ctx), active: true, keyId: keyId(ctx), unreachable: false,
     });
+    await ctx.store.delete(creatingKey(invoiceId));
     return ctx.t("panel.created");
   } catch (e) {
     if (!(e instanceof StripeError)) throw e;
@@ -115,18 +115,18 @@ export async function createLink(ctx: Ctx, invoiceId: string): Promise<string> {
   }
 }
 
+const creatingKey = (invoiceId: string) => `creating:${invoiceId}`;
+
 /** When the answer got lost, the next click sends the same idempotency key, and Stripe answers with the link it already created. */
 async function createOnce(ctx: Ctx, stripe: Stripe, invoiceId: string, params: Record<string, string>) {
-  const pendingKey = `creating:${invoiceId}`;
+  const pendingKey = creatingKey(invoiceId);
   const request = JSON.stringify(params);
   const pending = await ctx.store.get<{ request: string; idempotencyKey: string }>(pendingKey);
   // Stripe refuses a key with other parameters
   const idempotencyKey = pending?.request === request ? pending.idempotencyKey : randomUUID();
   await ctx.store.set(pendingKey, { request, idempotencyKey });
   try {
-    const link = await stripe.createLink(params, idempotencyKey);
-    await ctx.store.delete(pendingKey);
-    return link;
+    return await stripe.createLink(params, idempotencyKey);
   } catch (e) {
     // Stripe repeats a 500 for this key for a day
     if (e instanceof StripeError && (e.permanent || e.status === 500)) await ctx.store.delete(pendingKey);

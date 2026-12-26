@@ -228,10 +228,11 @@ describe("alerts", () => {
   it("an alert is not lost when the payment was recorded and the server stopped", async () => {
     const t = await paidLink();
     t.recordPayment.mockResolvedValueOnce({ status: "recorded", paymentId: "p", overpaid: "5.00" });
-    const set = jest.spyOn(t.ctx.store, "set").mockRejectedValueOnce(new Error("connection lost"));
+    const { set } = t.ctx.store;
+    t.ctx.store.set = async (key, value) => { if (key.startsWith("alert:")) throw new Error("connection lost"); return set(key, value); };
     await t.check();
     expect(t.mails).toEqual([]);
-    set.mockRestore();
+    t.ctx.store.set = set;
     t.recordPayment.mockResolvedValueOnce({ status: "already_recorded", paymentId: "p", overpaid: "5.00" });
     await t.check();
     expect(t.mails).toMatchObject([{ subject: "Invoice 2026-001 is overpaid" }]);
@@ -329,7 +330,8 @@ describe("errors", () => {
     expect(t.mails).toEqual([]);
   });
 
-  it("a key that stopped working is told once, and again only after it worked in between", async () => {
+  it("a key that stopped working is told once, and again the next day after it worked in between", async () => {
+    stopClock();
     const t = await paidLink();
     const off = () => error(401, "api_key_expired", "Expired API Key provided");
     t.stripe.fail = off;
@@ -340,6 +342,7 @@ describe("errors", () => {
     await t.check();
     expect(t.invoice.status).toBe("PAID");
     t.stripe.fail = off;
+    later(24 * 60 + 1);
     await t.check();
     expect(t.mails).toHaveLength(2);
   });
@@ -355,6 +358,7 @@ describe("errors", () => {
     for (let minutes = 0; minutes < 120; minutes += 15) { await t.check(); later(15); }
     expect(t.mails).toEqual([]);
     for (let i = 0; i < 20; i++) { await t.check(); later(15); }
+    for (let day = 0; day < 5; day++) { await t.check(); later(24 * 60); }
     expect(t.mails).toEqual([{ roles: ["admin"], subject: "Card payments are not being checked", text: expect.stringContaining(text) }]);
     expect(t.mails[0].text).not.toContain("SELECT");
   });
@@ -379,6 +383,17 @@ describe("errors", () => {
     await t.check();
     expect(t.mails).toHaveLength(2);
     expect(t.mails[1].text).toContain("Stripe answered 401, api_key_expired");
+  });
+
+  it("an outage that ends before two hours is not told", async () => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    t.stripe.fail = down;
+    for (let i = 0; i < 8; i++) { await t.check(); later(15); }
+    t.stripe.fail = null;
+    await t.check();
+    expect(t.mails).toEqual([]);
   });
 
   it("short outages one after another are not told", async () => {
@@ -413,6 +428,51 @@ describe("errors", () => {
     expect(t.mails[told].text).toContain("Stripe answered 503");
   });
 
+  it.each([
+    ["is refused", () => error(401, "api_key_expired", "Expired"), 1],
+    ["is down for more than two hours", down, 10],
+  ])("a problem that comes and goes (Stripe %s) is mailed once a day, a new one at once", async (_, fail, checks) => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    for (let minutes = 0; minutes < 23 * 60; ) {
+      for (const broken of [true, false]) {
+        t.stripe.fail = broken ? fail : null;
+        for (let i = 0; i < checks; i++) { await t.check(); later(15); minutes += 15; }
+      }
+    }
+    expect(t.mails).toHaveLength(1);
+    t.stripe.fail = () => error(403, "", "Having 'dispute_read' would allow this request");
+    await t.check();
+    expect(t.mails).toHaveLength(2);
+    later(24 * 60);
+    t.stripe.fail = null;
+    await t.check();
+    t.stripe.fail = fail;
+    for (let i = 0; i < checks; i++) { await t.check(); later(15); }
+    expect(t.mails).toHaveLength(3);
+  });
+
+  it("checks that are all cut off still get to every link, and tell what is wrong", async () => {
+    const t = setup([1, 2, 3].map((n) => invoiceRow({ id: `inv-${n}`, number: `2026-00${n}` })));
+    for (const n of [1, 2, 3]) await t.create(`inv-${n}`);
+    const [first, second, third] = [...t.stripe.links].sort((a, b) => (a.id < b.id ? -1 : 1));
+    t.stripe.pay(t.stripe.open(third));
+    t.ctx.store.claim = async () => true; // the lock of a killed check has run out
+    const { set, delete: remove } = t.ctx.store;
+    t.stripe.fail = (_call, params) => {
+      if (params.payment_link === first.id) return error(400, "parameter_invalid", "Oops");
+      // The server is stopped at the second link, whenever it gets there
+      if (params.payment_link === second.id) t.ctx.store.set = t.ctx.store.delete = () => new Promise(() => {});
+    };
+    for (let i = 0; i < 3; i++) {
+      await Promise.race([t.check(), new Promise((resolve) => setTimeout(resolve, 50))]);
+      Object.assign(t.ctx.store, { set, delete: remove });
+    }
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
+    expect(t.mails).toMatchObject([{ text: expect.stringContaining("Stripe answered 400") }]);
+  });
+
   it("the alert is not lost when the server stops before it is stored", async () => {
     const t = await paidLink();
     t.stripe.fail = () => error(401, "api_key_expired", "Expired");
@@ -442,6 +502,65 @@ describe("errors", () => {
     delete t.ctx.secrets.apiKey;
     await t.check();
     expect(t.mails).toHaveLength(1);
+  });
+
+  it.each(["refund", "dispute"] as const)("a payment of the old account does not stop the search for every %s", async (kind) => {
+    const t = await paidLink(twoInvoices());
+    const lookup = kind === "refund" ? "GET /refunds" : "GET /disputes";
+    t.stripe.fail = (call, params) => (call === lookup && params.payment_intent ? down() : undefined);
+    await t.check();
+    const other = t.useKey(testKey(), new FakeStripe(""));
+    await t.create("inv-2");
+    const session = other.pay();
+    await t.check();
+    await t.check();
+    t.mails.length = 0;
+    other[kind](session);
+    other.requests.length = 0;
+    await t.check();
+    expect(t.mails).toMatchObject([{ subject: expect.stringContaining("2026-002") }]);
+    expect(other.calls(lookup)).toHaveLength(1); // the old payment is not looked for any more
+  });
+
+  it("a payment whose refunds cannot be read does not stop the search, and is looked at again", async () => {
+    const t = await paidLink();
+    t.stripe.fail = (call, params) => (call === "GET /refunds" && params.payment_intent ? error(400, "parameter_invalid", "Oops") : undefined);
+    await t.check();
+    expect(t.mails).toMatchObject([{ text: expect.stringContaining("Refunds: Stripe answered 400") }]);
+    t.stripe.refund(t.session);
+    await t.check();
+    expect(t.mails.slice(1)).toMatchObject([{ subject: "Refund for invoice 2026-001" }]);
+    t.stripe.fail = null;
+    t.stripe.requests.length = 0;
+    await t.check();
+    await t.check();
+    expect(t.stripe.calls("GET /refunds").filter((r) => r.params.payment_intent)).toHaveLength(1);
+  });
+
+  it("a dispute opened while the key of another account was in use is told when the old key is back", async () => {
+    stopClock();
+    const t = await paidLink();
+    await t.check();
+    await t.check(); // the link is done and forgotten
+    const old = t.key!;
+    t.useKey(testKey(), new FakeStripe(""));
+    t.stripe.dispute(t.session);
+    for (let i = 0; i < 3; i++) { later(24 * 60); await t.check(); }
+    t.useKey(old);
+    await t.check();
+    expect(t.mails).toMatchObject([{ subject: "Disputed payment for invoice 2026-001" }]);
+    expect(t.mails).toHaveLength(1);
+  });
+
+  it("a refund made while the old key did not work is told under a new key", async () => {
+    stopClock();
+    const t = await paidLink();
+    await t.check();
+    t.stripe.refund(t.session);
+    later(3 * 24 * 60);
+    t.useKey(testKey());
+    await t.check();
+    expect(t.mails).toMatchObject([{ subject: "Refund for invoice 2026-001" }]);
   });
 
   it("a link that always fails does not stop the search for refunds", async () => {
@@ -497,6 +616,71 @@ describe("a link the key cannot reach", () => {
     await t.check();
     expect(t.mails).toHaveLength(1);
     expect(t.mails[0].text).toContain(": 2026-001 (test), 2026-002 (test).");
+  });
+
+  it("does not switch off the new link of its invoice", async () => {
+    const t = setup();
+    await t.create();
+    const other = t.useKey(testKey(), new FakeStripe(""));
+    await t.create();
+    await t.check();
+    await t.check();
+    expect(other.links).toMatchObject([{ active: true }]);
+  });
+
+  it("is looked up again at every check, and a link that is reached is not", async () => {
+    const t = await start();
+    const [wrong, right] = t.stripe.links;
+    t.useKey(testKey());
+    t.stripe.fail = (call) => (call === `GET /payment_links/${wrong.id}` ? error(404, "resource_missing", "No such payment link") : undefined);
+    await t.check();
+    t.stripe.fail = null;
+    t.stripe.pay(t.stripe.open(wrong));
+    await t.check();
+    await t.check();
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
+    expect(t.stripe.calls(`GET /payment_links/${wrong.id}`)).toHaveLength(2);
+    expect(t.stripe.calls(`GET /payment_links/${right.id}`)).toHaveLength(1);
+  });
+
+  it.each(["the same key", "a new key"])("comes back under %s when the invoice has another one: one stays on, and a payment with either is found", async (which) => {
+    for (const paidOne of [0, 1]) {
+      const t = setup();
+      await t.create();
+      t.useKey(testKey());
+      t.stripe.fail = (call) => (call.startsWith("GET /payment_links") ? error(404, "resource_missing", "No such payment link") : undefined);
+      await t.create();
+      expect(t.stripe.links.map((l) => l.active)).toEqual([true, true]);
+      const page = t.stripe.open(t.stripe.links[paidOne]);
+      t.stripe.fail = null;
+      if (which === "a new key") t.useKey(testKey());
+      await t.check();
+      await t.check();
+      expect(t.stripe.links.filter((l) => l.active)).toHaveLength(1);
+      expect((await t.ctx.store.list("link:")).filter((e) => (e.value as { active: boolean }).active)).toHaveLength(1);
+      t.stripe.pay(page);
+      await t.check();
+      expect(t.recordPayment).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("comes back for an old amount: the link for the new amount stays on", async () => {
+    // Stripe's ids are random, and the check goes by id: both orders are met
+    for (let i = 0; i < 12; i++) {
+      const t = setup();
+      await t.create();
+      t.invoice.balanceDue = "1000.00";
+      t.useKey(testKey());
+      t.stripe.fail = (call) => (call.startsWith("GET /payment_links") ? error(404, "resource_missing", "No such payment link") : undefined);
+      await t.create();
+      // The old one cannot be switched off at first
+      t.stripe.fail = (call) => (call === `POST /payment_links/${t.stripe.links[0].id}` ? down() : undefined);
+      await t.check();
+      await t.check();
+      t.stripe.fail = null;
+      await t.check();
+      expect(t.stripe.links.map((l) => [l.amount, l.active])).toEqual([[121000, false], [100000, true]]);
+    }
   });
 
   it("is watched again when the old key comes back", async () => {

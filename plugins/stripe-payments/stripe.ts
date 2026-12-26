@@ -23,6 +23,8 @@ export class StripeError extends Error {
     this.code = options?.code;
   }
   readonly code?: string;
+  /** The account of the key has no such object. */
+  get missing() { return this.status === 404 && this.code === "resource_missing"; }
   /** Trying again will not help: a wrong key, a missing permission… */
   get permanent() { return this.status >= 400 && this.status < 500 && this.status !== 409 && this.status !== 429; }
 }
@@ -64,7 +66,7 @@ export function stripeClient(ctx: Ctx) {
     },
     /** False when the account of the key has no such link. Any other error, such as a missing permission, says nothing about that. */
     hasLink: (id: string) => call("GET", `/payment_links/${id}`).then(() => true, (e: StripeError) => {
-      if (e.status === 404 && e.code === "resource_missing") return false;
+      if (e.missing) return false;
       throw e;
     }),
     createLink: (params: Record<string, string>, idempotencyKey: string) => call<StripeLink>("POST", "/payment_links", params, idempotencyKey),
