@@ -14,6 +14,7 @@ import { randomUUID } from "node:crypto";
 import { runPluginInvoiceActionAction } from "@/app/[locale]/(routes)/p/_actions/page-actions";
 import { runIfEnabled } from "@/lib/plugins/inngest";
 import { sendPluginNotification } from "@/lib/plugins/notify";
+import { uninstallPlugin } from "@/lib/plugins/lifecycle";
 import { findPlugin } from "@/lib/plugins/registry";
 import { encryptSecrets } from "@/lib/plugins/settings";
 import { invalidatePluginCache } from "@/lib/plugins/state";
@@ -26,8 +27,10 @@ const plugin = findPlugin(PLUGIN)!;
 const accountId = randomUUID();
 const userId = randomUUID();
 const key = testKey();
+let installed = false;
 
 beforeAll(async () => {
+  if (await prismadb.installedPlugin.findUnique({ where: { id: PLUGIN } })) throw new Error("The plugin is installed in this database. Use an empty one: this suite deletes its data.");
   session.id = userId;
   await prismadb.users.create({ data: { id: userId, email: `${userId}@example.com`, role: "admin" } });
   await prismadb.crm_Accounts.create({ data: { id: accountId, v: 0, name: accountId } });
@@ -35,6 +38,7 @@ beforeAll(async () => {
   await prismadb.installedPlugin.create({
     data: { id: PLUGIN, version: plugin.definition.version, status: "ENABLED", settings: { enabled: true }, secrets: encryptSecrets({ apiKey: key }), installedBy: userId },
   });
+  installed = true;
   invalidatePluginCache();
 });
 
@@ -45,9 +49,11 @@ beforeEach(async () => {
 });
 
 afterAll(async () => {
-  await prismadb.pluginData.deleteMany({ where: { pluginId: PLUGIN } });
-  await prismadb.pluginLog.deleteMany({ where: { pluginId: PLUGIN } });
-  await prismadb.installedPlugin.deleteMany({ where: { id: PLUGIN } });
+  if (installed) {
+    await prismadb.pluginData.deleteMany({ where: { pluginId: PLUGIN } });
+    await prismadb.pluginLog.deleteMany({ where: { pluginId: PLUGIN } });
+    await prismadb.installedPlugin.deleteMany({ where: { id: PLUGIN } });
+  }
   await prismadb.invoice_Payments.deleteMany({ where: { invoice: { accountId } } });
   await prismadb.invoice_Activity.deleteMany({ where: { invoice: { accountId } } });
   await prismadb.invoices.deleteMany({ where: { accountId } });
@@ -121,4 +127,27 @@ it("the key is stored encrypted and is in no log or stored value", async () => {
   ]);
   expect(stored).toContain("Stripe answered 401");
   expect(stored).not.toContain(key);
+});
+
+it("a key that cannot be decrypted any more is told once, and the panel's button says what to do", async () => {
+  await prismadb.installedPlugin.update({ where: { id: PLUGIN }, data: { secrets: "not a cipher" } });
+  invalidatePluginCache();
+  await check();
+  await check();
+  expect(await click(await newInvoice())).toMatchObject({ ok: false, error: expect.stringContaining("has to enter the Stripe key") });
+  await prismadb.installedPlugin.update({ where: { id: PLUGIN }, data: { secrets: encryptSecrets({ apiKey: key }) } });
+  invalidatePluginCache();
+  expect(sendPluginNotification).toHaveBeenCalledTimes(1);
+  expect(sendPluginNotification).toHaveBeenCalledWith(PLUGIN, expect.objectContaining({ text: expect.stringContaining("no usable key") }));
+});
+
+// Last: the plugin is gone after it
+it("removing the plugin tells admins which links stay on, before its data is deleted", async () => {
+  const invoiceId = await newInvoice();
+  await click(invoiceId);
+  mockStripe.fail = () => ({ status: 503, body: null });
+  await uninstallPlugin(PLUGIN, userId);
+  const { number } = await prismadb.invoices.findUniqueOrThrow({ where: { id: invoiceId } });
+  expect(sendPluginNotification).toHaveBeenCalledWith(PLUGIN, expect.objectContaining({ subject: "Payment links are still active", text: expect.stringContaining(number!) }));
+  expect(await prismadb.pluginData.count({ where: { pluginId: PLUGIN } })).toBe(0);
 });

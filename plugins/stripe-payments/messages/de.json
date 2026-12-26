@@ -8,7 +8,7 @@
     "create": "Zahlungslink erstellen",
     "copy": "Link kopieren",
     "copied": "Kopiert",
-    "hint": "Senden Sie diesen Link an den Kunden. Er kann einmal bezahlt werden. Die Zahlung erscheint innerhalb von 15 Minuten in der Rechnung.",
+    "hint": "Senden Sie diesen Link an den Kunden. Über den Link kann nur einmal bezahlt werden. Die Zahlung erscheint innerhalb von 15 Minuten in der Rechnung.",
     "noKey": "Ein Administrator muss zuerst den Stripe-Schlüssel in den Plugin-Einstellungen eintragen.",
     "created": "Zahlungslink erstellt",
     "exists": "Für diese Rechnung gibt es bereits einen Zahlungslink"
@@ -20,13 +20,14 @@
     "amount": "Stripe kann {amount} nicht einziehen: Die Währung wird nicht unterstützt, oder es sind nur ganze Beträge möglich.",
     "arriving": "Der Kunde hat bereits über den bisherigen Link bezahlt. Die Zahlung erscheint innerhalb von 15 Minuten in der Rechnung.",
     "stripe": "Stripe hat die Anfrage abgelehnt. Den Grund findet ein Administrator im Plugin-Protokoll.",
-    "stripeLater": "Stripe ist nicht erreichbar. Versuchen Sie es gleich noch einmal."
+    "stripeLater": "Stripe ist nicht erreichbar. Versuchen Sie es gleich noch einmal.",
+    "changed": "Der offene Betrag hat sich gerade geändert. Versuchen Sie es noch einmal."
   },
   "link": {
     "name": "Rechnung {number}"
   },
   "reason": {
-    "mismatch": "die Rechnungsnummer bei Stripe passt nicht zum Zahlungslink",
+    "mismatch": "die Rechnung bei Stripe passt nicht zum Zahlungslink",
     "invalid_input": "der Betrag oder das Datum kann in einer Rechnung nicht gespeichert werden",
     "not_found": "die Rechnung gibt es nicht mehr",
     "not_payable": "die Rechnung nimmt keine Zahlung an, zum Beispiel weil sie storniert wurde",
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "Kartenzahlungen werden nicht geprüft",
-      "text": "Stripe lehnt die Anfragen des Plugins Stripe payments ab: {error}.\n\nBis das behoben ist, erscheinen Zahlungen möglicherweise nicht in den Rechnungen. Prüfen Sie den Stripe-Schlüssel und seine Berechtigungen in den Plugin-Einstellungen. Zahlungen, die in der Zwischenzeit eingehen, werden danach erfasst."
+      "text": "Das Plugin Stripe payments kann die Kartenzahlungen nicht vollständig prüfen:\n\n{error}\n\nBis das behoben ist, erscheinen Zahlungen möglicherweise nicht in den Rechnungen. Wenn Stripe eine Anfrage ablehnt oder ein verwendbarer Schlüssel fehlt, prüfen Sie den Stripe-Schlüssel und seine Berechtigungen in den Plugin-Einstellungen. Zahlungen, die in der Zwischenzeit eingehen, werden danach erfasst."
+    },
+    "unreachable": {
+      "subject": "Zahlungslinks, die NextCRM nicht mehr überwacht",
+      "text": "Der aktuelle Stripe-Schlüssel hat keinen Zugriff auf die Zahlungslinks dieser Rechnungen: {invoices}.\n\nSie wurden in einem anderen Stripe-Konto oder im anderen Modus (Test oder Live) erstellt. Kunden können dort möglicherweise weiterhin darüber bezahlen, und NextCRM erfasst das nicht.\n\nSchalten Sie die Links in Stripe in dem Konto und Modus aus, in dem sie erstellt wurden, und prüfen Sie dort, ob sie bezahlt wurden. Oder geben Sie wieder den vorherigen Schlüssel ein."
+    },
+    "leftOn": {
+      "subject": "Zahlungslinks sind noch aktiv",
+      "text": "Das Plugin Stripe payments wurde entfernt, aber diese Rechnungen haben in Stripe noch einen aktiven Zahlungslink: {invoices}\n\nNextCRM erfasst Zahlungen darüber nicht. Schalten Sie die Links im Stripe-Dashboard aus."
     }
   }
 }

@@ -1,6 +1,13 @@
 import { PaymentRefusedError, type PaymentRefusal } from "@nextcrm/plugin-sdk";
-import { error } from "./fake-stripe";
+import { error, FakeStripe, testKey } from "./fake-stripe";
 import { invoiceRow, setup } from "./helpers";
+
+const MINUTE = 60_000;
+/** Stops the clock; `later` moves it on */
+const stopClock = () => { jest.useFakeTimers({ now: Date.now(), doNotFake: ["nextTick", "setImmediate", "queueMicrotask", "performance"] }); };
+const later = (minutes: number) => jest.setSystemTime(Date.now() + minutes * MINUTE);
+const down = () => error(503, "api_error", "Oops");
+const twoInvoices = () => [invoiceRow(), invoiceRow({ id: "inv-2", number: "2026-002" })];
 
 afterEach(() => jest.useRealTimers());
 
@@ -49,10 +56,13 @@ describe("the check every 15 minutes", () => {
     await t.create();
     const first = t.stripe.open();
     for (let i = 0; i < 250; i++) t.stripe.open();
+    t.invoice.balanceDue = "1000.00";
+    await t.check(); // off, now all its pages are read
     t.stripe.pay(first);
+    t.stripe.requests.length = 0;
     await t.check();
     expect(t.stripe.calls("GET /checkout/sessions")).toHaveLength(3);
-    expect(t.invoice.status).toBe("PAID");
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
   });
 
   it("does not trust metadata: a payment that names another invoice is recorded nowhere", async () => {
@@ -62,10 +72,55 @@ describe("the check every 15 minutes", () => {
     await t.check();
     expect(t.recordPayment).not.toHaveBeenCalled();
     expect(t.mails).toEqual([{ roles: ["admin"], subject: "Payment for invoice 2026-001 was not recorded", text: expect.stringContaining(`1210.00 EUR`) }]);
-    expect(t.mails[0].text).toContain("the invoice number at Stripe does not match the payment link");
+    expect(t.mails[0].text).toContain("the invoice at Stripe does not match the payment link");
     expect(t.mails[0].text).toContain(t.session.payment_intent);
     // The link is used up, so it is not offered any more, although the invoice still owes the same
     expect(await t.create()).toBe("Payment link created");
+  });
+
+  it("a payment without metadata goes the same way", async () => {
+    const t = await paidLink();
+    t.session.metadata = null;
+    await t.check();
+    await t.check();
+    expect(t.recordPayment).not.toHaveBeenCalled();
+    expect(t.mails).toMatchObject([{ subject: "Payment for invoice 2026-001 was not recorded" }]);
+  });
+
+  it("asks Stripe only for finished visits while the link can be paid", async () => {
+    const t = setup();
+    await t.create();
+    for (let i = 0; i < 250; i++) t.stripe.open();
+    await t.check();
+    expect(t.stripe.calls("GET /checkout/sessions").map((r) => r.params)).toEqual([{ payment_link: t.stripe.links[0].id, status: "complete", limit: "100" }]);
+  });
+
+  it("stops before its lock ends, and the next check goes on where it stopped", async () => {
+    stopClock();
+    const t = setup([1, 2, 3].map((n) => invoiceRow({ id: `inv-${n}`, number: `2026-00${n}` })));
+    for (const n of [1, 2, 3]) await t.create(`inv-${n}`);
+    for (const link of t.stripe.links) t.stripe.pay(t.stripe.open(link));
+    let slow = true;
+    t.stripe.fail = (call) => { if (slow && call === "GET /checkout/sessions") later(11); };
+    for (const n of [1, 2, 3]) {
+      await t.check();
+      expect(t.recordPayment).toHaveBeenCalledTimes(n);
+      expect(await t.ctx.store.get("checking")).toBeNull();
+      later(1);
+    }
+    slow = false;
+    expect(new Set(t.recordPayment.mock.calls.map(([p]) => p.invoiceId)).size).toBe(3);
+    expect(t.mails).toEqual([]);
+  });
+
+  it("does not take away the lock of the next check when it lasted too long", async () => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    t.stripe.fail = (call) => { if (call === "GET /disputes") later(20); };
+    const remove = jest.spyOn(t.ctx.store, "delete");
+    await t.check();
+    expect(remove).not.toHaveBeenCalledWith("checking");
   });
 
   it("asks only for the pages of its own links, so another shop on the same account does not matter", async () => {
@@ -202,7 +257,7 @@ describe("alerts", () => {
   });
 
   it("a refund among more than 100 is found, also weeks after the payment", async () => {
-    jest.useFakeTimers({ now: Date.now(), doNotFake: ["nextTick", "setImmediate", "queueMicrotask", "performance"] });
+    stopClock();
     const t = await paidLink();
     await t.check();
     jest.setSystemTime(Date.now() + 40 * 86_400_000);
@@ -213,16 +268,21 @@ describe("alerts", () => {
     expect(t.mails).toMatchObject([{ subject: "Refund for invoice 2026-001" }]);
   });
 
-  it("a refund is told although its payment was not known yet when it was made", async () => {
-    jest.useFakeTimers({ now: Date.now(), doNotFake: ["nextTick", "setImmediate", "queueMicrotask", "performance"] });
+  it.each(["refund", "dispute"] as const)("a %s is told although its payment became known only days later", async (kind) => {
+    stopClock();
     const t = await paidLink();
-    t.stripe.refund(t.session);
-    t.stripe.fail = (call) => (call === "GET /checkout/sessions" ? error(500, "api_error", "Oops") : undefined);
-    for (let i = 0; i < 10; i++) { await t.check(); jest.setSystemTime(Date.now() + 900_000); }
-    t.stripe.fail = null;
+    t.stripe[kind](t.session);
+    t.stripe.fail = (call) => (call === "GET /checkout/sessions" ? down() : undefined);
+    for (let i = 0; i < 10; i++) { await t.check(); later(12 * 60); }
+    // The first look at it fails as well
+    t.stripe.fail = (_call, params) => (params.payment_intent && _call !== "GET /charges" ? down() : undefined);
     await t.check();
     expect(t.recordPayment).toHaveBeenCalledTimes(1);
-    expect(t.mails).toMatchObject([{ subject: "Refund for invoice 2026-001" }]);
+    t.stripe.fail = null;
+    t.mails.length = 0;
+    await t.check();
+    await t.check();
+    expect(t.mails).toMatchObject([{ subject: kind === "refund" ? "Refund for invoice 2026-001" : "Disputed payment for invoice 2026-001" }]);
   });
 });
 
@@ -271,9 +331,162 @@ describe("errors", () => {
     expect(t.mails).toHaveLength(2);
   });
 
-  it("does nothing without a key", async () => {
+  it.each([
+    ["Stripe is down", (t: ReturnType<typeof setup>) => { t.stripe.fail = down; }, "Stripe answered 503"],
+    ["the database fails", (t: ReturnType<typeof setup>) => { t.recordPayment.mockRejectedValue(new TypeError("SELECT secret FROM")); }, "2026-001: TypeError"],
+    ["a paid session has no charge", (t: ReturnType<typeof setup>) => { t.stripe.charges = []; }, "Stripe has no charge for payment pi_"],
+  ])("%s: told once after two hours, not before", async (_, breakIt, text) => {
+    stopClock();
+    const t = await paidLink();
+    breakIt(t);
+    for (let minutes = 0; minutes < 120; minutes += 15) { await t.check(); later(15); }
+    expect(t.mails).toEqual([]);
+    for (let i = 0; i < 20; i++) { await t.check(); later(15); }
+    expect(t.mails).toEqual([{ roles: ["admin"], subject: "Card payments are not being checked", text: expect.stringContaining(text) }]);
+    expect(t.mails[0].text).not.toContain("SELECT");
+  });
+
+  it("short outages one after another are not told", async () => {
+    stopClock();
+    const t = setup();
+    await t.create();
+    for (let i = 0; i < 20; i++) { t.stripe.fail = i % 2 ? down : null; await t.check(); later(15); }
+    expect(t.mails).toEqual([]);
+  });
+
+  it("a link that always fails does not hide a new problem, and is not told again", async () => {
+    stopClock();
+    const t = setup(twoInvoices());
+    await t.create();
+    await t.create("inv-2");
+    const broken = t.stripe.links[0].id;
+    const one = (_call: string, params: Record<string, string>) => (params.payment_link === broken ? error(400, "parameter_invalid", "Oops") : undefined);
+    t.stripe.fail = one;
+    for (let i = 0; i < 3; i++) { await t.check(); later(15); }
+    expect(t.mails).toMatchObject([{ text: expect.stringContaining("2026-001: Stripe answered 400") }]);
+    t.stripe.fail = () => error(401, "api_key_expired", "Expired");
+    for (let i = 0; i < 3; i++) { await t.check(); later(15); }
+    expect(t.mails).toHaveLength(2);
+    expect(t.mails[1].text).toContain("Stripe answered 401, api_key_expired");
+    // An outage on top, after the key works again
+    t.stripe.fail = one;
+    await t.check();
+    const told = t.mails.length;
+    t.stripe.fail = (call, params) => one(call, params) ?? down();
+    for (let i = 0; i < 20; i++) { await t.check(); later(15); }
+    expect(t.mails).toHaveLength(told + 1);
+    expect(t.mails[told].text).toContain("Stripe answered 503");
+  });
+
+  it("the alert is not lost when the server stops before it is stored", async () => {
+    const t = await paidLink();
+    t.stripe.fail = () => error(401, "api_key_expired", "Expired");
+    const set = t.ctx.store.set;
+    t.ctx.store.set = async (key, value) => { if (key.startsWith("alert:")) throw new Error("connection lost"); return set(key, value); };
+    await t.check().catch(() => {});
+    t.ctx.store.set = set;
+    await t.check();
+    expect(t.mails).toHaveLength(1);
+  });
+
+  it("without a usable key nothing is asked of Stripe, and admins are told once", async () => {
     const t = setup(undefined, { key: null });
     await t.check();
+    await t.check();
     expect(t.stripe.requests).toEqual([]);
+    expect(t.mails).toEqual([{ roles: ["admin"], subject: "Card payments are not being checked", text: expect.stringContaining("no usable key: it is missing or cannot be decrypted") }]);
+  });
+
+  it("without a key and switched off, only a link that can still be paid is a problem", async () => {
+    const off = setup(undefined, { key: null, enabled: false });
+    await off.check();
+    expect(off.mails).toEqual([]);
+    const t = setup();
+    await t.create();
+    t.ctx.settings.enabled = false;
+    delete t.ctx.secrets.apiKey;
+    await t.check();
+    expect(t.mails).toHaveLength(1);
+  });
+
+  it("a link that always fails does not stop the search for refunds", async () => {
+    stopClock();
+    const t = setup(twoInvoices());
+    await t.create();
+    await t.create("inv-2");
+    t.stripe.pay();
+    t.stripe.fail = (_call, params) => (params.payment_link === t.stripe.links[0].id ? error(400, "parameter_invalid", "Oops") : undefined);
+    await t.check();
+    later(3 * 24 * 60);
+    await t.check();
+    await t.check();
+    const from = Number(t.stripe.calls("GET /refunds").at(-1)!.params["created[gte]"]);
+    expect(Date.now() / 1000 - from).toBeLessThan(2 * 3600);
+  });
+});
+
+describe("a link the key cannot reach", () => {
+  const start = async () => {
+    const t = setup(twoInvoices());
+    await t.create();
+    await t.create("inv-2");
+    return t;
+  };
+
+  it.each(["error", "empty"] as const)("of another account (Stripe lists its visits as: %s) is told once, with all invoices", async (foreignList) => {
+    const t = await start();
+    const other = t.useKey(testKey(), new FakeStripe(""));
+    other.foreignList = foreignList;
+    for (let i = 0; i < 3; i++) await t.check();
+    expect(t.mails).toEqual([{ roles: ["admin"], subject: "Payment links that NextCRM no longer watches", text: expect.stringContaining("2026-001 (test), 2026-002 (test)") }]);
+    expect(t.stripe.links.map((l) => l.active)).toEqual([true, true]);
+  });
+
+  it.each([["test", "live"], ["live", "test"]] as const)("of %s mode is told once after the change to %s mode, without asking Stripe", async (before, after) => {
+    const t = setup(undefined, { key: testKey(before) });
+    await t.create();
+    const other = t.useKey(testKey(after), new FakeStripe(""));
+    await t.check();
+    await t.check();
+    expect(t.mails).toMatchObject([{ text: expect.stringContaining(`2026-001 (${before})`) }]);
+    expect(other.calls("GET /payment_links")).toEqual([]);
+  });
+
+  it("is watched again when the old key comes back", async () => {
+    const t = await start();
+    const old = t.key!;
+    t.useKey(testKey(), new FakeStripe(""));
+    await t.check();
+    t.stripe.pay(t.stripe.open(t.stripe.links[0]));
+    t.useKey(old);
+    await t.check();
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
+    expect(t.mails).toHaveLength(1);
+  });
+
+  it("is not a link of the same account under a new key", async () => {
+    const t = await start();
+    t.useKey(testKey());
+    t.stripe.pay();
+    await t.check();
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
+    expect(t.mails).toEqual([]);
+  });
+
+  it.each([
+    ["an outage", down],
+    ["a missing permission", () => error(403, "", "Having 'payment_links_read' would allow this request")],
+    ["a wrong key", () => error(401, "api_key_invalid", "Invalid")],
+    ["another 404", () => error(404, "", "Not found")],
+  ])("is not confused with %s", async (_, fail) => {
+    const t = await start();
+    t.useKey(testKey());
+    t.stripe.fail = fail;
+    await t.check();
+    expect(JSON.stringify(t.mails)).not.toContain("no longer watches");
+    t.stripe.fail = null;
+    t.stripe.pay();
+    await t.check();
+    expect(t.recordPayment).toHaveBeenCalledTimes(1);
   });
 });

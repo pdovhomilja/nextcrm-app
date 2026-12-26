@@ -19,7 +19,7 @@ In the Stripe Dashboard, open **Developers → API keys**, click **Create secret
 
 | Permission in the [Stripe reference](https://docs.stripe.com/keys/permissions-reference) | Access | Used to |
 |---|---|---|
-| `payment_links_write` | Write | create a payment link and switch it off |
+| `payment_links_write` | Write | create a payment link, look it up, and switch it off |
 | `checkout_session_read` | Read | see which links were paid |
 | `charge_read` | Read | read the time of a payment, and refunds |
 | `dispute_read` | Read | read disputes |
@@ -54,9 +54,19 @@ With a key that starts with `rk_test_`, the panel shows **Test mode** and custom
 A test payment is recorded on the invoice like a real one. Use a test invoice, or a separate test instance.
 </Callout>
 
-To go live, replace the key with one that starts with `rk_live_`. Links of test mode are then ignored, and users create new ones.
+To go live, replace the key with one that starts with `rk_live_`.
 
-When you replace a key, use one of the same Stripe account. The plugin cannot see the links of another account, so payments with them would not be recorded.
+## Change the key
+
+A new key **of the same Stripe account and mode** keeps all links working. Until the next check, at most 15 minutes, the panel does not show the old links. If a user clicks **Create payment link** in the meantime, the plugin finds the old link again and shows it.
+
+A key **of another account**, or a change **from test to live or from live to test**, cuts the plugin off from the links it created before. This is the same in both directions:
+
+- The panel no longer offers those links, and users create new ones.
+- The old links stay active in the old account or mode. A customer who still has one can pay there, and NextCRM does not record it. A payment that arrived there shortly before the change is not recorded either.
+- All admins get one email with the invoice numbers and the mode of each link.
+
+To avoid this, turn off `enabled` under the old key and wait until the next check has switched the links off. Then change the key and turn `enabled` on again. If you entered a wrong key, enter the old one again, and the plugin watches the old links as before.
 
 ## How payments are recorded
 
@@ -66,7 +76,7 @@ When you replace a key, use one of the same Stripe account. The plugin cannot se
 - Stripe's fee is not on the invoice. The invoice is paid in full, and the fee belongs in your accounting.
 - The panel offers no link for an amount Stripe cannot charge, such as part of a yen, or in a currency with three decimals. Stripe also has a [smallest amount](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts), for example 0.50 EUR or 15 CZK: for less, creating the link fails.
 
-Do not switch a link on again in Stripe, and do not change its metadata there. A payment whose invoice number does not match is not recorded, and you get an alert.
+Do not switch a link on again in Stripe, and do not change its metadata there. A payment whose invoice at Stripe does not match the payment link is not recorded, and you get an alert.
 
 ## Alerts
 
@@ -79,12 +89,16 @@ Each alert is sent once, to all active admins. If no email can be sent, the next
 | Payment for invoice … was not recorded | The money arrived at Stripe, but the invoice does not take it, for example because it was cancelled. The email gives the reason. NextCRM does not try again. | Find the payment in Stripe by the number in the email. Add it to the right invoice with **Add Payment**, or refund it in Stripe. |
 | Refund for invoice … | Somebody returned money in Stripe. Nothing changed in NextCRM. | If the invoice should be open again, delete the payment on it. After a refund of a part, add a payment for the rest. |
 | Disputed payment for invoice … | The customer disputes the payment with his bank. Nothing changed in NextCRM. | Answer the dispute in Stripe before its deadline. If you lose it, delete the payment on the invoice. |
-| Card payments are not being checked | Stripe refuses the key, a permission is missing, or a link belongs to another account. | Check the key and its permissions. Payments made in the meantime are recorded once the check works again. You get this alert again only if it fails again later. |
+| Card payments are not being checked | Something fails, and the email says what: Stripe refuses the key or a permission is missing (sent at once), there is no usable key (sent at once), or Stripe, the network or the database has failed for two hours. | Check the key and its permissions. If the key cannot be decrypted, for example after a change of the encryption key of NextCRM, enter it again. Payments made in the meantime are recorded once the check works again. |
+| Payment links that NextCRM no longer watches | The key was replaced by one of another account or mode. | See [Change the key](#change-the-key). Switch the links off in Stripe where they were created, and check whether they were paid. |
+| Payment links are still active | The plugin was removed, and some links could not be switched off. | Switch the links of the listed invoices off in the Stripe Dashboard. |
 
-A short outage of Stripe or the network sends no alert: the next check tries again. The plugin log lists every failure.
+A problem that lasts is sent once. You get an email again when it comes back after it was solved, or when something else fails. A short outage of Stripe or the network sends no alert: the next check tries again. The plugin log lists every failure.
 
 ## Disable and uninstall
 
 **Disable** on the plugin page stops the check completely, but the links stay active in Stripe. Customers can still pay, and their payments are recorded only after you enable the plugin again. To stop online payments, turn off the setting `enabled` instead.
 
-**Uninstall** switches off all links in Stripe and deletes what the plugin remembers. Recorded payments stay. Turn off `enabled` a day before you uninstall, so that no customer is still paying: payments that arrive after the plugin was removed are not recorded.
+**Uninstall** tries to switch off all active links in Stripe and deletes what the plugin remembers. Recorded payments stay. A link stays active if Stripe does not answer, if there is no usable key, or if the link belongs to another account or mode. All admins then get an email with the invoice numbers, and you switch those links off in Stripe. If no email can be sent, nobody is told, so check the active payment links in Stripe after you uninstall.
+
+Turn off `enabled` a day before you uninstall, so that no customer is still paying: payments that arrive after the plugin was removed are not recorded.

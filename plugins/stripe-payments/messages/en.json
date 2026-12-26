@@ -20,13 +20,14 @@
     "amount": "Stripe cannot charge {amount}: it does not support this currency, or it takes only whole amounts in it.",
     "arriving": "The customer has already paid with the previous link. The payment appears on the invoice within 15 minutes.",
     "stripe": "Stripe refused the request. An administrator finds the reason in the plugin log.",
-    "stripeLater": "Stripe could not be reached. Try again in a moment."
+    "stripeLater": "Stripe could not be reached. Try again in a moment.",
+    "changed": "The amount owed has just changed. Try again."
   },
   "link": {
     "name": "Invoice {number}"
   },
   "reason": {
-    "mismatch": "the invoice number at Stripe does not match the payment link",
+    "mismatch": "the invoice at Stripe does not match the payment link",
     "invalid_input": "the amount or date cannot be stored on an invoice",
     "not_found": "the invoice no longer exists",
     "not_payable": "the invoice takes no payment, for example because it was cancelled",
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "Card payments are not being checked",
-      "text": "Stripe refuses the requests of the Stripe payments plugin: {error}.\n\nPayments may not appear on invoices until this is fixed. Check the Stripe key and its permissions in the plugin settings. Payments that arrive in the meantime are recorded afterwards."
+      "text": "The Stripe payments plugin cannot check card payments completely:\n\n{error}\n\nPayments may not appear on invoices until this is fixed. If Stripe refuses a request or there is no usable key, check the Stripe key and its permissions in the plugin settings. Payments that arrive in the meantime are recorded afterwards."
+    },
+    "unreachable": {
+      "subject": "Payment links that NextCRM no longer watches",
+      "text": "The present Stripe key cannot reach the payment links of these invoices: {invoices}.\n\nThey were created in another Stripe account, or in the other mode (test or live). Customers may still be able to pay with them there, and NextCRM will not record it.\n\nSwitch the links off in Stripe, in the account and mode they were created in, and check there whether they were paid. Or enter the previous key again."
+    },
+    "leftOn": {
+      "subject": "Payment links are still active",
+      "text": "The Stripe payments plugin was removed, but these invoices still have an active payment link in Stripe: {invoices}\n\nNextCRM does not record payments made with them. Switch the links off in the Stripe Dashboard."
     }
   }
 }

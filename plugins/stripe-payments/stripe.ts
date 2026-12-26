@@ -9,7 +9,7 @@ export interface StripeSession {
   payment_intent: string | null;
   amount_total: number;
   currency: string;
-  metadata: Record<string, string>;
+  metadata: Record<string, string> | null;
 }
 export interface StripeCharge { id: string; status: "succeeded" | "pending" | "failed"; created: number }
 export interface StripeRefund { id: string; payment_intent: string | null; amount: number; currency: string; status: string }
@@ -17,11 +17,13 @@ export interface StripeDispute { id: string; payment_intent: string | null; amou
 
 /** `status` 0: no answer. The message never has Stripe's own text, which can quote a part of the key. */
 export class StripeError extends Error {
-  constructor(message: string, public readonly status: number, options?: ErrorOptions) {
+  constructor(message: string, public readonly status: number, options?: ErrorOptions & { code?: string }) {
     super(message, options);
     this.name = "StripeError";
+    this.code = options?.code;
   }
-  /** Trying again will not help: a wrong key, a missing permission, a link of another account… */
+  readonly code?: string;
+  /** Trying again will not help: a wrong key, a missing permission… */
   get permanent() { return this.status >= 400 && this.status < 500 && this.status !== 409 && this.status !== 429; }
 }
 
@@ -32,9 +34,9 @@ export function stripeClient(ctx: Ctx) {
   const { apiKey } = ctx.secrets;
   if (!apiKey) return null;
 
-  async function call<T>(method: "GET" | "POST", path: string, params: Record<string, string>): Promise<T> {
+  async function call<T>(method: "GET" | "POST", path: string, params: Record<string, string> = {}, idempotencyKey?: string): Promise<T> {
     const form = new URLSearchParams(params).toString();
-    const headers = { Authorization: `Bearer ${apiKey}`, "Stripe-Version": "2026-12-16.endive", "Content-Type": "application/x-www-form-urlencoded" };
+    const headers = { Authorization: `Bearer ${apiKey}`, "Stripe-Version": "2026-12-16.endive", "Content-Type": "application/x-www-form-urlencoded", ...(idempotencyKey && { "Idempotency-Key": idempotencyKey }) };
     let res: Response;
     try {
       res = await ctx.http.fetch(`https://api.stripe.com/v1${path}${method === "GET" ? `?${form}` : ""}`, { method, headers, ...(method === "POST" && { body: form }) });
@@ -47,7 +49,7 @@ export function stripeClient(ctx: Ctx) {
     // Stripe may name the permission the key lacks
     const permission = res.status === 403 ? message?.match(/\b[a-z_]+_(?:read|write)\b/)?.[0] : undefined;
     const detail = permission ? `, the key needs ${permission}` : code ? `, ${code}` : "";
-    throw new StripeError(`Stripe answered ${res.status}${detail}`, res.ok ? 0 : res.status);
+    throw new StripeError(`Stripe answered ${res.status}${detail}`, res.ok ? 0 : res.status, { code });
   }
 
   return {
@@ -60,10 +62,16 @@ export function stripeClient(ctx: Ctx) {
         if (!page.has_more) return out;
       }
     },
-    createLink: (params: Record<string, string>) => call<StripeLink>("POST", "/payment_links", params),
+    /** False when the account of the key has no such link. Any other error, such as a missing permission, says nothing about that. */
+    hasLink: (id: string) => call("GET", `/payment_links/${id}`).then(() => true, (e: StripeError) => {
+      if (e.status === 404 && e.code === "resource_missing") return false;
+      throw e;
+    }),
+    createLink: (params: Record<string, string>, idempotencyKey: string) => call<StripeLink>("POST", "/payment_links", params, idempotencyKey),
     switchOff: (id: string) => call<StripeLink>("POST", `/payment_links/${id}`, { active: "false" }),
   };
 }
 
-/** The customer visits of a link. A paid one stays in the list, also after the link was switched off. */
-export const sessionsOf = (stripe: Stripe, linkId: string) => stripe.list<StripeSession>("/checkout/sessions", { payment_link: linkId });
+/** The customer visits of a link, all or only the finished ones. A paid one stays in the list, also after the link was switched off. */
+export const sessionsOf = (stripe: Stripe, linkId: string, finished: boolean) =>
+  stripe.list<StripeSession>("/checkout/sessions", { payment_link: linkId, ...(finished && { status: "complete" }) });

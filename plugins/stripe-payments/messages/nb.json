@@ -20,13 +20,14 @@
     "amount": "Stripe kan ikke belaste {amount}: valutaen støttes ikke, eller bare hele beløp godtas.",
     "arriving": "Kunden har allerede betalt med den forrige lenken. Betalingen vises på fakturaen innen 15 minutter.",
     "stripe": "Stripe avviste forespørselen. En administrator finner årsaken i loggen for programtillegget.",
-    "stripeLater": "Fikk ikke kontakt med Stripe. Prøv igjen om litt."
+    "stripeLater": "Fikk ikke kontakt med Stripe. Prøv igjen om litt.",
+    "changed": "Det skyldige beløpet er nettopp endret. Prøv igjen."
   },
   "link": {
     "name": "Faktura {number}"
   },
   "reason": {
-    "mismatch": "fakturanummeret hos Stripe stemmer ikke med betalingslenken",
+    "mismatch": "fakturaen hos Stripe stemmer ikke med betalingslenken",
     "invalid_input": "beløpet eller datoen kan ikke lagres på en faktura",
     "not_found": "fakturaen finnes ikke lenger",
     "not_payable": "fakturaen tar ikke imot betaling, for eksempel fordi den er kansellert",
@@ -40,7 +41,7 @@
     },
     "overpaidUnknown": {
       "subject": "Kontroller betalingene for faktura {number}",
-      "text": "En kortbetaling på {amount} kom inn for faktura {number} og ble registrert. En kreditfaktura til fakturaen er i en annen valuta, så NextCRM kan ikke avgjøre om fakturaen er overbetalt.\n\nKontroller fakturaen og kreditnotaene.\n\nStripe-betaling: {payment}"
+      "text": "En kortbetaling på {amount} kom inn for faktura {number} og ble registrert. En kreditnota til fakturaen er i en annen valuta, så NextCRM kan ikke avgjøre om fakturaen er overbetalt.\n\nKontroller fakturaen og kreditnotaene.\n\nStripe-betaling: {payment}"
     },
     "refused": {
       "subject": "Betalingen for faktura {number} ble ikke registrert",
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "Kortbetalinger blir ikke kontrollert",
-      "text": "Stripe avviser forespørslene fra programtillegget Stripe payments: {error}.\n\nBetalinger vises kanskje ikke på fakturaene før dette er rettet. Kontroller Stripe-nøkkelen og tillatelsene i innstillingene for programtillegget. Betalinger som kommer inn i mellomtiden, registreres etterpå."
+      "text": "Programtillegget Stripe payments kan ikke kontrollere alle kortbetalinger:\n\n{error}\n\nBetalinger vises kanskje ikke på fakturaene før dette er rettet. Hvis Stripe avviser en forespørsel eller det mangler en brukbar nøkkel, kontroller Stripe-nøkkelen og tillatelsene i innstillingene for programtillegget. Betalinger som kommer inn i mellomtiden, registreres etterpå."
+    },
+    "unreachable": {
+      "subject": "Betalingslenker som NextCRM ikke lenger følger med på",
+      "text": "Den nåværende Stripe-nøkkelen har ikke tilgang til betalingslenkene for disse fakturaene: {invoices}.\n\nDe ble opprettet i en annen Stripe-konto eller i den andre modusen (test eller live). Kunder kan kanskje fortsatt betale med dem der, og NextCRM registrerer det ikke.\n\nSlå av lenkene i Stripe, i kontoen og modusen de ble opprettet i, og kontroller der om de er betalt. Eller legg inn den forrige nøkkelen igjen."
+    },
+    "leftOn": {
+      "subject": "Betalingslenker er fortsatt aktive",
+      "text": "Programtillegget Stripe payments er fjernet, men disse fakturaene har fortsatt en aktiv betalingslenke i Stripe: {invoices}\n\nNextCRM registrerer ikke betalinger med dem. Slå av lenkene i Stripe-dashbordet."
     }
   }
 }

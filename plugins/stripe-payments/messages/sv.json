@@ -20,16 +20,17 @@
     "amount": "Stripe kan inte debitera {amount}: valutan stöds inte, eller så godtas bara hela belopp.",
     "arriving": "Kunden har redan betalat med den tidigare länken. Betalningen visas på fakturan inom 15 minuter.",
     "stripe": "Stripe avvisade begäran. En administratör hittar orsaken i tilläggets logg.",
-    "stripeLater": "Det gick inte att nå Stripe. Försök igen om en stund."
+    "stripeLater": "Det gick inte att nå Stripe. Försök igen om en stund.",
+    "changed": "Skulden har just ändrats. Försök igen."
   },
   "link": {
     "name": "Faktura {number}"
   },
   "reason": {
-    "mismatch": "fakturanumret hos Stripe stämmer inte med betalningslänken",
+    "mismatch": "fakturan hos Stripe stämmer inte med betalningslänken",
     "invalid_input": "beloppet eller datumet kan inte sparas på en faktura",
     "not_found": "fakturan finns inte längre",
-    "not_payable": "fakturan tar inte emot betalningar, till exempel för att den har annullerats",
+    "not_payable": "fakturan tar inte emot betalningar, till exempel för att den har makulerats",
     "wrong_currency": "fakturan är i en annan valuta",
     "external_id_used": "betalningen är redan registrerad med en annan faktura eller ett annat belopp"
   },
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "Kortbetalningar kontrolleras inte",
-      "text": "Stripe avvisar förfrågningarna från tillägget Stripe payments: {error}.\n\nBetalningar kanske inte visas på fakturorna förrän det är åtgärdat. Kontrollera Stripe-nyckeln och dess behörigheter i tilläggets inställningar. Betalningar som kommer in under tiden registreras efteråt."
+      "text": "Tillägget Stripe payments kan inte kontrollera alla kortbetalningar:\n\n{error}\n\nBetalningar kanske inte visas på fakturorna förrän det är åtgärdat. Om Stripe avvisar en förfrågan eller en användbar nyckel saknas, kontrollera Stripe-nyckeln och dess behörigheter i tilläggets inställningar. Betalningar som kommer in under tiden registreras efteråt."
+    },
+    "unreachable": {
+      "subject": "Betalningslänkar som NextCRM inte längre bevakar",
+      "text": "Den nuvarande Stripe-nyckeln kommer inte åt betalningslänkarna för dessa fakturor: {invoices}.\n\nDe skapades i ett annat Stripe-konto eller i det andra läget (test eller live). Kunder kan kanske fortfarande betala med dem där, och NextCRM registrerar det inte.\n\nStäng av länkarna i Stripe, i det konto och läge där de skapades, och kontrollera där om de har betalats. Eller ange den tidigare nyckeln igen."
+    },
+    "leftOn": {
+      "subject": "Betalningslänkar är fortfarande aktiva",
+      "text": "Tillägget Stripe payments har tagits bort, men dessa fakturor har fortfarande en aktiv betalningslänk i Stripe: {invoices}\n\nNextCRM registrerar inte betalningar med dem. Stäng av länkarna i Stripes kontrollpanel."
     }
   }
 }

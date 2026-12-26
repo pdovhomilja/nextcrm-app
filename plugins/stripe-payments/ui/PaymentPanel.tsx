@@ -1,6 +1,6 @@
 import type { InvoiceSlotProps } from "@nextcrm/plugin-sdk";
 import { toMinor } from "../amounts";
-import { isCurrent, storedLinks } from "../links";
+import { isCurrent, isWatched, storedLinks } from "../links";
 import { mode, type Secrets, type Settings } from "../settings";
 import { CopyButton } from "./CopyButton";
 
@@ -9,7 +9,7 @@ export async function PaymentPanel({ invoiceId, ctx, actionButton }: InvoiceSlot
   const invoice = await ctx.data.invoices.get(invoiceId);
   if (!invoice?.amountOwed) return null;
   const amount = `${invoice.amountOwed} ${invoice.currency}`;
-  const active = (await storedLinks(ctx, invoiceId)).filter((l) => l.active);
+  const active = (await storedLinks(ctx, invoiceId)).filter((l) => l.active && isWatched(ctx, l));
   const link = active.find((l) => isCurrent(l, invoice));
   const create = actionButton({ action: "create-link", input: {}, label: ctx.t("panel.create") });
   return (

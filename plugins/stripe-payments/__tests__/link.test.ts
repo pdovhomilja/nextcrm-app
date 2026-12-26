@@ -1,4 +1,4 @@
-import { error, testKey } from "./fake-stripe";
+import { error, FakeStripe, testKey } from "./fake-stripe";
 import { invoiceRow, plugin, setup } from "./helpers";
 
 const creditNote = (more: object) => invoiceRow({ id: "cn-1", type: "CREDIT_NOTE", originalInvoiceId: "inv-1", ...more });
@@ -44,7 +44,7 @@ describe("the payment link", () => {
 
   it("is not created while the plugin is switched off or has no key", async () => {
     await expect(setup(undefined, { enabled: false }).create()).rejects.toThrow("switched off");
-    await expect(setup(undefined, { key: null }).create()).rejects.toThrow("switched off");
+    await expect(setup(undefined, { key: null }).create()).rejects.toThrow("has to enter the Stripe key");
   });
 
   it("is one, also after a double click", async () => {
@@ -101,22 +101,87 @@ describe("the payment link", () => {
     expect(stripe.links).toHaveLength(1);
   });
 
-  it("is switched off when the plugin is removed", async () => {
-    const { stripe, create, ctx } = setup([invoiceRow(), invoiceRow({ id: "inv-2", number: "2026-002" })]);
+  it("is one, also when the answer of Stripe got lost", async () => {
+    const { stripe, create, invoice } = setup();
+    stripe.loseAnswer = true;
+    await expect(create()).rejects.toThrow("Stripe could not be reached");
+    await create();
+    expect(stripe.links).toHaveLength(1);
+    // Later links are new ones, also for the same amount
+    invoice.balanceDue = "1000.00";
+    await create();
+    invoice.balanceDue = "1210.00";
+    await create();
+    expect(stripe.links.map((l) => [l.amount, l.active])).toEqual([[121000, false], [100000, false], [121000, true]]);
+  });
+
+  it("can be created for another amount after a lost answer", async () => {
+    const { stripe, create, invoice } = setup();
+    stripe.loseAnswer = true;
+    await expect(create()).rejects.toThrow();
+    invoice.balanceDue = "1000.00";
+    expect(await create()).toBe("Payment link created");
+  });
+
+  it("is not created when the amount owed changed while Stripe was asked", async () => {
+    const { stripe, create, invoice } = setup();
+    await create();
+    invoice.balanceDue = "1000.00";
+    stripe.fail = (call) => { if (call === "GET /checkout/sessions") invoice.balanceDue = "400.00"; };
+    await expect(create()).rejects.toThrow("The amount owed has just changed. Try again.");
+    expect(stripe.links).toHaveLength(1);
+    stripe.fail = null;
+    await create();
+    expect(stripe.links[1].amount).toBe(40000);
+  });
+
+  it("is created anew when the old one belongs to another account, and admins are told", async () => {
+    const t = setup();
+    await t.create();
+    t.invoice.balanceDue = "1000.00";
+    const other = t.useKey(testKey(), new FakeStripe(""));
+    expect(await t.create()).toBe("Payment link created");
+    expect(other.links).toMatchObject([{ amount: 100000 }]);
+    await t.check();
+    await t.check();
+    expect(t.mails).toMatchObject([{ text: expect.stringContaining("2026-001 (test)") }]);
+  });
+
+  it("stays the same one under a new key of the same account", async () => {
+    const t = setup();
+    await t.create();
+    t.useKey(testKey());
+    expect(await t.create()).toBe("This invoice already has a payment link");
+    expect(t.stripe.links).toHaveLength(1);
+  });
+
+  it("is switched off when the plugin is removed, and admins are told about the rest", async () => {
+    const { stripe, create, ctx, mails, useKey, key } = setup([invoiceRow(), invoiceRow({ id: "inv-2", number: "2026-002" })]);
     await create();
     await create("inv-2");
     stripe.fail = (call) => (call.endsWith(stripe.links[0].id) ? error(500, "api_error", "Oops") : undefined);
     await plugin.onUninstall!(ctx);
     expect(stripe.links.map((l) => l.active)).toEqual([true, false]); // one failure does not stop the others
+    expect(mails).toEqual([{ roles: ["admin"], subject: "Payment links are still active", text: expect.stringContaining(": 2026-001 (test)\n") }]);
+    // The other mode, and no key at all
+    useKey(testKey("live"), new FakeStripe(""));
+    await plugin.onUninstall!(ctx);
+    delete ctx.secrets.apiKey;
+    await plugin.onUninstall!(ctx);
+    expect(mails.map((m) => m.text.includes("2026-001 (test)"))).toEqual([true, true, true]);
+    // Nothing left: no mail
+    stripe.fail = null;
+    useKey(key!);
+    await plugin.onUninstall!(ctx);
+    expect(mails).toHaveLength(3);
   });
 
   it("of test mode is out of the way after the change to live mode", async () => {
-    const { stripe, create, ctx } = setup();
+    const { create, useKey } = setup();
     await create();
-    ctx.secrets.apiKey = testKey("live");
-    stripe["key"] = ctx.secrets.apiKey;
+    const live = useKey(testKey("live"), new FakeStripe(""));
     expect(await create()).toBe("Payment link created");
-    expect(stripe.links).toHaveLength(2);
+    expect(live.links).toHaveLength(1);
   });
 });
 

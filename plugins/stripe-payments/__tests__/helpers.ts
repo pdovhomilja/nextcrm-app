@@ -23,9 +23,16 @@ export function setup(rows: object[] = [invoiceRow()], { enabled = true, key = t
   ctx.t = text;
   const logged: unknown[] = [];
   for (const level of ["debug", "info", "warn", "error"] as const) ctx.log[level] = (...args) => { logged.push([level, ...args]); };
+  /** Another key: of the same Stripe account, or of another one */
+  const useKey = (key: string, account = stripe) => {
+    account["key"] = key;
+    ctx.secrets.apiKey = key;
+    ctx.http.fetch = account.fetch;
+    return account;
+  };
   const recordPayment = jest.spyOn(ctx.data.invoices, "recordPayment");
   const create = (invoiceId = "inv-1") => plugin.extensions.invoiceActions[0].handler(ctx, invoiceId, {});
   const check = () => plugin.extensions.crons[0].handler(ctx) as Promise<void>;
-  return { stripe, ctx, key, invoice: invoices[0], logged, recordPayment, create, check, mails: ctx.notifications };
+  return { stripe, ctx, key, invoice: invoices[0], logged, recordPayment, create, check, useKey, mails: ctx.notifications };
 }
 export { plugin };

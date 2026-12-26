@@ -2,6 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LOCALES, type Locale } from "@nextcrm/plugin-sdk";
 import { translatePluginMessage } from "@/lib/plugins/i18n";
+import { FakeStripe, testKey } from "@/plugins/stripe-payments/__tests__/fake-stripe";
 import { invoiceRow, plugin, setup } from "@/plugins/stripe-payments/__tests__/helpers";
 
 global.React = React;
@@ -40,6 +41,26 @@ describe("the panel Online payment", () => {
     expect(html).toContain("create-link");
   });
 
+  it.each(["test", "live"] as const)("does not offer a link after a change to a %s key of another account", async (mode) => {
+    const t = setup();
+    await t.create();
+    t.useKey(testKey(mode), new FakeStripe(""));
+    for (const step of [async () => {}, t.check]) {
+      await step();
+      const html = await panel(t);
+      expect(html).not.toContain(t.stripe.links[0].url);
+      expect(html).toContain("create-link");
+    }
+  });
+
+  it("offers it again once the new key was seen to reach it", async () => {
+    const t = setup();
+    await t.create();
+    t.useKey(testKey());
+    await t.check();
+    expect(await panel(t)).toContain(t.stripe.links[0].url);
+  });
+
   it("says why there is no link", async () => {
     expect(await panel(setup(undefined, { key: null }))).toContain("An administrator has to enter the Stripe key");
     const yen = await panel(setup([invoiceRow({ currency: "JPY", balanceDue: "10.50" })]));
@@ -54,7 +75,7 @@ describe("the panel Online payment", () => {
 });
 
 it.each(LOCALES)("every text can be shown in %s", (locale) => {
-  const params = { number: "2026-001", amount: "1210.00 EUR", overpaid: "5.00 EUR", payment: "pi_1", reason: "R", status: "S", error: "E" };
+  const params = { number: "2026-001", amount: "1210.00 EUR", overpaid: "5.00 EUR", payment: "pi_1", reason: "R", status: "S", error: "E", invoices: "I" };
   const keys = (node: object, path = ""): string[] => Object.entries(node).flatMap(([k, v]) => (typeof v === "string" ? [`${path}${k}`] : keys(v, `${path}${k}.`)));
   const en = jest.requireActual("@/plugins/stripe-payments/messages/en.json");
   const own = jest.requireActual(`@/plugins/stripe-payments/messages/${locale}.json`);

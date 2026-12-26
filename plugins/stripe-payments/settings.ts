@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { z, type PluginContext } from "@nextcrm/plugin-sdk";
 
 export const settingsSchema = z.object({ enabled: z.boolean().default(false) });
@@ -10,5 +11,7 @@ export type Settings = z.infer<typeof settingsSchema>;
 export type Secrets = z.infer<typeof secretsSchema>;
 export type Ctx = PluginContext<Settings, Secrets>;
 
-/** Test and live mode do not see each other's links, so they are kept apart. */
+/** Test and live mode do not see each other's links. */
 export const mode = (ctx: Ctx) => (ctx.secrets.apiKey?.startsWith("rk_live_") ? "live" : "test");
+/** Tells one key from another without storing it. */
+export const keyId = (ctx: Ctx) => createHash("sha256").update(ctx.secrets.apiKey ?? "").digest("hex").slice(0, 16);

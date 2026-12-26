@@ -20,16 +20,17 @@
     "amount": "A Stripe nem tudja beszedni ezt az összeget: {amount}. A pénznemet nem támogatja, vagy abban csak egész összeget fogad el.",
     "arriving": "Az ügyfél már fizetett a korábbi linkkel. A befizetés 15 percen belül megjelenik a számlán.",
     "stripe": "A Stripe elutasította a kérést. Az okot a rendszergazda a bővítmény naplójában találja.",
-    "stripeLater": "A Stripe nem érhető el. Próbálja újra egy kis idő múlva."
+    "stripeLater": "A Stripe nem érhető el. Próbálja újra egy kis idő múlva.",
+    "changed": "A tartozás éppen megváltozott. Próbálja újra."
   },
   "link": {
     "name": "{number} számla"
   },
   "reason": {
-    "mismatch": "a Stripe-nál szereplő számlaszám nem egyezik a fizetési linkkel",
+    "mismatch": "a Stripe-nál szereplő számla nem egyezik a fizetési linkkel",
     "invalid_input": "az összeg vagy a dátum nem tárolható a számlán",
     "not_found": "a számla már nem létezik",
-    "not_payable": "a számla nem fogad befizetést, például mert sztornózták",
+    "not_payable": "a számla nem fogad befizetést, például mert érvénytelenítették",
     "wrong_currency": "a számla más pénznemű",
     "external_id_used": "ez a befizetés már szerepel egy másik számlánál vagy más összeggel"
   },
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "A kártyás befizetések ellenőrzése nem működik",
-      "text": "A Stripe elutasítja a Stripe payments bővítmény kéréseit: {error}.\n\nAmíg ez nem oldódik meg, a befizetések lehet, hogy nem jelennek meg a számlákon. Ellenőrizze a Stripe-kulcsot és a jogosultságait a bővítmény beállításaiban. Az időközben érkező befizetéseket utólag rögzítjük."
+      "text": "A Stripe payments bővítmény nem tudja teljesen ellenőrizni a kártyás befizetéseket:\n\n{error}\n\nAmíg ez nem oldódik meg, a befizetések lehet, hogy nem jelennek meg a számlákon. Ha a Stripe elutasít egy kérést, vagy nincs használható kulcs, ellenőrizze a Stripe-kulcsot és a jogosultságait a bővítmény beállításaiban. Az időközben érkező befizetéseket utólag rögzítjük."
+    },
+    "unreachable": {
+      "subject": "Fizetési linkek, amelyeket a NextCRM már nem figyel",
+      "text": "A jelenlegi Stripe-kulcs nem éri el ezeknek a számláknak a fizetési linkjeit: {invoices}.\n\nMásik Stripe-fiókban vagy a másik módban (teszt vagy éles) jöttek létre. Az ügyfelek ott talán még fizethetnek velük, és a NextCRM ezt nem rögzíti.\n\nKapcsolja ki a linkeket a Stripe-ban abban a fiókban és módban, ahol létrejöttek, és ellenőrizze ott, hogy kifizették-e őket. Vagy adja meg újra az előző kulcsot."
+    },
+    "leftOn": {
+      "subject": "A fizetési linkek még aktívak",
+      "text": "A Stripe payments bővítményt eltávolították, de ezeknek a számláknak még van aktív fizetési linkjük a Stripe-ban: {invoices}\n\nA NextCRM nem rögzíti a velük történő befizetéseket. Kapcsolja ki a linkeket a Stripe vezérlőpultján."
     }
   }
 }

@@ -18,6 +18,11 @@ export class FakeStripe {
   requests: { call: string; params: Record<string, string> }[] = [];
   /** Answers instead of the API, for a test of an error; throw for a lost connection */
   fail: ((call: string, params: Record<string, string>) => Answer | void) | null = null;
+  /** The answer was sent and got lost on the way */
+  loseAnswer = false;
+  /** Stripe does not say how it lists the sessions of a link of another account, so both are possible */
+  foreignList: "error" | "empty" = "error";
+  private saved = new Map<string, { request: string; answer: Answer }>();
   now = () => Math.floor(Date.now() / 1000);
 
   constructor(private key: string) {}
@@ -29,9 +34,29 @@ export class FakeStripe {
     const path = url.pathname.replace(/^\/v1/, "");
     this.requests.push({ call: `${method} ${path}`, params });
     const failed = this.fail?.(`${method} ${path}`, params);
-    if (failed) return failed;
+    if (failed && failed.status !== 500) return failed;
     if (headers.get("authorization") !== `Bearer ${this.key}`) return error(401, "api_key_invalid", `Invalid API Key provided: ${headers.get("authorization")}`);
-    if (method === "GET") return this.list(path, params);
+    if (method === "GET") {
+      const link = path.match(/^\/payment_links\/(.+)$/)?.[1];
+      return failed || (link ? this.link(link) : this.list(path, params));
+    }
+    // Saved per key once the request was executed, errors 500 included
+    const idempotencyKey = headers.get("idempotency-key");
+    const saved = idempotencyKey ? this.saved.get(idempotencyKey) : undefined;
+    const request = `${path}?${body}`;
+    if (saved && saved.request !== request) return { status: 400, body: { error: { type: "idempotency_error", message: "Keys for idempotent requests can only be used with the same parameters" } } };
+    const answer = saved?.answer ?? (failed || this.execute(path, params));
+    if (idempotencyKey && (answer.status < 400 || answer.status === 500)) this.saved.set(idempotencyKey, { request, answer: structuredClone(answer) });
+    if (this.loseAnswer) { this.loseAnswer = false; throw new Error("socket hang up"); }
+    return answer;
+  }
+
+  private link(id: string): Answer {
+    const link = this.links.find((l) => l.id === id);
+    return link ? { status: 200, body: link } : error(404, "resource_missing", "No such payment link");
+  }
+
+  private execute(path: string, params: Record<string, string>): Answer {
     if (path === "/payment_links") return this.createLink(params);
     const link = this.links.find((l) => path === `/payment_links/${l.id}`);
     if (!link) return error(404, "resource_missing", "No such payment link");
@@ -64,9 +89,10 @@ export class FakeStripe {
   private list(path: string, p: Record<string, string>): Answer {
     const table = ({ "/checkout/sessions": this.sessions, "/charges": this.charges, "/refunds": this.refunds, "/disputes": this.disputes } as Record<string, Row[]>)[path];
     if (!table) return error(404, "resource_missing", "Unrecognized request URL");
-    if (path === "/checkout/sessions" && !this.links.some((l) => l.id === p.payment_link)) return error(404, "resource_missing", "No such payment link");
+    if (path === "/checkout/sessions" && !this.links.some((l) => l.id === p.payment_link))
+      return this.foreignList === "error" ? error(404, "resource_missing", "No such payment link") : { status: 200, body: { object: "list", data: [], has_more: false } };
     const rows = table.filter((r) =>
-      (!p.payment_link || r.payment_link === p.payment_link) && (!p.payment_intent || r.payment_intent === p.payment_intent)
+      (!p.payment_link || r.payment_link === p.payment_link) && (!p.status || r.status === p.status) && (!p.payment_intent || r.payment_intent === p.payment_intent)
       && (!p["created[gte]"] || r.created >= Number(p["created[gte]"]))).reverse(); // newest first
     const start = p.starting_after ? rows.findIndex((r) => r.id === p.starting_after) + 1 : 0;
     const limit = Number(p.limit ?? 10);

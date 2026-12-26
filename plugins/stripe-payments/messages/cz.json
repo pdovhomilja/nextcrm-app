@@ -8,7 +8,7 @@
     "create": "Vytvořit platební odkaz",
     "copy": "Kopírovat odkaz",
     "copied": "Zkopírováno",
-    "hint": "Odkaz pošlete zákazníkovi. Zaplatit jím jde jednou. Platba se u faktury objeví do 15 minut.",
+    "hint": "Odkaz pošlete zákazníkovi. Zaplatit přes něj lze jen jednou. Platba se u faktury objeví do 15 minut.",
     "noKey": "Správce musí nejdřív zadat klíč Stripe v nastavení pluginu.",
     "created": "Platební odkaz je vytvořený",
     "exists": "Tato faktura už platební odkaz má"
@@ -17,19 +17,20 @@
     "off": "Online platby jsou vypnuté.",
     "busy": "Platební odkaz pro tuto fakturu se právě vytváří. Za chvíli stránku načtěte znovu.",
     "nothingOwed": "Na faktuře není co platit, nebo je dobropis v jiné měně a částka není známá.",
-    "amount": "Stripe nemůže přijmout {amount}: tuto měnu nepodporuje, nebo v ní bere jen celé částky.",
+    "amount": "Stripe nemůže přijmout {amount}: tuto měnu nepodporuje, nebo v ní přijímá jen celé částky.",
     "arriving": "Zákazník už zaplatil předchozím odkazem. Platba se u faktury objeví do 15 minut.",
     "stripe": "Stripe požadavek odmítl. Důvod najde správce v záznamu pluginu.",
-    "stripeLater": "Stripe není dostupný. Zkuste to za chvíli znovu."
+    "stripeLater": "Stripe není dostupný. Zkuste to za chvíli znovu.",
+    "changed": "Dlužná částka se právě změnila. Zkuste to znovu."
   },
   "link": {
     "name": "Faktura {number}"
   },
   "reason": {
-    "mismatch": "číslo faktury ve Stripe nesouhlasí s platebním odkazem",
+    "mismatch": "faktura ve Stripe nesouhlasí s platebním odkazem",
     "invalid_input": "částku nebo datum nelze u faktury uložit",
     "not_found": "faktura už neexistuje",
-    "not_payable": "faktura nepřijímá platby, například protože byla stornována",
+    "not_payable": "faktura nepřijímá platby, například protože byla zrušena",
     "wrong_currency": "faktura je v jiné měně",
     "external_id_used": "tato platba je už zapsaná u jiné faktury nebo s jinou částkou"
   },
@@ -56,7 +57,15 @@
     },
     "failing": {
       "subject": "Platby kartou se nekontrolují",
-      "text": "Stripe odmítá požadavky pluginu Stripe payments: {error}.\n\nDokud se to nevyřeší, platby se u faktur nemusí objevit. Zkontrolujte klíč Stripe a jeho oprávnění v nastavení pluginu. Platby, které mezitím přijdou, se zapíšou dodatečně."
+      "text": "Plugin Stripe payments nemůže úplně zkontrolovat platby kartou:\n\n{error}\n\nDokud se to nevyřeší, platby se u faktur nemusí objevit. Pokud Stripe požadavek odmítá nebo chybí použitelný klíč, zkontrolujte klíč Stripe a jeho oprávnění v nastavení pluginu. Platby, které mezitím přijdou, se zapíšou dodatečně."
+    },
+    "unreachable": {
+      "subject": "Platební odkazy, které už NextCRM nesleduje",
+      "text": "Současný klíč Stripe nemá přístup k platebním odkazům těchto faktur: {invoices}.\n\nVznikly v jiném účtu Stripe nebo v druhém režimu (testovacím či ostrém). Zákazníci jimi tam možná stále mohou zaplatit a NextCRM to nezapíše.\n\nVypněte odkazy ve Stripe v účtu a režimu, kde vznikly, a zkontrolujte tam, zda nebyly zaplaceny. Nebo znovu zadejte předchozí klíč."
+    },
+    "leftOn": {
+      "subject": "Platební odkazy jsou stále aktivní",
+      "text": "Plugin Stripe payments byl odebrán, ale tyto faktury mají ve Stripe stále aktivní platební odkaz: {invoices}\n\nPlatby přes ně NextCRM nezapíše. Vypněte odkazy v administraci Stripe."
     }
   }
 }
