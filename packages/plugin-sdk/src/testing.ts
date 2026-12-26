@@ -117,7 +117,7 @@ function invoices(rows: RecordData[]): InvoicesApi {
       payments.push({ ...input, id });
       const paid = Number(invoice.paidTotal) + Number(input.amount);
       const due = Math.max(Number(invoice.grandTotal) - paid, 0);
-      Object.assign(invoice, { paidTotal: paid.toFixed(2), balanceDue: due.toFixed(2), status: due > (credited(invoice) ?? 0) ? "PARTIALLY_PAID" : "PAID" });
+      Object.assign(invoice, { paidTotal: paid.toFixed(2), balanceDue: due.toFixed(2), status: Number((due - (credited(invoice) ?? 0)).toFixed(2)) > 0 ? "PARTIALLY_PAID" : "PAID" });
       return result("recorded", id);
     },
   };
