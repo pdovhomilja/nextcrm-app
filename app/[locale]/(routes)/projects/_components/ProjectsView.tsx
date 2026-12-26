@@ -26,7 +26,11 @@ const ProjectsView = async () => {
   return (
     <>
       <div className="flex gap-2 py-10">
-        <NewProjectDialog />
+        <NewProjectDialog
+          templates={boards
+            .filter((board: any) => board.isTemplate)
+            .map(({ id, title }: any) => ({ id, title }))}
+        />
         <NewTaskDialog boards={boards} />
         <Button asChild>
           <Link href="/projects/tasks">{t("allTasks")}</Link>

@@ -977,7 +977,11 @@
       "successMsg": "Projektet har skapats",
       "created": "Projektet {title} har skapats.",
       "updated": "Projektet {title} har uppdaterats.",
-      "visibilityPlaceholder": "Välj synlighet"
+      "visibilityPlaceholder": "Välj synlighet",
+      "templateLabel": "Mall",
+      "noTemplate": "Ingen mall",
+      "templateHint": "Kopierar mallens sektioner och uppgifter, utan tilldelningar, förfallodatum, kommentarer och dokument.",
+      "useAsTemplate": "Använd det här projektet som mall"
     },
     "newSection": {
       "trigger": "Ny sektion",

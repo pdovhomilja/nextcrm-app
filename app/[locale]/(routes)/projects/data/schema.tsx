@@ -7,6 +7,7 @@ export const taskSchema = z.object({
   title: z.string(),
   description: z.string(),
   visibility: z.string(),
+  isTemplate: z.boolean(),
   assigned_user: z.object({
     name: z.string(),
   }),

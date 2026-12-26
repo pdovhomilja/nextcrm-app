@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { DialogTrigger } from "@/components/ui/dialog";
 import {
   Form,
@@ -54,6 +55,7 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
     title: z.string().min(3).max(255),
     description: z.string().min(3).max(500),
     visibility: z.string().min(3).max(255),
+    isTemplate: z.boolean(),
   });
 
   type NewAccountFormValues = z.infer<typeof formSchema>;
@@ -156,6 +158,22 @@ const UpdateProjectForm = ({ initialData, openEdit }: Props) => {
                     </SelectContent>
                   </Select>
                   <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="isTemplate"
+              render={({ field }) => (
+                <FormItem className="flex items-center gap-2 space-y-0">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                      disabled={isLoading}
+                    />
+                  </FormControl>
+                  <FormLabel>{t("newProject.useAsTemplate")}</FormLabel>
                 </FormItem>
               )}
             />
