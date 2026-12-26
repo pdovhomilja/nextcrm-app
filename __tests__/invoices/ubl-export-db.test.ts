@@ -1,7 +1,8 @@
 /**
- * The UBL files of issued invoices and the VAT check at issuing, on a real Postgres, with only the session, the
+ * The UBL and ISDOC files of issued invoices and the VAT check at issuing, on a real Postgres, with only the session, the
  * exchange rate, the PDF file, the storage and the invoice settings replaced. DB-backed: CI runs it in the
- * integration job. The content of a file is tested in __tests__/lib/invoices/ubl.test.ts.
+ * integration job. The content of a file is tested in __tests__/lib/invoices/ubl.test.ts and
+ * isdoc.test.ts.
  */
 const session = { id: "", role: "user" };
 jest.mock("@/lib/auth-server", () => ({ getSession: jest.fn(async () => (session.id ? { user: session } : null)) }));
@@ -11,12 +12,15 @@ jest.mock("@/lib/invoices/pdf/render", () => ({ renderInvoicePdf: jest.fn(async 
 jest.mock("@/lib/invoices/storage", () => ({ uploadInvoicePdf: jest.fn(async () => "invoices/test.pdf"), getInvoiceLogo: jest.fn() }));
 
 import { randomUUID } from "node:crypto";
+import { Decimal } from "decimal.js";
 import JSZip from "jszip";
 import { NextRequest } from "next/server";
 import { addPayment } from "@/actions/invoices/add-payment";
-import { exportInvoicesUbl } from "@/actions/invoices/export-invoices-ubl";
+import { exportEInvoices } from "@/actions/invoices/export-e-invoices";
 import { issueInvoice } from "@/actions/invoices/issue-invoice";
+import { GET as GET_ISDOC } from "@/app/api/invoices/[invoiceId]/isdoc/route";
 import { GET } from "@/app/api/invoices/[invoiceId]/ubl/route";
+import { fetchFxRate } from "@/lib/invoices/fx";
 import { deleteInvoices } from "./delete-invoices";
 import { createInvoice } from "./saved-invoice";
 import { prismadb } from "@/lib/prisma";
@@ -158,7 +162,7 @@ describe("the export of a date range", () => {
     await draft([{}]);
     await giveToOther(await issued([{}], "2032-01-10"));
 
-    const result = await exportInvoicesUbl({ from: "2032-01-01", to: "2032-01-31" });
+    const result = await exportEInvoices({ from: "2032-01-01", to: "2032-01-31", format: "ubl" });
     expect(result.exported).toBe(2);
     expect(result.leftOut).toEqual([
       { id: bad.id, number: bad.number, problems: [{ code: "LINE_CATEGORY", line: 1, item: "Item 1" }] },
@@ -171,19 +175,19 @@ describe("the export of a date range", () => {
 
   it("holds the invoices of others for a manager, and is refused to a partner", async () => {
     const { number } = await giveToOther(await issued([{}], "2033-01-10"));
-    const range = { from: "2033-01-01", to: "2033-01-31" };
-    expect(await exportInvoicesUbl(range)).toEqual({ zip: null, exported: 0, leftOut: [] });
+    const range = { from: "2033-01-01", to: "2033-01-31", format: "ubl" };
+    expect(await exportEInvoices(range)).toEqual({ zip: null, exported: 0, leftOut: [] });
     as("manager");
-    expect(await files((await exportInvoicesUbl(range)).zip)).toContain(fileOf({ number }));
+    expect(await files((await exportEInvoices(range)).zip)).toContain(fileOf({ number }));
     as("partner");
-    await expect(exportInvoicesUbl(range)).rejects.toThrow();
+    await expect(exportEInvoices(range)).rejects.toThrow();
   });
 
   it("keeps two invoices whose numbers give the same file name", async () => {
     const [a, b] = [await issued([{}], "2034-01-10"), await issued([{}], "2034-01-11")];
     await prismadb.invoices.update({ where: { id: a.id }, data: { number: `${TAG}/x` } });
     await prismadb.invoices.update({ where: { id: b.id }, data: { number: `${TAG}-x` } });
-    const result = await exportInvoicesUbl({ from: "2034-01-01", to: "2034-12-31" });
+    const result = await exportEInvoices({ from: "2034-01-01", to: "2034-12-31", format: "ubl" });
     expect(await files(result.zip)).toEqual([`${TAG}-x-2.xml`, `${TAG}-x.xml`]);
   });
 });
@@ -227,5 +231,35 @@ describe("issuing", () => {
     const rate = (percent: number) => prismadb.invoice_TaxRates.create({ data: { name: TAG, rate: percent, active: false } });
     const id = await draft([{ taxRateId: null }, { taxRateId: (await rate(0)).id }, { taxRateId: (await rate(21)).id, exemptionReason: "x" }]);
     expect(await issue(id)).toMatchObject({ status: "ISSUED", grandTotal: 321 });
+  });
+});
+
+describe("the ISDOC files", () => {
+  const settings = {
+    baseCurrency: "CZK", defaultDueDays: 14, companyName: "Seller", companyCountry: "CZ", companyVatId: "CZ12345678", companyRegNo: "12345678",
+  };
+  const download = (invoiceId: string) =>
+    GET_ISDOC(new NextRequest(`http://localhost/api/invoices/${invoiceId}/isdoc`), { params: Promise.resolve({ invoiceId }) });
+
+  it("have the amounts in the domestic currency at the rate stored at issuing, and the same access as the PDF", async () => {
+    jest.mocked(prismadb.invoice_Settings.findFirst).mockResolvedValue(settings as never);
+    jest.mocked(fetchFxRate).mockResolvedValueOnce(new Decimal("24.5"));
+    const { id, number } = await issued([{}], "2035-01-10");
+    const response = await download(id);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Content-Disposition")).toBe(`attachment; filename*=UTF-8''${number.replace("/", "-")}.isdoc`);
+    const xml = await response.text();
+    expect(xml).toContain(`<LocalCurrencyCode>CZK</LocalCurrencyCode><ForeignCurrencyCode>${CURRENCY}</ForeignCurrencyCode><CurrRate>24.5</CurrRate>`);
+    expect(xml).toContain("<PayableAmount>2964.50</PayableAmount><PayableAmountCurr>121.00</PayableAmountCurr>");
+
+    const result = await exportEInvoices({ from: "2035-01-01", to: "2035-01-31", format: "isdoc" });
+    expect(result).toMatchObject({ exported: 1, leftOut: [] });
+    const zip = await JSZip.loadAsync(result.zip!, { base64: true });
+    expect(await zip.file(`${number.replace("/", "-")}.isdoc`)!.async("string")).toBe(xml);
+
+    as("other");
+    expect((await download(id)).status).toBe(404);
+    as("partner"); // not his account
+    expect((await download(id)).status).toBe(404);
   });
 });

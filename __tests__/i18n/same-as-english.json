@@ -68,7 +68,7 @@
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
     "EInvoice.units.KWH",
-    "EInvoice.export.button"
+    "EInvoice.export.ubl"
   ],
   "de": [
     "RootLayout.title",
@@ -202,7 +202,9 @@
     "EInvoice.units.KGM",
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
-    "EInvoice.units.KWH"
+    "EInvoice.units.KWH",
+    "EInvoice.export.ubl",
+    "EInvoice.export.format"
   ],
   "nb": [
     "RootLayout.title",
@@ -302,7 +304,9 @@
     "EInvoice.units.KGM",
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
-    "EInvoice.units.KWH"
+    "EInvoice.units.KWH",
+    "EInvoice.export.ubl",
+    "EInvoice.export.format"
   ],
   "uk": [
     "RootLayout.title",
@@ -343,7 +347,8 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.export.ubl"
   ],
   "ar": [
     "RootLayout.title",
@@ -381,7 +386,8 @@
     "ProfilePage.llms.providers.OPENAI.name",
     "ProfilePage.llms.providers.FIRECRAWL.name",
     "ProfilePage.llms.providers.ANTHROPIC.name",
-    "ProfilePage.llms.providers.GROQ.name"
+    "ProfilePage.llms.providers.GROQ.name",
+    "EInvoice.export.ubl"
   ],
   "sv": [
     "RootLayout.title",
@@ -483,7 +489,9 @@
     "EInvoice.units.KGM",
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
-    "EInvoice.units.KWH"
+    "EInvoice.units.KWH",
+    "EInvoice.export.ubl",
+    "EInvoice.export.format"
   ],
   "hu": [
     "RootLayout.title",
@@ -543,6 +551,7 @@
     "EInvoice.units.KGM",
     "EInvoice.units.MTK",
     "EInvoice.units.MTQ",
-    "EInvoice.units.KWH"
+    "EInvoice.units.KWH",
+    "EInvoice.export.ubl"
   ]
 }

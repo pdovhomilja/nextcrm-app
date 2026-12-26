@@ -1,13 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { UblProblem } from "@/lib/invoices/ubl";
+import type { EInvoiceProblem } from "@/lib/invoices/ubl";
 import { useVatCategoryName } from "./vat-treatment";
 
 /** Problems that sit on the issued invoice, where nobody can change them any more. */
-const isOnInvoice = ({ code }: UblProblem) => /^(BUYER|LINE|MIXED)_/.test(code);
+const isOnInvoice = ({ code }: EInvoiceProblem) => /^(BUYER|LINE|MIXED)_/.test(code);
 
-export function UblProblems({ problems }: { problems: UblProblem[] }) {
+export function EInvoiceProblems({ problems }: { problems: EInvoiceProblem[] }) {
   const t = useTranslations("EInvoice.problems");
   const categoryName = useVatCategoryName();
   return (
@@ -26,7 +26,7 @@ export function UblProblems({ problems }: { problems: UblProblem[] }) {
 }
 
 /** What can still be done about them. */
-export function IssuedInvoiceHint({ problems }: { problems: UblProblem[] }) {
+export function IssuedInvoiceHint({ problems }: { problems: EInvoiceProblem[] }) {
   const t = useTranslations("EInvoice");
   return problems.some(isOnInvoice) ? <p className="text-sm text-muted-foreground">{t("issuedHint")}</p> : null;
 }

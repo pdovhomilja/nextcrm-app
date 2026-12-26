@@ -1463,6 +1463,7 @@
       "send": "Küldés e-mailben",
       "downloadPdf": "PDF letöltése",
       "downloadUbl": "UBL letöltése",
+      "downloadIsdoc": "ISDOC letöltése",
       "addPayment": "Befizetés rögzítése",
       "edit": "Szerkesztés",
       "delete": "Törlés"
@@ -1558,11 +1559,14 @@
       "G": "Export az EU-n kívülre",
       "O": "Áfa hatályán kívüli"
     },
-    "notExported": "Ehhez a számlához nincs UBL-fájl",
+    "notExported": "Ehhez a számlához nincs fájl ebben a formátumban",
     "issuedHint": "A kiállított számla nem módosítható. A Másolat készítése gombbal kiállíthat egy javított példányt, az eredetit pedig jóváíró számlával érvénytelenítheti; előbb kérdezze meg a könyvelőjét. A másolat kiállítása előtt pótolja a hiányzó adatot az ügyfélnél vagy az adókulcsnál. Az üres mértékegység a másolatban és az ismétlődő számlákban is üres marad: adja meg azok tételeinél. A termék mértékegysége csak a később kiválasztott tételekbe kerül be.",
     "export": {
-      "button": "UBL exportálása",
-      "description": "Egy UBL-fájl (EN 16931) az időszakban kiállított minden számlához, egyetlen ZIP-fájlban. A piszkozatok nem szerepelnek benne.",
+      "button": "E-számlák exportálása",
+      "description": "Egy fájl az időszakban kiállított minden számlához, egyetlen ZIP-fájlban. A piszkozatok nem szerepelnek benne.",
+      "format": "Formátum",
+      "ubl": "UBL (EN 16931)",
+      "isdoc": "ISDOC (Csehország)",
       "from": "Kiállítva ettől",
       "to": "Kiállítva eddig",
       "submit": "ZIP letöltése",
@@ -1572,7 +1576,7 @@
       "failed": "Az exportálás nem sikerült. Próbálja újra."
     },
     "problems": {
-      "PROFORMA": "A díjbekérő nem adóügyi számla, ezért nincs UBL-fájlja.",
+      "PROFORMA": "A díjbekérő nem adóügyi számla, ezért nincs e-számla-fájlja.",
       "DUE_DATE": "A számlának nincs fizetési határideje, pedig egy része még kifizetetlen.",
       "AMOUNTS": "A számla tárolt összegei nem egyeznek. Az exportálás soha nem módosít összeget, ezért rögzítse ezt a számlát kézzel a könyvelőrendszerben.",
       "VAT_ROUNDING": "Az áfa tételenként lett kerekítve, és az összege túlságosan eltér a teljes összeg áfájától. Rögzítse ezt a számlát kézzel a könyvelőrendszerben.",
@@ -1590,6 +1594,8 @@
       "BUYER_COUNTRY": "Az ügyfél országa hiányzott vagy nem volt felismerhető a számla kiállításakor.",
       "BUYER_ID": "A fordított adózáshoz (AE) kell az ügyfél közösségi adószáma vagy cégjegyzékszáma. A számla kiállításakor egyik sem volt megadva.",
       "BUYER_VAT_PREFIX": "Az ügyfél közösségi adószáma ezen a számlán nem országkóddal kezdődik, például DE.",
+      "ORIGINAL_INVOICE": "A jóváíró számlának az ISDOC-ban meg kell neveznie a helyesbített számlát, de ennél ez hiányzik.",
+      "EXCHANGE_RATE": "A számlához nincs tárolt árfolyam, ezért a hazai pénznemben számított összegek nem ismertek.",
       "LINE_NAME": "A(z) {line}. tételnek nincs leírása.",
       "LINE_UNIT": "A(z) {line}. tételnek ({item}) nincs egysége.",
       "LINE_CATEGORY": "A(z) {line}. tételnek ({item}) nincs áfakategóriája.",
