@@ -5,6 +5,19 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.9.0...v1.10.0) (2026-12-27)
+
+
+### Added
+
+* **plugins:** record invoice payments and add an invoice panel (SDK 0.2.8) ([#703](https://github.com/pdovhomilja/nextcrm-app/issues/703)) ([4721008](https://github.com/pdovhomilja/nextcrm-app/commit/47210089d9e5723af4629d6de68b1b47e93960b0))
+* **plugins:** take card payments on invoices with Stripe ([#705](https://github.com/pdovhomilja/nextcrm-app/issues/705)) ([a25cee9](https://github.com/pdovhomilja/nextcrm-app/commit/a25cee922e4cb335b74f112449fbeb091c765a22))
+
+
+### Fixed
+
+* **invoices:** count credit notes in the status of an invoice ([#706](https://github.com/pdovhomilja/nextcrm-app/issues/706)) ([4fd08eb](https://github.com/pdovhomilja/nextcrm-app/commit/4fd08eb6439e1bc4cd23900f578da5454759bf02))
+
 ## [1.9.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.8.0...v1.9.0) (2026-12-26)
 
 
