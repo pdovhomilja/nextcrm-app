@@ -72,6 +72,7 @@ describe("getInvoiceAging scope", () => {
 
   it("limits the grouped balance to invoices the caller can read", async () => {
     mockUser("user");
+    jest.mocked(prismadb.invoices.findMany).mockResolvedValue([]);
     jest.mocked(prismadb.invoices.groupBy).mockResolvedValue([
       { currency: "EUR", dueDate: new Date("2026-11-09"), _sum: { balanceDue: "12.34" } },
     ] as never);
@@ -87,7 +88,7 @@ describe("getInvoiceAging scope", () => {
           status: { in: ["ISSUED", "SENT", "PARTIALLY_PAID", "OVERDUE"] },
           balanceDue: { gt: 0 },
         },
-      ] },
+      ], id: { notIn: [] } },
       _sum: { balanceDue: true },
     });
   });

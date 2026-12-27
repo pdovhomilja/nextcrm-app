@@ -5,6 +5,7 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from "@/lib/authz";
+import { OWED } from "@/lib/invoices/owed";
 import { invoiceReadScopeWhere } from "@/lib/invoices/permissions";
 
 export async function getInvoicesByAccountId(accountId: string) {
@@ -28,6 +29,7 @@ export async function getInvoicesByAccountId(accountId: string) {
     include: {
       account: { select: { id: true, name: true } },
       series: { select: { id: true, name: true } },
+      creditNotes: OWED.creditNotes,
     },
   });
 }

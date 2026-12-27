@@ -69,12 +69,21 @@ it("takes credit notes off what is owed, as the host does", async () => {
     { ...invoice, id: "partly" }, { ...note, id: "n1", originalInvoiceId: "partly" }, { ...note, id: "n2", originalInvoiceId: "partly", status: "DRAFT" },
     { ...invoice, id: "fully" }, { ...note, id: "n3", originalInvoiceId: "fully", grandTotal: "100.00" },
     { ...invoice, id: "unknown" }, { ...note, id: "n4", originalInvoiceId: "unknown", currency: "CZK" },
+    { ...invoice, id: "both" }, { ...note, id: "n5", originalInvoiceId: "both" },
+    { ...invoice, id: "cents", grandTotal: "250.40", balanceDue: "250.40" }, { ...note, id: "n6", originalInvoiceId: "cents", grandTotal: "50.30" },
   ] } }).data;
   const pay = (invoiceId: string) => invoices.recordPayment({ invoiceId, externalId: invoiceId, amount: 100, currency: "EUR", paidAt: new Date(), method: "Card" });
 
-  expect((await invoices.find({ where: { type: "INVOICE" } })).map((i) => i.amountOwed)).toEqual(["70.00", null, null]);
+  expect((await invoices.find({ where: { type: "INVOICE" } })).map((i) => i.amountOwed)).toEqual(["70.00", null, null, "70.00", "200.10"]);
   expect((await invoices.get("n1"))?.amountOwed).toBeNull();
   expect([(await pay("partly")).overpaid, (await pay("fully")).overpaid, (await pay("unknown")).overpaid]).toEqual(["30.00", "100.00", null]);
+
+  // Payments and credit notes together decide the status
+  await invoices.recordPayment({ invoiceId: "both", externalId: "both", amount: 70, currency: "EUR", paidAt: new Date(), method: "Card" });
+  expect(await invoices.get("both")).toMatchObject({ status: "PAID", balanceDue: "30.00", amountOwed: null });
+  // 250.40 - 200.10 is a little more than 50.30 in floats
+  await invoices.recordPayment({ invoiceId: "cents", externalId: "cents", amount: "200.10", currency: "EUR", paidAt: new Date(), method: "Card" });
+  expect(await invoices.get("cents")).toMatchObject({ status: "PAID", amountOwed: null });
   await expect(invoices.recordPayment({ invoiceId: "partly", externalId: "x", amount: "0x10", currency: "EUR", paidAt: new Date(), method: "Card" }))
     .rejects.toMatchObject({ code: "invalid_input" });
 });

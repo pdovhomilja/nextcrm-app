@@ -56,7 +56,7 @@ export async function runPluginInvoiceActionAction(pluginId: string, actionId: s
   const action = plugin.definition.extensions.invoiceActions.find((a) => a.id === actionId);
   if (!action) return { ok: false, error: "Not found" };
   const invoice = isUuidString(invoiceId)
-    ? await prismadb.invoices.findUnique({ where: { id: invoiceId }, select: { id: true, type: true, status: true, createdBy: true, ...OWED } })
+    ? await prismadb.invoices.findUnique({ where: { id: invoiceId }, select: { id: true, status: true, createdBy: true, ...OWED } })
     : null;
   if (!invoice || !canUseInvoicePanels(invoice, user)) return { ok: false, error: "Forbidden" };
   // The stored id: the browser may have sent it in upper case

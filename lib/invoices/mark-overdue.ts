@@ -1,5 +1,6 @@
 import { prismadb } from "@/lib/prisma";
 import { OPEN_STATUSES, overdueWhere } from "@/lib/invoices/overdue";
+import { coveredInvoices } from "@/lib/invoices/payments";
 
 /**
  * Marks unpaid invoices whose due date has passed as OVERDUE and records it in their activity, without an actor.
@@ -13,8 +14,9 @@ export async function markOverdueInvoices(now: Date): Promise<number> {
   for (const from of OPEN_STATUSES) {
     marked += await prismadb.$transaction(
       async (tx) => {
+        const where = overdueWhere(from, now);
         const invoices = await tx.invoices.updateManyAndReturn({
-          where: overdueWhere(from, now),
+          where: { ...where, id: { notIn: await coveredInvoices(tx, where) } },
           data: { status: "OVERDUE" },
           select: { id: true },
         });

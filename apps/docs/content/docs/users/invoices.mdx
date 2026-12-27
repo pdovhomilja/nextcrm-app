@@ -7,7 +7,7 @@ Open **Invoices** in the sidebar. The list shows **Number**, **Account**, **Issu
 
 ## Receivables aging
 
-The **Receivables aging** table groups remaining balances by due date and currency. It includes visible issued, sent, partially paid, and overdue customer invoices, including invoices beyond the first 100 in the list. A balance due today is current. Invoices without a due date have a separate column.
+The **Receivables aging** table groups remaining balances by due date and currency. It includes visible issued, sent, partially paid, and overdue customer invoices that payments and credit notes do not cover, including invoices beyond the first 100 in the list. A balance is the total less payments; credit notes that cover only a part are not taken off here. A balance due today is current. Invoices without a due date have a separate column.
 
 ## Create an invoice
 
@@ -41,7 +41,9 @@ You need an account and at least one line item to save.
 
 When the **Type** is **CREDIT NOTE**, the form also has **Original invoice**: the invoice that the credit note corrects. You can choose any issued invoice of the selected account that you can see. The field is optional, and drafts, cancelled invoices, proformas, and other credit notes are not offered. If the chosen invoice is cancelled before you save, a message asks you to choose another one, and nothing is saved. If you change the account or the type, the choice is cleared.
 
-The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl-isdoc). Once the credit note is issued, [payment reminders](#payment-reminders) of the original invoice ask for that much less, and stop when nothing is left to pay. Nothing else is taken from it: enter the items and amounts yourself. The balance and the status of the original invoice do not change either.
+The number of the original invoice is printed on the PDF of the credit note, shown on its detail page, and written in its [UBL file](#electronic-invoices-ubl-isdoc). Once the credit note is issued, [payment reminders](#payment-reminders) of the original invoice ask for that much less, and stop when nothing is left to pay. Nothing else is taken from it: enter the items and amounts yourself.
+
+The detail page of the original invoice shows the issued credit notes as **Credited** and takes them off the **Balance Due**. When payments and credit notes together cover the total, the invoice becomes **Paid**, whichever comes last. A credit note in another currency is not counted, and neither is any other credit note of that invoice: only the payments then decide.
 
 After the credit note is issued, the original invoice can no longer be added or changed.
 
@@ -178,9 +180,9 @@ A new invoice is a draft. Drafts have no number yet and show **DRAFT** in place 
 | **Draft** | You saved a new invoice. |
 | **Issued** | You clicked **Issue** on a draft. The invoice gets its number from the series and a PDF is generated in the invoice's [PDF language](#pdf-language). |
 | **Sent** | You sent an issued invoice by email. |
-| **Partially Paid** | Payments recorded so far are less than the total. |
-| **Overdue** | The due date has passed and the invoice is not paid in full. NextCRM checks once a day, at 12:00 UTC. An invoice due today is not overdue, and credit notes and proformas never are. |
-| **Paid** | Payments cover the full total. |
+| **Partially Paid** | You recorded a payment, and payments and [credit notes](#credit-notes) so far are less than the total. |
+| **Overdue** | The due date has passed and payments and credit notes do not cover the total. NextCRM checks once a day, at 12:00 UTC. An invoice due today is not overdue, and credit notes and proformas never are. |
+| **Paid** | Payments and issued [credit notes](#credit-notes) together cover the full total. Credit notes alone can do it too, without any money received. |
 | **Cancelled** | You cancelled a draft. |
 
 <Callout type="warn">
@@ -232,7 +234,7 @@ Optionally add a **Reference** (for example the transaction ID) and a **Note**. 
 </Step>
 </Steps>
 
-The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section. A plugin can record payments too: **Activity** then shows its name, and **Reference** the number the payment has at the payment gateway.
+The status changes to **Partially Paid** or **Paid** depending on the remaining balance. A partially paid invoice past its due date becomes **Overdue** again at the next daily check. Recorded payments appear in the **Payments** section. Once an invoice is paid, also by a credit note, **Add Payment** is no longer offered. A plugin can record payments too: **Activity** then shows its name, and **Reference** the number the payment has at the payment gateway.
 
 ### Online payment by card
 
@@ -258,7 +260,7 @@ There is no link when nothing is owed, or when a credit note is in another curre
 
 An admin can remove a payment that was entered by mistake: in the **Payments** section, click the bin next to it and confirm. **Balance Due** and the status follow from the payments that are left:
 
-- The invoice becomes **Partially Paid**, or stays **Paid** if the others cover the total.
+- The invoice becomes **Partially Paid**, or stays **Paid** if the others and the credit notes cover the total.
 - Without any payment it goes back to **Sent** if it was emailed from NextCRM, otherwise to **Issued**.
 - An **Overdue** invoice stays overdue until it is paid in full. One that was paid and is past its due date becomes **Overdue** at the next daily check.
 
@@ -285,7 +287,7 @@ The detail page shows how many reminders were sent and when the last one went ou
 Besides the actions, the detail page shows:
 
 - **Details**: account, address, original invoice of a credit note, issue and due dates, variable symbol, series, and PDF language.
-- **Financial Summary**: **Subtotal**, **Discount**, **VAT**, **Grand Total**, **Paid**, and **Balance Due**, plus bank details.
+- **Financial Summary**: **Subtotal**, **Discount**, **VAT**, **Grand Total**, **Paid**, **Credited** (if there are credit notes), and **Balance Due**, plus bank details.
 - **Line Items**, **Public Notes**, and **Internal Notes**.
 - **Payments**: the payments recorded so far.
 - **Activity**: a log of what happened to the invoice.

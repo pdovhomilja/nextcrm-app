@@ -13,9 +13,9 @@ import {
 } from "@/components/ui/table";
 import { StatusBadge } from "./status-badge";
 import { cn } from "@/lib/utils";
-import { isOverdue } from "@/lib/invoices/overdue";
+import { isOverdue, type OverdueRow } from "@/lib/invoices/overdue";
 
-interface Invoice {
+interface Invoice extends OverdueRow {
   id: string;
   number: string | null;
   type: string;

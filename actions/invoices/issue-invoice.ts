@@ -7,6 +7,8 @@ import { vatProblem, vatTreatment } from "@/lib/invoices/einvoice";
 import { computeInvoiceTotals, computeLineTotal } from "@/lib/invoices/totals";
 import { canIssueInvoice } from "@/lib/invoices/permissions";
 import { mapLegacyRole } from "@/lib/authz";
+import { creditedInvoice } from "@/lib/invoices/credit-note";
+import { settleByCreditNote } from "@/lib/invoices/payments";
 import { consumeNextNumber } from "@/lib/invoices/numbering";
 import { fetchFxRate } from "@/lib/invoices/fx";
 import { issueInvoiceSchema } from "@/types/invoice";
@@ -17,10 +19,14 @@ import { buildInvoicePdfData } from "@/lib/invoices/pdf/build-pdf-data";
 import { serializeDecimals } from "@/lib/serialize-decimals";
 import { formatInAppTimeZone } from "@/i18n/time-zone";
 
-/** Postgres refused the transaction because another one changed what it read: P2034, or at commit straight from the driver. */
+/**
+ * Postgres refused the transaction because another one changed what it read: P2034, from raw SQL P2010, or at commit
+ * straight from the driver.
+ */
 function isWriteConflict(err: unknown): boolean {
-  const e = err as { code?: string; cause?: { kind?: string } } | null;
-  return e?.code === "P2034" || e?.cause?.kind === "TransactionWriteConflict";
+  type Cause = { cause?: { kind?: string } };
+  const e = err as (Cause & { code?: string; meta?: { driverAdapterError?: Cause } }) | null;
+  return e?.code === "P2034" || (e?.meta?.driverAdapterError ?? e)?.cause?.kind === "TransactionWriteConflict";
 }
 
 export async function issueInvoice(raw: unknown) {
@@ -164,9 +170,12 @@ export async function issueInvoice(raw: unknown) {
         include: {
           lineItems: { include: { taxRate: true }, orderBy: { position: "asc" } },
           account: true,
-          originalInvoice: { select: { type: true, number: true } },
+          originalInvoice: { select: { id: true, type: true, number: true } },
         },
       });
+
+      const original = creditedInvoice(updated);
+      if (original) await settleByCreditNote(tx, original.id, user.id);
 
       return updated;
     },
@@ -183,15 +192,15 @@ export async function issueInvoice(raw: unknown) {
     return null;
   });
 
-  // Two issues at the same moment can meet on the series or on the number lookup. Postgres then refuses one;
-  // it took no number and can run again.
+  // Two issues at the same moment can meet on the series or on the number lookup, and a credit note can meet a payment or
+  // another credit note on its original invoice. Postgres then refuses one; it took no number and can run again.
   let result;
   for (let attempt = 1; ; attempt++) {
     try {
       result = await issueInTransaction();
       break;
     } catch (err) {
-      if (attempt >= 5 || !isWriteConflict(err)) throw err;
+      if (attempt >= 10 || !isWriteConflict(err)) throw err;
       await new Promise((resolve) => setTimeout(resolve, Math.random() * 50 * attempt));
     }
   }

@@ -1,6 +1,8 @@
-import { Prisma } from "@prisma/client";
+import { Decimal } from "decimal.js";
+import type { Prisma } from "@prisma/client";
 
 export const OWED = {
+  type: true,
   balanceDue: true,
   currency: true,
   creditNotes: {
@@ -10,12 +12,24 @@ export const OWED = {
   },
 } satisfies Prisma.InvoicesSelect;
 
-export type OwedInvoice = Prisma.InvoicesGetPayload<{ select: typeof OWED }>;
+/** A Prisma Decimal, or the string it turns into on its way to the browser. */
+type Amount = { toString(): string };
 
-/** What the credit notes come to. Null: not known, because one is in another currency. */
-function credited(invoice: Omit<OwedInvoice, "balanceDue">): Prisma.Decimal | null {
+export interface OwedInvoice {
+  type: string;
+  balanceDue: Amount;
+  currency: string;
+  creditNotes: { currency: string; grandTotal: Amount }[];
+}
+
+/**
+ * What the credit notes come to. Null: not known, because one is in another currency. Only invoices are credited: older
+ * versions also tied a copy of a credit note to its source.
+ */
+export function credited(invoice: Omit<OwedInvoice, "balanceDue">): Decimal | null {
+  if (invoice.type !== "INVOICE") return new Decimal(0);
   if (invoice.creditNotes.some((note) => note.currency !== invoice.currency)) return null;
-  return invoice.creditNotes.reduce((sum, note) => sum.plus(note.grandTotal), new Prisma.Decimal(0));
+  return invoice.creditNotes.reduce((sum, note) => sum.plus(note.grandTotal.toString()), new Decimal(0));
 }
 
 /**
@@ -23,16 +37,24 @@ function credited(invoice: Omit<OwedInvoice, "balanceDue">): Prisma.Decimal | nu
  * balance of a credit note, which is also zero when it was set off. Null: nothing to ask for, or not known, because a
  * credit note is in another currency.
  */
-export function amountOwed(invoice: OwedInvoice): Prisma.Decimal | null {
+export function amountOwed(invoice: OwedInvoice): Decimal | null {
   const credit = credited(invoice);
-  const owed = credit && invoice.balanceDue.minus(credit);
+  const owed = credit && new Decimal(invoice.balanceDue.toString()).minus(credit);
   return owed?.gt(0) ? owed : null;
+}
+
+/**
+ * Whether the payments and the credit notes cover the total: such an invoice is PAID. With a credit note in another
+ * currency only the payments count.
+ */
+export function isCovered(invoice: OwedInvoice): boolean {
+  return new Decimal(invoice.balanceDue.toString()).lte(credited(invoice) ?? 0);
 }
 
 /** By how much the payments and the credit notes are more than the total. Null: not known, as above. */
 export function amountOverpaid(
-  invoice: Omit<OwedInvoice, "balanceDue"> & { grandTotal: Prisma.Decimal; paidTotal: Prisma.Decimal },
-): Prisma.Decimal | null {
+  invoice: Omit<OwedInvoice, "balanceDue"> & { grandTotal: Amount; paidTotal: Amount },
+): Decimal | null {
   const credit = credited(invoice);
-  return credit && Prisma.Decimal.max(invoice.paidTotal.plus(credit).minus(invoice.grandTotal), 0);
+  return credit && Decimal.max(credit.plus(invoice.paidTotal.toString()).minus(invoice.grandTotal.toString()), 0);
 }

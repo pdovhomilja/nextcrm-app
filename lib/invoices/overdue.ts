@@ -1,3 +1,5 @@
+import { isCovered, type OwedInvoice } from "./owed";
+
 /** The statuses an unpaid invoice leaves when it becomes OVERDUE. */
 export const OPEN_STATUSES = ["ISSUED", "SENT", "PARTIALLY_PAID"] as const;
 
@@ -20,21 +22,19 @@ export const OVERDUE_TYPE = "INVOICE";
 
 /**
  * The invoices the daily job marks OVERDUE, as a Prisma filter for one of the open statuses: an invoice with money
- * still owed, due before today. `isOverdue` below is the same rule for one row; a test runs both on the same rows.
+ * still owed, due before today. The filter cannot count credit notes: the job leaves out `coveredInvoices` as well.
+ * `isOverdue` below is the same rule for one row; a test runs both on the same rows.
  */
 export function overdueWhere(status: (typeof OPEN_STATUSES)[number], now: Date) {
   return { type: OVERDUE_TYPE, status, dueDate: { lt: startOfUtcDay(now) }, balanceDue: { gt: 0 } } as const;
 }
 
-export interface OverdueRow {
-  type: string;
+export interface OverdueRow extends OwedInvoice {
   status: string;
   dueDate: Date | string | null;
-  /** A Prisma Decimal, or the string it turns into on its way to the browser. */
-  balanceDue: { toString(): string } | null;
 }
 
-const UNPAID_STATUSES: readonly string[] = [...OPEN_STATUSES, "OVERDUE"];
+export const UNPAID_STATUSES: readonly string[] = [...OPEN_STATUSES, "OVERDUE"];
 
 /** Whether an invoice is overdue, or will be at the job's next run: what the invoice list shows in red. */
 export function isOverdue(row: OverdueRow, now: Date): boolean {
@@ -43,6 +43,6 @@ export function isOverdue(row: OverdueRow, now: Date): boolean {
     UNPAID_STATUSES.includes(row.status) &&
     row.dueDate != null &&
     isPastDue(row.dueDate, now) &&
-    Number(row.balanceDue) > 0
+    !isCovered(row)
   );
 }

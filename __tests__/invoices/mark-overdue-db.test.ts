@@ -10,6 +10,7 @@ import { InvoicesTable } from "@/app/[locale]/(routes)/invoices/components/invoi
 import { prismadb } from "@/lib/prisma";
 import { deleteInvoices } from "./delete-invoices";
 import { markOverdueInvoices } from "@/lib/invoices/mark-overdue";
+import { OWED } from "@/lib/invoices/owed";
 import { addPayment } from "@/actions/invoices/add-payment";
 import { getUser } from "@/actions/get-user";
 
@@ -151,7 +152,7 @@ it("the invoice list highlights exactly the invoices the job marks", async () =>
   // Read as the list page reads them, and shown at the time of the run.
   const rows = JSON.parse(JSON.stringify(await prismadb.invoices.findMany({
     where: { id: { in: ids } },
-    include: { account: { select: { id: true, name: true } }, series: { select: { id: true, name: true } } },
+    include: { account: { select: { id: true, name: true } }, series: { select: { id: true, name: true } }, creditNotes: OWED.creditNotes },
   })));
   jest.useFakeTimers({ now: NOW });
   let html: string;

@@ -63,7 +63,7 @@ export function takesPluginPayment(invoice: { type: string; status: InvoiceStatu
   return invoice.type !== "CREDIT_NOTE" && (PAYMENT_ALLOWED.has(invoice.status) || invoice.status === "PAID");
 }
 
-export type PanelInvoice = InvoiceCtx & { type: string } & OwedInvoice;
+export type PanelInvoice = InvoiceCtx & OwedInvoice;
 
 // The panels plugins put on an invoice are about paying it, and their actions follow the same rule.
 export function canUseInvoicePanels(invoice: PanelInvoice, user: UserCtx): boolean {
