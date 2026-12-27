@@ -5,6 +5,13 @@ All notable changes to NextCRM are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.1](https://github.com/pdovhomilja/nextcrm-app/compare/v1.10.0...v1.10.1) (2026-12-27)
+
+
+### Fixed
+
+* **invoices:** say why an invoice without a number series is not issued ([#707](https://github.com/pdovhomilja/nextcrm-app/issues/707)) ([1da8a4a](https://github.com/pdovhomilja/nextcrm-app/commit/1da8a4a24242e8aa22e8557d91e37e849231599b))
+
 ## [1.10.0](https://github.com/pdovhomilja/nextcrm-app/compare/v1.9.0...v1.10.0) (2026-12-27)
 
 
