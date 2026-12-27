@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "Die Rechnung wurde während der Ausstellung geändert und daher nicht ausgestellt. Laden Sie die Seite neu und stellen Sie sie erneut aus.",
     "taxRateDeleted": "Der Steuersatz einer Position wurde gelöscht, daher wurde die Rechnung nicht ausgestellt. Bearbeiten Sie die Rechnung, prüfen Sie den Steuersatz jeder Position und speichern Sie sie.",
+    "noSeries": "Die Rechnung hat keinen Nummernkreis und wurde daher nicht ausgestellt. Bearbeiten Sie die Rechnung, wählen Sie einen Nummernkreis aus und speichern Sie sie. Ein Administrator kann einen Standard-Nummernkreis festlegen.",
     "vatRateMismatch": "Position {line} ({item}): Die Umsatzsteuerkategorie passt nicht zum Steuersatz, daher wurde die Rechnung nicht ausgestellt. Kategorie S braucht einen Satz über 0 %, alle anderen Kategorien brauchen 0 %. Klicken Sie auf Bearbeiten und ändern Sie den Steuersatz oder die Umsatzsteuerkategorie dieser Position.",
     "vatReasonMissing": "Position {line} ({item}): Die Umsatzsteuerkategorie braucht einen Befreiungsgrund, daher wurde die Rechnung nicht ausgestellt. Klicken Sie auf Bearbeiten, wählen Sie bei dieser Position die Umsatzsteuerkategorie und geben Sie den Grund oder einen VATEX-Code ein. Damit er auf jeder Rechnung steht, kann ein Administrator ihn beim Steuersatz ergänzen.",
     "types": {

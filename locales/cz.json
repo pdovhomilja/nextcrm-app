@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "Faktura se během vystavování změnila, a proto nebyla vystavena. Obnovte stránku a vystavte ji znovu.",
     "taxRateDeleted": "Sazba DPH některé položky byla smazána, a proto faktura nebyla vystavena. Upravte fakturu, zkontrolujte sazbu DPH u každé položky a uložte ji.",
+    "noSeries": "Faktura nemá číselnou řadu, a proto nebyla vystavena. Upravte fakturu, vyberte fakturační řadu a uložte ji. Administrátor může nastavit výchozí řadu.",
     "vatRateMismatch": "Položka {line} ({item}): kategorie DPH neodpovídá sazbě DPH, a proto faktura nebyla vystavena. Kategorie S vyžaduje sazbu vyšší než 0 %, všechny ostatní kategorie sazbu 0 %. Klikněte na Upravit a změňte u této položky sazbu nebo kategorii DPH.",
     "vatReasonMissing": "Položka {line} ({item}): kategorie DPH vyžaduje důvod osvobození, a proto faktura nebyla vystavena. Klikněte na Upravit, vyberte u této položky kategorii DPH a zadejte důvod nebo kód VATEX. Aby byl na každé faktuře, může ho administrátor doplnit k sazbě DPH.",
     "types": {

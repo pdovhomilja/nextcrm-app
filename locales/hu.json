@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "A számla a kiállítás közben megváltozott, ezért nem lett kiállítva. Töltse újra az oldalt, és állítsa ki újra.",
     "taxRateDeleted": "Az egyik tétel adókulcsát törölték, ezért a számla nem lett kiállítva. Szerkessze a számlát, ellenőrizze minden tétel adókulcsát, majd mentse el.",
+    "noSeries": "A számlához nem tartozik számlasorozat, ezért nem lett kiállítva. Szerkessze a számlát, válasszon számlasorozatot, majd mentse el. Az adminisztrátor beállíthat alapértelmezett sorozatot.",
     "vatRateMismatch": "{line}. tétel ({item}): az áfakategória nem illik az adókulcshoz, ezért a számla nem lett kiállítva. Az S kategóriához 0 % feletti adókulcs kell, minden más kategóriához 0 %. Kattintson a Szerkesztés gombra, és módosítsa a tétel adókulcsát vagy áfakategóriáját.",
     "vatReasonMissing": "{line}. tétel ({item}): az áfakategóriához meg kell adni a mentesség indokát, ezért a számla nem lett kiállítva. Kattintson a Szerkesztés gombra, válassza ki a tétel áfakategóriáját, és adja meg az indokot vagy egy VATEX-kódot. Hogy minden számlán szerepeljen, egy adminisztrátor az adókulcshoz is felveheti.",
     "types": {

@@ -71,6 +71,8 @@ export function InvoiceActions({
             router.refresh();
           } else if (result.error === "TAX_RATE_DELETED") {
             toast.error(t("taxRateDeleted"));
+          } else if (result.error === "NO_SERIES") {
+            toast.error(t("noSeries"), { duration: 15000 });
           } else if (result.error === "FX_RATE_UNAVAILABLE") {
             toast.error(t("fxRateUnavailable", { from: result.from, to: result.to }));
           } else {

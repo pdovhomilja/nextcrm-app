@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "Den här fakturan ändrades medan den höll på att utfärdas och utfärdades därför inte. Ladda om sidan och utfärda den igen.",
     "taxRateDeleted": "Momssatsen för en rad har tagits bort och fakturan utfärdades därför inte. Redigera fakturan, kontrollera momssatsen på varje rad och spara den.",
+    "noSeries": "Fakturan har ingen nummerserie och utfärdades därför inte. Redigera fakturan, välj en fakturaserie och spara den. En administratör kan ange en standardserie.",
     "vatRateMismatch": "Rad {line} ({item}): momskategorin passar inte momssatsen och därför utfärdades inte fakturan. Kategori S kräver en momssats över 0 %, alla andra kategorier kräver 0 %. Klicka på Redigera och ändra momssatsen eller momskategorin på raden.",
     "vatReasonMissing": "Rad {line} ({item}): momskategorin kräver ett skäl till momsundantag och därför utfärdades inte fakturan. Klicka på Redigera, välj momskategorin på raden och ange skälet eller en VATEX-kod. En administratör kan lägga till det på momssatsen så att det finns på varje faktura.",
     "types": {

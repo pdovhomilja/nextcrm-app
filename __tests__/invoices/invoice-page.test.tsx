@@ -183,6 +183,17 @@ it.each([
   expect(refresh).toHaveBeenCalled();
 });
 
+it("says that the invoice to issue has no number series", async () => {
+  jest.clearAllMocks();
+  jest.mocked(issueInvoice as jest.Mock).mockResolvedValueOnce({ error: "NO_SERIES" });
+  const actions = InvoiceActions({ invoiceId: "i1", status: "DRAFT", balanceDue: "0", currency: "EUR" });
+  buttons(actions).find((b) => b.props.variant === "default")!.props.onClick();
+  await new Promise((resolve) => setTimeout(resolve));
+
+  expect(toast.error).toHaveBeenCalledWith("noSeries", { duration: 15000 });
+  expect(toast.success).not.toHaveBeenCalled();
+});
+
 it.each([["ISSUED", true], ["SENT", true], ["OVERDUE", true], ["PAID", false]])("offers Send by Email on %s: %s", (status, offered) => {
   const actions = InvoiceActions({ invoiceId: "i1", status, balanceDue: "0", currency: "EUR" });
   const types = [actions.props.children].flat(2).map((child: ReactElement | false) => child && child.type);

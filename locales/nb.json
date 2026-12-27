@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "Fakturaen ble endret mens den ble utstedt, og ble derfor ikke utstedt. Last inn siden på nytt og utsted den igjen.",
     "taxRateDeleted": "MVA-satsen for en linje er slettet, og fakturaen ble derfor ikke utstedt. Rediger fakturaen, kontroller MVA-satsen på hver linje og lagre den.",
+    "noSeries": "Fakturaen har ingen nummerserie og ble derfor ikke utstedt. Rediger fakturaen, velg en fakturaserie og lagre den. En administrator kan angi en standardserie.",
     "vatRateMismatch": "Linje {line} ({item}): MVA-kategorien passer ikke til MVA-satsen, og fakturaen ble derfor ikke utstedt. Kategori S krever en sats over 0 %, alle andre kategorier krever 0 %. Klikk på Rediger og endre MVA-satsen eller MVA-kategorien på denne linjen.",
     "vatReasonMissing": "Linje {line} ({item}): MVA-kategorien krever en fritaksgrunn, og fakturaen ble derfor ikke utstedt. Klikk på Rediger, velg MVA-kategorien på denne linjen, og skriv inn grunnen eller en VATEX-kode. En administrator kan legge den til på MVA-satsen, slik at den kommer med på hver faktura.",
     "types": {
