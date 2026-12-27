@@ -73,9 +73,7 @@ export async function issueInvoice(raw: unknown) {
   }
 
   const seriesId = invoice.seriesId ?? settings.defaultSeriesId;
-  if (!seriesId) {
-    throw new Error("No invoice series configured");
-  }
+  if (!seriesId) return { error: "NO_SERIES" as const };
 
   // Fetch FX rate outside the transaction (network call). Returned, not thrown:
   // Next.js hides the message of a thrown server action error in production.

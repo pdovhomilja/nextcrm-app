@@ -1499,6 +1499,7 @@
     },
     "changedMeanwhile": "This invoice was changed while it was being issued, so it was not issued. Reload the page and issue it again.",
     "taxRateDeleted": "The tax rate of an item was deleted, so the invoice was not issued. Edit the invoice, check the tax rate of each item, and save it.",
+    "noSeries": "The invoice has no number series, so it was not issued. Edit the invoice, select an invoice series, and save it. An administrator can set a default series.",
     "vatRateMismatch": "Item {line} ({item}): its VAT category does not fit its tax rate, so the invoice was not issued. Category S needs a rate above 0 %, every other category needs 0 %. Click Edit and change the tax rate or the VAT category of this item.",
     "vatReasonMissing": "Item {line} ({item}): its VAT category needs an exemption reason, so the invoice was not issued. Click Edit, select the VAT category on this item, and enter the reason or a VATEX code. To have it on every invoice, an admin can add it to the tax rate.",
     "types": {
