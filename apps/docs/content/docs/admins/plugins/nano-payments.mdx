@@ -1,0 +1,63 @@
+---
+title: "Nano payments"
+description: "Let customers pay an invoice in Nano (XNO), straight to your own account, and have the payment recorded on the invoice."
+---
+
+The **Nano payments** plugin (`nano-payments`) adds a **Payment in Nano (XNO)** panel to issued invoices. A user quotes the amount owed in XNO there and sends it to the customer, who pays from any Nano wallet to your account. Every 5 minutes the plugin asks a Nano node what arrived and records it on the invoice, in the invoice's currency. There is no payment provider in between: the money goes straight to your account, and the plugin holds no key that could move it.
+
+For what users do, see [Payment in Nano (XNO)](/docs/users/invoices#payment-in-nano-xno).
+
+## Before you start
+
+- **A Nano account of the company that issues the invoices**, made in a wallet you control. The plugin only needs its address (`nano_…`). One NextCRM instance uses one account.
+- **The RPC of a Nano node** that the server can reach over https: your own node, or a provider's. The plugin calls only `receivable`, `account_history` and `block_info`, which read and never change anything.
+- **Inngest must be running**, as for all scheduled jobs. Without it, payments are not recorded.
+- **Outgoing email must work**, because alerts are sent by email to all active admins. They are in English.
+
+The plugin reads the price of XNO in the invoice's currency from the public [CoinGecko API](https://docs.coingecko.com/reference/simple-price) when a user quotes an invoice. An invoice in a currency CoinGecko has no price for cannot be quoted.
+
+Plugins may not call private or internal addresses. If your node is on the same host or network as NextCRM, pin it with `PLUGIN_HTTP_HOST_MAP` as described in [Plugins](/docs/admins/plugins).
+
+## Set up the plugin
+
+<Steps>
+<Step>
+Open **Administration → Plugins → Nano payments**, enter the node's URL in `nodeUrl`, and install the plugin.
+</Step>
+<Step>
+Enter your account in `account`, turn on `enabled`, and click **Save settings**. After the installation it is off, and nobody sees the panel.
+</Step>
+</Steps>
+
+| Setting | Default | Effect |
+|---|---|---|
+| `enabled` | off | Users can quote invoices in XNO. When you turn it off, payments of quotes made before are still recorded. |
+| `account` | none | Where customers pay. A mistyped account is refused, because its checksum does not match. |
+| `quoteMinutes` | 60 | How long a customer may pay a quoted amount. The price of XNO moves, so keep it short. |
+| `nodeUrl` (secret) | none | The https URL of the node's RPC. It is stored encrypted, because some providers put a key into it, and it is never shown again, logged, or sent by email. |
+
+## How payments are recorded
+
+- A quote asks for the amount owed (the total less payments and credit notes) at the present price, rounded up to a millionth of an XNO, plus a few millionths that make it differ from every other quote that is still watched. Nano payments carry no reference, so the exact amount is what tells them apart. Customers must send it exactly.
+- A payment is recorded when the node reports a confirmed send of exactly that amount to your account, made between the quote and its end. It is recorded with the method **Nano (XNO)**, the amount owed when it was quoted, and the hash of the send block as its reference. It is recorded once. If an admin deletes it, the plugin does not add it again.
+- The plugin finds a payment whether or not your wallet has received it yet. It reads the latest 200 blocks of the account, so an account that receives many other payments should not wait days between checks.
+- The time of a payment is when the node first saw it. A payment made in time is recorded even if the node was down for a while.
+- If the amount owed changes after a quote, a payment of the quote is still recorded at the quoted amount, and you get an alert if the invoice is then overpaid.
+
+## Alerts
+
+Each alert is sent once, to all active admins. If no email can be sent, the next check tries again.
+
+| Subject | What happened | What to do |
+|---|---|---|
+| Invoice … is overpaid | The payment was recorded, and the invoice now has more payments and credit notes than its total. | Compare the payments on the invoice, and send the difference back to the customer if needed. |
+| Check the payments of invoice … | The payment was recorded. A credit note is in another currency, so NextCRM cannot tell whether too much was paid. | Compare the invoice with its credit notes yourself. |
+| Payment for invoice … was not recorded | The money arrived, but the invoice does not take it (for example because it was cancelled), or the quote had already been paid. The email gives the reason. | Add it to the right invoice with **Add Payment**, or send the XNO back. |
+| Late payment for invoice … | The exact amount arrived after the quote ran out. The price may have moved, so it was not recorded. | Add it with **Add Payment** at the amount you accept, or send the XNO back. |
+| Nano payments are not being checked | The node or the network has failed for two hours. Sent once a day while it lasts. | Check `nodeUrl` and whether the node answers. Payments made in time are recorded once the check works again. |
+
+## Disable and uninstall
+
+**Disable** on the plugin page stops the check. Customers can still pay quotes they have, and those payments are recorded after you enable the plugin again, if they were made in time.
+
+**Uninstall** deletes what the plugin remembers. Recorded payments stay. Payments of quotes made before are no longer recorded, so turn off `enabled` and wait until the last quote has run out before you uninstall.

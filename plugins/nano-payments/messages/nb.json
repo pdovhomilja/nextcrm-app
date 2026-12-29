@@ -1,0 +1,56 @@
+{
+  "panel": {
+    "title": "Betaling i Nano (XNO)",
+    "none": "Kunden kan betale denne fakturaen i Nano (XNO), rett til kontoen deres. Beløp å betale:",
+    "changed": "Beløpet å betale er endret eller kursen er utløpt, så det forrige beløpet passer ikke lenger. Beløp å betale nå:",
+    "create": "Oppgi i XNO",
+    "amount": "Beløp:",
+    "for": "for {owed} til {price} per XNO",
+    "account": "Nano-konto",
+    "uri": "Betalingslenke for en lommebok",
+    "copyAccount": "Kopier konto",
+    "copyUri": "Kopier betalingslenke",
+    "copied": "Kopiert",
+    "hint": "Send kunden kontoen og nøyaktig dette beløpet, eller betalingslenken som fyller ut begge. Det må betales innen {until}. Betalingen vises på fakturaen innen 5 minutter etter at den har kommet inn.",
+    "notSet": "En administrator må først legge inn Nano-kontoen og noden i innstillingene for utvidelsen.",
+    "created": "Oppgitt til {amount} XNO",
+    "exists": "Denne fakturaen har allerede et beløp i XNO"
+  },
+  "error": {
+    "off": "Betalinger i Nano er slått av.",
+    "busy": "Et beløp i XNO lages akkurat nå for denne fakturaen. Last inn siden på nytt om litt.",
+    "nothingOwed": "Ingenting er ubetalt på denne fakturaen, eller en kreditnota er i en annen valuta og beløpet er ukjent.",
+    "currency": "Det finnes ingen kurs for XNO i {currency}, så denne fakturaen kan ikke oppgis i XNO.",
+    "priceLater": "Kursen for XNO kunne ikke leses. Prøv igjen om litt."
+  },
+  "reason": {
+    "again": "beløpet var allerede betalt, og dette er en ny betaling av samme beløp",
+    "invalid_input": "beløpet eller datoen kan ikke lagres på en faktura",
+    "not_found": "fakturaen finnes ikke lenger",
+    "not_payable": "fakturaen tar ikke imot betaling, for eksempel fordi den er kansellert",
+    "wrong_currency": "fakturaen er i en annen valuta",
+    "external_id_used": "denne betalingen er allerede registrert med en annen faktura eller et annet beløp"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Faktura {number} er overbetalt",
+      "text": "En betaling på {amount} kom inn for faktura {number} og ble registrert som {owed}. Fakturaen er nå overbetalt med {overpaid}.\n\nKontroller fakturaen og betal tilbake differansen til kunden om nødvendig. NextCRM betaler ikke tilbake noe selv.\n\nNano-sendeblokk: {block}"
+    },
+    "overpaidUnknown": {
+      "subject": "Kontroller betalingene for faktura {number}",
+      "text": "En betaling på {amount} kom inn for faktura {number} og ble registrert som {owed}. En kreditnota til fakturaen er i en annen valuta, så NextCRM kan ikke avgjøre om fakturaen er overbetalt.\n\nKontroller fakturaen og kreditnotaene.\n\nNano-sendeblokk: {block}"
+    },
+    "refused": {
+      "subject": "Betalingen for faktura {number} ble ikke registrert",
+      "text": "En betaling på {amount} kom inn på Nano-kontoen deres for faktura {number}, men NextCRM registrerte den ikke: {reason}.\n\nLegg den til riktig faktura for hånd, eller send XNO tilbake til kunden. NextCRM prøver ikke igjen.\n\nNano-sendeblokk: {block}"
+    },
+    "late": {
+      "subject": "Sen betaling for faktura {number}",
+      "text": "En betaling på {amount} kom inn på Nano-kontoen deres for faktura {number} etter at beløpet utløp {expired}. Kursen kan ha endret seg siden, så den ble ikke registrert som {owed}.\n\nLegg den til fakturaen for hånd med beløpet dere godtar, eller send XNO tilbake til kunden.\n\nNano-sendeblokk: {block}"
+    },
+    "failing": {
+      "subject": "Nano-betalinger blir ikke kontrollert",
+      "text": "Utvidelsen Nano payments har ikke kunnet kontrollere betalinger siden {since}:\n\n{error}\n\nBetalinger som kommer inn i mellomtiden blir registrert når kontrollen virker igjen, hvis de kom inn før beløpet utløp. Kontroller nodens URL i innstillingene for utvidelsen, og om noden svarer."
+    }
+  }
+}

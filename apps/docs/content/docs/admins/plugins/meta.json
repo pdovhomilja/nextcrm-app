@@ -1,4 +1,4 @@
 {
   "title": "Plugins",
-  "pages": ["index", "account-protection", "odoo-connector", "oxo-erp-connector", "stripe-payments"]
+  "pages": ["index", "account-protection", "nano-payments", "odoo-connector", "oxo-erp-connector", "stripe-payments"]
 }

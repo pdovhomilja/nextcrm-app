@@ -256,6 +256,24 @@ Each invoice has one link at a time, and it can be paid once. If the amount owed
 
 There is no link when nothing is owed, or when a credit note is in another currency, because the amount is not known then. If Stripe does not support the currency or the amount, the panel or a message says so.
 
+### Payment in Nano (XNO)
+
+If your administrator has set up [Nano payments](/docs/admins/plugins/nano-payments), an issued invoice has a **Payment in Nano (XNO)** panel. You see it on invoices you may add a payment to, while something is owed.
+
+<Steps>
+<Step>
+Click **Quote in XNO**. The panel shows what the customer still owes in XNO at the present price, the account to pay, and until when the amount is valid (one hour by default).
+</Step>
+<Step>
+Send the customer the account and the exact amount, or click **Copy payment link** and send that: a Nano wallet opens it with both filled in. NextCRM does not send it.
+</Step>
+<Step>
+Within 5 minutes after the payment arrives, it appears under **Payments** in the invoice's currency, and the status changes.
+</Step>
+</Steps>
+
+The amount ends in a few millionths of an XNO that tell this invoice's payment apart from others, so the customer must send it exactly. If the amount owed changes or the time runs out, click **Quote in XNO** again for a new amount at the new price. A payment that arrives too late is not recorded: your administrator gets an email about it.
+
 ### Delete a payment
 
 An admin can remove a payment that was entered by mistake: in the **Payments** section, click the bin next to it and confirm. **Balance Due** and the status follow from the payments that are left:

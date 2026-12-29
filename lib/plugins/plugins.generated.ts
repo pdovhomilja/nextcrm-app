@@ -9,6 +9,15 @@ import public_account_protection_nb from "@/plugins/account-protection/messages/
 import public_account_protection_ar from "@/plugins/account-protection/messages/ar.json";
 import public_account_protection_sv from "@/plugins/account-protection/messages/sv.json";
 import public_account_protection_hu from "@/plugins/account-protection/messages/hu.json";
+import public_nano_payments from "@/plugins/nano-payments/plugin";
+import public_nano_payments_en from "@/plugins/nano-payments/messages/en.json";
+import public_nano_payments_cz from "@/plugins/nano-payments/messages/cz.json";
+import public_nano_payments_de from "@/plugins/nano-payments/messages/de.json";
+import public_nano_payments_uk from "@/plugins/nano-payments/messages/uk.json";
+import public_nano_payments_nb from "@/plugins/nano-payments/messages/nb.json";
+import public_nano_payments_ar from "@/plugins/nano-payments/messages/ar.json";
+import public_nano_payments_sv from "@/plugins/nano-payments/messages/sv.json";
+import public_nano_payments_hu from "@/plugins/nano-payments/messages/hu.json";
 import public_odoo_connector from "@/plugins/odoo-connector/plugin";
 import public_odoo_connector_en from "@/plugins/odoo-connector/messages/en.json";
 import public_odoo_connector_cz from "@/plugins/odoo-connector/messages/cz.json";
@@ -48,6 +57,7 @@ import public_stripe_payments_hu from "@/plugins/stripe-payments/messages/hu.jso
 
 export const generatedPlugins: GeneratedPluginEntry[] = [
   { source: "public", definition: public_account_protection, messages: { en: public_account_protection_en, cz: public_account_protection_cz, de: public_account_protection_de, uk: public_account_protection_uk, nb: public_account_protection_nb, ar: public_account_protection_ar, sv: public_account_protection_sv, hu: public_account_protection_hu } },
+  { source: "public", definition: public_nano_payments, messages: { en: public_nano_payments_en, cz: public_nano_payments_cz, de: public_nano_payments_de, uk: public_nano_payments_uk, nb: public_nano_payments_nb, ar: public_nano_payments_ar, sv: public_nano_payments_sv, hu: public_nano_payments_hu } },
   { source: "public", definition: public_odoo_connector, messages: { en: public_odoo_connector_en, cz: public_odoo_connector_cz, de: public_odoo_connector_de, uk: public_odoo_connector_uk, nb: public_odoo_connector_nb, ar: public_odoo_connector_ar, sv: public_odoo_connector_sv, hu: public_odoo_connector_hu } },
   { source: "public", definition: public_oxo_erp_connector, messages: { en: public_oxo_erp_connector_en, cz: public_oxo_erp_connector_cz, de: public_oxo_erp_connector_de, uk: public_oxo_erp_connector_uk, nb: public_oxo_erp_connector_nb, ar: public_oxo_erp_connector_ar, sv: public_oxo_erp_connector_sv, hu: public_oxo_erp_connector_hu } },
   { source: "public", definition: public_registry_ares, messages: { en: public_registry_ares_en, cz: public_registry_ares_cz, de: public_registry_ares_de, uk: public_registry_ares_uk, nb: public_registry_ares_nb, ar: public_registry_ares_ar, sv: public_registry_ares_sv, hu: public_registry_ares_hu } },

@@ -30,6 +30,25 @@ One owner per company registration number, with protection windows, owner histor
 | `requireNumber` | `boolean` | no | `false` |  |
 | `warnDays` | `integer` | no | `7` |  |
 
+## Nano payments
+
+Quotes an issued invoice in Nano (XNO), paid straight to your own account, and records the payment on the invoice.
+
+| | |
+| --- | --- |
+| Id | `nano-payments` |
+| Version | `0.1.0` |
+| SDK | `^0.2.8` |
+| Permissions | `http`, `invoices:read`, `notify`, `payments:create` |
+
+### Settings
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `account` | `string` | no | `""` |  |
+| `enabled` | `boolean` | no | `false` |  |
+| `quoteMinutes` | `integer` | no | `60` |  |
+
 ## Odoo connector
 
 Imports customers, their people and the product catalog with price lists from an Odoo ERP and keeps them current; sends READY orders to Odoo as draft sale orders and brings their status back; imports confirmed Odoo orders and shows the customer's orders, open invoices and totals on the account.
