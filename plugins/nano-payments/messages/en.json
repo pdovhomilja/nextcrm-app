@@ -1,0 +1,56 @@
+{
+  "panel": {
+    "title": "Payment in Nano (XNO)",
+    "none": "The customer can pay this invoice in Nano (XNO), straight to your account. Amount owed:",
+    "changed": "The amount owed has changed or the quoted price has run out, so the previous amount no longer fits. Amount owed now:",
+    "create": "Quote in XNO",
+    "amount": "Amount:",
+    "for": "for {owed} at {price} per XNO",
+    "account": "Nano account",
+    "uri": "Payment link for a wallet",
+    "copyAccount": "Copy account",
+    "copyUri": "Copy payment link",
+    "copied": "Copied",
+    "hint": "Send the customer the account and this exact amount, or the payment link, which fills in both. It must be paid by {until}. The payment appears on the invoice within 5 minutes after it arrives.",
+    "notSet": "An administrator has to enter the Nano account and the node in the plugin settings first.",
+    "created": "Quoted at {amount} XNO",
+    "exists": "This invoice already has a quote in XNO"
+  },
+  "error": {
+    "off": "Payments in Nano are switched off.",
+    "busy": "A quote for this invoice is just being made. Reload the page in a moment.",
+    "nothingOwed": "Nothing is owed on this invoice, or a credit note is in another currency and the amount is not known.",
+    "currency": "There is no price of XNO in {currency}, so this invoice cannot be quoted in XNO.",
+    "priceLater": "The price of XNO could not be read. Try again in a moment."
+  },
+  "reason": {
+    "again": "the quote was already paid, and this is a second payment of the same amount",
+    "invalid_input": "the amount or date cannot be stored on an invoice",
+    "not_found": "the invoice no longer exists",
+    "not_payable": "the invoice takes no payment, for example because it was cancelled",
+    "wrong_currency": "the invoice is in another currency",
+    "external_id_used": "this payment is already recorded with another invoice or amount"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Invoice {number} is overpaid",
+      "text": "A payment of {amount} arrived for invoice {number} and was recorded as {owed}. The invoice is now overpaid by {overpaid}.\n\nCheck the invoice and return the difference to the customer if needed. NextCRM returns nothing by itself.\n\nNano send block: {block}"
+    },
+    "overpaidUnknown": {
+      "subject": "Check the payments of invoice {number}",
+      "text": "A payment of {amount} arrived for invoice {number} and was recorded as {owed}. A credit note of this invoice is in another currency, so NextCRM cannot tell whether the invoice is overpaid.\n\nCheck the invoice and its credit notes.\n\nNano send block: {block}"
+    },
+    "refused": {
+      "subject": "Payment for invoice {number} was not recorded",
+      "text": "A payment of {amount} arrived in your Nano account for invoice {number}, but NextCRM did not record it: {reason}.\n\nAdd it to the right invoice by hand, or send the XNO back to the customer. NextCRM will not try again.\n\nNano send block: {block}"
+    },
+    "late": {
+      "subject": "Late payment for invoice {number}",
+      "text": "A payment of {amount} arrived in your Nano account for invoice {number} after its quote ran out at {expired}. The price may have changed since, so it was not recorded as {owed}.\n\nAdd it to the invoice by hand at the amount you accept, or send the XNO back to the customer.\n\nNano send block: {block}"
+    },
+    "failing": {
+      "subject": "Nano payments are not being checked",
+      "text": "The Nano payments plugin has not been able to check payments since {since}:\n\n{error}\n\nPayments that arrive in the meantime are recorded once the check works again, if they arrived before their quote ran out. Check the node URL in the plugin settings, and whether the node answers."
+    }
+  }
+}

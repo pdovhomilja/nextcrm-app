@@ -1,0 +1,56 @@
+{
+  "panel": {
+    "title": "Platba v Nano (XNO)",
+    "none": "Zákazník může tuto fakturu zaplatit v Nano (XNO) přímo na váš účet. Dlužná částka:",
+    "changed": "Dlužná částka se změnila nebo vypršel kurz, takže předchozí částka už neplatí. Dlužná částka nyní:",
+    "create": "Vyčíslit v XNO",
+    "amount": "Částka:",
+    "for": "za {owed} při kurzu {price} za XNO",
+    "account": "Účet Nano",
+    "uri": "Platební odkaz pro peněženku",
+    "copyAccount": "Kopírovat účet",
+    "copyUri": "Kopírovat platební odkaz",
+    "copied": "Zkopírováno",
+    "hint": "Pošlete zákazníkovi účet a přesně tuto částku, nebo platební odkaz, který vyplní obojí. Je třeba zaplatit do {until}. Platba se na faktuře objeví do 5 minut od jejího přijetí.",
+    "notSet": "Správce musí nejprve zadat účet Nano a node v nastavení pluginu.",
+    "created": "Vyčísleno na {amount} XNO",
+    "exists": "Tato faktura už má částku v XNO"
+  },
+  "error": {
+    "off": "Platby v Nano jsou vypnuté.",
+    "busy": "Pro tuto fakturu se právě vytváří částka v XNO. Za chvíli stránku obnovte.",
+    "nothingOwed": "Na této faktuře se nic nedluží, nebo je dobropis v jiné měně a částka není známa.",
+    "currency": "Pro {currency} neexistuje kurz XNO, takže tuto fakturu nelze vyčíslit v XNO.",
+    "priceLater": "Kurz XNO se nepodařilo načíst. Zkuste to za chvíli znovu."
+  },
+  "reason": {
+    "again": "částka už byla zaplacena a toto je druhá platba stejné částky",
+    "invalid_input": "částku nebo datum nelze uložit na fakturu",
+    "not_found": "faktura už neexistuje",
+    "not_payable": "faktura nepřijímá platbu, například protože byla stornována",
+    "wrong_currency": "faktura je v jiné měně",
+    "external_id_used": "tato platba je už zaznamenána s jinou fakturou nebo částkou"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Faktura {number} je přeplacena",
+      "text": "Na fakturu {number} přišla platba {amount} a byla zaznamenána jako {owed}. Faktura je nyní přeplacena o {overpaid}.\n\nZkontrolujte fakturu a v případě potřeby vraťte zákazníkovi rozdíl. NextCRM sám nic nevrací.\n\nOdesílací blok Nano: {block}"
+    },
+    "overpaidUnknown": {
+      "subject": "Zkontrolujte platby faktury {number}",
+      "text": "Na fakturu {number} přišla platba {amount} a byla zaznamenána jako {owed}. Dobropis této faktury je v jiné měně, takže NextCRM nepozná, zda je faktura přeplacena.\n\nZkontrolujte fakturu a její dobropisy.\n\nOdesílací blok Nano: {block}"
+    },
+    "refused": {
+      "subject": "Platba za fakturu {number} nebyla zaznamenána",
+      "text": "Na váš účet Nano přišla platba {amount} za fakturu {number}, ale NextCRM ji nezaznamenal: {reason}.\n\nPřidejte ji ručně ke správné faktuře, nebo pošlete XNO zákazníkovi zpět. NextCRM to nebude zkoušet znovu.\n\nOdesílací blok Nano: {block}"
+    },
+    "late": {
+      "subject": "Opožděná platba za fakturu {number}",
+      "text": "Na váš účet Nano přišla platba {amount} za fakturu {number} až poté, co její částka vypršela v {expired}. Kurz se mohl mezitím změnit, proto nebyla zaznamenána jako {owed}.\n\nPřidejte ji k faktuře ručně v částce, kterou přijímáte, nebo pošlete XNO zákazníkovi zpět.\n\nOdesílací blok Nano: {block}"
+    },
+    "failing": {
+      "subject": "Platby v Nano se nekontrolují",
+      "text": "Plugin Nano payments nemůže od {since} kontrolovat platby:\n\n{error}\n\nPlatby, které mezitím přijdou, se zaznamenají, jakmile kontrola znovu funguje, pokud přišly před vypršením své částky. Zkontrolujte URL nodu v nastavení pluginu a zda node odpovídá."
+    }
+  }
+}

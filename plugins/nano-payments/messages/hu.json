@@ -1,0 +1,56 @@
+{
+  "panel": {
+    "title": "Fizetés Nanóban (XNO)",
+    "none": "Az ügyfél ezt a számlát Nanóban (XNO) is kifizetheti, közvetlenül az Ön számlájára. Fizetendő összeg:",
+    "changed": "A fizetendő összeg megváltozott, vagy lejárt az árfolyam, ezért az előző összeg már nem érvényes. Fizetendő összeg most:",
+    "create": "Összeg XNO-ban",
+    "amount": "Összeg:",
+    "for": "{owed} összegre, {price} / XNO árfolyamon",
+    "account": "Nano-számla",
+    "uri": "Fizetési link tárcához",
+    "copyAccount": "Számla másolása",
+    "copyUri": "Fizetési link másolása",
+    "copied": "Másolva",
+    "hint": "Küldje el az ügyfélnek a számlát és pontosan ezt az összeget, vagy a fizetési linket, amely mindkettőt kitölti. {until} időpontig kell fizetni. A fizetés a beérkezése után 5 percen belül megjelenik a számlán.",
+    "notSet": "Egy rendszergazdának előbb meg kell adnia a Nano-számlát és a node-ot a bővítmény beállításaiban.",
+    "created": "Összeg: {amount} XNO",
+    "exists": "Ennek a számlának már van XNO-összege"
+  },
+  "error": {
+    "off": "A Nano-fizetések ki vannak kapcsolva.",
+    "busy": "Ehhez a számlához éppen készül egy XNO-összeg. Kis idő múlva töltse újra az oldalt.",
+    "nothingOwed": "Ezen a számlán nincs tartozás, vagy egy jóváíró számla más pénznemben van, és az összeg nem ismert.",
+    "currency": "Nincs XNO-árfolyam {currency} pénznemben, ezért ez a számla nem adható meg XNO-ban.",
+    "priceLater": "Az XNO árfolyamát nem sikerült lekérni. Próbálja újra kis idő múlva."
+  },
+  "reason": {
+    "again": "az összeget már kifizették, és ez ugyanannak az összegnek a második befizetése",
+    "invalid_input": "az összeg vagy a dátum nem tárolható számlán",
+    "not_found": "a számla már nem létezik",
+    "not_payable": "a számla nem fogad fizetést, például mert sztornózták",
+    "wrong_currency": "a számla más pénznemben van",
+    "external_id_used": "ez a fizetés már egy másik számlával vagy összeggel rögzítve van"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "A(z) {number} számla túlfizetett",
+      "text": "A(z) {number} számlára {amount} érkezett, és {owed} összegként lett rögzítve. A számla most {overpaid} összeggel túlfizetett.\n\nEllenőrizze a számlát, és szükség esetén fizesse vissza a különbözetet az ügyfélnek. A NextCRM magától semmit nem fizet vissza.\n\nNano küldési blokk: {block}"
+    },
+    "overpaidUnknown": {
+      "subject": "Ellenőrizze a(z) {number} számla fizetéseit",
+      "text": "A(z) {number} számlára {amount} érkezett, és {owed} összegként lett rögzítve. A számla egyik jóváíró számlája más pénznemben van, ezért a NextCRM nem tudja megállapítani, hogy a számla túlfizetett-e.\n\nEllenőrizze a számlát és a jóváíró számláit.\n\nNano küldési blokk: {block}"
+    },
+    "refused": {
+      "subject": "A(z) {number} számla fizetése nem lett rögzítve",
+      "text": "A(z) {number} számlához {amount} érkezett a Nano-számlájára, de a NextCRM nem rögzítette: {reason}.\n\nAdja hozzá kézzel a megfelelő számlához, vagy küldje vissza az XNO-t az ügyfélnek. A NextCRM nem próbálkozik újra.\n\nNano küldési blokk: {block}"
+    },
+    "late": {
+      "subject": "Késett fizetés a(z) {number} számlához",
+      "text": "A(z) {number} számlához {amount} érkezett a Nano-számlájára, miután az összeg {expired} időpontban lejárt. Az árfolyam azóta változhatott, ezért nem lett {owed} összegként rögzítve.\n\nAdja hozzá kézzel a számlához az Ön által elfogadott összeggel, vagy küldje vissza az XNO-t az ügyfélnek.\n\nNano küldési blokk: {block}"
+    },
+    "failing": {
+      "subject": "A Nano-fizetések ellenőrzése nem működik",
+      "text": "A Nano payments bővítmény {since} óta nem tudja ellenőrizni a fizetéseket:\n\n{error}\n\nA közben érkező fizetések rögzítésre kerülnek, amint az ellenőrzés újra működik, ha az összegük lejárta előtt érkeztek. Ellenőrizze a node URL-jét a bővítmény beállításaiban, és hogy a node válaszol-e."
+    }
+  }
+}

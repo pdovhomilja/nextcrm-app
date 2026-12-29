@@ -1,0 +1,56 @@
+{
+  "panel": {
+    "title": "Zahlung in Nano (XNO)",
+    "none": "Der Kunde kann diese Rechnung in Nano (XNO) direkt auf Ihr Konto bezahlen. Offener Betrag:",
+    "changed": "Der offene Betrag hat sich geändert oder der Kurs ist abgelaufen, daher passt der vorherige Betrag nicht mehr. Offener Betrag jetzt:",
+    "create": "In XNO angeben",
+    "amount": "Betrag:",
+    "for": "für {owed} zu {price} je XNO",
+    "account": "Nano-Konto",
+    "uri": "Zahlungslink für eine Wallet",
+    "copyAccount": "Konto kopieren",
+    "copyUri": "Zahlungslink kopieren",
+    "copied": "Kopiert",
+    "hint": "Senden Sie dem Kunden das Konto und genau diesen Betrag oder den Zahlungslink, der beides ausfüllt. Zu zahlen bis {until}. Die Zahlung erscheint innerhalb von 5 Minuten nach ihrem Eingang auf der Rechnung.",
+    "notSet": "Ein Administrator muss zuerst das Nano-Konto und den Node in den Plugin-Einstellungen eintragen.",
+    "created": "Angegeben mit {amount} XNO",
+    "exists": "Diese Rechnung hat bereits einen Betrag in XNO"
+  },
+  "error": {
+    "off": "Zahlungen in Nano sind ausgeschaltet.",
+    "busy": "Für diese Rechnung wird gerade ein Betrag in XNO erstellt. Laden Sie die Seite gleich neu.",
+    "nothingOwed": "Auf dieser Rechnung ist nichts offen, oder eine Gutschrift ist in einer anderen Währung und der Betrag ist nicht bekannt.",
+    "currency": "Es gibt keinen Kurs von XNO in {currency}, daher kann diese Rechnung nicht in XNO angegeben werden.",
+    "priceLater": "Der Kurs von XNO konnte nicht gelesen werden. Versuchen Sie es gleich noch einmal."
+  },
+  "reason": {
+    "again": "der Betrag wurde bereits bezahlt, und dies ist eine zweite Zahlung desselben Betrags",
+    "invalid_input": "der Betrag oder das Datum kann nicht auf einer Rechnung gespeichert werden",
+    "not_found": "die Rechnung existiert nicht mehr",
+    "not_payable": "die Rechnung nimmt keine Zahlung an, zum Beispiel weil sie storniert wurde",
+    "wrong_currency": "die Rechnung ist in einer anderen Währung",
+    "external_id_used": "diese Zahlung ist bereits mit einer anderen Rechnung oder einem anderen Betrag erfasst"
+  },
+  "alert": {
+    "overpaid": {
+      "subject": "Rechnung {number} ist überzahlt",
+      "text": "Eine Zahlung von {amount} ist für Rechnung {number} eingegangen und wurde als {owed} erfasst. Die Rechnung ist jetzt um {overpaid} überzahlt.\n\nPrüfen Sie die Rechnung und erstatten Sie dem Kunden bei Bedarf die Differenz. NextCRM erstattet nichts von selbst.\n\nNano-Sendeblock: {block}"
+    },
+    "overpaidUnknown": {
+      "subject": "Prüfen Sie die Zahlungen von Rechnung {number}",
+      "text": "Eine Zahlung von {amount} ist für Rechnung {number} eingegangen und wurde als {owed} erfasst. Eine Gutschrift dieser Rechnung ist in einer anderen Währung, daher kann NextCRM nicht erkennen, ob die Rechnung überzahlt ist.\n\nPrüfen Sie die Rechnung und ihre Gutschriften.\n\nNano-Sendeblock: {block}"
+    },
+    "refused": {
+      "subject": "Zahlung für Rechnung {number} wurde nicht erfasst",
+      "text": "Eine Zahlung von {amount} ist für Rechnung {number} auf Ihrem Nano-Konto eingegangen, aber NextCRM hat sie nicht erfasst: {reason}.\n\nFügen Sie sie von Hand der richtigen Rechnung hinzu oder senden Sie die XNO an den Kunden zurück. NextCRM versucht es nicht erneut.\n\nNano-Sendeblock: {block}"
+    },
+    "late": {
+      "subject": "Verspätete Zahlung für Rechnung {number}",
+      "text": "Eine Zahlung von {amount} ist für Rechnung {number} auf Ihrem Nano-Konto eingegangen, nachdem ihr Betrag um {expired} abgelaufen war. Der Kurs kann sich seitdem geändert haben, daher wurde sie nicht als {owed} erfasst.\n\nFügen Sie sie von Hand mit dem Betrag hinzu, den Sie akzeptieren, oder senden Sie die XNO an den Kunden zurück.\n\nNano-Sendeblock: {block}"
+    },
+    "failing": {
+      "subject": "Nano-Zahlungen werden nicht geprüft",
+      "text": "Das Plugin Nano payments kann seit {since} keine Zahlungen prüfen:\n\n{error}\n\nZahlungen, die in der Zwischenzeit eingehen, werden erfasst, sobald die Prüfung wieder funktioniert, wenn sie vor Ablauf ihres Betrags eingingen. Prüfen Sie die Node-URL in den Plugin-Einstellungen und ob der Node antwortet."
+    }
+  }
+}
